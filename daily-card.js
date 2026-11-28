@@ -13,9 +13,46 @@ if (canvas) {
   // same number as the main countdown (shared source: countdown-core.js)
   const daysLeft = () => window.RK.daysLeft();
 
+  // page logo, loaded once and stamped on the card
+  const LOGO = new Image();
+  LOGO.decoding = 'async';
+  const logoReady = new Promise((res) => { LOGO.onload = res; LOGO.onerror = res; });
+  LOGO.src = new URL('./logo-256.webp', import.meta.url).href;
+
+  function stampLogo(ctx, W, H) {
+    if (!LOGO.complete || !LOGO.naturalWidth) return;
+    const d = Math.round(W * 0.072);
+    const x = Math.round(W / 2 - d / 2), y = Math.round(H * 0.153);
+    ctx.save();
+    ctx.shadowColor = 'rgba(246, 200, 96, 0.35)';
+    ctx.shadowBlur = d * 0.35;
+    ctx.beginPath();
+    ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.fillStyle = '#071b17';
+    ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+    ctx.drawImage(LOGO, x, y, d, d);
+    ctx.restore();
+    ctx.save();
+    ctx.globalAlpha = 0.8;
+    ctx.strokeStyle = '#e4c783';
+    ctx.lineWidth = Math.max(2, d * 0.03);
+    ctx.beginPath();
+    ctx.arc(x + d / 2, y + d / 2, d / 2 - ctx.lineWidth / 2, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   async function ensureFont() {
     try {
       await Promise.all([
+        logoReady,
         document.fonts.load('800 60px Cairo'),
         document.fonts.load('700 40px Cairo'),
         document.fonts.load('400 30px Cairo'),
@@ -76,6 +113,7 @@ if (canvas) {
     ctx.fillStyle = gold;
     ctx.font = `${W * 0.035}px Cairo, sans-serif`;
     ctx.fillText('✦', W / 2, H * 0.13);
+    stampLogo(ctx, W, H);
 
     // glass panel holding the number: calm and consistent over any scene
     const px = W * 0.10, pw = W * 0.80, py = H * 0.24, ph = H * 0.44, pr = W * 0.045;
