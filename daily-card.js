@@ -24,9 +24,8 @@ if (canvas) {
   }
 
   function templateOfTheDay() {
-    const c = window.RK.cairoToday();
-    const dayIndex = Math.floor(Date.UTC(c.year, c.month, c.day) / 86400000);
-    return TEMPLATES[dayIndex % TEMPLATES.length];
+    // keyed to the same "days left" number the countdown shows, so the design changes exactly when the number does
+    return TEMPLATES[daysLeft() % TEMPLATES.length];
   }
 
   function arToday() {
@@ -149,7 +148,12 @@ if (canvas) {
     }, 'image/png');
   }
 
-  ensureFont().then(renderCard);
+  // Redraw when the number or the date changes while the page stays open (the count flips at the sunset target, the date at Cairo midnight).
+  let shown = '';
+  const stamp = () => daysLeft() + '|' + arToday();
+  const refresh = () => { const k = stamp(); if (k !== shown) { shown = k; renderCard(); } };
+  ensureFont().then(() => { refresh(); setInterval(refresh, 20000); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   const dl = document.getElementById('daily-download');
   if (dl) dl.addEventListener('click', download);
   const sh = document.getElementById('daily-share');
