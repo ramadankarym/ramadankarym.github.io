@@ -44,7 +44,7 @@
     <script src="./app.js?v=21" defer></script>
     <script src="./v10.js?v=21" type="module"></script>
     <script>
-    (function(){var d=false;function go(){if(d)return;d=true;import('./daily-card.js?v=21');import('./tool.js?v=20');}
+    (function(){var d=false;function go(){if(d)return;d=true;import('./daily-card.js?v=22');import('./tool.js?v=20');}
     function arm(){var ts=[document.getElementById('daily-card'),document.getElementById('creator')].filter(Boolean);
     if('IntersectionObserver' in window&&ts.length){var io=new IntersectionObserver(function(e){for(var i=0;i<e.length;i++)if(e[i].isIntersecting){io.disconnect();go();return}},{rootMargin:'900px 0px'});ts.forEach(function(t){io.observe(t)})}
     else go();
