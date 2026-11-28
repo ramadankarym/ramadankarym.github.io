@@ -32,7 +32,8 @@
     <link rel="alternate" hreflang="x-default" href="https://ramadankarym.github.io/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;700;800&family=Caveat:wght@500;600&family=Reem+Kufi:wght@400;500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;700;800&family=Caveat:wght@500;600&family=Reem+Kufi:wght@400;500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;700;800&family=Caveat:wght@500;600&family=Reem+Kufi:wght@400;500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap" /></noscript>
     <link rel="icon" type="image/png" sizes="32x32" href="./icon-logo-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-logo-192.png" />
         <link rel="stylesheet" href="./styles.css?v=10" />
@@ -42,7 +43,7 @@
     <script>if ('serviceWorker' in navigator) { var swRef=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swRef){swRef=true;window.location.reload();}}); window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); }); }</script>
     <script src="./countdown-core.js?v=21"></script>
     <script src="./app.js?v=21" defer></script>
-    <script src="./v10.js?v=21" type="module"></script>
+    <script src="./v10.js?v=22" type="module"></script>
     <script>
     (function(){var d=false;function go(){if(d)return;d=true;import('./daily-card.js?v=22');import('./tool.js?v=22');}
     function arm(){var ts=[document.getElementById('daily-card'),document.getElementById('creator')].filter(Boolean);
