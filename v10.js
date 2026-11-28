@@ -26,6 +26,10 @@ function initSky() {
     powerPreference: 'high-performance', premultipliedAlpha: false,
   });
   if (!gl) { root.classList.add('no-webgl'); return null; }
+  // software renderers (SwiftShader/llvmpipe, e.g. lab tools and very old devices) cannot animate the shader: draw one still frame
+  let soft = false;
+  try { const dbg = gl.getExtension('WEBGL_debug_renderer_info'); soft = !!dbg && /swiftshader|llvmpipe|software/i.test(String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL))); } catch (e) {}
+  if (soft) { const st = doc.createElement('style'); st.textContent = 'html *,html *::before,html *::after{animation-iteration-count:1!important}'; doc.head.appendChild(st); }
 
   const VERT = `
     attribute vec2 aPos;
@@ -189,7 +193,8 @@ function initSky() {
   };
 
   const maxQ = Math.min(window.devicePixelRatio || 1, 2);
-  let q = isPhone ? 0.62 : 0.78;      // render scale relative to CSS pixels
+  let q = isPhone ? 0.62 : 0.78;
+  if (soft) q = 0.5;      // render scale relative to CSS pixels
   let W = 1, H = 1;
 
   function resize() {
@@ -224,15 +229,18 @@ function initSky() {
 
   let raf = 0, last = performance.now(), acc = 0, frames = 0, ftSum = 0;
 
+  let lastT = 0;
   function draw(now) {
+    if (now - lastT < 30) { raf = requestAnimationFrame(draw); return; } // cap at ~30 fps
+    lastT = now;
     const dt = Math.min(0.06, (now - last) / 1000);
     last = now;
     frames += 1;
     ftSum += dt;
     if (frames === 45) {
       const avg = ftSum / frames;
-      if (avg > 0.026 && q > 0.42) { q -= 0.1; resize(); }
-      else if (avg < 0.0135 && q < (isPhone ? 0.85 : 1.0)) { q += 0.06; resize(); }
+      if (avg > 0.045 && q > 0.42) { q -= 0.1; resize(); }
+      else if (avg < 0.036 && q < (isPhone ? 0.7 : 0.85)) { q += 0.06; resize(); }
       frames = 0; ftSum = 0;
     }
     if (!root.classList.contains('motion-paused')) acc += dt;
@@ -243,7 +251,7 @@ function initSky() {
     gl.uniform2f(U.moon, state.moon.x, state.moon.y);
     gl.uniform1f(U.scroll, state.scroll);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    raf = requestAnimationFrame(draw);
+    raf = soft ? 0 : requestAnimationFrame(draw);
   }
 
   measureMoon();
