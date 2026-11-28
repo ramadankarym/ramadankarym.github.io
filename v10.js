@@ -608,10 +608,9 @@ function initChrome(sky) {
   }, { passive: true });
 
   // intro
+  // start the intro as soon as the first frame is ready instead of waiting for every font and image (`load`)
   const go = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('v10-ready')));
-  if (doc.readyState === 'complete') go();
-  else window.addEventListener('load', go, { once: true });
-  window.setTimeout(go, 1800); // never leave the page blank if load stalls
+  go();
 }
 
 /* --------------------------------------------------------------- boot */
