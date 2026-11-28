@@ -4,6 +4,35 @@ import { FORMATS as BASE_FORMATS, drawScene } from './scenes.js?v=19';
 // 4:5 is the Facebook/Instagram feed size: it is not center-cropped like 9:16.
 const FORMATS = [{ id: 'portrait', width: 1080, height: 1350 }, ...BASE_FORMATS];
 
+// Page logo stamped on every preview frame and every recorded video: small, slightly translucent, top-left, inside social safe areas.
+const LOGO = new Image();
+LOGO.decoding = 'async';
+LOGO.src = new URL('./logo-256.webp', import.meta.url).href;
+function stampLogo(ctx, W, H) {
+  if (!LOGO.complete || !LOGO.naturalWidth) return;
+  const m = Math.min(W, H);
+  const d = Math.round(m * 0.085);
+  const tall = H / W > 1.6; // 9:16 story: keep clear of the app header
+  const x = Math.round(tall ? W * 0.05 : m * 0.045);
+  const y = Math.round(tall ? H * 0.075 : m * 0.045);
+  ctx.save();
+  ctx.globalAlpha = 0.74;
+  ctx.beginPath();
+  ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2);
+  ctx.closePath();
+  ctx.clip();
+  ctx.drawImage(LOGO, x, y, d, d);
+  ctx.restore();
+  ctx.save();
+  ctx.globalAlpha = 0.55;
+  ctx.strokeStyle = '#e4c783';
+  ctx.lineWidth = Math.max(1, d * 0.025);
+  ctx.beginPath();
+  ctx.arc(x + d / 2, y + d / 2, d / 2 - ctx.lineWidth / 2, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+}
+
 const STR = {
   ar: {
     dir: 'rtl',
@@ -423,6 +452,7 @@ function startPreview() {
       }
     } else {
       drawScene(ctx, state.template, canvas.width, canvas.height, t, sceneText());
+      stampLogo(ctx, canvas.width, canvas.height);
     }
     previewRaf = requestAnimationFrame(tick);
   };
@@ -482,6 +512,7 @@ async function generate() {
     const tick = (now) => {
       const t = (now - t0) / 1000;
       drawScene(ctx, state.template, canvas.width, canvas.height, t, text);
+      stampLogo(ctx, canvas.width, canvas.height);
       const p = Math.min(100, Math.round((t / state.duration) * 100));
       setProgress(p);
       $('rk-make-label').textContent = s().making(s().arNum(p));
