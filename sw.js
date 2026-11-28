@@ -1,11 +1,11 @@
 // Ramadan page service worker: always-fresh assets with offline fallback.
-const CACHE = 'ramadan-site-v23';
+const CACHE = 'ramadan-site-v24';
 const CORE = [
   './', './index.html', './en/', './styles.css', './app.js', './countdown-core.js', './tool.js', './scenes.js',
   './preview-hero.css', './v10.css', './v10.js', './daily-card.js', './ramadan-logo.svg',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './styles.css?v=10', './app.js?v=21', './countdown-core.js?v=21', './tool.js?v=20', './scenes.js?v=19',
-  './preview-hero.css?v=10', './v10.css?v=13', './v10.js?v=21', './daily-card.js?v=21'
+  './preview-hero.css?v=10', './v10.css?v=13', './v10.js?v=21', './daily-card.js?v=22'
 ];
 self.addEventListener('install', (event) => {
   event.waitUntil(
