@@ -1,0 +1,68 @@
+/* Ramadan Kareem - maker page layout: preview under the templates, sticky mini preview on phones.
+   Added 2026-11-30. Revert = delete this file and the two lines that load it in index.html / en/index.html. */
+.rk-mini{ display:none !important; }
+.creator-panel .rk-tpl-field{ width:100%; }
+.creator-panel .rk-stage-slot{ width:100%; }
+.creator-stage{
+  position:relative !important;
+  display:flex; align-items:center; justify-content:center;
+  width:100% !important; min-width:0 !important; flex:none !important;
+  margin:0;
+}
+.creator-stage #rk-canvas{
+  width:auto; height:auto;
+  max-width:100%; max-height:min(58vh, 520px);
+  margin-inline:auto;
+}
+@media (max-width: 759px){
+  .creator-panel{ display:grid !important; grid-template-columns:1fr; gap:14px; justify-items:stretch; }
+  .creator-panel .creator-controls{ max-width:none !important; width:100%; }
+}
+@media (min-width: 760px){
+  .creator-panel{
+    display:grid !important;
+    grid-template-columns: minmax(230px, 300px) minmax(300px, 380px);
+    grid-template-areas: "stage tpl" "stage form" "stage res";
+    gap: 16px 26px;
+    align-items:start; justify-content:center;
+  }
+  .creator-panel .rk-tpl-field{ grid-area:tpl; }
+  .creator-panel .rk-stage-slot{ grid-area:stage; position:sticky; top:14px; }
+  .creator-panel .creator-controls{ grid-area:form; max-width:none; width:100%; }
+  .creator-panel .rk-result{ grid-area:res; }
+}
+.creator-panel.rk-dock-open{ transform:none !important; will-change:auto !important; }
+.rk-preview-scrim{
+  position:fixed; inset:0; z-index:69; background:rgba(3,8,14,.8);
+  opacity:0; pointer-events:none; transition:opacity .18s ease;
+}
+.rk-preview-scrim.on{ opacity:1; pointer-events:auto; }
+.creator-stage.rk-docked{
+  position:fixed !important;
+  top:var(--rk-dock-top, 10px);
+  inset-inline-end:12px; left:auto; bottom:auto;
+  width:auto !important; flex:none !important;
+  padding:3px; border-radius:13px;
+  background:rgba(6,14,24,.94);
+  border:1px solid rgba(228,199,131,.55);
+  box-shadow:0 14px 36px rgba(0,0,0,.6);
+  z-index:70; cursor:pointer;
+  transition:transform .16s ease;
+}
+.creator-stage.rk-docked #rk-canvas{
+  max-height:none !important; height:104px; width:auto;
+  border-radius:10px; box-shadow:none;
+}
+.creator-stage.rk-docked .rk-progress{ display:none; }
+.creator-stage.rk-docked::after{
+  content:"⤢"; position:absolute; bottom:5px; inset-inline-start:5px;
+  font-size:11px; line-height:15px; padding:0 4px; border-radius:5px;
+  background:rgba(6,14,24,.82); color:#e4c783; border:1px solid rgba(228,199,131,.45);
+}
+.creator-stage.rk-docked.rk-expanded{
+  top:50% !important; left:50% !important; inset-inline-end:auto !important;
+  transform:translate(-50%,-50%);
+  padding:5px; border-radius:16px;
+  box-shadow:0 30px 90px rgba(0,0,0,.7);
+}
+.creator-stage.rk-docked.rk-expanded #rk-canvas{ height:min(62vh, 540px); }
