@@ -343,7 +343,7 @@ html.motion-paused .dust span { animation: none; opacity: 0; }
   font-weight: 800;
 }
 
-/* hero action row: share + calendar + fullscreen */
+/* hero action row: share + calendar + motion */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
