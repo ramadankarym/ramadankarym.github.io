@@ -30,7 +30,7 @@
   const LANG = (document.documentElement.lang || 'ar').toLowerCase().startsWith('en') ? 'en' : 'ar';
   const T = LANG === 'en' ? {
     locale: 'en-GB', hijriLocale: 'en-u-ca-islamic-umalqura', todayHijriLocale: 'en-u-ca-islamic',
-    numPad: '0', todayPrefix: 'Today in Egypt: ', sunsetPrefix: 'Expected sunset in Mansoura, Dakahlia: ',
+    numPad: '0', todayPrefix: 'Today in Egypt: ',
     ramadanArrived: 'Ramadan night has arrived - Ramadan Mubarak, may Allah accept our good deeds',
     closer: 'One moment closer to the month of mercy',
     shareTitle: 'Ramadan 1448 Countdown',
@@ -43,7 +43,7 @@
     musicFail: 'Could not play the music; please try again.',
   } : {
     locale: 'ar-EG', hijriLocale: 'ar-SA-u-ca-islamic-umalqura', todayHijriLocale: 'ar-EG-u-ca-islamic',
-    numPad: '٠', todayPrefix: 'اليوم في مصر: ', sunsetPrefix: 'غروب المنصورة، الدقهلية المتوقع: ',
+    numPad: '٠', todayPrefix: 'اليوم في مصر: ',
     ramadanArrived: 'حان مغرب ليلة رمضان — رمضان مبارك، تقبّل الله منّا ومنكم صالح الأعمال',
     closer: 'لحظةٌ أقرب إلى شهر الرحمة',
     shareTitle: 'العدّ التنازلي لرمضان ١٤٤٨ هـ',
@@ -55,6 +55,10 @@
     musicStopped: 'تم إيقاف الموسيقى', musicPlaying: 'تعمل الآن موسيقى رمضانية هادئة',
     musicFail: 'تعذّر تشغيل الموسيقى؛ يمكنك المحاولة مجددًا.',
   };
+  // المكان محسوب من المنطقة الزمنية لجهاز الزائر (بدون GPS) في countdown-core.js.
+  // The visitor's place comes from the device time zone (no GPS) in countdown-core.js.
+  const PLACE = window.RK.place;
+  T.sunsetPrefix = LANG === 'en' ? `Expected sunset in ${PLACE.en}: ` : `غروب ${PLACE.ar} المتوقع: `;
   const numberFormat = new Intl.NumberFormat(LANG === 'en' ? 'en-US' : 'ar-EG', { useGrouping: false });
   const hijriFormatter = new Intl.DateTimeFormat(T.hijriLocale, {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo',
@@ -66,10 +70,10 @@
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo',
   });
   const sunsetDateFormatter = new Intl.DateTimeFormat(T.locale, {
-    weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Africa/Cairo',
+    weekday: 'long', day: 'numeric', month: 'long', timeZone: PLACE.tz,
   });
   const sunsetTimeFormatter = new Intl.DateTimeFormat(T.locale, {
-    hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Africa/Cairo',
+    hour: 'numeric', minute: '2-digit', hour12: true, timeZone: PLACE.tz,
   });
   const todayFormatter = new Intl.DateTimeFormat(T.todayHijriLocale, {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo',
@@ -98,6 +102,19 @@
   nodes.hijri.textContent = hijriFormatter.format(ramadanDay);
   nodes.gregorian.textContent = `${weekdayFormatter.format(ramadanDay)}، ${gregorianFormatter.format(ramadanDay)}`;
   nodes.sunset.textContent = `${T.sunsetPrefix}${sunsetDateFormatter.format(countdownTarget)}، ${sunsetTimeFormatter.format(countdownTarget)}`;
+  // سطر أسفل الصفحة يوضح مصدر الوقت، ويبقى صادقًا حتى لو لم نعرف منطقة الزائر.
+  const dateNote = byId('date-note');
+  if (dateNote) {
+    const knownArea = `${PLACE.ar}، ${PLACE.countryAr}`;
+    const knownAreaEn = `${PLACE.en}, ${PLACE.countryEn}`;
+    dateNote.textContent = PLACE.local
+      ? (LANG === 'en'
+        ? `The date is an estimate; sunset time is calculated for your area (${knownAreaEn}) from your device time zone and can vary slightly within a country. The official announcement depends on moon sighting and your local authority.`
+        : `التاريخ تقديري، ووقت الغروب محسوب لمنطقتك (${knownArea}) من المنطقة الزمنية لجهازك وقد يختلف قليلًا داخل البلد الواحد؛ والإعلان الرسمي يعتمد رؤية الهلال والجهة المختصة في بلدك.`)
+      : (LANG === 'en'
+        ? `The date is an estimate; sunset time is calculated for ${knownAreaEn} (we could not read your area from your device time zone) and may vary by location. The official announcement depends on moon sighting and your local authority.`
+        : `التاريخ تقديري، ووقت الغروب محسوب للمنصورة، الدقهلية، مصر (لم نتعرف على منطقتك من المنطقة الزمنية لجهازك) وقد يختلف باختلاف الموقع؛ والإعلان الرسمي يعتمد رؤية الهلال والجهة المختصة في بلدك.`);
+  }
 
   function updateCountdown() {
     updateTodayDate();
