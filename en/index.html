@@ -37,7 +37,7 @@
     <link rel="apple-touch-icon" href="../apple-touch-logo.png" />
     <script>if ('serviceWorker' in navigator) { var swRef=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swRef){swRef=true;window.location.reload();}}); window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js').catch(function () {}); }); }</script>
     <script src="../countdown-core.js?v=22"></script>
-    <script src="../app.js?v=23" defer></script>
+    <script src="../app.js?v=24" defer></script>
     <script>
     (function(){var d=false;function go(){if(d)return;d=true;import('../daily-card.js?v=23');import('../tool.js?v=25');}
     function arm(){var ts=[document.getElementById('daily-card'),document.getElementById('creator')].filter(Boolean);
@@ -342,6 +342,61 @@ html[lang="en"] .creator-controls { text-align: left; }
 }
 </style>
   <link rel="stylesheet" href="../rk-layout.css?v=1" />
+
+<style>
+/* ---------- tidy button deck ---------- */
+.hero-actions,
+.ambience-controls{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+  align-items:start!important;
+  width:100%;
+  max-width:560px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.hero-actions{margin-top:10px!important;}
+.ambience-controls{margin-top:8px!important;}
+.hero-actions .share-button,
+.hero-actions .motion-button,
+.ambience-controls .ambience-button,
+.ambience-controls .motion-button{
+  width:100%;min-width:0;height:40px;min-height:40px;margin:0;padding:0 9px;font-size:12px;
+  justify-content:center;white-space:nowrap;
+}
+.hero-actions .share-button>span,
+.hero-actions .motion-button>span,
+.ambience-controls .ambience-button>span,
+.ambience-controls .motion-button>span{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.hero-actions .share-button svg,
+.hero-actions .motion-button svg,
+.ambience-controls .ambience-button svg,
+.ambience-controls .motion-button svg{flex:0 0 16px;}
+.hero-actions #share-button{grid-column:1/-1;grid-row:1;height:46px;min-height:46px;font-size:13.5px;font-weight:700;}
+.hero-actions #calendar-button{grid-column:1/2;grid-row:2;}
+.hero-actions #motion-toggle{grid-column:2/3;grid-row:2;}
+.ambience-controls .qr-cell{grid-column:1/2;grid-row:1;display:flex;flex-direction:column;gap:5px;min-width:0;}
+.ambience-controls #music-toggle{grid-column:2/3;grid-row:1;}
+.qr-cell .quran-radio{width:100%;}
+.quran-radio{position:relative;border-color:rgba(212,175,55,.5)!important;}
+.quran-radio .qr-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:0 0 16px;color:#d9b45a;}
+.quran-radio .qr-icon svg{width:15px;height:15px;}
+.quran-radio .qr-pause{display:none;}
+.quran-radio.is-playing{border-color:rgba(212,175,55,.95)!important;box-shadow:0 0 0 1px rgba(212,175,55,.22),0 0 14px rgba(212,175,55,.16) inset;}
+.quran-radio.is-playing .qr-play{display:none;}
+.quran-radio.is-playing .qr-pause{display:block;}
+.quran-radio.is-playing .qr-icon::after{content:"";position:absolute;inset-inline-end:9px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#d9b45a;animation:qrPulse 1.6s ease-in-out infinite;}
+@keyframes qrPulse{0%,100%{opacity:.25}50%{opacity:1}}
+.qr-source{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:9.5px;line-height:1.3;color:rgba(228,199,131,.62);text-decoration:none;font-weight:500;}
+.qr-source:hover{color:#f4dfa8;text-decoration:underline;}
+.qr-source svg{width:9px;height:9px;flex:0 0 9px;opacity:.85;}
+@media (max-width:360px){
+  .hero-actions .share-button,.hero-actions .motion-button,.ambience-controls .ambience-button,.ambience-controls .motion-button{font-size:11px;padding:0 6px;}
+}
+</style>
 </head>
   <body>
     <div class="page-shell">
@@ -442,20 +497,31 @@ html[lang="en"] .creator-controls { text-align: left; }
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3v3m10-3v3M4.5 9.5h15M5.8 5h12.4A1.8 1.8 0 0 1 20 6.8v11.4a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.2V6.8A1.8 1.8 0 0 1 5.8 5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 12v4m0 0 2-2m-2 2-2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>Add to calendar</span>
           </button>
-          <button class="share-button action-mini" id="fullscreen-button" type="button" aria-label="Fullscreen">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            <span>Fullscreen</span>
-          </button>
+          <button class="motion-button" id="motion-toggle" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8a8 8 0 0 1 13.7-3.7L20 6.5M20 6.5V2.8m0 3.7h-3.7M20 16a8 8 0 0 1-13.7 3.7L4 17.5M4 17.5v3.7m0-3.7h3.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="motion-label">Turn motion on</span>
+            </button>
           </div>
           <div class="ambience-controls" aria-label="Ramadan ambience settings">
             <button class="ambience-button" id="music-toggle" type="button" aria-pressed="false">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6" cy="18" rx="3" ry="2" stroke="currentColor" stroke-width="1.6"/><ellipse cx="18" cy="16" rx="3" ry="2" stroke="currentColor" stroke-width="1.6"/></svg>
               <span id="music-label">Play Ramadan music</span>
             </button>
-            <button class="motion-button" id="motion-toggle" type="button" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8a8 8 0 0 1 13.7-3.7L20 6.5M20 6.5V2.8m0 3.7h-3.7M20 16a8 8 0 0 1-13.7 3.7L4 17.5M4 17.5v3.7m0-3.7h3.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span id="motion-label">Turn motion on</span>
-            </button>
+            <div class="qr-cell">
+              <button class="ambience-button quran-radio" id="quran-radio" type="button" aria-pressed="false" aria-label="Play the live Quran Radio of Egypt">
+                <span class="qr-icon" aria-hidden="true">
+                  <svg class="qr-play" viewBox="0 0 24 24" fill="none"><path d="M8.5 5.2v13.6L19 12 8.5 5.2Z" fill="currentColor"/></svg>
+                  <svg class="qr-pause" viewBox="0 0 24 24" fill="none"><rect x="7" y="5" width="3.4" height="14" rx="1.2" fill="currentColor"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.2" fill="currentColor"/></svg>
+                </span>
+                <span id="quran-radio-label">Quran Radio · Cairo</span>
+              </button>
+              <a class="qr-source" href="https://misrquran.gov.eg/" target="_blank" rel="noopener noreferrer" aria-label="Official source: Quran Radio of Egypt (misrquran.gov.eg)">
+                <span>Official source</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+
+            
           </div>
           <p class="ambience-status" id="ambience-status" role="status" aria-live="polite"></p>
           <p class="today-date" id="today-date"></p>
@@ -636,5 +702,57 @@ var p=location.pathname.indexOf('/en')>=0?'/en/':'/';hit(p,0,'&r='+encodeURIComp
 addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 </script>
   <script src="../rk-layout.js?v=1" defer></script>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>
+(function(){
+  var PLAY='Quran Radio · Cairo', PAUSE='Stop the radio';
+  var URL='https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8';
+  function init(){
+    var btn=document.getElementById('quran-radio');
+    if(!btn) return;
+    var lbl=document.getElementById('quran-radio-label');
+    var audio=new Audio(); audio.preload='none'; audio.crossOrigin='anonymous';
+    var hls=null, state='idle';
+    function setState(s){
+      state=s;
+      btn.classList.toggle('is-playing', s==='playing');
+      btn.classList.toggle('is-loading', s==='loading');
+      btn.setAttribute('aria-pressed', s==='playing' ? 'true' : 'false');
+      if(lbl) lbl.textContent = (s==='playing'||s==='loading') ? PAUSE : PLAY;
+    }
+    function stopMusic(){
+      var mt=document.getElementById('music-toggle');
+      if(mt && mt.getAttribute('aria-pressed')==='true') mt.click();
+    }
+    function start(){
+      setState('loading'); stopMusic();
+      if(window.Hls && Hls.isSupported()){
+        if(!hls){
+          hls=new Hls({enableWorker:true});
+          hls.on(Hls.Events.ERROR,function(ev,d){ if(d && d.fatal){ setState('idle'); } });
+          hls.loadSource(URL); hls.attachMedia(audio);
+        }
+        var go=function(){ audio.play().then(function(){setState('playing');}).catch(function(){setState('idle');}); };
+        if(audio.readyState>=2) go(); else audio.addEventListener('canplay',go,{once:true});
+      } else if(audio.canPlayType('application/vnd.apple.mpegurl')){
+        audio.src=URL;
+        audio.play().then(function(){setState('playing');}).catch(function(){setState('idle');});
+      } else { setState('idle'); }
+    }
+    function stop(){
+      try{ audio.pause(); }catch(e){}
+      if(hls){ try{ hls.stopLoad(); }catch(e){} }
+      setState('idle');
+    }
+    btn.addEventListener('click',function(){ (state==='playing'||state==='loading') ? stop() : start(); });
+    document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); });
+    window.addEventListener('pagehide',stop);
+    window.addEventListener('beforeunload',stop);
+    window.__qr={start:start,stop:stop,state:function(){return state;},audio:audio};
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
 </body>
 </html>
