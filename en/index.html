@@ -39,7 +39,7 @@
     <script src="../countdown-core.js?v=22"></script>
     <script src="../app.js?v=22" defer></script>
     <script>
-    (function(){var d=false;function go(){if(d)return;d=true;import('../daily-card.js?v=23');import('../tool.js?v=23');}
+    (function(){var d=false;function go(){if(d)return;d=true;import('../daily-card.js?v=23');import('../tool.js?v=24');}
     function arm(){var ts=[document.getElementById('daily-card'),document.getElementById('creator')].filter(Boolean);
     if('IntersectionObserver' in window&&ts.length){var io=new IntersectionObserver(function(e){for(var i=0;i<e.length;i++)if(e[i].isIntersecting){io.disconnect();go();return}},{rootMargin:'900px 0px'});ts.forEach(function(t){io.observe(t)})}
     else go();
