@@ -1,6 +1,6 @@
 // Greeting-video creator: canvas + MediaRecorder, fully client-side.
 // Scene rendering lives in scenes.js and is deterministic in t.
-import { FORMATS as BASE_FORMATS, drawScene } from './scenes.js?v=21';
+import { FORMATS as BASE_FORMATS, drawScene } from './scenes.js?v=22';
 // 4:5 is the Facebook/Instagram feed size: it is not center-cropped like 9:16.
 const FORMATS = [{ id: 'portrait', width: 1080, height: 1350 }, ...BASE_FORMATS];
 
