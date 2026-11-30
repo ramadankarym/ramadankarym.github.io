@@ -1117,6 +1117,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 <script>
 (function(){
   var PLAY='إذاعة القرآن الكريم', PAUSE='إيقاف الإذاعة';
+  var TITLE='إذاعة القرآن الكريم من القاهرة', ARTIST='رمضان كريم', ALBUM='بث مباشر', ART192='./icon-logo-192.png', ART512='./icon-logo-512.png';
   var URL='https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8';
   function init(){
     var btn=document.getElementById('quran-radio');
@@ -1130,6 +1131,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       btn.classList.toggle('is-loading', s==='loading');
       btn.setAttribute('aria-pressed', s==='playing' ? 'true' : 'false');
       if(lbl) lbl.textContent = (s==='playing'||s==='loading') ? PAUSE : PLAY;
+      syncSession(s);
     }
     function stopMusic(){
       var mt=document.getElementById('music-toggle');
@@ -1156,10 +1158,29 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       setState('idle');
     }
     btn.addEventListener('click',function(){ (state==='playing'||state==='loading') ? stop() : start(); });
-    document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); });
-    window.addEventListener('pagehide',stop);
-    window.addEventListener('beforeunload',stop);
-    window.__qr={start:start,stop:stop,state:function(){return state;},audio:audio};
+    // keep playing when the page goes to the background: no stop on visibilitychange/pagehide,
+    // keep the audio element in the document, and register a media session so the OS shows
+    // lock-screen / notification controls and keeps the page alive while audio is playing.
+    try{ audio.style.display='none'; document.body.appendChild(audio); }catch(e){}
+    function mediaSession(){
+      if(!('mediaSession' in navigator)) return;
+      try{
+        if(window.MediaMetadata){
+          navigator.mediaSession.metadata = new MediaMetadata({title:TITLE, artist:ARTIST, album:ALBUM,
+            artwork:[{src:ART192,sizes:'192x192',type:'image/png'},{src:ART512,sizes:'512x512',type:'image/png'}]});
+        }
+        navigator.mediaSession.setActionHandler('play', start);
+        navigator.mediaSession.setActionHandler('pause', stop);
+        navigator.mediaSession.setActionHandler('stop', stop);
+      }catch(e){}
+    }
+    function syncSession(s){
+      if(!('mediaSession' in navigator)) return;
+      try{ navigator.mediaSession.playbackState = (s==='playing') ? 'playing' : 'paused'; }catch(e){}
+    }
+    mediaSession();
+    window.__qr={start:start,stop:stop,state:function(){return state;},audio:audio,
+      media:function(){ return ('mediaSession' in navigator) ? {title:(navigator.mediaSession.metadata||{}).title, state:navigator.mediaSession.playbackState, handlers:true} : null; }};
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
