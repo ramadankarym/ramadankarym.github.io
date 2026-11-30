@@ -41,8 +41,8 @@
     <link rel="manifest" href="./manifest.webmanifest?v=10" />
     <link rel="apple-touch-icon" href="./apple-touch-logo.png" />
     <script>if ('serviceWorker' in navigator) { var swRef=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swRef){swRef=true;window.location.reload();}}); window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); }); }</script>
-    <script src="./countdown-core.js?v=21"></script>
-    <script src="./app.js?v=21" defer></script>
+    <script src="./countdown-core.js?v=22"></script>
+    <script src="./app.js?v=22" defer></script>
     <script src="./v10.js?v=23" type="module"></script>
     <script>
     (function(){var d=false;function go(){if(d)return;d=true;import('./daily-card.js?v=23');import('./tool.js?v=22');}
@@ -1032,7 +1032,7 @@ html.motion-paused .moon-rays { animation: none; }
       <p class="made-by">جميع الحقوق محفوظة رمضان كريم</p>
       <p class="disclaimer fb-links" style="font-size:12px">تابعونا على: <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener">صفحة فيسبوك</a> &middot; <a href="https://www.facebook.com/share/g/1ECezVvJub/" target="_blank" rel="noopener">مجموعة فيسبوك</a> &middot; <a href="https://www.tiktok.com/@ramadankarym" target="_blank" rel="noopener">تيك توك</a></p>
       <p class="disclaimer music-credit">الموسيقى: «Desert City» تأليف Kevin MacLeod (incompetech.com)، مرخّصة برخصة <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
-      <p class="disclaimer">التاريخ تقديري، ووقت الغروب محسوب للمنصورة وقد يختلف باختلاف الموقع؛ والإعلان الرسمي يعتمد رؤية الهلال والجهة المختصة في بلدك.</p>
+      <p class="disclaimer" id="date-note">التاريخ تقديري، ووقت الغروب محسوب لمنطقتك (المنصورة، الدقهلية، مصر) من المنطقة الزمنية لجهازك وقد يختلف قليلًا داخل البلد الواحد؛ والإعلان الرسمي يعتمد رؤية الهلال والجهة المختصة في بلدك.</p>
     </div>
   <script>
 (function(){try{var H=location.hostname;if(H!=='ramadankarym.github.io')return;var B='https://ramadankarym.goatcounter.com/count';
