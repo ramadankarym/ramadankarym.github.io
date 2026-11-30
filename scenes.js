@@ -1062,6 +1062,8 @@ function drawBird(ctx, x, y, s, flap, color) {
 export function drawScene(ctx, template, W, H, t, text) {
     const u = W / 1080;
     const mu = Math.min(W, H) / 1080;
+    t *= 1.3; // 30% faster motion in every template
+    if (RK_NEW_SCENES[template]) { RK_NEW_SCENES[template](ctx, W, H, t, text, u, mu); return; }
     if (template === 'night') {
         // المسحراتي: old Cairo alley, the dawn caller with his drum and lantern.
         const st = stateFor('night', 11);
@@ -1833,3 +1835,1263 @@ export function drawScene(ctx, template, W, H, t, text) {
         drawTextBlock(ctx, W, H, H * 0.390, t, text, '#ffe9b8', [0.14, 0.64]);
     }
 }
+
+// 1) زينة رمضان: strings of bulbs strung across a night street, a fanous hanging between them.
+function sceneZeina(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('zeina', 311);
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#070e24');
+    sky.addColorStop(0.55, '#122347');
+    sky.addColorStop(1, '#1e3259');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+    drawStars(ctx, W, H * 0.55, t, st.stars);
+    drawCrescent(ctx, W * 0.19, H * 0.11, 68 * mu, 1 + 0.05 * Math.sin(t * 0.9));
+    const strings = [
+        { y: H * 0.14, sag: H * 0.075, n: 8, r: 6.4 * mu, ph: 0, fanous: true },
+        { y: H * 0.27, sag: H * 0.095, n: 10, r: 7.6 * mu, ph: 1.9, fanous: false },
+        { y: H * 0.40, sag: H * 0.070, n: 9, r: 5.6 * mu, ph: 3.4, fanous: false }
+    ];
+    for (const s of strings) {
+        const x0 = -W * 0.06;
+        const x1 = W * 1.06;
+        const pt = (p) => ({ x: x0 + (x1 - x0) * p, y: s.y + Math.sin(p * Math.PI) * s.sag });
+        ctx.strokeStyle = 'rgba(226, 205, 159, 0.22)';
+        ctx.lineWidth = 1.6 * mu;
+        ctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+            const q = pt(i / 40);
+            if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y);
+        }
+        ctx.stroke();
+        for (let i = 1; i < s.n; i++) {
+            const p = i / s.n;
+            const q = pt(p);
+            const wave = 0.5 + 0.5 * Math.sin(t * 2.4 - p * 7 + s.ph);
+            const gl = 0.30 + 0.70 * wave;
+            const g = ctx.createRadialGradient(q.x, q.y, 1, q.x, q.y, s.r * 6);
+            g.addColorStop(0, 'rgba(255, 214, 130, ' + (0.55 * gl).toFixed(3) + ')');
+            g.addColorStop(1, 'rgba(255, 214, 130, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(q.x, q.y, s.r * 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'rgba(255, 242, 206, ' + (0.20 + 0.75 * gl).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(q.x, q.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        if (s.fanous) {
+            const q = pt(0.80);
+            drawFanousEgy(ctx, q.x, q.y, H * 0.10, mu * 1.05, 0.05 * Math.sin(t * 0.9), 0.90 + 0.10 * Math.sin(t * 2.2), t);
+        }
+    }
+    const gy = H * 0.88;
+    // far roof band, so the silhouettes read against it and no sky leaks between houses
+    ctx.fillStyle = '#0b1426';
+    ctx.fillRect(0, gy - H * 0.24, W, H - gy + H * 0.24);
+    drawHouse(ctx, -W * 0.04, gy, W * 0.32, H * 0.17, '#04070f', 31, t);
+    drawHouse(ctx, W * 0.64, gy, W * 0.36, H * 0.19, '#04070f', 33, t);
+    drawHouse(ctx, W * 0.26, gy, W * 0.40, H * 0.12, '#060a14', 35, t);
+    ctx.fillStyle = '#03060d';
+    ctx.fillRect(0, gy, W, H - gy);
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 20), 'rgba(255, 214, 140, 0.55)');
+    drawScrim(ctx, W, H * 0.66, H * 0.34);
+    drawTextBlock(ctx, W, H, H * 0.655, t, text, '#ffe6ae', [0.42, 0.90]);
+}
+// 3) بوابة القاهرة: a Fatimid gate at night, warm light pouring out of the pointed arch.
+function sceneGate(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('gate', 433);
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#070c18');
+    bg.addColorStop(1, '#03060d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    drawStars(ctx, W, H * 0.34, t, st.stars);
+    // stone wall with two towers, seen straight on
+    const wallW = W * 0.84;
+    const wallX = (W - wallW) / 2;
+    const wallY = H * 0.24;
+    const wallH = H * 0.30;
+    const wallB = wallY + wallH;
+    const stone = '#1e2836';
+    const stoneDark = '#151d29';
+    ctx.fillStyle = stone;
+    ctx.fillRect(wallX, wallY, wallW, wallH);
+    ctx.fillStyle = stoneDark;
+    ctx.fillRect(wallX - W * 0.025, wallY - H * 0.085, wallW * 0.19, wallH + H * 0.085);
+    ctx.fillRect(wallX + wallW - wallW * 0.165, wallY - H * 0.085, wallW * 0.19, wallH + H * 0.085);
+    // crenellations
+    ctx.fillStyle = stoneDark;
+    const cw = wallW / 11;
+    for (let i = 0; i < 11; i++) ctx.fillRect(wallX + i * cw + cw * 0.18, wallY - H * 0.028, cw * 0.64, H * 0.030);
+    for (let i = 0; i < 3; i++) {
+        ctx.fillRect(wallX - W * 0.020 + i * cw * 0.62, wallY - H * 0.112, cw * 0.42, H * 0.030);
+        ctx.fillRect(wallX + wallW - wallW * 0.160 + i * cw * 0.62, wallY - H * 0.112, cw * 0.42, H * 0.030);
+    }
+    // stone courses and joints
+    ctx.strokeStyle = 'rgba(226, 205, 159, 0.09)';
+    ctx.lineWidth = 1.3 * mu;
+    for (let i = 1; i < 6; i++) {
+        const yy = wallY + (wallH / 6) * i;
+        ctx.beginPath();
+        ctx.moveTo(wallX, yy);
+        ctx.lineTo(wallX + wallW, yy);
+        ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(226, 205, 159, 0.06)';
+    for (let i = 0; i < 9; i++) {
+        const xx = wallX + (wallW / 9) * (i + 0.5);
+        ctx.beginPath();
+        ctx.moveTo(xx, wallY);
+        ctx.lineTo(xx, wallB);
+        ctx.stroke();
+    }
+    // arrow slits in the towers
+    ctx.fillStyle = '#080d15';
+    for (const tx of [wallX - W * 0.005, wallX + wallW - wallW * 0.105]) {
+        ctx.fillRect(tx, wallY - H * 0.045, 6 * mu, H * 0.05);
+    }
+    // the pointed arch opening
+    const aw = wallW * 0.27;
+    const ah = wallH * 0.78;
+    ctx.save();
+    archPath(ctx, W / 2, wallB, aw, ah);
+    const inner = ctx.createLinearGradient(0, wallB - ah, 0, wallB);
+    inner.addColorStop(0, '#1a1109');
+    inner.addColorStop(0.45, 'rgba(140, 84, 30, 0.55)');
+    inner.addColorStop(1, 'rgba(255, 178, 92, 0.80)');
+    ctx.fillStyle = inner;
+    ctx.fill();
+    ctx.clip();
+    // light shaft sweeping inside the arch
+    const sweep = ((t * 0.13) % 1.7 - 0.35) * aw;
+    const shaft = ctx.createLinearGradient(W / 2 + sweep - aw * 0.26, 0, W / 2 + sweep + aw * 0.26, 0);
+    shaft.addColorStop(0, 'rgba(255, 244, 214, 0)');
+    shaft.addColorStop(0.5, 'rgba(255, 244, 214, 0.30)');
+    shaft.addColorStop(1, 'rgba(255, 244, 214, 0)');
+    ctx.fillStyle = shaft;
+    ctx.fillRect(W / 2 - aw, wallB - ah, aw * 2, ah);
+    ctx.restore();
+    // stone rim and gold inner line around the arch
+    ctx.strokeStyle = '#2b374a';
+    ctx.lineWidth = 11 * mu;
+    archPath(ctx, W / 2, wallB, aw, ah);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(228, 199, 131, 0.72)';
+    ctx.lineWidth = 3 * mu;
+    archPath(ctx, W / 2, wallB, aw * 0.90, ah * 0.94);
+    ctx.stroke();
+    // hanging fanous in the arch
+    drawFanousEgy(ctx, W / 2, wallB - ah * 0.94, ah * 0.17, mu * 1.15, 0.05 * Math.sin(t * 0.9), 0.9 + 0.1 * Math.sin(t * 2.1), t);
+    // glow spilling onto the street
+    const spill = ctx.createRadialGradient(W / 2, wallB, 10, W / 2, wallB, W * 0.62);
+    spill.addColorStop(0, 'rgba(255, 186, 104, ' + (0.24 + 0.04 * Math.sin(t * 1.4)).toFixed(3) + ')');
+    spill.addColorStop(1, 'rgba(255, 186, 104, 0)');
+    ctx.fillStyle = spill;
+    ctx.beginPath();
+    ctx.arc(W / 2, wallB, W * 0.62, 0, Math.PI * 2);
+    ctx.fill();
+    // street
+    const streetG = ctx.createLinearGradient(0, wallB, 0, H);
+    streetG.addColorStop(0, '#0a0e17');
+    streetG.addColorStop(1, '#02040a');
+    ctx.fillStyle = streetG;
+    ctx.fillRect(0, wallB, W, H - wallB);
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 22), 'rgba(255, 214, 140, 0.55)');
+    drawScrim(ctx, W, H * 0.75, H * 0.30);
+    drawTextBlock(ctx, W, H, H * 0.735, t, text, '#ffe6ae', [0.66, 0.97]);
+}
+// 4) ليلة القدر: a meteor sky over a low mosque skyline, a shaft of light coming down.
+function sceneQadr(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('qadr', 467);
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#04081b');
+    sky.addColorStop(0.55, '#0a1436');
+    sky.addColorStop(1, '#14224a');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+    drawStars(ctx, W, H * 0.78, t, st.stars);
+    const halo = ctx.createRadialGradient(W / 2, H * 0.16, 10, W / 2, H * 0.16, H * 0.62);
+    halo.addColorStop(0, 'rgba(255, 226, 160, ' + (0.14 + 0.05 * Math.sin(t * 0.9)).toFixed(3) + ')');
+    halo.addColorStop(1, 'rgba(255, 226, 160, 0)');
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, W, H);
+    drawCrescent(ctx, W * 0.78, H * 0.13, 60 * mu, 1 + 0.06 * Math.sin(t * 0.8));
+    const rnd = mulberry32(907);
+    for (let i = 0; i < 7; i++) {
+        const period = 2.6 + rnd() * 2.4;
+        const ph = rnd() * period;
+        const sx = W * (0.05 + rnd() * 0.9);
+        const sy = H * (0.05 + rnd() * 0.36);
+        const len = (150 + rnd() * 170) * mu;
+        const ang = Math.PI * (0.14 + rnd() * 0.12);
+        const p = ((t + ph) % period) / 1.05;
+        if (p > 1) continue;
+        const x2 = sx + Math.cos(ang) * len * p;
+        const y2 = sy + Math.sin(ang) * len * p;
+        const x1 = x2 - Math.cos(ang) * len * 0.24;
+        const y1 = y2 - Math.sin(ang) * len * 0.24;
+        const g = ctx.createLinearGradient(x1, y1, x2, y2);
+        g.addColorStop(0, 'rgba(255, 240, 200, 0)');
+        g.addColorStop(1, 'rgba(255, 248, 224, ' + (0.9 * Math.sin(Math.PI * p)).toFixed(3) + ')');
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 2.6 * mu;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+    }
+    const gy = H * 0.86;
+    ctx.fillStyle = '#040814';
+    ctx.fillRect(0, gy, W, H - gy);
+    ctx.beginPath();
+    ctx.moveTo(W * 0.26, gy);
+    ctx.quadraticCurveTo(W * 0.36, gy - 78 * mu, W * 0.46, gy);
+    ctx.moveTo(W * 0.58, gy);
+    ctx.quadraticCurveTo(W * 0.66, gy - 58 * mu, W * 0.74, gy);
+    ctx.fill();
+    drawPencilMinaret(ctx, W * 0.13, gy, H * 0.22, 22 * mu, '#040814');
+    drawMamlukMinaret(ctx, W * 0.33, gy, H * 0.29, 32 * mu, '#040814');
+    // dome between the minarets
+    ctx.fillStyle = '#040814';
+    ctx.beginPath();
+    ctx.ellipse(W * 0.63, gy - 10 * mu, W * 0.15, H * 0.085, 0, Math.PI, 0);
+    ctx.fill();
+    ctx.fillRect(W * 0.63 - W * 0.15, gy - 10 * mu, W * 0.30, 10 * mu);
+    ctx.beginPath();
+    ctx.arc(W * 0.63, gy - H * 0.085 - 8 * mu, 4 * mu, 0, Math.PI * 2);
+    ctx.fill();
+    drawMamlukMinaret(ctx, W * 0.86, gy, H * 0.32, 34 * mu, '#040814');
+    const rnd2 = mulberry32(913);
+    for (let i = 0; i < 26; i++) {
+        const lx = rnd2() * W;
+        const ly = gy - rnd2() * 18 * mu;
+        const tw = 0.5 + 0.5 * Math.sin(t * (1 + rnd2() * 3) + rnd2() * 6);
+        ctx.fillStyle = 'rgba(255, 196, 100, ' + (0.5 * tw).toFixed(3) + ')';
+        ctx.fillRect(lx, ly, 3 * mu, 3 * mu);
+    }
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 18), 'rgba(255, 224, 170, 0.55)');
+    drawScrim(ctx, W, H * 0.52, H * 0.36);
+    drawTextBlock(ctx, W, H, H * 0.515, t, text, '#ffe9b8', [0.26, 0.80]);
+}
+// 5) نجمة الزخرفة: an eight-point star medallion turning over a counter-turning twin.
+function sceneNajma(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('najma', 509);
+    const bg = ctx.createRadialGradient(W / 2, H * 0.40, 10, W / 2, H * 0.46, Math.max(W, H) * 0.88);
+    bg.addColorStop(0, '#0e3327');
+    bg.addColorStop(1, '#03100c');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    const cx = W / 2;
+    const cy = H * 0.325;
+    const R = Math.min(W * 0.37, H * 0.225);
+    for (let i = 0; i < 3; i++) {
+        const pr = R * (1.16 + i * 0.20) * (1 + 0.02 * Math.sin(t * 1.2 + i));
+        ctx.strokeStyle = 'rgba(228, 199, 131, ' + (0.16 - i * 0.04).toFixed(3) + ')';
+        ctx.lineWidth = 2 * mu;
+        ctx.beginPath();
+        ctx.arc(cx, cy, pr, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+    starPath(ctx, cx, cy, R, R * 0.62, 8, t * 0.25);
+    ctx.fillStyle = 'rgba(228, 199, 131, 0.07)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(228, 199, 131, 0.85)';
+    ctx.lineWidth = 3.6 * mu;
+    ctx.stroke();
+    starPath(ctx, cx, cy, R * 0.60, R * 0.31, 8, -t * 0.40 + 0.4);
+    ctx.strokeStyle = 'rgba(150, 220, 180, 0.75)';
+    ctx.lineWidth = 2.6 * mu;
+    ctx.stroke();
+    starPath(ctx, cx, cy, R * 0.26, R * 0.12, 8, t * 0.6 + 0.2);
+    ctx.strokeStyle = 'rgba(255, 236, 190, 0.6)';
+    ctx.lineWidth = 2 * mu;
+    ctx.stroke();
+    for (let i = 0; i < 8; i++) {
+        const a = t * 0.55 + i * Math.PI / 4;
+        const rr = R * 1.16;
+        ctx.fillStyle = 'rgba(255, 236, 190, 0.9)';
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 3.4 * mu, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 18), 'rgba(255, 226, 160, 0.5)');
+    drawScrim(ctx, W, H * 0.74, H * 0.30);
+    drawTextBlock(ctx, W, H, H * 0.735, t, text, '#ffe6ae', [0.60, 0.95], null, { panel: true });
+}
+// 6) قناديل المسجد: brass lamps swinging at different heights in front of glowing niches.
+function sceneQandeel(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('qandeel', 547);
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#1b1207');
+    bg.addColorStop(0.62, '#0d0a05');
+    bg.addColorStop(1, '#060403');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    const floorY = H * 0.90;
+    for (let i = 0; i < 3; i++) {
+        const nx = W * (0.5 + (i - 1) * 0.30);
+        const nw = W * 0.21;
+        const nh = H * 0.40;
+        const g = ctx.createRadialGradient(nx, floorY - H * 0.18, 4, nx, floorY - H * 0.18, nw * 1.1);
+        g.addColorStop(0, 'rgba(255, 196, 110, ' + (0.15 + 0.05 * Math.sin(t * 1.4 + i * 1.7)).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(255, 196, 110, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(nx - nw * 1.4, floorY - H * 0.5, nw * 2.8, H * 0.5);
+        ctx.strokeStyle = 'rgba(214, 178, 94, ' + (0.20 + 0.07 * Math.sin(t * 1.1 + i)).toFixed(3) + ')';
+        ctx.lineWidth = 3 * mu;
+        archPath(ctx, nx, floorY - H * 0.05, nw, nh);
+        ctx.stroke();
+    }
+    drawLantern(ctx, W * 0.30, -10, H * 0.12, mu * 0.95, 0.05 * Math.sin(t * 0.8), 0.9 + 0.1 * Math.sin(t * 2.1));
+    drawLantern(ctx, W * 0.50, -10, H * 0.20, mu * 1.10, 0.04 * Math.sin(t * 0.7 + 1.6), 0.9 + 0.1 * Math.sin(t * 1.9 + 1));
+    drawLantern(ctx, W * 0.71, -10, H * 0.09, mu * 0.85, 0.06 * Math.sin(t * 0.9 + 3), 0.9 + 0.1 * Math.sin(t * 2.3 + 2));
+    ctx.fillStyle = 'rgba(214, 178, 94, 0.06)';
+    ctx.fillRect(0, floorY, W, H - floorY);
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 20), 'rgba(255, 214, 140, 0.5)');
+    drawScrim(ctx, W, H * 0.60, H * 0.34);
+    drawTextBlock(ctx, W, H, H * 0.595, t, text, '#ffe9b8', [0.34, 0.86], null, { panel: true });
+}
+// 7) سجادة الصلاة: a prayer rug in perspective, a band of window light crossing it.
+function sceneSajjada(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('sajjada', 587);
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#0a2018');
+    bg.addColorStop(1, '#04100b');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    // a soft lamp glow from above
+    const lamp = ctx.createRadialGradient(W * 0.5, H * 0.04, 10, W * 0.5, H * 0.04, H * 0.55);
+    lamp.addColorStop(0, 'rgba(255, 206, 130, ' + (0.16 + 0.04 * Math.sin(t * 1.1)).toFixed(3) + ')');
+    lamp.addColorStop(1, 'rgba(255, 206, 130, 0)');
+    ctx.fillStyle = lamp;
+    ctx.fillRect(0, 0, W, H);
+    const topY = H * 0.20;
+    const botY = H * 0.97;
+    const topW = W * 0.60;
+    const botW = W * 0.98;
+    const rugPath = (w1, w2, y1, y2) => {
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - w1 / 2, y1);
+        ctx.lineTo(W / 2 + w1 / 2, y1);
+        ctx.lineTo(W / 2 + w2 / 2, y2);
+        ctx.lineTo(W / 2 - w2 / 2, y2);
+        ctx.closePath();
+    };
+    rugPath(topW, botW, topY, botY);
+    const rg = ctx.createLinearGradient(0, topY, 0, botY);
+    rg.addColorStop(0, '#0e3f2e');
+    rg.addColorStop(0.5, '#0a2e22');
+    rg.addColorStop(1, '#07211a');
+    ctx.fillStyle = rg;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(228, 199, 131, 0.55)';
+    ctx.lineWidth = 3.4 * mu;
+    ctx.stroke();
+    rugPath(topW * 0.86, botW * 0.88, topY + H * 0.045, botY - H * 0.045);
+    ctx.strokeStyle = 'rgba(228, 199, 131, 0.30)';
+    ctx.lineWidth = 2 * mu;
+    ctx.stroke();
+    // mihrab medallion
+    const mx = W / 2;
+    const mBase = botY - H * 0.10;
+    const mW = botW * 0.42;
+    const mH = H * 0.34;
+    archPath(ctx, mx, mBase, mW, mH);
+    ctx.fillStyle = 'rgba(228, 199, 131, 0.07)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(236, 208, 142, 0.78)';
+    ctx.lineWidth = 4.0 * mu;
+    ctx.stroke();
+    starPath(ctx, mx, mBase - mH * 0.42, mW * 0.20, mW * 0.10, 8, Math.PI / 8 + t * 0.12);
+    ctx.strokeStyle = 'rgba(150, 220, 180, 0.55)';
+    ctx.lineWidth = 2 * mu;
+    ctx.stroke();
+    // woven border: diamonds marching round the field
+    const ins1 = { y1: topY + H * 0.045, y2: botY - H * 0.045 };
+    const leftAt = (q) => W / 2 - (topW * 0.86 + (botW * 0.88 - topW * 0.86) * q) / 2;
+    const rightAt = (q) => W / 2 + (topW * 0.86 + (botW * 0.88 - topW * 0.86) * q) / 2;
+    const yAt = (q) => ins1.y1 + (ins1.y2 - ins1.y1) * q;
+    const diamond = (x, y, r, rot) => {
+        ctx.beginPath();
+        for (let k = 0; k < 4; k++) {
+            const a = rot + k * Math.PI / 2;
+            const px = x + Math.cos(a) * r;
+            const py = y + Math.sin(a) * r * 0.85;
+            if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+    };
+    ctx.lineWidth = 3.0 * mu;
+    for (let i = 0; i < 9; i++) {
+        const q = (i + 0.5) / 9;
+        const r = (3.2 + 3.4 * q) * mu * 1.7;
+        ctx.strokeStyle = 'rgba(236, 208, 142, ' + (0.42 + 0.22 * q).toFixed(3) + ')';
+        diamond(leftAt(q) + r * 1.9, yAt(q), r, Math.PI / 4 + t * 0.05);
+        diamond(rightAt(q) - r * 1.9, yAt(q), r, Math.PI / 4 - t * 0.05);
+    }
+    for (let i = 1; i < 6; i++) {
+        const qx = i / 6;
+        const x = leftAt(0.06) + (rightAt(0.06) - leftAt(0.06)) * qx;
+        diamond(x, yAt(0.06), 5.4 * mu, Math.PI / 4);
+        const x2 = leftAt(0.94) + (rightAt(0.94) - leftAt(0.94)) * qx;
+        diamond(x2, yAt(0.94), 7.0 * mu, Math.PI / 4);
+    }
+    // side fringe
+    ctx.strokeStyle = 'rgba(236, 208, 142, 0.52)';
+    ctx.lineWidth = 2.6 * mu;
+    for (let i = 1; i < 14; i++) {
+        const q = i / 14;
+        const y = topY + (botY - topY) * q;
+        const out = (2.6 + 2.2 * q) * mu * 2;
+        for (const side of [-1, 1]) {
+            const ex = side < 0 ? leftAt(q) : rightAt(q);
+            const dir = side * (1 - q) * 1.1 + side * 0.55;
+            ctx.beginPath();
+            ctx.moveTo(ex, y);
+            ctx.lineTo(ex + dir * out, y + out * 0.35);
+            ctx.stroke();
+        }
+    }
+    // a small lamp hanging inside the mihrab
+    const lampY = mBase - mH * 0.62;
+    ctx.strokeStyle = 'rgba(228, 199, 131, 0.40)';
+    ctx.lineWidth = 1.4 * mu;
+    ctx.beginPath();
+    ctx.moveTo(mx, mBase - mH * 0.97);
+    ctx.lineTo(mx, lampY - 6 * mu);
+    ctx.stroke();
+    const lampG = ctx.createRadialGradient(mx, lampY, 1, mx, lampY, mW * 0.42);
+    lampG.addColorStop(0, 'rgba(255, 214, 140, ' + (0.34 + 0.10 * Math.sin(t * 1.8)).toFixed(3) + ')');
+    lampG.addColorStop(1, 'rgba(255, 214, 140, 0)');
+    ctx.fillStyle = lampG;
+    ctx.beginPath();
+    ctx.arc(mx, lampY, mW * 0.42, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255, 232, 180, 0.85)';
+    ctx.beginPath();
+    ctx.moveTo(mx - 5 * mu, lampY - 5 * mu);
+    ctx.lineTo(mx + 5 * mu, lampY - 5 * mu);
+    ctx.lineTo(mx + 3.4 * mu, lampY + 5 * mu);
+    ctx.lineTo(mx - 3.4 * mu, lampY + 5 * mu);
+    ctx.closePath();
+    ctx.fill();
+    // a band of light crossing the rug
+    ctx.save();
+    rugPath(topW, botW, topY, botY);
+    ctx.clip();
+    const bandX = ((t * 0.10) % 1.5 - 0.25) * W;
+    const band = ctx.createLinearGradient(bandX - W * 0.16, 0, bandX + W * 0.16, 0);
+    band.addColorStop(0, 'rgba(255, 240, 200, 0)');
+    band.addColorStop(0.5, 'rgba(255, 240, 200, 0.10)');
+    band.addColorStop(1, 'rgba(255, 240, 200, 0)');
+    ctx.fillStyle = band;
+    ctx.fillRect(bandX - W * 0.2, topY, W * 0.4, botY - topY);
+    ctx.restore();
+    // tassels on the near edge
+    ctx.strokeStyle = 'rgba(228, 199, 131, 0.45)';
+    ctx.lineWidth = 2 * mu;
+    for (let i = 0; i <= 16; i++) {
+        const x = W / 2 - botW / 2 + (botW / 16) * i;
+        ctx.beginPath();
+        ctx.moveTo(x, botY);
+        ctx.lineTo(x + (x - W / 2) * 0.01, botY + H * 0.018);
+        ctx.stroke();
+    }
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 20), 'rgba(255, 226, 160, 0.45)');
+    drawScrim(ctx, W, H * 0.56, H * 0.34);
+    drawTextBlock(ctx, W, H, H * 0.555, t, text, '#ffe9b8', [0.30, 0.82], null, { panel: true });
+}
+
+// 8) المسحراتي: the drummer walking the street before dawn, lantern glow behind him.
+function sceneMesaharaty(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('mesaharaty', 631);
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#050c1e');
+    sky.addColorStop(0.55, '#0b1a33');
+    sky.addColorStop(1, '#16294a');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+    drawStars(ctx, W, H * 0.46, t, st.stars);
+    drawCrescent(ctx, W * 0.82, H * 0.09, 52 * mu, 1 + 0.05 * Math.sin(t * 0.8));
+    const gy = H * 0.645;
+    // far band and houses
+    ctx.fillStyle = '#0a1322';
+    ctx.fillRect(0, gy - H * 0.16, W, H - gy + H * 0.16);
+    drawHouse(ctx, -W * 0.08, gy, W * 0.34, H * 0.13, '#050a14', 41, t);
+    drawHouse(ctx, W * 0.74, gy, W * 0.36, H * 0.14, '#050a14', 43, t);
+    ctx.fillStyle = '#03060d';
+    ctx.fillRect(0, gy, W, H - gy);
+    // warm pool of light on the street where he walks
+    const walk = Math.sin(t * 0.42);
+    const fx = W * (0.5 + 0.085 * walk);
+    const pool = ctx.createRadialGradient(fx, gy - H * 0.10, 6, fx, gy - H * 0.10, W * 0.62);
+    pool.addColorStop(0, 'rgba(255, 198, 112, ' + (0.26 + 0.05 * Math.sin(t * 1.6)).toFixed(3) + ')');
+    pool.addColorStop(0.55, 'rgba(255, 186, 96, 0.09)');
+    pool.addColorStop(1, 'rgba(255, 186, 96, 0)');
+    ctx.fillStyle = pool;
+    ctx.beginPath();
+    ctx.arc(fx, gy - H * 0.10, W * 0.62, 0, Math.PI * 2);
+    ctx.fill();
+    // the drummer
+    const sFig = H * 0.00245;
+    drawMesaharaty(ctx, fx, gy - 2 * mu, sFig, t, '#05080f');
+    // his lantern, swinging from the raised hand
+    const handX = fx - 40 * sFig;
+    const handY = gy - 99 * sFig;
+    drawFanousEgy(ctx, handX - 2 * mu, handY + 20 * sFig, H * 0.085, mu * 0.80, 0.12 * Math.sin(t * 2.1), 0.95 + 0.05 * Math.sin(t * 3.1), t);
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 20), 'rgba(255, 214, 140, 0.55)');
+    drawScrim(ctx, W, H * 0.80, H * 0.26);
+    drawTextBlock(ctx, W, H, H * 0.785, t, text, '#ffe6ae', [0.52, 0.96]);
+}
+// 9) الخيامية: the appliqué tent panel of the Street of the Tentmakers, colours breathing.
+function sceneKhayamiya(ctx, W, H, t, text, u, mu) {
+    drawKhayamiya(ctx, W, H, t);
+    // darken the middle band so the words sit clean
+    const sh = ctx.createLinearGradient(0, H * 0.34, 0, H * 0.86);
+    sh.addColorStop(0, 'rgba(6, 10, 8, 0)');
+    sh.addColorStop(0.45, 'rgba(6, 10, 8, 0.80)');
+    sh.addColorStop(1, 'rgba(6, 10, 8, 0)');
+    ctx.fillStyle = sh;
+    ctx.fillRect(0, H * 0.34, W, H * 0.52);
+    // gold frame inside the edge
+    ctx.strokeStyle = 'rgba(240, 226, 196, 0.55)';
+    ctx.lineWidth = 3 * mu;
+    ctx.strokeRect(W * 0.045, H * 0.045, W * 0.91, H * 0.91);
+    ctx.strokeStyle = 'rgba(201, 138, 31, 0.75)';
+    ctx.lineWidth = 6 * mu;
+    ctx.strokeRect(W * 0.075, H * 0.075, W * 0.85, H * 0.85);
+    drawTextBlock(ctx, W, H, H * 0.585, t, text, '#ffe9b8', [0.30, 0.86], null, { panel: true });
+}
+
+function wisp(ctx, x, y, h, w, t, ph, alpha) {
+    ctx.beginPath();
+    for (let i = 0; i <= 22; i++) {
+        const p = i / 22;
+        const yy = y - h * p;
+        const xx = x + Math.sin(p * 3.2 + t * 0.8 + ph) * w * (0.25 + p) + Math.sin(p * 6.4 - t * 1.2 + ph) * w * 0.14 * p;
+        if (i) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy);
+    }
+    ctx.strokeStyle = 'rgba(236, 226, 208, ' + alpha.toFixed(3) + ')';
+    ctx.lineWidth = w * 0.34;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+}
+// 7) المبخرة: a brass incense burner with smoke curling up through the dark.
+function sceneMabkhara(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('mabkhara', 719);
+    const bg = ctx.createRadialGradient(W / 2, H * 0.52, 20, W / 2, H * 0.55, Math.max(W, H) * 0.85);
+    bg.addColorStop(0, '#1d1408');
+    bg.addColorStop(0.55, '#0d0a05');
+    bg.addColorStop(1, '#050403');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    // warm glow behind the burner
+    const glow = ctx.createRadialGradient(W / 2, H * 0.60, 8, W / 2, H * 0.60, W * 0.55);
+    glow.addColorStop(0, 'rgba(255, 186, 100, ' + (0.20 + 0.04 * Math.sin(t * 1.7)).toFixed(3) + ')');
+    glow.addColorStop(1, 'rgba(255, 186, 100, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+    const baseY = H * 0.78;
+    const cx = W / 2;
+    const s = W * 0.30;
+    // smoke first, behind the burner mouth
+    for (let i = 0; i < 5; i++) {
+        const ph = i * 1.7;
+        const a = 0.10 + 0.07 * Math.sin(t * 0.9 + i);
+        wisp(ctx, cx + Math.sin(t * 0.5 + ph) * s * 0.10, baseY - s * 0.62, H * (0.26 + 0.05 * i), s * 0.13, t, ph, Math.max(0.03, a));
+    }
+    // bowl
+    const bowl = ctx.createLinearGradient(cx - s, 0, cx + s, 0);
+    bowl.addColorStop(0, '#5c3d15');
+    bowl.addColorStop(0.35, '#e6b768');
+    bowl.addColorStop(0.6, '#8a5f24');
+    bowl.addColorStop(1, '#3d2708');
+    ctx.fillStyle = bowl;
+    ctx.beginPath();
+    ctx.moveTo(cx - s * 0.55, baseY - s * 0.62);
+    ctx.quadraticCurveTo(cx - s * 0.70, baseY - s * 0.12, cx - s * 0.30, baseY - s * 0.02);
+    ctx.lineTo(cx + s * 0.30, baseY - s * 0.02);
+    ctx.quadraticCurveTo(cx + s * 0.70, baseY - s * 0.12, cx + s * 0.55, baseY - s * 0.62);
+    ctx.closePath();
+    ctx.fill();
+    // rim
+    ctx.strokeStyle = 'rgba(255, 222, 160, 0.85)';
+    ctx.lineWidth = 4 * mu;
+    ctx.beginPath();
+    ctx.ellipse(cx, baseY - s * 0.62, s * 0.55, s * 0.11, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    // lid dome with pierced holes
+    ctx.fillStyle = '#a9742c';
+    ctx.beginPath();
+    ctx.ellipse(cx, baseY - s * 0.64, s * 0.40, s * 0.26, 0, Math.PI, 0);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255, 214, 140, ' + (0.55 + 0.2 * Math.sin(t * 2.2)).toFixed(3) + ')';
+    for (let i = -2; i <= 2; i++) {
+        ctx.beginPath();
+        ctx.arc(cx + i * s * 0.13, baseY - s * 0.70, 2.2 * mu, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    // finial
+    ctx.fillStyle = '#e6b768';
+    ctx.beginPath();
+    ctx.arc(cx, baseY - s * 0.93, s * 0.06, 0, Math.PI * 2);
+    ctx.fill();
+    // stem and foot
+    ctx.fillStyle = '#7d5520';
+    ctx.fillRect(cx - s * 0.10, baseY - s * 0.02, s * 0.20, s * 0.16);
+    ctx.beginPath();
+    ctx.ellipse(cx, baseY + s * 0.16, s * 0.34, s * 0.07, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // embers in the bowl
+    ctx.fillStyle = 'rgba(255, 150, 60, ' + (0.5 + 0.3 * Math.sin(t * 3.1)).toFixed(3) + ')';
+    ctx.beginPath();
+    ctx.ellipse(cx, baseY - s * 0.60, s * 0.34, s * 0.06, 0, 0, Math.PI * 2);
+    ctx.fill();
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 16), 'rgba(255, 214, 150, 0.5)');
+    drawScrim(ctx, W, H * 0.90, H * 0.24);
+    drawTextBlock(ctx, W, H, H * 0.855, t, text, '#ffe9b8', [0.70, 0.98], null, { panel: true });
+}
+// 8) الأهرامات: the pyramids at dusk, a camel and palms on the sand.
+function scenePyramids(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('pyramids', 727);
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#0a1230');
+    sky.addColorStop(0.40, '#20264f');
+    sky.addColorStop(0.66, '#7a4a48');
+    sky.addColorStop(0.82, '#c8803f');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+    drawStars(ctx, W, H * 0.42, t, st.stars);
+    drawCrescent(ctx, W * 0.20, H * 0.13, 46 * mu, 1 + 0.05 * Math.sin(t * 0.8));
+    // sun glow on the horizon
+    const sun = ctx.createRadialGradient(W * 0.70, H * 0.80, 6, W * 0.70, H * 0.80, W * 0.55);
+    sun.addColorStop(0, 'rgba(255, 190, 110, ' + (0.35 + 0.05 * Math.sin(t * 0.9)).toFixed(3) + ')');
+    sun.addColorStop(1, 'rgba(255, 190, 110, 0)');
+    ctx.fillStyle = sun;
+    ctx.fillRect(0, H * 0.45, W, H * 0.45);
+    const baseY = H * 0.845;
+    // sand
+    const sand = ctx.createLinearGradient(0, baseY - H * 0.06, 0, H);
+    sand.addColorStop(0, '#8a5a30');
+    sand.addColorStop(1, '#3a2414');
+    ctx.fillStyle = sand;
+    ctx.fillRect(0, baseY - H * 0.06, W, H - baseY + H * 0.06);
+    const pyr = (x, by, w, h, lit, dark) => {
+        ctx.fillStyle = lit;
+        ctx.beginPath();
+        ctx.moveTo(x, by - h);
+        ctx.lineTo(x - w * 0.5, by);
+        ctx.lineTo(x, by);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = dark;
+        ctx.beginPath();
+        ctx.moveTo(x, by - h);
+        ctx.lineTo(x + w * 0.5, by);
+        ctx.lineTo(x, by);
+        ctx.closePath();
+        ctx.fill();
+    };
+    pyr(W * 0.28, baseY, W * 0.40, H * 0.215, '#b07a46', '#2a1c33');
+    pyr(W * 0.58, baseY, W * 0.31, H * 0.165, '#c08a52', '#31213c');
+    pyr(W * 0.78, baseY, W * 0.21, H * 0.110, '#a97440', '#2a1c33');
+    // palms and a camel on the sand
+    const palm = (x, by, h, s) => {
+        ctx.strokeStyle = '#150e14';
+        ctx.lineWidth = 4 * s;
+        ctx.beginPath();
+        ctx.moveTo(x, by);
+        ctx.quadraticCurveTo(x + 3 * s, by - h * 0.6, x, by - h);
+        ctx.stroke();
+        ctx.strokeStyle = '#1b1220';
+        for (let i = 0; i < 6; i++) {
+            const a = -Math.PI * 0.9 + i * 0.42;
+            ctx.lineWidth = 3 * s;
+            ctx.beginPath();
+            ctx.moveTo(x, by - h);
+            ctx.quadraticCurveTo(x + Math.cos(a) * 22 * s, by - h + Math.sin(a) * 22 * s, x + Math.cos(a) * 40 * s, by - h + Math.sin(a) * 40 * s + 8 * s);
+            ctx.stroke();
+        }
+    };
+    palm(W * 0.09, baseY + H * 0.02, H * 0.20, mu * 1.5);
+    palm(W * 0.93, baseY + H * 0.03, H * 0.16, mu * 1.3);
+    // camel silhouette
+    ctx.fillStyle = '#150e14';
+    const cxx = W * 0.50 + Math.sin(t * 0.25) * W * 0.06;
+    const cyy = baseY + H * 0.045;
+    const cs = mu * 1.6;
+    ctx.beginPath();
+    ctx.ellipse(cxx, cyy - 26 * cs, 30 * cs, 14 * cs, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(cxx, cyy - 38 * cs, 12 * cs, 10 * cs, 0, Math.PI, 0);
+    ctx.fill();
+    ctx.lineWidth = 4 * cs;
+    ctx.strokeStyle = '#150e14';
+    ctx.beginPath();
+    ctx.moveTo(cxx + 26 * cs, cyy - 30 * cs);
+    ctx.lineTo(cxx + 40 * cs, cyy - 44 * cs);
+    ctx.lineTo(cxx + 46 * cs, cyy - 40 * cs);
+    ctx.stroke();
+    for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cxx + (i < 2 ? -18 : 14) * cs, cyy - 18 * cs);
+        ctx.lineTo(cxx + (i < 2 ? -20 : 12) * cs + (i % 2 ? 4 : -4) * cs, cyy);
+        ctx.stroke();
+    }
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 14), 'rgba(255, 226, 170, 0.45)');
+    drawScrim(ctx, W, H * 0.50, H * 0.28);
+    drawTextBlock(ctx, W, H, H * 0.44, t, text, '#ffe9b8', [0.22, 0.78], null, { panel: true });
+}
+// 9) الجامع نهارًا: white stone, a gold dome and two minarets under a bright sky.
+function sceneDayMosque(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('daymosque', 733);
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#9fc9e6');
+    sky.addColorStop(0.45, '#cfe4ef');
+    sky.addColorStop(0.72, '#f2e7cf');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+    // sun
+    const sun = ctx.createRadialGradient(W * 0.78, H * 0.16, 8, W * 0.78, H * 0.16, W * 0.55);
+    sun.addColorStop(0, 'rgba(255, 248, 220, ' + (0.75 + 0.05 * Math.sin(t * 0.7)).toFixed(3) + ')');
+    sun.addColorStop(1, 'rgba(255, 248, 220, 0)');
+    ctx.fillStyle = sun;
+    ctx.fillRect(0, 0, W, H);
+    // drifting clouds
+    for (let i = 0; i < 4; i++) {
+        const cxx = ((t * (7 + i * 3) + i * 220) % (W + 320)) - 160;
+        const cyy = H * (0.10 + i * 0.06);
+        const cs = W * (0.13 + 0.04 * i);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        for (let k = 0; k < 3; k++) {
+            ctx.beginPath();
+            ctx.ellipse(cxx + k * cs * 0.45, cyy + Math.sin(k + i) * cs * 0.08, cs * (0.5 - k * 0.09), cs * 0.24, 0, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+    // distant city
+    ctx.fillStyle = 'rgba(150, 170, 180, 0.55)';
+    for (let i = 0; i < 9; i++) {
+        const bw = W * (0.06 + 0.04 * ((i * 7) % 3));
+        const bh = H * (0.04 + 0.03 * ((i * 5) % 4));
+        ctx.fillRect(W * (i / 9), H * 0.60 - bh, bw, bh + H * 0.02);
+    }
+    const baseY = H * 0.74;
+    // mosque body
+    const cx = W / 2;
+    const bodyW = W * 0.62;
+    ctx.fillStyle = '#f4ecdd';
+    ctx.fillRect(cx - bodyW / 2, baseY - H * 0.16, bodyW, H * 0.16);
+    ctx.fillStyle = 'rgba(180, 170, 150, 0.30)';
+    ctx.fillRect(cx - bodyW / 2, baseY - H * 0.16, bodyW, H * 0.012);
+    // arcade of arches on the body
+    for (let i = 0; i < 5; i++) {
+        const ax = cx - bodyW / 2 + bodyW * (0.09 + i * 0.205);
+        ctx.fillStyle = 'rgba(120, 128, 120, 0.35)';
+        archPath(ctx, ax, baseY - H * 0.015, bodyW * 0.12, H * 0.10);
+        ctx.fill();
+    }
+    // dome
+    const dr = W * 0.20;
+    const domeY = baseY - H * 0.16;
+    const dg = ctx.createLinearGradient(cx - dr, domeY - dr, cx + dr, domeY);
+    dg.addColorStop(0, '#ffe6a8');
+    dg.addColorStop(0.5, '#e2b969');
+    dg.addColorStop(1, '#a67c35');
+    ctx.fillStyle = dg;
+    ctx.beginPath();
+    ctx.ellipse(cx, domeY, dr, dr * 0.95, 0, Math.PI, 0);
+    ctx.fill();
+    // drum
+    ctx.fillStyle = '#efe4d0';
+    ctx.fillRect(cx - dr * 0.92, domeY, dr * 1.84, H * 0.022);
+    // finial
+    ctx.strokeStyle = 'rgba(180, 140, 60, 0.95)';
+    ctx.lineWidth = 4 * mu;
+    ctx.beginPath();
+    ctx.moveTo(cx, domeY - dr * 0.95);
+    ctx.lineTo(cx, domeY - dr * 1.20);
+    ctx.stroke();
+    drawCrescent(ctx, cx + dr * 0.06, domeY - dr * 1.26, dr * 0.12, 0.9);
+    // two minarets
+    for (const side of [-1, 1]) {
+        const mx = cx + side * W * 0.33;
+        ctx.fillStyle = '#f6efe1';
+        ctx.fillRect(mx - W * 0.022, baseY - H * 0.44, W * 0.044, H * 0.44);
+        ctx.fillStyle = 'rgba(170, 160, 140, 0.35)';
+        ctx.fillRect(mx + W * 0.008, baseY - H * 0.44, W * 0.014, H * 0.44);
+        // balcony
+        ctx.fillStyle = '#efe4d0';
+        ctx.fillRect(mx - W * 0.034, baseY - H * 0.32, W * 0.068, H * 0.016);
+        // cap
+        ctx.fillStyle = '#dfb869';
+        ctx.beginPath();
+        ctx.moveTo(mx - W * 0.026, baseY - H * 0.44);
+        ctx.lineTo(mx, baseY - H * 0.50);
+        ctx.lineTo(mx + W * 0.026, baseY - H * 0.44);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(180, 140, 60, 0.95)';
+        ctx.lineWidth = 3 * mu;
+        ctx.beginPath();
+        ctx.moveTo(mx, baseY - H * 0.50);
+        ctx.lineTo(mx, baseY - H * 0.525);
+        ctx.stroke();
+    }
+    // courtyard
+    const fl = ctx.createLinearGradient(0, baseY, 0, H);
+    fl.addColorStop(0, '#e8ddc6');
+    fl.addColorStop(1, '#b7a889');
+    ctx.fillStyle = fl;
+    ctx.fillRect(0, baseY, W, H - baseY);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+    ctx.lineWidth = 1.6 * mu;
+    for (let i = 1; i < 6; i++) {
+        ctx.beginPath();
+        ctx.moveTo(0, baseY + (H - baseY) * (i / 6));
+        ctx.lineTo(W, baseY + (H - baseY) * (i / 6));
+        ctx.stroke();
+    }
+    // birds
+    for (let i = 0; i < 5; i++) {
+        const bx = ((t * (30 + i * 9) + i * 190) % (W + 140)) - 70;
+        drawBird(ctx, bx, H * (0.20 + 0.04 * Math.sin(t * 0.5 + i)), mu * 1.6, Math.sin(t * 6 + i * 2), 'rgba(90, 105, 115, 0.55)');
+    }
+    drawScrim(ctx, W, H * 0.92, H * 0.22);
+    drawTextBlock(ctx, W, H, H * 0.875, t, text, '#ffe9b8', [0.72, 1.0], null, { panel: true });
+}
+// 10) نوافذ رمضان: a dark facade, three mashrabiya windows each with its own lantern.
+function sceneWindows(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('windows', 739);
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#0a1018');
+    bg.addColorStop(1, '#060a10');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    // stone facade
+    ctx.fillStyle = '#1a222c';
+    ctx.fillRect(0, 0, W, H * 0.80);
+    ctx.strokeStyle = 'rgba(226, 205, 159, 0.06)';
+    ctx.lineWidth = 1.4 * mu;
+    for (let i = 1; i < 10; i++) {
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.80 * (i / 10));
+        ctx.lineTo(W, H * 0.80 * (i / 10));
+        ctx.stroke();
+    }
+    const cols = [0.24, 0.50, 0.76];
+    for (let i = 0; i < cols.length; i++) {
+        const wx = W * cols[i];
+        const wy = H * (0.34 + (i === 1 ? 0.02 : 0));
+        const ww = W * 0.20;
+        const wh = H * 0.24;
+        // stone frame
+        ctx.fillStyle = '#26313d';
+        archPath(ctx, wx, wy + wh, ww * 1.24, wh * 1.12);
+        ctx.fill();
+        // warm backlight inside
+        const g = ctx.createRadialGradient(wx, wy + wh * 0.6, 4, wx, wy + wh * 0.6, ww * 0.9);
+        g.addColorStop(0, 'rgba(255, 196, 110, ' + (0.55 + 0.08 * Math.sin(t * 1.6 + i)).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(255, 196, 110, 0.06)');
+        ctx.save();
+        archPath(ctx, wx, wy + wh, ww, wh);
+        ctx.fillStyle = g;
+        ctx.fill();
+        ctx.clip();
+        // lattice
+        ctx.strokeStyle = 'rgba(20, 14, 8, 0.55)';
+        ctx.lineWidth = 2.2 * mu;
+        for (let k = -6; k <= 6; k++) {
+            ctx.beginPath();
+            ctx.moveTo(wx - ww + k * ww * 0.22, wy + wh);
+            ctx.lineTo(wx - ww + k * ww * 0.22 + wh * 0.5, wy - wh * 0.2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(wx + ww + k * ww * 0.22, wy + wh);
+            ctx.lineTo(wx + ww + k * ww * 0.22 - wh * 0.5, wy - wh * 0.2);
+            ctx.stroke();
+        }
+        ctx.restore();
+        ctx.strokeStyle = 'rgba(228, 199, 131, 0.55)';
+        ctx.lineWidth = 3 * mu;
+        archPath(ctx, wx, wy + wh, ww, wh);
+        ctx.stroke();
+        // lantern beside each window
+        drawFanousEgy(ctx, wx + (i === 1 ? -1 : 1) * ww * 0.86, wy + wh * 0.10, H * 0.085, mu * 0.78, 0.08 * Math.sin(t * 0.9 + i), 0.9 + 0.1 * Math.sin(t * 2.1 + i), t);
+    }
+    // street below
+    const stg = ctx.createLinearGradient(0, H * 0.80, 0, H);
+    stg.addColorStop(0, '#0b1118');
+    stg.addColorStop(1, '#04070b');
+    ctx.fillStyle = stg;
+    ctx.fillRect(0, H * 0.80, W, H * 0.20);
+    const pool = ctx.createRadialGradient(W / 2, H * 0.80, 6, W / 2, H * 0.80, W * 0.6);
+    pool.addColorStop(0, 'rgba(255, 186, 100, ' + (0.16 + 0.03 * Math.sin(t * 1.4)).toFixed(3) + ')');
+    pool.addColorStop(1, 'rgba(255, 186, 100, 0)');
+    ctx.fillStyle = pool;
+    ctx.fillRect(0, H * 0.72, W, H * 0.28);
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 18), 'rgba(255, 214, 140, 0.45)');
+    drawScrim(ctx, W, H * 0.94, H * 0.20);
+    drawTextBlock(ctx, W, H, H * 0.895, t, text, '#ffe9b8', [0.74, 1.0], null, { panel: true });
+}
+// 11) الباب القديم: a Cairo house door, brass knocker, lantern above, light from the side.
+function sceneDoor(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('door', 743);
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#0b1116');
+    bg.addColorStop(1, '#050809');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    // stone wall
+    const wall = ctx.createLinearGradient(0, 0, W, H);
+    wall.addColorStop(0, '#1b232b');
+    wall.addColorStop(1, '#10161c');
+    ctx.fillStyle = wall;
+    ctx.fillRect(0, H * 0.06, W, H * 0.94);
+    ctx.strokeStyle = 'rgba(226, 205, 159, 0.07)';
+    ctx.lineWidth = 1.4 * mu;
+    for (let i = 1; i < 9; i++) {
+        const y = H * 0.06 + (H * 0.94 / 9) * i;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+    }
+    // door frame
+    const dw = W * 0.46;
+    const dh = H * 0.50;
+    const dBase = H * 0.92;
+    const dx = W / 2;
+    ctx.fillStyle = '#2a3339';
+    archPath(ctx, dx, dBase, dw * 1.16, dh * 1.10);
+    ctx.fill();
+    // the door itself
+    ctx.fillStyle = '#3d2a16';
+    archPath(ctx, dx, dBase, dw, dh);
+    ctx.fill();
+    // panels
+    ctx.strokeStyle = 'rgba(228, 199, 131, 0.35)';
+    ctx.lineWidth = 2.6 * mu;
+    for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 2; c++) {
+            const pw = dw * 0.34;
+            const ph = dh * 0.18;
+            const px = dx - dw * 0.38 + c * dw * 0.42;
+            const py = dBase - dh * 0.82 + r * dh * 0.24;
+            ctx.strokeRect(px, py, pw, ph);
+        }
+    }
+    // centre studs
+    ctx.fillStyle = 'rgba(228, 199, 131, 0.55)';
+    for (let i = 0; i < 7; i++) {
+        ctx.beginPath();
+        ctx.arc(dx, dBase - dh * 0.16 - i * dh * 0.11, 3.2 * mu, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    // brass knocker
+    ctx.strokeStyle = 'rgba(240, 198, 120, 0.9)';
+    ctx.lineWidth = 4 * mu;
+    ctx.beginPath();
+    ctx.arc(dx + dw * 0.30, dBase - dh * 0.44, dw * 0.10, Math.PI * 0.15, Math.PI * 1.1);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(240, 198, 120, 0.85)';
+    ctx.beginPath();
+    ctx.arc(dx + dw * 0.30, dBase - dh * 0.52, 4.5 * mu, 0, Math.PI * 2);
+    ctx.fill();
+    // lantern above the door
+    drawFanousEgy(ctx, dx - dw * 0.62, H * 0.20, H * 0.10, mu * 0.95, 0.06 * Math.sin(t * 0.9), 0.9 + 0.1 * Math.sin(t * 2.2), t);
+    const lg = ctx.createRadialGradient(dx - dw * 0.62, H * 0.32, 6, dx - dw * 0.62, H * 0.32, W * 0.45);
+    lg.addColorStop(0, 'rgba(255, 196, 110, ' + (0.22 + 0.04 * Math.sin(t * 1.5)).toFixed(3) + ')');
+    lg.addColorStop(1, 'rgba(255, 196, 110, 0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, W, H);
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 18), 'rgba(255, 214, 140, 0.45)');
+    drawScrim(ctx, W, H * 0.95, H * 0.18);
+    drawTextBlock(ctx, W, H, H * 0.905, t, text, '#ffe9b8', [0.74, 1.0], null, { panel: true });
+}
+// 12) قبة ومئذنة: a dome and finial close up against the night.
+function sceneDome(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('dome', 751);
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#060b1c');
+    sky.addColorStop(0.6, '#0d1830');
+    sky.addColorStop(1, '#16243f');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+    drawStars(ctx, W, H * 0.7, t, st.stars);
+    drawCrescent(ctx, W * 0.79, H * 0.12, 54 * mu, 1 + 0.05 * Math.sin(t * 0.7));
+    const cx = W * 0.46;
+    const domeBase = H * 0.60;
+    const dr = W * 0.34;
+    // dome
+    const dg = ctx.createLinearGradient(cx - dr, domeBase - dr, cx + dr, domeBase);
+    dg.addColorStop(0, '#24405a');
+    dg.addColorStop(0.55, '#152a3d');
+    dg.addColorStop(1, '#0b1723');
+    ctx.fillStyle = dg;
+    ctx.beginPath();
+    ctx.ellipse(cx, domeBase, dr, dr * 0.92, 0, Math.PI, 0);
+    ctx.fill();
+    // drum
+    ctx.fillStyle = '#122232';
+    ctx.fillRect(cx - dr, domeBase, dr * 2, H * 0.06);
+    // ribs
+    ctx.strokeStyle = 'rgba(226, 205, 159, 0.14)';
+    ctx.lineWidth = 2 * mu;
+    for (let i = 1; i < 5; i++) {
+        const a = Math.PI + (i / 5) * Math.PI;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * dr, domeBase);
+        ctx.quadraticCurveTo(cx + Math.cos(a) * dr * 0.55, domeBase - dr * 0.85, cx, domeBase - dr * 0.92);
+        ctx.stroke();
+    }
+    // finial and crescent
+    ctx.strokeStyle = 'rgba(240, 198, 120, 0.9)';
+    ctx.lineWidth = 4 * mu;
+    ctx.beginPath();
+    ctx.moveTo(cx, domeBase - dr * 0.92);
+    ctx.lineTo(cx, domeBase - dr * 1.14);
+    ctx.stroke();
+    drawCrescent(ctx, cx + dr * 0.05, domeBase - dr * 1.20, dr * 0.14, 0.8 + 0.2 * Math.sin(t * 1.4));
+    // arcade below
+    ctx.fillStyle = '#0a1420';
+    ctx.fillRect(0, domeBase + H * 0.06, W, H - domeBase - H * 0.06);
+    for (let i = 0; i < 4; i++) {
+        ctx.strokeStyle = 'rgba(226, 205, 159, ' + (0.22 + 0.05 * Math.sin(t + i)).toFixed(3) + ')';
+        ctx.lineWidth = 2.4 * mu;
+        archPath(ctx, W * (0.14 + i * 0.24), H * 0.86, W * 0.15, H * 0.16);
+        ctx.stroke();
+    }
+    // birds circling the dome
+    for (let i = 0; i < 4; i++) {
+        const a = t * 0.35 + i * 1.7;
+        drawBird(ctx, cx + Math.cos(a) * dr * 1.25, domeBase - dr * 0.75 + Math.sin(a) * dr * 0.30, mu * 1.3, Math.sin(t * 5 + i), 'rgba(226, 214, 196, 0.5)');
+    }
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 16), 'rgba(255, 226, 170, 0.45)');
+    drawScrim(ctx, W, H * 0.93, H * 0.20);
+    drawTextBlock(ctx, W, H, H * 0.885, t, text, '#ffe9b8', [0.72, 1.0], null, { panel: true });
+}
+// 13) التنورة: a whirling skirt, cloth panels blurred into a turning cone.
+function sceneTanoura(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('tanoura', 401);
+    const bg = ctx.createRadialGradient(W / 2, H * 0.36, 10, W / 2, H * 0.46, Math.max(W, H) * 0.92);
+    bg.addColorStop(0, '#123a2c');
+    bg.addColorStop(0.55, '#07241a');
+    bg.addColorStop(1, '#02100b');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    const cx = W / 2;
+    const waistY = H * 0.30;
+    const hemY = H * 0.63;
+    const rTop = W * 0.055;
+    const rBot = Math.min(W * 0.40, H * 0.28);
+    const hemRy = rBot * 0.20;
+    // rays
+    ctx.save();
+    ctx.translate(cx, H * 0.34);
+    for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * Math.PI * 2 + t * 0.18;
+        ctx.fillStyle = 'rgba(255, 214, 130, ' + (0.012 + 0.018 * (0.5 + 0.5 * Math.sin(t * 1.4 + i))).toFixed(4) + ')';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, Math.max(W, H) * 0.9, a, a + 0.11);
+        ctx.closePath();
+        ctx.fill();
+    }
+    ctx.restore();
+    // dark inner cone
+    ctx.beginPath();
+    ctx.moveTo(cx - rTop, waistY);
+    ctx.lineTo(cx - rBot, hemY);
+    ctx.ellipse(cx, hemY, rBot, hemRy, 0, Math.PI, 0, true);
+    ctx.lineTo(cx + rTop, waistY);
+    ctx.closePath();
+    const inner = ctx.createLinearGradient(0, waistY, 0, hemY);
+    inner.addColorStop(0, '#08201a');
+    inner.addColorStop(1, '#03120d');
+    ctx.fillStyle = inner;
+    ctx.fill();
+    // blurred cloth panels
+    const panels = 72;
+    for (let i = 0; i < panels; i++) {
+        const a = (i / panels) * Math.PI * 2 + t * 1.6;
+        const a2 = a + (Math.PI * 2 / panels) * 1.5;
+        const gold = i % 6 < 3;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * rTop, waistY + Math.sin(a) * rTop * 0.30);
+        ctx.lineTo(cx + Math.cos(a2) * rTop, waistY + Math.sin(a2) * rTop * 0.30);
+        ctx.lineTo(cx + Math.cos(a2) * rBot, hemY + Math.sin(a2) * hemRy);
+        ctx.lineTo(cx + Math.cos(a) * rBot, hemY + Math.sin(a) * hemRy);
+        ctx.closePath();
+        ctx.fillStyle = gold ? 'rgba(236, 202, 132, 0.055)' : 'rgba(120, 214, 172, 0.045)';
+        ctx.fill();
+    }
+    // turning bands, wavy so they read as cloth rather than rings
+    for (let i = 1; i <= 6; i++) {
+        const f = i / 7;
+        const yy = waistY + (hemY - waistY) * f;
+        const rx = rTop + (rBot - rTop) * f;
+        const ry = rx * 0.20;
+        ctx.strokeStyle = i % 2 ? 'rgba(236, 202, 132, ' + (0.20 + 0.28 * f).toFixed(3) + ')' : 'rgba(130, 220, 178, ' + (0.14 + 0.22 * f).toFixed(3) + ')';
+        ctx.lineWidth = (3 + 6 * f) * mu;
+        ctx.beginPath();
+        for (let k = 0; k <= 48; k++) {
+            const a2 = (k / 48) * Math.PI * 2;
+            const wob = Math.sin(a2 * 5 + t * 3.0 + i) * (2.0 + 4.0 * f) * mu;
+            const px = cx + Math.cos(a2) * rx;
+            const py = yy + Math.sin(a2) * ry + wob;
+            if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+        }
+        ctx.stroke();
+    }
+    // dancer: dark torso and raised arms above the skirt
+    ctx.fillStyle = '#04120d';
+    ctx.beginPath();
+    ctx.moveTo(cx - rTop * 1.5, waistY + rTop * 0.2);
+    ctx.quadraticCurveTo(cx - rTop * 1.2, waistY - H * 0.075, cx, waistY - H * 0.080);
+    ctx.quadraticCurveTo(cx + rTop * 1.2, waistY - H * 0.075, cx + rTop * 1.5, waistY + rTop * 0.2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx, waistY - H * 0.095, rTop * 0.85, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#04120d';
+    ctx.lineWidth = rTop * 0.75;
+    ctx.lineCap = 'round';
+    for (const dir of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(cx + dir * rTop * 1.1, waistY - H * 0.055);
+        ctx.quadraticCurveTo(cx + dir * rTop * 2.6, waistY - H * 0.085, cx + dir * rTop * 3.2, waistY - H * 0.115);
+        ctx.stroke();
+    }
+    // hem glow
+    ctx.strokeStyle = 'rgba(255, 226, 168, 0.55)';
+    ctx.lineWidth = 5 * mu;
+    ctx.beginPath();
+    ctx.ellipse(cx, hemY, rBot, hemRy, 0, 0, Math.PI);
+    ctx.stroke();
+    const core = ctx.createRadialGradient(cx, hemY - (hemY - waistY) * 0.4, 4, cx, hemY - (hemY - waistY) * 0.4, rBot * 0.9);
+    core.addColorStop(0, 'rgba(255, 226, 168, ' + (0.18 + 0.06 * Math.sin(t * 2.6)).toFixed(3) + ')');
+    core.addColorStop(1, 'rgba(255, 214, 130, 0)');
+    ctx.fillStyle = core;
+    ctx.beginPath();
+    ctx.arc(cx, hemY - (hemY - waistY) * 0.4, rBot * 0.9, 0, Math.PI * 2);
+    ctx.fill();
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 24), 'rgba(255, 226, 160, 0.7)');
+    drawScrim(ctx, W, H * 0.90, H * 0.22);
+    drawTextBlock(ctx, W, H, H * 0.855, t, text, '#ffe9b8', [0.70, 0.98], null, { panel: true });
+}
+// 14) الفوانيس المعلقة: looking up into a ceiling of lanterns on wires.
+function sceneCanopy(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('canopy', 757);
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#050a16');
+    sky.addColorStop(1, '#0d1a2e');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+    drawStars(ctx, W, H * 0.5, t, st.stars);
+    // wires
+    ctx.strokeStyle = 'rgba(226, 205, 159, 0.20)';
+    ctx.lineWidth = 1.6 * mu;
+    for (let i = 0; i < 5; i++) {
+        const y0 = H * (0.04 + i * 0.07);
+        ctx.beginPath();
+        ctx.moveTo(-W * 0.05, y0);
+        ctx.quadraticCurveTo(W * 0.5, y0 + H * 0.06, W * 1.05, y0 - H * 0.02);
+        ctx.stroke();
+    }
+    // lanterns at three depths, far ones small and dim
+    const rows = [
+        { y: H * 0.13, n: 5, s: 0.62, dim: 0.55, ph: 0.0 },
+        { y: H * 0.30, n: 4, s: 1.00, dim: 0.85, ph: 1.3 },
+        { y: H * 0.50, n: 3, s: 1.55, dim: 1.00, ph: 2.6 }
+    ];
+    for (const r of rows) {
+        for (let i = 0; i < r.n; i++) {
+            const x = W * ((i + 0.5) / r.n) + Math.sin(t * 0.4 + i + r.ph) * 8 * mu;
+            const sway = 0.10 * Math.sin(t * 0.9 + i * 1.3 + r.ph);
+            drawFanousEgy(ctx, x, r.y, H * 0.13 * r.s, mu * 0.95 * r.s, sway, (0.85 + 0.15 * Math.sin(t * 2 + i)) * r.dim, t);
+        }
+    }
+    // warm haze
+    const haze = ctx.createRadialGradient(W / 2, H * 0.42, 10, W / 2, H * 0.45, Math.max(W, H) * 0.7);
+    haze.addColorStop(0, 'rgba(255, 196, 110, ' + (0.10 + 0.03 * Math.sin(t * 1.2)).toFixed(3) + ')');
+    haze.addColorStop(1, 'rgba(255, 196, 110, 0)');
+    ctx.fillStyle = haze;
+    ctx.fillRect(0, 0, W, H);
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 22), 'rgba(255, 214, 140, 0.55)');
+    drawScrim(ctx, W, H * 0.90, H * 0.24);
+    drawTextBlock(ctx, W, H, H * 0.855, t, text, '#ffe9b8', [0.70, 0.98], null, { panel: true });
+}
+// 15) ميدالية رمضان: a gold medallion of Ramadan symbols, its outer ring turning.
+function sceneMedallion(ctx, W, H, t, text, u, mu) {
+    const st = stateFor('medallion', 761);
+    const bg = ctx.createRadialGradient(W / 2, H * 0.40, 20, W / 2, H * 0.46, Math.max(W, H) * 0.9);
+    bg.addColorStop(0, '#0e3327');
+    bg.addColorStop(1, '#03100c');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    const cx = W / 2;
+    const cy = H * 0.38;
+    const R = Math.min(W * 0.38, H * 0.23);
+    // outer turning ring of small medallions
+    for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2 + t * 0.22;
+        const x = cx + Math.cos(a) * R * 1.28;
+        const y = cy + Math.sin(a) * R * 1.28;
+        ctx.strokeStyle = 'rgba(228, 199, 131, ' + (0.30 + 0.18 * Math.sin(t * 1.4 + i)).toFixed(3) + ')';
+        ctx.lineWidth = 2.2 * mu;
+        starPath(ctx, x, y, R * 0.13, R * 0.06, 8, a);
+        ctx.stroke();
+    }
+    // medallion disc
+    const disc = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
+    disc.addColorStop(0, '#1c4a36');
+    disc.addColorStop(1, '#08251a');
+    ctx.fillStyle = disc;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.fill();
+    drawGirihMedallion(ctx, cx, cy, R * 0.98, t * 0.10, 0.35);
+    // the symbols inside: crescent, fanous, dates, drum
+    drawCrescent(ctx, cx - R * 0.42, cy - R * 0.34, R * 0.20, 1 + 0.05 * Math.sin(t * 1.3));
+    drawFanousEgy(ctx, cx + R * 0.40, cy - R * 0.58, R * 0.52, mu * 0.72, 0.08 * Math.sin(t * 0.9), 0.9 + 0.1 * Math.sin(t * 2.1), t);
+    drawDatesBowl(ctx, cx - R * 0.34, cy + R * 0.44, mu * 1.15);
+    // small drum
+    ctx.fillStyle = 'rgba(228, 199, 131, 0.80)';
+    ctx.beginPath();
+    ctx.ellipse(cx + R * 0.40, cy + R * 0.44, R * 0.17, R * 0.13, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(20, 40, 30, 0.7)';
+    ctx.lineWidth = 2 * mu;
+    ctx.beginPath();
+    ctx.ellipse(cx + R * 0.40, cy + R * 0.44, R * 0.17, R * 0.13, 0.2, 0, Math.PI * 2);
+    ctx.stroke();
+    drawParticles(ctx, W, H, t, st.particles.slice(0, 18), 'rgba(255, 226, 160, 0.5)');
+    drawScrim(ctx, W, H * 0.90, H * 0.24);
+    drawTextBlock(ctx, W, H, H * 0.855, t, text, '#ffe9b8', [0.70, 0.98], null, { panel: true });
+}
+
+// ---------- added templates (30 total) ----------
+const RK_NEW_SCENES = {
+    zeina: sceneZeina,
+    gate: sceneGate,
+    qadr: sceneQadr,
+    najma: sceneNajma,
+    qandeel: sceneQandeel,
+    sajjada: sceneSajjada,
+    mabkhara: sceneMabkhara,
+    pyramids: scenePyramids,
+    daymosque: sceneDayMosque,
+    windows: sceneWindows,
+    door: sceneDoor,
+    dome: sceneDome,
+    tanoura: sceneTanoura,
+    canopy: sceneCanopy,
+    medallion: sceneMedallion
+};
