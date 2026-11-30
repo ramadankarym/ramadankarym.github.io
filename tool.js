@@ -1,6 +1,6 @@
 // Greeting-video creator: canvas + MediaRecorder, fully client-side.
 // Scene rendering lives in scenes.js and is deterministic in t.
-import { FORMATS as BASE_FORMATS, drawScene } from './scenes.js?v=19';
+import { FORMATS as BASE_FORMATS, drawScene } from './scenes.js?v=20';
 // 4:5 is the Facebook/Instagram feed size: it is not center-cropped like 9:16.
 const FORMATS = [{ id: 'portrait', width: 1080, height: 1350 }, ...BASE_FORMATS];
 
@@ -40,7 +40,7 @@ const STR = {
     title: 'أنشئ فيديو تهنئة رمضانية',
     sub: 'اختر القالب، اكتب تهنئتك واسمك، ثم حمّل الفيديو جاهزًا للمشاركة. مجاني، بدون اشتراك، بدون علامة مائية.',
     template: 'القالب',
-    templates: { night: 'المسحراتي', lanterns: 'خيامية', crescent: 'هلال النيل', mosque: 'القلعة', fanous: 'الفانوس', calligraphy: 'مشربية', iftar: 'مدفع الإفطار', geo: 'زخرفة إسلامية', minaret: 'مآذن القاهرة', dawn: 'فجر القاهرة', quran: 'المصحف', suhoor: 'سفرة السحور', clock: 'ساعة رمضان', taraweeh: 'التراويح', misbaha: 'المسبحة' },
+    templates: { night: 'المسحراتي', lanterns: 'خيامية', crescent: 'هلال النيل', mosque: 'القلعة', fanous: 'الفانوس', calligraphy: 'مشربية', iftar: 'مدفع الإفطار', geo: 'زخرفة إسلامية', minaret: 'مآذن القاهرة', dawn: 'فجر القاهرة', quran: 'المصحف', suhoor: 'سفرة السحور', clock: 'ساعة رمضان', taraweeh: 'التراويح', misbaha: 'المسبحة', zeina: 'زينة رمضان', gate: 'بوابة القاهرة', qadr: 'ليلة القدر', najma: 'نجمة الزخرفة', qandeel: 'قناديل المسجد', sajjada: 'سجادة الصلاة', mabkhara: 'المبخرة', pyramids: 'الأهرامات', daymosque: 'الجامع نهارًا', windows: 'نوافذ رمضان', door: 'الباب القديم', dome: 'قبة ومئذنة', tanoura: 'التنورة', canopy: 'الفوانيس المعلقة', medallion: 'ميدالية رمضان' },
     format: 'المقاس',
     formats: { portrait: 'فيسبوك 4:5', story: 'ستوري 9:16', square: 'مربع 1:1', wide: 'عريض 16:9' },
     lang: 'اللغة',
@@ -91,7 +91,7 @@ const STR = {
     title: 'Create a Ramadan greeting video',
     sub: 'Pick a template, write your greeting and name, then download the video, ready to share. Free, no sign-up, no watermark.',
     template: 'Template',
-    templates: { night: 'Mesaharaty', lanterns: 'Khayamiya', crescent: 'Nile crescent', mosque: 'The Citadel', fanous: 'The fanous', calligraphy: 'Mashrabiya', iftar: 'Iftar cannon', geo: 'Islamic pattern', minaret: 'Cairo minarets', dawn: 'Cairo dawn', quran: 'The Quran', suhoor: 'Suhoor table', clock: 'Ramadan watch', taraweeh: 'Taraweeh arches', misbaha: 'Prayer beads' },
+    templates: { night: 'Mesaharaty', lanterns: 'Khayamiya', crescent: 'Nile crescent', mosque: 'The Citadel', fanous: 'The fanous', calligraphy: 'Mashrabiya', iftar: 'Iftar cannon', geo: 'Islamic pattern', minaret: 'Cairo minarets', dawn: 'Cairo dawn', quran: 'The Quran', suhoor: 'Suhoor table', clock: 'Ramadan watch', taraweeh: 'Taraweeh arches', misbaha: 'Prayer beads', zeina: 'Ramadan lights', gate: 'Cairo gate', qadr: 'Night of Power', najma: 'Star medallion', qandeel: 'Mosque lamps', sajjada: 'Prayer rug', mabkhara: 'Incense burner', pyramids: 'The pyramids', daymosque: 'Mosque by day', windows: 'Ramadan windows', door: 'Old Cairo door', dome: 'Dome and minaret', tanoura: 'Tanoura', canopy: 'Lantern ceiling', medallion: 'Ramadan medallion' },
     format: 'Size',
     formats: { portrait: 'Feed 4:5', story: 'Story 9:16', square: 'Square 1:1', wide: 'Wide 16:9' },
     lang: 'Language',
@@ -629,7 +629,7 @@ function buildTemplateGrid(containerId, entries, current, onPick) {
       startPreview();
     });
     box.appendChild(tile);
-    gridTiles.push({ ctx: cv.getContext('2d'), template: value, phase: Math.random() * 14 });
+    gridTiles.push({ ctx: cv.getContext('2d'), template: value, phase: Math.random() * 14, el: tile });
   }
   cancelAnimationFrame(gridRaf);
   const tick = (now) => {
@@ -639,6 +639,8 @@ function buildTemplateGrid(containerId, entries, current, onPick) {
     const t = now / 1000;
     for (const tile of gridTiles) {
       if (!tile.ctx) continue;
+      const r = tile.el.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > window.innerHeight + 80) continue;
       drawScene(tile.ctx, tile.template, 108, 192, (t + tile.phase) % 20, text());
     }
   };
