@@ -30,7 +30,7 @@
   const LANG = (document.documentElement.lang || 'ar').toLowerCase().startsWith('en') ? 'en' : 'ar';
   const T = LANG === 'en' ? {
     locale: 'en-GB', hijriLocale: 'en-u-ca-islamic-umalqura', todayHijriLocale: 'en-u-ca-islamic',
-    numPad: '0', todayPrefix: 'Today in Egypt: ',
+    numPad: '0', todayPrefix: 'Today\'s Hijri date: ',
     ramadanArrived: 'Ramadan night has arrived - Ramadan Mubarak, may Allah accept our good deeds',
     closer: 'One moment closer to the month of mercy',
     shareTitle: 'Ramadan 1448 Countdown',
@@ -43,7 +43,7 @@
     musicFail: 'Could not play the music; please try again.',
   } : {
     locale: 'ar-EG', hijriLocale: 'ar-SA-u-ca-islamic-umalqura', todayHijriLocale: 'ar-EG-u-ca-islamic',
-    numPad: '٠', todayPrefix: 'اليوم في مصر: ',
+    numPad: '٠', todayPrefix: 'التاريخ الهجري اليوم: ',
     ramadanArrived: 'حان مغرب ليلة رمضان — رمضان مبارك، تقبّل الله منّا ومنكم صالح الأعمال',
     closer: 'لحظةٌ أقرب إلى شهر الرحمة',
     shareTitle: 'العدّ التنازلي لرمضان ١٤٤٨ هـ',
