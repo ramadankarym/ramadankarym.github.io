@@ -276,15 +276,5 @@
     URL.revokeObjectURL(a.href);
   });
 
-  // fullscreen toggle for the countdown page
-  const fsBtn = byId('fullscreen-button');
-  if (fsBtn) fsBtn.addEventListener('click', () => {
-    if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
-    } else {
-      document.documentElement.requestFullscreen().catch(() => {});
-    }
-  });
-
   window.setInterval(updateCountdown, 1000);
 })();
