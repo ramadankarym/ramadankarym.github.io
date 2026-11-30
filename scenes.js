@@ -684,52 +684,169 @@ function drawPencilMinaret(ctx, x, baseY, h, w, color) {
     ctx.fill();
     ctx.restore();
 }
-// Muhammad Ali (Citadel) mosque silhouette: grand dome, semi-domes, pencil minarets.
-function drawCitadel(ctx, W, H, baseY, color) {
-    const u = W / 1080;
-    ctx.save();
-    ctx.fillStyle = color;
-    const cx = W / 2;
-    // prayer-hall block
-    ctx.beginPath();
-    ctx.rect(cx - W * 0.24, baseY - 120 * u, W * 0.48, 120 * u);
-    // cascade of small domes along the roofline
-    for (const dx of [-0.20, -0.12, 0.12, 0.20]) {
-        ctx.moveTo(cx + dx * W - 34 * u, baseY - 120 * u);
-        ctx.quadraticCurveTo(cx + dx * W, baseY - 190 * u, cx + dx * W + 34 * u, baseY - 120 * u);
+// Muhammad Ali (Citadel) mosque: grand dome on a tall drum, flanking semi-domes,
+// corner pavilions, an arcaded prayer hall and two pencil minarets above the citadel wall.
+// Drawn in a 1000 x 680 unit box; s converts units to pixels.
+function drawCitadel(ctx, W, H, baseY, color, s) {
+    const g = ctx;
+    const warm = 'rgba(255, 214, 150, 0.6)';
+    const lit = 'rgba(255, 190, 95, 0.38)';
+    const gold = 'rgba(255, 224, 150, 0.95)';
+    g.save();
+    g.translate(W / 2, baseY);
+    g.scale(s, s);
+    g.fillStyle = color;
+    g.strokeStyle = color;
+
+    // ---- citadel rampart with crenellations and two round towers
+    g.beginPath();
+    g.rect(-470, -42, 940, 42);
+    for (let x = -466; x < 466; x += 38) g.rect(x, -54, 20, 12);
+    g.fill();
+    for (const tx of [-415, 415]) {
+        g.beginPath();
+        g.rect(tx - 38, -104, 76, 104);
+        g.fill();
+        g.beginPath();
+        g.moveTo(tx - 46, -104);
+        g.bezierCurveTo(tx - 45, -140, tx - 24, -152, tx, -153);
+        g.bezierCurveTo(tx + 24, -152, tx + 45, -140, tx + 46, -104);
+        g.closePath(); g.fill();
     }
-    // semi-domes flanking the grand dome
-    for (const dx of [-0.115, 0.115]) {
-        ctx.moveTo(cx + dx * W - 52 * u, baseY - 120 * u);
-        ctx.quadraticCurveTo(cx + dx * W, baseY - 300 * u, cx + dx * W + 52 * u, baseY - 120 * u);
+
+    // ---- prayer hall, two storeys
+    g.beginPath();
+    g.rect(-270, -290, 540, 248);
+    g.fill();
+
+    // ---- semi-domes flanking the drum
+    for (const cxd of [-160, 160]) {
+        const half = () => {
+            g.beginPath();
+            g.moveTo(cxd - 128, -290);
+            g.bezierCurveTo(cxd - 126, -352, cxd - 68, -390, cxd, -392);
+            g.bezierCurveTo(cxd + 68, -390, cxd + 126, -352, cxd + 128, -290);
+            g.closePath();
+        };
+        half(); g.fill();
+        g.strokeStyle = warm; g.lineWidth = 2.2; half(); g.stroke();
     }
-    // grand dome (slightly pointed Ottoman profile) + finial
-    ctx.moveTo(cx - 92 * u, baseY - 120 * u);
-    ctx.quadraticCurveTo(cx - 88 * u, baseY - 330 * u, cx, baseY - 380 * u);
-    ctx.quadraticCurveTo(cx + 88 * u, baseY - 330 * u, cx + 92 * u, baseY - 120 * u);
-    ctx.rect(cx - 4 * u, baseY - 415 * u, 8 * u, 40 * u);
-    ctx.fill();
-    // pencil minarets
-    drawPencilMinaret(ctx, cx - W * 0.315, baseY, 430 * u, 26 * u, color);
-    drawPencilMinaret(ctx, cx + W * 0.315, baseY, 430 * u, 26 * u, color);
-    // gold finial tips
-    ctx.fillStyle = 'rgba(255, 224, 150, 0.95)';
-    ctx.beginPath(); ctx.arc(cx, baseY - 418 * u, 7 * u, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(cx - W * 0.315, baseY - 432 * u, 5 * u, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(cx + W * 0.315, baseY - 432 * u, 5 * u, 0, Math.PI * 2); ctx.fill();
-    // lit windows row
-    ctx.fillStyle = 'rgba(255, 190, 90, 0.85)';
-    for (let i = -3; i <= 3; i++) {
-        const wx = cx + i * 54 * u;
-        ctx.beginPath();
-        ctx.moveTo(wx - 10 * u, baseY - 34 * u);
-        ctx.lineTo(wx - 10 * u, baseY - 66 * u);
-        ctx.quadraticCurveTo(wx, baseY - 88 * u, wx + 10 * u, baseY - 66 * u);
-        ctx.lineTo(wx + 10 * u, baseY - 34 * u);
-        ctx.closePath(); ctx.fill();
+    // small roof domes between the semi-domes and the corner pavilions
+    for (const cxd of [-248, 248]) {
+        const cap = () => {
+            g.beginPath();
+            g.moveTo(cxd - 46, -290);
+            g.bezierCurveTo(cxd - 45, -322, cxd - 25, -334, cxd, -335);
+            g.bezierCurveTo(cxd + 25, -334, cxd + 45, -322, cxd + 46, -290);
+            g.closePath();
+        };
+        cap(); g.fill();
+        g.strokeStyle = warm; g.lineWidth = 1.8; cap(); g.stroke();
     }
-    ctx.restore();
+    g.strokeStyle = color;
+
+    // ---- corner pavilions
+    for (const px of [-270, 270]) {
+        g.beginPath();
+        g.rect(px - 42, -304, 84, 262);
+        g.fill();
+        const cap = () => {
+            g.beginPath();
+            g.moveTo(px - 50, -304);
+            g.bezierCurveTo(px - 48, -346, px - 25, -358, px, -359);
+            g.bezierCurveTo(px + 25, -358, px + 48, -346, px + 50, -304);
+            g.closePath();
+        };
+        cap(); g.fill();
+        g.strokeStyle = warm; g.lineWidth = 2; cap(); g.stroke();
+        g.strokeStyle = color;
+        g.beginPath(); g.rect(px - 2, -380, 4, 22); g.fill();
+    }
+
+    // ---- drum under the grand dome
+    g.beginPath();
+    g.rect(-118, -392, 236, 102);
+    g.fill();
+    g.fillStyle = lit;
+    for (let i = -5; i <= 5; i++) {
+        const wx = i * 21;
+        g.beginPath();
+        g.moveTo(wx - 5, -308);
+        g.lineTo(wx - 5, -340);
+        g.quadraticCurveTo(wx, -351, wx + 5, -340);
+        g.lineTo(wx + 5, -308);
+        g.closePath(); g.fill();
+    }
+    g.fillStyle = color;
+
+    // ---- grand dome (Ottoman profile, slight point)
+    const domePath = () => {
+        g.beginPath();
+        g.moveTo(-138, -392);
+        g.bezierCurveTo(-136, -478, -74, -530, 0, -534);
+        g.bezierCurveTo(74, -530, 136, -478, 138, -392);
+        g.closePath();
+    };
+    domePath(); g.fill();
+    g.strokeStyle = warm; g.lineWidth = 2.6; domePath(); g.stroke();
+    g.fillStyle = color;
+    g.beginPath(); g.rect(-3, -552, 6, 20); g.fill();
+    g.fillStyle = gold;
+    g.beginPath(); g.arc(0, -556, 5.5, 0, Math.PI * 2); g.fill();
+
+    // ---- two pencil minarets rising from the hall corners
+    for (const mx of [-300, 300]) {
+        g.fillStyle = color;
+        g.beginPath();
+        g.moveTo(mx - 14, -290);
+        g.lineTo(mx - 8, -566);
+        g.lineTo(mx + 8, -566);
+        g.lineTo(mx + 14, -290);
+        g.closePath(); g.fill();
+        for (const by of [-352, -470]) {
+            g.beginPath();
+            g.rect(mx - 21, by, 42, 10);
+            g.rect(mx - 14, by - 7, 28, 7);
+            g.fill();
+        }
+        g.beginPath();
+        g.moveTo(mx - 19, -566);
+        g.lineTo(mx, -654);
+        g.lineTo(mx + 19, -566);
+        g.closePath(); g.fill();
+        g.strokeStyle = warm; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(mx - 19, -566); g.lineTo(mx, -654); g.lineTo(mx + 19, -566); g.stroke();
+        g.fillStyle = gold;
+        g.beginPath(); g.arc(mx, -660, 5, 0, Math.PI * 2); g.fill();
+    }
+
+    // ---- arcade and window rows, warm lit
+    g.fillStyle = lit;
+    for (let i = -2; i <= 2; i++) {
+        const ax = i * 96;
+        g.beginPath();
+        g.moveTo(ax - 22, -42);
+        g.lineTo(ax - 22, -96);
+        g.quadraticCurveTo(ax - 19, -124, ax, -132);
+        g.quadraticCurveTo(ax + 19, -124, ax + 22, -96);
+        g.lineTo(ax + 22, -42);
+        g.closePath(); g.fill();
+    }
+    for (const rowY of [-176, -244]) {
+        for (let i = -5; i <= 5; i++) {
+            const wx = i * 44;
+            if (Math.abs(wx) > 236) continue;
+            g.beginPath();
+            g.moveTo(wx - 8, rowY + 30);
+            g.lineTo(wx - 8, rowY + 10);
+            g.quadraticCurveTo(wx, rowY - 1, wx + 8, rowY + 10);
+            g.lineTo(wx + 8, rowY + 30);
+            g.closePath(); g.fill();
+        }
+    }
+    g.restore();
 }
+
 // Old Cairo house block with a mashrabiya bay and lit windows.
 function drawHouse(ctx, x, baseY, w, h, color, litSeed, t) {
     ctx.save();
@@ -1429,12 +1546,8 @@ export function drawScene(ctx, template, W, H, t, text) {
         ctx.lineTo(0, H);
         ctx.closePath();
         ctx.fill();
-        ctx.save();
-        ctx.translate(W / 2, gy - 14 * mu);
-        ctx.scale(0.72, 0.72);
-        ctx.translate(-W / 2, -(gy - 14 * mu));
-        drawCitadel(ctx, W, H, gy - 14 * mu, '#070a14');
-        ctx.restore();
+        const cs = Math.min((W * 0.80) / 1000, (H * 0.47) / 680);
+        drawCitadel(ctx, W, H, gy - 14 * mu, '#070a14', cs);
         drawParticles(ctx, W, H, t, st.particles.slice(0, 20), 'rgba(255, 209, 128, 0.6)');
         drawScrim(ctx, W, H * 0.33, H * 0.28);
         drawTextBlock(ctx, W, H, H * 0.370, t, text, '#ffe9b8', [0.1, 0.64]);
