@@ -14,3 +14,10 @@ All fonts are loaded from Google Fonts and licensed under the SIL Open Font Lice
 - **Amiri**, **Cairo**, **Tajawal**: Arabic text (page and video).
 - **Caveat**: handwritten accent text.
 - Google Fonts: https://fonts.google.com/
+
+## Radio
+
+- **Holy Quran Radio from Cairo** (إذاعة القرآن الكريم من القاهرة): the live stream button on the page plays the station's own broadcast.
+  - Official source: https://misrquran.gov.eg/
+  - License: none is published on the official site, so none is claimed. This is source attribution only. Rights belong to their owners, and this site is not affiliated with the radio.
+  - No audio from the radio is stored in this repo.
