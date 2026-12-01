@@ -85,13 +85,36 @@
     return new Date(Date.UTC(year, month - 1, day) + UT * 3600000);
   }
 
+  // First Fajr (dawn) instant (UTC) at a place, same approximation, sun 19.5 degrees below the
+  // horizon (Egyptian General Authority of Survey method). Null if the sun never gets that low.
+  function fajrUTC(year, month, day, lat, lon) {
+    var N = Math.floor((Date.UTC(year, month - 1, day) - Date.UTC(year, 0, 0)) / 86400000);
+    var lngHour = lon / 15;
+    var t = N + ((6 - lngHour) / 24);
+    var M = (0.9856 * t) - 3.289;
+    var L = M + (1.916 * Math.sin(rad(M))) + (0.020 * Math.sin(rad(2 * M))) + 282.634;
+    L = ((L % 360) + 360) % 360;
+    var RA = deg(Math.atan(0.91764 * Math.tan(rad(L))));
+    RA = ((RA % 360) + 360) % 360;
+    var Lq = Math.floor(L / 90) * 90, RAq = Math.floor(RA / 90) * 90;
+    RA = (RA + (Lq - RAq)) / 15;
+    var sinDec = 0.39782 * Math.sin(rad(L));
+    var cosDec = Math.cos(Math.asin(sinDec));
+    var cosH = (Math.cos(rad(109.5)) - (sinDec * Math.sin(rad(lat)))) / (cosDec * Math.cos(rad(lat)));
+    if (cosH > 1 || cosH < -1) return null;
+    var H = (360 - deg(Math.acos(cosH))) / 15;
+    var T = H + RA - (0.06571 * t) - 6.622;
+    var UT = ((T - lngHour) % 24 + 24) % 24;
+    return new Date(Date.UTC(year, month - 1, day) + UT * 3600000);
+  }
+
   // Expected sunset of 7 Feb 2027 (first night of Ramadan 1448) where the visitor is.
   // If the time zone is unknown, or the sun does not set there that day, it falls back to
   // Mansoura, Dakahlia: 5:34 PM Egypt time (+02:00), the value the page has always shown.
   var MANSURA_SUNSET = new Date('2027-02-07T17:34:00+02:00');
   var targets = {
     sunset: sunsetUTC(2027, 2, 7, place.lat, place.lon) || MANSURA_SUNSET,
-    fajr: new Date('2027-02-08T04:58:00+02:00')
+    fajr: fajrUTC(2027, 2, 8, place.lat, place.lon) || new Date('2027-02-08T05:12:00+02:00')
   };
   var which = 'sunset';
   var RK = {
