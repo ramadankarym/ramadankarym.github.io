@@ -519,22 +519,21 @@ function initDigits() {
       chars.forEach((ch, i) => {
         const cell = cells[i];
         if (!cell) return;
-        const inner = cell.firstElementChild;
-        if (inner && inner.textContent === ch) return;
-        const out = doc.createElement('span');
-        out.className = 'dg-in leave-up' + (inner ? zc(inner.textContent) : '');
-        out.textContent = inner ? inner.textContent : '';
+        // the settled digit is always the last child; anything older is a leftover from a fast update
+        const inner = cell.lastElementChild;
+        if (inner && inner.textContent === ch && cell.children.length === 1) return;
+        const old = inner ? inner.textContent : '';
+        const oldZ = inner ? zc(old) : '';
+        cell.textContent = '';
+        // one glyph per cell at any moment: the new digit fades in on its own, nothing slides or overlaps
         const next = doc.createElement('span');
         next.className = 'dg-in enter-down' + zc(ch);
         next.textContent = ch;
-        cell.appendChild(out);
         cell.appendChild(next);
         requestAnimationFrame(() => requestAnimationFrame(() => {
           next.classList.remove('enter-down');
           next.classList.add('settle');
         }));
-        window.setTimeout(() => { if (out.parentNode) out.remove(); }, 620);
-        if (inner) inner.remove();
       });
       rendered = txt;
       if (unit.dataset.unit === 'seconds' || value.id === 'seconds') {
