@@ -101,7 +101,9 @@
 
   nodes.hijri.textContent = hijriFormatter.format(ramadanDay);
   nodes.gregorian.textContent = `${weekdayFormatter.format(ramadanDay)}، ${gregorianFormatter.format(ramadanDay)}`;
-  nodes.sunset.textContent = `${T.sunsetPrefix}${sunsetDateFormatter.format(countdownTarget)}، ${sunsetTimeFormatter.format(countdownTarget)}`;
+  const sunsetDateText = LANG === 'en' ? sunsetDateFormatter.format(countdownTarget).replace(' ', ', ') : sunsetDateFormatter.format(countdownTarget);
+  const sunsetTimeText = LANG === 'en' ? sunsetTimeFormatter.format(countdownTarget).toUpperCase() : sunsetTimeFormatter.format(countdownTarget);
+  nodes.sunset.textContent = `${T.sunsetPrefix}${sunsetDateText}${LANG === 'en' ? ', ' : '، '}${sunsetTimeText}`;
   // سطر أسفل الصفحة يوضح مصدر الوقت، ويبقى صادقًا حتى لو لم نعرف منطقة الزائر.
   const dateNote = byId('date-note');
   if (dateNote) {
@@ -252,7 +254,8 @@
   if (targetSunsetBtn) targetSunsetBtn.addEventListener('click', () => setTarget('sunset'));
   if (targetFajrBtn) targetFajrBtn.addEventListener('click', () => setTarget('fajr'));
 
-  // add-to-calendar: downloads a small .ics for the first night of Ramadan
+  // add-to-calendar: downloads a small .ics for the first night of Ramadan (sunset where the visitor is)
+  const icsStamp = (d) => new Date(Math.floor(d.getTime() / 60000) * 60000).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
   const calBtn = byId('calendar-button');
   if (calBtn) calBtn.addEventListener('click', () => {
     const ics = [
@@ -260,8 +263,8 @@
       'BEGIN:VEVENT',
       'UID:ramadan-1448-night@ramadankarym.github.io',
       'DTSTAMP:20261126T120000Z',
-      'DTSTART:20270207T153400Z',
-      'DTEND:20270207T180000Z',
+      'DTSTART:' + icsStamp(window.RK.targets.sunset),
+      'DTEND:' + icsStamp(new Date(window.RK.targets.sunset.getTime() + 146 * 60000)),
       'SUMMARY:' + (LANG === 'en' ? 'First night of Ramadan 1448' : 'أول ليلة من رمضان ١٤٤٨ هـ'),
       'DESCRIPTION:' + (LANG === 'en' ? 'Expected sunset marking the first night of Ramadan 1448. https://ramadankarym.github.io/' : 'غروب أول ليلة من رمضان ١٤٤٨ هـ (متوقع). https://ramadankarym.github.io/'),
       'END:VEVENT', 'END:VCALENDAR',
