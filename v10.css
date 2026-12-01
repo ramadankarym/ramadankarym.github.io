@@ -898,3 +898,9 @@ html.no-webgl .hero::after {
   .time-label { font-size: 9px; }
   .creator-link { padding: 0 7px; }
 }
+
+/* digit cells: single glyph per cell, opacity-only fade, no blur/slide/overshoot (iOS smear fix) */
+.dg-in { transition: opacity .18s ease-out; will-change: auto; }
+.dg-in.leave-up, .dg-in.enter-down { transform: none; filter: none; opacity: .15; }
+.dg-in.settle { transform: none; opacity: 1; filter: none; }
+.time-unit.tick { animation: none; }
