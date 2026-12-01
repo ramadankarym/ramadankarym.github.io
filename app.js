@@ -101,9 +101,17 @@
 
   nodes.hijri.textContent = hijriFormatter.format(ramadanDay);
   nodes.gregorian.textContent = `${weekdayFormatter.format(ramadanDay)}، ${gregorianFormatter.format(ramadanDay)}`;
-  const sunsetDateText = LANG === 'en' ? sunsetDateFormatter.format(countdownTarget).replace(' ', ', ') : sunsetDateFormatter.format(countdownTarget);
-  const sunsetTimeText = LANG === 'en' ? sunsetTimeFormatter.format(countdownTarget).toUpperCase() : sunsetTimeFormatter.format(countdownTarget);
-  nodes.sunset.textContent = `${T.sunsetPrefix}${sunsetDateText}${LANG === 'en' ? ', ' : '، '}${sunsetTimeText}`;
+  // the small line under the date card follows the selected target: sunset of the first night, or first Fajr
+  function renderTargetLine() {
+    const isFajr = window.RK.which === 'fajr';
+    const dateText = LANG === 'en' ? sunsetDateFormatter.format(countdownTarget).replace(' ', ', ') : sunsetDateFormatter.format(countdownTarget);
+    const timeText = LANG === 'en' ? sunsetTimeFormatter.format(countdownTarget).toUpperCase() : sunsetTimeFormatter.format(countdownTarget);
+    const prefix = isFajr
+      ? (LANG === 'en' ? `Expected Fajr in ${PLACE.en}: ` : `فجر ${PLACE.ar} المتوقع: `)
+      : T.sunsetPrefix;
+    nodes.sunset.textContent = `${prefix}${dateText}${LANG === 'en' ? ', ' : '، '}${timeText}`;
+  }
+  renderTargetLine();
   // سطر أسفل الصفحة يوضح مصدر الوقت، ويبقى صادقًا حتى لو لم نعرف منطقة الزائر.
   const dateNote = byId('date-note');
   if (dateNote) {
@@ -249,6 +257,7 @@
     countdownTarget = window.RK.target;
     if (targetSunsetBtn) targetSunsetBtn.setAttribute('aria-pressed', String(which === 'sunset'));
     if (targetFajrBtn) targetFajrBtn.setAttribute('aria-pressed', String(which === 'fajr'));
+    renderTargetLine();
     updateCountdown();
   }
   if (targetSunsetBtn) targetSunsetBtn.addEventListener('click', () => setTarget('sunset'));
