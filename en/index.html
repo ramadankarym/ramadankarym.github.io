@@ -39,12 +39,16 @@
     <script src="../countdown-core.js?v=23"></script>
     <script src="../app.js?v=26" defer></script>
     <script>
-    (function(){var d=false;function go(){if(d)return;d=true;import('../daily-card.js?v=23');import('../tool.js?v=25');}
-    function arm(){var ts=[document.getElementById('daily-card'),document.getElementById('creator')].filter(Boolean);
-    if('IntersectionObserver' in window&&ts.length){var io=new IntersectionObserver(function(e){for(var i=0;i<e.length;i++)if(e[i].isIntersecting){io.disconnect();go();return}},{rootMargin:'900px 0px'});ts.forEach(function(t){io.observe(t)})}
-    else go();
-    if(location.hash&&location.hash.length>1)go();
-    setTimeout(function(){(window.requestIdleCallback||function(f){f()})(go,{timeout:2000})},12000)}
+    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('../'+(k==='daily'?'daily-card.js?v=23':'tool.js?v=25'));}
+    function all(){load('daily');load('tool')}
+    var ia=0,pend=[];function touch(){if(ia)return;ia=1;['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){removeEventListener(t,touch)});pend.forEach(load)}
+    ['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){addEventListener(t,touch,{passive:true})});
+    function arm(){var m={daily:document.getElementById('daily-card'),tool:document.getElementById('creator')};
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){for(var i=0;i<e.length;i++)if(e[i].isIntersecting){io.unobserve(e[i].target);var k=e[i].target.id==='creator'?'tool':'daily';if(ia)load(k);else pend.push(k)}},{rootMargin:'300px 0px'});['daily','tool'].forEach(function(k){if(m[k])io.observe(m[k])})}
+    else all();
+    if(location.hash&&location.hash.length>1)all();
+    addEventListener('hashchange',all);document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1)all()},true);
+    setTimeout(function(){(window.requestIdleCallback||function(f){f()})(all,{timeout:2000})},30000)}
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm);else arm()})();
     </script>
       <style id="v6-critical">
@@ -401,7 +405,7 @@ html[lang="en"] .creator-controls { text-align: left; }
   <body>
     <div class="page-shell">
       <header class="topbar" aria-label="رأس الصفحة">
-        <a class="brand" href="#home" aria-label="Ramadan Kareem, Ramadan Date - home">
+        <a class="brand" href="#home" aria-label="Ramadan Kareem Ramadan Date home">
           <span class="brand-mark" aria-hidden="true">
             <img src="../1-logo-full-96.webp" width="46" height="46" alt="" decoding="async">
           </span>
@@ -702,9 +706,8 @@ if(/facebook|fb\.com|l\.messenger/.test(r)||q.has('fbclid'))x='facebook';else if
 var p=location.pathname.indexOf('/en')>=0?'/en/':'/';hit(p,0,'&r='+encodeURIComponent(x==='direct'?'':(document.referrer||('https://'+x+'.com')))+(t?'&q='+encodeURIComponent('utm_campaign='+t):''));hit('src-'+x,1);if(t)hit('tag-'+t,1)}
 addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 </script>
-  <script src="../rk-layout.js?v=1" defer></script>
+  <script src="../rk-layout.js?v=2" defer></script>
 
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
 (function(){
   var PLAY='Quran Radio · Cairo', PAUSE='Stop the radio';
@@ -728,7 +731,20 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       var mt=document.getElementById('music-toggle');
       if(mt && mt.getAttribute('aria-pressed')==='true') mt.click();
     }
-    function start(){
+    var hlsLoading=false, hlsWaiters=[];
+    function ensureHls(cb){
+      if(window.Hls) return cb();
+      hlsWaiters.push(cb);
+      if(hlsLoading) return;
+      hlsLoading=true;
+      var sc=document.createElement('script');
+      sc.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+      var fin=function(){ var q=hlsWaiters; hlsWaiters=[]; hlsLoading=false; q.forEach(function(fn){fn();}); };
+      sc.onload=fin; sc.onerror=fin;
+      document.head.appendChild(sc);
+    }
+    function start(){ setState('loading'); stopMusic(); ensureHls(startNow); }
+    function startNow(){
       setState('loading'); stopMusic();
       if(window.Hls && Hls.isSupported()){
         if(!hls){
@@ -748,6 +764,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       if(hls){ try{ hls.stopLoad(); }catch(e){} }
       setState('idle');
     }
+    btn.addEventListener('pointerdown',function(){ if(!window.Hls) ensureHls(function(){}); },{once:true,passive:true});
     btn.addEventListener('click',function(){ (state==='playing'||state==='loading') ? stop() : start(); });
     // keep playing when the page goes to the background: no stop on visibilitychange/pagehide,
     // keep the audio element in the document, and register a media session so the OS shows
