@@ -36,7 +36,7 @@ function initSky() {
     void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
   `;
 
-  const FRAG = `
+  const FRAG = (isPhone ? '#define OCT 3\n#define MOBILE 1\n' : '#define OCT 4\n') + `
     precision highp float;
     uniform vec2  uRes;
     uniform float uTime;
@@ -66,7 +66,7 @@ function initSky() {
     float fbm(vec2 p) {
       float v = 0.0;
       float a = 0.55;
-      for (int i = 0; i < 4; i++) {
+      for (int i = 0; i < OCT; i++) {
         v += a * vnoise(p);
         p = p * 2.04 + vec2(13.7, 7.3);
         a *= 0.5;
@@ -111,7 +111,9 @@ function initSky() {
       // stars, three parallax depths
       vec2 sp = p + uPtr * 0.02;
       col += vec3(0.95, 0.93, 0.86) * starLayer(sp, 24.0, 0.70, 0.055, t, 1.5);
+#ifndef MOBILE
       col += vec3(0.88, 0.90, 0.92) * starLayer(p + uPtr * 0.038 + 3.1, 15.0, 0.82, 0.045, t * 1.2, 0.9);
+#endif
       col += vec3(1.0, 0.88, 0.62) * starLayer(p + uPtr * 0.055 + 8.7, 9.0, 0.90, 0.035, t * 0.8, 1.1);
 
       // moon bloom + volumetric shafts
@@ -193,8 +195,8 @@ function initSky() {
   };
 
   const maxQ = Math.min(window.devicePixelRatio || 1, 2);
-  let q = isPhone ? 0.62 : 0.78;
-  if (soft) q = 0.5;      // render scale relative to CSS pixels
+  let q = isPhone ? 0.5 : 0.78;
+  if (soft) q = isPhone ? 0.35 : 0.5;      // render scale relative to CSS pixels
   let W = 1, H = 1;
 
   function resize() {
@@ -231,7 +233,7 @@ function initSky() {
 
   let lastT = 0;
   function draw(now) {
-    if (now - lastT < 30) { raf = requestAnimationFrame(draw); return; } // cap at ~30 fps
+    if (now - lastT < (isPhone ? 40 : 30)) { raf = requestAnimationFrame(draw); return; } // cap at ~30 fps
     lastT = now;
     const dt = Math.min(0.06, (now - last) / 1000);
     last = now;
@@ -240,7 +242,7 @@ function initSky() {
     if (frames === 45) {
       const avg = ftSum / frames;
       if (avg > 0.045 && q > 0.42) { q -= 0.1; resize(); }
-      else if (avg < 0.036 && q < (isPhone ? 0.7 : 0.85)) { q += 0.06; resize(); }
+      else if (avg < 0.036 && q < (isPhone ? 0.56 : 0.85)) { q += 0.06; resize(); }
       frames = 0; ftSum = 0;
     }
     if (!root.classList.contains('motion-paused')) acc += dt;
@@ -251,11 +253,25 @@ function initSky() {
     gl.uniform2f(U.moon, state.moon.x, state.moon.y);
     gl.uniform1f(U.scroll, state.scroll);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (isPhone && canvas.style.opacity === '0') canvas.style.opacity = '1';
     raf = soft ? 0 : requestAnimationFrame(draw);
   }
 
   measureMoon();
-  raf = requestAnimationFrame(draw);
+  if (isPhone && !reduced.matches) {
+    // phones: paint the page first, then fade the sky in after load (idle), and pause it when the tab is hidden
+    canvas.style.opacity = '0';
+    canvas.style.transition = 'opacity .9s ease';
+    const startSky = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(draw); } };
+    const afterLoad = () => (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(startSky, { timeout: 1500 });
+    if (doc.readyState === 'complete') afterLoad(); else window.addEventListener('load', afterLoad, { once: true });
+    doc.addEventListener('visibilitychange', () => {
+      if (doc.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      else if (canvas.style.opacity === '1') startSky();
+    });
+  } else {
+    raf = requestAnimationFrame(draw);
+  }
   if ('IntersectionObserver' in window) {
     // pause the sky when the hero is scrolled out of view
     new IntersectionObserver((es) => {
@@ -468,7 +484,12 @@ function initStage(sky) {
     });
     hero.appendChild(stage);
 
+    let heroSeen = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { heroSeen = es[es.length - 1].isIntersecting; }).observe(hero);
+    let lastPhys = 0;
     const physics = (now) => {
+      if (!heroSeen || doc.hidden || (isPhone && now - lastPhys < 33)) { requestAnimationFrame(physics); return; }
+      lastPhys = now;
       const t = now / 1000;
       const paused = root.classList.contains('motion-paused') || reduced.matches;
       nodes.forEach((n, i) => {
