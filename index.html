@@ -43,7 +43,7 @@
     <script>if ('serviceWorker' in navigator) { var swRef=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swRef){swRef=true;window.location.reload();}}); window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); }); }</script>
     <script src="./countdown-core.js?v=23"></script>
     <script src="./app.js?v=26" defer></script>
-    <script src="./v10.js?v=24" type="module"></script>
+    <script src="./v10.js?v=25" type="module"></script>
     <script>
     (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('./'+(k==='daily'?'daily-card.js?v=23':'tool.js?v=25'));}
     function all(){load('daily');load('tool')}
