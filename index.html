@@ -43,7 +43,7 @@
     <script>if ('serviceWorker' in navigator) { var swRef=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swRef){swRef=true;window.location.reload();}}); window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); }); }</script>
     <script src="./countdown-core.js?v=23"></script>
     <script src="./app.js?v=26" defer></script>
-    <script src="./v10.js?v=25" type="module"></script>
+    <script src="./v10.js?v=26" type="module"></script>
     <script>
     (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('./'+(k==='daily'?'daily-card.js?v=23':'tool.js?v=25'));}
     function all(){load('daily');load('tool')}
@@ -821,6 +821,7 @@ html.motion-paused .moon-rays { animation: none; }
   .hero-actions .share-button,.hero-actions .motion-button,.ambience-controls .ambience-button,.ambience-controls .motion-button{font-size:11px;padding:0 6px;}
 }
 </style>
+<style>.made-by a{color:#c9b070;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:8px 4px;margin:-8px -4px}.made-by a:focus-visible{outline:1px solid var(--gold);outline-offset:3px}</style>
 </head>
   <body>
     <div class="page-shell">
@@ -1100,7 +1101,7 @@ html.motion-paused .moon-rays { animation: none; }
       <img class="footer-logo" src="./2-logo-full-320.webp" srcset="./2-logo-full-320.webp 1x, ./3-logo-full-640.webp 2x" width="160" height="160" alt="شعار رمضان كريم" loading="lazy" decoding="async">
 
       <footer class="footer"><span class="footer-star" aria-hidden="true">✧</span> اللَّهُمَّ بَلِّغْنَا رَمَضَانَ <span class="footer-star" aria-hidden="true">✧</span></footer>
-      <p class="made-by">جميع الحقوق محفوظة رمضان كريم</p>
+      <p class="made-by">جميع الحقوق محفوظة رمضان كريم &middot; <a href="./terms/">شروط الاستخدام</a></p>
       <p class="disclaimer fb-links" style="font-size:12px">تابعونا على: <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener">صفحة فيسبوك</a> &middot; <a href="https://www.facebook.com/share/g/1ECezVvJub/" target="_blank" rel="noopener">مجموعة فيسبوك</a> &middot; <a href="https://www.tiktok.com/@ramadankarym" target="_blank" rel="noopener">تيك توك</a></p>
       <p class="disclaimer music-credit">الموسيقى: «Desert City» تأليف Kevin MacLeod (incompetech.com)، مرخّصة برخصة <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
       <p class="disclaimer music-credit radio-credit">إذاعة القرآن الكريم: بث مباشر من المصدر الرسمي لإذاعة القرآن الكريم من القاهرة (<a href="https://misrquran.gov.eg/" target="_blank" rel="noopener noreferrer">misrquran.gov.eg</a>). الحقوق محفوظة لأصحابها، والموقع غير تابع للإذاعة.</p>
