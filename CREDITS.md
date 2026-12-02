@@ -9,11 +9,10 @@
 
 ## Fonts
 
-All fonts are loaded from Google Fonts and licensed under the SIL Open Font License 1.1 (https://openfontlicense.org/):
+All fonts are self-hosted in this repo (files copied from Google Fonts) and licensed under the SIL Open Font License 1.1 (https://openfontlicense.org/):
 
 - **Amiri**, **Cairo**, **Tajawal**: Arabic text (page and video).
-- **Caveat**: handwritten accent text.
-- Google Fonts: https://fonts.google.com/
+- Source: https://fonts.google.com/ (license text in `OFL-fonts.txt`)
 
 ## Radio
 
@@ -21,3 +20,7 @@ All fonts are loaded from Google Fonts and licensed under the SIL Open Font Lice
   - Official source: https://misrquran.gov.eg/
   - License: none is published on the official site, so none is claimed. This is source attribution only. Rights belong to their owners, and this site is not affiliated with the radio.
   - No audio from the radio is stored in this repo.
+
+## Terms of use for this site
+
+Ramadan Kareem content (videos, images, designs and the countdown) is free to share and repost with credit to "Ramadan Kareem" and a link to ramadankarym.github.io. No claiming it as your own and no implied sponsorship or endorsement. Code and site are provided as is, without warranty. Full page: https://ramadankarym.github.io/terms/
