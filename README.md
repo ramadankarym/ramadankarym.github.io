@@ -45,4 +45,4 @@ Terms of use: content is free to share with credit to "Ramadan Kareem" and a lin
 
 ---
 
-صُنع بواسطة **حمادة زكريا**
+صُنع بواسطة **رمضان كريم**
