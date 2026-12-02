@@ -83,7 +83,14 @@
   var tries = 0;
   function tick() {
     if (tryInit()) return;
-    if (++tries > 80) return;
+    if (++tries > 80) {
+      var host = document.getElementById('creator');
+      if (host && window.MutationObserver) {
+        var mo = new MutationObserver(function () { if (tryInit()) mo.disconnect(); });
+        mo.observe(host, { childList: true, subtree: true });
+      }
+      return;
+    }
     setTimeout(tick, 50);
   }
 
