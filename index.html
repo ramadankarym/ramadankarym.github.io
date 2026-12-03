@@ -744,6 +744,7 @@ html.motion-paused .moon-rays { animation: none; }
 
     .made-by { margin: 4px auto 10px; color: #6f8478; font-size: 11px; letter-spacing: .02em; text-align: center; line-height: 2; }
 .made-by a { white-space: nowrap; }
+    .made-by a.brand-link { color: inherit; text-decoration: underline; text-decoration-color: rgba(201, 176, 112, .55); text-underline-offset: 3px; }
 .follow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 26px 16px 0; }
 .follow-label { flex-basis: 100%; text-align: center; color: #a9bdb0; font-size: 13px; margin-bottom: 2px; }
 .follow a { padding: 8px 16px; border: 1px solid rgba(228, 199, 131, .45); border-radius: 999px; background: rgba(228, 199, 131, .07); color: #e4c783; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
@@ -1043,6 +1044,7 @@ html.motion-paused .moon-rays { animation: none; }
             <ul id="pt-list"></ul>
             <div class="pt-controls">
               <button type="button" id="pt-gps">حدّد موقعي</button>
+              <select id="pt-country" aria-label="الدولة"></select>
               <select id="pt-city" aria-label="المدينة"></select>
               <select id="pt-method" aria-label="طريقة الحساب"></select>
             </div>
@@ -1196,7 +1198,7 @@ html.motion-paused .moon-rays { animation: none; }
       <img class="footer-logo" src="./2-logo-full-320.webp" srcset="./2-logo-full-320.webp 1x, ./3-logo-full-640.webp 2x" width="160" height="160" alt="شعار رمضان كريم" loading="lazy" decoding="async">
 
       <footer class="footer"><span class="footer-star" aria-hidden="true">✧</span> اللَّهُمَّ بَلِّغْنَا رَمَضَانَ <span class="footer-star" aria-hidden="true">✧</span></footer>
-      <p class="made-by">جميع الحقوق محفوظة رمضان كريم<br><a href="./terms/">شروط الاستخدام</a> &middot; <a href="./ramadan-2027-egypt/">موعد رمضان ٢٠٢٧ في مصر</a> &middot; <a href="./ramadan-1448-gregorian/">رمضان ١٤٤٨ كم يوافق ميلادي</a></p>
+      <p class="made-by">جميع الحقوق محفوظة <a class="brand-link" href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener">رمضان كريم</a><br><a href="./terms/">شروط الاستخدام</a> &middot; <a href="./ramadan-2027-egypt/">موعد رمضان ٢٠٢٧ في مصر</a> &middot; <a href="./ramadan-1448-gregorian/">رمضان ١٤٤٨ كم يوافق ميلادي</a></p>
       <p class="disclaimer music-credit">الموسيقى: «Desert City» تأليف Kevin MacLeod (incompetech.com)، مرخّصة برخصة <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
       <p class="disclaimer music-credit radio-credit">إذاعة القرآن الكريم: بث مباشر من المصدر الرسمي لإذاعة القرآن الكريم من القاهرة (<a href="https://misrquran.gov.eg/" target="_blank" rel="noopener noreferrer">misrquran.gov.eg</a>). الحقوق محفوظة لأصحابها، والموقع غير تابع للإذاعة.</p>
       <p class="disclaimer" id="date-note">التاريخ تقديري، ووقت الغروب محسوب لمنطقتك (المنصورة، الدقهلية، مصر) من المنطقة الزمنية لجهازك وقد يختلف قليلًا داخل البلد الواحد؛ والإعلان الرسمي يعتمد رؤية الهلال والجهة المختصة في بلدك.</p>
@@ -1212,7 +1214,7 @@ var p=location.pathname.indexOf('/en')>=0?'/en/':'/';hit(p,0,'&r='+encodeURIComp
 addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 </script>
   <script src="./rk-layout.js?v=2" defer></script>
-  <script src="./prayer-times.js?v=1" defer></script>
+  <script src="./prayer-times.js?v=2" defer></script>
 
 <script>
 (function(){
