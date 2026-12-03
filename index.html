@@ -641,6 +641,24 @@ html.motion-paused .dust span { animation: none; opacity: 0; }
 @keyframes rays-spin { to { transform: translateX(-50%) rotate(360deg); } }
 html.motion-paused .moon-rays { animation: none; }
 
+.egypt-note { margin: 8px 0 0; color: #a9bdb0; font-size: 12px; text-align: center; }
+/* prayer times */
+.prayer-section { padding: 30px 16px 6px; text-align: center; }
+.prayer-panel { max-width: 460px; margin: 16px auto 0; padding: 16px; border: 1px solid rgba(228, 199, 131, .28); border-radius: 20px; background: rgba(7, 27, 23, .5); box-shadow: 0 18px 50px rgba(0, 0, 0, .35); text-align: right; }
+.pt-where { margin: 0; color: #f0d796; font-size: 15px; font-weight: 700; text-align: center; }
+.pt-date { margin: 2px 0 0; color: #a9bdb0; font-size: 13px; text-align: center; }
+.pt-next { margin: 12px 0 8px; padding: 8px 12px; border-radius: 12px; background: rgba(228, 199, 131, .1); color: #f5deb0; font-size: 14px; font-weight: 700; text-align: center; }
+#pt-list { margin: 0; padding: 0; list-style: none; }
+#pt-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 12px; font-size: 17px; }
+#pt-list li + li { border-top: 1px solid rgba(237, 226, 196, .08); }
+#pt-list li b { color: #f0d796; font-weight: 700; font-variant-numeric: tabular-nums; }
+#pt-list li.next { background: linear-gradient(135deg, rgba(240, 215, 150, .22), rgba(217, 180, 95, .1)); border: 1px solid rgba(228, 199, 131, .45); }
+.pt-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pt-controls select, .pt-controls button { flex: 1 1 140px; min-height: 40px; padding: 8px 10px; border: 1px solid rgba(228, 199, 131, .4); border-radius: 12px; background: rgba(7, 27, 23, .85); color: var(--cream); font-family: inherit; font-size: 14px; }
+.pt-controls button { background: rgba(228, 199, 131, .12); color: #e4c783; font-weight: 700; cursor: pointer; }
+.pt-controls label { flex: 1 1 100%; color: #b9cabd; font-size: 13px; }
+.pt-note { margin: 12px 0 0; color: #8fa496; font-size: 12.5px; line-height: 1.8; text-align: center; }
+
 /* daily card section */
 .daily-card-section { padding: 34px 16px 8px; text-align: center; }
 .daily-card-panel {
@@ -933,6 +951,7 @@ html.motion-paused .moon-rays { animation: none; }
               <span class="journey-track"><span class="journey-fill" id="journey-fill"></span><span class="journey-moon" id="journey-moon">☪</span></span>
               <span class="journey-pct" id="journey-pct"></span>
             </div>
+            <p class="egypt-note">حسب إعلان مصر</p>
           </div>
 
           <div class="date-card">
@@ -1009,6 +1028,23 @@ html.motion-paused .moon-rays { animation: none; }
             }, true);
           })();
           </script>
+        </section>
+
+        <section class="prayer-section" id="prayer-times" aria-labelledby="prayer-title">
+          <h2 class="creator-title" id="prayer-title">مواقيت الصلاة اليوم</h2>
+          <p class="creator-sub">مواقيت تقريبية حسب طريقة الحساب المختارة</p>
+          <div class="prayer-panel">
+            <p class="pt-where" id="pt-where"></p>
+            <p class="pt-date" id="pt-date"></p>
+            <p class="pt-next" id="pt-next" aria-live="polite"></p>
+            <ul id="pt-list"></ul>
+            <div class="pt-controls">
+              <button type="button" id="pt-gps">حدّد موقعي</button>
+              <select id="pt-city" aria-label="المدينة"></select>
+              <select id="pt-method" aria-label="طريقة الحساب"></select>
+            </div>
+            <p class="pt-note" id="pt-note"></p>
+          </div>
         </section>
 
         <div class="adhkar-card-wrap"><a class="adhkar-card" href="./adhkar/"><span class="ac-icon" aria-hidden="true">☾</span><span class="ac-text"><strong>أذكار الصباح والمساء</strong><span class="ac-sub">من حصن المسلم، مكتوبة كاملة بالتشكيل</span></span><span class="ac-go" aria-hidden="true">‹</span></a></div>
@@ -1167,6 +1203,7 @@ var p=location.pathname.indexOf('/en')>=0?'/en/':'/';hit(p,0,'&r='+encodeURIComp
 addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 </script>
   <script src="./rk-layout.js?v=2" defer></script>
+  <script src="./prayer-times.js?v=1" defer></script>
 
 <script>
 (function(){
