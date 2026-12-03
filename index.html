@@ -726,6 +726,20 @@ html.motion-paused .moon-rays { animation: none; }
 
     .made-by { margin: 4px auto 10px; color: #6f8478; font-size: 11px; letter-spacing: .02em; text-align: center; line-height: 2; }
 .made-by a { white-space: nowrap; }
+.follow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 26px 16px 0; }
+.follow-label { flex-basis: 100%; text-align: center; color: #a9bdb0; font-size: 13px; margin-bottom: 2px; }
+.follow a { padding: 8px 16px; border: 1px solid rgba(228, 199, 131, .45); border-radius: 999px; background: rgba(228, 199, 131, .07); color: #e4c783; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.adhkar-card { display: flex; align-items: center; gap: 14px; max-width: 560px; margin: 26px 16px 26px; padding: 16px 18px; border: 1px solid rgba(228, 199, 131, .38); border-radius: 18px; background: linear-gradient(135deg, rgba(228, 199, 131, .12), rgba(228, 199, 131, .04)); color: inherit; text-decoration: none; }
+.adhkar-card-wrap { display: flex; justify-content: center; }
+.adhkar-card .ac-icon { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #f0d796, #d9b45f); color: #241a05; font-size: 22px; }
+.adhkar-card .ac-text { flex: 1; text-align: right; }
+.adhkar-card strong { display: block; color: #f0d796; font-size: 17px; font-weight: 800; }
+.adhkar-card span.ac-sub { display: block; margin-top: 2px; color: #b9cabd; font-size: 13.5px; line-height: 1.6; }
+.adhkar-card .ac-go { flex: none; color: #e4c783; font-size: 20px; }
+.adhkar-card:focus-visible { outline: 2px solid #f5deb0; outline-offset: 3px; }
+.follow a:focus-visible { outline: 2px solid #f5deb0; outline-offset: 3px; }
+.follow + .footer-logo { margin-top: 18px; }
+
 </style>
       <link rel="stylesheet" href="./v10.css?v=14" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ramadankarym.github.io/#org", "name": "رمضان كريم", "alternateName": "Ramadan Kareem", "url": "https://ramadankarym.github.io/", "logo": {"@type": "ImageObject", "@id": "https://ramadankarym.github.io/#logo", "url": "https://ramadankarym.github.io/icon-logo-512.png", "width": 512, "height": 512, "caption": "شعار رمضان كريم"}}, {"@type": "WebSite", "@id": "https://ramadankarym.github.io/#website", "url": "https://ramadankarym.github.io/", "name": "موعد رمضان", "alternateName": ["رمضان كريم", "Ramadan Kareem"], "inLanguage": ["ar", "en"], "publisher": {"@id": "https://ramadankarym.github.io/#org"}}, {"@type": "WebPage", "@id": "https://ramadankarym.github.io/#webpage", "url": "https://ramadankarym.github.io/", "inLanguage": "ar", "isPartOf": {"@id": "https://ramadankarym.github.io/#website"}, "primaryImageOfPage": {"@id": "https://ramadankarym.github.io/#social-card"}, "publisher": {"@id": "https://ramadankarym.github.io/#org"}, "dateModified": "2026-11-28"}, {"@type": "ImageObject", "@id": "https://ramadankarym.github.io/#social-card", "url": "https://ramadankarym.github.io/social-card-v2.png", "contentUrl": "https://ramadankarym.github.io/social-card-v2.png", "width": 1200, "height": 630, "encodingFormat": "image/png", "caption": "رمضان كريم: عداد رمضان ١٤٤٨ هـ وأداة فيديو التهنئة", "inLanguage": "ar", "creator": {"@id": "https://ramadankarym.github.io/#org"}, "creditText": "رمضان كريم", "copyrightNotice": "© 2026 رمضان كريم", "license": "https://ramadankarym.github.io/terms/", "acquireLicensePage": "https://ramadankarym.github.io/terms/"}, {"@type": "WebApplication", "@id": "https://ramadankarym.github.io/#app", "url": "https://ramadankarym.github.io/", "name": "أداة فيديو تهنئة رمضان وعدّاد رمضان ١٤٤٨", "description": "عدّاد تنازلي لرمضان ١٤٤٨ هـ وأداة مجانية لإنشاء فيديو تهنئة رمضانية بدون اشتراك وبدون علامة مائية.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "ar", "isAccessibleForFree": true, "isPartOf": {"@id": "https://ramadankarym.github.io/#website"}, "publisher": {"@id": "https://ramadankarym.github.io/#org"}, "image": {"@id": "https://ramadankarym.github.io/#social-card"}, "screenshot": {"@id": "https://ramadankarym.github.io/#social-card"}, "featureList": ["عدّاد تنازلي لرمضان", "تاريخ هجري", "بطاقة يومية", "فيديو تهنئة مجاني بدون علامة مائية"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
@@ -1001,6 +1015,8 @@ html.motion-paused .moon-rays { animation: none; }
           </script>
         </section>
 
+        <div class="adhkar-card-wrap"><a class="adhkar-card" href="./adhkar/"><span class="ac-icon" aria-hidden="true">☾</span><span class="ac-text"><strong>أذكار الصباح والمساء</strong><span class="ac-sub">من حصن المسلم، مكتوبة كاملة بالتشكيل</span></span><span class="ac-go" aria-hidden="true">‹</span></a></div>
+
         <section class="daily-card-section" id="daily-card" aria-labelledby="daily-card-title">
           <h2 class="creator-title" id="daily-card-title">بطاقة اليوم</h2>
           <p class="creator-sub">كل يوم بطاقة جديدة بعدّاد رمضان، نزّلها وشاركها في الستوري أو جروبات واتساب.</p>
@@ -1131,11 +1147,16 @@ html.motion-paused .moon-rays { animation: none; }
 <nav class="rel" aria-label="روابط ذات صلة"><p>اقرأ كمان</p><ul><li><a href="./ramadan-2027-egypt/">موعد رمضان ٢٠٢٧ في مصر وأول يوم رمضان ١٤٤٨</a></li><li><a href="./ramadan-1448-gregorian/">رمضان ١٤٤٨ كم يوافق ميلادي؟</a></li></ul></nav>
       </section>
       </main>
+      <nav class="follow" aria-label="تابعونا">
+        <span class="follow-label">تابعونا على</span>
+        <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener">صفحة فيسبوك</a>
+        <a href="https://www.facebook.com/share/g/1ECezVvJub/" target="_blank" rel="noopener">مجموعة فيسبوك</a>
+        <a href="https://www.tiktok.com/@ramadankarym" target="_blank" rel="noopener">تيك توك</a>
+      </nav>
       <img class="footer-logo" src="./2-logo-full-320.webp" srcset="./2-logo-full-320.webp 1x, ./3-logo-full-640.webp 2x" width="160" height="160" alt="شعار رمضان كريم" loading="lazy" decoding="async">
 
       <footer class="footer"><span class="footer-star" aria-hidden="true">✧</span> اللَّهُمَّ بَلِّغْنَا رَمَضَانَ <span class="footer-star" aria-hidden="true">✧</span></footer>
       <p class="made-by">جميع الحقوق محفوظة رمضان كريم<br><a href="./terms/">شروط الاستخدام</a> &middot; <a href="./ramadan-2027-egypt/">موعد رمضان ٢٠٢٧ في مصر</a> &middot; <a href="./ramadan-1448-gregorian/">رمضان ١٤٤٨ كم يوافق ميلادي</a></p>
-      <p class="disclaimer fb-links" style="font-size:12px">تابعونا على: <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener">صفحة فيسبوك</a> &middot; <a href="https://www.facebook.com/share/g/1ECezVvJub/" target="_blank" rel="noopener">مجموعة فيسبوك</a> &middot; <a href="https://www.tiktok.com/@ramadankarym" target="_blank" rel="noopener">تيك توك</a></p>
       <p class="disclaimer music-credit">الموسيقى: «Desert City» تأليف Kevin MacLeod (incompetech.com)، مرخّصة برخصة <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
       <p class="disclaimer music-credit radio-credit">إذاعة القرآن الكريم: بث مباشر من المصدر الرسمي لإذاعة القرآن الكريم من القاهرة (<a href="https://misrquran.gov.eg/" target="_blank" rel="noopener noreferrer">misrquran.gov.eg</a>). الحقوق محفوظة لأصحابها، والموقع غير تابع للإذاعة.</p>
       <p class="disclaimer" id="date-note">التاريخ تقديري، ووقت الغروب محسوب لمنطقتك (المنصورة، الدقهلية، مصر) من المنطقة الزمنية لجهازك وقد يختلف قليلًا داخل البلد الواحد؛ والإعلان الرسمي يعتمد رؤية الهلال والجهة المختصة في بلدك.</p>
