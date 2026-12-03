@@ -39,7 +39,7 @@
     <script src="../countdown-core.js?v=23"></script>
     <script src="../app.js?v=26" defer></script>
     <script>
-    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('../'+(k==='daily'?'daily-card.js?v=23':'tool.js?v=25'));}
+    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('../'+(k==='daily'?'daily-card.js?v=23':'tool.js?v=26'));}
     function all(){load('daily');load('tool')}
     var ia=0,pend=[];function touch(){if(ia)return;ia=1;['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){removeEventListener(t,touch)});pend.forEach(load)}
     ['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){addEventListener(t,touch,{passive:true})});
@@ -665,7 +665,7 @@ html[lang="en"] .creator-controls { text-align: left; }
               </div>
             </div>
           </div>
-          <p class="creator-credit" id="t-privacy">The video renders entirely on your device; no text, name or photo is uploaded anywhere. The site loads fonts from Google Fonts and uses one visit counter without cookies (GoatCounter); like any website, those services can see your IP address.</p>
+          <p class="creator-credit" id="t-privacy">The video renders entirely on your device; no text, name or photo is uploaded anywhere. The site uses one visit counter without cookies (GoatCounter); like any website, those services can see your IP address.</p>
         </section>
       <section class="seo-faq" aria-labelledby="faq-h">
         <h2 id="faq-h">Ramadan 1448 questions</h2>
