@@ -37,7 +37,7 @@
     <link rel="apple-touch-icon" href="../apple-touch-logo.png" />
     <script>if ('serviceWorker' in navigator) { var swRef=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swRef){swRef=true;window.location.reload();}}); window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js').catch(function () {}); }); }</script>
     <script src="../countdown-core.js?v=23"></script>
-    <script src="../app.js?v=26" defer></script>
+    <script src="../app.js?v=27" defer></script>
     <script>
     (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('../'+(k==='daily'?'daily-card.js?v=23':'tool.js?v=26'));}
     function all(){load('daily');load('tool')}
@@ -381,7 +381,7 @@ html[lang="en"] .creator-controls { text-align: left; }
 .ambience-controls .motion-button svg{flex:0 0 16px;}
 .hero-actions #share-button{grid-column:1/-1;grid-row:1;height:46px;min-height:46px;font-size:13.5px;font-weight:700;}
 .hero-actions #calendar-button{grid-column:1/2;grid-row:2;}
-.hero-actions #motion-toggle{grid-column:2/3;grid-row:2;}
+.hero-actions #surprise-btn{grid-column:2/3;grid-row:2;}
 .ambience-controls .qr-cell{grid-column:1/2;grid-row:1;display:flex;flex-direction:column;gap:5px;min-width:0;}
 .ambience-controls #music-toggle{grid-column:2/3;grid-row:1;}
 .qr-cell .quran-radio{width:100%;}
@@ -402,6 +402,8 @@ html[lang="en"] .creator-controls { text-align: left; }
 }
 </style>
 <style>.made-by a{color:#c9b070;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:8px 4px;margin:-8px -4px}.made-by a:focus-visible{outline:1px solid var(--gold);outline-offset:3px}</style>
+  <link rel="stylesheet" href="../desktop-fit.css?v=1" />
+  <script src="../surprise.js?v=1" defer></script>
 </head>
   <body>
     <div class="page-shell">
@@ -502,9 +504,9 @@ html[lang="en"] .creator-controls { text-align: left; }
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3v3m10-3v3M4.5 9.5h15M5.8 5h12.4A1.8 1.8 0 0 1 20 6.8v11.4a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.2V6.8A1.8 1.8 0 0 1 5.8 5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 12v4m0 0 2-2m-2 2-2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span>Add to calendar</span>
           </button>
-          <button class="motion-button" id="motion-toggle" type="button" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8a8 8 0 0 1 13.7-3.7L20 6.5M20 6.5V2.8m0 3.7h-3.7M20 16a8 8 0 0 1-13.7 3.7L4 17.5M4 17.5v3.7m0-3.7h3.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span id="motion-label">Turn motion on</span>
+          <button class="motion-button" id="surprise-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Zm7 11l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14ZM5 15l.7 1.6L7.3 17l-1.6.7L5 19.3l-.7-1.6L2.7 17l1.6-.4L5 15Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              <span>Surprise</span>
             </button>
           </div>
           <div class="ambience-controls" aria-label="Ramadan ambience settings">
