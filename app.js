@@ -189,8 +189,8 @@
     const root = document.documentElement;
     root.classList.toggle('motion-paused', !motionEnabled);
     root.classList.toggle('motion-user-enabled', motionEnabled && motionPreference.matches);
-    nodes.motionToggle.setAttribute('aria-pressed', String(motionEnabled));
-    nodes.motionLabel.textContent = motionEnabled ? T.motionOn : T.motionOff;
+    if (nodes.motionToggle) nodes.motionToggle.setAttribute('aria-pressed', String(motionEnabled));
+    if (nodes.motionLabel) nodes.motionLabel.textContent = motionEnabled ? T.motionOn : T.motionOff;
   }
 
   let musicEnabled = false;
@@ -240,7 +240,7 @@
 
   nodes.share.addEventListener('click', shareCountdown);
   nodes.musicToggle.addEventListener('click', toggleMusic);
-  nodes.motionToggle.addEventListener('click', () => setMotionEnabled(!motionEnabled));
+  if (nodes.motionToggle) nodes.motionToggle.addEventListener('click', () => setMotionEnabled(!motionEnabled));
   const handleMotionPreference = (event) => {
     if (event.matches) setMotionEnabled(false);
   };
