@@ -15,6 +15,38 @@
     isna:   { name: 'أمريكا الشمالية (ISNA)', fajr: 15, isha: 15 }
   };
 
+  /* ---------- language ----------
+     The Arabic page loads this file alone. The English page also loads prayer-times-en.js first,
+     which carries the English country/city/method names and UI strings; nothing else differs. */
+  var ENP = (typeof window !== 'undefined' && window.RK_PT_EN) || null;
+  var LANG = (ENP && typeof document !== 'undefined' && /^en/i.test(document.documentElement.getAttribute('lang') || '')) ? 'en' : 'ar';
+  var T = LANG === 'en' ? ENP.strings : {
+    gps: 'حدّد موقعي',
+    gpsBusy: 'جاري التحديد...',
+    gpsNoSupport: 'المتصفح لا يدعم تحديد الموقع',
+    gpsFail: 'تعذّر تحديد الموقع، اختر مدينتك',
+    here: 'موقعك الحالي',
+    nearest: 'موقع جهازك (الأقرب: {city})',
+    howGps: 'حسب موقع جهازك',
+    howTz: 'تقدير من منطقتك الزمنية، غيّرها لو مختلفة',
+    howDefault: 'مدينة افتراضية، اختر مدينتك',
+    howChosen: 'اختيارك',
+    sep: '، ',
+    nextPrefix: 'الصلاة القادمة: ',
+    nextIn: ' بعد ',
+    hourOne: ' ساعة و',
+    hourMany: ' ساعة و',
+    minOne: ' دقيقة',
+    minMany: ' دقيقة',
+    note: 'مواقيت تقريبية · طريقة الحساب: ',
+    noteIsha: ' (العشاء بعد المغرب بـ ٩٠ دقيقة و١٢٠ في رمضان)',
+    notePrivacy: '. الحساب يتم على جهازك ولا يُرسل موقعك لأي جهة.',
+    names: { fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' }
+  };
+  function cname(co) { var e = ENP && ENP.countries[co.c]; return (LANG === 'en' && e) ? e.name : co.n; }
+  function cityname(co, i) { var e = ENP && ENP.countries[co.c]; return (LANG === 'en' && e && e.cities[i]) ? e.cities[i] : co.cities[i][0]; }
+  function mname(k) { return (LANG === 'en' && ENP && ENP.methods[k]) ? ENP.methods[k] : METHODS[k].name; }
+
   var COUNTRIES=[
   {c:"EG",n:"مصر",m:"egypt",cities:[["القاهرة", 30.0626, 31.2497, "Africa/Cairo"],["الإسكندرية", 31.2018, 29.9158, "Africa/Cairo"],["الجيزة", 30.0094, 31.2086, "Africa/Cairo"],["بورسعيد", 31.2653, 32.3019, "Africa/Cairo"],["السويس", 29.9737, 32.5263, "Africa/Cairo"],["المنصورة", 31.0364, 31.3807, "Africa/Cairo"],["طنطا", 30.7885, 31.0019, "Africa/Cairo"],["أسيوط", 27.181, 31.1837, "Africa/Cairo"],["الفيوم", 29.3099, 30.8418, "Africa/Cairo"],["الزقازيق", 30.5877, 31.502, "Africa/Cairo"],["الإسماعيلية", 30.6043, 32.2722, "Africa/Cairo"],["الأقصر", 25.6989, 32.6421, "Africa/Cairo"],["أسوان", 24.0908, 32.8994, "Africa/Cairo"],["6 أكتوبر", 29.8167, 31.05, "Africa/Cairo"],["دمنهور", 31.0341, 30.4682, "Africa/Cairo"],["دمياط", 31.4165, 31.8133, "Africa/Cairo"],["المنيا", 28.0919, 30.7581, "Africa/Cairo"],["شبين الكوم", 30.5526, 31.009, "Africa/Cairo"],["سوهاج", 26.557, 31.6948, "Africa/Cairo"],["قنا", 26.1642, 32.7267, "Africa/Cairo"],["بني سويف", 29.2084, 31.0166, "Africa/Cairo"],["العاشر من رمضان", 30.2964, 31.7463, "Africa/Cairo"],["الغردقة", 27.2574, 33.8129, "Africa/Cairo"],["العريش", 31.1316, 33.7984, "Africa/Cairo"],["كفر الشيخ", 31.1117, 30.9399, "Africa/Cairo"],["بنها", 30.4598, 31.1842, "Africa/Cairo"],["مرسى مطروح", 31.3529, 27.2372, "Africa/Cairo"],["ميت غمر", 30.7152, 31.2592, "Africa/Cairo"],["الخارجة", 25.4514, 30.5463, "Africa/Cairo"],["شرم الشيخ", 27.9158, 34.3299, "Africa/Cairo"],["الطور", 28.2417, 33.6222, "Africa/Cairo"]]},
   {c:"SA",n:"السعودية",m:"umm",cities:[["جدة", 21.4901, 39.1862, "Asia/Riyadh"],["الرياض", 24.6877, 46.7219, "Asia/Riyadh"],["مكة المكرمة", 21.4266, 39.8256, "Asia/Riyadh"],["المدينة المنورة", 24.4686, 39.6142, "Asia/Riyadh"],["الدمام", 26.4344, 50.1033, "Asia/Riyadh"],["بريدة", 26.326, 43.975, "Asia/Riyadh"],["الطائف", 21.2703, 40.4158, "Asia/Riyadh"],["تبوك", 28.3998, 36.5715, "Asia/Riyadh"],["حائل", 27.5219, 41.6907, "Asia/Riyadh"],["نجران", 17.4933, 44.1277, "Asia/Riyadh"],["أبها", 18.2164, 42.5053, "Asia/Riyadh"],["جازان", 16.8892, 42.5511, "Asia/Riyadh"]]},
@@ -231,9 +263,9 @@
     return {
       lat: gps ? S.lat : city[1], lng: gps ? S.lng : city[2],
       tz: gps ? deviceTz : city[3], method: S.method, cc: S.cc, ci: S.ci, mode: S.mode, far: !!S.far,
-      cityName: city[0], countryName: co.n,
-      place: gps ? (S.far ? 'موقعك الحالي' : 'موقع جهازك (الأقرب: ' + city[0] + ')') : city[0] + '، ' + co.n,
-      how: gps ? 'حسب موقع جهازك' : (S.how === 'tz' || S.how === 'offset') ? 'تقدير من منطقتك الزمنية، غيّرها لو مختلفة' : S.how === 'default' ? 'مدينة افتراضية، اختر مدينتك' : 'اختيارك'
+      cityName: cityname(co, S.ci), countryName: cname(co),
+      place: gps ? (S.far ? T.here : T.nearest.replace('{city}', cityname(co, S.ci))) : cityname(co, S.ci) + T.sep + cname(co),
+      how: gps ? T.howGps : (S.how === 'tz' || S.how === 'offset') ? T.howTz : S.how === 'default' ? T.howDefault : T.howChosen
     };
   }
 
@@ -316,22 +348,23 @@
   /* ---------- shared location picker: country -> city, GPS, method ---------- */
   function bump(sel) { sel.dispatchEvent(new Event('rk-rebuild')); }
   function mount(els, onChange) {
+    if (els.gps) els.gps.textContent = T.gps;
     var S = loadState();
     if (!S) { var g = guess(); S = { mode: 'city', cc: g.cc, ci: g.ci, lat: null, lng: null, method: country(g.cc).m, how: g.how, far: false }; }
     function fillCountries() {
-      els.country.innerHTML = COUNTRIES.map(function (co) { return '<option value="' + co.c + '">' + co.n + '</option>'; }).join('');
+      els.country.innerHTML = COUNTRIES.map(function (co) { return '<option value="' + co.c + '">' + cname(co) + '</option>'; }).join('');
       els.country.value = S.cc; bump(els.country);
     }
     function fillCities() {
       var co = country(S.cc);
-      var h = co.cities.map(function (c, i) { return '<option value="' + i + '">' + c[0] + '</option>'; }).join('');
-      if (S.mode === 'gps' && S.far) h += '<option value="__gps" selected>موقعك الحالي</option>';
+      var h = co.cities.map(function (c, i) { return '<option value="' + i + '">' + cityname(co, i) + '</option>'; }).join('');
+      if (S.mode === 'gps' && S.far) h += '<option value="__gps" selected>' + T.here + '</option>';
       els.city.innerHTML = h;
       els.city.value = (S.mode === 'gps' && S.far) ? '__gps' : String(S.ci);
       bump(els.city);
     }
     function fillMethods() {
-      els.method.innerHTML = Object.keys(METHODS).map(function (k) { return '<option value="' + k + '">' + METHODS[k].name + '</option>'; }).join('');
+      els.method.innerHTML = Object.keys(METHODS).map(function (k) { return '<option value="' + k + '">' + mname(k) + '</option>'; }).join('');
       els.method.value = S.method; bump(els.method);
     }
     function commit() { saveState(S); onChange(resolve(S)); }
@@ -349,17 +382,17 @@
     els.method.addEventListener('change', function () { S.method = els.method.value; commit(); });
     if (els.gps) els.gps.addEventListener('click', function () {
       var b = els.gps;
-      if (!navigator.geolocation) { b.textContent = 'المتصفح لا يدعم تحديد الموقع'; return; }
-      b.disabled = true; b.textContent = 'جاري التحديد...';
+      if (!navigator.geolocation) { b.textContent = T.gpsNoSupport; return; }
+      b.disabled = true; b.textContent = T.gpsBusy;
       navigator.geolocation.getCurrentPosition(function (p) {
         var n = nearest(p.coords.latitude, p.coords.longitude);
         S.mode = 'gps'; S.lat = p.coords.latitude; S.lng = p.coords.longitude;
         S.cc = n.cc; S.ci = n.ci; S.far = n.km >= 1500;
         S.method = S.far ? 'mwl' : country(n.cc).m; S.how = 'gps';
-        b.disabled = false; b.textContent = 'حدّد موقعي';
+        b.disabled = false; b.textContent = T.gps;
         els.country.value = S.cc; bump(els.country); fillCities(); els.method.value = S.method; bump(els.method);
         commit();
-      }, function () { b.disabled = false; b.textContent = 'تعذّر تحديد الموقع، اختر مدينتك'; }, { maximumAge: 3600000, timeout: 10000 });
+      }, function () { b.disabled = false; b.textContent = T.gpsFail; }, { maximumAge: 3600000, timeout: 10000 });
     });
     fillCountries(); fillCities(); fillMethods();
     onChange(resolve(S));
@@ -372,11 +405,20 @@
   var root = typeof document !== 'undefined' && document.getElementById('prayer-times');
   if (!root) return;
   var $ = function (id) { return document.getElementById(id); };
-  var NAMES = [['fajr', 'الفجر'], ['sunrise', 'الشروق'], ['dhuhr', 'الظهر'], ['asr', 'العصر'], ['maghrib', 'المغرب'], ['isha', 'العشاء']];
+  var NAMES = [['fajr', T.names.fajr], ['sunrise', T.names.sunrise], ['dhuhr', T.names.dhuhr], ['asr', T.names.asr], ['maghrib', T.names.maghrib], ['isha', T.names.isha]];
   var R = null, timer = null;
+  var LOCALE = LANG === 'en' ? 'en-GB' : 'ar-EG';
+  var HIJRI_LOCALE = LANG === 'en' ? 'en-u-ca-islamic-umalqura' : 'ar-SA-u-ca-islamic-umalqura';
+  var NFD = new Intl.NumberFormat(LOCALE);
 
   function fmt(d, tz) {
-    return d ? new Intl.DateTimeFormat('ar-EG', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(d) : '—';
+    return d ? new Intl.DateTimeFormat(LOCALE, { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(d) : '—';
+  }
+  function hijri(d, tz) {
+    var p = {};
+    new Intl.DateTimeFormat(HIJRI_LOCALE, { timeZone: tz, day: 'numeric', month: 'long', year: 'numeric' })
+      .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+    return p.day + ' ' + p.month + ' ' + p.year + (LANG === 'en' ? ' AH' : ' هـ');
   }
   function render() {
     if (!R) return;
@@ -391,12 +433,12 @@
     }).join('');
     $('pt-list').innerHTML = rows;
     var nt = (tomorrow ? tomorrow : t)[next], diff = nt ? Math.max(0, Math.round((nt - now) / 60000)) : 0;
-    var h = Math.floor(diff / 60), m = diff % 60, nf = new Intl.NumberFormat('ar-EG');
+    var h = Math.floor(diff / 60), m = diff % 60;
     var nm = NAMES.filter(function (n) { return n[0] === next; })[0][1];
-    $('pt-next').textContent = 'الصلاة القادمة: ' + nm + ' بعد ' + (h ? nf.format(h) + ' ساعة و' : '') + nf.format(m) + ' دقيقة';
+    $('pt-next').textContent = T.nextPrefix + nm + T.nextIn + (h ? NFD.format(h) + (h === 1 ? T.hourOne : T.hourMany) : '') + NFD.format(m) + (m === 1 ? T.minOne : T.minMany);
     $('pt-where').textContent = R.place + ' · ' + R.how;
-    $('pt-date').textContent = new Intl.DateTimeFormat('ar-EG', { timeZone: R.tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now) + ' · ' + new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { timeZone: R.tz, day: 'numeric', month: 'long', year: 'numeric' }).format(now);
-    $('pt-note').textContent = 'مواقيت تقريبية · طريقة الحساب: ' + METHODS[R.method].name + (METHODS[R.method].ishaMin ? ' (العشاء بعد المغرب بـ ٩٠ دقيقة و١٢٠ في رمضان)' : '') + '. الحساب يتم على جهازك ولا يُرسل موقعك لأي جهة.';
+    $('pt-date').textContent = new Intl.DateTimeFormat(LOCALE, { timeZone: R.tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now) + ' · ' + hijri(now, R.tz);
+    $('pt-note').textContent = T.note + mname(R.method) + (METHODS[R.method].ishaMin ? T.noteIsha : '') + T.notePrivacy;
   }
   function init() {
     ['pt-country', 'pt-city', 'pt-method'].forEach(function (id) { enhance($(id)); });
