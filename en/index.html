@@ -402,6 +402,40 @@ html[lang="en"] .creator-controls { text-align: left; }
 }
 </style>
 <style>.made-by a{color:#c9b070;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:8px 4px;margin:-8px -4px}.made-by a:focus-visible{outline:1px solid var(--gold);outline-offset:3px}</style>
+<style>
+/* Prayer times + adhkar card, ported from the Arabic page (same look and weight) */
+.prayer-section { padding: 30px 16px 6px; text-align: center; }
+.prayer-panel { max-width: 460px; margin: 16px auto 0; padding: 16px; border: 1px solid rgba(228, 199, 131, .28); border-radius: 20px; background: rgba(7, 27, 23, .5); box-shadow: 0 18px 50px rgba(0, 0, 0, .35); text-align: left; }
+.pt-where { margin: 0; color: #f0d796; font-size: 15px; font-weight: 700; text-align: center; }
+.pt-date { margin: 2px 0 0; color: #a9bdb0; font-size: 13px; text-align: center; }
+.pt-next { margin: 12px 0 8px; padding: 8px 12px; border-radius: 12px; background: rgba(228, 199, 131, .1); color: #f5deb0; font-size: 14px; font-weight: 700; text-align: center; }
+#pt-list { margin: 0; padding: 0; list-style: none; }
+#pt-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 12px; font-size: 17px; }
+#pt-list li + li { border-top: 1px solid rgba(237, 226, 196, .08); }
+#pt-list li b { color: #f0d796; font-weight: 700; font-variant-numeric: tabular-nums; }
+#pt-list li.next { background: linear-gradient(135deg, rgba(240, 215, 150, .22), rgba(217, 180, 95, .1)); border: 1px solid rgba(228, 199, 131, .45); }
+.pt-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pt-controls select, .pt-controls button { flex: 1 1 140px; min-height: 40px; padding: 8px 10px; border: 1px solid rgba(228, 199, 131, .4); border-radius: 12px; background: rgba(7, 27, 23, .85); color: var(--cream); font-family: inherit; font-size: 14px; }
+.pt-controls button { background: rgba(228, 199, 131, .12); color: #e4c783; font-weight: 700; cursor: pointer; }
+.pt-controls .rkdd { display: flex; flex-direction: column; }
+.pt-controls .rkdd-btn { flex: 1 1 auto; }
+.pt-note { margin: 12px 0 0; color: #8fa496; font-size: 12.5px; line-height: 1.8; text-align: center; }
+/* English labels are longer than the Arabic ones: on phones give the location button
+   and the calculation-method picker a full row each, so nothing wraps to three lines. */
+@media (max-width: 899px) {
+  .pt-controls > #pt-gps, .pt-controls > *:last-child { flex: 1 1 100%; }
+}
+
+.adhkar-card-wrap { display: flex; justify-content: center; }
+.adhkar-card { display: flex; align-items: center; gap: 14px; max-width: 560px; margin: 26px 16px 26px; padding: 16px 18px; border: 1px solid rgba(228, 199, 131, .38); border-radius: 18px; background: linear-gradient(135deg, rgba(228, 199, 131, .12), rgba(228, 199, 131, .04)); color: inherit; text-decoration: none; }
+.adhkar-card .ac-icon { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #f0d796, #d9b45f); color: #241a05; font-size: 22px; }
+.adhkar-card .ac-text { flex: 1; min-width: 0; text-align: right; }
+.adhkar-card strong { display: block; color: #f0d796; font-size: 17px; font-weight: 800; }
+.adhkar-card span.ac-sub { display: block; margin-top: 2px; color: #b9cabd; font-size: 13.5px; line-height: 1.6; }
+.adhkar-card span.ac-en { display: block; margin-top: 6px; color: #9db2a4; font-size: 12.5px; line-height: 1.6; }
+.adhkar-card .ac-go { flex: none; color: #e4c783; font-size: 20px; }
+.adhkar-card:focus-visible { outline: 2px solid #f5deb0; outline-offset: 3px; }
+</style>
   <link rel="stylesheet" href="../desktop-fit.css?v=1" />
   <script src="../surprise.js?v=1" defer></script>
   <link rel="stylesheet" href="../desktop-pages.css?v=1" />
@@ -563,6 +597,26 @@ html[lang="en"] .creator-controls { text-align: left; }
           </script>
         </section>
 
+        <section class="prayer-section" id="prayer-times" aria-labelledby="prayer-title">
+          <h2 class="creator-title" id="prayer-title">Prayer times today</h2>
+          <p class="creator-sub">Approximate times for the calculation method you choose</p>
+          <div class="prayer-panel">
+            <p class="pt-where" id="pt-where"></p>
+            <p class="pt-date" id="pt-date"></p>
+            <p class="pt-next" id="pt-next" aria-live="polite"></p>
+            <ul id="pt-list"></ul>
+            <div class="pt-controls">
+              <button type="button" id="pt-gps">Use my location</button>
+              <select id="pt-country" aria-label="Country"></select>
+              <select id="pt-city" aria-label="City"></select>
+              <select id="pt-method" aria-label="Calculation method"></select>
+            </div>
+            <p class="pt-note" id="pt-note"></p>
+          </div>
+        </section>
+
+        <div class="adhkar-card-wrap"><a class="adhkar-card" href="../adhkar/"><span class="ac-icon" aria-hidden="true">☾</span><span class="ac-text"><strong lang="ar" dir="rtl">أذكار الصباح والمساء</strong><span class="ac-sub" lang="ar" dir="rtl">من حصن المسلم، مكتوبة كاملة بالتشكيل</span><span class="ac-en">Morning and evening adhkar, from Hisn al-Muslim, written in full with vowel marks</span></span><span class="ac-go" aria-hidden="true">›</span></a></div>
+
         <section class="daily-card-section" id="daily-card" aria-labelledby="daily-card-title">
           <h2 class="creator-title" id="daily-card-title">Today's card</h2>
           <p class="creator-sub">A fresh Ramadan countdown card every day, ready to download and share to your story or WhatsApp groups.</p>
@@ -711,6 +765,8 @@ var p=location.pathname.indexOf('/en')>=0?'/en/':'/';hit(p,0,'&r='+encodeURIComp
 addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 </script>
   <script src="../rk-layout.js?v=2" defer></script>
+  <script src="../prayer-times-en.js?v=1" defer></script>
+  <script src="../prayer-times.js?v=3" defer></script>
 
 <script>
 (function(){
