@@ -152,7 +152,9 @@ h1 .ramadan-word::after { right: -12px; content: '✧'; transform: translate(100
 .music-credit { margin: 2px 10px 0; color: #788b7e; font-size: 9px; line-height: 1.6; }
 .music-credit a { color: #b7a579; text-decoration-color: rgba(183, 165, 121, .45); text-underline-offset: 2px; }
 .music-credit a:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
-.today-date { margin: 8px 0 0; color: #879d8e; font-size: 11px; }
+.today-date { display:flex; flex-direction:column; align-items:center; gap:3px; width:min(100%,430px); margin:12px auto 0; padding:10px 16px 11px; border:1px solid rgba(228,199,131,.34); border-radius:14px; color:#f0d796; background:linear-gradient(145deg,rgba(228,199,131,.11),rgba(228,199,131,.045)); box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 8px 22px rgba(0,0,0,.13); font-size:clamp(16px,4.6vw,20px); font-weight:700; line-height:1.5; text-align:center; font-variant-numeric:tabular-nums; }
+.today-label { color:#c8ad70; font-size:11px; font-weight:600; letter-spacing:.02em; }
+.today-value { color:#ffe8ad; font-family:"Amiri",serif; font-size:clamp(22px,6.2vw,28px); line-height:1.35; text-shadow:0 0 18px rgba(242,203,109,.16); }
 .footer { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; color: #c5b88e; font-family: 'Amiri', serif; font-size: 19px; }
 .footer-star { color: #dfc784; font-family: 'Tajawal', sans-serif; font-size: 14px; }
 .signature { display: flex; flex-direction: column; align-items: center; gap: 1px; margin: 7px auto 14px; }
@@ -1024,7 +1026,7 @@ html.motion-paused .moon-rays { animation: none; }
           </div>
           <p class="ambience-status" id="ambience-status" role="status" aria-live="polite"></p>
           <span class="scroll-hint" aria-hidden="true">اسحب لتحت<br>⌄</span>
-          <p class="today-date" id="today-date"></p>
+          <div class="today-date" id="today-date" aria-label="التاريخ الهجري اليوم"><span class="today-label">التاريخ الهجري اليوم</span><span class="today-value" id="today-hijri-value">٢٩ جمادى الآخرة ١٤٤٨ هـ</span></div>
           <audio id="ramadan-music" preload="none" loop></audio>
           <script>
           (function(){
@@ -1080,8 +1082,8 @@ html.motion-paused .moon-rays { animation: none; }
             <span class="mc-seal" aria-hidden="true"><svg class="mc-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6"><path d="M12.00 0.60 L13.95 7.29 L20.06 3.94 L16.71 10.05 L23.40 12.00 L16.71 13.95 L20.06 20.06 L13.95 16.71 L12.00 23.40 L10.05 16.71 L3.94 20.06 L7.29 13.95 L0.60 12.00 L7.29 10.05 L3.94 3.94 L10.05 7.29 Z"/></svg><svg class="mc-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.4C10.4 6.1 8.5 5.6 6.1 5.6v11.7c2.4 0 4.3.5 5.9 1.7 1.6-1.2 3.5-1.7 5.9-1.7V5.6c-2.4 0-4.3.5-5.9 1.8Z"/><path d="M12 7.4v11.6"/></svg></span>
             <span class="mc-body">
               <span class="mc-tag">جديد</span>
-              <h2 id="muallem-title">المصحف المعلم</h2>
-              <span class="mc-sub">تلاوة آية آية للحفظ: القارئ يقرأ والآية بتتعاد، الحصري والمنشاوي.</span>
+              <h2 id="muallem-title">المصحف</h2>
+              <span class="mc-sub">معلم · مجود · مرتل، بأصوات قرّاء مصريين.</span>
               <span class="mc-chips"><span>١١٤ سورة</span><span>كرّر الآية</span><span>بدون تحميل</span></span>
             </span>
             <span class="mc-go" aria-hidden="true">‹</span>
