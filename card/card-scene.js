@@ -855,35 +855,57 @@ export function drawCard(ctx, W, H, opt) {
   ctx.font = `500 38px ${FONT_UI}`;
   ctx.fillText(opt.closing || 'تقبّل الله منا ومنكم صالح الأعمال', W / 2, 1478);
 
+  // who the card is from: a personal signature above the site credit.
+  // An empty sender leaves the card exactly as it was.
+  const sender = String(opt.from || '').trim().replace(/\s+/g, ' ');
+  const yDiv = sender ? 1512 : 1540;
+  const yBrand = sender ? 1608 : 1600;
+  const yLink = sender ? 1660 : 1656;
+  if (sender) {
+    const line = 'من ' + sender;
+    let s = 34;
+    ctx.font = `700 ${s}px ${FONT_AR}`;
+    while (s > 20 && ctx.measureText(line).width > W - 240) {
+      s -= 1;
+      ctx.font = `700 ${s}px ${FONT_AR}`;
+    }
+    ctx.save();
+    ctx.shadowColor = 'rgba(246,200,96,0.35)';
+    ctx.shadowBlur = 14;
+    ctx.fillStyle = 'rgba(240,215,150,0.96)';
+    ctx.fillText(line, W / 2, 1556);
+    ctx.restore();
+  }
+
   ctx.save();
   ctx.strokeStyle = 'rgba(246,200,96,0.35)';
   ctx.lineWidth = 1.4;
   ctx.beginPath();
-  ctx.moveTo(W * 0.30, 1540); ctx.lineTo(W * 0.44, 1540);
-  ctx.moveTo(W * 0.56, 1540); ctx.lineTo(W * 0.70, 1540);
+  ctx.moveTo(W * 0.30, yDiv); ctx.lineTo(W * 0.44, yDiv);
+  ctx.moveTo(W * 0.56, yDiv); ctx.lineTo(W * 0.70, yDiv);
   ctx.stroke();
   ctx.restore();
-  for (const sgn of [-1, 1]) star8(ctx, W / 2 + sgn * W * 0.13, 1540, 11, 0, GOLD, 0.7, 1.3);
+  for (const sgn of [-1, 1]) star8(ctx, W / 2 + sgn * W * 0.13, yDiv, 11, 0, GOLD, 0.7, 1.3);
   // eight-point seal, stamped in the middle of the divider under the name
   ctx.save();
   ctx.strokeStyle = GOLD;
   ctx.globalAlpha = 0.28;
   ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.arc(W / 2, 1540, 27, 0, Math.PI * 2);
+  ctx.arc(W / 2, yDiv, 27, 0, Math.PI * 2);
   ctx.stroke();
   ctx.restore();
-  star8(ctx, W / 2, 1540, 16, 0, GOLD, 0.9, 1.6);
+  star8(ctx, W / 2, yDiv, 16, 0, GOLD, 0.9, 1.6);
 
   ctx.fillStyle = 'rgba(253,243,215,0.72)';
   ctx.font = `500 28px ${FONT_UI}`;
-  ctx.fillText('من موقع رمضان كريم', W / 2, 1600);
+  ctx.fillText('من موقع رمضان كريم', W / 2, yBrand);
 
   ctx.save();
   ctx.direction = 'ltr';
   ctx.fillStyle = GOLD;
   ctx.font = `700 38px ${FONT_NUM}`;
-  ctx.fillText(link, W / 2, 1656);
+  ctx.fillText(link, W / 2, yLink);
   ctx.restore();
 
   if (bg !== 'masjid') mosqueBase(ctx, W, H);

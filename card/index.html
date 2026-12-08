@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b17">
-<title>كارت تهنئة رمضانية بالصورة — اكتب اسمك ونزّل الكارت | رمضان كريم</title>
-<meta name="description" content="اعمل كارت تهنئة رمضان باسمك أو بأسامي العيلة، مقاس الستوري ١٠٨٠×١٩٢٠، بخط عربي جميل وخلفيات رمضانية، ونزّله صورة PNG بضغطة. مجاني وبدون تسجيل.">
+<title>كارت تهنئة للعيلة والأحباب — نزّل الكارت | رمضان كريم</title>
+<meta name="description" content="كارت تهنئة للعيلة والأحباب: اكتب أساميهم واسمك، اختار خلفية رمضانية، ونزّل كارت مقاس الستوري ١٠٨٠×١٩٢٠ صورة PNG بضغطة. مجاني وبدون تسجيل.">
 <link rel="canonical" href="https://ramadankarym.github.io/card/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:site_name" content="رمضان كريم">
-<meta property="og:title" content="كارت تهنئة رمضانية بالصورة | رمضان كريم">
-<meta property="og:description" content="اكتب اسمك أو أسامي العيلة، اختار الخلفية، ونزّل كارت تهنئة رمضان مقاس الستوري جاهز للمشاركة.">
+<meta property="og:title" content="كارت تهنئة للعيلة والأحباب | رمضان كريم">
+<meta property="og:description" content="كارت تهنئة للعيلة والأحباب: اكتب أساميهم، اختار الخلفية، ونزّل الكارت مقاس الستوري جاهز تبعته لهم.">
 <meta property="og:url" content="https://ramadankarym.github.io/card/">
 <meta property="og:image" content="https://ramadankarym.github.io/social-card-v2.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -78,30 +78,36 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <main>
   <div class="head">
     <a href="../"><img class="logo" src="../logo-256.webp" width="84" height="84" alt="شعار رمضان كريم"></a>
-    <h1>كارت تهنئة رمضانية بالصورة</h1>
-    <p class="lead">اكتب اسمك، اختار خلفية رمضانية، ونزّل كارت مقاس الستوري جاهز للمشاركة على واتساب وفيسبوك وإنستجرام.</p>
+    <h1>كارت تهنئة للعيلة والأحباب</h1>
+    <p class="lead">اكتب أسامي اللي بتحبهم، واسمك إنت كمان، ونزّل كارت مقاس الستوري تبعته لهم على واتساب وفيسبوك وإنستجرام.</p>
   </div>
 
   <div class="wrap">
     <section class="panel" aria-label="بيانات الكارت">
       <div class="tabs" role="tablist" aria-label="نوع الكارت">
-        <button class="tab is-on" id="tab-one" type="button" role="tab" aria-selected="true" data-mode="one">كارت باسم واحد</button>
-        <button class="tab" id="tab-family" type="button" role="tab" aria-selected="false" data-mode="family">كارت العيلة</button>
+        <button class="tab is-on" id="tab-family" type="button" role="tab" aria-selected="true" data-mode="family">كارت للعيلة والأحباب</button>
+        <button class="tab" id="tab-one" type="button" role="tab" aria-selected="false" data-mode="one">كارت لشخص واحد</button>
       </div>
 
-      <div class="field" id="one-fields">
-        <label for="name1">الاسم</label>
-        <input id="name1" type="text" maxlength="40" placeholder="مثال: حمادة زكريا" autocomplete="name" enterkeyhint="done">
+      <div class="field" id="family-fields">
+        <label for="family">الكارت لمين؟ اسم في كل سطر</label>
+        <textarea id="family" rows="8" maxlength="500" placeholder="ماما&#10;بابا&#10;أحمد&#10;فاطمة"></textarea>
+        <p class="hint" id="count">٠ من ١٠ أسامي</p>
       </div>
-      <div class="field" id="one-fields-2">
-        <label for="name2">اسم تاني (اختياري)</label>
+
+      <div class="field" id="one-fields" hidden>
+        <label for="name1">الكارت لمين؟</label>
+        <input id="name1" type="text" maxlength="40" placeholder="مثال: تيتا" autocomplete="off" enterkeyhint="done">
+      </div>
+      <div class="field" id="one-fields-2" hidden>
+        <label for="name2">اسم تاني معاه (اختياري)</label>
         <input id="name2" type="text" maxlength="40" placeholder="مثال: منى محمد">
       </div>
 
-      <div class="field" id="family-fields" hidden>
-        <label for="family">أسامي العيلة، اسم في كل سطر</label>
-        <textarea id="family" rows="8" maxlength="500" placeholder="حمادة&#10;منى&#10;محمد&#10;فاطمة"></textarea>
-        <p class="hint" id="count">٠ من ١٠ أسامي</p>
+      <div class="field">
+        <label for="sender">الكارت جاي من مين؟ (اختياري)</label>
+        <input id="sender" type="text" maxlength="40" placeholder="مثال: حمادة" autocomplete="name" enterkeyhint="done">
+        <p class="hint">اسمك بيظهر على الكارت في سطر «من …» فوق اسم الموقع.</p>
       </div>
 
       <div class="field">
@@ -131,11 +137,11 @@ import { BACKGROUNDS, drawBackground, drawCard, loadCardAssets } from './card-sc
 const cv = document.getElementById('card');
 const ctx = cv.getContext('2d');
 const el = (id) => document.getElementById(id);
-const name1 = el('name1'), name2 = el('name2'), family = el('family');
+const name1 = el('name1'), name2 = el('name2'), family = el('family'), sender = el('sender');
 const dl = el('download'), sh = el('share'), status = el('status'), count = el('count');
 const arNum = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
 
-const state = { mode: 'one', bg: BACKGROUNDS[0].id };
+const state = { mode: 'family', bg: BACKGROUNDS[0].id };
 let assets = null;
 let lastBlob = null;
 
@@ -149,7 +155,7 @@ function names() {
 function render() {
   if (!assets) return;
   const list = names();
-  drawCard(ctx, cv.width, cv.height, { bg: state.bg, names: list, logo: assets.logo });
+  drawCard(ctx, cv.width, cv.height, { bg: state.bg, names: list, logo: assets.logo, from: sender.value });
   lastBlob = null;
   const ready = list.length > 0;
   dl.disabled = !ready;
@@ -200,7 +206,7 @@ for (const b of BACKGROUNDS) {
   bgs.appendChild(btn);
 }
 
-for (const input of [name1, name2, family]) input.addEventListener('input', queue);
+for (const input of [name1, name2, family, sender]) input.addEventListener('input', queue);
 
 function toBlob() {
   return new Promise((res) => cv.toBlob((b) => { lastBlob = b; res(b); }, 'image/png'));
@@ -225,7 +231,7 @@ sh.addEventListener('click', async () => {
   const file = new File([b], 'ramadan-kareem-card.png', { type: 'image/png' });
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: 'كارت تهنئة رمضان', text: 'كل عام وأنتم بخير 🌙 اعمل كارتك من https://ramadankarym.github.io/card/' });
+      await navigator.share({ files: [file], title: 'كارت تهنئة للعيلة والأحباب', text: 'كل عام وأنتم بخير 🌙 اعمل كارت تهنئة للعيلة والأحباب من https://ramadankarym.github.io/card/' });
       return;
     }
   } catch (e) { if (e && e.name === 'AbortError') return; }
@@ -238,8 +244,12 @@ if (q.get('bg')) {
   const pick = bgs.querySelector('.bg[data-bg="' + q.get('bg').replace(/[^a-z]/g, '') + '"]');
   if (pick) pick.click();
 }
-if (q.get('n')) name1.value = q.get('n').slice(0, 40);
+if (q.get('n')) {
+  name1.value = q.get('n').slice(0, 40);
+  document.getElementById('tab-one').click();
+}
 if (q.get('n2')) name2.value = q.get('n2').slice(0, 40);
+if (q.get('from')) sender.value = q.get('from').slice(0, 40);
 if (q.get('names')) {
   family.value = q.get('names').split(/[,،\n]/).map((x) => x.trim()).filter(Boolean).slice(0, 10).join('\n');
   document.getElementById('tab-family').click();
