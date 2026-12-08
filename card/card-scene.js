@@ -912,7 +912,10 @@ export function drawCard(ctx, W, H, opt) {
   ctx.direction = 'ltr';
   ctx.fillStyle = GOLD;
   ctx.font = `700 36px ${FONT_NUM}`;
-  ctx.fillText(link, W / 2, yLinkLine);
+  // when the sender is the brand the credit slot is free, so the link takes it
+  // instead of leaving a hole under the divider. Ten pixels lower than the exact
+  // slot keeps a clear gap under the sender line.
+  ctx.fillText(link, W / 2, senderIsBrand ? yCredit + 10 : yLinkLine);
   ctx.restore();
 
   if (bg !== 'masjid') mosqueBase(ctx, W, H);
