@@ -185,31 +185,48 @@ function bgHilal(ctx, W, H) {
   ctx.fillRect(0, 0, W, H);
   starField(ctx, W, H, 21, 110, H * 0.55);
 
-  const cx = W * 0.205, cy = H * 0.108, R = W * 0.125;
-  const halo = ctx.createRadialGradient(cx, cy, R * 0.4, cx, cy, R * 2.6);
-  halo.addColorStop(0, 'rgba(255,222,150,0.26)');
+  const cx = W * 0.22, cy = H * 0.128, R = W * 0.088;
+  const halo = ctx.createRadialGradient(cx, cy, R * 0.7, cx, cy, R * 2.05);
+  halo.addColorStop(0, 'rgba(255,222,150,0.20)');
   halo.addColorStop(1, 'rgba(255,222,150,0)');
   ctx.fillStyle = halo;
   ctx.fillRect(0, 0, W, H);
 
-  const gold = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-  gold.addColorStop(0, '#ffe9b0');
-  gold.addColorStop(1, GOLD_DEEP);
+  const crescent = () => {
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.arc(cx + R * 0.44, cy - R * 0.16, R * 0.86, 0, Math.PI * 2, true);
+  };
+  const gold = ctx.createLinearGradient(cx - R, cy - R, cx + R * 0.5, cy + R);
+  gold.addColorStop(0, '#fff6d6');
+  gold.addColorStop(0.42, '#f0c877');
+  gold.addColorStop(1, '#a9762a');
   ctx.save();
   ctx.fillStyle = gold;
+  crescent();
+  ctx.fill();
+  // rim light and inner shading so it reads as a crescent, not a flat disc
+  ctx.save();
+  crescent();
+  ctx.clip();
+  ctx.beginPath();
+  ctx.arc(cx + R * 0.44, cy - R * 0.16, R * 0.86, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(86,56,12,0.20)';
+  ctx.lineWidth = 26;
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(86,56,12,0.34)';
+  ctx.lineWidth = 9;
+  ctx.stroke();
   ctx.beginPath();
   ctx.arc(cx, cy, R, 0, Math.PI * 2);
-  ctx.arc(cx + R * 0.44, cy - R * 0.16, R * 0.86, 0, Math.PI * 2, true);
-  ctx.fill();
-  ctx.restore();
-
-  ctx.save();
-  ctx.strokeStyle = 'rgba(246,200,96,0.35)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(W * 0.5, H * 1.02, W * 0.92, Math.PI * 1.12, Math.PI * 1.88);
+  ctx.strokeStyle = 'rgba(255,248,220,0.55)';
+  ctx.lineWidth = 5;
   ctx.stroke();
   ctx.restore();
+  ctx.restore();
+  sparkle(ctx, cx + R * 1.62, cy - R * 1.1, 10, GOLD, 0.85);
+  sparkle(ctx, cx + R * 0.95, cy + R * 1.45, 6, GOLD, 0.55);
+
 }
 
 function bgMasjid(ctx, W, H) {
@@ -523,7 +540,7 @@ function archPanel(ctx, W, top, bottom, halfW) {
   shape(15);
   ctx.stroke();
   ctx.restore();
-  star8(ctx, cx, top - 46, 20, 0, GOLD, 0.85, 1.6);
+  if (top - 46 > 640) star8(ctx, cx, top - 46, 20, 0, GOLD, 0.85, 1.6);
 }
 
 // Divider: a centre star with hairlines and two small stars at the ends.
@@ -605,7 +622,7 @@ function foil(ctx, x0, y0, x1, y1) {
   return g;
 }
 
-function themeFrame(ctx, W, H, theme) {
+function themeFrame(ctx, W, H, theme, bg) {
   if (theme === 'khayamiya') {
     ornamentBand(ctx, W, H, 40);
     rosette(ctx, 40 + 27, 40 + 27, 52);
@@ -625,7 +642,9 @@ function themeFrame(ctx, W, H, theme) {
     ctx.roundRect(56, 56, W - 112, H - 112, 6);
     ctx.stroke();
     ctx.restore();
-    arabesqueCorner(ctx, 60, 60, 1, 1, 210);
+    // the crescent background owns the top-left corner; a medallion there collides with it
+    if (bg !== 'hilal') arabesqueCorner(ctx, 60, 60, 1, 1, 210);
+    else star8(ctx, 62, 62, 13, 0, GOLD, 0.8, 1.6);
     arabesqueCorner(ctx, W - 60, 60, -1, 1, 210);
     arabesqueCorner(ctx, 60, H - 60, 1, -1, 210);
     arabesqueCorner(ctx, W - 60, H - 60, -1, -1, 210);
@@ -656,73 +675,98 @@ export function drawCard(ctx, W, H, opt) {
   ctx.clearRect(0, 0, W, H);
   drawBackground(ctx, W, H, bg);
   surfaceDepth(ctx, W, H);
-  themeFrame(ctx, W, H, theme);
+  themeFrame(ctx, W, H, theme, bg);
   stampLogo(ctx, W, H, opt.logo);
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.direction = 'rtl';
 
-  // small line first, then the title, then the name as the hero
-  ctx.fillStyle = 'rgba(253,243,215,0.90)';
-  ctx.font = `500 34px ${FONT_UI}`;
-  ctx.fillText(opt.subtitle || 'رمضان ١٤٤٨ هـ · فبراير ٢٠٢٧', W / 2, 340);
-
+  // title first, then the small date line, then the name as the hero
   ctx.save();
   ctx.shadowColor = 'rgba(246,200,96,0.40)';
   ctx.shadowBlur = 34;
   ctx.fillStyle = GOLD;
   ctx.font = `700 ${family ? 78 : 96}px ${FONT_AR}`;
-  ctx.fillText('رمضان كريم', W / 2, 452);
+  ctx.fillText('رمضان كريم', W / 2, 402);
   ctx.restore();
 
-  dividerOrnament(ctx, W, 546);
+  ctx.fillStyle = 'rgba(253,243,215,0.90)';
+  ctx.font = `500 34px ${FONT_UI}`;
+  ctx.fillText(opt.subtitle || 'رمضان ١٤٤٨ هـ · فبراير ٢٠٢٧', W / 2, 492);
 
-  const text = names.join(' و ');
-  const fitted = text ? fitNames(ctx, text, {
-    maxW: W - 250,
-    maxH: 640,
-    maxLines: family ? 5 : 3,
-    maxSize: family ? 150 : 268,
-    minSize: 42,
-    preferSingle: !family,
-  }) : null;
-  const totalH = fitted ? fitted.lines.length * fitted.lh : 110;
+  dividerOrnament(ctx, W, 556);
+
   const cy = 1040;
+  const LH = 1.26;
+  const maxW = names.length > 1 ? W - 320 : W - 250;
+  const lines = [];
+  if (names.length === 1) {
+    const one = fitNames(ctx, names[0], {
+      maxW, maxH: 640, maxLines: 1, maxSize: 268, minSize: 56, preferSingle: true,
+    });
+    lines.push({ text: names[0], size: one.size, lh: one.size * LH });
+  } else if (names.length > 1) {
+    // One name per line, and never split inside a name. A name that is much longer
+    // than the rest shrinks on its own instead of dragging the whole block down.
+    const maxSize = names.length <= 4 ? 190 : 150, minSize = 40;
+    const fits = names.map((n) => {
+      let s = maxSize;
+      while (s > minSize) {
+        ctx.font = `700 ${s}px ${FONT_AR}`;
+        if (ctx.measureText(n).width <= maxW) break;
+        s -= 2;
+      }
+      return s;
+    });
+    const sorted = fits.slice().sort((a, b) => a - b);
+    let base = sorted[0];
+    if (sorted.length > 1 && sorted[0] < sorted[1] * 0.72) base = sorted[1];
+    let sizes = fits.map((f) => Math.min(f, base));
+    const blockH = () => sizes.reduce((a, s) => a + s * LH, 0);
+    if (blockH() > 700) {
+      const k = 700 / blockH();
+      sizes = sizes.map((s, i) => Math.max(minSize, Math.min(s * k, fits[i])));
+    }
+    names.forEach((n, i) => lines.push({ text: n, size: sizes[i], lh: sizes[i] * LH }));
+  }
+  const totalH = lines.length ? lines.reduce((a, l) => a + l.lh, 0) : 110;
 
   if (theme === 'arabesque') {
-    const reach = Math.max(totalH / 2 + 150, 320);
-    archPanel(ctx, W, cy - reach, Math.min(cy + reach, 1412), W * 0.395);
+    const top = cy - Math.max(totalH / 2 + 175, 320);
+    const bottom = Math.min(cy + totalH / 2 + 120, 1420);
+    archPanel(ctx, W, top, bottom, W * 0.395);
   }
 
-  if (fitted) {
-    let y = cy - totalH / 2 + fitted.lh / 2;
+  if (lines.length) {
+    let y = cy - totalH / 2;
     const grad = foil(ctx, 0, cy - totalH / 2, 0, cy + totalH / 2);
-    ctx.font = `700 ${fitted.size}px ${FONT_AR}`;
-    for (const line of fitted.lines) {
+    for (const line of lines) {
+      const ly = y + line.lh / 2;
+      ctx.font = `700 ${line.size}px ${FONT_AR}`;
       // deep shadow for lift
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.60)';
       ctx.shadowBlur = 30;
       ctx.shadowOffsetY = 6;
       ctx.fillStyle = 'rgba(9,26,20,0.55)';
-      ctx.fillText(line, W / 2, y);
+      ctx.fillText(line.text, W / 2, ly);
       ctx.restore();
       // foil face
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.35)';
       ctx.shadowBlur = 10;
       ctx.fillStyle = grad;
-      ctx.fillText(line, W / 2, y);
+      ctx.fillText(line.text, W / 2, ly);
       ctx.restore();
       // crisp rim so the letters read as metal
       ctx.save();
       ctx.globalAlpha = 0.5;
       ctx.strokeStyle = 'rgba(255,247,214,0.38)';
-      ctx.lineWidth = Math.max(1, fitted.size * 0.008);
-      ctx.strokeText(line, W / 2, y);
+      ctx.lineWidth = Math.max(1, line.size * 0.008);
+      ctx.strokeText(line.text, W / 2, ly);
       ctx.restore();
-      y += fitted.lh;
+      y += line.lh;
     }
   } else {
     ctx.fillStyle = 'rgba(253,243,215,0.55)';
