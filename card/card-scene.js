@@ -83,15 +83,15 @@ function bgFanous(ctx, W, H) {
   ctx.fillRect(0, 0, W, H);
 
   const lanterns = [
-    { x: W * 0.118, y: H * 0.026, s: 1.05, a: 1 },
-    { x: W * 0.882, y: H * 0.068, s: 0.94, a: 1 },
+    { x: W * 0.172, y: H * 0.052, s: 1.02, a: 1 },
+    { x: W * 0.828, y: H * 0.088, s: 0.92, a: 1 },
   ];
   const k = Math.min(W / 1080, H / 1920);
-  for (const L of lanterns) fanous(ctx, L.x, L.y, 158 * L.s * k, L.a);
+  for (const L of lanterns) fanous(ctx, L.x, L.y, 150 * L.s * k, L.a, H * 0.028);
 }
 
 // One hanging fanous: chain, dome cap, glass body with three lit panes, foot.
-function fanous(ctx, x, topY, w, alpha) {
+function fanous(ctx, x, topY, w, alpha, chainFrom) {
   const h = w * 1.95;
   ctx.save();
   ctx.globalAlpha = alpha;
@@ -108,7 +108,7 @@ function fanous(ctx, x, topY, w, alpha) {
   ctx.strokeStyle = 'rgba(228,199,131,0.75)';
   ctx.lineWidth = Math.max(2, w * 0.02);
   ctx.beginPath();
-  ctx.moveTo(x, 0);
+  ctx.moveTo(x, chainFrom || 0);
   ctx.lineTo(x, topY);
   ctx.stroke();
 
@@ -319,6 +319,12 @@ function wrapText(ctx, text, maxW) {
 }
 
 function fitNames(ctx, text, opt) {
+  if (opt.preferSingle) {
+    for (let size = opt.maxSize; size >= opt.minSize + 40; size -= 2) {
+      ctx.font = `700 ${size}px ${FONT_AR}`;
+      if (ctx.measureText(text).width <= opt.maxW) return { size, lines: [text], lh: size * 1.26 };
+    }
+  }
   let last = null;
   for (let size = opt.maxSize; size >= opt.minSize; size -= 2) {
     ctx.font = `700 ${size}px ${FONT_AR}`;
@@ -354,8 +360,8 @@ function drawFrame(ctx, W, H) {
 
 function stampLogo(ctx, W, H, logo) {
   if (!logo || !logo.naturalWidth) return;
-  const d = 148;
-  const x = Math.round(W / 2 - d / 2), y = 168;
+  const d = 132;
+  const x = Math.round(W / 2 - d / 2), y = 124;
   ctx.save();
   ctx.shadowColor = 'rgba(246,200,96,0.40)';
   ctx.shadowBlur = d * 0.4;
@@ -382,121 +388,371 @@ function stampLogo(ctx, W, H, logo) {
   ctx.restore();
 }
 
+// ---------- ornament primitives ----------
+function star8Path(ctx, cx, cy, R, rot) {
+  ctx.beginPath();
+  for (let i = 0; i < 16; i++) {
+    const a = (rot || 0) + (i * Math.PI) / 8;
+    const rr = i % 2 === 0 ? R : R * 0.52;
+    const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+    if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+  }
+  ctx.closePath();
+}
+
+function star8(ctx, cx, cy, R, rot, color, alpha, lw, fill) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  star8Path(ctx, cx, cy, R, rot);
+  if (fill) { ctx.fillStyle = color; ctx.fill(); }
+  if (lw) { ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.stroke(); }
+  ctx.restore();
+}
+
+// Khayamiya-style band: a row of eight-point stars with small diamonds between them.
+function ornamentBand(ctx, W, H, inset) {
+  const bandH = 54;
+  const mid = inset + bandH / 2;
+  const unit = 96;
+  const R = 24;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(246,200,96,0.55)';
+  ctx.lineWidth = 1.6;
+  for (const y of [inset, inset + bandH]) {
+    ctx.beginPath();
+    ctx.moveTo(inset + 34, y); ctx.lineTo(W - inset - 34, y);
+    ctx.moveTo(inset + 34, H - y); ctx.lineTo(W - inset - 34, H - y);
+    ctx.moveTo(y, inset + 34); ctx.lineTo(y, H - inset - 34);
+    ctx.moveTo(W - y, inset + 34); ctx.lineTo(W - y, H - inset - 34);
+    ctx.stroke();
+  }
+  for (let x = inset + 60; x <= W - inset - 60; x += unit) {
+    star8(ctx, x, mid, R, 0, GOLD, 0.85, 1.6);
+    star8(ctx, x, H - mid, R, 0, GOLD, 0.85, 1.6);
+    const d = 8;
+    for (const yy of [mid, H - mid]) {
+      ctx.save();
+      ctx.globalAlpha = 0.55;
+      ctx.fillStyle = GOLD;
+      for (const dx of [-unit / 2, unit / 2]) {
+        ctx.beginPath();
+        ctx.moveTo(x + dx, yy - d); ctx.lineTo(x + dx + d, yy);
+        ctx.lineTo(x + dx, yy + d); ctx.lineTo(x + dx - d, yy);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+  for (let y = inset + 60; y <= H - inset - 60; y += unit) {
+    star8(ctx, mid, y, R, 0, GOLD, 0.85, 1.6);
+    star8(ctx, W - mid, y, R, 0, GOLD, 0.85, 1.6);
+  }
+  ctx.restore();
+}
+
+// Corner rosette: eight-point star over a ring, with eight petals.
+function rosette(ctx, cx, cy, R) {
+  ctx.save();
+  ctx.strokeStyle = GOLD;
+  ctx.globalAlpha = 0.9;
+  ctx.lineWidth = 2;
+  star8Path(ctx, cx, cy, R, 0); ctx.stroke();
+  star8Path(ctx, cx, cy, R * 0.92, Math.PI / 8); ctx.stroke();
+  ctx.globalAlpha = 0.6;
+  ctx.beginPath(); ctx.arc(cx, cy, R * 0.42, 0, Math.PI * 2); ctx.stroke();
+  ctx.globalAlpha = 0.45;
+  for (let i = 0; i < 8; i++) {
+    const a = (i * Math.PI) / 4;
+    ctx.beginPath();
+    ctx.ellipse(cx + Math.cos(a) * R * 0.24, cy + Math.sin(a) * R * 0.24, R * 0.2, R * 0.08, a, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Arabesque corner: a quarter arc with small leaves and a corner medallion.
+function arabesqueCorner(ctx, x, y, sx, sy, size) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(sx, sy);
+  ctx.strokeStyle = GOLD;
+  const r = size * 0.62;
+  ctx.globalAlpha = 0.5;
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI / 2);
+  ctx.stroke();
+  ctx.globalAlpha = 0.28;
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.arc(0, 0, r * 1.16, 0, Math.PI / 2);
+  ctx.stroke();
+  ctx.globalAlpha = 0.45;
+  ctx.lineWidth = 1.3;
+  for (let i = 0; i <= 4; i++) {
+    const a = (i * Math.PI) / 8;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    ctx.quadraticCurveTo(Math.cos(a - 0.10) * r * 1.22, Math.sin(a - 0.10) * r * 1.22, Math.cos(a + 0.10) * r * 1.38, Math.sin(a + 0.10) * r * 1.38);
+    ctx.stroke();
+  }
+  ctx.restore();
+  rosette(ctx, x + sx * 36, y + sy * 36, size * 0.30);
+}
+
+// Pointed arch behind the name, drawn as a closed double outline with a star at the apex.
+function archPanel(ctx, W, top, bottom, halfW) {
+  const cx = W / 2;
+  const shape = (k) => {
+    ctx.beginPath();
+    ctx.moveTo(cx - halfW + k, bottom - k);
+    ctx.lineTo(cx - halfW + k, top + 200);
+    ctx.bezierCurveTo(cx - halfW + k, top + 70, cx - 130, top + 6 + k, cx, top - 26 + k);
+    ctx.bezierCurveTo(cx + 130, top + 6 + k, cx + halfW - k, top + 70, cx + halfW - k, top + 200);
+    ctx.lineTo(cx + halfW - k, bottom - k);
+    ctx.closePath();
+  };
+  ctx.save();
+  ctx.strokeStyle = GOLD;
+  ctx.globalAlpha = 0.5;
+  ctx.lineWidth = 2.4;
+  shape(0);
+  ctx.stroke();
+  ctx.globalAlpha = 0.26;
+  ctx.lineWidth = 1.2;
+  shape(15);
+  ctx.stroke();
+  ctx.restore();
+  star8(ctx, cx, top - 46, 20, 0, GOLD, 0.85, 1.6);
+}
+
+// Divider: a centre star with hairlines and two small stars at the ends.
+function dividerOrnament(ctx, W, y) {
+  ctx.save();
+  ctx.strokeStyle = 'rgba(246,200,96,0.55)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(W * 0.285, y); ctx.lineTo(W * 0.425, y);
+  ctx.moveTo(W * 0.575, y); ctx.lineTo(W * 0.715, y);
+  ctx.stroke();
+  ctx.restore();
+  star8(ctx, W / 2, y, 17, 0, GOLD, 0.95, 1.8);
+  star8(ctx, W * 0.262, y, 8, 0, GOLD, 0.7, 1.3);
+  star8(ctx, W * 0.738, y, 8, 0, GOLD, 0.7, 1.3);
+}
+
+// ---------- surface: depth, grain, vignette ----------
+let GRAIN = null;
+function grainPattern(ctx) {
+  if (!GRAIN) {
+    const size = 160;
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const g = c.getContext('2d');
+    const img = g.createImageData(size, size);
+    const rnd = seeded(17);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = 180 + Math.floor(rnd() * 75);
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+      img.data[i + 3] = 11;
+    }
+    g.putImageData(img, 0, 0);
+    GRAIN = c;
+  }
+  return ctx.createPattern(GRAIN, 'repeat');
+}
+
+function surfaceDepth(ctx, W, H) {
+  // soft top light and a warm glow behind the name
+  const top = ctx.createRadialGradient(W / 2, -H * 0.05, 0, W / 2, -H * 0.05, W * 1.05);
+  top.addColorStop(0, 'rgba(255,226,160,0.14)');
+  top.addColorStop(1, 'rgba(255,226,160,0)');
+  ctx.fillStyle = top;
+  ctx.fillRect(0, 0, W, H);
+  const warm = ctx.createRadialGradient(W / 2, H * 0.52, 0, W / 2, H * 0.52, W * 0.72);
+  warm.addColorStop(0, 'rgba(246,200,96,0.10)');
+  warm.addColorStop(1, 'rgba(246,200,96,0)');
+  ctx.fillStyle = warm;
+  ctx.fillRect(0, 0, W, H);
+  // vignette
+  const v = ctx.createRadialGradient(W / 2, H * 0.46, W * 0.30, W / 2, H * 0.52, W * 1.08);
+  v.addColorStop(0, 'rgba(0,0,0,0)');
+  v.addColorStop(0.65, 'rgba(0,0,0,0.22)');
+  v.addColorStop(1, 'rgba(0,0,0,0.62)');
+  ctx.fillStyle = v;
+  ctx.fillRect(0, 0, W, H);
+  // film grain
+  const pat = grainPattern(ctx);
+  if (pat) {
+    ctx.save();
+    ctx.globalAlpha = 0.32;
+    ctx.fillStyle = pat;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+}
+
+// Gold foil: light and shadow bands across the letters, like stamped metal.
+function foil(ctx, x0, y0, x1, y1) {
+  const g = ctx.createLinearGradient(x0, y0, x1, y1);
+  g.addColorStop(0.00, '#fff8dc');
+  g.addColorStop(0.18, '#f2cd7c');
+  g.addColorStop(0.38, '#c0913a');
+  g.addColorStop(0.52, '#ffe9ab');
+  g.addColorStop(0.70, '#dcae56');
+  g.addColorStop(0.86, '#a9762a');
+  g.addColorStop(1.00, '#e8c47a');
+  return g;
+}
+
+function themeFrame(ctx, W, H, theme) {
+  if (theme === 'khayamiya') {
+    ornamentBand(ctx, W, H, 40);
+    rosette(ctx, 40 + 27, 40 + 27, 52);
+    rosette(ctx, W - 40 - 27, 40 + 27, 52);
+    rosette(ctx, 40 + 27, H - 40 - 27, 52);
+    rosette(ctx, W - 40 - 27, H - 40 - 27, 52);
+  } else if (theme === 'arabesque') {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(246,200,96,0.5)';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.roundRect(44, 44, W - 88, H - 88, 8);
+    ctx.stroke();
+    ctx.globalAlpha = 0.55;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(56, 56, W - 112, H - 112, 6);
+    ctx.stroke();
+    ctx.restore();
+    arabesqueCorner(ctx, 60, 60, 1, 1, 210);
+    arabesqueCorner(ctx, W - 60, 60, -1, 1, 210);
+    arabesqueCorner(ctx, 60, H - 60, 1, -1, 210);
+    arabesqueCorner(ctx, W - 60, H - 60, -1, -1, 210);
+  } else {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(246,200,96,0.42)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.roundRect(48, 48, W - 96, H - 96, 4);
+    ctx.stroke();
+    ctx.restore();
+    for (const [x, y] of [[48, 48], [W - 48, 48], [48, H - 48], [W - 48, H - 48]]) {
+      star8(ctx, x, y, 14, 0, GOLD, 0.9, 1.6);
+    }
+  }
+}
+
+export const THEMES = ['khayamiya', 'arabesque', 'minimal'];
+
 export function drawCard(ctx, W, H, opt) {
   const names = (opt.names || []).filter(Boolean);
   const bg = opt.bg || 'fanous';
+  const theme = THEMES.indexOf(opt.theme) >= 0 ? opt.theme : 'khayamiya';
   const link = opt.link || 'ramadankarym.github.io';
+  const family = names.length > 1;
 
   ctx.save();
   ctx.clearRect(0, 0, W, H);
   drawBackground(ctx, W, H, bg);
-  drawFrame(ctx, W, H);
+  surfaceDepth(ctx, W, H);
+  themeFrame(ctx, W, H, theme);
   stampLogo(ctx, W, H, opt.logo);
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.direction = 'rtl';
 
-  // title
+  // small line first, then the title, then the name as the hero
+  ctx.fillStyle = 'rgba(253,243,215,0.90)';
+  ctx.font = `500 34px ${FONT_UI}`;
+  ctx.fillText(opt.subtitle || 'رمضان ١٤٤٨ هـ · فبراير ٢٠٢٧', W / 2, 340);
+
   ctx.save();
-  ctx.shadowColor = 'rgba(246,200,96,0.45)';
-  ctx.shadowBlur = 40;
+  ctx.shadowColor = 'rgba(246,200,96,0.40)';
+  ctx.shadowBlur = 34;
   ctx.fillStyle = GOLD;
-  ctx.font = `700 104px ${FONT_AR}`;
-  ctx.fillText('رمضان كريم', W / 2, 410);
+  ctx.font = `700 ${family ? 78 : 96}px ${FONT_AR}`;
+  ctx.fillText('رمضان كريم', W / 2, 452);
   ctx.restore();
 
-  // year line, Arabic-Indic numerals
-  ctx.fillStyle = 'rgba(253,243,215,0.9)';
-  ctx.font = `500 36px ${FONT_UI}`;
-  ctx.fillText(opt.subtitle || 'رمضان ١٤٤٨ هـ · فبراير ٢٠٢٧', W / 2, 486);
+  dividerOrnament(ctx, W, 546);
 
-  // ornament divider
-  ctx.save();
-  ctx.strokeStyle = 'rgba(246,200,96,0.6)';
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.moveTo(W * 0.30, 546); ctx.lineTo(W * 0.44, 546);
-  ctx.moveTo(W * 0.56, 546); ctx.lineTo(W * 0.70, 546);
-  ctx.stroke();
-  ctx.restore();
-  sparkle(ctx, W / 2, 546, 17, GOLD, 1);
-
-  // greeting line above the names
-  ctx.fillStyle = CREAM;
-  ctx.font = `500 44px ${FONT_UI}`;
-  ctx.fillText(opt.lead || 'كل عام وأنتم بخير', W / 2, 640);
-
-  // names panel: sized to the names, and the panel plus the closing wish centred in the middle band
-  const px = 92, pw = W - 184;
-  const text = names.length ? names.join(' و ') : '';
+  const text = names.join(' و ');
   const fitted = text ? fitNames(ctx, text, {
-    maxW: pw - 130,
-    maxH: 520,
-    maxLines: names.length > 1 ? 6 : 3,
-    maxSize: names.length > 1 ? 120 : 205,
-    minSize: 38,
+    maxW: W - 250,
+    maxH: 640,
+    maxLines: family ? 5 : 3,
+    maxSize: family ? 150 : 268,
+    minSize: 42,
+    preferSingle: !family,
   }) : null;
-  const blockH = fitted ? fitted.lines.length * fitted.lh : 120;
-  const ph = Math.max(names.length > 1 ? 460 : 560, Math.min(690, Math.round(blockH + 170)));
-  const py = 706;
+  const totalH = fitted ? fitted.lines.length * fitted.lh : 110;
+  const cy = 1040;
 
-  ctx.save();
-  ctx.beginPath();
-  ctx.roundRect(px, py, pw, ph, 44);
-  ctx.fillStyle = 'rgba(4,18,14,0.62)';
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(246,200,96,0.34)';
-  ctx.lineWidth = 2.5;
-  ctx.stroke();
-  ctx.restore();
+  if (theme === 'arabesque') {
+    const reach = Math.max(totalH / 2 + 150, 320);
+    archPanel(ctx, W, cy - reach, Math.min(cy + reach, 1412), W * 0.395);
+  }
 
   if (fitted) {
-    const totalH = fitted.lines.length * fitted.lh;
-    let y = py + ph / 2 - totalH / 2 + fitted.lh / 2;
-    const grad = ctx.createLinearGradient(0, py, 0, py + ph);
-    grad.addColorStop(0, '#ffeeb8');
-    grad.addColorStop(0.55, GOLD);
-    grad.addColorStop(1, '#e2b45c');
+    let y = cy - totalH / 2 + fitted.lh / 2;
+    const grad = foil(ctx, 0, cy - totalH / 2, 0, cy + totalH / 2);
     ctx.font = `700 ${fitted.size}px ${FONT_AR}`;
     for (const line of fitted.lines) {
+      // deep shadow for lift
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.45)';
-      ctx.shadowBlur = 22;
+      ctx.shadowColor = 'rgba(0,0,0,0.60)';
+      ctx.shadowBlur = 30;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = 'rgba(9,26,20,0.55)';
+      ctx.fillText(line, W / 2, y);
+      ctx.restore();
+      // foil face
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.35)';
+      ctx.shadowBlur = 10;
       ctx.fillStyle = grad;
       ctx.fillText(line, W / 2, y);
+      ctx.restore();
+      // crisp rim so the letters read as metal
+      ctx.save();
+      ctx.globalAlpha = 0.5;
+      ctx.strokeStyle = 'rgba(255,247,214,0.38)';
+      ctx.lineWidth = Math.max(1, fitted.size * 0.008);
+      ctx.strokeText(line, W / 2, y);
       ctx.restore();
       y += fitted.lh;
     }
   } else {
     ctx.fillStyle = 'rgba(253,243,215,0.55)';
     ctx.font = `500 40px ${FONT_UI}`;
-    ctx.fillText('اكتب الاسم هنا', W / 2, py + ph / 2);
+    ctx.fillText('اكتب الاسم هنا', W / 2, cy);
   }
 
-  // closing wish, then the brand block follows it so the card never leaves a hole in the middle
-  const closingY = py + ph + 92;
-  ctx.fillStyle = 'rgba(253,243,215,0.92)';
-  ctx.font = `500 40px ${FONT_UI}`;
-  ctx.fillText(opt.closing || 'تقبّل الله منا ومنكم صالح الأعمال', W / 2, closingY);
+  // closing wish + brand
+  ctx.fillStyle = 'rgba(253,243,215,0.88)';
+  ctx.font = `500 38px ${FONT_UI}`;
+  ctx.fillText(opt.closing || 'تقبّل الله منا ومنكم صالح الأعمال', W / 2, 1508);
 
-  const brandY = Math.min(closingY + 132, 1610);
-  sparkle(ctx, W / 2, brandY, 15, GOLD, 0.85);
-  ctx.fillStyle = 'rgba(253,243,215,0.75)';
-  ctx.font = `500 30px ${FONT_UI}`;
-  ctx.fillText('من موقع رمضان كريم', W / 2, brandY + 82);
+  ctx.save();
+  ctx.strokeStyle = 'rgba(246,200,96,0.35)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(W * 0.34, 1576); ctx.lineTo(W * 0.66, 1576);
+  ctx.stroke();
+  ctx.restore();
+  star8(ctx, W / 2, 1576, 12, 0, GOLD, 0.8, 1.4);
+
+  ctx.fillStyle = 'rgba(253,243,215,0.72)';
+  ctx.font = `500 28px ${FONT_UI}`;
+  ctx.fillText('من موقع رمضان كريم', W / 2, 1646);
 
   ctx.save();
   ctx.direction = 'ltr';
   ctx.fillStyle = GOLD;
-  ctx.font = `700 40px ${FONT_NUM}`;
-  ctx.fillText(link, W / 2, brandY + 142);
-  ctx.restore();
-
-  ctx.save();
-  ctx.fillStyle = 'rgba(246,200,96,0.55)';
-  ctx.font = `400 26px ${FONT_NUM}`;
-  ctx.fillText('✦ ✦ ✦', W / 2, Math.min(brandY + 212, 1832));
+  ctx.font = `700 38px ${FONT_NUM}`;
+  ctx.fillText(link, W / 2, 1704);
   ctx.restore();
 
   ctx.restore();
