@@ -856,11 +856,13 @@ export function drawCard(ctx, W, H, opt) {
   ctx.fillText(opt.closing || 'تقبّل الله منا ومنكم صالح الأعمال', W / 2, 1478);
 
   // who the card is from: a personal signature above the site credit.
-  // An empty sender leaves the card exactly as it was.
-  const sender = String(opt.from || '').trim().replace(/\s+/g, ' ');
+  // An empty sender leaves the card exactly as it was. A sender that is the
+  // brand itself replaces the site credit instead of printing it twice.
+  const sender = String(opt.from || '').trim().replace(/\s+/g, ' ').replace(/^من\s+/, '');
+  const senderIsBrand = /^(موقع\s+)?رمضان\s+كريم$/.test(sender);
   const yDiv = sender ? 1512 : 1540;
   const yBrand = sender ? 1608 : 1600;
-  const yLink = sender ? 1660 : 1656;
+  const yLink = sender ? (senderIsBrand ? 1616 : 1660) : 1656;
   if (sender) {
     const line = 'من ' + sender;
     let s = 34;
@@ -897,9 +899,11 @@ export function drawCard(ctx, W, H, opt) {
   ctx.restore();
   star8(ctx, W / 2, yDiv, 16, 0, GOLD, 0.9, 1.6);
 
-  ctx.fillStyle = 'rgba(253,243,215,0.72)';
-  ctx.font = `500 28px ${FONT_UI}`;
-  ctx.fillText('من موقع رمضان كريم', W / 2, yBrand);
+  if (!senderIsBrand) {
+    ctx.fillStyle = 'rgba(253,243,215,0.72)';
+    ctx.font = `500 28px ${FONT_UI}`;
+    ctx.fillText('من موقع رمضان كريم', W / 2, yBrand);
+  }
 
   ctx.save();
   ctx.direction = 'ltr';
