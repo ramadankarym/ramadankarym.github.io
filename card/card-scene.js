@@ -336,15 +336,17 @@ function wrapText(ctx, text, maxW) {
 }
 
 function fitNames(ctx, text, opt) {
+  const fam = opt.font || FONT_AR;
+  const wt = opt.weight || 700;
   if (opt.preferSingle) {
     for (let size = opt.maxSize; size >= opt.minSize + 40; size -= 2) {
-      ctx.font = `700 ${size}px ${FONT_AR}`;
+      ctx.font = `${wt} ${size}px ${fam}`;
       if (ctx.measureText(text).width <= opt.maxW) return { size, lines: [text], lh: size * 1.26 };
     }
   }
   let last = null;
   for (let size = opt.maxSize; size >= opt.minSize; size -= 2) {
-    ctx.font = `700 ${size}px ${FONT_AR}`;
+    ctx.font = `${wt} ${size}px ${fam}`;
     const lines = wrapText(ctx, text, opt.maxW);
     const lh = size * 1.26;
     last = { size, lines, lh };
@@ -765,34 +767,38 @@ export function drawCard(ctx, W, H, opt) {
 
   const cy = 1040;
   const LH = 1.26;
-  const maxW = names.length > 1 ? W - 320 : W - 340;
+  const nameFont = opt.fontFamily || FONT_AR;
+  const nameWeight = opt.nameWeight || 700;
+  // letter and word spacing are tuned per font so every face reads at the same weight
+  ctx.letterSpacing = `${opt.tracking || 0}px`;
+  ctx.wordSpacing = `${opt.wordSpacing || 0}px`;
+  const maxW = names.length > 1 ? W - 320 : W - 250;
   const lines = [];
   if (names.length === 1) {
     const one = fitNames(ctx, names[0], {
-      maxW, maxH: 640, maxLines: 1, maxSize: 268, minSize: 56, preferSingle: true,
+      maxW, maxH: 640, maxLines: 1, maxSize: opt.maxNameSize || 268, minSize: 56, preferSingle: true, font: nameFont, weight: nameWeight,
     });
     lines.push({ text: names[0], size: one.size, lh: one.size * LH });
   } else if (names.length > 1) {
     // One name per line, and never split inside a name. A name that is much longer
     // than the rest shrinks on its own instead of dragging the whole block down.
-    const maxSize = names.length <= 4 ? 190 : 150, minSize = 40;
+    const maxSize = opt.maxNameSize || (names.length <= 4 ? 190 : 150), minSize = 40;
     const fits = names.map((n) => {
       let s = maxSize;
       while (s > minSize) {
-        ctx.font = `700 ${s}px ${FONT_AR}`;
+        ctx.font = `${nameWeight} ${s}px ${nameFont}`;
         if (ctx.measureText(n).width <= maxW) break;
         s -= 2;
       }
       return s;
     });
-    const sorted = fits.slice().sort((a, b) => a - b);
-    let base = sorted[0];
-    if (sorted.length > 1 && sorted[0] < sorted[1] * 0.72) base = sorted[1];
-    let sizes = fits.map((f) => Math.min(f, base));
+    // one size for every name, set by the longest name in the list
+    let base = Math.min(...fits);
+    let sizes = fits.map(() => base);
     const blockH = () => sizes.reduce((a, s) => a + s * LH, 0);
     if (blockH() > 700) {
       const k = 700 / blockH();
-      sizes = sizes.map((s, i) => Math.max(minSize, Math.min(s * k, fits[i])));
+      sizes = sizes.map((s) => Math.max(minSize, s * k));
     }
     names.forEach((n, i) => lines.push({ text: n, size: sizes[i], lh: sizes[i] * LH }));
   }
@@ -806,14 +812,10 @@ export function drawCard(ctx, W, H, opt) {
 
   if (lines.length) {
     let y = cy - totalH / 2;
-    let lastY = cy, lastW = 0, lastSize = 0;
     const grad = foil(ctx, 0, cy - totalH / 2, 0, cy + totalH / 2);
     for (const line of lines) {
       const ly = y + line.lh / 2;
-      ctx.font = `700 ${line.size}px ${FONT_AR}`;
-      lastY = ly;
-      lastSize = line.size;
-      lastW = ctx.measureText(line.text).width;
+      ctx.font = `${nameWeight} ${line.size}px ${nameFont}`;
       // deep shadow for lift
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.60)';
@@ -838,15 +840,13 @@ export function drawCard(ctx, W, H, opt) {
       ctx.restore();
       y += line.lh;
     }
-    // small eight-point seal: beside the name when the name leaves room, else just under it
-    const sealX = W / 2 - lastW / 2 - 22;
-    if (sealX > 130) star8(ctx, sealX, lastY, 15, 0, GOLD, 0.85, 1.5);
-    else star8(ctx, W / 2, lastY + lastSize * 0.35 + 50, 13, 0, GOLD, 0.8, 1.4);
   } else {
     ctx.fillStyle = 'rgba(253,243,215,0.55)';
     ctx.font = `500 40px ${FONT_UI}`;
     ctx.fillText('اكتب الاسم هنا', W / 2, cy);
   }
+  ctx.letterSpacing = '0px';
+  ctx.wordSpacing = '0px';
 
   // closing wish + brand
   ctx.fillStyle = 'rgba(253,243,215,0.88)';
@@ -857,10 +857,21 @@ export function drawCard(ctx, W, H, opt) {
   ctx.strokeStyle = 'rgba(246,200,96,0.35)';
   ctx.lineWidth = 1.4;
   ctx.beginPath();
-  ctx.moveTo(W * 0.34, 1540); ctx.lineTo(W * 0.66, 1540);
+  ctx.moveTo(W * 0.30, 1540); ctx.lineTo(W * 0.44, 1540);
+  ctx.moveTo(W * 0.56, 1540); ctx.lineTo(W * 0.70, 1540);
   ctx.stroke();
   ctx.restore();
-  star8(ctx, W / 2, 1540, 12, 0, GOLD, 0.8, 1.4);
+  for (const sgn of [-1, 1]) star8(ctx, W / 2 + sgn * W * 0.13, 1540, 11, 0, GOLD, 0.7, 1.3);
+  // eight-point seal, stamped in the middle of the divider under the name
+  ctx.save();
+  ctx.strokeStyle = GOLD;
+  ctx.globalAlpha = 0.28;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.arc(W / 2, 1540, 27, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+  star8(ctx, W / 2, 1540, 16, 0, GOLD, 0.9, 1.6);
 
   ctx.fillStyle = 'rgba(253,243,215,0.72)';
   ctx.font = `500 28px ${FONT_UI}`;

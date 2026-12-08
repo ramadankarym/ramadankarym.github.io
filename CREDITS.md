@@ -12,6 +12,7 @@
 All fonts are self-hosted in this repo (files copied from Google Fonts) and licensed under the SIL Open Font License 1.1 (https://openfontlicense.org/):
 
 - **Amiri**, **Cairo**, **Tajawal**: Arabic text (page and video).
+- **Aref Ruqaa** (bold) and **Reem Kufi** (variable 400-900): Arabic display faces for the greeting-card generator, self-hosted as `card-arefruqaa-bold.woff2` and `card-reemkufi.woff2`.
 - Source: https://fonts.google.com/ (license text in `OFL-fonts.txt`)
 
 ## Radio
