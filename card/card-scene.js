@@ -765,6 +765,12 @@ export function drawCard(ctx, W, H, opt) {
 
   dividerOrnament(ctx, W, 556);
 
+  // The closing block stands on a fixed floor above the mosque ornament: the
+  // same positions on every card, with or without a sender. The names list is
+  // what adapts when it would reach into it.
+  const yClosing = 1442, yDivider = 1502, ySenderLine = 1562, yCredit = 1606, yLinkLine = 1656;
+  const namesBottom = yClosing - 59;
+
   const cy = 1040;
   const LH = 1.26;
   // the display face for the name: Amiri Bold, the site's own face, so the card
@@ -798,8 +804,9 @@ export function drawCard(ctx, W, H, opt) {
     let base = Math.min(...fits);
     let sizes = fits.map(() => base);
     const blockH = () => sizes.reduce((a, s) => a + s * LH, 0);
-    if (blockH() > 700) {
-      const k = 700 / blockH();
+    const capH = Math.min(700, (namesBottom - cy) * 2);
+    if (blockH() > capH) {
+      const k = capH / blockH();
       sizes = sizes.map((s) => Math.max(minSize, s * k));
     }
     names.forEach((n, i) => lines.push({ text: n, size: sizes[i], lh: sizes[i] * LH }));
@@ -850,22 +857,18 @@ export function drawCard(ctx, W, H, opt) {
   ctx.letterSpacing = '0px';
   ctx.wordSpacing = '0px';
 
-  // closing wish + brand
+  // closing wish, then the sender slot, then the site credit and the link
   ctx.fillStyle = 'rgba(253,243,215,0.88)';
   ctx.font = `500 38px ${FONT_UI}`;
-  ctx.fillText(opt.closing || 'تقبّل الله منا ومنكم صالح الأعمال', W / 2, 1478);
+  ctx.fillText(opt.closing || 'تقبّل الله منا ومنكم صالح الأعمال', W / 2, yClosing);
 
-  // who the card is from: a personal signature above the site credit.
-  // An empty sender leaves the card exactly as it was. A sender that is the
-  // brand itself replaces the site credit instead of printing it twice.
+  // who the card is from: a personal signature above the site credit. A sender
+  // that is the brand itself replaces the site credit instead of printing twice.
   const sender = String(opt.from || '').trim().replace(/\s+/g, ' ').replace(/^من\s+/, '');
   const senderIsBrand = /^(موقع\s+)?رمضان\s+كريم$/.test(sender);
-  const yDiv = sender ? 1512 : 1540;
-  const yBrand = sender ? 1608 : 1600;
-  const yLink = sender ? (senderIsBrand ? 1616 : 1660) : 1656;
   if (sender) {
     const line = 'من ' + sender;
-    let s = 34;
+    let s = 30;
     ctx.font = `700 ${s}px ${FONT_AR}`;
     while (s > 20 && ctx.measureText(line).width > W - 240) {
       s -= 1;
@@ -875,7 +878,7 @@ export function drawCard(ctx, W, H, opt) {
     ctx.shadowColor = 'rgba(246,200,96,0.35)';
     ctx.shadowBlur = 14;
     ctx.fillStyle = 'rgba(240,215,150,0.96)';
-    ctx.fillText(line, W / 2, 1556);
+    ctx.fillText(line, W / 2, ySenderLine);
     ctx.restore();
   }
 
@@ -883,33 +886,33 @@ export function drawCard(ctx, W, H, opt) {
   ctx.strokeStyle = 'rgba(246,200,96,0.35)';
   ctx.lineWidth = 1.4;
   ctx.beginPath();
-  ctx.moveTo(W * 0.30, yDiv); ctx.lineTo(W * 0.44, yDiv);
-  ctx.moveTo(W * 0.56, yDiv); ctx.lineTo(W * 0.70, yDiv);
+  ctx.moveTo(W * 0.30, yDivider); ctx.lineTo(W * 0.44, yDivider);
+  ctx.moveTo(W * 0.56, yDivider); ctx.lineTo(W * 0.70, yDivider);
   ctx.stroke();
   ctx.restore();
-  for (const sgn of [-1, 1]) star8(ctx, W / 2 + sgn * W * 0.13, yDiv, 11, 0, GOLD, 0.7, 1.3);
+  for (const sgn of [-1, 1]) star8(ctx, W / 2 + sgn * W * 0.13, yDivider, 11, 0, GOLD, 0.7, 1.3);
   // eight-point seal, stamped in the middle of the divider under the name
   ctx.save();
   ctx.strokeStyle = GOLD;
   ctx.globalAlpha = 0.28;
   ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.arc(W / 2, yDiv, 27, 0, Math.PI * 2);
+  ctx.arc(W / 2, yDivider, 27, 0, Math.PI * 2);
   ctx.stroke();
   ctx.restore();
-  star8(ctx, W / 2, yDiv, 16, 0, GOLD, 0.9, 1.6);
+  star8(ctx, W / 2, yDivider, 16, 0, GOLD, 0.9, 1.6);
 
   if (!senderIsBrand) {
     ctx.fillStyle = 'rgba(253,243,215,0.72)';
-    ctx.font = `500 28px ${FONT_UI}`;
-    ctx.fillText('من موقع رمضان كريم', W / 2, yBrand);
+    ctx.font = `500 26px ${FONT_UI}`;
+    ctx.fillText('من موقع رمضان كريم', W / 2, yCredit);
   }
 
   ctx.save();
   ctx.direction = 'ltr';
   ctx.fillStyle = GOLD;
-  ctx.font = `700 38px ${FONT_NUM}`;
-  ctx.fillText(link, W / 2, yLink);
+  ctx.font = `700 36px ${FONT_NUM}`;
+  ctx.fillText(link, W / 2, yLinkLine);
   ctx.restore();
 
   if (bg !== 'masjid') mosqueBase(ctx, W, H);
