@@ -44,7 +44,7 @@
     var ia=0,pend=[];function touch(){if(ia)return;ia=1;['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){removeEventListener(t,touch)});pend.forEach(load)}
     ['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){addEventListener(t,touch,{passive:true})});
     function arm(){var m={daily:document.getElementById('daily-card'),tool:document.getElementById('creator')};
-    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){for(var i=0;i<e.length;i++)if(e[i].isIntersecting){io.unobserve(e[i].target);var k=e[i].target.id==='creator'?'tool':'daily';if(ia)load(k);else pend.push(k)}},{rootMargin:'300px 0px'});['daily','tool'].forEach(function(k){if(m[k])io.observe(m[k])})}
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){for(var i=0;i<e.length;i++)if(e[i].isIntersecting){io.unobserve(e[i].target);var k=e[i].target.id==='creator'?'tool':'daily';load(k)}},{rootMargin:'300px 0px'});['daily','tool'].forEach(function(k){if(m[k])io.observe(m[k])})}
     else all();
     if(location.hash&&location.hash.length>1)all();
     addEventListener('hashchange',all);document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1)all()},true);
