@@ -543,6 +543,72 @@ function archPanel(ctx, W, top, bottom, halfW) {
   if (top - 46 > 640) star8(ctx, cx, top - 46, 20, 0, GOLD, 0.85, 1.6);
 }
 
+// Small filled crescent, used as a finial on the mosque.
+function crescentMark(ctx, cx, cy, r, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = GOLD;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.arc(cx + r * 0.52, cy - r * 0.16, r * 0.84, 0, Math.PI * 2, true);
+  ctx.fill();
+  ctx.restore();
+}
+
+// Thin-line mosque with two minarets and a crescent, closing the card at the base.
+function mosqueBase(ctx, W, H) {
+  const cx = W / 2, gy = H - 108;
+  const hw = 56, hallTop = gy - 46, domeH = 40;
+  ctx.save();
+  ctx.strokeStyle = GOLD;
+  ctx.lineCap = 'round';
+  ctx.globalAlpha = 0.50;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(cx - 138, gy); ctx.lineTo(cx + 138, gy);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx - hw, gy); ctx.lineTo(cx - hw, hallTop);
+  ctx.moveTo(cx + hw, gy); ctx.lineTo(cx + hw, hallTop);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx - hw, hallTop);
+  ctx.quadraticCurveTo(cx - hw + 5, hallTop - domeH * 0.74, cx, hallTop - domeH);
+  ctx.quadraticCurveTo(cx + hw - 5, hallTop - domeH * 0.74, cx + hw, hallTop);
+  ctx.stroke();
+  crescentMark(ctx, cx, hallTop - domeH - 10, 6.5, 0.52);
+  for (const sgn of [-1, 1]) {
+    const mx = cx + sgn * 92, mw = 9, mTop = gy - 72;
+    ctx.globalAlpha = 0.50;
+    ctx.beginPath();
+    ctx.moveTo(mx - mw, gy); ctx.lineTo(mx - mw, mTop);
+    ctx.moveTo(mx + mw, gy); ctx.lineTo(mx + mw, mTop);
+    ctx.stroke();
+    ctx.globalAlpha = 0.38;
+    ctx.beginPath();
+    ctx.moveTo(mx - mw - 5, mTop + 4); ctx.lineTo(mx + mw + 5, mTop + 4);
+    ctx.stroke();
+    ctx.globalAlpha = 0.50;
+    ctx.beginPath();
+    ctx.moveTo(mx - mw, mTop);
+    ctx.quadraticCurveTo(mx - mw + 3, mTop - 10, mx, mTop - 16);
+    ctx.quadraticCurveTo(mx + mw - 3, mTop - 10, mx + mw, mTop);
+    ctx.stroke();
+    crescentMark(ctx, mx, mTop - 23, 4, 0.52);
+  }
+  ctx.globalAlpha = 0.32;
+  for (const sgn of [-1, 1]) {
+    const ax = cx + sgn * 29, aw = 12, ah = 23;
+    ctx.beginPath();
+    ctx.moveTo(ax - aw, gy); ctx.lineTo(ax - aw, gy - ah + 9);
+    ctx.quadraticCurveTo(ax - aw, gy - ah, ax, gy - ah - 4);
+    ctx.quadraticCurveTo(ax + aw, gy - ah, ax + aw, gy - ah + 9);
+    ctx.lineTo(ax + aw, gy);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
 // Divider: a centre star with hairlines and two small stars at the ends.
 function dividerOrnament(ctx, W, y) {
   ctx.save();
@@ -699,7 +765,7 @@ export function drawCard(ctx, W, H, opt) {
 
   const cy = 1040;
   const LH = 1.26;
-  const maxW = names.length > 1 ? W - 320 : W - 250;
+  const maxW = names.length > 1 ? W - 320 : W - 340;
   const lines = [];
   if (names.length === 1) {
     const one = fitNames(ctx, names[0], {
@@ -740,10 +806,14 @@ export function drawCard(ctx, W, H, opt) {
 
   if (lines.length) {
     let y = cy - totalH / 2;
+    let lastY = cy, lastW = 0, lastSize = 0;
     const grad = foil(ctx, 0, cy - totalH / 2, 0, cy + totalH / 2);
     for (const line of lines) {
       const ly = y + line.lh / 2;
       ctx.font = `700 ${line.size}px ${FONT_AR}`;
+      lastY = ly;
+      lastSize = line.size;
+      lastW = ctx.measureText(line.text).width;
       // deep shadow for lift
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.60)';
@@ -768,6 +838,10 @@ export function drawCard(ctx, W, H, opt) {
       ctx.restore();
       y += line.lh;
     }
+    // small eight-point seal: beside the name when the name leaves room, else just under it
+    const sealX = W / 2 - lastW / 2 - 22;
+    if (sealX > 130) star8(ctx, sealX, lastY, 15, 0, GOLD, 0.85, 1.5);
+    else star8(ctx, W / 2, lastY + lastSize * 0.35 + 50, 13, 0, GOLD, 0.8, 1.4);
   } else {
     ctx.fillStyle = 'rgba(253,243,215,0.55)';
     ctx.font = `500 40px ${FONT_UI}`;
@@ -777,27 +851,29 @@ export function drawCard(ctx, W, H, opt) {
   // closing wish + brand
   ctx.fillStyle = 'rgba(253,243,215,0.88)';
   ctx.font = `500 38px ${FONT_UI}`;
-  ctx.fillText(opt.closing || 'تقبّل الله منا ومنكم صالح الأعمال', W / 2, 1508);
+  ctx.fillText(opt.closing || 'تقبّل الله منا ومنكم صالح الأعمال', W / 2, 1478);
 
   ctx.save();
   ctx.strokeStyle = 'rgba(246,200,96,0.35)';
   ctx.lineWidth = 1.4;
   ctx.beginPath();
-  ctx.moveTo(W * 0.34, 1576); ctx.lineTo(W * 0.66, 1576);
+  ctx.moveTo(W * 0.34, 1540); ctx.lineTo(W * 0.66, 1540);
   ctx.stroke();
   ctx.restore();
-  star8(ctx, W / 2, 1576, 12, 0, GOLD, 0.8, 1.4);
+  star8(ctx, W / 2, 1540, 12, 0, GOLD, 0.8, 1.4);
 
   ctx.fillStyle = 'rgba(253,243,215,0.72)';
   ctx.font = `500 28px ${FONT_UI}`;
-  ctx.fillText('من موقع رمضان كريم', W / 2, 1646);
+  ctx.fillText('من موقع رمضان كريم', W / 2, 1600);
 
   ctx.save();
   ctx.direction = 'ltr';
   ctx.fillStyle = GOLD;
   ctx.font = `700 38px ${FONT_NUM}`;
-  ctx.fillText(link, W / 2, 1704);
+  ctx.fillText(link, W / 2, 1656);
   ctx.restore();
+
+  if (bg !== 'masjid') mosqueBase(ctx, W, H);
 
   ctx.restore();
 }
