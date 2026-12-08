@@ -5,7 +5,7 @@ const CORE = [
   './preview-hero.css', './v10.css', './v10.js', './daily-card.js', './ramadan-logo.svg',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './styles.css?v=10', './app.js?v=22', './countdown-core.js?v=22', './tool.js?v=22', './scenes.js?v=19',
-  './preview-hero.css?v=10', './v10.css?v=13', './v10.js?v=23', './daily-card.js?v=23',
+  './preview-hero.css?v=10', './v10.css?v=13', './v10.js?v=23', './daily-card.js?v=23', './card/', './card/card-scene.js',
   './fonts.css?v=1', './23-tjz.woff2'
 ];
 self.addEventListener('install', (event) => {

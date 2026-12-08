@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b17">
+<title>كارت تهنئة رمضانية بالصورة — اكتب اسمك ونزّل الكارت | رمضان كريم</title>
+<meta name="description" content="اعمل كارت تهنئة رمضان باسمك أو بأسامي العيلة، مقاس الستوري ١٠٨٠×١٩٢٠، بخط عربي جميل وخلفيات رمضانية، ونزّله صورة PNG بضغطة. مجاني وبدون تسجيل.">
+<link rel="canonical" href="https://ramadankarym.github.io/card/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="رمضان كريم">
+<meta property="og:title" content="كارت تهنئة رمضانية بالصورة | رمضان كريم">
+<meta property="og:description" content="اكتب اسمك أو أسامي العيلة، اختار الخلفية، ونزّل كارت تهنئة رمضان مقاس الستوري جاهز للمشاركة.">
+<meta property="og:url" content="https://ramadankarym.github.io/card/">
+<meta property="og:image" content="https://ramadankarym.github.io/social-card-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../icon-logo-32.png">
+<link rel="stylesheet" href="../fonts.css?v=1">
+<style>
+:root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17;--line:rgba(228,199,131,.28)}
+*{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;padding:22px 16px 40px;color:var(--cream);font-family:'Tajawal',Tahoma,sans-serif;background:radial-gradient(ellipse at 50% 6%,rgba(32,81,62,.34),transparent 38rem),radial-gradient(ellipse at 8% 84%,rgba(174,130,52,.07),transparent 28rem),linear-gradient(160deg,#081b17 0%,#0a211b 58%,#071814 100%)}
+main{max-width:980px;margin:0 auto}
+.head{text-align:center}
+.logo{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 1px rgba(228,199,131,.25),0 0 0 10px rgba(228,199,131,.04)}
+h1{margin:12px 0 6px;font-family:'Amiri',serif;font-size:30px;line-height:1.3;color:var(--gold-soft)}
+.lead{margin:0 auto;max-width:34rem;color:#c3d2c7;font-size:15px;line-height:1.8}
+.wrap{display:grid;gap:18px;margin-top:20px}
+.panel{padding:16px 14px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{flex:1;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--cream);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.tab.is-on{background:linear-gradient(135deg,#f0d796,#d9b45f);border-color:transparent;color:#241a05}
+.field{margin:0 0 14px}
+.field label,.field .label{display:block;margin-bottom:6px;color:var(--gold-soft);font-size:14px;font-weight:700}
+input[type=text],textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(4,18,14,.55);color:var(--cream);font-family:inherit;font-size:17px;line-height:1.7}
+textarea{min-height:170px;resize:vertical}
+input:focus,textarea:focus,.tab:focus-visible,.bg:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+.hint{margin:6px 0 0;color:#93a89a;font-size:13px}
+.bgs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bg{padding:5px;border-radius:14px;border:1px solid var(--line);background:rgba(4,18,14,.5);color:#c3d2c7;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.bg canvas{display:block;width:100%;height:auto;border-radius:9px}
+.bg span{display:block;padding:6px 0 2px}
+.bg.is-on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 6px 18px rgba(0,0,0,.35)}
+.bg.is-on span{color:var(--gold)}
+.actions{display:grid;gap:10px;margin-top:4px}
+button.primary,button.ghost{min-height:52px;border-radius:999px;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;border:1px solid transparent}
+button.primary{background:linear-gradient(135deg,#f0d796,#d9b45f);color:#241a05}
+button.ghost{background:transparent;border-color:var(--line);color:var(--gold-soft)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.preview{display:flex;flex-direction:column;align-items:center;gap:10px}
+#card{display:block;width:100%;max-width:320px;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.45);background:#04120e}
+.preview .note{margin:0;color:#93a89a;font-size:13px;text-align:center;line-height:1.7}
+.note{margin:16px 0 0;color:#93a89a;font-size:13px;line-height:1.9;text-align:center}
+.made{margin:22px 0 0;color:#8fa496;font-size:13px;text-align:center;line-height:2}
+.made a{color:inherit;text-decoration:underline;text-decoration-color:rgba(228,199,131,.55);text-underline-offset:3px}
+@media(max-width:759px){
+  .preview{order:-1;gap:8px}
+  #card{max-width:184px}
+  h1{font-size:26px}
+  .lead{font-size:14px}
+  .logo{width:64px;height:64px}
+  .preview .note{font-size:12px}
+}
+@media(min-width:760px){
+  body{padding-top:34px}
+  h1{font-size:36px}
+  .wrap{grid-template-columns:minmax(0,1fr) 360px;align-items:start;gap:26px}
+  .panel{padding:20px}
+  .preview{position:sticky;top:18px}
+  #card{max-width:100%}
+  .actions{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <a href="../"><img class="logo" src="../logo-256.webp" width="84" height="84" alt="شعار رمضان كريم"></a>
+    <h1>كارت تهنئة رمضانية بالصورة</h1>
+    <p class="lead">اكتب اسمك، اختار خلفية رمضانية، ونزّل كارت مقاس الستوري جاهز للمشاركة على واتساب وفيسبوك وإنستجرام.</p>
+  </div>
+
+  <div class="wrap">
+    <section class="panel" aria-label="بيانات الكارت">
+      <div class="tabs" role="tablist" aria-label="نوع الكارت">
+        <button class="tab is-on" id="tab-one" type="button" role="tab" aria-selected="true" data-mode="one">كارت باسم واحد</button>
+        <button class="tab" id="tab-family" type="button" role="tab" aria-selected="false" data-mode="family">كارت العيلة</button>
+      </div>
+
+      <div class="field" id="one-fields">
+        <label for="name1">الاسم</label>
+        <input id="name1" type="text" maxlength="40" placeholder="مثال: حمادة زكريا" autocomplete="name" enterkeyhint="done">
+      </div>
+      <div class="field" id="one-fields-2">
+        <label for="name2">اسم تاني (اختياري)</label>
+        <input id="name2" type="text" maxlength="40" placeholder="مثال: منى محمد">
+      </div>
+
+      <div class="field" id="family-fields" hidden>
+        <label for="family">أسامي العيلة، اسم في كل سطر</label>
+        <textarea id="family" maxlength="500" placeholder="حمادة&#10;منى&#10;محمد&#10;فاطمة"></textarea>
+        <p class="hint" id="count">٠ من ١٠ أسامي</p>
+      </div>
+
+      <div class="field">
+        <span class="label">الخلفية</span>
+        <div class="bgs" id="bgs" role="group" aria-label="الخلفية"></div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="download" type="button" disabled>نزّل الكارت PNG</button>
+        <button class="ghost" id="share" type="button" disabled>شارك الكارت</button>
+      </div>
+      <p class="hint" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="preview" aria-label="معاينة الكارت">
+      <canvas id="card" width="1080" height="1920" aria-label="معاينة كارت التهنئة"></canvas>
+      <p class="note">معاينة حقيقية بمقاس الستوري ١٠٨٠×١٩٢٠.</p>
+    </section>
+  </div>
+
+  <p class="note">الكارت بيتصنع على جهازك، ومفيش أي اسم بيترفع على الإنترنت. الاسم واللينك بعيدين عن أطراف الصورة علشان مايتقطعوش في الستوري.</p>
+  <p class="made">جميع الحقوق محفوظة <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener">رمضان كريم</a><br><a href="../">العدّاد التنازلي</a> &middot; <a href="../terms/">شروط الاستخدام</a> &middot; <a href="../privacy/">الخصوصية</a></p>
+</main>
+<script type="module">
+import { BACKGROUNDS, drawBackground, drawCard, loadCardAssets } from './card-scene.js';
+
+const cv = document.getElementById('card');
+const ctx = cv.getContext('2d');
+const el = (id) => document.getElementById(id);
+const name1 = el('name1'), name2 = el('name2'), family = el('family');
+const dl = el('download'), sh = el('share'), status = el('status'), count = el('count');
+const arNum = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+const state = { mode: 'one', bg: BACKGROUNDS[0].id };
+let assets = null;
+let lastBlob = null;
+
+function names() {
+  if (state.mode === 'one') {
+    return [name1.value, name2.value].map((s) => s.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  }
+  return family.value.split('\n').map((s) => s.trim().replace(/\s+/g, ' ')).filter(Boolean).slice(0, 10);
+}
+
+function render() {
+  if (!assets) return;
+  const list = names();
+  drawCard(ctx, cv.width, cv.height, { bg: state.bg, names: list, logo: assets.logo });
+  lastBlob = null;
+  const ready = list.length > 0;
+  dl.disabled = !ready;
+  sh.disabled = !ready;
+  if (state.mode === 'family') count.textContent = arNum(list.length) + ' من ١٠ أسامي';
+  status.textContent = ready ? '' : 'اكتب اسم واحد على الأقل علشان الكارت يظهر.';
+}
+
+let timer = 0;
+function queue() { clearTimeout(timer); timer = setTimeout(render, 90); }
+
+for (const tab of document.querySelectorAll('.tab')) {
+  tab.addEventListener('click', () => {
+    state.mode = tab.dataset.mode;
+    for (const t of document.querySelectorAll('.tab')) {
+      const on = t === tab;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', String(on));
+    }
+    el('one-fields').hidden = state.mode !== 'one';
+    el('one-fields-2').hidden = state.mode !== 'one';
+    el('family-fields').hidden = state.mode !== 'family';
+    if (state.mode === 'family' && !family.value.trim()) {
+      const carried = [name1.value, name2.value].map((s) => s.trim()).filter(Boolean);
+      if (carried.length) family.value = carried.join('\n');
+    }
+    render();
+  });
+}
+
+const bgs = el('bgs');
+for (const b of BACKGROUNDS) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'bg' + (b.id === state.bg ? ' is-on' : '');
+  btn.dataset.bg = b.id;
+  const t = document.createElement('canvas');
+  t.width = 180; t.height = 320;
+  btn.appendChild(t);
+  const label = document.createElement('span');
+  label.textContent = b.label;
+  btn.appendChild(label);
+  btn.addEventListener('click', () => {
+    state.bg = b.id;
+    for (const x of bgs.children) x.classList.toggle('is-on', x.dataset.bg === b.id);
+    render();
+  });
+  bgs.appendChild(btn);
+}
+
+for (const input of [name1, name2, family]) input.addEventListener('input', queue);
+
+function toBlob() {
+  return new Promise((res) => cv.toBlob((b) => { lastBlob = b; res(b); }, 'image/png'));
+}
+
+dl.addEventListener('click', async () => {
+  const b = lastBlob || await toBlob();
+  if (!b) { status.textContent = 'المتصفح مش قادر يحوّل الكارت لصورة. جرّب كروم أو سفاري.'; return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'ramadan-kareem-card.png';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  status.textContent = 'الكارت اتنزّل. لو مش لاقيه، دوّر عليه في التنزيلات أو استخدم زر المشاركة.';
+});
+
+sh.addEventListener('click', async () => {
+  const b = lastBlob || await toBlob();
+  if (!b) return;
+  const file = new File([b], 'ramadan-kareem-card.png', { type: 'image/png' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: 'كارت تهنئة رمضان', text: 'كل عام وأنتم بخير 🌙 اعمل كارتك من https://ramadankarym.github.io/card/' });
+      return;
+    }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  dl.click();
+});
+
+// Optional link prefill: /card/?n=اسم  or  /card/?names=اسم١,اسم٢&bg=hilal
+const q = new URLSearchParams(location.search);
+if (q.get('bg')) {
+  const pick = bgs.querySelector('.bg[data-bg="' + q.get('bg').replace(/[^a-z]/g, '') + '"]');
+  if (pick) pick.click();
+}
+if (q.get('n')) name1.value = q.get('n').slice(0, 40);
+if (q.get('n2')) name2.value = q.get('n2').slice(0, 40);
+if (q.get('names')) {
+  family.value = q.get('names').split(/[,،\n]/).map((x) => x.trim()).filter(Boolean).slice(0, 10).join('\n');
+  document.getElementById('tab-family').click();
+}
+
+loadCardAssets(new URL('../logo-256.webp', import.meta.url).href).then((a) => {
+  assets = a;
+  for (const btn of bgs.children) {
+    const c = btn.querySelector('canvas');
+    const off = document.createElement('canvas');
+    off.width = c.width; off.height = c.height;
+    drawBackground(off.getContext('2d'), off.width, off.height, btn.dataset.bg);
+    const g = c.getContext('2d');
+    if (btn.dataset.bg === 'masjid') g.drawImage(off, 0, off.height * 0.44, off.width, off.height * 0.56, 0, 0, c.width, c.height);
+    else g.drawImage(off, 0, 0);
+  }
+  render();
+});
+</script>
+</body>
+</html>
