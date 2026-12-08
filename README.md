@@ -7,10 +7,11 @@
 - بالعربي: **https://ramadankarym.github.io/**
 - English: **https://ramadankarym.github.io/en/**
 
-## 📣 فيسبوك
+## 📣 تابعونا
 
 - الصفحة: https://www.facebook.com/share/1EBsuiFdBc/
 - المجموعة: https://www.facebook.com/share/g/1ECezVvJub/
+- تيك توك: https://www.tiktok.com/@ramadankarym
 
 ## ✨ المميزات
 
