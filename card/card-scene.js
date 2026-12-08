@@ -767,6 +767,8 @@ export function drawCard(ctx, W, H, opt) {
 
   const cy = 1040;
   const LH = 1.26;
+  // the display face for the name: Amiri Bold, the site's own face, so the card
+  // sits in the same visual family as the rest of the site and the reels
   const nameFont = opt.fontFamily || FONT_AR;
   const nameWeight = opt.nameWeight || 700;
   // letter and word spacing are tuned per font so every face reads at the same weight
