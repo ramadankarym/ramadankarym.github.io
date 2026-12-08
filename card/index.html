@@ -35,7 +35,7 @@ h1{margin:12px 0 6px;font-family:'Amiri',serif;font-size:30px;line-height:1.3;co
 .field{margin:0 0 14px}
 .field label,.field .label{display:block;margin-bottom:6px;color:var(--gold-soft);font-size:14px;font-weight:700}
 input[type=text],textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(4,18,14,.55);color:var(--cream);font-family:inherit;font-size:17px;line-height:1.7}
-textarea{min-height:170px;resize:vertical}
+textarea{min-height:196px;resize:vertical}
 input:focus,textarea:focus,.tab:focus-visible,.bg:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
 .hint{margin:6px 0 0;color:#93a89a;font-size:13px}
 .bgs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -100,7 +100,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
       <div class="field" id="family-fields" hidden>
         <label for="family">أسامي العيلة، اسم في كل سطر</label>
-        <textarea id="family" maxlength="500" placeholder="حمادة&#10;منى&#10;محمد&#10;فاطمة"></textarea>
+        <textarea id="family" rows="8" maxlength="500" placeholder="حمادة&#10;منى&#10;محمد&#10;فاطمة"></textarea>
         <p class="hint" id="count">٠ من ١٠ أسامي</p>
       </div>
 
