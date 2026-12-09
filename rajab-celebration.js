@@ -1,14 +1,43 @@
 /* Ramadan Kareem — Rajab celebration.
    A continuous overlay: gold lanterns and crescents keep falling from the top of the page for as
-   long as the page stays open, on every load, for every visitor. No storage flag, no expiry, no
-   timer that ends it. It draws over the page but never blocks it: the layer is pointer-events:none,
-   fixed, and touches no existing element, no layout, no scroll.
+   long as the page stays open inside a celebration window (see WINDOWS), on every load, for every
+   visitor. No storage flag. It draws over the page but never blocks it: the layer is
+   pointer-events:none, fixed, and touches no existing element, no layout, no scroll.
+   Outside every window it draws nothing and leaves no node behind.
    prefers-reduced-motion: no falling, a still festive accent that simply stays.
    To take it down: set ENABLED = false (one line), or remove the <script> tag from the two pages. */
 (function () {
   'use strict';
   var ENABLED = true;     /* <-- the one-line switch: false turns the celebration off everywhere */
+
+  /* Celebration windows. The overlay renders only while the real clock is inside one of these,
+     and does nothing at all (no field, no canvas, no node) outside them.
+     A window is the evening Dar al-Ifta announces the crescent: the evening before the first day
+     of the month. New entries are added once that is announced, never guessed. Shape:
+       { start: '2027-01-18T18:00:00+02:00', end: '2027-01-18T23:00:00+02:00' },  // Sha'ban
+       { start: '2027-02-17T18:00:00+02:00', end: '2027-02-17T23:00:00+02:00' }   // Ramadan */
+  var WINDOWS = [
+    { start: '2026-12-09T18:00:00+02:00', end: '2026-12-09T23:00:00+02:00' }   /* tonight */
+  ];
+
+  function stamp(v) { return typeof v === 'number' ? v : Date.parse(v); }
+
+  /* the window the clock is inside right now, or null */
+  function windowAt(now) {
+    for (var i = 0; i < WINDOWS.length; i++) {
+      var s = stamp(WINDOWS[i].start), e = stamp(WINDOWS[i].end);
+      if (now >= s && now < e) return { start: s, end: e };
+    }
+    return null;
+  }
+
   if (!ENABLED) return;
+  var WIN = windowAt(Date.now());
+  if (!WIN) {
+    /* outside every window: draw nothing, leave no node behind */
+    if (document.currentScript) document.currentScript.remove();
+    return;
+  }
   if (window.__rkRajabCelebration) return;
   window.__rkRajabCelebration = true;
 
@@ -240,7 +269,15 @@
       ctx.globalAlpha = 1;
     }
 
+    function stop() {
+      cancelAnimationFrame(raf);
+      if (root.parentNode) root.parentNode.removeChild(root);
+      window.__rkRajabCelebrationRunning = false;
+    }
+
     function frame(now) {
+      /* the window's end applies to a tab that was already open when it passed, too */
+      if (Date.now() >= WIN.end) { stop(); return; }
       /* dt is clamped, so a stall or a tab coming back never teleports the pieces */
       if (!last) last = now;
       var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
@@ -261,8 +298,9 @@
     window.__rkRajabCelebrationRunning = true;
 
     if (still) {
-      /* static: paint once and leave it. No animation loop, no CPU, nothing to end. */
+      /* static: paint once and leave it. No animation loop, no CPU. */
       draw(0);
+      setTimeout(stop, Math.max(0, WIN.end - Date.now()));
     } else {
       raf = requestAnimationFrame(frame);
     }
