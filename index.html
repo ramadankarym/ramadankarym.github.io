@@ -42,7 +42,7 @@
     <link rel="apple-touch-icon" href="./apple-touch-logo.png" />
     <script>if ('serviceWorker' in navigator) { var swRef=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swRef){swRef=true;window.location.reload();}}); window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); }); }</script>
     <script src="./countdown-core.js?v=23"></script>
-    <script src="./app.js?v=27" defer></script>
+    <script src="./app.js?v=28" defer></script>
     <script src="./v10.js?v=26" type="module"></script>
     <script>
     (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('./'+(k==='daily'?'daily-card.js?v=23':'tool.js?v=26'));}
@@ -148,7 +148,6 @@ h1 .ramadan-word::after { right: -12px; content: '✧'; transform: translate(100
 .ambience-button, .motion-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 39px; padding: 0 14px; border: 1px solid rgba(228, 199, 131, .25); border-radius: 999px; color: #d9cca9; background: rgba(228, 199, 131, .035); cursor: pointer; font-size: 12px; font-weight: 500; transition: color .2s ease, background .2s ease, transform .2s ease, border-color .2s ease; }
 .ambience-button[aria-pressed="true"] { border-color: rgba(228, 199, 131, .6); color: #fff0c8; background: rgba(228, 199, 131, .12); }
 .ambience-button svg, .motion-button svg { width: 16px; height: 16px; flex: 0 0 16px; }
-.ambience-status { min-height: 15px; margin: 4px 0 0; color: #9caf9f; font-size: 10px; }
 .music-credit { margin: 2px 10px 0; color: #788b7e; font-size: 9px; line-height: 1.6; }
 .music-credit a { color: #b7a579; text-decoration-color: rgba(183, 165, 121, .45); text-underline-offset: 2px; }
 .music-credit a:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
@@ -878,9 +877,8 @@ html.motion-paused .moon-rays { animation: none; }
 .hero-actions #share-button{grid-column:1/-1;grid-row:1;height:46px;min-height:46px;font-size:13.5px;font-weight:700;}
 .hero-actions #calendar-button{grid-column:1/2;grid-row:2;}
 .hero-actions #surprise-btn{grid-column:2/3;grid-row:2;}
-.ambience-controls .qr-cell{grid-column:1/2;grid-row:1;display:flex;flex-direction:column;gap:5px;min-width:0;}
-.ambience-controls #music-toggle{grid-column:2/3;grid-row:1;}
-.qr-cell .quran-radio{width:100%;}
+.ambience-controls .qr-cell{grid-column:1/-1;grid-row:1;display:flex;flex-direction:column;gap:5px;min-width:0;}
+.qr-cell .quran-radio{width:100%;height:44px;min-height:44px;font-size:12.5px;}
 .quran-radio{position:relative;border-color:rgba(212,175,55,.5)!important;}
 .quran-radio .qr-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:0 0 16px;color:#d9b45a;}
 .quran-radio .qr-icon svg{width:15px;height:15px;}
@@ -899,7 +897,7 @@ html.motion-paused .moon-rays { animation: none; }
 </style>
 <style>.made-by a{color:#c9b070;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:8px 4px;margin:-8px -4px}.made-by a:focus-visible{outline:1px solid var(--gold);outline-offset:3px}</style>
   <link rel="stylesheet" href="./desktop-fit.css?v=1" />
-  <script src="./surprise.js?v=1" defer></script>
+  <script src="./surprise.js?v=2" defer></script>
   <script src="./rajab-celebration.js?v=1" defer></script>
   <link rel="stylesheet" href="./desktop-pages.css?v=1" />
 <style id="hijri-calendar-style">
@@ -1066,10 +1064,6 @@ body.hc-locked{ overflow:hidden; }
           </button>
           </div>
           <div class="ambience-controls" aria-label="إعدادات الأجواء الرمضانية">
-            <button class="ambience-button" id="music-toggle" type="button" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6" cy="18" rx="3" ry="2" stroke="currentColor" stroke-width="1.6"/><ellipse cx="18" cy="16" rx="3" ry="2" stroke="currentColor" stroke-width="1.6"/></svg>
-              <span id="music-label">تشغيل موسيقى رمضانية</span>
-            </button>
             <div class="qr-cell">
               <button class="ambience-button quran-radio" id="quran-radio" type="button" aria-pressed="false" aria-label="تشغيل إذاعة القرآن الكريم من القاهرة">
                 <span class="qr-icon" aria-hidden="true">
@@ -1083,44 +1077,13 @@ body.hc-locked{ overflow:hidden; }
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
-
-            
           </div>
-          <p class="ambience-status" id="ambience-status" role="status" aria-live="polite"></p>
           <span class="scroll-hint" aria-hidden="true">اسحب لتحت<br>⌄</span>
           <button class="today-date" id="today-date" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="hc-overlay">
             <span class="today-label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2" stroke="currentColor" stroke-width="1.5"/><path d="M3.6 9.6h16.8M8.2 3.4v3.2M15.8 3.4v3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>التاريخ الهجري اليوم</span>
             <span class="today-value" id="today-hijri-value">٢٩ جمادى الآخرة ١٤٤٨ هـ</span>
             <svg class="today-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <audio id="ramadan-music" preload="none" loop></audio>
-          <script>
-          (function(){
-            var audio = document.getElementById('ramadan-music');
-            var toggle = document.getElementById('music-toggle');
-            var loading = null;
-            function ensureSrc(){
-              if (audio.dataset.ready) return Promise.resolve();
-              if (loading) return loading;
-              loading = Promise.all(['./music-00.b64','./music-01.b64','./music-02.b64','./music-03.b64','./music-04.b64'].map(function(u){ return fetch(u).then(function(r){ return r.text(); }); }))
-                .then(function(parts){ return parts.join(''); })
-                .then(function(t){
-                  var bin = atob(t.replace(/\s+/g,''));
-                  var bytes = new Uint8Array(bin.length);
-                  for (var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
-                  audio.src = URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
-                  audio.dataset.ready = '1';
-                });
-              return loading;
-            }
-            toggle.addEventListener('click', function(ev){
-              if (audio.dataset.ready) return;
-              ev.stopImmediatePropagation();
-              ev.preventDefault();
-              ensureSrc().then(function(){ toggle.click(); });
-            }, true);
-          })();
-          </script>
         </section>
 
         <section class="prayer-section" id="prayer-times" aria-labelledby="prayer-title">
@@ -1339,10 +1302,6 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       if(lbl) lbl.textContent = (s==='playing'||s==='loading') ? PAUSE : PLAY;
       syncSession(s);
     }
-    function stopMusic(){
-      var mt=document.getElementById('music-toggle');
-      if(mt && mt.getAttribute('aria-pressed')==='true') mt.click();
-    }
     var hlsLoading=false, hlsWaiters=[];
     function ensureHls(cb){
       if(window.Hls) return cb();
@@ -1355,9 +1314,9 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       sc.onload=fin; sc.onerror=fin;
       document.head.appendChild(sc);
     }
-    function start(){ setState('loading'); stopMusic(); ensureHls(startNow); }
+    function start(){ setState('loading'); ensureHls(startNow); }
     function startNow(){
-      setState('loading'); stopMusic();
+      setState('loading');
       if(window.Hls && Hls.isSupported()){
         if(!hls){
           hls=new Hls({enableWorker:true});
