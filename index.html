@@ -880,8 +880,8 @@ html.motion-paused .moon-rays { animation: none; }
 .ambience-controls .qr-cell{grid-column:1/-1;grid-row:1;display:flex;flex-direction:column;gap:5px;min-width:0;}
 .qr-cell .quran-radio{width:100%;height:44px;min-height:44px;font-size:12.5px;}
 .quran-radio{position:relative;border-color:rgba(212,175,55,.5)!important;}
-.quran-radio .qr-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:0 0 16px;color:#d9b45a;}
-.quran-radio .qr-icon svg{width:18px;height:18px;}
+.quran-radio .qr-icon{display:inline-flex;align-items:center;justify-content:center;width:auto;height:26px;flex:0 0 auto;color:#d9b45a;}
+.quran-radio .qr-icon svg{width:26px;height:26px;flex:0 0 auto;}
 .quran-radio .qr-pause{display:none;}
 .quran-radio.is-playing{border-color:rgba(212,175,55,.95)!important;box-shadow:0 0 0 1px rgba(212,175,55,.22),0 0 14px rgba(212,175,55,.16) inset;}
 .quran-radio.is-playing .qr-play{display:none;}
@@ -894,7 +894,7 @@ html.motion-paused .moon-rays { animation: none; }
 .target-pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;}
 #pt-gps{display:inline-flex;align-items:center;justify-content:center;gap:6px;}
 .rk-clear-photo,#rk-again,.hc-today-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;}
-.quran-radio .qr-icon svg{width:17px;height:17px;}
+.quran-radio .qr-icon svg{width:26px;height:26px;flex:0 0 auto;}
 
 .qr-source{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:9.5px;line-height:1.3;color:rgba(228,199,131,.62);text-decoration:none;font-weight:500;}
 .qr-source:hover{color:#f4dfa8;text-decoration:underline;}
@@ -1090,8 +1090,8 @@ body.hc-locked{ overflow:hidden; }
             <div class="qr-cell">
               <button class="ambience-button quran-radio" id="quran-radio" type="button" aria-pressed="false" aria-label="تشغيل إذاعة القرآن الكريم من القاهرة">
                 <span class="qr-icon" aria-hidden="true">
-                  <svg class="qr-play btn-ico btn-ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
-                  <svg class="qr-pause btn-ico btn-ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg>
+                  <svg class="qr-glyph qr-play" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="qrRadioPlay"><rect width="24" height="24" fill="#fff"/><path d="M8.2 11.4v6.6l5.8-3.3-5.8-3.3Z" fill="#000"/><circle cx="18.1" cy="12.9" r="1.3" fill="#000"/></mask></defs><path d="M9.4 9.4v-1.6a2.1 2.1 0 0 1 2.1-2.1h1a2.1 2.1 0 0 1 2.1 2.1v1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16.8 9.4 20.2 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="20.6" cy="4.1" r=".95" fill="currentColor"/><g mask="url(#qrRadioPlay)"><rect x="2.6" y="9.4" width="18.8" height="10.4" rx="2.4" fill="currentColor"/></g></svg>
+                  <svg class="qr-glyph qr-pause" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="qrRadioPause"><rect width="24" height="24" fill="#fff"/><rect x="8" y="11.4" width="2.3" height="6.6" rx=".9" fill="#000"/><rect x="12.1" y="11.4" width="2.3" height="6.6" rx=".9" fill="#000"/><circle cx="18.1" cy="12.9" r="1.3" fill="#000"/></mask></defs><path d="M9.4 9.4v-1.6a2.1 2.1 0 0 1 2.1-2.1h1a2.1 2.1 0 0 1 2.1 2.1v1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16.8 9.4 20.2 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="20.6" cy="4.1" r=".95" fill="currentColor"/><g mask="url(#qrRadioPause)"><rect x="2.6" y="9.4" width="18.8" height="10.4" rx="2.4" fill="currentColor"/></g></svg>
                 </span>
                 <span id="quran-radio-label">إذاعة القرآن الكريم</span>
               </button>
@@ -1612,4 +1612,4 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 })();
 </script>
 </body>
-</html>
+                      </html>
