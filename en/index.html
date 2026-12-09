@@ -485,6 +485,24 @@ body.svc-lock{overflow:hidden}
 </style>
 <!-- services strip: no-JS fallback keeps every service readable as a plain section -->
 <noscript><style>.svc-strip{display:none!important}.svc-panel[hidden]{display:block!important}.svc-panel{position:static!important;inset:auto!important;width:auto!important;max-height:none!important;overflow:visible!important;transform:none!important;opacity:1!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}.svc-panel>.svc-bar{display:none!important}</style></noscript>
+<style id="svc-variants">
+/* ---------- three looks for the services strip (prototype, class-driven) ---------- */
+/* 1: solid gold */
+.svc-strip.svc-v1 .svc-btn{background:linear-gradient(180deg,#fbeec2 0%,#eed79b 38%,#d8b46c 72%,#c39d51 100%);border:1px solid rgba(255,244,208,.95);color:#07231a;font-weight:800;box-shadow:0 14px 30px -12px rgba(228,199,131,.6),0 0 0 1px rgba(201,167,93,.25),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -8px 14px -10px rgba(120,86,30,.55)}
+.svc-strip.svc-v1 .svc-btn:hover,.svc-strip.svc-v1 .svc-btn:focus-visible{background:linear-gradient(180deg,#fff6d6 0%,#f4e0aa 40%,#dcb972 74%,#c9a457 100%);color:#04170f}
+.svc-strip.svc-v1 .svc-btn:active{box-shadow:0 6px 14px -10px rgba(228,199,131,.55),inset 0 2px 6px rgba(120,86,30,.45)}
+.svc-strip.svc-v1 .svc-btn:focus-visible{outline:2px solid #fbeec2;outline-offset:3px}
+/* 2: gold badge on dark */
+.svc-strip.svc-v2 .svc-btn{border:1px solid transparent;background:linear-gradient(180deg,#0e2b21,#071a14) padding-box,linear-gradient(135deg,rgba(251,238,194,.9),rgba(201,167,93,.18) 45%,rgba(251,238,194,.75)) border-box;color:#f6e3b4;font-weight:700;box-shadow:inset 0 -20px 32px -24px rgba(228,199,131,.55),0 10px 24px -18px rgba(0,0,0,.9)}
+.svc-strip.svc-v2 .svc-btn .svc-ico{width:16px;height:16px;flex:0 0 16px;padding:7px;box-sizing:content-box;border-radius:999px;background:linear-gradient(180deg,#fbeec2,#cfa958);color:#08201a;stroke-width:1.9;box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.svc-strip.svc-v2 .svc-btn:hover,.svc-strip.svc-v2 .svc-btn:focus-visible{background:linear-gradient(180deg,#123326,#08201a) padding-box,linear-gradient(135deg,#fbeec2,rgba(251,238,194,.85)) border-box;color:#fff3cf}
+.svc-strip.svc-v2 .svc-btn:active{transform:translateY(1px);box-shadow:inset 0 0 22px rgba(228,199,131,.22),0 4px 12px -10px rgba(0,0,0,.9)}
+/* 3: deep card with a bright corner rim */
+.svc-strip.svc-v3 .svc-btn{border:1px solid transparent;background:linear-gradient(155deg,#0b2419 0%,#061511 62%,#04100c 100%) padding-box,linear-gradient(135deg,rgba(255,242,199,.95) 0%,rgba(201,167,93,.06) 38%,rgba(228,199,131,.18) 70%,rgba(255,242,199,.65) 100%) border-box;color:#f3e2b6;font-weight:700;box-shadow:0 20px 38px -20px rgba(228,199,131,.45),0 10px 24px -22px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.05)}
+.svc-strip.svc-v3 .svc-btn .svc-ico{width:22px;height:22px;flex:0 0 22px;color:#e8cf8f;stroke-width:1.6}
+.svc-strip.svc-v3 .svc-btn:hover,.svc-strip.svc-v3 .svc-btn:focus-visible{background:linear-gradient(155deg,#0e2c20 0%,#071a13 62%,#05110d 100%) padding-box,linear-gradient(135deg,#fff4cf 0%,rgba(201,167,93,.1) 38%,rgba(228,199,131,.28) 70%,#fff4cf 100%) border-box;color:#fff6d8}
+.svc-strip.svc-v3 .svc-btn:active{transform:translateY(1px);box-shadow:0 8px 18px -16px rgba(228,199,131,.5)}
+</style>
 </head>
   <body>
   <svg class="rk-icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
