@@ -171,7 +171,7 @@ function render(){
  $('rows').innerHTML=rows;$('cards').innerHTML=cards;
  $('where').textContent=R.place+' · '+R.how;
  var first=new Intl.DateTimeFormat('ar-EG',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(START+shift*864e5+12*36e5));
- $('start').textContent='أول رمضان ١٤٤٨ المتوقع: '+first+(shift===0?' (حسب إعلان مصر)':shift<0?' (قبل إعلان مصر بيوم)':' (بعد إعلان مصر بيوم)')+'. ممكن يختلف يوم حسب رؤية الهلال في بلدك، عدّل البداية من القائمة.';
+ $('start').textContent='أول رمضان ١٤٤٨ المتوقع: '+first+(shift===0?' (تقدير، والإعلان الرسمي من دار الإفتاء قبل رمضان)':shift<0?' (قبل إعلان مصر بيوم)':' (بعد إعلان مصر بيوم)')+'. ممكن يختلف يوم حسب رؤية الهلال في بلدك، عدّل البداية من القائمة.';
  $('note').textContent='مواقيت تقريبية · طريقة الحساب: '+P.METHODS[R.method].name+(P.METHODS[R.method].ishaMin?' (العشاء بعد المغرب بـ ٩٠ دقيقة و١٢٠ في رمضان)':'')+' · الإمساك = الفجر ناقص ١٠ دقائق · المغرب = وقت الإفطار. الحساب يتم على جهازك ولا يُرسل موقعك لأي جهة.';
  document.title='إمساكية رمضان ١٤٤٨ - '+R.cityName;
 }
