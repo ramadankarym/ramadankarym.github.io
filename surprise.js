@@ -8,11 +8,6 @@
   var current = null;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function musicOn() {
-    var m = document.getElementById('music-toggle');
-    return !!m && m.getAttribute('aria-pressed') === 'true';
-  }
-
   function chime() {
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -115,7 +110,7 @@
       current.raf = requestAnimationFrame(frame);
     }
     current.raf = requestAnimationFrame(frame);
-    if (musicOn()) chime();
+    chime();
   }
 
   btn.addEventListener('click', fire);

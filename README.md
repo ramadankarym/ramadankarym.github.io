@@ -157,7 +157,7 @@
 | `hero-scene.js` | مشهد البداية والنجوم والفوانيس |
 | `styles.css`, `v10.css`, `preview-hero.css`, `desktop-fit.css`, `desktop-pages.css`, `rk-layout.css` | التنسيق |
 | `fonts.css`, ملفات `woff2`, `OFL-fonts.txt` | الخطوط، كلها محفوظة جوه الريبو |
-| `music-00.b64` … `music-04.b64` | الموسيقى مقسومة أجزاء base64، الصفحة بتجمعها وتفكها أول مرة |
+| `music-00.b64` … `music-04.b64` | موسيقى الخلفية بتاعة أداة الفيديو، مقسومة أجزاء base64 والأداة بتجمعها وتفكها وقت الإنشاء. زرار الموسيقى اللي كان في الصفحة الرئيسية متشال ومحفوظ في `parked/music/` |
 | `sw.js`, `manifest.webmanifest`, `icon-logo-32.png`, `icon-logo-192.png`, `icon-logo-512.png`, `icon-logo-maskable-512.png`, `apple-touch-logo.png` | تطبيق الويب والعمل بدون نت، وأيقونات التاب والشاشة الرئيسية |
 | `sitemap.xml`, `robots.txt`, `validation-key.txt` | الظهور في جوجل، والتحقق من نطاق Pi |
 | `README.md`, `CREDITS.md`, `SECURITY.md` | التوثيق والتراخيص وسياسة الأمان |
