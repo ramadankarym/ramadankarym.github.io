@@ -43,6 +43,28 @@ derived from or containing substantial portion of this text.
 Please check updates at: http://tanzil.net/updates/
 ```
 
+## Quran recitations
+
+- **EveryAyah** (https://everyayah.com/) — the ayah-by-ayah recitations played on https://ramadankarym.github.io/muallem/
+  - Reciters used: Mahmoud Khalil Al-Husary (teacher and mujawwad), Mohamed Siddiq El-Minshawi (teacher and mujawwad), Mustafa Ismail (murattal).
+  - No audio is stored in this repo. The player streams each ayah from the archive, the reciter is named next to every recitation, and the rights belong to their owners. If a rights holder asks for a recitation to be removed, it is removed immediately.
+
+## Adhkar text
+
+- **«حصن المسلم من أذكار الكتاب والسنة»** — Sa'id bin Ali bin Wahf Al-Qahtani, chapter of morning and evening adhkar: the text on https://ramadankarym.github.io/adhkar/
+  - The text is reproduced as it appears in the book, with vowel marks and the repeat counts, and the source is named at the bottom of the page. No changes are made to the wording.
+
+## Prayer times
+
+- The times on the homepage are computed on the visitor's device with the standard solar-position formulas (the same ones the open PrayTimes algorithm uses). No service is called at run time.
+- City list and coordinates are bundled statically in `prayer-times.js`, sourced from **Open-Meteo geocoding** (https://open-meteo.com/en/docs/geocoding-api), which is built on **GeoNames** (https://www.geonames.org/), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+- The times are approximate for the chosen calculation method, and the official announcement of the month comes from the religious authority in each country.
+
+## Libraries
+
+- **hls.js 1.5.17** — Apache License 2.0 (https://github.com/video-dev/hls.js/blob/master/LICENSE)
+  - Loaded from jsDelivr (https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js) only when a visitor starts the Quran radio, because the station's stream is HLS. Nothing else on the site uses a third-party library.
+
 ## Radio
 
 - **Holy Quran Radio from Cairo** (إذاعة القرآن الكريم من القاهرة): the live stream button on the page plays the station's own broadcast.
