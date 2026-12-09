@@ -131,7 +131,7 @@
 - `sitemap.xml` فيه كل الصفحات اللي بتظهر، و`robots.txt` بيسمح للزحف ويشاور على الـ sitemap.
 - بيانات منظمة (JSON-LD) باسم واحد للموقع هو «رمضان كريم»: Organization وWebSite وWebPage وWebApplication، ومعاها الأسئلة الشائعة (FAQPage)، وروابط حسابات الموقع الرسمية على فيسبوك وتيك توك (sameAs).
 - بيانات وصفية للمشاركة (Open Graph وTwitter) على الرئيسية وصفحات الشروط والخصوصية.
-- `favicon.ico` في جذر الموقع علشان المتصفحات وقراء الخلاصات تلاقيها من غير ٤٠٤.
+- أيقونات الموقع PNG في جذر الريبو: `icon-logo-32.png` مقاس ٣٢×٣٢ و`icon-logo-192.png` مقاس ١٩٢×١٩٢ لأيقونة التاب والشاشة الرئيسية، و`apple-touch-logo.png` لأجهزة آبل، ونفس الأيقونات معلنة في `manifest.webmanifest` للتطبيق المثبّت.
 - صفحة ٤٠٤ خاصة بالموقع: «الرابط ده غلط أو الصفحة اتنقلت»، ومعاها زرار رجوع للرئيسية.
 - الصفحة بتفتح على GitHub Pages، ومربوطة بـ `validation-key.txt` علشان التحقق من نطاق تطبيق Pi.
 
@@ -158,7 +158,7 @@
 | `styles.css`, `v10.css`, `preview-hero.css`, `desktop-fit.css`, `desktop-pages.css`, `rk-layout.css` | التنسيق |
 | `fonts.css`, ملفات `woff2`, `OFL-fonts.txt` | الخطوط، كلها محفوظة جوه الريبو |
 | `music-00.b64` … `music-04.b64` | الموسيقى مقسومة أجزاء base64، الصفحة بتجمعها وتفكها أول مرة |
-| `sw.js`, `manifest.webmanifest`, أيقونات، `favicon.ico` | تطبيق الويب والعمل بدون نت، وأيقونة التاب |
+| `sw.js`, `manifest.webmanifest`, `icon-logo-32.png`, `icon-logo-192.png`, `icon-logo-512.png`, `icon-logo-maskable-512.png`, `apple-touch-logo.png` | تطبيق الويب والعمل بدون نت، وأيقونات التاب والشاشة الرئيسية |
 | `sitemap.xml`, `robots.txt`, `validation-key.txt` | الظهور في جوجل، والتحقق من نطاق Pi |
 | `README.md`, `CREDITS.md`, `SECURITY.md` | التوثيق والتراخيص وسياسة الأمان |
 
@@ -187,7 +187,7 @@ Ramadan 1448 AH countdown plus a set of free tools, all in one static site. Ever
 | Privacy | https://ramadankarym.github.io/privacy/ |
 | Pi Browser copy | https://ramadankarym2985.pinet.com |
 
-**Countdown.** Live days, hours, minutes and seconds in Arabic-Indic digits. The number drops by one at sunset in Cairo, and you can switch the target between first-night sunset and first-day Fajr. A progress bar shows how much of the year has passed, and a date card shows 1 Ramadan 1448 AH as Monday 8 February 2027 with the expected sunset in Mansoura. The share button opens the system share sheet. The night scene (stars, crescent, lanterns) stops completely when the device asks for reduced motion.
+**Countdown.** Live days, hours, minutes and seconds in Arabic-Indic digits. The number drops by one at sunset in Cairo, and you can switch the target between first-night sunset and first-day Fajr. A progress bar shows how much of the year has passed, and a date card shows 1 Ramadan 1448 AH as Monday 8 February 2027 with the expected sunset in Mansoura. The hero row has three controls: share the countdown, which opens the system share sheet; add to calendar, which downloads a small .ics file for the first night's sunset so the date lands in the visitor's own calendar; and surprise, a five-second celebration with confetti, crescents and lanterns that ends on a greeting and then removes itself. The night scene (stars, crescent, lanterns) stops completely when the device asks for reduced motion.
 
 **Hijri calendar.** Tapping the Hijri date under the countdown opens the whole month: weekday headers, previous and next month arrows, Fridays in gold, today highlighted, and a Gregorian date for any day you tap. "This month" jumps back to today, and Escape or a tap outside closes it. Month starts follow the dates announced by Dar al-Ifta al-Misriyyah for 1448 AH (1 Rajab = Thursday 10 December 2026), each month added as it is announced; a month that has not been announced yet falls back to the computed calendar. The date is an estimate until the official announcement and can differ by a day.
 
@@ -211,7 +211,7 @@ Ramadan 1448 AH countdown plus a set of free tools, all in one static site. Ever
 
 **Installable and offline.** A web manifest with 192, 512 and maskable icons, and a service worker that keeps the core files and falls back to the cached page when the network is gone.
 
-**Search setup.** A sitemap with every public page, a robots file that points to it, JSON-LD under one brand name («رمضان كريم») covering the organisation, the site, the page, the app and the FAQ, plus sameAs links to the official Facebook page, Facebook group and TikTok, share metadata (Open Graph and Twitter) on the homepage and on the terms and privacy pages, a favicon.ico at the site root, and a custom 404 page with a home button.
+**Search setup.** A sitemap with every public page, a robots file that points to it, JSON-LD under one brand name («رمضان كريم») covering the organisation, the site, the page, the app and the FAQ, plus sameAs links to the official Facebook page, Facebook group and TikTok, share metadata (Open Graph and Twitter) on the homepage and on the terms and privacy pages, and a custom 404 page with a home button.
 
 ---
 
