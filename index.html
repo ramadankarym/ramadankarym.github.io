@@ -1465,12 +1465,40 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
     gregParts.formatToParts(new Date()).forEach(function(p){ if (p.type !== 'literal') o[p.type] = Number(p.value); });
     return Date.UTC(o.year, o.month - 1, o.day, 12);
   }
+  // Month starts as announced by Dar al-Ifta al-Misriyyah. Add each month as it is announced.
+  // Any month not listed here falls back to the computed calendar exactly as before.
+  var IFTA_1448 = { 7: '2026-12-10' };
+  var IFTA_STARTS = (function(){
+    var out = [];
+    for (var k in IFTA_1448){
+      var p = IFTA_1448[k].split('-');
+      out.push({ ms: Date.UTC(+p[0], +p[1] - 1, +p[2], 12), y: 1448, m: +k });
+    }
+    out.sort(function(a, b){ return a.ms - b.ms; });
+    return out;
+  })();
+  function hijriFromIfta(ms){
+    var hit = null;
+    for (var i = 0; i < IFTA_STARTS.length; i++) if (IFTA_STARTS[i].ms <= ms) hit = IFTA_STARTS[i];
+    if (!hit) return null;
+    var d = Math.round((ms - hit.ms) / 86400000) + 1;
+    if (d < 1 || d > 30) return null;
+    return { y: hit.y, m: hit.m, d: d };
+  }
+
   function hijriOf(ms){
+    var t = hijriFromIfta(ms);
+    if (t) return t;
+    return hijriFallback(ms);
+  }
+  function hijriFallback(ms){
     var o = {};
     hijriPartsFmt.formatToParts(new Date(ms - DAY)).forEach(function(p){ if (p.type !== 'literal') o[p.type] = Number(p.value); });
     return {y:o.year, m:o.month, d:o.day};
   }
   function monthNameOf(ms){
+    var t = hijriFromIfta(ms);
+    if (t) return monthNameFmt.format(new Date(ms + (15 - t.d) * DAY));
     return monthNameFmt.format(new Date(ms - DAY)).replace('ربيع الآخر', 'ربيع الثاني');
   }
   var todayMs = cairoTodayMs();
@@ -1479,10 +1507,15 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
   var selectedMs = todayMs;
 
   function firstOfHijriMonth(hy, hm){
-    var base = hijriOf(todayMs);
+    if (hy === 1448 && IFTA_1448[hm]){
+      var p = IFTA_1448[hm].split('-');
+      return Date.UTC(+p[0], +p[1] - 1, +p[2], 12);
+    }
+    // months outside the table keep the computed calendar end to end
+    var base = hijriFallback(todayMs);
     var ms = todayMs + Math.round(((hy - base.y) * 12 + (hm - base.m)) * 29.530588) * DAY;
     for (var i = 0; i < 90; i++){
-      var h = hijriOf(ms);
+      var h = hijriFallback(ms);
       var dm = (h.y - hy) * 12 + (h.m - hm);
       if (dm !== 0){ ms += Math.round(dm * 29.530588) * DAY; continue; }
       if (h.d !== 1){ ms -= (h.d - 1) * DAY; continue; }
@@ -1597,4 +1630,4 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 })();
 </script>
 </body>
-    </html>
+</html>
