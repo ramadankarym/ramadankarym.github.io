@@ -52,6 +52,29 @@ h1{margin:12px 0 0;font-family:'Amiri',serif;font-size:33px;line-height:1.3;colo
 .p-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 3px}
 .p-surah{font-family:'Amiri',serif;font-size:22px;color:var(--gold-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p-pos{font-size:13px;color:#a9bfb1;white-space:nowrap;flex:none}
+.p-surah-btn{appearance:none;border:0;background:none;padding:0;margin:0;display:inline-flex;align-items:center;gap:7px;min-width:0;cursor:pointer;color:inherit;font:inherit;text-align:right;border-radius:8px}
+.p-caret{width:15px;height:15px;flex:none;color:rgba(228,199,131,.85);transition:transform .18s}
+.p-surah-btn[aria-expanded="true"] .p-caret{transform:rotate(180deg)}
+.p-surah-btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+.s-menu{position:absolute;top:44px;right:9px;left:9px;z-index:40;display:none;padding:8px;border:1px solid rgba(228,199,131,.4);border-radius:16px;background:#0d241c;box-shadow:0 22px 44px rgba(0,0,0,.62)}
+.s-menu.on{display:block}
+.s-menu-search{position:relative;margin:0 0 6px}
+.s-menu-search input{width:100%;padding:10px 36px 10px 12px;border-radius:11px;border:1px solid rgba(228,199,131,.26);background:rgba(255,255,255,.05);color:var(--cream);font:inherit;font-size:14px}
+.s-menu-search input::placeholder{color:#7d948a}
+.s-menu-search svg{position:absolute;top:50%;transform:translateY(-50%);left:11px;width:15px;height:15px;color:#7d948a;pointer-events:none}
+.s-menu-list{position:relative;max-height:min(56vh,420px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(228,199,131,.35) transparent}
+.s-menu-list::-webkit-scrollbar{width:8px}
+.s-menu-list::-webkit-scrollbar-track{background:transparent}
+.s-menu-list::-webkit-scrollbar-thumb{background:rgba(228,199,131,.3);border-radius:99px}
+.s-item{display:flex;align-items:center;gap:9px;width:100%;appearance:none;border:0;background:none;color:#e8efea;font:inherit;font-size:14.5px;padding:9px 8px;border-radius:9px;cursor:pointer;text-align:right}
+.s-item[hidden]{display:none}
+.s-item:hover{background:rgba(228,199,131,.09)}
+.s-item:focus-visible{outline:2px solid var(--gold-soft);outline-offset:-2px}
+.s-item[aria-current="true"]{background:rgba(228,199,131,.16);color:var(--gold-soft);font-weight:700}
+.s-item .n{flex:none;min-width:26px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;background:rgba(228,199,131,.12);color:var(--gold-soft);font-size:12px}
+.s-item .nm{font-family:'Amiri',serif;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-menu-empty{display:none;margin:10px 4px;color:#8fa496;font-size:13px;text-align:center}
+.s-menu-empty.on{display:block}
 .p-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.09);margin:9px 3px 11px;overflow:hidden}
 .p-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d9b45f,#f0d796);transition:width .2s linear}
 .p-controls{display:flex;align-items:center;justify-content:center;gap:10px}
@@ -139,8 +162,16 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
 <span class="corner c3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.00 0.60 L13.95 7.29 L20.06 3.94 L16.71 10.05 L23.40 12.00 L16.71 13.95 L20.06 20.06 L13.95 16.71 L12.00 23.40 L10.05 16.71 L3.94 20.06 L7.29 13.95 L0.60 12.00 L7.29 10.05 L3.94 3.94 L10.05 7.29 Z"/></svg></span>
 <span class="corner c4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.00 0.60 L13.95 7.29 L20.06 3.94 L16.71 10.05 L23.40 12.00 L16.71 13.95 L20.06 20.06 L13.95 16.71 L12.00 23.40 L10.05 16.71 L3.94 20.06 L7.29 13.95 L0.60 12.00 L7.29 10.05 L3.94 3.94 L10.05 7.29 Z"/></svg></span>
 <div class="p-top">
+<button type="button" class="p-surah-btn" id="p-surah-btn" aria-expanded="false" aria-controls="s-menu" aria-label="اختار السورة">
 <span class="p-surah" id="p-surah">سورة الفاتحة</span>
+<svg class="p-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</button>
 <span class="p-pos" id="p-pos">الآية ١ من ٧</span>
+</div>
+<div class="s-menu" id="s-menu" aria-label="قائمة السور">
+<div class="s-menu-search"><input id="p-q" type="search" inputmode="search" placeholder="دوّر على سورة…" aria-label="بحث في السور" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5" stroke-linecap="round"/></svg></div>
+<div class="s-menu-list" id="p-list"></div>
+<p class="s-menu-empty" id="p-empty">مفيش سورة بالاسم ده.</p>
 </div>
 <div class="p-bar" aria-hidden="true"><i id="p-fill"></i></div>
 <div class="p-controls">
@@ -266,6 +297,7 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
       b.setAttribute('aria-current', (+b.dataset.s === st.s) ? 'true' : 'false');
     }
     markActive();
+    if (sItems) markSurah();
   }
 
   function setStatus(msg){ elStatus.textContent = msg || ''; }
@@ -531,6 +563,82 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
       .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); })
       .trim();
   }
+
+  /* ---- اختيار السورة من كارت المشغّل ---- */
+  var surahBtn = document.getElementById('p-surah-btn');
+  var sMenu = document.getElementById('s-menu');
+  var sList = document.getElementById('p-list');
+  var sQ = document.getElementById('p-q');
+  var sEmpty = document.getElementById('p-empty');
+  var sItems = [];
+
+  SURAHS.forEach(function(row){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 's-item';
+    b.dataset.s = row[0];
+    b.setAttribute('aria-label', 'سورة ' + row[1] + '، ' + ar(row[2]) + ' آية');
+    b.innerHTML = '<span class="n">' + ar(row[0]) + '</span><span class="nm">' + row[1] + '</span>';
+    b.addEventListener('click', function(){
+      st.s = row[0];
+      st.a = 1;
+      closeSurahs();
+      load(true);
+    });
+    sList.appendChild(b);
+    sItems.push(b);
+  });
+
+  function markSurah(){
+    for (var i = 0; i < sItems.length; i++) {
+      sItems[i].setAttribute('aria-current', (+sItems[i].dataset.s === st.s) ? 'true' : 'false');
+    }
+  }
+
+  function filterSurahs(){
+    var q = norm(sQ.value);
+    var shown = 0;
+    for (var i = 0; i < sItems.length; i++) {
+      var b = sItems[i];
+      var hit = !q || norm(b.querySelector('.nm').textContent).indexOf(q) !== -1 || norm(b.dataset.s) === q;
+      b.hidden = !hit;
+      if (hit) shown++;
+    }
+    sEmpty.classList.toggle('on', shown === 0);
+  }
+
+  function openSurahs(){
+    var wrap = document.querySelector('.player-wrap');
+    var r = wrap.getBoundingClientRect();
+    if (r.top > 9) {
+      try { window.scrollBy({top: r.top - 8, left: 0, behavior: reduceMotion ? 'auto' : 'smooth'}); }
+      catch (e) { window.scrollBy(0, r.top - 8); }
+    }
+    markSurah();
+    sQ.value = '';
+    filterSurahs();
+    sMenu.classList.add('on');
+    surahBtn.setAttribute('aria-expanded', 'true');
+    var cur = sList.querySelector('[aria-current="true"]');
+    if (cur) sList.scrollTop = Math.max(0, cur.offsetTop - 6);
+  }
+
+  function closeSurahs(){
+    if (!sMenu.classList.contains('on')) return;
+    sMenu.classList.remove('on');
+    surahBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  surahBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if (sMenu.classList.contains('on')) closeSurahs(); else openSurahs();
+  });
+  sQ.addEventListener('input', filterSurahs);
+  sMenu.addEventListener('click', function(e){ e.stopPropagation(); });
+  document.addEventListener('click', closeSurahs);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && sMenu.classList.contains('on')) { closeSurahs(); surahBtn.focus(); }
+  });
 
   var frag = document.createDocumentFragment();
   SURAHS.forEach(function(row){
