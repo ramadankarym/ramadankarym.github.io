@@ -467,3 +467,10 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+===== amiri quran =====
+Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
+
+Amiri Quran is part of the Amiri project and is licensed under the SIL Open
+Font License, Version 1.1, reproduced above. File in this repo:
+amiri-quran-ar.woff2 (Arabic subset, used for the Quran text on /muallem/).
