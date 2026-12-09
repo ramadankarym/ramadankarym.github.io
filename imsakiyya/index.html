@@ -67,7 +67,28 @@ td.d small.est{color:#f0d796}
 td.i,th.i{color:#f0d796;font-weight:700}
 tr.today td{background:rgba(228,199,131,.18)}
 tr.friday td.d{color:#f0d796}
+.cards{display:none}
+@media screen and (max-width:900px){td.d small.est{white-space:normal;max-width:11em}}
+@media screen and (max-width:600px){
+ .tw{display:none}
+ .cards{display:block;margin-top:18px}
+ .cards .dh{margin:22px 0 0;padding:20px 14px 12px}
+ .cards .dh.friday{border-color:rgba(228,199,131,.55)}
+ .cards .dh.today{background:rgba(228,199,131,.14)}
+ .cards .dh .n{padding:0 12px;font-size:14px}
+ .cards .dh p{margin:0;font-family:'Tajawal',Tahoma,sans-serif;font-size:15px;line-height:1.7;color:#f3ead0}
+ .cards .dh p.est{font-size:12.5px;color:#f0d796}
+ .cards .g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+ .cards .g div{grid-column:span 2;text-align:center;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.04)}
+ .cards .g div.c3{grid-column:span 3}
+ .cards .g div.i{background:rgba(228,199,131,.14)}
+ .cards .g small{display:block;font-size:12px;color:#b9cabd;line-height:1.5}
+ .cards .g b{display:block;font-size:17px;font-weight:700;color:#f3ead0;white-space:nowrap}
+ .cards .g .i b,.cards .g .i small{color:#f0d796}
+ .cards .g .i b{font-size:19px}
+}
 @media print{
+ .cards{display:none!important}
  @page{size:A4 portrait;margin:0}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  html,body{background:#071b17!important;color:#f3ead0!important}
@@ -115,6 +136,7 @@ tr.friday td.d{color:#f0d796}
 <thead><tr><th>اليوم</th><th class="i">الإمساك</th><th>الفجر</th><th>الشروق</th><th>الظهر</th><th>العصر</th><th class="i">المغرب (الإفطار)</th><th>العشاء</th></tr></thead>
 <tbody id="rows"></tbody>
 </table></div>
+<div class="cards" id="cards"></div>
 <p class="small" id="note"></p>
 </section>
 <div class="center"><a class="btn" href="https://ramadankarym.github.io/">العدّاد التنازلي</a></div>
@@ -136,7 +158,7 @@ function dayTimes(y,m,d){
 }
 function render(){
  if(!R)return;
- var rows='',today=new Date(),tp=P.parts(today,R.tz),todayKey=Date.UTC(tp.year,tp.month-1,tp.day);
+ var rows='',cards='',today=new Date(),tp=P.parts(today,R.tz),todayKey=Date.UTC(tp.year,tp.month-1,tp.day);
  for(var i=0;i<30;i++){
   var dayMs=START+(i+shift)*864e5,noon=new Date(dayMs+12*36e5),cd=new Date(dayMs),t=dayTimes(cd.getUTCFullYear(),cd.getUTCMonth()+1,cd.getUTCDate()),
   imsak=t.fajr?new Date(t.fajr.getTime()-10*6e4):null,
@@ -144,8 +166,9 @@ function render(){
   dt=new Intl.DateTimeFormat('ar-EG',{timeZone:'UTC',day:'numeric',month:'long'}).format(noon),
   fri=new Date(dayMs).getUTCDay()===5;
   rows+='<tr'+(dayMs===todayKey?' class="today"':'')+(fri?' class="friday"':'')+'><td class="d">'+nf.format(i+1)+' رمضان<small>'+wd+' '+dt+'</small>'+(i===0?'<small class="est">تقديري، بانتظار رؤية الهلال رسميًا في مصر</small>':'')+'</td><td class="i">'+f(imsak,R.tz)+'</td><td>'+f(t.fajr,R.tz)+'</td><td>'+f(t.sunrise,R.tz)+'</td><td>'+f(t.dhuhr,R.tz)+'</td><td>'+f(t.asr,R.tz)+'</td><td class="i">'+f(t.maghrib,R.tz)+'</td><td>'+f(t.isha,R.tz)+'</td></tr>';
+ cards+='<div class="dh'+(fri?' friday':'')+(dayMs===todayKey?' today':'')+'"><span class="n">'+nf.format(i+1)+' رمضان</span><p>'+wd+' '+dt+'</p>'+(i===0?'<p class="est">تقديري، بانتظار رؤية الهلال رسميًا في مصر</p>':'')+'<div class="g"><div class="i c3"><small>الإمساك</small><b>'+f(imsak,R.tz)+'</b></div><div class="i c3"><small>المغرب (الإفطار)</small><b>'+f(t.maghrib,R.tz)+'</b></div><div><small>الفجر</small><b>'+f(t.fajr,R.tz)+'</b></div><div><small>الشروق</small><b>'+f(t.sunrise,R.tz)+'</b></div><div><small>الظهر</small><b>'+f(t.dhuhr,R.tz)+'</b></div><div class="c3"><small>العصر</small><b>'+f(t.asr,R.tz)+'</b></div><div class="c3"><small>العشاء</small><b>'+f(t.isha,R.tz)+'</b></div></div></div>';
  }
- $('rows').innerHTML=rows;
+ $('rows').innerHTML=rows;$('cards').innerHTML=cards;
  $('where').textContent=R.place+' · '+R.how;
  var first=new Intl.DateTimeFormat('ar-EG',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(START+shift*864e5+12*36e5));
  $('start').textContent='أول رمضان ١٤٤٨ المتوقع: '+first+(shift===0?' (حسب إعلان مصر)':shift<0?' (قبل إعلان مصر بيوم)':' (بعد إعلان مصر بيوم)')+'. ممكن يختلف يوم حسب رؤية الهلال في بلدك، عدّل البداية من القائمة.';
