@@ -12,8 +12,36 @@
 All fonts are self-hosted in this repo (files copied from Google Fonts) and licensed under the SIL Open Font License 1.1 (https://openfontlicense.org/):
 
 - **Amiri**, **Cairo**, **Tajawal**: Arabic text (page and video).
+- **Amiri Quran**: the Quran text on the mushaf page, self-hosted as `amiri-quran-ar.woff2`.
 - **Aref Ruqaa** (bold) and **Reem Kufi** (variable 400-900): Arabic display faces for the greeting-card generator, self-hosted as `card-arefruqaa-bold.woff2` and `card-reemkufi.woff2`.
 - Source: https://fonts.google.com/ (license text in `OFL-fonts.txt`)
+
+## Quran text
+
+- **Tanzil Quran Text (Uthmani, Version 1.1)** — the written text on https://ramadankarym.github.io/muallem/
+  - Source: https://tanzil.net/download/ (file `quran-uthmani.txt`)
+  - Files in this repo: `muallem/quran/001.json` ... `114.json` (one file per surah, loaded on demand). How they were built and checked: `muallem/quran/README.md`.
+  - The text is stored unaltered. The copyright notice below is reproduced in `muallem/quran/COPYRIGHT.txt` and in every data file (`notice` field), and is credited with a link to tanzil.net on the page itself.
+
+```
+Tanzil Quran Text (Uthmani, Version 1.1)
+Copyright (C) 2007-2026 Tanzil Project
+License: Creative Commons Attribution 3.0
+This copy of the Quran text is carefully produced, highly
+verified and continuously monitored by a group of specialists
+at Tanzil Project.
+TERMS OF USE:
+- Permission is granted to copy and distribute verbatim copies
+of this text, but CHANGING IT IS NOT ALLOWED.
+- This Quran text can be used in any website or application,
+provided that its source (Tanzil Project) is clearly indicated,
+and a link is made to tanzil.net to enable users to keep
+track of changes.
+- This copyright notice shall be included in all verbatim copies
+of the text, and shall be reproduced appropriately in all files
+derived from or containing substantial portion of this text.
+Please check updates at: http://tanzil.net/updates/
+```
 
 ## Radio
 
