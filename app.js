@@ -19,10 +19,6 @@
     sunset: byId('sunset-date'),
     share: byId('share-button'),
     shareLabel: byId('share-label'),
-    audio: byId('ramadan-music'),
-    musicToggle: byId('music-toggle'),
-    musicLabel: byId('music-label'),
-    ambienceStatus: byId('ambience-status'),
     motionToggle: byId('motion-toggle'),
     motionLabel: byId('motion-label'),
   };
@@ -38,9 +34,6 @@
     shareLabel: 'Share the countdown', copied: 'Link copied',
     shareFail: 'Could not share; copy the link from the browser',
     motionOn: 'Turn motion off', motionOff: 'Turn motion on',
-    musicOn: 'Play Ramadan music', musicOff: 'Stop the music',
-    musicStopped: 'Music stopped', musicPlaying: 'Soft Ramadan music playing',
-    musicFail: 'Could not play the music; please try again.',
   } : {
     locale: 'ar-EG', hijriLocale: 'ar-SA-u-ca-islamic-umalqura', todayHijriLocale: 'ar-EG-u-ca-islamic',
     numPad: '٠', todayPrefix: '',
@@ -51,9 +44,6 @@
     shareLabel: 'شارك العدّ التنازلي', copied: 'تم نسخ الرابط',
     shareFail: 'تعذّرت المشاركة، انسخ الرابط من المتصفح',
     motionOn: 'إيقاف الحركة', motionOff: 'تشغيل الحركة',
-    musicOn: 'تشغيل موسيقى رمضانية', musicOff: 'إيقاف الموسيقى',
-    musicStopped: 'تم إيقاف الموسيقى', musicPlaying: 'تعمل الآن موسيقى رمضانية هادئة',
-    musicFail: 'تعذّر تشغيل الموسيقى؛ يمكنك المحاولة مجددًا.',
   };
   // المكان محسوب من المنطقة الزمنية لجهاز الزائر (بدون GPS) في countdown-core.js.
   // The visitor's place comes from the device time zone (no GPS) in countdown-core.js.
@@ -224,53 +214,7 @@
     if (nodes.motionLabel) nodes.motionLabel.textContent = motionEnabled ? T.motionOn : T.motionOff;
   }
 
-  let musicEnabled = false;
-  let volumeAnimation = 0;
-  nodes.audio.volume = 0;
-  function setMusicButton(enabled) {
-    musicEnabled = Boolean(enabled);
-    nodes.musicToggle.setAttribute('aria-pressed', String(musicEnabled));
-    nodes.musicLabel.textContent = musicEnabled ? T.musicOff : T.musicOn;
-  }
-
-  function fadeVolume(target, duration, onComplete) {
-    if (volumeAnimation) window.cancelAnimationFrame(volumeAnimation);
-    const startVolume = nodes.audio.volume;
-    const startedAt = performance.now();
-    function step(now) {
-      const progress = Math.min(1, (now - startedAt) / duration);
-      nodes.audio.volume = startVolume + (target - startVolume) * progress;
-      if (progress < 1) {
-        volumeAnimation = window.requestAnimationFrame(step);
-      } else {
-        volumeAnimation = 0;
-        if (onComplete) onComplete();
-      }
-    }
-    volumeAnimation = window.requestAnimationFrame(step);
-  }
-
-  async function toggleMusic() {
-    if (musicEnabled) {
-      setMusicButton(false);
-      nodes.ambienceStatus.textContent = T.musicStopped;
-      fadeVolume(0, 450, () => nodes.audio.pause());
-      return;
-    }
-    try {
-      nodes.audio.volume = 0;
-      await nodes.audio.play();
-      setMusicButton(true);
-      nodes.ambienceStatus.textContent = T.musicPlaying;
-      fadeVolume(.22, 800);
-    } catch (error) {
-      setMusicButton(false);
-      nodes.ambienceStatus.textContent = T.musicFail;
-    }
-  }
-
   nodes.share.addEventListener('click', shareCountdown);
-  nodes.musicToggle.addEventListener('click', toggleMusic);
   if (nodes.motionToggle) nodes.motionToggle.addEventListener('click', () => setMotionEnabled(!motionEnabled));
   const handleMotionPreference = (event) => {
     if (event.matches) setMotionEnabled(false);

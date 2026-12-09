@@ -37,7 +37,7 @@
     <link rel="apple-touch-icon" href="../apple-touch-logo.png" />
     <script>if ('serviceWorker' in navigator) { var swRef=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swRef){swRef=true;window.location.reload();}}); window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js').catch(function () {}); }); }</script>
     <script src="../countdown-core.js?v=23"></script>
-    <script src="../app.js?v=27" defer></script>
+    <script src="../app.js?v=28" defer></script>
     <script>
     (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('../'+(k==='daily'?'daily-card.js?v=23':'tool.js?v=26'));}
     function all(){load('daily');load('tool')}
@@ -145,12 +145,11 @@ h1 .ramadan-word::after { right: -12px; content: '✧'; transform: translate(100
 .share-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 43px; margin-top: 17px; padding: 0 18px; border: 1px solid rgba(228, 199, 131, .33); border-radius: 999px; color: #ecd8a4; background: rgba(228, 199, 131, .07); cursor: pointer; font-size: 13px; font-weight: 600; transition: color .2s ease, background .2s ease, transform .2s ease, border-color .2s ease; }
 .share-button:hover, .ambience-button:hover, .motion-button:hover { transform: translateY(-2px); border-color: rgba(228, 199, 131, .6); color: #fff3d0; background: rgba(228, 199, 131, .13); }
 .share-button:focus-visible, .ambience-button:focus-visible, .motion-button:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 4px; }
-.share-button svg { width: 17px; height: 17px; }
+.share-button svg { width: 18px; height: 18px; }
 .ambience-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; margin-top: 10px; }
 .ambience-button, .motion-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 39px; padding: 0 14px; border: 1px solid rgba(228, 199, 131, .25); border-radius: 999px; color: #d9cca9; background: rgba(228, 199, 131, .035); cursor: pointer; font-size: 12px; font-weight: 500; transition: color .2s ease, background .2s ease, transform .2s ease, border-color .2s ease; }
 .ambience-button[aria-pressed="true"] { border-color: rgba(228, 199, 131, .6); color: #fff0c8; background: rgba(228, 199, 131, .12); }
 .ambience-button svg, .motion-button svg { width: 16px; height: 16px; flex: 0 0 16px; }
-.ambience-status { min-height: 15px; margin: 4px 0 0; color: #9caf9f; font-size: 10px; }
 .music-credit { margin: 2px 10px 0; color: #788b7e; font-size: 9px; line-height: 1.6; }
 .music-credit a { color: #b7a579; text-decoration-color: rgba(183, 165, 121, .45); text-underline-offset: 2px; }
 .music-credit a:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
@@ -391,18 +390,25 @@ html[lang="en"] .creator-controls { text-align: left; }
 .hero-actions #share-button{grid-column:1/-1;grid-row:1;height:46px;min-height:46px;font-size:13.5px;font-weight:700;}
 .hero-actions #calendar-button{grid-column:1/2;grid-row:2;}
 .hero-actions #surprise-btn{grid-column:2/3;grid-row:2;}
-.ambience-controls .qr-cell{grid-column:1/2;grid-row:1;display:flex;flex-direction:column;gap:5px;min-width:0;}
-.ambience-controls #music-toggle{grid-column:2/3;grid-row:1;}
-.qr-cell .quran-radio{width:100%;}
+.ambience-controls .qr-cell{grid-column:1/-1;grid-row:1;display:flex;flex-direction:column;gap:5px;min-width:0;}
+.qr-cell .quran-radio{width:100%;height:44px;min-height:44px;font-size:12.5px;}
 .quran-radio{position:relative;border-color:rgba(212,175,55,.5)!important;}
 .quran-radio .qr-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:0 0 16px;color:#d9b45a;}
-.quran-radio .qr-icon svg{width:15px;height:15px;}
+.quran-radio .qr-icon svg{width:18px;height:18px;}
 .quran-radio .qr-pause{display:none;}
 .quran-radio.is-playing{border-color:rgba(212,175,55,.95)!important;box-shadow:0 0 0 1px rgba(212,175,55,.22),0 0 14px rgba(212,175,55,.16) inset;}
 .quran-radio.is-playing .qr-play{display:none;}
 .quran-radio.is-playing .qr-pause{display:block;}
 .quran-radio.is-playing .qr-icon::after{content:"";position:absolute;inset-inline-end:9px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#d9b45a;animation:qrPulse 1.6s ease-in-out infinite;}
 @keyframes qrPulse{0%,100%{opacity:.25}50%{opacity:1}}
+/* ---------- one icon family for every button ---------- */
+.btn-ico{width:18px!important;height:18px!important;flex:0 0 18px!important;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn-ico--fill{fill:currentColor;stroke:none}
+.target-pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+#pt-gps{display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+.rk-clear-photo,#rk-again,.hc-today-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+.quran-radio .qr-icon svg{width:17px;height:17px;}
+
 .qr-source{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:9.5px;line-height:1.3;color:rgba(228,199,131,.62);text-decoration:none;font-weight:500;}
 .qr-source:hover{color:#f4dfa8;text-decoration:underline;}
 .qr-source svg{width:9px;height:9px;flex:0 0 9px;opacity:.85;}
@@ -446,11 +452,60 @@ html[lang="en"] .creator-controls { text-align: left; }
 .adhkar-card:focus-visible { outline: 2px solid #f5deb0; outline-offset: 3px; }
 </style>
   <link rel="stylesheet" href="../desktop-fit.css?v=1" />
-  <script src="../surprise.js?v=1" defer></script>
+  <script src="../surprise.js?v=2" defer></script>
   <script src="../rajab-celebration.js?v=1" defer></script>
   <link rel="stylesheet" href="../desktop-pages.css?v=1" />
+<style>
+/* ---------- services strip + panels (prototype) ---------- */
+.svc-strip{display:flex;flex-direction:column;align-items:stretch;gap:26px;max-width:379px;margin:26px auto 0;padding:0 16px}
+.svc-btn{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:1px solid rgba(228,199,131,.38);border-radius:18px;background:linear-gradient(135deg,rgba(228,199,131,.12),rgba(228,199,131,.04));color:inherit;font:inherit;text-align:start;cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .12s ease}
+.svc-btn:hover,.svc-btn:focus-visible{border-color:rgba(228,199,131,.72);background:linear-gradient(135deg,rgba(228,199,131,.2),rgba(228,199,131,.07))}
+.svc-btn:focus-visible{outline:2px solid #f5deb0;outline-offset:3px}
+.svc-btn:active{transform:translateY(1px)}
+.svc-btn[aria-expanded="true"]{border-color:rgba(228,199,131,.85);background:linear-gradient(135deg,rgba(228,199,131,.22),rgba(228,199,131,.08))}
+.svc-btn .svc-badge{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f0d796,#d9b45f);color:#241a05}
+.svc-btn .svc-ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc-btn .svc-txt{flex:1;min-width:0;text-align:start}
+.svc-btn .svc-txt strong{display:block;color:#f0d796;font-size:17px;font-weight:800;line-height:1.35}
+.svc-btn .svc-sub{display:block;margin-top:2px;color:#b9cabd;font-size:13.5px;line-height:1.6}
+.svc-btn .svc-go{flex:none;color:#e4c783;font-size:20px;unicode-bidi:bidi-override;direction:ltr}
+body.svc-lock{overflow:hidden}
+.svc-backdrop{position:fixed;inset:0;z-index:110;background:rgba(2,10,8,.62);opacity:0;transition:opacity .3s ease}
+.svc-backdrop[hidden]{display:none}
+.svc-backdrop.svc-in{opacity:1}
+.svc-panel{position:fixed;inset:auto 0 0 0;z-index:120;max-height:88vh;overflow:auto;overscroll-behavior:contain;margin:0;padding:0 16px 26px;border-radius:22px 22px 0 0;background:#07130f;border-top:1px solid rgba(228,199,131,.35);box-shadow:0 -22px 60px rgba(0,0,0,.62);transform:translateY(104%);transition:transform .34s cubic-bezier(.22,.8,.24,1)}
+.svc-panel[hidden]{display:none}
+.svc-panel.svc-in{transform:translateY(0)}
+.svc-panel>.svc-bar{position:sticky;top:0;z-index:6;align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 0 4px;margin:0 -16px 8px;background:#07130f}
+.svc-grip{width:46px;height:5px;border-radius:99px;background:rgba(228,199,131,.45)}
+.svc-close{position:absolute;inset-inline-end:8px;top:3px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(228,199,131,.32);background:rgba(7,19,15,.95);color:#e4c783;font:inherit;font-size:17px;line-height:1;cursor:pointer}
+.svc-close:focus-visible{outline:2px solid #e4c783;outline-offset:2px}
+@media(min-width:900px){
+  .svc-panel{inset:auto;left:50%;top:50%;width:min(840px,92vw);max-height:86vh;padding:0 26px 26px;border-radius:20px;border:1px solid rgba(228,199,131,.35);opacity:0;transform:translate(-50%,-46%) scale(.97);transition:transform .28s ease,opacity .28s ease}
+  .svc-panel.svc-in{transform:translate(-50%,-50%) scale(1);opacity:1}
+  .svc-panel>.svc-bar{margin:0 -26px 10px;min-height:48px;padding:4px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.svc-panel,.svc-backdrop{transition:none}}
+</style>
+<!-- services strip: no-JS fallback keeps every service readable as a plain section -->
+<noscript><style>.svc-strip{display:none!important}.svc-panel[hidden]{display:block!important}.svc-panel{position:static!important;inset:auto!important;width:auto!important;max-height:none!important;overflow:visible!important;transform:none!important;opacity:1!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}.svc-panel>.svc-bar{display:none!important}</style></noscript>
 </head>
   <body>
+  <svg class="rk-icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M3.2 19.2h17.6"/><path d="M7.4 19.2a4.6 4.6 0 0 1 9.2 0"/><path d="M12 3.6v5"/><path d="m9.6 6.2 2.4 2.4 2.4-2.4"/></symbol>
+    <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M3.2 19.2h17.6"/><path d="M7.4 19.2a4.6 4.6 0 0 1 9.2 0"/><path d="M12 8.6v-5"/><path d="m9.6 6 2.4-2.4L14.4 6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.8" cy="5.4" r="2.6"/><circle cx="6.2" cy="12" r="2.6"/><circle cx="17.8" cy="18.6" r="2.6"/><path d="m8.5 10.7 6.9-4.1m-6.9 6.7 6.9 4.1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.6 5.4v13.2L18.8 12 8.6 5.4Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7.2" y="5.2" width="3.2" height="13.6" rx="1.1"/><rect x="13.6" y="5.2" width="3.2" height="13.6" rx="1.1"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 9.8h16.8M8.2 3.4v3.2M15.8 3.4v3.2"/></symbol>
+    <symbol id="i-hijri" viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 9.8h16.8M8.2 3.4v3.2M15.8 3.4v3.2"/><path d="M13.4 13.1a2.5 2.5 0 1 0 2.6 3.4 3 3 0 0 1-2.6-3.4Z"/></symbol>
+    <symbol id="i-calendar-plus" viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 9.8h16.8M8.2 3.4v3.2M15.8 3.4v3.2"/><path d="M12 12.4v4.4m-2.2-2.2h4.4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.2v9.4"/><path d="m8.2 10.2 3.8 3.6 3.8-3.6"/><path d="M4.8 16.4v2.2a1.8 1.8 0 0 0 1.8 1.8h10.8a1.8 1.8 0 0 0 1.8-1.8v-2.2"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m10.6 3.4 1.7 4.4 4.4 1.7-4.4 1.7-1.7 4.4-1.7-4.4L4.5 9.5l4.4-1.7 1.7-4.4Z"/><path d="m18 13.6.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20.2 3.6v4.6h-4.6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.4 6.4 11.2 11.2M17.6 6.4 6.4 17.6"/></symbol>
+    <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.8v3.4M12 17.8v3.4M2.8 12h3.4M17.8 12h3.4"/></symbol>
+  </svg>
     <div class="page-shell">
       <header class="topbar" aria-label="رأس الصفحة">
         <a class="brand" href="#home" aria-label="Ramadan Kareem Ramadan Date home">
@@ -510,8 +565,8 @@ html[lang="en"] .creator-controls { text-align: left; }
 
           <div class="countdown-panel" aria-label="Countdown to the start of Ramadan">
             <div class="target-toggle" role="group" aria-label="Countdown target">
-              <button type="button" class="target-pill" id="target-sunset" aria-pressed="true">First-night sunset</button>
-              <button type="button" class="target-pill" id="target-fajr" aria-pressed="false">First fasting dawn</button>
+              <button type="button" class="target-pill" id="target-sunset" aria-pressed="true"><svg class="btn-ico" aria-hidden="true"><use href="#i-sunset"/></svg>First-night sunset</button>
+              <button type="button" class="target-pill" id="target-fajr" aria-pressed="false"><svg class="btn-ico" aria-hidden="true"><use href="#i-sunrise"/></svg>First fasting dawn</button>
             </div>
             <h2 class="countdown-heading"><span class="heading-sparkle" aria-hidden="true">✧</span> Until Ramadan begins <span class="heading-sparkle" aria-hidden="true">✧</span></h2>
             <div class="timer-grid" role="timer" aria-label="Time left until Ramadan">
@@ -542,28 +597,24 @@ html[lang="en"] .creator-controls { text-align: left; }
 
           <div class="hero-actions">
           <button class="share-button" id="share-button" type="button">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.6"/><path d="m8.7 10.7 6.6-4.4m-6.6 9 6.6 4.4" stroke="currentColor" stroke-width="1.6"/></svg>
+            <svg class="btn-ico" aria-hidden="true"><use href="#i-share"/></svg>
             <span id="share-label">Share the countdown</span>
           </button>
           <button class="share-button action-mini" id="calendar-button" type="button" aria-label="Add to calendar">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3v3m10-3v3M4.5 9.5h15M5.8 5h12.4A1.8 1.8 0 0 1 20 6.8v11.4a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.2V6.8A1.8 1.8 0 0 1 5.8 5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 12v4m0 0 2-2m-2 2-2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="btn-ico" aria-hidden="true"><use href="#i-calendar-plus"/></svg>
             <span>Add to calendar</span>
           </button>
           <button class="motion-button" id="surprise-btn" type="button">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Zm7 11l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14ZM5 15l.7 1.6L7.3 17l-1.6.7L5 19.3l-.7-1.6L2.7 17l1.6-.4L5 15Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              <svg class="btn-ico" aria-hidden="true"><use href="#i-sparkles"/></svg>
               <span>Surprise</span>
             </button>
           </div>
           <div class="ambience-controls" aria-label="Ramadan ambience settings">
-            <button class="ambience-button" id="music-toggle" type="button" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6" cy="18" rx="3" ry="2" stroke="currentColor" stroke-width="1.6"/><ellipse cx="18" cy="16" rx="3" ry="2" stroke="currentColor" stroke-width="1.6"/></svg>
-              <span id="music-label">Play Ramadan music</span>
-            </button>
             <div class="qr-cell">
               <button class="ambience-button quran-radio" id="quran-radio" type="button" aria-pressed="false" aria-label="Play the live Quran Radio of Egypt">
                 <span class="qr-icon" aria-hidden="true">
-                  <svg class="qr-play" viewBox="0 0 24 24" fill="none"><path d="M8.5 5.2v13.6L19 12 8.5 5.2Z" fill="currentColor"/></svg>
-                  <svg class="qr-pause" viewBox="0 0 24 24" fill="none"><rect x="7" y="5" width="3.4" height="14" rx="1.2" fill="currentColor"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.2" fill="currentColor"/></svg>
+                  <svg class="qr-play btn-ico btn-ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
+                  <svg class="qr-pause btn-ico btn-ico--fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg>
                 </span>
                 <span id="quran-radio-label">Quran Radio · Cairo</span>
               </button>
@@ -572,42 +623,25 @@ html[lang="en"] .creator-controls { text-align: left; }
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
-
-            
           </div>
-          <p class="ambience-status" id="ambience-status" role="status" aria-live="polite"></p>
           <p class="today-date" id="today-date"></p>
-          <audio id="ramadan-music" preload="none" loop></audio>
-          <script>
-          (function(){
-            var audio = document.getElementById('ramadan-music');
-            var toggle = document.getElementById('music-toggle');
-            var loading = null;
-            function ensureSrc(){
-              if (audio.dataset.ready) return Promise.resolve();
-              if (loading) return loading;
-              loading = Promise.all(['../music-00.b64','../music-01.b64','../music-02.b64','../music-03.b64','../music-04.b64'].map(function(u){ return fetch(u).then(function(r){ return r.text(); }); }))
-                .then(function(parts){ return parts.join(''); })
-                .then(function(t){
-                  var bin = atob(t.replace(/\s+/g,''));
-                  var bytes = new Uint8Array(bin.length);
-                  for (var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
-                  audio.src = URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
-                  audio.dataset.ready = '1';
-                });
-              return loading;
-            }
-            toggle.addEventListener('click', function(ev){
-              if (audio.dataset.ready) return;
-              ev.stopImmediatePropagation();
-              ev.preventDefault();
-              ensureSrc().then(function(){ toggle.click(); });
-            }, true);
-          })();
-          </script>
         </section>
 
-        <section class="prayer-section" id="prayer-times" aria-labelledby="prayer-title">
+        
+        <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+            <symbol id="sv-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.2 2"/></symbol>
+            <symbol id="sv-i-book" viewBox="0 0 24 24"><path d="M12 6.2C10.2 4.9 7.7 4.3 4.6 4.4v13.4c3.1-.1 5.6.5 7.4 1.8 1.8-1.3 4.3-1.9 7.4-1.8V4.4c-3.1-.1-5.6.5-7.4 1.8Z"/><path d="M12 6.2v13.4"/></symbol>
+            <symbol id="sv-i-card" viewBox="0 0 24 24"><rect x="3.6" y="5" width="16.8" height="14" rx="2.6"/><path d="M3.6 9.4h16.8M8 13.4h4.4"/></symbol>
+            <symbol id="sv-i-video" viewBox="0 0 24 24"><rect x="3" y="6.4" width="12.6" height="11.2" rx="2.6"/><path d="m15.6 11 5.4-3.1v8.2L15.6 13"/></symbol>
+          </svg>
+        <nav class="svc-strip" aria-label="Site services">
+          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="prayer-times"><span class="svc-badge" aria-hidden="true"><svg class="svc-ico"><use href="#sv-i-clock"/></svg></span><span class="svc-txt"><strong>Prayer times</strong><span class="svc-sub">Approximate times</span></span><span class="svc-go" aria-hidden="true">&#8249;</span></button>
+          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="daily-card"><span class="svc-badge" aria-hidden="true"><svg class="svc-ico"><use href="#sv-i-card"/></svg></span><span class="svc-txt"><strong>Today's card</strong><span class="svc-sub">A fresh card every day</span></span><span class="svc-go" aria-hidden="true">&#8249;</span></button>
+          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="creator"><span class="svc-badge" aria-hidden="true"><svg class="svc-ico"><use href="#sv-i-video"/></svg></span><span class="svc-txt"><strong>Greeting video</strong><span class="svc-sub">Pick a template, write yours</span></span><span class="svc-go" aria-hidden="true">&#8249;</span></button>
+        </nav>
+
+<section class="prayer-section svc-panel" id="prayer-times" aria-labelledby="prayer-title" hidden>          <div class="svc-bar"><span class="svc-grip" aria-hidden="true"></span><button type="button" class="svc-close" aria-label="Close">&#10005;</button></div>
+
           <h2 class="creator-title" id="prayer-title">Prayer times today</h2>
           <p class="creator-sub">Approximate times for the calculation method you choose</p>
           <div class="prayer-panel">
@@ -616,7 +650,7 @@ html[lang="en"] .creator-controls { text-align: left; }
             <p class="pt-next" id="pt-next" aria-live="polite"></p>
             <ul id="pt-list"></ul>
             <div class="pt-controls">
-              <button type="button" id="pt-gps">Use my location</button>
+              <button type="button" id="pt-gps"><svg class="btn-ico" aria-hidden="true"><use href="#i-crosshair"/></svg><span class="pt-gps-label">Use my location</span></button>
               <select id="pt-country" aria-label="Country"></select>
               <select id="pt-city" aria-label="City"></select>
               <select id="pt-method" aria-label="Calculation method"></select>
@@ -627,25 +661,27 @@ html[lang="en"] .creator-controls { text-align: left; }
 
         <div class="adhkar-card-wrap"><a class="adhkar-card" href="../adhkar/"><span class="ac-icon" aria-hidden="true">☾</span><span class="ac-text"><strong lang="ar" dir="rtl">أذكار الصباح والمساء</strong><span class="ac-sub" lang="ar" dir="rtl">من حصن المسلم، مكتوبة كاملة بالتشكيل</span><span class="ac-en">Morning and evening adhkar, from Hisn al-Muslim, written in full with vowel marks</span></span><span class="ac-go" aria-hidden="true">›</span></a></div>
 
-        <section class="daily-card-section" id="daily-card" aria-labelledby="daily-card-title">
+        <section class="daily-card-section svc-panel" id="daily-card" aria-labelledby="daily-card-title" hidden>          <div class="svc-bar"><span class="svc-grip" aria-hidden="true"></span><button type="button" class="svc-close" aria-label="Close">&#10005;</button></div>
+
           <h2 class="creator-title" id="daily-card-title">Today's card</h2>
           <p class="creator-sub">A fresh Ramadan countdown card every day, ready to download and share to your story or WhatsApp groups.</p>
           <div class="daily-card-panel">
             <canvas id="daily-card-canvas" width="1080" height="1080" style="width:100%;height:auto;display:block;border-radius:12px" aria-label="Today's card"></canvas>
             <div class="daily-card-actions">
               <button class="share-button" id="daily-download" type="button">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg class="btn-ico" aria-hidden="true"><use href="#i-download"/></svg>
                 <span>Download the card</span>
               </button>
               <button class="share-button action-mini" id="daily-share" type="button">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.6"/><path d="m8.7 10.7 6.6-4.4m-6.6 9 6.6 4.4" stroke="currentColor" stroke-width="1.6"/></svg>
+                <svg class="btn-ico" aria-hidden="true"><use href="#i-share"/></svg>
                 <span>Share it</span>
               </button>
             </div>
           </div>
         </section>
 
-        <section class="creator" id="creator" aria-labelledby="creator-title">
+        <section class="creator svc-panel" id="creator" aria-labelledby="creator-title" hidden>          <div class="svc-bar"><span class="svc-grip" aria-hidden="true"></span><button type="button" class="svc-close" aria-label="Close">&#10005;</button></div>
+
           <p class="eyebrow"><span class="eyebrow-line"></span> <span id="t-eyebrow">Make your own greeting</span> <span class="eyebrow-line"></span></p>
           <h2 class="creator-title" id="creator-title">Create a Ramadan greeting video</h2>
           <p class="creator-sub" id="t-sub">Pick a template, write your greeting and name, then download the video, ready to share. Free, no sign-up, no watermark.</p>
@@ -694,14 +730,14 @@ html[lang="en"] .creator-controls { text-align: left; }
                 <label class="rk-file-btn" for="rk-photo">📷 Choose a photo</label>
                 <input class="rk-input rk-file" id="rk-photo" type="file" accept="image/*" />
                 <span class="rk-note" id="rk-photo-name"></span>
-                <button class="ambience-button rk-clear-photo" id="rk-photo-clear" type="button" hidden>Remove the photo</button>
+                <button class="ambience-button rk-clear-photo" id="rk-photo-clear" type="button" hidden><svg class="btn-ico" aria-hidden="true"><use href="#i-x"/></svg>Remove the photo</button>
               </div>
               <div class="rk-field">
                 <label class="rk-label" for="rk-duration"><span id="t-length">Video length</span>: <span id="rk-duration-value">8</span> <span id="t-seconds">seconds</span></label>
                 <input class="rk-range" id="rk-duration" type="range" min="5" max="15" step="1" value="8" />
               </div>
               <button class="share-button rk-make" id="rk-make" type="button">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 4 14 8-14 8V4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <svg class="btn-ico" aria-hidden="true"><use href="#i-sparkles"/></svg>
                 <span id="rk-make-label">Create the video</span>
               </button>
               <p class="rk-note" id="rk-unsupported" hidden></p>
@@ -712,16 +748,16 @@ html[lang="en"] .creator-controls { text-align: left; }
               <p class="rk-meta" id="rk-meta" dir="ltr"></p>
               <div class="rk-actions" dir="ltr">
                 <button class="share-button" id="rk-download" type="button">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M4.5 19.5h15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="btn-ico" aria-hidden="true"><use href="#i-download"/></svg>
                   <span id="t-download">Download the video</span>
                 </button>
-                <button class="ambience-button" id="rk-again" type="button"><span id="t-again">Start over</span></button>
+                <button class="ambience-button" id="rk-again" type="button"><svg class="btn-ico" aria-hidden="true"><use href="#i-refresh"/></svg><span id="t-again">Start over</span></button>
               </div>
               <div class="rk-share" id="rk-share" dir="ltr" hidden>
                 <span class="rk-label" id="t-share">Share the greeting</span>
                 <div class="rk-share-buttons">
                   <button class="share-button" id="rk-share-video" type="button" hidden>
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.6"/><path d="m8.7 10.7 6.6-4.4m-6.6 9 6.6 4.4" stroke="currentColor" stroke-width="1.6"/></svg>
+                    <svg class="btn-ico" aria-hidden="true"><use href="#i-share"/></svg>
                     <span id="t-share-video">Share the video</span>
                   </button>
                   <a class="ambience-button" id="rk-share-wa" href="#" target="_blank" rel="noopener">واتساب</a>
@@ -798,10 +834,6 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       if(lbl) lbl.textContent = (s==='playing'||s==='loading') ? PAUSE : PLAY;
       syncSession(s);
     }
-    function stopMusic(){
-      var mt=document.getElementById('music-toggle');
-      if(mt && mt.getAttribute('aria-pressed')==='true') mt.click();
-    }
     var hlsLoading=false, hlsWaiters=[];
     function ensureHls(cb){
       if(window.Hls) return cb();
@@ -814,9 +846,9 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       sc.onload=fin; sc.onerror=fin;
       document.head.appendChild(sc);
     }
-    function start(){ setState('loading'); stopMusic(); ensureHls(startNow); }
+    function start(){ setState('loading'); ensureHls(startNow); }
     function startNow(){
-      setState('loading'); stopMusic();
+      setState('loading');
       if(window.Hls && Hls.isSupported()){
         if(!hls){
           hls=new Hls({enableWorker:true});
@@ -862,6 +894,68 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       media:function(){ return ('mediaSession' in navigator) ? {title:(navigator.mediaSession.metadata||{}).title, state:navigator.mediaSession.playbackState, handlers:true} : null; }};
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+
+<script>
+/* Services strip: every panel is already in the HTML and only hidden; this shows and hides them. */
+(function(){
+  var strip=document.querySelector('.svc-strip'); if(!strip) return;
+  var btns=[].slice.call(strip.querySelectorAll('.svc-btn'));
+  var open=null, lastBtn=null, closeTimer=0;
+  var backdrop=document.createElement('div'); backdrop.className='svc-backdrop'; backdrop.hidden=true;
+  (document.querySelector('.page-shell')||document.body).appendChild(backdrop);
+  function show(b){
+    var p=document.getElementById(b.getAttribute('aria-controls')); if(!p) return;
+    if(open) hide(true);
+    clearTimeout(closeTimer);
+    open={btn:b,panel:p}; lastBtn=b;
+    p.hidden=false; backdrop.hidden=false;
+    document.body.classList.add('svc-lock');
+    void p.offsetWidth;
+    p.classList.add('svc-in'); backdrop.classList.add('svc-in');
+    b.setAttribute('aria-expanded','true');
+    var c=p.querySelector('.svc-close'); if(c) c.focus({preventScroll:true});
+  }
+  function hide(silent){
+    if(!open) return;
+    var p=open.panel, b=open.btn;
+    p.classList.remove('svc-in'); backdrop.classList.remove('svc-in');
+    b.setAttribute('aria-expanded','false');
+    document.body.classList.remove('svc-lock');
+    closeTimer=setTimeout(function(){ p.hidden=true; backdrop.hidden=true; },340);
+    if(!silent && lastBtn) lastBtn.focus({preventScroll:true});
+    open=null;
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b); }); });
+  backdrop.addEventListener('click', function(){ hide(); });
+  document.addEventListener('keydown', function(e){
+    if(!open) return;
+    if(e.key==='Escape'){ e.preventDefault(); hide(); return; }
+    if(e.key!=='Tab') return;
+    var f=open.panel.querySelectorAll('a[href],button:not([disabled]),select,input,textarea,[tabindex]:not([tabindex="-1"])');
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  });
+  var startY=0, dragging=false, mobile=window.matchMedia('(max-width:899px)');
+  document.addEventListener('pointerdown', function(e){
+    if(!open || !mobile.matches) return;
+    var bar=e.target.closest && e.target.closest('.svc-bar'); if(!bar) return;
+    dragging=true; startY=e.clientY; open.panel.style.transition='none';
+  });
+  document.addEventListener('pointermove', function(e){
+    if(!dragging || !open) return;
+    open.panel.style.transform='translateY('+Math.max(0,e.clientY-startY)+'px)';
+  });
+  document.addEventListener('pointerup', function(e){
+    if(!dragging || !open) return;
+    dragging=false;
+    var dy=Math.max(0,e.clientY-startY), p=open.panel;
+    p.style.transition=''; p.style.transform='';
+    if(dy>110) hide();
+  });
 })();
 </script>
 </body>

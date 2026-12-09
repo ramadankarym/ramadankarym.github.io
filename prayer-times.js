@@ -348,7 +348,8 @@
   /* ---------- shared location picker: country -> city, GPS, method ---------- */
   function bump(sel) { sel.dispatchEvent(new Event('rk-rebuild')); }
   function mount(els, onChange) {
-    if (els.gps) els.gps.textContent = T.gps;
+    function gpsLabel(b, t){ var l = b.querySelector('.pt-gps-label'); if (l) l.textContent = t; else b.textContent = t; }
+    if (els.gps) gpsLabel(els.gps, T.gps);
     var S = loadState();
     if (!S) { var g = guess(); S = { mode: 'city', cc: g.cc, ci: g.ci, lat: null, lng: null, method: country(g.cc).m, how: g.how, far: false }; }
     function fillCountries() {
@@ -382,17 +383,17 @@
     els.method.addEventListener('change', function () { S.method = els.method.value; commit(); });
     if (els.gps) els.gps.addEventListener('click', function () {
       var b = els.gps;
-      if (!navigator.geolocation) { b.textContent = T.gpsNoSupport; return; }
-      b.disabled = true; b.textContent = T.gpsBusy;
+      if (!navigator.geolocation) { gpsLabel(b, T.gpsNoSupport); return; }
+      b.disabled = true; gpsLabel(b, T.gpsBusy);
       navigator.geolocation.getCurrentPosition(function (p) {
         var n = nearest(p.coords.latitude, p.coords.longitude);
         S.mode = 'gps'; S.lat = p.coords.latitude; S.lng = p.coords.longitude;
         S.cc = n.cc; S.ci = n.ci; S.far = n.km >= 1500;
         S.method = S.far ? 'mwl' : country(n.cc).m; S.how = 'gps';
-        b.disabled = false; b.textContent = T.gps;
+        b.disabled = false; gpsLabel(b, T.gps);
         els.country.value = S.cc; bump(els.country); fillCities(); els.method.value = S.method; bump(els.method);
         commit();
-      }, function () { b.disabled = false; b.textContent = T.gpsFail; }, { maximumAge: 3600000, timeout: 10000 });
+      }, function () { b.disabled = false; gpsLabel(b, T.gpsFail); }, { maximumAge: 3600000, timeout: 10000 });
     });
     fillCountries(); fillCities(); fillMethods();
     onChange(resolve(S));
