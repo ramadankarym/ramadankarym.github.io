@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b17">
 <title>المصحف: معلم ومجود ومرتل | رمضان كريم</title>
-<meta name="description" content="المصحف المعلم والمجود والمرتل، آية آية، بأصوات قرّاء مصريين. اختار القارئ والسورة، وكرّر الآيات أو كمّل من مكانك. مجاني وبدون تحميل.">
+<meta name="description" content="المصحف المعلم والمجود والمرتل، آية آية، بأصوات قرّاء مصريين. نص السورة العثماني مكتوب على الصفحة والآية اللي بتتقرأ بتتلوّن مع الصوت. اختار القارئ والسورة، وكرّر الآيات أو كمّل من مكانك. مجاني وبدون تحميل.">
 <link rel="canonical" href="https://ramadankarym.github.io/muallem/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
@@ -16,8 +16,10 @@
 <meta property="og:image" content="https://ramadankarym.github.io/social-card-v2.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="https://ramadankarym.github.io/icon-logo-32.png">
+<link rel="preload" href="/amiri-quran-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://ramadankarym.github.io/fonts.css?v=1">
 <style>
+@font-face{font-family:'Amiri Quran';font-style:normal;font-weight:400;font-display:swap;src:url(/amiri-quran-ar.woff2) format('woff2')}
 :root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17}
 *{box-sizing:border-box}
 html{background:var(--night);-webkit-text-size-adjust:100%}
@@ -84,11 +86,31 @@ h1{margin:12px 0 0;font-family:'Amiri',serif;font-size:33px;line-height:1.3;colo
 .credit{margin:26px 0 0;padding:14px 16px;border:1px dashed rgba(228,199,131,.34);border-radius:16px;background:rgba(228,199,131,.05);font-size:13.5px;line-height:2;color:#b9cabd}
 .credit strong{color:var(--gold-soft)}
 .credit a{color:var(--gold)}
+/* ---- نص المصحف: النص العثماني مع تلوين الآية اللي بتتقرأ ---- */
+.mushaf{margin:16px 0 0;padding:14px 15px 10px;border:1px solid rgba(228,199,131,.24);border-radius:18px;background:linear-gradient(180deg,rgba(18,52,41,.55),rgba(8,27,22,.72));box-shadow:inset 0 0 0 1px rgba(228,199,131,.05)}
+.mushaf-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 2px 9px;border-bottom:1px solid rgba(228,199,131,.16)}
+.mushaf-name{font-family:'Amiri',serif;font-size:21px;color:var(--gold-soft)}
+.mushaf-meta{font-size:12.5px;color:#8fa496;white-space:nowrap;flex:none}
+.basmala{margin:14px 0 2px;text-align:center;font-family:'Amiri Quran','Amiri',serif;font-size:22px;line-height:2;color:var(--gold)}
+.ayat{margin:0;padding:8px 1px 4px;font-family:'Amiri Quran','Amiri',serif;font-size:22.5px;line-height:2.2;color:#eaf1ea;text-align:justify}
+.aya{cursor:pointer;padding:2px 1px;border-radius:7px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:color .22s ease,background-color .22s ease,box-shadow .22s ease}
+.aya:active{background:rgba(228,199,131,.1)}
+.aya[aria-current="true"]{color:#f9e6b8;background:rgba(228,199,131,.19);box-shadow:inset 0 0 0 1px rgba(228,199,131,.4),0 0 14px rgba(228,199,131,.08)}
+.aya:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+.aya-n{display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;margin:0 .2em;border:1px solid rgba(228,199,131,.48);border-radius:50%;font-family:'Tajawal',sans-serif;font-size:12px;font-weight:700;line-height:1;color:var(--gold);vertical-align:middle;transform:translateY(-.1em)}
+.aya[aria-current="true"] .aya-n{background:linear-gradient(135deg,#f0d796,#d9b45f);color:#241a05;border-color:transparent}
+.mushaf-note{margin:10px 2px 0;font-size:12px;line-height:1.9;color:#8fa496;text-align:center}
+.mushaf-note a{color:#a9bfb1}
+.mushaf-wait{margin:14px 2px;font-size:14px;color:#8fa496;text-align:center}
+.follow{position:fixed;left:50%;bottom:16px;z-index:45;transform:translateX(-50%);display:none;align-items:center;gap:7px;padding:10px 18px;border-radius:999px;border:1px solid rgba(228,199,131,.5);background:rgba(14,38,29,.97);color:var(--gold-soft);font:inherit;font-size:13.5px;font-weight:700;box-shadow:0 12px 28px rgba(0,0,0,.55);cursor:pointer}
+.follow.on{display:inline-flex}
+.follow svg{width:15px;height:15px}
 .center{text-align:center}
 .btn{display:inline-block;margin-top:22px;padding:12px 28px;border-radius:999px;background:linear-gradient(135deg,#f0d796,#d9b45f);color:#241a05;font-weight:700;font-size:17px;text-decoration:none}
+a{color:var(--gold)}
 a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
 .made{color:#8fa496;font-size:13px;text-align:center;margin-top:22px;line-height:2}
-.made a{white-space:nowrap}
+.made a{white-space:nowrap;text-decoration-color:rgba(228,199,131,.45);text-underline-offset:3px}
 @media(min-width:700px){h1{font-size:38px}.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"المصحف","url":"https://ramadankarym.github.io/muallem/","inLanguage":"ar","isPartOf":{"@type":"WebSite","name":"رمضان كريم","url":"https://ramadankarym.github.io/"},"about":"تلاوة القرآن بالمعلم والمجود والمرتل بأصوات قراء مصريين"}</script>
@@ -132,6 +154,17 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
 </div>
 </div>
 
+<!-- نص المصحف: Tanzil Quran Text (Uthmani, Version 1.1) — Copyright (C) 2007-2026 Tanzil Project — License: Creative Commons Attribution 3.0.
+     النص منقول كما هو بدون تغيير، ونص الترخيص كامل في quran/COPYRIGHT.txt وفي حقل notice داخل كل ملف في quran/. -->
+<section class="mushaf" id="mushaf" aria-label="نص السورة">
+<div class="mushaf-head"><span class="mushaf-name" id="m-name">سورة الفاتحة</span><span class="mushaf-meta" id="m-meta">٧ آية</span></div>
+<div class="basmala" id="m-basmala" hidden></div>
+<div class="ayat" id="m-ayat"><p class="mushaf-wait">بيحمّل نص السورة…</p></div>
+<p class="mushaf-note">النص العثماني من <a href="https://tanzil.net/" target="_blank" rel="noopener">مشروع تنزيل</a> · اضغط على أي آية تسمعها من عندها</p>
+</section>
+
+<button type="button" class="follow" id="m-follow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>تابع الآية</button>
+
 <div class="chips" id="chips" aria-label="سور بتتقرأ كتير"></div>
 
 <div class="list-head"><h2>السور</h2><span class="count">١١٤ سورة · ٦٢٣٦ آية</span></div>
@@ -141,6 +174,10 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
 
 <section class="credit" aria-label="مصدر الصوت">
 <strong>الصوت من أرشيف EveryAyah المجاني</strong> (<a href="https://everyayah.com/" target="_blank" rel="noopener">everyayah.com</a>) وبيتشغّل من عندهم مباشرة: مفيش أي ملف صوتي محمّل على سيرفر الموقع، ومفيش تحميل ولا اشتراك. التسجيلات حقوقها لأصحابها والقارئ مذكور جانب كل تلاوة، ولو صاحب حق طلب إزالة تلاوة بتتشال فورًا.
+</section>
+
+<section class="credit" aria-label="مصدر نص المصحف">
+<strong>نص المصحف العثماني من مشروع تنزيل</strong> (<a href="https://tanzil.net/" target="_blank" rel="noopener">tanzil.net</a>)، حقوق النشر ٢٠٠٧-٢٠٢٦ لمشروع تنزيل، برخصة <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>. النص منقول كما هو بدون تغيير، ونص الترخيص كامل في <a href="quran/COPYRIGHT.txt">quran/COPYRIGHT.txt</a>، وتحديثات النص عندهم على <a href="https://tanzil.net/updates/" target="_blank" rel="noopener">tanzil.net/updates</a>.
 </section>
 
 <div class="center"><a class="btn" href="https://ramadankarym.github.io/">العدّاد التنازلي</a></div>
@@ -228,9 +265,134 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
       var b = buttons[i];
       b.setAttribute('aria-current', (+b.dataset.s === st.s) ? 'true' : 'false');
     }
+    markActive();
   }
 
   function setStatus(msg){ elStatus.textContent = msg || ''; }
+
+  /* ---- نص المصحف: بيتحمّل عند الطلب، والآية اللي بتتقرأ بتتلوّن وتنزل معاها ---- */
+  var mName = document.getElementById('m-name');
+  var mMeta = document.getElementById('m-meta');
+  var mBasmala = document.getElementById('m-basmala');
+  var mAyat = document.getElementById('m-ayat');
+  var followBtn = document.getElementById('m-follow');
+  var txtCache = {};
+  var txtShown = 0;
+  var follow = true;
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function file3(n){ return (n < 10 ? '00' : n < 100 ? '0' : '') + n; }
+
+  function renderText(s){
+    var d = txtCache[s];
+    if (!d) return;
+    txtShown = s;
+    mName.textContent = 'سورة ' + SURAHS[s - 1][1];
+    mMeta.textContent = ar(d.a.length) + ' آية';
+    if (d.b) { mBasmala.textContent = d.b; mBasmala.hidden = false; }
+    else { mBasmala.textContent = ''; mBasmala.hidden = true; }
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < d.a.length; i++) {
+      var p = document.createElement('span');
+      p.className = 'aya';
+      p.setAttribute('data-a', i + 1);
+      p.setAttribute('role', 'button');
+      p.setAttribute('tabindex', '0');
+      p.setAttribute('aria-label', 'الآية ' + ar(i + 1) + '، تشغيل من هنا');
+      var t = document.createElement('span');
+      t.className = 'aya-t';
+      t.textContent = d.a[i];
+      var n = document.createElement('span');
+      n.className = 'aya-n';
+      n.setAttribute('aria-hidden', 'true');
+      n.textContent = ar(i + 1);
+      p.appendChild(t);
+      p.appendChild(n);
+      frag.appendChild(p);
+    }
+    mAyat.innerHTML = '';
+    mAyat.appendChild(frag);
+    markActive();
+  }
+
+  function ensureText(s){
+    if (txtShown === s) { markActive(); return; }
+    if (txtCache[s]) { renderText(s); return; }
+    mName.textContent = 'سورة ' + SURAHS[s - 1][1];
+    mMeta.textContent = ar(ayahCount()) + ' آية';
+    mBasmala.hidden = true;
+    mAyat.innerHTML = '<p class="mushaf-wait">بيحمّل نص السورة…</p>';
+    fetch('quran/' + file3(s) + '.json', {cache:'force-cache'}).then(function(r){
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function(d){
+      txtCache[s] = d;
+      if (s === st.s) renderText(s);
+    }).catch(function(){
+      if (s !== st.s) return;
+      txtShown = 0;
+      mAyat.innerHTML = '<p class="mushaf-wait">تعذّر تحميل نص السورة. التلاوة شغالة عادي، جرّب تحدّث الصفحة.</p>';
+    });
+  }
+
+  function markActive(){
+    var old = mAyat.querySelector('.aya[aria-current="true"]');
+    if (old) old.removeAttribute('aria-current');
+    if (txtShown !== st.s) return;
+    var el = mAyat.querySelector('.aya[data-a="' + st.a + '"]');
+    if (!el) return;
+    el.setAttribute('aria-current', 'true');
+    if (follow && st.started) scrollToActive(el);
+  }
+
+  function scrollToActive(el){
+    var wrap = document.querySelector('.player-wrap');
+    var top = (wrap ? wrap.getBoundingClientRect().bottom : 0) + 16;
+    var r = el.getBoundingClientRect();
+    if (r.top >= top && r.bottom <= window.innerHeight - 20) return;
+    var y = r.height > window.innerHeight - top - 24
+      ? window.pageYOffset + r.top - top - 8
+      : window.pageYOffset + r.top - Math.round(window.innerHeight * 0.34);
+    if (y < 0) y = 0;
+    if (reduceMotion) window.scrollTo(0, y);
+    else window.scrollTo({top:y, behavior:'smooth'});
+  }
+
+  function setFollow(on){
+    follow = on;
+    followBtn.classList.toggle('on', !on && st.started);
+  }
+
+  function playFrom(n){
+    if (!n) return;
+    st.a = n;
+    setFollow(true);
+    load(true);
+  }
+
+  mAyat.addEventListener('click', function(e){
+    var el = e.target.closest ? e.target.closest('.aya') : null;
+    if (el) playFrom(+el.getAttribute('data-a'));
+  });
+  mAyat.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var el = e.target.closest ? e.target.closest('.aya') : null;
+    if (!el) return;
+    e.preventDefault();
+    playFrom(+el.getAttribute('data-a'));
+  });
+  followBtn.addEventListener('click', function(){ setFollow(true); markActive(); });
+  ['wheel', 'touchmove'].forEach(function(ev){
+    window.addEventListener(ev, function(){
+      if (follow) setFollow(false);
+    }, {passive:true});
+  });
+  window.addEventListener('keydown', function(e){
+    var k = e.key;
+    if (k !== 'ArrowUp' && k !== 'ArrowDown' && k !== 'PageUp' && k !== 'PageDown' && k !== 'Home' && k !== 'End' && k !== ' ') return;
+    if (e.target && e.target.closest && e.target.closest('.aya')) return;
+    if (follow) setFollow(false);
+  });
 
   function setPlaying(on){
     st.playing = on;
@@ -257,6 +419,7 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
     audio.src = src();
     audio.load();
     paint();
+    ensureText(st.s);
     save();
     meta();
     elFill.style.width = '0%';
@@ -414,6 +577,7 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
   }
 
   paint();
+  ensureText(st.s);
   if (st.s !== 1 || st.a !== 1) {
     resumeBtn.textContent = 'كمّل من سورة ' + SURAHS[st.s - 1][1] + '، الآية ' + ar(st.a) + ' · ' + MODE_NAME[st.mode] + ' · ' + RECITERS[st.reciter].name;
     resumeBtn.classList.add('on');
