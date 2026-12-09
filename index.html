@@ -970,14 +970,18 @@ body.hc-locked{ overflow:hidden; }
 </style>
 <style>
 /* ---------- services strip + panels (prototype) ---------- */
-.svc-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px;margin:20px auto 4px;padding:0 14px}
-@media(min-width:700px){.svc-strip{grid-template-columns:repeat(4,minmax(0,1fr));max-width:820px}.svc-btn:last-child:nth-child(odd){grid-column:auto}}
-.svc-btn:last-child:nth-child(odd){grid-column:1/-1}
-.svc-btn{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:54px;padding:10px 14px;border:1px solid rgba(228,199,131,.28);border-radius:15px;background:linear-gradient(180deg,rgba(228,199,131,.10),rgba(228,199,131,.03));color:#f0e2bc;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-align:start;transition:border-color .2s,background .2s,color .2s,transform .2s}
-.svc-btn:hover,.svc-btn:focus-visible{border-color:rgba(228,199,131,.72);color:#fff6d8;background:rgba(228,199,131,.17);transform:translateY(-1px)}
-.svc-btn:focus-visible{outline:2px solid #e4c783;outline-offset:3px}
-.svc-btn[aria-expanded="true"]{border-color:rgba(228,199,131,.9);background:rgba(228,199,131,.22);color:#fff8e0}
-.svc-btn .svc-ico{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc-strip{display:flex;flex-direction:column;align-items:stretch;gap:18px;max-width:379px;margin:26px auto 0;padding:0 16px}
+.svc-btn{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:1px solid rgba(228,199,131,.38);border-radius:18px;background:linear-gradient(135deg,rgba(228,199,131,.12),rgba(228,199,131,.04));color:inherit;font:inherit;text-align:start;cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .12s ease}
+.svc-btn:hover,.svc-btn:focus-visible{border-color:rgba(228,199,131,.72);background:linear-gradient(135deg,rgba(228,199,131,.2),rgba(228,199,131,.07))}
+.svc-btn:focus-visible{outline:2px solid #f5deb0;outline-offset:3px}
+.svc-btn:active{transform:translateY(1px)}
+.svc-btn[aria-expanded="true"]{border-color:rgba(228,199,131,.85);background:linear-gradient(135deg,rgba(228,199,131,.22),rgba(228,199,131,.08))}
+.svc-btn .svc-badge{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f0d796,#d9b45f);color:#241a05}
+.svc-btn .svc-ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc-btn .svc-txt{flex:1;min-width:0;text-align:start}
+.svc-btn .svc-txt strong{display:block;color:#f0d796;font-size:17px;font-weight:800;line-height:1.35}
+.svc-btn .svc-sub{display:block;margin-top:2px;color:#b9cabd;font-size:13.5px;line-height:1.6}
+.svc-btn .svc-go{flex:none;color:#e4c783;font-size:20px;unicode-bidi:bidi-override;direction:ltr}
 body.svc-lock{overflow:hidden}
 .svc-backdrop{position:fixed;inset:0;z-index:110;background:rgba(2,10,8,.62);opacity:0;transition:opacity .3s ease}
 .svc-backdrop[hidden]{display:none}
@@ -998,24 +1002,6 @@ body.svc-lock{overflow:hidden}
 </style>
 <!-- services strip: no-JS fallback keeps every service readable as a plain section -->
 <noscript><style>.svc-strip{display:none!important}.svc-panel[hidden]{display:block!important}.svc-panel{position:static!important;inset:auto!important;width:auto!important;max-height:none!important;overflow:visible!important;transform:none!important;opacity:1!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}.svc-panel>.svc-bar{display:none!important}</style></noscript>
-<style id="svc-variants">
-/* ---------- three looks for the services strip (prototype, class-driven) ---------- */
-/* 1: solid gold */
-.svc-strip.svc-v1 .svc-btn{background:linear-gradient(180deg,#fbeec2 0%,#eed79b 38%,#d8b46c 72%,#c39d51 100%);border:1px solid rgba(255,244,208,.95);color:#07231a;font-weight:800;box-shadow:0 14px 30px -12px rgba(228,199,131,.6),0 0 0 1px rgba(201,167,93,.25),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -8px 14px -10px rgba(120,86,30,.55)}
-.svc-strip.svc-v1 .svc-btn:hover,.svc-strip.svc-v1 .svc-btn:focus-visible{background:linear-gradient(180deg,#fff6d6 0%,#f4e0aa 40%,#dcb972 74%,#c9a457 100%);color:#04170f}
-.svc-strip.svc-v1 .svc-btn:active{box-shadow:0 6px 14px -10px rgba(228,199,131,.55),inset 0 2px 6px rgba(120,86,30,.45)}
-.svc-strip.svc-v1 .svc-btn:focus-visible{outline:2px solid #fbeec2;outline-offset:3px}
-/* 2: gold badge on dark */
-.svc-strip.svc-v2 .svc-btn{border:1px solid transparent;background:linear-gradient(180deg,#0e2b21,#071a14) padding-box,linear-gradient(135deg,rgba(251,238,194,.9),rgba(201,167,93,.18) 45%,rgba(251,238,194,.75)) border-box;color:#f6e3b4;font-weight:700;box-shadow:inset 0 -20px 32px -24px rgba(228,199,131,.55),0 10px 24px -18px rgba(0,0,0,.9)}
-.svc-strip.svc-v2 .svc-btn .svc-ico{width:16px;height:16px;flex:0 0 16px;padding:7px;box-sizing:content-box;border-radius:999px;background:linear-gradient(180deg,#fbeec2,#cfa958);color:#08201a;stroke-width:1.9;box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6)}
-.svc-strip.svc-v2 .svc-btn:hover,.svc-strip.svc-v2 .svc-btn:focus-visible{background:linear-gradient(180deg,#123326,#08201a) padding-box,linear-gradient(135deg,#fbeec2,rgba(251,238,194,.85)) border-box;color:#fff3cf}
-.svc-strip.svc-v2 .svc-btn:active{transform:translateY(1px);box-shadow:inset 0 0 22px rgba(228,199,131,.22),0 4px 12px -10px rgba(0,0,0,.9)}
-/* 3: deep card with a bright corner rim */
-.svc-strip.svc-v3 .svc-btn{border:1px solid transparent;background:linear-gradient(155deg,#0b2419 0%,#061511 62%,#04100c 100%) padding-box,linear-gradient(135deg,rgba(255,242,199,.95) 0%,rgba(201,167,93,.06) 38%,rgba(228,199,131,.18) 70%,rgba(255,242,199,.65) 100%) border-box;color:#f3e2b6;font-weight:700;box-shadow:0 20px 38px -20px rgba(228,199,131,.45),0 10px 24px -22px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.05)}
-.svc-strip.svc-v3 .svc-btn .svc-ico{width:22px;height:22px;flex:0 0 22px;color:#e8cf8f;stroke-width:1.6}
-.svc-strip.svc-v3 .svc-btn:hover,.svc-strip.svc-v3 .svc-btn:focus-visible{background:linear-gradient(155deg,#0e2c20 0%,#071a13 62%,#05110d 100%) padding-box,linear-gradient(135deg,#fff4cf 0%,rgba(201,167,93,.1) 38%,rgba(228,199,131,.28) 70%,#fff4cf 100%) border-box;color:#fff6d8}
-.svc-strip.svc-v3 .svc-btn:active{transform:translateY(1px);box-shadow:0 8px 18px -16px rgba(228,199,131,.5)}
-</style>
 </head>
   <body>
   <svg class="rk-icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -1165,10 +1151,10 @@ body.svc-lock{overflow:hidden}
             <symbol id="sv-i-video" viewBox="0 0 24 24"><rect x="3" y="6.4" width="12.6" height="11.2" rx="2.6"/><path d="m15.6 11 5.4-3.1v8.2L15.6 13"/></symbol>
           </svg>
         <nav class="svc-strip" aria-label="خدمات الموقع">
-            <button class="svc-btn" type="button" aria-expanded="false" aria-controls="prayer-times"><svg class="svc-ico" aria-hidden="true"><use href="#sv-i-clock"/></svg><span>مواقيت الصلاة</span></button>
-            <button class="svc-btn" type="button" aria-expanded="false" aria-controls="muallem"><svg class="svc-ico" aria-hidden="true"><use href="#sv-i-book"/></svg><span>المصحف</span></button>
-            <button class="svc-btn" type="button" aria-expanded="false" aria-controls="daily-card"><svg class="svc-ico" aria-hidden="true"><use href="#sv-i-card"/></svg><span>بطاقة اليوم</span></button>
-            <button class="svc-btn" type="button" aria-expanded="false" aria-controls="creator"><svg class="svc-ico" aria-hidden="true"><use href="#sv-i-video"/></svg><span>فيديو التهنئة</span></button>
+          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="prayer-times"><span class="svc-badge" aria-hidden="true"><svg class="svc-ico"><use href="#sv-i-clock"/></svg></span><span class="svc-txt"><strong>مواقيت الصلاة</strong><span class="svc-sub">مواقيت تقريبية لليوم</span></span><span class="svc-go" aria-hidden="true">&#8249;</span></button>
+          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="muallem"><span class="svc-badge" aria-hidden="true"><svg class="svc-ico"><use href="#sv-i-book"/></svg></span><span class="svc-txt"><strong>المصحف</strong><span class="svc-sub">معلم · مجود · مرتل</span></span><span class="svc-go" aria-hidden="true">&#8249;</span></button>
+          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="daily-card"><span class="svc-badge" aria-hidden="true"><svg class="svc-ico"><use href="#sv-i-card"/></svg></span><span class="svc-txt"><strong>بطاقة اليوم</strong><span class="svc-sub">بطاقة جديدة كل يوم</span></span><span class="svc-go" aria-hidden="true">&#8249;</span></button>
+          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="creator"><span class="svc-badge" aria-hidden="true"><svg class="svc-ico"><use href="#sv-i-video"/></svg></span><span class="svc-txt"><strong>فيديو التهنئة</strong><span class="svc-sub">قالب واسم ونزّل الفيديو</span></span><span class="svc-go" aria-hidden="true">&#8249;</span></button>
         </nav>
 
 <section class="prayer-section svc-panel" id="prayer-times" aria-labelledby="prayer-title" hidden>          <div class="svc-bar"><span class="svc-grip" aria-hidden="true"></span><button type="button" class="svc-close" aria-label="إغلاق">&#10005;</button></div>
