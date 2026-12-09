@@ -97,6 +97,8 @@
   const HIJRI_DAY_OFFSET = -1;
   let renderedTodayKey = '';
   function updateTodayDate() {
+    // the English page has no Hijri line by design; without this guard the whole countdown threw and froze
+    if (!nodes.today) return;
     const now = new Date();
     const dateParts = cairoDatePartsFormatter.formatToParts(now);
     const year = Number(dateParts.find((part) => part.type === 'year').value);
