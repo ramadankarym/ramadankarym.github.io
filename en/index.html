@@ -168,6 +168,15 @@ h1 .ramadan-word::after { right: -12px; content: '✧'; transform: translate(100
 @keyframes mosque-glow { 0%, 100% { opacity: .76; } 50% { opacity: .95; } }
 @keyframes halo-drift { from { transform: translateY(-8px) scale(.99); } to { transform: translateY(12px) scale(1.025); } }
 .motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; transition-duration: .01ms !important; }
+/* Motion off (OS "Reduce Motion", or the in-page motion toggle): the hero intro is a riseIn with
+   animation-fill-mode:both, so pausing it leaves those elements frozen at their start state (opacity 0,
+   pushed down 26px) and the title, the date card and the counter panel never appear. Land them on their
+   final state instead of animating them. */
+html.motion-paused .hero .eyebrow, html.motion-paused .hero #page-title, html.motion-paused .hero .headline-support,
+html.motion-paused .hero .intro, html.motion-paused .hero .countdown-panel, html.motion-paused .hero .date-card,
+html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-controls {
+  animation: none !important; opacity: 1 !important; transform: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-user-enabled) *, html:not(.motion-user-enabled) *::before, html:not(.motion-user-enabled) *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
