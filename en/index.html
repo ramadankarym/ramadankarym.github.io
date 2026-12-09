@@ -455,40 +455,6 @@ html[lang="en"] .creator-controls { text-align: left; }
   <script src="../surprise.js?v=2" defer></script>
   <script src="../rajab-celebration.js?v=1" defer></script>
   <link rel="stylesheet" href="../desktop-pages.css?v=1" />
-<style>
-/* ---------- services strip + panels (prototype) ---------- */
-.svc-strip{display:flex;flex-direction:column;align-items:stretch;gap:26px;max-width:379px;margin:26px auto 0;padding:0 16px}
-.svc-btn{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:1px solid rgba(228,199,131,.38);border-radius:18px;background:linear-gradient(135deg,rgba(228,199,131,.12),rgba(228,199,131,.04));color:inherit;font:inherit;text-align:start;cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .12s ease}
-.svc-btn:hover,.svc-btn:focus-visible{border-color:rgba(228,199,131,.72);background:linear-gradient(135deg,rgba(228,199,131,.2),rgba(228,199,131,.07))}
-.svc-btn:focus-visible{outline:2px solid #f5deb0;outline-offset:3px}
-.svc-btn:active{transform:translateY(1px)}
-.svc-btn[aria-expanded="true"]{border-color:rgba(228,199,131,.85);background:linear-gradient(135deg,rgba(228,199,131,.22),rgba(228,199,131,.08))}
-.svc-btn .svc-badge{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f0d796,#d9b45f);color:#241a05}
-.svc-btn .svc-ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.svc-btn .svc-txt{flex:1;min-width:0;text-align:start}
-.svc-btn .svc-txt strong{display:block;color:#f0d796;font-size:17px;font-weight:800;line-height:1.35}
-.svc-btn .svc-sub{display:block;margin-top:2px;color:#b9cabd;font-size:13.5px;line-height:1.6}
-.svc-btn .svc-go{flex:none;color:#e4c783;font-size:20px;unicode-bidi:bidi-override;direction:ltr}
-body.svc-lock{overflow:hidden}
-.svc-backdrop{position:fixed;inset:0;z-index:110;background:rgba(2,10,8,.62);opacity:0;transition:opacity .3s ease}
-.svc-backdrop[hidden]{display:none}
-.svc-backdrop.svc-in{opacity:1}
-.svc-panel{position:fixed;inset:auto 0 0 0;z-index:120;max-height:88vh;overflow:auto;overscroll-behavior:contain;margin:0;padding:0 16px 26px;border-radius:22px 22px 0 0;background:#07130f;border-top:1px solid rgba(228,199,131,.35);box-shadow:0 -22px 60px rgba(0,0,0,.62);transform:translateY(104%);transition:transform .34s cubic-bezier(.22,.8,.24,1)}
-.svc-panel[hidden]{display:none}
-.svc-panel.svc-in{transform:translateY(0)}
-.svc-panel>.svc-bar{position:sticky;top:0;z-index:6;align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 0 4px;margin:0 -16px 8px;background:#07130f}
-.svc-grip{width:46px;height:5px;border-radius:99px;background:rgba(228,199,131,.45)}
-.svc-close{position:absolute;inset-inline-end:8px;top:3px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(228,199,131,.32);background:rgba(7,19,15,.95);color:#e4c783;font:inherit;font-size:17px;line-height:1;cursor:pointer}
-.svc-close:focus-visible{outline:2px solid #e4c783;outline-offset:2px}
-@media(min-width:900px){
-  .svc-panel{inset:auto;left:50%;top:50%;width:min(840px,92vw);max-height:86vh;padding:0 26px 26px;border-radius:20px;border:1px solid rgba(228,199,131,.35);opacity:0;transform:translate(-50%,-46%) scale(.97);transition:transform .28s ease,opacity .28s ease}
-  .svc-panel.svc-in{transform:translate(-50%,-50%) scale(1);opacity:1}
-  .svc-panel>.svc-bar{margin:0 -26px 10px;min-height:48px;padding:4px 0 0}
-}
-@media(prefers-reduced-motion:reduce){.svc-panel,.svc-backdrop{transition:none}}
-</style>
-<!-- services strip: no-JS fallback keeps every service readable as a plain section -->
-<noscript><style>.svc-strip{display:none!important}.svc-panel[hidden]{display:block!important}.svc-panel{position:static!important;inset:auto!important;width:auto!important;max-height:none!important;overflow:visible!important;transform:none!important;opacity:1!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}.svc-panel>.svc-bar{display:none!important}</style></noscript>
 </head>
   <body>
   <svg class="rk-icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -627,21 +593,7 @@ body.svc-lock{overflow:hidden}
           <p class="today-date" id="today-date"></p>
         </section>
 
-        
-        <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
-            <symbol id="sv-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.2 2"/></symbol>
-            <symbol id="sv-i-book" viewBox="0 0 24 24"><path d="M12 6.2C10.2 4.9 7.7 4.3 4.6 4.4v13.4c3.1-.1 5.6.5 7.4 1.8 1.8-1.3 4.3-1.9 7.4-1.8V4.4c-3.1-.1-5.6.5-7.4 1.8Z"/><path d="M12 6.2v13.4"/></symbol>
-            <symbol id="sv-i-card" viewBox="0 0 24 24"><rect x="3.6" y="5" width="16.8" height="14" rx="2.6"/><path d="M3.6 9.4h16.8M8 13.4h4.4"/></symbol>
-            <symbol id="sv-i-video" viewBox="0 0 24 24"><rect x="3" y="6.4" width="12.6" height="11.2" rx="2.6"/><path d="m15.6 11 5.4-3.1v8.2L15.6 13"/></symbol>
-          </svg>
-        <nav class="svc-strip" aria-label="Site services">
-          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="prayer-times"><span class="svc-badge" aria-hidden="true"><svg class="svc-ico"><use href="#sv-i-clock"/></svg></span><span class="svc-txt"><strong>Prayer times</strong><span class="svc-sub">Approximate times</span></span><span class="svc-go" aria-hidden="true">&#8249;</span></button>
-          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="daily-card"><span class="svc-badge" aria-hidden="true"><svg class="svc-ico"><use href="#sv-i-card"/></svg></span><span class="svc-txt"><strong>Today's card</strong><span class="svc-sub">A fresh card every day</span></span><span class="svc-go" aria-hidden="true">&#8249;</span></button>
-          <button class="svc-btn" type="button" aria-expanded="false" aria-controls="creator"><span class="svc-badge" aria-hidden="true"><svg class="svc-ico"><use href="#sv-i-video"/></svg></span><span class="svc-txt"><strong>Greeting video</strong><span class="svc-sub">Pick a template, write yours</span></span><span class="svc-go" aria-hidden="true">&#8249;</span></button>
-        </nav>
-
-<section class="prayer-section svc-panel" id="prayer-times" aria-labelledby="prayer-title" hidden>          <div class="svc-bar"><span class="svc-grip" aria-hidden="true"></span><button type="button" class="svc-close" aria-label="Close">&#10005;</button></div>
-
+        <section class="prayer-section" id="prayer-times" aria-labelledby="prayer-title">
           <h2 class="creator-title" id="prayer-title">Prayer times today</h2>
           <p class="creator-sub">Approximate times for the calculation method you choose</p>
           <div class="prayer-panel">
@@ -661,8 +613,7 @@ body.svc-lock{overflow:hidden}
 
         <div class="adhkar-card-wrap"><a class="adhkar-card" href="../adhkar/"><span class="ac-icon" aria-hidden="true">☾</span><span class="ac-text"><strong lang="ar" dir="rtl">أذكار الصباح والمساء</strong><span class="ac-sub" lang="ar" dir="rtl">من حصن المسلم، مكتوبة كاملة بالتشكيل</span><span class="ac-en">Morning and evening adhkar, from Hisn al-Muslim, written in full with vowel marks</span></span><span class="ac-go" aria-hidden="true">›</span></a></div>
 
-        <section class="daily-card-section svc-panel" id="daily-card" aria-labelledby="daily-card-title" hidden>          <div class="svc-bar"><span class="svc-grip" aria-hidden="true"></span><button type="button" class="svc-close" aria-label="Close">&#10005;</button></div>
-
+        <section class="daily-card-section" id="daily-card" aria-labelledby="daily-card-title">
           <h2 class="creator-title" id="daily-card-title">Today's card</h2>
           <p class="creator-sub">A fresh Ramadan countdown card every day, ready to download and share to your story or WhatsApp groups.</p>
           <div class="daily-card-panel">
@@ -680,8 +631,7 @@ body.svc-lock{overflow:hidden}
           </div>
         </section>
 
-        <section class="creator svc-panel" id="creator" aria-labelledby="creator-title" hidden>          <div class="svc-bar"><span class="svc-grip" aria-hidden="true"></span><button type="button" class="svc-close" aria-label="Close">&#10005;</button></div>
-
+        <section class="creator" id="creator" aria-labelledby="creator-title">
           <p class="eyebrow"><span class="eyebrow-line"></span> <span id="t-eyebrow">Make your own greeting</span> <span class="eyebrow-line"></span></p>
           <h2 class="creator-title" id="creator-title">Create a Ramadan greeting video</h2>
           <p class="creator-sub" id="t-sub">Pick a template, write your greeting and name, then download the video, ready to share. Free, no sign-up, no watermark.</p>
@@ -894,68 +844,6 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       media:function(){ return ('mediaSession' in navigator) ? {title:(navigator.mediaSession.metadata||{}).title, state:navigator.mediaSession.playbackState, handlers:true} : null; }};
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-})();
-</script>
-
-<script>
-/* Services strip: every panel is already in the HTML and only hidden; this shows and hides them. */
-(function(){
-  var strip=document.querySelector('.svc-strip'); if(!strip) return;
-  var btns=[].slice.call(strip.querySelectorAll('.svc-btn'));
-  var open=null, lastBtn=null, closeTimer=0;
-  var backdrop=document.createElement('div'); backdrop.className='svc-backdrop'; backdrop.hidden=true;
-  (document.querySelector('.page-shell')||document.body).appendChild(backdrop);
-  function show(b){
-    var p=document.getElementById(b.getAttribute('aria-controls')); if(!p) return;
-    if(open) hide(true);
-    clearTimeout(closeTimer);
-    open={btn:b,panel:p}; lastBtn=b;
-    p.hidden=false; backdrop.hidden=false;
-    document.body.classList.add('svc-lock');
-    void p.offsetWidth;
-    p.classList.add('svc-in'); backdrop.classList.add('svc-in');
-    b.setAttribute('aria-expanded','true');
-    var c=p.querySelector('.svc-close'); if(c) c.focus({preventScroll:true});
-  }
-  function hide(silent){
-    if(!open) return;
-    var p=open.panel, b=open.btn;
-    p.classList.remove('svc-in'); backdrop.classList.remove('svc-in');
-    b.setAttribute('aria-expanded','false');
-    document.body.classList.remove('svc-lock');
-    closeTimer=setTimeout(function(){ p.hidden=true; backdrop.hidden=true; },340);
-    if(!silent && lastBtn) lastBtn.focus({preventScroll:true});
-    open=null;
-  }
-  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b); }); });
-  backdrop.addEventListener('click', function(){ hide(); });
-  document.addEventListener('keydown', function(e){
-    if(!open) return;
-    if(e.key==='Escape'){ e.preventDefault(); hide(); return; }
-    if(e.key!=='Tab') return;
-    var f=open.panel.querySelectorAll('a[href],button:not([disabled]),select,input,textarea,[tabindex]:not([tabindex="-1"])');
-    if(!f.length) return;
-    var first=f[0], last=f[f.length-1];
-    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
-    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
-  });
-  var startY=0, dragging=false, mobile=window.matchMedia('(max-width:899px)');
-  document.addEventListener('pointerdown', function(e){
-    if(!open || !mobile.matches) return;
-    var bar=e.target.closest && e.target.closest('.svc-bar'); if(!bar) return;
-    dragging=true; startY=e.clientY; open.panel.style.transition='none';
-  });
-  document.addEventListener('pointermove', function(e){
-    if(!dragging || !open) return;
-    open.panel.style.transform='translateY('+Math.max(0,e.clientY-startY)+'px)';
-  });
-  document.addEventListener('pointerup', function(e){
-    if(!dragging || !open) return;
-    dragging=false;
-    var dy=Math.max(0,e.clientY-startY), p=open.panel;
-    p.style.transition=''; p.style.transform='';
-    if(dy>110) hide();
-  });
 })();
 </script>
 </body>
