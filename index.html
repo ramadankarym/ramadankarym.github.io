@@ -42,7 +42,7 @@
     <link rel="apple-touch-icon" href="./apple-touch-logo.png" />
     <script>if ('serviceWorker' in navigator) { var swRef=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!swRef){swRef=true;window.location.reload();}}); window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); }); }</script>
     <script src="./countdown-core.js?v=23"></script>
-    <script src="./app.js?v=27" defer></script>
+    <script src="./app.js?v=28" defer></script>
     <script src="./v10.js?v=26" type="module"></script>
     <script>
     (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('./'+(k==='daily'?'daily-card.js?v=23':'tool.js?v=26'));}
@@ -58,6 +58,7 @@
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm);else arm()})();
     </script>
       <style id="v6-critical">
+.share-button svg { width: 18px; height: 18px; }
 .today-date { display:flex; flex-direction:column; align-items:center; gap:3px; width:min(100%,430px); margin:12px auto 0; padding:10px 16px 11px; border:1px solid rgba(228,199,131,.34); border-radius:14px; color:#f0d796; background:linear-gradient(145deg,rgba(228,199,131,.11),rgba(228,199,131,.045)); box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 8px 22px rgba(0,0,0,.13); font-size:clamp(16px,4.6vw,20px); font-weight:700; line-height:1.5; text-align:center; font-variant-numeric:tabular-nums; }
 .today-label { color:#c8ad70; font-size:11px; font-weight:600; letter-spacing:.02em; }
 .today-value { color:#ffe8ad; font-family:"Amiri",serif; font-size:clamp(22px,6.2vw,28px); line-height:1.35; text-shadow:0 0 18px rgba(242,203,109,.16); }
@@ -207,18 +208,25 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 .hero-actions #share-button{grid-column:1/-1;grid-row:1;height:46px;min-height:46px;font-size:13.5px;font-weight:700;}
 .hero-actions #calendar-button{grid-column:1/2;grid-row:2;}
 .hero-actions #surprise-btn{grid-column:2/3;grid-row:2;}
-.ambience-controls .qr-cell{grid-column:1/2;grid-row:1;display:flex;flex-direction:column;gap:5px;min-width:0;}
-.ambience-controls #music-toggle{grid-column:2/3;grid-row:1;}
-.qr-cell .quran-radio{width:100%;}
+.ambience-controls .qr-cell{grid-column:1/-1;grid-row:1;display:flex;flex-direction:column;gap:5px;min-width:0;}
+.qr-cell .quran-radio{width:100%;height:44px;min-height:44px;font-size:12.5px;}
 .quran-radio{position:relative;border-color:rgba(212,175,55,.5)!important;}
-.quran-radio .qr-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:0 0 16px;color:#d9b45a;}
-.quran-radio .qr-icon svg{width:15px;height:15px;}
+.quran-radio .qr-icon{display:inline-flex;align-items:center;justify-content:center;width:auto;height:26px;flex:0 0 auto;color:#d9b45a;}
+.quran-radio .qr-icon svg{width:26px;height:26px;flex:0 0 auto;}
 .quran-radio .qr-pause{display:none;}
 .quran-radio.is-playing{border-color:rgba(212,175,55,.95)!important;box-shadow:0 0 0 1px rgba(212,175,55,.22),0 0 14px rgba(212,175,55,.16) inset;}
 .quran-radio.is-playing .qr-play{display:none;}
 .quran-radio.is-playing .qr-pause{display:block;}
 .quran-radio.is-playing .qr-icon::after{content:"";position:absolute;inset-inline-end:9px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#d9b45a;animation:qrPulse 1.6s ease-in-out infinite;}
 @keyframes qrPulse{0%,100%{opacity:.25}50%{opacity:1}}
+/* ---------- one icon family for every button ---------- */
+.btn-ico{width:18px!important;height:18px!important;flex:0 0 18px!important;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn-ico--fill{fill:currentColor;stroke:none}
+.target-pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+#pt-gps{display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+.rk-clear-photo,#rk-again,.hc-today-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+.quran-radio .qr-icon svg{width:26px;height:26px;flex:0 0 auto;}
+
 .qr-source{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:9.5px;line-height:1.3;color:rgba(228,199,131,.62);text-decoration:none;font-weight:500;}
 .qr-source:hover{color:#f4dfa8;text-decoration:underline;}
 .qr-source svg{width:9px;height:9px;flex:0 0 9px;opacity:.85;}
@@ -228,14 +236,14 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 </style>
 <style>.made-by a{color:#c9b070;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:8px 4px;margin:-8px -4px}.made-by a:focus-visible{outline:1px solid var(--gold);outline-offset:3px}</style>
   <link rel="stylesheet" href="./desktop-fit.css?v=1" />
-  <script src="./surprise.js?v=1" defer></script>
+  <script src="./surprise.js?v=2" defer></script>
   <script src="./rajab-celebration.js?v=1" defer></script>
   <link rel="stylesheet" href="./desktop-pages.css?v=1" />
 <style id="hijri-calendar-style">
 /* ===== Hijri calendar: tap the Hijri date to open the month ===== */
 .today-date{ position:relative; appearance:none; -webkit-appearance:none; font:inherit; cursor:pointer; padding-inline:36px; transition:border-color .18s ease, background .18s ease, box-shadow .18s ease; }
 .today-date .today-label{ display:inline-flex; align-items:center; justify-content:center; gap:6px; }
-.today-date .today-label svg{ width:13px; height:13px; flex:none; opacity:.9; }
+.today-date .today-label svg{ width:16px; height:16px; flex:none; opacity:.9; }
 .today-date .today-chev{ position:absolute; inset-inline-start:13px; top:50%; width:15px; height:15px; margin-top:-7.5px; color:rgba(228,199,131,.6); transition:color .18s ease, transform .18s ease; }
 .today-date:hover{ border-color:rgba(228,199,131,.62); background:linear-gradient(145deg,rgba(228,199,131,.17),rgba(228,199,131,.07)); box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 26px rgba(0,0,0,.18); }
 .today-date:hover .today-chev{ color:#ffe8ad; transform:translateX(-2px); }
@@ -293,6 +301,21 @@ body.hc-locked{ overflow:hidden; }
 </style>
 </head>
   <body>
+  <svg class="rk-icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M3.2 19.2h17.6"/><path d="M7.4 19.2a4.6 4.6 0 0 1 9.2 0"/><path d="M12 3.6v5"/><path d="m9.6 6.2 2.4 2.4 2.4-2.4"/></symbol>
+    <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M3.2 19.2h17.6"/><path d="M7.4 19.2a4.6 4.6 0 0 1 9.2 0"/><path d="M12 8.6v-5"/><path d="m9.6 6 2.4-2.4L14.4 6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.8" cy="5.4" r="2.6"/><circle cx="6.2" cy="12" r="2.6"/><circle cx="17.8" cy="18.6" r="2.6"/><path d="m8.5 10.7 6.9-4.1m-6.9 6.7 6.9 4.1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.6 5.4v13.2L18.8 12 8.6 5.4Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7.2" y="5.2" width="3.2" height="13.6" rx="1.1"/><rect x="13.6" y="5.2" width="3.2" height="13.6" rx="1.1"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 9.8h16.8M8.2 3.4v3.2M15.8 3.4v3.2"/></symbol>
+    <symbol id="i-hijri" viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 9.8h16.8M8.2 3.4v3.2M15.8 3.4v3.2"/><path d="M13.4 13.1a2.5 2.5 0 1 0 2.6 3.4 3 3 0 0 1-2.6-3.4Z"/></symbol>
+    <symbol id="i-calendar-plus" viewBox="0 0 24 24"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 9.8h16.8M8.2 3.4v3.2M15.8 3.4v3.2"/><path d="M12 12.4v4.4m-2.2-2.2h4.4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.2v9.4"/><path d="m8.2 10.2 3.8 3.6 3.8-3.6"/><path d="M4.8 16.4v2.2a1.8 1.8 0 0 0 1.8 1.8h10.8a1.8 1.8 0 0 0 1.8-1.8v-2.2"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m10.6 3.4 1.7 4.4 4.4 1.7-4.4 1.7-1.7 4.4-1.7-4.4L4.5 9.5l4.4-1.7 1.7-4.4Z"/><path d="m18 13.6.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20.2 3.6v4.6h-4.6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.4 6.4 11.2 11.2M17.6 6.4 6.4 17.6"/></symbol>
+    <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.8v3.4M12 17.8v3.4M2.8 12h3.4M17.8 12h3.4"/></symbol>
+  </svg>
     <div class="page-shell">
       <header class="topbar" aria-label="رأس الصفحة">
         <a class="brand" href="#home" aria-label="رمضان كريم مَوْعِدُ رَمَضَان الرئيسية">
@@ -357,8 +380,8 @@ body.hc-locked{ overflow:hidden; }
 
           <div class="countdown-panel" aria-label="العد التنازلي لبداية رمضان">
             <div class="target-toggle" role="group" aria-label="نهاية العد">
-              <button type="button" class="target-pill" id="target-sunset" aria-pressed="true">غروب أوّل ليلة</button>
-              <button type="button" class="target-pill" id="target-fajr" aria-pressed="false">فجر أوّل يوم صيام</button>
+              <button type="button" class="target-pill" id="target-sunset" aria-pressed="true"><svg class="btn-ico" aria-hidden="true"><use href="#i-sunset"/></svg>غروب أوّل ليلة</button>
+              <button type="button" class="target-pill" id="target-fajr" aria-pressed="false"><svg class="btn-ico" aria-hidden="true"><use href="#i-sunrise"/></svg>فجر أوّل يوم صيام</button>
             </div>
             <h2 class="countdown-heading"><span class="heading-sparkle" aria-hidden="true">✧</span> الْمُتَبَقِّي حَتَّى بِدَايَةِ رَمَضَانَ <span class="heading-sparkle" aria-hidden="true">✧</span></h2>
             <div class="timer-grid" role="timer" aria-label="الوقت المتبقي حتى رمضان">
@@ -390,20 +413,16 @@ body.hc-locked{ overflow:hidden; }
 
           <div class="hero-actions">
           <button class="share-button" id="share-button" type="button">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.6"/><path d="m8.7 10.7 6.6-4.4m-6.6 9 6.6 4.4" stroke="currentColor" stroke-width="1.6"/></svg>
+            <svg class="btn-ico" aria-hidden="true"><use href="#i-share"/></svg>
             <span id="share-label">شارك العدّ التنازلي</span>
           </button>
           </div>
           <div class="ambience-controls" aria-label="إعدادات الأجواء الرمضانية">
-            <button class="ambience-button" id="music-toggle" type="button" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6" cy="18" rx="3" ry="2" stroke="currentColor" stroke-width="1.6"/><ellipse cx="18" cy="16" rx="3" ry="2" stroke="currentColor" stroke-width="1.6"/></svg>
-              <span id="music-label">تشغيل موسيقى رمضانية</span>
-            </button>
             <div class="qr-cell">
               <button class="ambience-button quran-radio" id="quran-radio" type="button" aria-pressed="false" aria-label="تشغيل إذاعة القرآن الكريم من القاهرة">
                 <span class="qr-icon" aria-hidden="true">
-                  <svg class="qr-play" viewBox="0 0 24 24" fill="none"><path d="M8.5 5.2v13.6L19 12 8.5 5.2Z" fill="currentColor"/></svg>
-                  <svg class="qr-pause" viewBox="0 0 24 24" fill="none"><rect x="7" y="5" width="3.4" height="14" rx="1.2" fill="currentColor"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.2" fill="currentColor"/></svg>
+                  <svg class="qr-glyph qr-play" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="qrRadioPlay"><rect width="24" height="24" fill="#fff"/><path d="M8.2 11.4v6.6l5.8-3.3-5.8-3.3Z" fill="#000"/><circle cx="18.1" cy="12.9" r="1.3" fill="#000"/></mask></defs><path d="M9.4 9.4v-1.6a2.1 2.1 0 0 1 2.1-2.1h1a2.1 2.1 0 0 1 2.1 2.1v1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16.8 9.4 20.2 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="20.6" cy="4.1" r=".95" fill="currentColor"/><g mask="url(#qrRadioPlay)"><rect x="2.6" y="9.4" width="18.8" height="10.4" rx="2.4" fill="currentColor"/></g></svg>
+                  <svg class="qr-glyph qr-pause" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="qrRadioPause"><rect width="24" height="24" fill="#fff"/><rect x="8" y="11.4" width="2.3" height="6.6" rx=".9" fill="#000"/><rect x="12.1" y="11.4" width="2.3" height="6.6" rx=".9" fill="#000"/><circle cx="18.1" cy="12.9" r="1.3" fill="#000"/></mask></defs><path d="M9.4 9.4v-1.6a2.1 2.1 0 0 1 2.1-2.1h1a2.1 2.1 0 0 1 2.1 2.1v1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16.8 9.4 20.2 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="20.6" cy="4.1" r=".95" fill="currentColor"/><g mask="url(#qrRadioPause)"><rect x="2.6" y="9.4" width="18.8" height="10.4" rx="2.4" fill="currentColor"/></g></svg>
                 </span>
                 <span id="quran-radio-label">إذاعة القرآن الكريم</span>
               </button>
@@ -412,44 +431,13 @@ body.hc-locked{ overflow:hidden; }
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
-
-            
           </div>
-          <p class="ambience-status" id="ambience-status" role="status" aria-live="polite"></p>
           <span class="scroll-hint" aria-hidden="true">اسحب لتحت<br>⌄</span>
           <button class="today-date" id="today-date" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="hc-overlay">
-            <span class="today-label"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2" stroke="currentColor" stroke-width="1.5"/><path d="M3.6 9.6h16.8M8.2 3.4v3.2M15.8 3.4v3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>التاريخ الهجري اليوم</span>
+            <span class="today-label"><svg class="btn-ico" aria-hidden="true"><use href="#i-hijri"/></svg>التاريخ الهجري اليوم</span>
             <span class="today-value" id="today-hijri-value">٢٩ جمادى الآخرة ١٤٤٨ هـ</span>
             <svg class="today-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <audio id="ramadan-music" preload="none" loop></audio>
-          <script>
-          (function(){
-            var audio = document.getElementById('ramadan-music');
-            var toggle = document.getElementById('music-toggle');
-            var loading = null;
-            function ensureSrc(){
-              if (audio.dataset.ready) return Promise.resolve();
-              if (loading) return loading;
-              loading = Promise.all(['./music-00.b64','./music-01.b64','./music-02.b64','./music-03.b64','./music-04.b64'].map(function(u){ return fetch(u).then(function(r){ return r.text(); }); }))
-                .then(function(parts){ return parts.join(''); })
-                .then(function(t){
-                  var bin = atob(t.replace(/\s+/g,''));
-                  var bytes = new Uint8Array(bin.length);
-                  for (var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
-                  audio.src = URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
-                  audio.dataset.ready = '1';
-                });
-              return loading;
-            }
-            toggle.addEventListener('click', function(ev){
-              if (audio.dataset.ready) return;
-              ev.stopImmediatePropagation();
-              ev.preventDefault();
-              ensureSrc().then(function(){ toggle.click(); });
-            }, true);
-          })();
-          </script>
         </section>
 
         <section class="prayer-section" id="prayer-times" aria-labelledby="prayer-title">
@@ -461,7 +449,7 @@ body.hc-locked{ overflow:hidden; }
             <p class="pt-next" id="pt-next" aria-live="polite"></p>
             <ul id="pt-list"></ul>
             <div class="pt-controls">
-              <button type="button" id="pt-gps">حدّد موقعي</button>
+              <button type="button" id="pt-gps"><svg class="btn-ico" aria-hidden="true"><use href="#i-crosshair"/></svg><span class="pt-gps-label">حدّد موقعي</span></button>
               <select id="pt-country" aria-label="الدولة"></select>
               <select id="pt-city" aria-label="المدينة"></select>
               <select id="pt-method" aria-label="طريقة الحساب"></select>
@@ -492,11 +480,11 @@ body.hc-locked{ overflow:hidden; }
             <canvas id="daily-card-canvas" width="1080" height="1080" style="width:100%;height:auto;display:block;border-radius:12px" aria-label="بطاقة اليوم"></canvas>
             <div class="daily-card-actions">
               <button class="share-button" id="daily-download" type="button">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg class="btn-ico" aria-hidden="true"><use href="#i-download"/></svg>
                 <span>نزّل البطاقة</span>
               </button>
               <button class="share-button action-mini" id="daily-share" type="button">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.6"/><path d="m8.7 10.7 6.6-4.4m-6.6 9 6.6 4.4" stroke="currentColor" stroke-width="1.6"/></svg>
+                <svg class="btn-ico" aria-hidden="true"><use href="#i-share"/></svg>
                 <span>شاركها</span>
               </button>
             </div>
@@ -554,14 +542,14 @@ body.hc-locked{ overflow:hidden; }
                 <label class="rk-file-btn" for="rk-photo">📷 اختار صورة</label>
                 <input class="rk-input rk-file" id="rk-photo" type="file" accept="image/*" />
                 <span class="rk-note" id="rk-photo-name"></span>
-                <button class="ambience-button rk-clear-photo" id="rk-photo-clear" type="button" hidden>إزالة الصورة</button>
+                <button class="ambience-button rk-clear-photo" id="rk-photo-clear" type="button" hidden><svg class="btn-ico" aria-hidden="true"><use href="#i-x"/></svg>إزالة الصورة</button>
               </div>
               <div class="rk-field">
                 <label class="rk-label" for="rk-duration"><span id="t-length">مدة الفيديو</span>: <span id="rk-duration-value">٨</span> <span id="t-seconds">ثوانٍ</span></label>
                 <input class="rk-range" id="rk-duration" type="range" min="5" max="15" step="1" value="8" />
               </div>
               <button class="share-button rk-make" id="rk-make" type="button">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 4 14 8-14 8V4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <svg class="btn-ico" aria-hidden="true"><use href="#i-sparkles"/></svg>
                 <span id="rk-make-label">إنشاء الفيديو</span>
               </button>
               <p class="rk-note" id="rk-unsupported" hidden></p>
@@ -572,16 +560,16 @@ body.hc-locked{ overflow:hidden; }
               <p class="rk-meta" id="rk-meta" dir="rtl"></p>
               <div class="rk-actions" dir="rtl">
                 <button class="share-button" id="rk-download" type="button">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M4.5 19.5h15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="btn-ico" aria-hidden="true"><use href="#i-download"/></svg>
                   <span id="t-download">تحميل الفيديو</span>
                 </button>
-                <button class="ambience-button" id="rk-again" type="button"><span id="t-again">إنشاء نسخة جديدة</span></button>
+                <button class="ambience-button" id="rk-again" type="button"><svg class="btn-ico" aria-hidden="true"><use href="#i-refresh"/></svg><span id="t-again">إنشاء نسخة جديدة</span></button>
               </div>
               <div class="rk-share" id="rk-share" dir="rtl" hidden>
                 <span class="rk-label" id="t-share">شارك التهنئة</span>
                 <div class="rk-share-buttons">
                   <button class="share-button" id="rk-share-video" type="button" hidden>
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.6"/><path d="m8.7 10.7 6.6-4.4m-6.6 9 6.6 4.4" stroke="currentColor" stroke-width="1.6"/></svg>
+                    <svg class="btn-ico" aria-hidden="true"><use href="#i-share"/></svg>
                     <span id="t-share-video">مشاركة الفيديو</span>
                   </button>
                   <a class="ambience-button" id="rk-share-wa" href="#" target="_blank" rel="noopener">واتساب</a>
@@ -668,10 +656,6 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       if(lbl) lbl.textContent = (s==='playing'||s==='loading') ? PAUSE : PLAY;
       syncSession(s);
     }
-    function stopMusic(){
-      var mt=document.getElementById('music-toggle');
-      if(mt && mt.getAttribute('aria-pressed')==='true') mt.click();
-    }
     var hlsLoading=false, hlsWaiters=[];
     function ensureHls(cb){
       if(window.Hls) return cb();
@@ -684,9 +668,9 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       sc.onload=fin; sc.onerror=fin;
       document.head.appendChild(sc);
     }
-    function start(){ setState('loading'); stopMusic(); ensureHls(startNow); }
+    function start(){ setState('loading'); ensureHls(startNow); }
     function startNow(){
-      setState('loading'); stopMusic();
+      setState('loading');
       if(window.Hls && Hls.isSupported()){
         if(!hls){
           hls=new Hls({enableWorker:true});
@@ -757,7 +741,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
     <div class="hc-grid" id="hc-grid"></div>
     <p class="hc-todayline">اليوم <b id="hc-today-text"></b></p>
     <div class="hc-foot">
-      <button class="hc-today-btn" id="hc-today-btn" type="button">الشهر الحالي</button>
+      <button class="hc-today-btn" id="hc-today-btn" type="button"><svg class="btn-ico" aria-hidden="true"><use href="#i-calendar"/></svg>الشهر الحالي</button>
       <button class="hc-close-btn" id="hc-close-btn" type="button">إغلاق</button>
     </div>
   </div>
@@ -959,4 +943,4 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 })();
 </script>
 </body>
-  </html>
+</html>
