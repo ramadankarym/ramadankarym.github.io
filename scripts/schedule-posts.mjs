@@ -247,6 +247,22 @@ async function main() {
       }
       console.log(line);
     }
+    try {
+      const spRes = await fetch(`https://graph.facebook.com/${VERSION}/${pageId}/scheduled_posts?fields=id,scheduled_publish_time&limit=25&access_token=${encodeURIComponent(TOKEN)}`);
+      const sp = await spRes.json();
+      if (sp.error) {
+        console.log(`scheduled_posts: not available (${sp.error.message})`);
+      } else {
+        const list = sp.data || [];
+        console.log(`scheduled_posts on the Page (${list.length}):`);
+        for (const p of list) {
+          const when = p.scheduled_publish_time ? new Date(p.scheduled_publish_time * 1000).toISOString() : '(none)';
+          console.log(`  ${p.id} | ${when}`);
+        }
+      }
+    } catch (e) {
+      console.log(`scheduled_posts: request failed (${e.message})`);
+    }
     console.log('Dry run finished. Nothing was sent to Meta.');
     return;
   }
@@ -278,13 +294,13 @@ async function main() {
       writeSchedule(data);
       console.log(`OK   ${label} -> ${result.id} (${result.kind}) for ${post.scheduled_for_utc}`);
 
-      const chkRes = await fetch(`https://graph.facebook.com/${VERSION}/${result.id}?fields=id,is_published,scheduled_publish_time,created_time&access_token=${encodeURIComponent(TOKEN)}`);
+      const chkRes = await fetch(`https://graph.facebook.com/${VERSION}/${result.id}?fields=id,scheduled_publish_time,created_time&access_token=${encodeURIComponent(TOKEN)}`);
       const chk = await chkRes.json().catch(() => ({}));
       if (chk.error) {
         console.log(`     read-back failed: ${chk.error.message}`);
       } else {
         const when = chk.scheduled_publish_time ? new Date(chk.scheduled_publish_time * 1000).toISOString() : '(none)';
-        console.log(`     read-back: is_published=${chk.is_published} scheduled_publish_time=${when}`);
+        console.log(`     read-back: scheduled_publish_time=${when}`);
       }
     } catch (e) {
       post.error = { message: e.message, code: e.code ?? null, subcode: e.subcode ?? null, at: new Date().toISOString() };
