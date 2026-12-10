@@ -1,0 +1,146 @@
+/* ===== «١ رمضان ١٤٤٨ هـ» is the card's focal point =====
+   The expected date stops being a plain line: the card becomes a centred stack with one gold pill
+   in the middle, «اضغط للاحتفال» under it in the same gold, and the Gregorian and sunset lines
+   quiet around it. Tapping the pill opens the page's Ramadan celebration (surprise.js binds
+   #date-highlight). Gold-on-green only, Arabic-Indic digits untouched.
+   To take it back to a plain line: delete the .date-highlight block in index.html and this file. */
+
+/* ---------- the card: one centred column ---------- */
+.date-card{
+  position:relative;
+  flex-direction:column;
+  align-items:center;
+  gap:0;
+  padding:15px 16px 14px;
+  text-align:center;
+}
+.date-card .date-arrow{ display:none; }
+.date-card .date-icon{
+  position:absolute;
+  top:10px;
+  inset-inline-end:11px;
+  width:29px;
+  height:29px;
+  border-radius:9px;
+}
+.date-card .date-icon svg{ width:15px; height:15px; }
+.date-card .date-copy{
+  align-items:center;
+  width:100%;
+  gap:0;
+  text-align:center;
+}
+.date-card .date-caption{
+  color:#a2b6a9;
+  font-size:10.5px;
+  letter-spacing:.05em;
+}
+
+/* ---------- the highlight ---------- */
+.date-copy .date-highlight{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  align-self:center;
+  margin:8px 0 6px;
+  padding:8px 17px 9px;
+  font:inherit;
+  text-align:center;
+  cursor:pointer;
+  overflow:hidden;
+  border:1px solid rgba(255,243,208,.78);
+  border-radius:999px;
+  background:linear-gradient(135deg,#fff3d0 0%,#f6d78f 24%,#e9bb56 52%,#f8e3ab 78%,#dfa945 100%);
+  box-shadow:
+    0 9px 22px rgba(0,0,0,.4),
+    0 0 20px rgba(242,203,109,.26),
+    inset 0 1px 0 rgba(255,255,255,.82),
+    inset 0 -2px 7px rgba(139,94,18,.24);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .16s ease, box-shadow .22s ease, filter .22s ease;
+}
+.date-copy .date-highlight strong{
+  color:#123528;
+  font-size:clamp(16px,4.6vw,19px);
+  font-weight:800;
+  line-height:1.25;
+  text-shadow:0 1px 0 rgba(255,255,255,.45);
+}
+.date-copy .date-highlight .dh-spark{
+  flex:0 0 auto;
+  color:#7d5a10;
+  font-size:11px;
+  line-height:1;
+  opacity:.8;
+}
+
+/* slow light sweep across the pill: the quiet "you can tap this" */
+.date-copy .date-highlight::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.85) 45%,rgba(255,255,255,.18) 55%,transparent 70%);
+  transform:translateX(-135%);
+  animation:dhSweep 5.6s cubic-bezier(.4,0,.2,1) 1.4s infinite;
+}
+@keyframes dhSweep{
+  0%{transform:translateX(-135%)}
+  55%,100%{transform:translateX(135%)}
+}
+
+/* ---------- the line under it, same gold ---------- */
+.date-card .date-tap-hint{
+  display:block;
+  margin:0 0 5px;
+  color:#e8c87c;
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.02em;
+  text-shadow:0 0 10px rgba(232,200,124,.32);
+}
+
+/* ---------- the quiet lines ---------- */
+.date-card .gregorian-date{
+  color:#c6d0c5;
+  font-size:12px;
+  margin-top:0;
+}
+.date-card .sunset-date{
+  color:#93a89b;
+  font-size:10px;
+  line-height:1.55;
+  margin-top:3px;
+}
+
+@media (hover:hover){
+  .date-copy .date-highlight:hover{
+    filter:brightness(1.06);
+    box-shadow:
+      0 11px 26px rgba(0,0,0,.42),
+      0 0 28px rgba(242,203,109,.38),
+      inset 0 1px 0 rgba(255,255,255,.86),
+      inset 0 -2px 7px rgba(139,94,18,.22);
+  }
+}
+.date-copy .date-highlight:active{
+  transform:translateY(1px) scale(.985);
+  filter:brightness(.98);
+}
+.date-copy .date-highlight:focus-visible{
+  outline:2px solid #fff3d0;
+  outline-offset:3px;
+}
+
+@media (max-width:360px){
+  .date-copy .date-highlight{padding:7px 13px 8px;gap:7px}
+  .date-copy .date-highlight strong{font-size:15px}
+  .date-card .date-icon{width:26px;height:26px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .date-copy .date-highlight::after{display:none}
+}
