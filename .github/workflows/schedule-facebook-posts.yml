@@ -1,0 +1,63 @@
+name: Schedule Facebook Page posts
+
+# Manual only. Nothing here posts on a timer.
+# A push that touches this file or the script runs a DRY RUN (token check +
+# payload preview) and never posts, so the workflow can be tested on a branch
+# before it lands on main.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (validate token and print payloads, post nothing)"
+        type: boolean
+        default: true
+      only:
+        description: "Optional: schedule only this post id"
+        type: string
+        required: false
+  push:
+    paths:
+      - .github/workflows/schedule-facebook-posts.yml
+      - scripts/schedule-posts.mjs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: schedule-facebook-posts
+  cancel-in-progress: false
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Schedule posts
+        env:
+          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
+          # Push runs are always dry. Only a manual run can post.
+          DRY_RUN: ${{ github.event_name == 'push' && 'true' || inputs.dry_run }}
+          ONLY_ID: ${{ inputs.only }}
+        run: node scripts/schedule-posts.mjs
+
+      - name: Commit the recorded post ids
+        if: always()
+        run: |
+          if [ -z "$(git status --porcelain schedule/posts.json)" ]; then
+            echo "schedule/posts.json unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add schedule/posts.json
+          git commit -m "schedule: record post ids (run ${{ github.run_id }})"
+          git push origin "HEAD:${{ github.ref_name }}"
