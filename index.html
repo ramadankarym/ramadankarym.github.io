@@ -236,9 +236,10 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 </style>
 <style>.made-by a{color:#c9b070;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:8px 4px;margin:-8px -4px}.made-by a:focus-visible{outline:1px solid var(--gold);outline-offset:3px}</style>
   <link rel="stylesheet" href="./desktop-fit.css?v=1" />
-  <script src="./surprise.js?v=2" defer></script>
+  <script src="./surprise.js?v=3" defer></script>
   <script src="./rajab-celebration.js?v=1" defer></script>
   <link rel="stylesheet" href="./desktop-pages.css?v=1" />
+  <link rel="stylesheet" href="./date-highlight.css?v=1" />
 <style id="hijri-calendar-style">
 /* ===== Hijri calendar: tap the Hijri date to open the month ===== */
 .today-date{ position:relative; appearance:none; -webkit-appearance:none; font:inherit; cursor:pointer; padding-inline:36px; transition:border-color .18s ease, background .18s ease, box-shadow .18s ease; }
@@ -407,7 +408,7 @@ body.hc-locked{ overflow:hidden; }
             <div class="date-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M7 3v3m10-3v3M4.5 9.5h15M5.8 5h12.4A1.8 1.8 0 0 1 20 6.8v11.4a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.2V6.8A1.8 1.8 0 0 1 5.8 5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 13h2m4 0h2m-8 3h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
             </div>
-            <div class="date-copy"><span class="date-caption">الموعد المتوقع</span><strong id="ramadan-date">١ رمضان ١٤٤٨ هـ</strong><span class="gregorian-date" id="gregorian-date">الاثنين، ٨ فبراير ٢٠٢٧</span><span class="sunset-date" id="sunset-date">غروب المنصورة، الدقهلية المتوقع: الأحد، ٧ فبراير، ٥:٣٤ م</span></div>
+            <div class="date-copy"><span class="date-caption">الموعد المتوقع</span><button class="date-highlight" id="date-highlight" type="button" aria-label="١ رمضان ١٤٤٨ هـ، اضغط للاحتفال برمضان"><span class="dh-spark" aria-hidden="true">✦</span><strong id="ramadan-date">١ رمضان ١٤٤٨ هـ</strong><span class="dh-spark" aria-hidden="true">✦</span></button><span class="date-tap-hint">اضغط للاحتفال</span><span class="gregorian-date" id="gregorian-date">الاثنين، ٨ فبراير ٢٠٢٧</span><span class="sunset-date" id="sunset-date">غروب المنصورة، الدقهلية المتوقع: الأحد، ٧ فبراير، ٥:٣٤ م</span></div>
             <span class="date-arrow" aria-hidden="true">✦</span>
           </div>
 
