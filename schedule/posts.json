@@ -19,6 +19,14 @@
       "image": "2-logo-full-320.webp",
       "status": "example",
       "post_id": null
+    },
+    {
+      "id": "test-2026-12-11-0105",
+      "when": "2026-12-11T01:05",
+      "text": "اختبار جدولة من إنستنكت — البوست ده هيتحذف حالا بعد التأكد إنه اتجدول. (Scheduling test, deleted right after.)",
+      "image": "",
+      "status": "pending",
+      "post_id": null
     }
   ]
 }
