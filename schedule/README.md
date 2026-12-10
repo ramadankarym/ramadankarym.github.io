@@ -1,0 +1,45 @@
+# Scheduling «رمضان كريم» Page posts
+
+`posts.json` is the list. The workflow `.github/workflows/schedule-facebook-posts.yml`
+reads it, creates each pending post on the Page through the Meta Graph API with
+`published=false` + `scheduled_publish_time`, and writes the returned `post_id`
+back into the file. Meta publishes it at that time. A second run skips any entry
+that already has a `post_id`.
+
+## Adding a post
+
+```json
+{
+  "id": "2026-12-12-2100",
+  "when": "2026-12-12T21:00",
+  "text": "نص البوست",
+  "image": "schedule-images/2026-12-12-card.jpg",
+  "status": "pending",
+  "post_id": null
+}
+```
+
+- `id`: any unique string. Used to target one entry with the `only` input.
+- `when`: Cairo wall-clock time, `YYYY-MM-DDTHH:mm`. Converted with the
+  `timezone` field, DST included. Meta accepts 10 minutes to 30 days ahead.
+- `image`: empty for a text post. A repo path is turned into
+  `https://ramadankarym.github.io/<path>`, so the file must be on `main`
+  (and public) before the post is scheduled. A full `https://` URL also works.
+- `status`: `pending` = schedule it. Anything else (`example`, `draft`) is ignored.
+
+## Running it
+
+Actions -> "Schedule Facebook Page posts" -> Run workflow.
+`dry_run` is on by default: it checks the token, converts every time, and prints
+the exact payloads without posting. Turn it off only for a batch that is approved.
+
+Requires the repo secret `PAGE_TOKEN` (Page access token for
+«رمضان كريم», id 1466390256827471). A user token fails with code 200:
+"Unpublished posts must be posted to a page as the page itself."
+
+## Limits
+
+- Max 30 days ahead (29 for Reels), so schedule in batches.
+- Facebook Groups cannot be automated: Meta removed the Groups API on
+  2024-04-22. Group posts stay manual.
+- Reels publishing is capped at 30 API posts per 24 hours.
