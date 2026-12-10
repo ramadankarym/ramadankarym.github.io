@@ -1,0 +1,24 @@
+{
+  "page_id": "1466390256827471",
+  "timezone": "Africa/Cairo",
+  "site_base_url": "https://ramadankarym.github.io",
+  "notes": "status: pending = will be scheduled. example/draft = ignored. post_id filled by the workflow.",
+  "posts": [
+    {
+      "id": "example-winter",
+      "when": "2026-12-20T21:00",
+      "text": "نص البوست",
+      "image": "",
+      "status": "example",
+      "post_id": null
+    },
+    {
+      "id": "example-summer",
+      "when": "2026-07-01T21:00",
+      "text": "نص البوست",
+      "image": "assets/schedule/2026-07-01.jpg",
+      "status": "example",
+      "post_id": null
+    }
+  ]
+}
