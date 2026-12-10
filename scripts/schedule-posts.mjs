@@ -183,6 +183,22 @@ async function main() {
   }
 
   if (DRY) {
+    // Ask Meta about the token itself: type, validity, expiry. Some tokens
+    // refuse to be introspected without app credentials; that answer is
+    // printed as-is rather than guessed.
+    try {
+      const dbgRes = await fetch(`https://graph.facebook.com/${VERSION}/debug_token?input_token=${encodeURIComponent(TOKEN)}&access_token=${encodeURIComponent(TOKEN)}`);
+      const dbg = await dbgRes.json();
+      if (dbg.error) {
+        console.log(`debug_token: not available (${dbg.error.message})`);
+      } else {
+        const d = dbg.data || {};
+        const exp = d.expires_at === 0 ? 'never' : new Date(d.expires_at * 1000).toISOString();
+        console.log(`debug_token: type=${d.type} valid=${d.valid} expires_at=${exp} issued_at=${d.issued_at ? new Date(d.issued_at * 1000).toISOString() : '?'} scopes=${(d.scopes || []).join(',')}`);
+      }
+    } catch (e) {
+      console.log(`debug_token: request failed (${e.message})`);
+    }
     for (const post of all) {
       const when = post.when || '(no time)';
       let line = `  ${post.id || '(no id)'} | ${when} ${tz} | status=${post.status || 'pending'}`;
