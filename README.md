@@ -38,6 +38,8 @@
 - شريط «الطريق إلى رمضان» بيوضح النسبة اللي عدّت من السنة، ومعاه سطر «حسب إعلان مصر».
 - كارت التاريخ: ١ رمضان ١٤٤٨ هـ = الاثنين ٨ فبراير ٢٠٢٧، وغروب المنصورة، الدقهلية المتوقع الأحد ٧ فبراير ٥:٣٤ م. وقت الغروب بيتحسب من المنطقة الزمنية بتاعة جهاز الزائر.
 - زرار «شارك العدّ التنازلي» بيفتح مشاركة النظام على الموبايل والكمبيوتر.
+- تحت الأزرار في البداية فيه زرار «إذاعة القرآن الكريم» بيشغّل البث المباشر لإذاعة القرآن الكريم من القاهرة، ودوسة تانية بتوقفها. الصوت بيكمل وانت بره التبويب، وبيظهر في كنترولات النظام على شاشة القفل. مفيش أي ملف صوتي محفوظ في الريبو، والمصدر في [CREDITS.md](CREDITS.md).
+- في الليلة اللي دار الإفتاء المصرية بتعلن فيها الشهر الجديد، الصفحة بتعرض احتفال: فوانيس وهلال ذهبي بينزلوا من فوق الشاشة طول ما الصفحة مفتوحة. الاحتفال طبقة فوق الصفحة، مش بيمنع أي ضغطة ومش بيغيّر التخطيط ولا التمرير، وبره الليالي دي مفيش أي حاجة بتظهر ولا بتتساب. الليالي بتتضاف لما تتعلن بس. ولو الجهاز فيه إعداد «تقليل الحركة» بيبقى زينة ثابتة من غير حركة.
 - خلفية ليلية متحركة: نجوم، هلال، وفوانيس، والنص كله ذهبي على أخضر. وكل الحركة بتقف لو الجهاز فيه إعداد «تقليل الحركة».
 
 ### 🗓 التقويم الهجري
@@ -188,6 +190,10 @@ Ramadan 1448 AH countdown plus a set of free tools, all in one static site. Ever
 | Pi Browser copy | https://ramadankarym2985.pinet.com |
 
 **Countdown.** Live days, hours, minutes and seconds in Arabic-Indic digits. The number drops by one at sunset in Cairo, and you can switch the target between first-night sunset and first-day Fajr. A progress bar shows how much of the year has passed, and a date card shows 1 Ramadan 1448 AH as Monday 8 February 2027 with the expected sunset in Mansoura. The hero row has three controls: share the countdown, which opens the system share sheet; add to calendar, which downloads a small .ics file for the first night's sunset so the date lands in the visitor's own calendar; and surprise, a five-second celebration with confetti, crescents and lanterns that ends on a greeting and then removes itself. The night scene (stars, crescent, lanterns) stops completely when the device asks for reduced motion.
+
+**Quran radio.** Under the hero buttons, a Quran Radio button plays the live broadcast of إذاعة القرآن الكريم من القاهرة from the station itself: one press starts it, the next stops it. Playback keeps going when the visitor leaves the tab, and the operating system shows the station in its media controls, lock screen included, with the site icon as artwork. hls.js is fetched from jsDelivr the first time the button is pressed, and only when the browser cannot play the stream on its own. No audio is stored in the repo; the source is credited in CREDITS.md.
+
+**Crescent-night celebration.** On the evening Dar al-Ifta al-Misriyyah announces a new month, the page carries a celebration: gold lanterns and crescents falling over the page for as long as it stays open. It draws over the page without blocking it, changes no layout and no scrolling, and leaves nothing behind outside those evenings, which are added only once announced. With reduced motion it shows a still accent instead of falling shapes.
 
 **Hijri calendar.** Tapping the Hijri date under the countdown opens the whole month: weekday headers, previous and next month arrows, Fridays in gold, today highlighted, and a Gregorian date for any day you tap. "This month" jumps back to today, and Escape or a tap outside closes it. Month starts follow the dates announced by Dar al-Ifta al-Misriyyah for 1448 AH (1 Rajab = Thursday 10 December 2026), each month added as it is announced; a month that has not been announced yet falls back to the computed calendar. The date is an estimate until the official announcement and can differ by a day.
 
