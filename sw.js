@@ -1,5 +1,5 @@
 // Ramadan page service worker: always-fresh assets with offline fallback.
-const CACHE = 'ramadan-site-v34';
+const CACHE = 'ramadan-site-v35';
 const CORE = [
   './', './index.html', './en/', './styles.css', './app.js', './countdown-core.js', './tool.js', './scenes.js',
   './preview-hero.css', './v10.css', './v10.js', './daily-card.js', './ramadan-logo.svg',
@@ -7,8 +7,8 @@ const CORE = [
   './styles.css?v=10', './app.js?v=28', './countdown-core.js?v=23', './tool.js?v=26', './scenes.js?v=22',
   './preview-hero.css?v=11', './v10.css?v=14', './v10.js?v=26', './daily-card.js?v=23', './card/', './card/card-scene.js',
   './desktop-fit.css?v=1', './desktop-pages.css?v=1', './rk-layout.css?v=1', './rk-layout.js?v=2',
-  './prayer-times.js?v=3', './prayer-times-en.js?v=1', './surprise.js?v=2', './rajab-celebration.js?v=1',
-  './fonts.css?v=1', './23-tjz.woff2'
+  './prayer-times.js?v=3', './prayer-times-en.js?v=1', './surprise.js?v=3', './rajab-celebration.js?v=1',
+  './fonts.css?v=1', './23-tjz.woff2', './date-highlight.css?v=1'
 ];
 self.addEventListener('install', (event) => {
   event.waitUntil(

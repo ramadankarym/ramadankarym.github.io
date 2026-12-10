@@ -2,7 +2,8 @@
    Self-cleaning: everything it adds is removed at the end. Revert = remove this script tag and restore the old button. */
 (function () {
   var btn = document.getElementById('surprise-btn');
-  if (!btn) return;
+  var dateTrigger = document.getElementById('date-highlight');
+  if (!btn && !dateTrigger) return;
   var isAR = (document.documentElement.lang || 'ar').toLowerCase().indexOf('ar') === 0;
   var DURATION = 5600, FX_END = 3300;
   var current = null;
@@ -113,7 +114,10 @@
     chime();
   }
 
-  btn.addEventListener('click', fire);
+  /* the expected-date highlight in the date card opens the same celebration */
+  window.rkCelebrate = fire;
+  if (btn) btn.addEventListener('click', fire);
+  if (dateTrigger) dateTrigger.addEventListener('click', fire);
   var st = document.createElement('style');
   st.textContent = '.rk-surprise-msg{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.4);opacity:0;white-space:nowrap;line-height:1.3;padding:0 .1em;' +
     'font-family:Amiri,"Noto Naskh Arabic",serif;font-weight:700;font-size:clamp(60px,17vw,260px);' +
