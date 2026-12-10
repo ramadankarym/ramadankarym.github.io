@@ -43,6 +43,15 @@
    "scheduled_for_utc": "2026-12-11T14:00:00.000Z",
    "scheduled_at": "2026-12-10T22:47:03.676Z",
    "error": null
+  },
+  {
+   "id": "test-reel-2026-12-11",
+   "kind": "reel",
+   "when": "2026-12-11T01:35",
+   "video": "schedule-videos/test-reel.mp4",
+   "description": "ريل تجريبي — هيتحذف بعد التأكد من الحالة. (test reel, deleted after the status check)",
+   "status": "pending",
+   "post_id": null
   }
  ]
 }
