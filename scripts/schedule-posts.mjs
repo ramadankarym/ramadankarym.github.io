@@ -79,6 +79,14 @@ function absoluteImageUrl(post, data) {
   return `${base}/${img.replace(/^\/+/, '')}`;
 }
 
+function fmtTime(v) {
+  if (v === null || v === undefined || v === '') return '(none)';
+  const raw = String(v).trim();
+  const n = Number(raw);
+  const d = raw !== '' && Number.isFinite(n) ? new Date(n * 1000) : new Date(raw);
+  return Number.isNaN(d.getTime()) ? raw : d.toISOString();
+}
+
 function isReel(post) {
   const kind = String(post.kind || '').toLowerCase();
   return kind === 'reel' || !!post.video || !!post.video_url;
@@ -357,14 +365,13 @@ async function main() {
             else {
               const st = b.status || {};
               const pub = st.publishing_phase || {};
-              const when = pub.publish_time ? new Date(pub.publish_time * 1000).toISOString() : '(none)';
-              line += ` | meta: video_status=${st.video_status} publish_status=${pub.publish_status} publish_time=${when}`;
+              line += ` | meta: video_status=${st.video_status} publish_status=${pub.publish_status} publish_time=${fmtTime(pub.publish_time)}`;
             }
           } else {
             const r = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=scheduled_publish_time&access_token=${encodeURIComponent(TOKEN)}`);
             const b = await r.json().catch(() => ({}));
             if (b.error) line += ` | meta check failed: ${b.error.message}`;
-            else if (b.scheduled_publish_time) line += ` | meta: scheduled_publish_time=${new Date(b.scheduled_publish_time * 1000).toISOString()}`;
+            else if (b.scheduled_publish_time) line += ` | meta: scheduled_publish_time=${fmtTime(b.scheduled_publish_time)}`;
           }
         }
       } catch (e) {
@@ -437,8 +444,7 @@ async function main() {
         } else {
           const st = chk.status || {};
           const pub = st.publishing_phase || {};
-          const when = pub.publish_time ? new Date(pub.publish_time * 1000).toISOString() : '(none)';
-          console.log(`     read-back: video_status=${st.video_status} publish_status=${pub.publish_status} publish_time=${when}`);
+          console.log(`     read-back: video_status=${st.video_status} publish_status=${pub.publish_status} publish_time=${fmtTime(pub.publish_time)}`);
         }
       } else {
         const chkRes = await fetch(`https://graph.facebook.com/${VERSION}/${result.id}?fields=id,scheduled_publish_time,created_time&access_token=${encodeURIComponent(TOKEN)}`);
