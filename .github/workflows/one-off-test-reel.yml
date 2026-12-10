@@ -1,0 +1,30 @@
+name: one-off make test reel
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Build test reel
+        run: |
+          set -e
+          mkdir -p schedule-videos
+          ffmpeg -y -loop 1 -i schedule-images/d2_campaign_58.png \
+            -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 -t 5 \
+            -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,format=yuv420p" \
+            -r 30 -c:v libx264 -crf 26 -c:a aac -b:a 128k -shortest -movflags +faststart \
+            schedule-videos/test-reel.mp4
+          ls -l schedule-videos/test-reel.mp4
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add schedule-videos/test-reel.mp4
+          git commit -m "Add temporary test reel video"
+          git push
