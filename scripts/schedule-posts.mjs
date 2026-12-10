@@ -349,6 +349,24 @@ async function main() {
               : ' | image check failed';
           }
         }
+        if (post.post_id) {
+          if (reel) {
+            const r = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=status&access_token=${encodeURIComponent(TOKEN)}`);
+            const b = await r.json().catch(() => ({}));
+            if (b.error) line += ` | meta check failed: ${b.error.message}`;
+            else {
+              const st = b.status || {};
+              const pub = st.publishing_phase || {};
+              const when = pub.publish_time ? new Date(pub.publish_time * 1000).toISOString() : '(none)';
+              line += ` | meta: video_status=${st.video_status} publish_status=${pub.publish_status} publish_time=${when}`;
+            }
+          } else {
+            const r = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=scheduled_publish_time&access_token=${encodeURIComponent(TOKEN)}`);
+            const b = await r.json().catch(() => ({}));
+            if (b.error) line += ` | meta check failed: ${b.error.message}`;
+            else if (b.scheduled_publish_time) line += ` | meta: scheduled_publish_time=${new Date(b.scheduled_publish_time * 1000).toISOString()}`;
+          }
+        }
       } catch (e) {
         line += ` | INVALID: ${e.message}`;
       }
