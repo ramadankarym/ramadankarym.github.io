@@ -50,11 +50,12 @@
       "when": "2026-12-11T01:35",
       "video": "schedule-videos/test-reel.mp4",
       "description": "ريل تجريبي — هيتحذف بعد التأكد من الحالة. (test reel, deleted after the status check)",
-      "status": "scheduled",
+      "status": "canceled",
       "post_id": "1682083763469866",
       "scheduled_for_utc": "2026-12-10T23:35:00.000Z",
       "scheduled_at": "2026-12-10T23:12:05.501Z",
-      "error": null
+      "error": null,
+      "canceled_at": "2026-12-10T23:16:10.905Z"
     }
   ]
 }
