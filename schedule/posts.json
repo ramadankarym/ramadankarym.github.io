@@ -1,57 +1,60 @@
 {
- "page_id": "1466390256827471",
- "timezone": "Africa/Cairo",
- "site_base_url": "https://ramadankarym.github.io",
- "notes": "status: pending = will be scheduled. example/draft = ignored. post_id filled by the workflow.",
- "posts": [
-  {
-   "id": "example-winter",
-   "when": "2026-12-20T21:00",
-   "text": "نص البوست",
-   "image": "",
-   "status": "example",
-   "post_id": null
-  },
-  {
-   "id": "example-summer",
-   "when": "2026-07-01T21:00",
-   "text": "نص البوست",
-   "image": "2-logo-full-320.webp",
-   "status": "example",
-   "post_id": null
-  },
-  {
-   "id": "2026-12-11-0052-friday",
-   "when": "2026-12-11T01:05",
-   "text": "الليلة ليلة الجمعة 🌙\nقال الله تعالى: ﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾\nودار الإفتاء المصرية بتقول إن يوم الجمعة مختص بمزيد فضل في الصلاة على النبي، الفتوى ١٩٠٤٠.\nاللهم صلّ وسلم على نبينا محمد.\nوباقي على رمضان ٥٨ يوم.\n👇\n🔗 https://ramadankarym.github.io/\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n#رمضان_كريم #رمضان_١٤٤٨ #عداد_رمضان #تهنئة_رمضان #فيديو_تهنئة #رمضان_مبارك #كم_باقي_على_رمضان #رمضان_٢٠٢٧",
-   "image": "schedule-images/page_friday_salat_58.png",
-   "status": "scheduled",
-   "post_id": "1199121792469976",
-   "kind": "photo",
-   "scheduled_for_utc": "2026-12-10T23:05:00.000Z",
-   "scheduled_at": "2026-12-10T22:47:01.903Z",
-   "error": null
-  },
-  {
-   "id": "2026-12-11-1600-page",
-   "when": "2026-12-11T16:00",
-   "text": "سؤال النهارده بأرقام 🌙\nقبل رمضان، فيه حاجة واحدة نفسك تظبطها في حياتك. اختار رقم:\n١ نومي\n٢ أكلي\n٣ وقتي\n٤ مصروفي\nاكتب الرقم في كومنت، وقولنا ليه.\nوباقي على رمضان ٥٨ يوم.\nتابع الصفحة عشان تلاقي سؤال كل يوم.\nخدمة الموقع: عدّاد رمضان بيقولك باقي كام يوم بالثانية، وتقدر تبعته لأي حد بتحبه.\n👇\n🔗 https://ramadankarym.github.io/\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n#رمضان_كريم #رمضان_١٤٤٨ #عداد_رمضان #تهنئة_رمضان #فيديو_تهنئة #رمضان_مبارك #كم_باقي_على_رمضان #رمضان_٢٠٢٧",
-   "image": "schedule-images/d2_campaign_58.png",
-   "status": "scheduled",
-   "post_id": "1199121862469969",
-   "kind": "photo",
-   "scheduled_for_utc": "2026-12-11T14:00:00.000Z",
-   "scheduled_at": "2026-12-10T22:47:03.676Z",
-   "error": null
-  },
-  {
-   "id": "test-reel-2026-12-11",
-   "kind": "reel",
-   "when": "2026-12-11T01:35",
-   "video": "schedule-videos/test-reel.mp4",
-   "description": "ريل تجريبي — هيتحذف بعد التأكد من الحالة. (test reel, deleted after the status check)",
-   "status": "pending",
-   "post_id": null
-  }
- ]
+  "page_id": "1466390256827471",
+  "timezone": "Africa/Cairo",
+  "site_base_url": "https://ramadankarym.github.io",
+  "notes": "status: pending = will be scheduled. example/draft = ignored. post_id filled by the workflow.",
+  "posts": [
+    {
+      "id": "example-winter",
+      "when": "2026-12-20T21:00",
+      "text": "نص البوست",
+      "image": "",
+      "status": "example",
+      "post_id": null
+    },
+    {
+      "id": "example-summer",
+      "when": "2026-07-01T21:00",
+      "text": "نص البوست",
+      "image": "2-logo-full-320.webp",
+      "status": "example",
+      "post_id": null
+    },
+    {
+      "id": "2026-12-11-0052-friday",
+      "when": "2026-12-11T01:05",
+      "text": "الليلة ليلة الجمعة 🌙\nقال الله تعالى: ﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾\nودار الإفتاء المصرية بتقول إن يوم الجمعة مختص بمزيد فضل في الصلاة على النبي، الفتوى ١٩٠٤٠.\nاللهم صلّ وسلم على نبينا محمد.\nوباقي على رمضان ٥٨ يوم.\n👇\n🔗 https://ramadankarym.github.io/\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n#رمضان_كريم #رمضان_١٤٤٨ #عداد_رمضان #تهنئة_رمضان #فيديو_تهنئة #رمضان_مبارك #كم_باقي_على_رمضان #رمضان_٢٠٢٧",
+      "image": "schedule-images/page_friday_salat_58.png",
+      "status": "scheduled",
+      "post_id": "1199121792469976",
+      "kind": "photo",
+      "scheduled_for_utc": "2026-12-10T23:05:00.000Z",
+      "scheduled_at": "2026-12-10T22:47:01.903Z",
+      "error": null
+    },
+    {
+      "id": "2026-12-11-1600-page",
+      "when": "2026-12-11T16:00",
+      "text": "سؤال النهارده بأرقام 🌙\nقبل رمضان، فيه حاجة واحدة نفسك تظبطها في حياتك. اختار رقم:\n١ نومي\n٢ أكلي\n٣ وقتي\n٤ مصروفي\nاكتب الرقم في كومنت، وقولنا ليه.\nوباقي على رمضان ٥٨ يوم.\nتابع الصفحة عشان تلاقي سؤال كل يوم.\nخدمة الموقع: عدّاد رمضان بيقولك باقي كام يوم بالثانية، وتقدر تبعته لأي حد بتحبه.\n👇\n🔗 https://ramadankarym.github.io/\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n#رمضان_كريم #رمضان_١٤٤٨ #عداد_رمضان #تهنئة_رمضان #فيديو_تهنئة #رمضان_مبارك #كم_باقي_على_رمضان #رمضان_٢٠٢٧",
+      "image": "schedule-images/d2_campaign_58.png",
+      "status": "scheduled",
+      "post_id": "1199121862469969",
+      "kind": "photo",
+      "scheduled_for_utc": "2026-12-11T14:00:00.000Z",
+      "scheduled_at": "2026-12-10T22:47:03.676Z",
+      "error": null
+    },
+    {
+      "id": "test-reel-2026-12-11",
+      "kind": "reel",
+      "when": "2026-12-11T01:35",
+      "video": "schedule-videos/test-reel.mp4",
+      "description": "ريل تجريبي — هيتحذف بعد التأكد من الحالة. (test reel, deleted after the status check)",
+      "status": "scheduled",
+      "post_id": "1682083763469866",
+      "scheduled_for_utc": "2026-12-10T23:35:00.000Z",
+      "scheduled_at": "2026-12-10T23:12:05.501Z",
+      "error": null
+    }
+  ]
 }
