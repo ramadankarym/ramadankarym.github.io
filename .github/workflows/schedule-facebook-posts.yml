@@ -15,6 +15,10 @@ on:
         description: "Optional: schedule only this post id"
         type: string
         required: false
+      cancel_post_id:
+        description: "Optional: delete this post id from the Page and stop (ignores dry_run)"
+        type: string
+        required: false
   push:
     paths:
       - .github/workflows/schedule-facebook-posts.yml
@@ -47,6 +51,7 @@ jobs:
           # Push runs are always dry. Only a manual run can post.
           DRY_RUN: ${{ github.event_name == 'push' && 'true' || inputs.dry_run }}
           ONLY_ID: ${{ inputs.only }}
+          CANCEL_POST_ID: ${{ inputs.cancel_post_id }}
         run: node scripts/schedule-posts.mjs
 
       - name: Commit the recorded post ids
