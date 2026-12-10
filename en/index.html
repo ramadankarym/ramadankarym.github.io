@@ -229,9 +229,10 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 .adhkar-card:focus-visible { outline: 2px solid #f5deb0; outline-offset: 3px; }
 </style>
   <link rel="stylesheet" href="../desktop-fit.css?v=1" />
-  <script src="../surprise.js?v=2" defer></script>
+  <script src="../surprise.js?v=3" defer></script>
   <script src="../rajab-celebration.js?v=1" defer></script>
   <link rel="stylesheet" href="../desktop-pages.css?v=1" />
+  <link rel="stylesheet" href="../date-highlight.css?v=1" />
 </head>
   <body>
   <svg class="rk-icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -334,7 +335,7 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
             <div class="date-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M7 3v3m10-3v3M4.5 9.5h15M5.8 5h12.4A1.8 1.8 0 0 1 20 6.8v11.4a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.2V6.8A1.8 1.8 0 0 1 5.8 5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 13h2m4 0h2m-8 3h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
             </div>
-            <div class="date-copy"><span class="date-caption">Expected date</span><strong id="ramadan-date">1 Ramadan 1448 AH</strong><span class="gregorian-date" id="gregorian-date">Monday, 8 February 2027</span><span class="sunset-date" id="sunset-date">Expected sunset in Mansoura, Dakahlia: Sunday, 7 February, 5:34 PM</span></div>
+            <div class="date-copy"><span class="date-caption">Expected date</span><button class="date-highlight" id="date-highlight" type="button" aria-label="1 Ramadan 1448 AH, tap to celebrate Ramadan"><span class="dh-spark" aria-hidden="true">✦</span><strong id="ramadan-date">1 Ramadan 1448 AH</strong><span class="dh-spark" aria-hidden="true">✦</span></button><span class="date-tap-hint">Tap to celebrate</span><span class="gregorian-date" id="gregorian-date">Monday, 8 February 2027</span><span class="sunset-date" id="sunset-date">Expected sunset in Mansoura, Dakahlia: Sunday, 7 February, 5:34 PM</span></div>
             <span class="date-arrow" aria-hidden="true">✦</span>
           </div>
 
