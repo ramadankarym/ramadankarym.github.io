@@ -102,6 +102,13 @@ async function checkToken(pageId) {
     const e = body.error || {};
     throw new Error(`token check failed: ${e.message || `HTTP ${res.status}`} (code ${e.code ?? '?'})`);
   }
+  // A Page token answers /me as the Page itself. A user token answers as the
+  // person, and Meta then rejects scheduling with code 200.
+  const meRes = await fetch(`https://graph.facebook.com/${VERSION}/me?fields=id,name&access_token=${encodeURIComponent(TOKEN)}`);
+  const me = await meRes.json().catch(() => ({}));
+  body.actsAsPage = !me.error && String(me.id) === String(pageId);
+  body.meId = me.error ? null : me.id;
+  body.meName = me.error ? me.error.message : me.name;
   return body;
 }
 
@@ -161,6 +168,15 @@ async function main() {
   try {
     page = await checkToken(pageId);
     console.log(`Token OK for Page "${page.name}" (${page.id}).`);
+    if (page.actsAsPage) {
+      console.log('Token type: Page access token (it answers /me as the Page).');
+    } else {
+      console.log(`Token type: NOT a Page token. /me answers as "${page.meName}" (${page.meId}). Meta rejects scheduling with code 200 until this is the Page access token.`);
+      if (!DRY) {
+        fail('refusing to post with a user token');
+        return;
+      }
+    }
   } catch (e) {
     fail(e.message);
     return;
