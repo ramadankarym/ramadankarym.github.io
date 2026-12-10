@@ -367,11 +367,6 @@ async function main() {
               const pub = st.publishing_phase || {};
               line += ` | meta: video_status=${st.video_status} publish_status=${pub.publish_status} publish_time=${fmtTime(pub.publish_time)}`;
             }
-          } else {
-            const r = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=scheduled_publish_time&access_token=${encodeURIComponent(TOKEN)}`);
-            const b = await r.json().catch(() => ({}));
-            if (b.error) line += ` | meta check failed: ${b.error.message}`;
-            else if (b.scheduled_publish_time) line += ` | meta: scheduled_publish_time=${fmtTime(b.scheduled_publish_time)}`;
           }
         }
       } catch (e) {
