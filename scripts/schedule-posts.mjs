@@ -1,0 +1,226 @@
+#!/usr/bin/env node
+// Schedules Facebook Page posts through the Meta Graph API.
+// Reads schedule/posts.json, creates each pending post with published=false +
+// scheduled_publish_time (Meta publishes it later), then writes the returned
+// post id back into the file so a re-run never posts the same entry twice.
+//
+// Env:
+//   PAGE_TOKEN  Page access token (repo secret). Required.
+//   DRY_RUN     "true" (default) = validate only, post nothing.
+//   ONLY_ID     Optional: schedule only the entry with this id.
+//   GRAPH_VERSION  Optional, default v27.0.
+
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const FILE = 'schedule/posts.json';
+const TOKEN = (process.env.PAGE_TOKEN || '').trim();
+const DRY = String(process.env.DRY_RUN ?? 'true').toLowerCase() !== 'false';
+const ONLY = (process.env.ONLY_ID || '').trim();
+const VERSION = (process.env.GRAPH_VERSION || 'v27.0').trim();
+
+const MIN_AHEAD_S = 11 * 60;          // Meta requires > 10 minutes
+const MAX_AHEAD_S = 29 * 24 * 3600;   // Meta allows up to 30 days (29 for reels)
+
+function fail(msg) {
+  console.error(`ERROR: ${msg}`);
+  process.exitCode = 1;
+}
+
+function readSchedule() {
+  const raw = readFileSync(FILE, 'utf8');
+  try {
+    return JSON.parse(raw);
+  } catch (e) {
+    throw new Error(`${FILE} is not valid JSON: ${e.message}`);
+  }
+}
+
+function writeSchedule(data) {
+  writeFileSync(FILE, JSON.stringify(data, null, 2) + '\n');
+}
+
+// Offset in ms of `tz` at the instant `date`.
+function tzOffsetMs(date, tz) {
+  const dtf = new Intl.DateTimeFormat('en-US', {
+    timeZone: tz, hour12: false,
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+  });
+  const p = Object.fromEntries(dtf.formatToParts(date).map((x) => [x.type, x.value]));
+  const asIfUtc = Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute, +p.second);
+  const base = date.getTime() - (date.getTime() % 1000);
+  return asIfUtc - base;
+}
+
+// "2026-12-11T21:00" in `tz` -> Unix seconds.
+function localToEpochSeconds(local, tz) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/.exec(String(local).trim());
+  if (!m) throw new Error(`bad "when" value "${local}" (use YYYY-MM-DDTHH:mm)`);
+  const [, y, mo, d, h, mi, s = '00'] = m;
+  const wallAsUtc = Date.UTC(+y, +mo - 1, +d, +h, +mi, +s);
+  let epoch = wallAsUtc;
+  for (let i = 0; i < 2; i += 1) {
+    epoch = wallAsUtc - tzOffsetMs(new Date(epoch), tz);
+  }
+  return Math.floor(epoch / 1000);
+}
+
+function absoluteImageUrl(post, data) {
+  const img = (post.image || '').trim();
+  if (!img) return null;
+  if (/^https?:\/\//i.test(img)) return img;
+  const base = (data.site_base_url || '').replace(/\/+$/, '');
+  if (!base) throw new Error('post.image is a repo path but site_base_url is empty');
+  return `${base}/${img.replace(/^\/+/, '')}`;
+}
+
+async function graphPost(path, params) {
+  const res = await fetch(`https://graph.facebook.com/${VERSION}/${path}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(params).toString(),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || body.error) {
+    const e = body.error || {};
+    const err = new Error(e.message || `HTTP ${res.status}`);
+    err.code = e.code;
+    err.subcode = e.error_subcode;
+    err.type = e.type;
+    throw err;
+  }
+  return body;
+}
+
+async function checkToken(pageId) {
+  const url = `https://graph.facebook.com/${VERSION}/${pageId}?fields=id,name&access_token=${encodeURIComponent(TOKEN)}`;
+  const res = await fetch(url);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || body.error) {
+    const e = body.error || {};
+    throw new Error(`token check failed: ${e.message || `HTTP ${res.status}`} (code ${e.code ?? '?'})`);
+  }
+  return body;
+}
+
+async function createScheduledPost(pageId, post, imageUrl, epoch) {
+  const text = post.text || '';
+  const common = {
+    access_token: TOKEN,
+    published: 'false',
+    scheduled_publish_time: String(epoch),
+    unpublished_content_type: 'SCHEDULED',
+  };
+
+  if (!imageUrl) {
+    const body = await graphPost(`${pageId}/feed`, { ...common, message: text });
+    return { id: body.id, kind: 'feed' };
+  }
+
+  const photoParams = { ...common, url: imageUrl, caption: text };
+  try {
+    const body = await graphPost(`${pageId}/photos`, photoParams);
+    return { id: body.post_id || body.id, kind: 'photo', photoId: body.id };
+  } catch (e) {
+    // `message` is the older name for the caption on this endpoint.
+    if (e.code === 100 || /caption|message/i.test(e.message)) {
+      const { caption, ...rest } = photoParams;
+      const body = await graphPost(`${pageId}/photos`, { ...rest, message: text });
+      return { id: body.post_id || body.id, kind: 'photo', photoId: body.id };
+    }
+    throw e;
+  }
+}
+
+async function main() {
+  const data = readSchedule();
+  const pageId = String(data.page_id || '').trim();
+  const tz = data.timezone || 'Africa/Cairo';
+  if (!pageId) throw new Error('page_id is missing from ' + FILE);
+  if (!Array.isArray(data.posts)) throw new Error('"posts" must be an array in ' + FILE);
+
+  const now = Math.floor(Date.now() / 1000);
+  const all = data.posts;
+  const todo = all.filter((p) => {
+    if (!p || typeof p !== 'object') return false;
+    if (ONLY && p.id !== ONLY) return false;
+    if (p.post_id) return false;                 // already scheduled
+    return (p.status || 'pending') === 'pending';
+  });
+
+  console.log(`Page ${pageId} | ${all.length} entries | ${todo.length} to schedule | ${DRY ? 'DRY RUN (nothing will be posted)' : 'LIVE'}`);
+
+  if (!TOKEN) {
+    fail('PAGE_TOKEN is empty. Add the repo secret PAGE_TOKEN (Settings > Secrets and variables > Actions).');
+    return;
+  }
+
+  let page;
+  try {
+    page = await checkToken(pageId);
+    console.log(`Token OK for Page "${page.name}" (${page.id}).`);
+  } catch (e) {
+    fail(e.message);
+    return;
+  }
+
+  if (DRY) {
+    for (const post of all) {
+      const when = post.when || '(no time)';
+      let line = `  ${post.id || '(no id)'} | ${when} ${tz} | status=${post.status || 'pending'}`;
+      try {
+        const epoch = localToEpochSeconds(when, tz);
+        const ahead = epoch - now;
+        const imageUrl = absoluteImageUrl(post, data);
+        line += ` | unix=${epoch} | UTC=${new Date(epoch * 1000).toISOString()}`;
+        line += ` | ${ahead >= MIN_AHEAD_S && ahead <= MAX_AHEAD_S ? 'window OK' : 'OUT OF WINDOW'}`;
+        line += ` | ${imageUrl ? 'photo ' + imageUrl : 'text only'}`;
+        if (imageUrl && !/^https?:/i.test(post.image) && !existsSync(post.image)) {
+          line += ' | MISSING LOCAL FILE';
+        }
+      } catch (e) {
+        line += ` | INVALID: ${e.message}`;
+      }
+      console.log(line);
+    }
+    console.log('Dry run finished. Nothing was sent to Meta.');
+    return;
+  }
+
+  if (!todo.length) {
+    console.log('Nothing pending. Exiting.');
+    return;
+  }
+
+  for (const post of todo) {
+    const label = post.id || '(no id)';
+    try {
+      if (!post.id) throw new Error('entry has no id');
+      const epoch = localToEpochSeconds(post.when, tz);
+      const ahead = epoch - now;
+      if (ahead < MIN_AHEAD_S) throw new Error(`scheduled time is less than 11 minutes away (${ahead}s)`);
+      if (ahead > MAX_AHEAD_S) throw new Error('scheduled time is more than 29 days away');
+      if (!post.text || !String(post.text).trim()) throw new Error('entry has no text');
+
+      const imageUrl = absoluteImageUrl(post, data);
+      const result = await createScheduledPost(pageId, post, imageUrl, epoch);
+
+      post.status = 'scheduled';
+      post.post_id = result.id;
+      post.kind = result.kind;
+      post.scheduled_for_utc = new Date(epoch * 1000).toISOString();
+      post.scheduled_at = new Date().toISOString();
+      post.error = null;
+      writeSchedule(data);
+      console.log(`OK   ${label} -> ${result.id} (${result.kind}) for ${post.scheduled_for_utc}`);
+    } catch (e) {
+      post.error = { message: e.message, code: e.code ?? null, subcode: e.subcode ?? null, at: new Date().toISOString() };
+      writeSchedule(data);
+      fail(`${label}: ${e.message}${e.code ? ` (code ${e.code}${e.subcode ? '/' + e.subcode : ''})` : ''}`);
+    }
+  }
+}
+
+main().catch((e) => fail(e.stack || e.message));
