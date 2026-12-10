@@ -8,6 +8,7 @@
 //   PAGE_TOKEN  Page access token (repo secret). Required.
 //   DRY_RUN     "true" (default) = validate only, post nothing.
 //   ONLY_ID     Optional: schedule only the entry with this id.
+//   CANCEL_POST_ID  Optional: delete that post id on the Page and stop.
 //   GRAPH_VERSION  Optional, default v27.0.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -18,6 +19,7 @@ const FILE = 'schedule/posts.json';
 const TOKEN = (process.env.PAGE_TOKEN || '').trim();
 const DRY = String(process.env.DRY_RUN ?? 'true').toLowerCase() !== 'false';
 const ONLY = (process.env.ONLY_ID || '').trim();
+const CANCEL = (process.env.CANCEL_POST_ID || '').trim();
 const VERSION = (process.env.GRAPH_VERSION || 'v27.0').trim();
 
 const MIN_AHEAD_S = 11 * 60;          // Meta requires > 10 minutes
@@ -182,6 +184,28 @@ async function main() {
     return;
   }
 
+  if (CANCEL) {
+    try {
+      const res = await fetch(`https://graph.facebook.com/${VERSION}/${encodeURIComponent(CANCEL)}?access_token=${encodeURIComponent(TOKEN)}`, { method: 'DELETE' });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.success) {
+        const e = body.error || {};
+        throw new Error(e.message || `HTTP ${res.status}`);
+      }
+      console.log(`CANCELLED ${CANCEL} (Meta returned success:true).`);
+      const entry = all.find((p) => p && p.post_id === CANCEL);
+      if (entry) {
+        entry.status = 'canceled';
+        entry.canceled_at = new Date().toISOString();
+        writeSchedule(data);
+        console.log(`Marked entry "${entry.id}" as canceled in ${FILE}.`);
+      }
+    } catch (e) {
+      fail(`could not cancel ${CANCEL}: ${e.message}`);
+    }
+    return;
+  }
+
   if (DRY) {
     // Ask Meta about the token itself: type, validity, expiry. Some tokens
     // refuse to be introspected without app credentials; that answer is
@@ -253,6 +277,15 @@ async function main() {
       post.error = null;
       writeSchedule(data);
       console.log(`OK   ${label} -> ${result.id} (${result.kind}) for ${post.scheduled_for_utc}`);
+
+      const chkRes = await fetch(`https://graph.facebook.com/${VERSION}/${result.id}?fields=id,is_published,scheduled_publish_time,created_time&access_token=${encodeURIComponent(TOKEN)}`);
+      const chk = await chkRes.json().catch(() => ({}));
+      if (chk.error) {
+        console.log(`     read-back failed: ${chk.error.message}`);
+      } else {
+        const when = chk.scheduled_publish_time ? new Date(chk.scheduled_publish_time * 1000).toISOString() : '(none)';
+        console.log(`     read-back: is_published=${chk.is_published} scheduled_publish_time=${when}`);
+      }
     } catch (e) {
       post.error = { message: e.message, code: e.code ?? null, subcode: e.subcode ?? null, at: new Date().toISOString() };
       writeSchedule(data);
