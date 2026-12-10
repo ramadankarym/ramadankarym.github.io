@@ -11,7 +11,7 @@
 //   CANCEL_POST_ID  Optional: delete that post id on the Page and stop.
 //   GRAPH_VERSION  Optional, default v27.0.
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,6 +24,7 @@ const VERSION = (process.env.GRAPH_VERSION || 'v27.0').trim();
 
 const MIN_AHEAD_S = 11 * 60;          // Meta requires > 10 minutes
 const MAX_AHEAD_S = 29 * 24 * 3600;   // Meta allows up to 30 days (29 for reels)
+const MAX_REELS_24H = 30;              // Meta: max 30 API-published reels per rolling 24h
 
 function fail(msg) {
   console.error(`ERROR: ${msg}`);
@@ -76,6 +77,44 @@ function absoluteImageUrl(post, data) {
   const base = (data.site_base_url || '').replace(/\/+$/, '');
   if (!base) throw new Error('post.image is a repo path but site_base_url is empty');
   return `${base}/${img.replace(/^\/+/, '')}`;
+}
+
+function isReel(post) {
+  const kind = String(post.kind || '').toLowerCase();
+  return kind === 'reel' || !!post.video || !!post.video_url;
+}
+
+function absoluteVideoUrl(post, data) {
+  const direct = (post.video_url || '').trim();
+  if (/^https?:\/\//i.test(direct)) return direct;
+  const v = (post.video || '').trim();
+  if (!v) return null;
+  if (/^https?:\/\//i.test(v)) return v;
+  const base = (data.site_base_url || '').replace(/\/+$/, '');
+  if (!base) throw new Error('post.video is a repo path but site_base_url is empty');
+  return `${base}/${v.replace(/^\/+/, '')}`;
+}
+
+function localVideoPath(post) {
+  const v = (post.video || '').trim();
+  if (!v || /^https?:\/\//i.test(v)) return null;
+  return v;
+}
+
+// How many reel entries sit within 24h of `epoch` (Meta caps at 30 per rolling 24h).
+function reelsWithin24h(all, epoch, tz) {
+  let n = 0;
+  for (const p of all) {
+    if (!p || !isReel(p)) continue;
+    if (!p.when) continue;
+    try {
+      const e = localToEpochSeconds(p.when, tz);
+      if (Math.abs(e - epoch) <= 24 * 3600) n += 1;
+    } catch {
+      /* ignore unparsable entry */
+    }
+  }
+  return n;
 }
 
 async function graphPost(path, params) {
@@ -141,6 +180,55 @@ async function createScheduledPost(pageId, post, imageUrl, epoch) {
     }
     throw e;
   }
+}
+
+async function createScheduledReel(pageId, post, epoch) {
+  const start = await graphPost(`${pageId}/video_reels`, { upload_phase: 'start', access_token: TOKEN });
+  const videoId = start.video_id;
+  if (!videoId) throw new Error('reels start phase returned no video_id');
+
+  const uploadUrl = `https://rupload.facebook.com/video-upload/${VERSION}/${videoId}`;
+  const local = localVideoPath(post);
+  let upRes;
+  if (local) {
+    if (!existsSync(local)) throw new Error(`video file not found: ${local}`);
+    const bytes = readFileSync(local);
+    upRes = await fetch(uploadUrl, {
+      method: 'POST',
+      headers: {
+        Authorization: `OAuth ${TOKEN}`,
+        offset: '0',
+        file_size: String(bytes.length),
+        'content-type': 'application/octet-stream',
+      },
+      body: bytes,
+    });
+  } else {
+    const url = (post.video_url || post.video || '').trim();
+    upRes = await fetch(uploadUrl, {
+      method: 'POST',
+      headers: { Authorization: `OAuth ${TOKEN}`, file_url: url },
+    });
+  }
+  const upBody = await upRes.json().catch(() => ({}));
+  if (!upRes.ok || upBody.success !== true) {
+    const e = upBody.error || {};
+    const err = new Error(`reel upload failed: ${e.message || `HTTP ${upRes.status}`}`);
+    err.code = e.code ?? null;
+    throw err;
+  }
+
+  const finish = {
+    access_token: TOKEN,
+    upload_phase: 'finish',
+    video_id: videoId,
+    video_state: 'SCHEDULED',
+    scheduled_publish_time: String(epoch),
+    description: post.description || post.text || '',
+  };
+  if (post.title) finish.title = post.title;
+  await graphPost(`${pageId}/video_reels`, finish);
+  return { id: videoId, kind: 'reel' };
 }
 
 async function main() {
@@ -229,18 +317,37 @@ async function main() {
       try {
         const epoch = localToEpochSeconds(when, tz);
         const ahead = epoch - now;
-        const imageUrl = absoluteImageUrl(post, data);
+        const reel = isReel(post);
+        const imageUrl = reel ? null : absoluteImageUrl(post, data);
+        const videoUrl = reel ? absoluteVideoUrl(post, data) : null;
         line += ` | unix=${epoch} | UTC=${new Date(epoch * 1000).toISOString()}`;
         line += ` | ${ahead >= MIN_AHEAD_S && ahead <= MAX_AHEAD_S ? 'window OK' : 'OUT OF WINDOW'}`;
-        line += ` | ${imageUrl ? 'photo ' + imageUrl : 'text only'}`;
-        if (imageUrl && !/^https?:/i.test(post.image) && !existsSync(post.image)) {
-          line += ' | MISSING LOCAL FILE';
-        }
-        if (imageUrl) {
-          const head = await fetch(imageUrl, { method: 'HEAD' }).catch(() => null);
-          line += head
-            ? ` | image HTTP ${head.status} ${head.headers.get('content-type') || ''}`.trimEnd()
-            : ' | image check failed';
+        if (reel) {
+          line += ` | reel ${videoUrl || '(no video)'}`;
+          const local = localVideoPath(post);
+          if (local) {
+            if (!existsSync(local)) line += ' | MISSING LOCAL FILE';
+            else line += ` | ${(statSync(local).size / (1024 * 1024)).toFixed(1)} MB`;
+          } else if (videoUrl) {
+            const head = await fetch(videoUrl, { method: 'HEAD' }).catch(() => null);
+            line += head
+              ? ` | video HTTP ${head.status} ${head.headers.get('content-type') || ''}`.trimEnd()
+              : ' | video check failed';
+          }
+          const near = reelsWithin24h(all, epoch, tz);
+          line += ` | reels within 24h: ${near}${near > MAX_REELS_24H ? ' (OVER META LIMIT 30)' : ''}`;
+          if (post.cover) line += ' | cover ignored (Reels API has no cover parameter)';
+        } else {
+          line += ` | ${imageUrl ? 'photo ' + imageUrl : 'text only'}`;
+          if (imageUrl && !/^https?:/i.test(post.image) && !existsSync(post.image)) {
+            line += ' | MISSING LOCAL FILE';
+          }
+          if (imageUrl) {
+            const head = await fetch(imageUrl, { method: 'HEAD' }).catch(() => null);
+            line += head
+              ? ` | image HTTP ${head.status} ${head.headers.get('content-type') || ''}`.trimEnd()
+              : ' | image check failed';
+          }
         }
       } catch (e) {
         line += ` | INVALID: ${e.message}`;
@@ -280,10 +387,20 @@ async function main() {
       const ahead = epoch - now;
       if (ahead < MIN_AHEAD_S) throw new Error(`scheduled time is less than 11 minutes away (${ahead}s)`);
       if (ahead > MAX_AHEAD_S) throw new Error('scheduled time is more than 29 days away');
-      if (!post.text || !String(post.text).trim()) throw new Error('entry has no text');
+      const bodyText = post.text || post.description || '';
+      if (!String(bodyText).trim()) throw new Error('entry has no text/description');
 
-      const imageUrl = absoluteImageUrl(post, data);
-      const result = await createScheduledPost(pageId, post, imageUrl, epoch);
+      let result;
+      if (isReel(post)) {
+        if (!post.video && !post.video_url) throw new Error('reel entry needs "video" (repo path) or "video_url"');
+        const near = reelsWithin24h(all, epoch, tz);
+        if (near > MAX_REELS_24H) throw new Error(`reel rate limit: ${near} entries within 24h (Meta allows ${MAX_REELS_24H})`);
+        if (post.cover) console.log('     note: cover ignored, the Reels publishing API has no cover parameter');
+        result = await createScheduledReel(pageId, post, epoch);
+      } else {
+        const imageUrl = absoluteImageUrl(post, data);
+        result = await createScheduledPost(pageId, post, imageUrl, epoch);
+      }
 
       post.status = 'scheduled';
       post.post_id = result.id;
@@ -294,13 +411,26 @@ async function main() {
       writeSchedule(data);
       console.log(`OK   ${label} -> ${result.id} (${result.kind}) for ${post.scheduled_for_utc}`);
 
-      const chkRes = await fetch(`https://graph.facebook.com/${VERSION}/${result.id}?fields=id,scheduled_publish_time,created_time&access_token=${encodeURIComponent(TOKEN)}`);
-      const chk = await chkRes.json().catch(() => ({}));
-      if (chk.error) {
-        console.log(`     read-back failed: ${chk.error.message}`);
+      if (result.kind === 'reel') {
+        const chkRes = await fetch(`https://graph.facebook.com/${VERSION}/${result.id}?fields=status&access_token=${encodeURIComponent(TOKEN)}`);
+        const chk = await chkRes.json().catch(() => ({}));
+        if (chk.error) {
+          console.log(`     read-back failed: ${chk.error.message}`);
+        } else {
+          const st = chk.status || {};
+          const pub = st.publishing_phase || {};
+          const when = pub.publish_time ? new Date(pub.publish_time * 1000).toISOString() : '(none)';
+          console.log(`     read-back: video_status=${st.video_status} publish_status=${pub.publish_status} publish_time=${when}`);
+        }
       } else {
-        const when = chk.scheduled_publish_time ? new Date(chk.scheduled_publish_time * 1000).toISOString() : '(none)';
-        console.log(`     read-back: scheduled_publish_time=${when}`);
+        const chkRes = await fetch(`https://graph.facebook.com/${VERSION}/${result.id}?fields=id,scheduled_publish_time,created_time&access_token=${encodeURIComponent(TOKEN)}`);
+        const chk = await chkRes.json().catch(() => ({}));
+        if (chk.error) {
+          console.log(`     read-back failed: ${chk.error.message}`);
+        } else {
+          const when = chk.scheduled_publish_time ? new Date(chk.scheduled_publish_time * 1000).toISOString() : '(none)';
+          console.log(`     read-back: scheduled_publish_time=${when}`);
+        }
       }
     } catch (e) {
       post.error = { message: e.message, code: e.code ?? null, subcode: e.subcode ?? null, at: new Date().toISOString() };
