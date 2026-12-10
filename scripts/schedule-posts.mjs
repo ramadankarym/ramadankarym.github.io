@@ -180,6 +180,12 @@ async function main() {
         if (imageUrl && !/^https?:/i.test(post.image) && !existsSync(post.image)) {
           line += ' | MISSING LOCAL FILE';
         }
+        if (imageUrl) {
+          const head = await fetch(imageUrl, { method: 'HEAD' }).catch(() => null);
+          line += head
+            ? ` | image HTTP ${head.status} ${head.headers.get('content-type') || ''}`.trimEnd()
+            : ' | image check failed';
+        }
       } catch (e) {
         line += ` | INVALID: ${e.message}`;
       }
