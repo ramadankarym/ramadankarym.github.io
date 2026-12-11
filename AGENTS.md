@@ -1,4 +1,4 @@
-# AGENTS.md — rules for anyone working on «رمضان كريم»
+# AGENTS.md: rules for anyone working on «رمضان كريم»
 
 This file is the only rulebook for this repo. `CLAUDE.md` and `.github/copilot-instructions.md` are stubs that send you here. Change a rule here, never in the stubs.
 
