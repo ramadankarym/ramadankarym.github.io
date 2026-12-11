@@ -1,19 +1,17 @@
 // Ramadan page service worker: always-fresh assets with offline fallback.
-const CACHE = 'ramadan-site-v35';
+const CACHE = 'ramadan-site-v36';
 const CORE = [
-  './', './index.html', './en/', './styles.css', './app.js', './countdown-core.js', './tool.js', './scenes.js',
-  './preview-hero.css', './v10.css', './v10.js', './daily-card.js', './ramadan-logo.svg',
-  './manifest.webmanifest', './icon-192.png', './icon-512.png',
-  './styles.css?v=10', './app.js?v=28', './countdown-core.js?v=23', './tool.js?v=26', './scenes.js?v=22',
-  './preview-hero.css?v=11', './v10.css?v=14', './v10.js?v=26', './daily-card.js?v=23', './card/', './card/card-scene.js',
-  './desktop-fit.css?v=1', './desktop-pages.css?v=1', './rk-layout.css?v=1', './rk-layout.js?v=2',
-  './prayer-times.js?v=3', './prayer-times-en.js?v=1', './surprise.js?v=3', './rajab-celebration.js?v=1',
-  './fonts.css?v=1', './23-tjz.woff2', './date-highlight.css?v=1'
+  './', './fonts.css?v=1', './styles.css?v=10', './preview-hero.css?v=11', './desktop-fit.css?v=1',
+  './desktop-pages.css?v=1', './rk-layout.css?v=1', './date-highlight.css?v=1', './social-buttons.css',
+  './v10.css?v=14', './countdown-core.js?v=24', './app.js?v=28', './v10.js?v=26', './rk-layout.js?v=2',
+  './prayer-times.js?v=3', './surprise.js?v=3', './rajab-celebration.js?v=1', './manifest.webmanifest?v=10'
 ];
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((c) => Promise.all(CORE.map((u) => c.add(new Request(new URL(u, self.location.href).href, { cache: 'reload' })).catch(() => null))))
+      // No cache:'reload' here: the page has just fetched these, so add() takes
+      // them from the HTTP cache instead of downloading everything twice.
+      .then((c) => Promise.all(CORE.map((u) => c.add(new URL(u, self.location.href).href).catch(() => null))))
       .then(() => self.skipWaiting())
   );
 });
