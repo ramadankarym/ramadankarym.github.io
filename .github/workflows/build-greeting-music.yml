@@ -17,6 +17,9 @@ jobs:
         with:
           ref: main
 
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
       - name: Decode the track
         run: |
           cat music-0*.b64 | tr -d '\n' | base64 -d > /tmp/full.mp3
