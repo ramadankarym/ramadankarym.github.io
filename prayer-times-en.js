@@ -93,7 +93,6 @@ window.RK_PT_EN = {
     notePrivacy: '. Calculated on your device; your location is never sent anywhere.',
     names: { fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },
     imsak: 'Imsak',
-    iftarTag: ' (Iftar)',
-    notYet: 'Announced on the sighting night'
+    iftarTag: ' (Iftar)'
   }
 };
