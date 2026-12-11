@@ -123,21 +123,48 @@
   var HLS_SRC = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
   var API_TIMEOUT = 8000;
 
-  var MSG = {
-    offline: 'النت واقف عندك دلوقتي. رجّع النت وجرّب تاني.',
-    api: 'مش قادر أوصل لأرشيف الإذاعة دلوقتي. جرّب تاني بعد لحظة.',
-    stream: 'البث وقف من عند المصدر. جرّب تاني.',
-    unsupported: 'المتصفح ده مش بيدعم تشغيل الصوت ده.',
-    tap: 'المتصفح منع التشغيل لوحده. دوس على الزرار تاني.',
-    list: 'مش قادر أعرض قايمة الابتهالات دلوقتي.'
+
+  var L = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
+  var T = L ? {
+    digits: null,
+    play: 'Play: ', pause: 'Pause: ',
+    src: 'Official page ↗', srcAria: 'Official recording page: ',
+    album: 'Ibtihalat — Egyptian Quran Radio',
+    radioTitle: 'Quran Radio of Egypt',
+    msg: {
+      offline: 'You are offline right now. Reconnect and try again.',
+      api: 'Cannot reach the radio archive right now. Try again in a moment.',
+      stream: 'The stream stopped at the source. Try again.',
+      unsupported: 'This browser cannot play this audio.',
+      tap: 'The browser blocked playback. Tap play again.',
+      list: 'Cannot show the ibtihalat list right now.'
+    }
+  } : {
+    digits: AR,
+    play: 'تشغيل: ', pause: 'إيقاف: ',
+    src: 'الموقع الرسمي ↗', srcAria: 'صفحة التسجيل الرسمية: ',
+    album: 'ابتهالات — إذاعة القرآن الكريم',
+    radioTitle: 'إذاعة القرآن الكريم من القاهرة',
+    msg: {
+      offline: 'النت واقف عندك دلوقتي. رجّع النت وجرّب تاني.',
+      api: 'مش قادر أوصل لأرشيف الإذاعة دلوقتي. جرّب تاني بعد لحظة.',
+      stream: 'البث وقف من عند المصدر. جرّب تاني.',
+      unsupported: 'المتصفح ده مش بيدعم تشغيل الصوت ده.',
+      tap: 'المتصفح منع التشغيل لوحده. دوس على الزرار تاني.',
+      list: 'مش قادر أعرض قايمة الابتهالات دلوقتي.'
+    }
   };
+
+  var MSG = T.msg;
+  
 
   var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 
   function fmt(sec) {
     sec = Math.max(0, Math.round(sec || 0));
     var m = Math.floor(sec / 60), s = sec % 60;
-    return (m + ':' + (s < 10 ? '0' + s : s)).replace(/\d/g, function (d) { return AR[+d]; });
+    var out = m + ':' + (s < 10 ? '0' + s : s);
+    return T.digits ? out.replace(/\d/g, function (d) { return T.digits[+d]; }) : out;
   }
 
   var sheet = document.getElementById('ibt-sheet');
@@ -205,7 +232,7 @@
       var b = row.querySelector('.ibt-play');
       if (b) {
         b.setAttribute('aria-pressed', (i === cur && state === 'playing') ? 'true' : 'false');
-        b.setAttribute('aria-label', ((i === cur && state === 'playing') ? 'إيقاف: ' : 'تشغيل: ') + DATA[i].title);
+        b.setAttribute('aria-label', ((i === cur && state === 'playing') ? T.pause : T.play) + DATA[i].title);
       }
     }
     if (btn) btn.classList.toggle('is-playing', state === 'playing');
@@ -226,7 +253,7 @@
       b.type = 'button';
       b.className = 'ibt-play';
       b.setAttribute('aria-pressed', 'false');
-      b.setAttribute('aria-label', 'تشغيل: ' + item.title);
+      b.setAttribute('aria-label', T.play + item.title);
       b.innerHTML = '<svg class="ibt-play-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12 8 5.4Z" fill="currentColor"/></svg>' +
         '<svg class="ibt-pause-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="currentColor"/></svg>';
       b.addEventListener('click', function () { onRow(i); });
@@ -246,8 +273,8 @@
       src.href = PAGE + item.id;
       src.target = '_blank';
       src.rel = 'noopener noreferrer';
-      src.textContent = 'الموقع الرسمي ↗';
-      src.setAttribute('aria-label', 'صفحة التسجيل الرسمية: ' + item.title);
+      src.textContent = T.src;
+      src.setAttribute('aria-label', T.srcAria + item.title);
 
       li.appendChild(b); li.appendChild(txt); li.appendChild(src);
       list.appendChild(li);
@@ -266,7 +293,7 @@
     try {
       if (window.MediaMetadata) {
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: 'إذاعة القرآن الكريم من القاهرة', artist: 'رمضان كريم', album: 'بث مباشر',
+          title: T.radioTitle, artist: 'رمضان كريم', album: 'بث مباشر',
           artwork: [{ src: './icon-logo-192.png', sizes: '192x192', type: 'image/png' },
                     { src: './icon-logo-512.png', sizes: '512x512', type: 'image/png' }]
         });
@@ -279,7 +306,7 @@
     try {
       if (window.MediaMetadata) {
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: item.title, artist: item.reciter, album: 'ابتهالات — إذاعة القرآن الكريم',
+          title: item.title, artist: item.reciter, album: T.album,
           artwork: [{ src: './icon-logo-192.png', sizes: '192x192', type: 'image/png' },
                     { src: './icon-logo-512.png', sizes: '512x512', type: 'image/png' }]
         });
