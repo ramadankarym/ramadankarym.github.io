@@ -118,6 +118,122 @@
     "dur": 191
   }
 ];
+
+  var RAMADAN_START = DATA.length;
+  DATA = DATA.concat([
+  {
+    "id": "6ce29417-6865-44cd-a36a-91be84bc68e5",
+    "ref": "9908734",
+    "title": "ابتهال رمضان أهلاً",
+    "reciter": "المبتهل فوزي عبد الغفار",
+    "dur": 97
+  },
+  {
+    "id": "e9f107e1-0649-4316-9a22-52a889896d7e",
+    "ref": "9908735",
+    "title": "ابتهال شهر الصيام",
+    "reciter": "المبتهل فوزي عبد الغفار",
+    "dur": 96
+  },
+  {
+    "id": "ac542398-cea6-4d52-8a10-7ecc334a02fa",
+    "ref": "8975398",
+    "title": "ابتهال أهلاً بنورك يا كريم الملتقى",
+    "reciter": "المبتهل نصر الدين طوبار",
+    "dur": 112
+  },
+  {
+    "id": "3091bd0e-7fcb-4adb-9e0b-9654a960fa33",
+    "ref": "8975408",
+    "title": "ابتهال أهلاً ومرحى بالصيام",
+    "reciter": "المبتهل نصر الدين طوبار",
+    "dur": 176
+  },
+  {
+    "id": "8f9f439b-d5e8-4d88-9fab-a613fad3638b",
+    "ref": "9908783",
+    "title": "رمضان جئت فمرحبا رمضان",
+    "reciter": "المبتهل علي الحسيني",
+    "dur": 158
+  },
+  {
+    "id": "7816e7b8-ebe3-40c7-90f6-3c726602c07b",
+    "ref": "9908786",
+    "title": "رمضان عاد بموكب الرحمات",
+    "reciter": "المبتهل علي الحسيني",
+    "dur": 217
+  },
+  {
+    "id": "ee8865c3-1d2a-4e62-b091-4b535cb803d4",
+    "ref": "9908884",
+    "title": "أشرِق هلالَ النور",
+    "reciter": "المبتهل أحمد عطية بري",
+    "dur": 188
+  },
+  {
+    "id": "5629402e-7a4a-45f8-ad9c-9ea7d8e1a431",
+    "ref": "9909216",
+    "title": "رمضان أقبلَ بالنعيم",
+    "reciter": "المبتهل عبد اللطيف العزب وهدان",
+    "dur": 173
+  },
+  {
+    "id": "9c62c468-5e59-4603-957f-d63c82ff6fd7",
+    "ref": "11503747",
+    "title": "ابتهال رمضان أقبل",
+    "reciter": "المبتهل حسام الأجاوي",
+    "dur": 150
+  },
+  {
+    "id": "149adbbf-f626-45bc-8a98-7fc5da10b979",
+    "ref": "11503772",
+    "title": "رمضان يومك آية",
+    "reciter": "المبتهل حسام الأجاوي",
+    "dur": 130
+  },
+  {
+    "id": "12bb6b74-fbf4-4fdd-ae3c-199ad8a3ed43",
+    "ref": "9971095",
+    "title": "يا صائمي رمضان",
+    "reciter": "المبتهل سعيد هزاع",
+    "dur": 156
+  },
+  {
+    "id": "a96dfcc4-b155-43c9-b8ea-36fc176bc5cb",
+    "ref": "9909204",
+    "title": "ابتهال أيها الشهر الكريم - رمضان",
+    "reciter": "المبتهل محمد عبد الرؤوف السوهاجي",
+    "dur": 139
+  },
+  {
+    "id": "e6201907-bdaf-4837-8bff-136a1d00e02b",
+    "ref": "8216448",
+    "title": "شهر الصيام",
+    "reciter": "المبتهل عبد السميع بيومي",
+    "dur": 207
+  },
+  {
+    "id": "d574d7e1-d1c9-4e49-95e9-f092fec49c3c",
+    "ref": "9779223",
+    "title": "الله أكبر عاد الأنس (رمضان)",
+    "reciter": "المبتهل طلعت هواش",
+    "dur": 209
+  },
+  {
+    "id": "cbbdec5d-5f3c-4b7e-b835-b460cb3391b8",
+    "ref": "9581939",
+    "title": "رمضان",
+    "reciter": "المبتهل محمد الهلباوي",
+    "dur": 147
+  },
+  {
+    "id": "3f83f323-95f1-4e68-a79f-fcf54b4a5661",
+    "ref": "8975526",
+    "title": "دعاء رمضان",
+    "reciter": "طه الفشني",
+    "dur": 66
+  }
+]);
   var API = 'https://api.misrquran.gov.eg/api/MediaService/GetVideoHlsUrl?videoRefno=';
   var PAGE = 'https://misrquran.gov.eg/audio-details/';
   var HLS_SRC = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
@@ -128,7 +244,7 @@
 
   var L = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
   var T = L ? {
-    digits: null,
+    digits: null, ramadan: 'Ramadan',
     play: 'Play: ', pause: 'Pause: ',
     src: 'Official page ↗', srcAria: 'Official recording page: ',
     album: 'Ibtihalat — Egyptian Quran Radio',
@@ -142,7 +258,7 @@
       list: 'Cannot show the ibtihalat list right now.'
     }
   } : {
-    digits: AR,
+    digits: AR, ramadan: 'رمضان',
     play: 'تشغيل: ', pause: 'إيقاف: ',
     src: 'الموقع الرسمي ↗', srcAria: 'صفحة التسجيل الرسمية: ',
     album: 'ابتهالات — إذاعة القرآن الكريم',
@@ -246,6 +362,12 @@
     built = true;
     list.textContent = '';
     DATA.forEach(function (item, i) {
+      if (i === RAMADAN_START) {
+        var sec = document.createElement('li');
+        sec.className = 'ibt-sec';
+        sec.textContent = T.ramadan;
+        list.appendChild(sec);
+      }
       var li = document.createElement('li');
       li.className = 'ibt-item';
       li.setAttribute('data-i', String(i));
