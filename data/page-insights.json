@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T09:26:50Z",
-  "generated_at_cairo": "2026-12-11T11:26:50+02:00",
+  "generated_at": "2026-12-11T09:28:41Z",
+  "generated_at_cairo": "2026-12-11T11:28:41+02:00",
   "source": "Graph API v21.0",
   "page": {
     "available": true,
@@ -20,15 +20,16 @@
       "available": true,
       "title": "Daily Post Engagements",
       "daily": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
+        588,
+        348,
+        375,
+        183,
+        90,
+        238,
+        53
       ],
-      "total": 0
+      "latest": 53,
+      "total": 1875
     },
     "page_media_view": {
       "available": true,
@@ -42,6 +43,7 @@
         4160,
         1452
       ],
+      "latest": 1452,
       "total": 65654
     },
     "page_views_total": {
@@ -56,6 +58,7 @@
         44,
         22
       ],
+      "latest": 22,
       "total": 439
     },
     "page_video_views": {
@@ -70,6 +73,7 @@
         727,
         118
       ],
+      "latest": 118,
       "total": 1226
     },
     "page_video_complete_views_30s": {
@@ -84,6 +88,7 @@
         54,
         15
       ],
+      "latest": 15,
       "total": 125
     },
     "page_follows": {
@@ -98,7 +103,8 @@
         1506,
         1506
       ],
-      "total": 10469
+      "latest": 1506,
+      "total": null
     },
     "page_daily_follows": {
       "available": true,
@@ -112,6 +118,7 @@
         5,
         0
       ],
+      "latest": 0,
       "total": 42
     },
     "page_daily_follows_unique": {
@@ -126,20 +133,47 @@
         5,
         0
       ],
+      "latest": 0,
       "total": 42
     },
     "page_actions_post_reactions_total": {
       "available": true,
       "title": "Daily: total post reactions of a page.",
       "daily": [
-        {},
-        {},
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "like": 366,
+          "love": 31
+        },
+        {
+          "like": 175,
+          "love": 20
+        },
+        {
+          "like": 231,
+          "love": 19
+        },
+        {
+          "like": 70,
+          "love": 10,
+          "sorry": 3
+        },
+        {
+          "like": 34,
+          "love": 7
+        },
+        {
+          "like": 122,
+          "love": 31
+        },
+        {
+          "like": 24,
+          "love": 4
+        }
       ],
+      "latest": {
+        "like": 24,
+        "love": 4
+      },
       "total": null
     },
     "page_impressions": {
@@ -184,7 +218,7 @@
     "posts_count": 26,
     "likes": 71,
     "comments": 9,
-    "shares": 99
+    "shares": 100
   },
   "not_available": [
     "page_impressions",
@@ -201,5 +235,5 @@
     "available": false,
     "reason": "Facebook removed the Groups API on 2024-04-22 and this token has no group permissions"
   },
-  "notes": "A metric with available:false was not returned by the API; it is not zero. A null total means the metric returns objects (e.g. reactions by type) so only the daily values are meaningful."
+  "notes": "available:false means the API did not return a usable value; show it as missing, never as zero. total is null when the metric is not additive (e.g. lifetime counters or per-type objects) - use daily/latest for those."
 }
