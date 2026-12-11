@@ -27,6 +27,7 @@
 - الصفحة: https://www.facebook.com/share/1EBsuiFdBc/
 - المجموعة: https://www.facebook.com/share/g/1ECezVvJub/
 - تيك توك: https://www.tiktok.com/@ramadankarym
+- يوتيوب: https://www.youtube.com/@ramadankareem_eg
 
 ## ✨ اللي في الموقع
 
@@ -131,7 +132,7 @@
 ### 🔍 الظهور في جوجل
 
 - `sitemap.xml` فيه كل الصفحات اللي بتظهر، و`robots.txt` بيسمح للزحف ويشاور على الـ sitemap.
-- بيانات منظمة (JSON-LD) باسم واحد للموقع هو «رمضان كريم»: Organization وWebSite وWebPage وWebApplication، ومعاها الأسئلة الشائعة (FAQPage)، وروابط حسابات الموقع الرسمية على فيسبوك وتيك توك (sameAs).
+- بيانات منظمة (JSON-LD) باسم واحد للموقع هو «رمضان كريم»: Organization وWebSite وWebPage وWebApplication، ومعاها الأسئلة الشائعة (FAQPage)، وروابط حسابات الموقع الرسمية على فيسبوك وتيك توك ويوتيوب (sameAs).
 - بيانات وصفية للمشاركة (Open Graph وTwitter) على الرئيسية وصفحات الشروط والخصوصية.
 - أيقونات الموقع PNG في جذر الريبو: `icon-logo-32.png` مقاس ٣٢×٣٢ و`icon-logo-192.png` مقاس ١٩٢×١٩٢ لأيقونة التاب والشاشة الرئيسية، و`apple-touch-logo.png` لأجهزة آبل، ونفس الأيقونات معلنة في `manifest.webmanifest` للتطبيق المثبّت.
 - صفحة ٤٠٤ خاصة بالموقع: «الرابط ده غلط أو الصفحة اتنقلت»، ومعاها زرار رجوع للرئيسية.
@@ -217,7 +218,7 @@ Ramadan 1448 AH countdown plus a set of free tools, all in one static site. Ever
 
 **Installable and offline.** A web manifest with 192, 512 and maskable icons, and a service worker that keeps the core files and falls back to the cached page when the network is gone.
 
-**Search setup.** A sitemap with every public page, a robots file that points to it, JSON-LD under one brand name («رمضان كريم») covering the organisation, the site, the page, the app and the FAQ, plus sameAs links to the official Facebook page, Facebook group and TikTok, share metadata (Open Graph and Twitter) on the homepage and on the terms and privacy pages, and a custom 404 page with a home button.
+**Search setup.** A sitemap with every public page, a robots file that points to it, JSON-LD under one brand name («رمضان كريم») covering the organisation, the site, the page, the app and the FAQ, plus sameAs links to the official Facebook page, Facebook group, TikTok and YouTube, share metadata (Open Graph and Twitter) on the homepage and on the terms and privacy pages, and a custom 404 page with a home button.
 
 ---
 
