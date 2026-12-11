@@ -240,6 +240,7 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
   <script src="./rajab-celebration.js?v=1" defer></script>
   <link rel="stylesheet" href="./desktop-pages.css?v=1" />
   <link rel="stylesheet" href="./date-highlight.css?v=1" />
+  <link rel="stylesheet" href="./ibtihal.css?v=1" />
 <style id="hijri-calendar-style">
 /* ===== Hijri calendar: tap the Hijri date to open the month ===== */
 .today-date{ position:relative; appearance:none; -webkit-appearance:none; font:inherit; cursor:pointer; padding-inline:36px; transition:border-color .18s ease, background .18s ease, box-shadow .18s ease; }
@@ -432,6 +433,13 @@ body.hc-locked{ overflow:hidden; }
                 <span>المصدر الرسمي</span>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
+            </div>
+            <div class="ibt-cell">
+              <button class="ambience-button ibt-button" id="ibt-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ibt-sheet" aria-label="فتح ابتهالات إذاعة القرآن الكريم">
+                <span class="ibt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 17.4V6.6l9-1.7v10.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.7" cy="17.6" r="2.3" stroke="currentColor" stroke-width="1.7"/><circle cx="15.7" cy="15.9" r="2.3" stroke="currentColor" stroke-width="1.7"/></svg></span>
+                <span>الابتهالات</span>
+              </button>
+              <p class="ibt-note">الصوت بياخد حوالي ١ ميجا في الدقيقة من نتك، ومفيش تحميل قبل ما تدوس.</p>
             </div>
           </div>
           <span class="scroll-hint" aria-hidden="true">اسحب لتحت<br>⌄</span>
@@ -945,5 +953,23 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
   }, 60000);
 })();
 </script>
+  <div class="ibt-scrim" id="ibt-scrim" hidden></div>
+  <section class="ibt-sheet" id="ibt-sheet" role="dialog" aria-modal="true" aria-labelledby="ibt-title" aria-hidden="true" tabindex="-1">
+    <header class="ibt-head">
+      <div>
+        <h2 class="ibt-h" id="ibt-title">الابتهالات</h2>
+        <p class="ibt-sub">قايمة مختارة من أرشيف إذاعة القرآن الكريم</p>
+      </div>
+      <button class="ibt-close" id="ibt-close" type="button" aria-label="إغلاق قايمة الابتهالات">✕</button>
+    </header>
+    <div class="ibt-now" id="ibt-now" hidden>
+      <div class="ibt-now-row"><span class="ibt-now-title" id="ibt-now-title"></span><span class="ibt-now-time" id="ibt-now-time">٠:٠٠ / ٠:٠٠</span></div>
+      <div class="ibt-track" id="ibt-track" role="slider" tabindex="0" aria-label="موضع التشغيل" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ibt-fill" id="ibt-fill"></span></div>
+    </div>
+    <p class="ibt-error" id="ibt-error" role="status" aria-live="polite" hidden></p>
+    <ul class="ibt-list" id="ibt-list" aria-label="ابتهالات مختارة"></ul>
+    <p class="ibt-credit">المصدر: إذاعة القرآن الكريم المصرية (<a href="https://misrquran.gov.eg/" target="_blank" rel="noopener noreferrer">misrquran.gov.eg</a>). الصوت بيتشغّل من عندهم مباشرة، والحقوق محفوظة لأصحابها، والموقع غير تابع للإذاعة.</p>
+  </section>
+  <script src="./ibtihal.js?v=1" defer></script>
 </body>
 </html>
