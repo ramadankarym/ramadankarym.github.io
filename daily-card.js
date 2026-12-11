@@ -168,14 +168,18 @@ if (canvas) {
     // إفطار اليوم وإمساكه، بين العدّاد والفوتر
     const tm = cardTimes();
     if (tm && tm.iftar) {
+      // الإمساك ما يظهرش على البطاقة غير لما القيمة المشتركة تتحدد
+      const withImsak = Boolean(tm.imsak);
       ctx.fillStyle = gold;
       ctx.font = `700 ${W * 0.042}px Cairo, sans-serif`;
-      ctx.fillText((EN ? 'Iftar ' : 'الإفطار ') + clockText(tm.iftar, tm.tz), W / 2, H * 0.735);
-      ctx.fillStyle = cream;
-      ctx.font = `500 ${W * 0.034}px Tajawal, Cairo, sans-serif`;
-      ctx.globalAlpha = 0.92;
-      ctx.fillText((EN ? 'Imsak ' : 'الإمساك ') + (tm.imsak ? clockText(tm.imsak, tm.tz) : (EN ? 'announced on the sighting night' : 'يُعلن ليلة الرؤية')), W / 2, H * 0.792);
-      ctx.globalAlpha = 1;
+      ctx.fillText((EN ? 'Iftar ' : 'الإفطار ') + clockText(tm.iftar, tm.tz), W / 2, H * (withImsak ? 0.735 : 0.757));
+      if (withImsak) {
+        ctx.fillStyle = cream;
+        ctx.font = `500 ${W * 0.034}px Tajawal, Cairo, sans-serif`;
+        ctx.globalAlpha = 0.92;
+        ctx.fillText((EN ? 'Imsak ' : 'الإمساك ') + clockText(tm.imsak, tm.tz), W / 2, H * 0.792);
+        ctx.globalAlpha = 1;
+      }
     }
 
     // footer: branding + url
