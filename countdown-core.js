@@ -108,6 +108,41 @@
     return new Date(Date.UTC(year, month - 1, day) + UT * 3600000);
   }
 
+  // ---- Cairo's maghrib and fajr: the moment the day count drops ---------------------
+  // The number of days left drops by one at maghrib in Cairo every day, so the flip follows
+  // the sun instead of a fixed clock time (maghrib moves by about an hour across the year).
+  // Same formula and minute-rounding as prayer-times.js: PrayTimes, Egyptian General
+  // Authority method, Cairo. The visitor's own sunset still drives the target below.
+  var CAIRO = { lat: 30.0626, lon: 31.2497 };
+  function jdNumber(y, m, d) {
+    if (m <= 2) { y -= 1; m += 12; }
+    var A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+  }
+  function sunAt(jd) {
+    var d = jd - 2451545;
+    var g = ((357.529 + 0.98560028 * d) % 360 + 360) % 360;
+    var q = ((280.459 + 0.98564736 * d) % 360 + 360) % 360;
+    var L = ((q + 1.915 * Math.sin(rad(g)) + 0.020 * Math.sin(rad(2 * g))) % 360 + 360) % 360;
+    var e = 23.439 - 0.00000036 * d;
+    var ra = deg(Math.atan2(Math.cos(rad(e)) * Math.sin(rad(L)), Math.cos(rad(L)))) / 15;
+    return { decl: deg(Math.asin(Math.sin(rad(e)) * Math.sin(rad(L)))), eqt: q / 15 - ((ra % 24) + 24) % 24 };
+  }
+  // One prayer instant (UTC) for a Cairo civil date: angle 0.833 is maghrib (sunset),
+  // 19.5 is fajr. Rounded to the minute, the way the prayer table on the page shows it.
+  function cairoPrayerUTC(y, m, d, angle, beforeNoon) {
+    var jd = jdNumber(y, m, d), t = beforeNoon ? 5 : 18, h = NaN;
+    for (var i = 0; i < 2; i++) {
+      var s = sunAt(jd + t / 24);
+      var v = (-Math.sin(rad(angle)) - Math.sin(rad(s.decl)) * Math.sin(rad(CAIRO.lat))) /
+              (Math.cos(rad(s.decl)) * Math.cos(rad(CAIRO.lat)));
+      if (v < -1 || v > 1) return null;
+      h = (12 - s.eqt - CAIRO.lon / 15) + (beforeNoon ? -1 : 1) * deg(Math.acos(v)) / 15;
+      t = h;
+    }
+    return new Date(Math.round((Date.UTC(y, m - 1, d) + h * 3600000) / 60000) * 60000);
+  }
+
   // Expected sunset of 7 Feb 2027 (first night of Ramadan 1448) where the visitor is.
   // If the time zone is unknown, or the sun does not set there that day, it falls back to
   // Mansoura, Dakahlia: 5:34 PM Egypt time (+02:00), the value the page has always shown.
@@ -124,10 +159,22 @@
     get which() { return which; },
     get target() { return targets[which]; },
     select: function (w) { if (targets[w]) which = w; },
-    // Whole days left, exactly as the main countdown shows them: the day count flips at the target's time of day.
+    // Whole days left. The number drops by one at maghrib in Cairo every day (Cairo fajr in
+    // fajr mode), so it follows the prayer time instead of a fixed clock time. The last day
+    // is 7 Feb 2027, when it reaches zero at Cairo maghrib.
     daysLeft: function (now) {
-      var remaining = Math.max(0, targets[which].getTime() - (now === undefined ? Date.now() : now));
-      return Math.floor(Math.floor(remaining / 1000) / 86400);
+      var ms = (now === undefined ? Date.now() : now);
+      var today = RK.cairoToday(ms);
+      var fajr = which === 'fajr';
+      var flip = cairoPrayerUTC(today.year, today.month + 1, today.day, fajr ? 19.5 : 0.833, fajr);
+      if (!flip) {
+        var remaining = Math.max(0, targets[which].getTime() - ms);
+        return Math.floor(Math.floor(remaining / 1000) / 86400);
+      }
+      var day = Math.round(Date.UTC(today.year, today.month, today.day) / 86400000);
+      if (ms >= flip.getTime()) day += 1;
+      var targetDay = Math.round(Date.UTC(2027, 1, fajr ? 8 : 7) / 86400000);
+      return Math.max(0, targetDay - day);
     },
     // Today's calendar date in Cairo, so every visitor sees the same day no matter where their device is.
     cairoToday: function (now) {
