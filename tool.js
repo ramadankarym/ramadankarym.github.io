@@ -159,7 +159,7 @@ function decode(ctx, arrayBuffer) {
 function loadMusic(ctx) {
   if (audio.music) return Promise.resolve(audio.music);
   if (!audio.musicLoading) {
-    audio.musicLoading = Promise.all([0, 1, 2, 3, 4].map((i) => fetch(`/music-0${i}.b64`).then((r) => r.text())))
+    audio.musicLoading = Promise.all(['/music-loop.b64'].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error('music'); return r.text(); })))
       .then((parts) => {
         const bin = atob(parts.join('').replace(/\s+/g, ''));
         const bytes = new Uint8Array(bin.length);
