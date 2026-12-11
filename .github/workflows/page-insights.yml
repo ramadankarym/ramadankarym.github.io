@@ -1,0 +1,89 @@
+name: Page insights
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
+  push:
+    paths-ignore:
+      - 'data/page-insights.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: page-insights
+  cancel-in-progress: false
+
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch Page insights from the Graph API
+        env:
+          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
+        run: |
+          set -u
+          PAGE_ID=1466390256827471
+          API="https://graph.facebook.com/v21.0"
+          mkdir -p /tmp/out data
+
+          curl -s "$API/$PAGE_ID?fields=id,name,followers_count,fan_count,link&access_token=$PAGE_TOKEN" -o /tmp/out/page.json
+
+          echo '{}' > /tmp/out/metrics.json
+          for M in page_post_engagements page_media_view page_views_total page_video_views page_video_complete_views_30s page_follows page_daily_follows page_daily_follows_unique page_actions_post_reactions_total page_impressions page_impressions_unique page_impressions_organic page_impressions_paid page_engaged_users page_consumptions page_fans page_fan_adds page_fan_removes; do
+            curl -s "$API/$PAGE_ID/insights?metric=$M&period=day&date_preset=last_7d&access_token=$PAGE_TOKEN" -o /tmp/out/m.json
+            jq --arg m "$M" --slurpfile cur /tmp/out/metrics.json '
+              ($cur[0]) + {
+                ($m): (
+                  if .error then
+                    {available: false, error: .error.message}
+                  else
+                    (.data[0].values | map(.value)) as $v
+                    | {available: true, title: .data[0].title, daily: $v,
+                       total: (if ($v | all(type == "number")) then ($v | add) else null end)}
+                  end
+                )
+              }' /tmp/out/m.json > /tmp/out/metrics.new.json
+            mv /tmp/out/metrics.new.json /tmp/out/metrics.json
+          done
+
+          curl -s "$API/$PAGE_ID/posts?fields=id,created_time,shares,likes.summary(true),comments.summary(true)&limit=100&since=$(date -u -d '7 days ago' +%Y-%m-%dT00:00:00Z)&access_token=$PAGE_TOKEN" -o /tmp/out/posts.json
+
+          jq -n \
+            --arg generated_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg generated_at_cairo "$(TZ=Africa/Cairo date +%Y-%m-%dT%H:%M:%S%:z)" \
+            --slurpfile page /tmp/out/page.json \
+            --slurpfile metrics /tmp/out/metrics.json \
+            --slurpfile posts /tmp/out/posts.json \
+            '{
+              generated_at: $generated_at,
+              generated_at_cairo: $generated_at_cairo,
+              source: "Graph API v21.0",
+              page: ($page[0] | if .error then {available: false, error: .error.message} else {available: true, id: .id, name: .name, followers_count: .followers_count, fan_count: .fan_count, link: .link} end),
+              window: {metric_period: "day", date_preset: "last_7d", posts_since: "7 days ago"},
+              metrics: $metrics[0],
+              engagement_last_7d: ($posts[0] | if .error then {available: false, error: .error.message} else {available: true, posts_count: (.data | length), likes: ([.data[]? | (.likes.summary.total_count // 0)] | add), comments: ([.data[]? | (.comments.summary.total_count // 0)] | add), shares: ([.data[]? | (.shares.count // 0)] | add)} end),
+              not_available: ([$metrics[0] | to_entries[] | select(.value.available == false) | .key]),
+              groups: {available: false, reason: "Facebook removed the Groups API on 2024-04-22 and this token has no group permissions"},
+              notes: "A metric with available:false was not returned by the API; it is not zero. A null total means the metric returns objects (e.g. reactions by type) so only the daily values are meaningful."
+            }' > data/page-insights.json
+
+          echo "--- data/page-insights.json written:"
+          jq -c '{generated_at, followers: .page.followers_count, not_available, engagement_last_7d}' data/page-insights.json
+
+      - name: Commit the snapshot
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/page-insights.json
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "insights: update data/page-insights.json"
+            git push
+          fi
