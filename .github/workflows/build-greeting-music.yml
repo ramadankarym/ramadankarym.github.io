@@ -1,0 +1,53 @@
+name: Build short music
+
+# One-shot, started by hand. Cuts a 45 s excerpt of the licensed track, points
+# the video maker at it, drops the five long base64 chunks, then deletes this
+# file so the Actions list stays clean.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Decode the track
+        run: |
+          cat music-0*.b64 | tr -d '\n' | base64 -d > /tmp/full.mp3
+          ls -l /tmp/full.mp3
+
+      - name: Cut a 45 s mono 48 kbps excerpt
+        run: |
+          ffmpeg -y -v error -ss 9.5 -t 45 -i /tmp/full.mp3 -ac 1 -ar 44100 -b:a 48k -af "afade=t=in:st=0:d=0.02,afade=t=out:st=44.98:d=0.02" music-loop.mp3
+          base64 -w0 music-loop.mp3 > music-loop.b64
+          ls -l music-loop.mp3 music-loop.b64
+
+      - name: Point the maker at it
+        run: |
+          python3 scripts/short-music-patch.py
+          sed -i "s/tool\.js?v=26/tool.js?v=27/" index.html en/index.html
+          grep -n "music-loop" tool.js | head -3
+
+      - name: Drop the long chunks
+        run: git rm -q music-0*.b64
+
+      - name: Commit
+        run: |
+          git config user.name "Ramadan Kareem"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Greeting video music: 45 s excerpt instead of the full track"
+          git push
+
+      - name: Delete this workflow
+        run: |
+          git rm -q .github/workflows/build-greeting-music.yml
+          git commit -m "Remove the one-shot music build workflow"
+          git push
+          echo "removed"; git ls-tree -r --name-only HEAD .github/workflows
