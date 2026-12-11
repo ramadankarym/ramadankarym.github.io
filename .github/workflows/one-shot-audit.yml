@@ -1,0 +1,23 @@
+name: One-shot audit
+on: {workflow_dispatch: null}
+permissions: {contents: write}
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref_name }}'}
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('scripts/schedule-posts.mjs');s=p.read_text()
+          a='async function createScheduledReel(pageId, post, epoch) {'
+          h='''async function auditPageFeed(pageId,ids){let u=`https://graph.facebook.com/${VERSION}/${pageId}/feed?fields=id,created_time,message,permalink_url,is_published,scheduled_publish_time&limit=100&access_token=${encodeURIComponent(TOKEN)}`,m=new Map();try{let r=await fetch(u),b=await r.json().catch(()=>({}));if(!r.ok||b.error){console.log(`Audit unavailable: ${b.error?.message||r.status}`);return}for(let x of b.data||[])if(ids.includes(String(x.id)))m.set(String(x.id),x);for(let id of ids){let x=m.get(id);console.log(x?`${id} | is_published=${x.is_published} | created_time=${x.created_time||''} | scheduled_publish_time=${x.scheduled_publish_time||''} | link=${x.permalink_url||''}`:`${id} | absent; not classified as failure`)}}catch(e){console.log(`Audit failed: ${e.message}`)}}\n'''
+          assert s.count(a)==1;s=s.replace(a,h+a,1)
+          a='  for (const post of todo) {';assert s.count(a)==1;s=s.replace(a,'  const queued=[];\n'+a,1)
+          a='      post.error = null;\n      writeSchedule(data);';assert s.count(a)==1;s=s.replace(a,a+'\n      queued.push(String(result.id));',1)
+          a='\n}\n\nmain().catch((e) => fail(e.stack || e.message));';assert s.count(a)==1;s=s.replace(a,'\n  if(queued.length)await auditPageFeed(pageId,queued);'+a,1)
+          p.write_text(s);Path('.github/workflows/one-shot-audit.yml').unlink()
+          PY
+          node --check scripts/schedule-posts.mjs
+          git add scripts/schedule-posts.mjs .github/workflows/one-shot-audit.yml && git commit -m 'Add audit' && git push origin HEAD
