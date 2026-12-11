@@ -1,0 +1,239 @@
+{
+  "generated_at": "2026-12-11T09:28:41Z",
+  "generated_at_cairo": "2026-12-11T11:28:41+02:00",
+  "source": "Graph API v21.0",
+  "page": {
+    "available": true,
+    "id": "1466390256827471",
+    "name": "رمضان كريم 1448",
+    "followers_count": 1506,
+    "fan_count": 1506,
+    "link": "https://www.facebook.com/1466390256827471"
+  },
+  "window": {
+    "metric_period": "day",
+    "date_preset": "last_7d",
+    "posts_since": "7 days ago"
+  },
+  "metrics": {
+    "page_post_engagements": {
+      "available": true,
+      "title": "Daily Post Engagements",
+      "daily": [
+        588,
+        348,
+        375,
+        183,
+        90,
+        238,
+        53
+      ],
+      "latest": 53,
+      "total": 1875
+    },
+    "page_media_view": {
+      "available": true,
+      "title": "المشاهدات على فيسبوك",
+      "daily": [
+        23115,
+        11957,
+        14676,
+        7345,
+        2949,
+        4160,
+        1452
+      ],
+      "latest": 1452,
+      "total": 65654
+    },
+    "page_views_total": {
+      "available": true,
+      "title": "Daily Total views count per Page",
+      "daily": [
+        70,
+        189,
+        81,
+        20,
+        13,
+        44,
+        22
+      ],
+      "latest": 22,
+      "total": 439
+    },
+    "page_video_views": {
+      "available": true,
+      "title": "Daily Total Video Views",
+      "daily": [
+        54,
+        94,
+        24,
+        72,
+        137,
+        727,
+        118
+      ],
+      "latest": 118,
+      "total": 1226
+    },
+    "page_video_complete_views_30s": {
+      "available": true,
+      "title": "Daily Total 30-Second Views",
+      "daily": [
+        12,
+        14,
+        6,
+        9,
+        15,
+        54,
+        15
+      ],
+      "latest": 15,
+      "total": 125
+    },
+    "page_follows": {
+      "available": true,
+      "title": "Lifetime Total Follows",
+      "daily": [
+        1471,
+        1488,
+        1498,
+        1499,
+        1501,
+        1506,
+        1506
+      ],
+      "latest": 1506,
+      "total": null
+    },
+    "page_daily_follows": {
+      "available": true,
+      "title": "Daily New Follows",
+      "daily": [
+        5,
+        18,
+        10,
+        1,
+        3,
+        5,
+        0
+      ],
+      "latest": 0,
+      "total": 42
+    },
+    "page_daily_follows_unique": {
+      "available": true,
+      "title": "Daily New Follows",
+      "daily": [
+        5,
+        18,
+        10,
+        1,
+        3,
+        5,
+        0
+      ],
+      "latest": 0,
+      "total": 42
+    },
+    "page_actions_post_reactions_total": {
+      "available": true,
+      "title": "Daily: total post reactions of a page.",
+      "daily": [
+        {
+          "like": 366,
+          "love": 31
+        },
+        {
+          "like": 175,
+          "love": 20
+        },
+        {
+          "like": 231,
+          "love": 19
+        },
+        {
+          "like": 70,
+          "love": 10,
+          "sorry": 3
+        },
+        {
+          "like": 34,
+          "love": 7
+        },
+        {
+          "like": 122,
+          "love": 31
+        },
+        {
+          "like": 24,
+          "love": 4
+        }
+      ],
+      "latest": {
+        "like": 24,
+        "love": 4
+      },
+      "total": null
+    },
+    "page_impressions": {
+      "available": false,
+      "error": "(#100) The value must be a valid insights metric"
+    },
+    "page_impressions_unique": {
+      "available": false,
+      "error": "(#100) The value must be a valid insights metric"
+    },
+    "page_impressions_organic": {
+      "available": false,
+      "error": "(#100) The value must be a valid insights metric"
+    },
+    "page_impressions_paid": {
+      "available": false,
+      "error": "(#100) The value must be a valid insights metric"
+    },
+    "page_engaged_users": {
+      "available": false,
+      "error": "(#100) The value must be a valid insights metric"
+    },
+    "page_consumptions": {
+      "available": false,
+      "error": "(#100) The value must be a valid insights metric"
+    },
+    "page_fans": {
+      "available": false,
+      "error": "(#100) The value must be a valid insights metric"
+    },
+    "page_fan_adds": {
+      "available": false,
+      "error": "(#100) The value must be a valid insights metric"
+    },
+    "page_fan_removes": {
+      "available": false,
+      "error": "(#100) The value must be a valid insights metric"
+    }
+  },
+  "engagement_last_7d": {
+    "available": true,
+    "posts_count": 26,
+    "likes": 71,
+    "comments": 9,
+    "shares": 100
+  },
+  "not_available": [
+    "page_impressions",
+    "page_impressions_unique",
+    "page_impressions_organic",
+    "page_impressions_paid",
+    "page_engaged_users",
+    "page_consumptions",
+    "page_fans",
+    "page_fan_adds",
+    "page_fan_removes"
+  ],
+  "groups": {
+    "available": false,
+    "reason": "Facebook removed the Groups API on 2024-04-22 and this token has no group permissions"
+  },
+  "notes": "available:false means the API did not return a usable value; show it as missing, never as zero. total is null when the metric is not additive (e.g. lifetime counters or per-type objects) - use daily/latest for those."
+}
