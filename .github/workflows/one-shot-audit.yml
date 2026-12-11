@@ -1,5 +1,5 @@
-name: One-shot audit
-on: {workflow_dispatch: null}
+name: Patch
+on: {push: {branches: [temp/page-feed-audit-patch]}}
 permissions: {contents: write}
 jobs:
   patch:
