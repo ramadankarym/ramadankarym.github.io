@@ -43,8 +43,7 @@
     notePrivacy: '. الحساب يتم على جهازك ولا يُرسل موقعك لأي جهة.',
     names: { fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' },
     imsak: 'الإمساك',
-    iftarTag: ' (الإفطار)',
-    notYet: 'يُعلن ليلة الرؤية'
+    iftarTag: ' (الإفطار)'
   };
   function cname(co) { var e = ENP && ENP.countries[co.c]; return (LANG === 'en' && e) ? e.name : co.n; }
   function cityname(co, i) { var e = ENP && ENP.countries[co.c]; return (LANG === 'en' && e && e.cities[i]) ? e.cities[i] : co.cities[i][0]; }
@@ -434,11 +433,9 @@
     NAMES.forEach(function (n) { if (!next && n[0] !== 'sunrise' && t[n[0]] && t[n[0]] > now) next = n[0]; });
     var tomorrow = null;
     if (!next) { tomorrow = times(new Date(now.getTime() + 864e5), R.tz, R.lat, R.lng, R.method, false); next = 'fajr'; }
-    // الإمساك: القيمة المشتركة من imsak.js؛ لو لسه ما اتحددتش ما نعرضش رقم ولا نخمّن
+    // الإمساك: القيمة المشتركة من imsak.js؛ الصف ما يظهرش خالص لحد ما القيمة تتحدد
     var imsak = window.RK_IMSAK ? window.RK_IMSAK.at((tomorrow || t).fajr) : null;
-    var rows = '<li><span>' + T.imsak + '</span>' + (imsak
-      ? '<b>' + fmt(imsak, R.tz) + '</b>'
-      : '<b class="tba" style="font-weight:600;font-size:14px;color:#b9cabd">' + T.notYet + '</b>') + '</li>';
+    var rows = imsak ? '<li><span>' + T.imsak + '</span><b>' + fmt(imsak, R.tz) + '</b></li>' : '';
     rows += NAMES.map(function (n) {
       var tt = (n[0] === next && tomorrow) ? tomorrow[n[0]] : t[n[0]];
       return '<li' + (n[0] === next ? ' class="next"' : '') + '><span>' + n[1] + (n[0] === 'maghrib' ? T.iftarTag : '') + '</span><b>' + fmt(tt, R.tz) + '</b></li>';
