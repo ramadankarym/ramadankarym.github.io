@@ -124,6 +124,8 @@
   var API_TIMEOUT = 8000;
 
 
+  var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
   var L = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
   var T = L ? {
     digits: null,
@@ -158,7 +160,6 @@
   var MSG = T.msg;
   
 
-  var AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 
   function fmt(sec) {
     sec = Math.max(0, Math.round(sec || 0));
