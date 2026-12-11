@@ -63,6 +63,7 @@ So: no backend, no database, no login, no third-party script we don't already sh
 ## The repo and the site
 
 - The live site and this repo stay in sync. Nothing is changed live without landing here.
+- `main` is protected by a ruleset: no force pushes and no deletions. Direct commits are still allowed, so the web editor and the automated commits keep working.
 - Arabic and English stay in step: a new page or feature ships in Arabic and gets its `/en/` counterpart.
 - `CREDITS.md` is updated with every asset added.
 - Don't delete a page the site links to or Google has indexed; redirect instead.
