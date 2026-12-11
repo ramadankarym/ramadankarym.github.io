@@ -1,0 +1,39 @@
+.follow a,
+p.disclaimer.fb-links:has(a[href*="youtube.com"]) a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: 0 0 176px;
+  width: 176px;
+  height: 40px;
+  padding: 0;
+  font-size: 14px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+p.disclaimer.fb-links:has(a[href*="youtube.com"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0 !important;
+}
+
+p.disclaimer.fb-links:has(a[href*="youtube.com"])::before {
+  content: "Follow us:";
+  flex-basis: 100%;
+  color: #a9bdb0;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  .follow a,
+  p.disclaimer.fb-links:has(a[href*="youtube.com"]) a {
+    flex-basis: calc(50% - 4px);
+    width: calc(50% - 4px);
+  }
+}
