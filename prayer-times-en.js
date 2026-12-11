@@ -91,6 +91,8 @@ window.RK_PT_EN = {
     note: 'Approximate times · Method: ',
     noteIsha: ' (Isha 90 minutes after Maghrib, 120 in Ramadan)',
     notePrivacy: '. Calculated on your device; your location is never sent anywhere.',
-    names: { fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' }
+    names: { fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },
+    imsak: 'Imsak',
+    iftarTag: ' (Iftar)'
   }
 };

@@ -71,6 +71,23 @@ if (canvas) {
     return AR_DAYS[c.dow] + '، ' + arDigits(c.day) + ' ' + AR_MONTHS[c.month] + ' ' + arDigits(c.year);
   }
 
+  // إفطار اليوم وإمساكه: من نفس اللوحة (نفس المكان ونفس الطريقة)، والإمساك من imsak.js المشترك
+  function cardTimes() {
+    const P = window.PrayerTimes;
+    const cur = P && P.current ? P.current() : null;
+    if (!cur || !cur.times || !cur.place) return null;
+    return {
+      tz: cur.place.tz,
+      iftar: cur.times.maghrib,
+      imsak: window.RK_IMSAK ? window.RK_IMSAK.at(cur.times.fajr) : null,
+    };
+  }
+  function clockText(d, tz) {
+    if (!d) return '';
+    const s = new Intl.DateTimeFormat(EN ? 'en-GB' : 'ar-EG', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(d);
+    return EN ? s.toUpperCase() : s;
+  }
+
   function renderCard() {
     const ctx = canvas.getContext('2d');
     const W = canvas.width, H = canvas.height;
@@ -147,6 +164,23 @@ if (canvas) {
     ctx.fillStyle = cream;
     ctx.font = `700 ${W * 0.064}px Cairo, sans-serif`;
     ctx.fillText(EN ? (n === 1 ? 'day until Ramadan' : 'days until Ramadan') : (n === 1 ? 'يوم واحد على رمضان' : 'يوم على رمضان'), W / 2, H * 0.565);
+
+    // إفطار اليوم وإمساكه، بين العدّاد والفوتر
+    const tm = cardTimes();
+    if (tm && tm.iftar) {
+      // الإمساك ما يظهرش على البطاقة غير لما القيمة المشتركة تتحدد
+      const withImsak = Boolean(tm.imsak);
+      ctx.fillStyle = gold;
+      ctx.font = `700 ${W * 0.042}px Cairo, sans-serif`;
+      ctx.fillText((EN ? 'Iftar ' : 'الإفطار ') + clockText(tm.iftar, tm.tz), W / 2, H * (withImsak ? 0.735 : 0.757));
+      if (withImsak) {
+        ctx.fillStyle = cream;
+        ctx.font = `500 ${W * 0.034}px Tajawal, Cairo, sans-serif`;
+        ctx.globalAlpha = 0.92;
+        ctx.fillText((EN ? 'Imsak ' : 'الإمساك ') + clockText(tm.imsak, tm.tz), W / 2, H * 0.792);
+        ctx.globalAlpha = 1;
+      }
+    }
 
     // footer: branding + url
     ctx.fillStyle = 'rgba(253, 243, 215, 0.85)';

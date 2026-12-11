@@ -41,7 +41,9 @@
     note: 'مواقيت تقريبية · طريقة الحساب: ',
     noteIsha: ' (العشاء بعد المغرب بـ ٩٠ دقيقة و١٢٠ في رمضان)',
     notePrivacy: '. الحساب يتم على جهازك ولا يُرسل موقعك لأي جهة.',
-    names: { fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' }
+    names: { fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' },
+    imsak: 'الإمساك',
+    iftarTag: ' (الإفطار)'
   };
   function cname(co) { var e = ENP && ENP.countries[co.c]; return (LANG === 'en' && e) ? e.name : co.n; }
   function cityname(co, i) { var e = ENP && ENP.countries[co.c]; return (LANG === 'en' && e && e.cities[i]) ? e.cities[i] : co.cities[i][0]; }
@@ -400,7 +402,9 @@
     return { state: function () { return S; }, resolved: function () { return resolve(S); } };
   }
 
-  window.PrayerTimes = { METHODS: METHODS, COUNTRIES: COUNTRIES, CITIES: CITIES, compute: compute, times: times, parts: parts, mount: mount, enhance: enhance, nearest: nearest, guess: guess };
+  // آخر مكان/طريقة حساب رُسمت في اللوحة، مع نفس المواقيت المرسومة، لصفحة بطاقة اليوم
+  var lastR = null, lastT = null;
+  window.PrayerTimes = { METHODS: METHODS, COUNTRIES: COUNTRIES, CITIES: CITIES, compute: compute, times: times, parts: parts, mount: mount, enhance: enhance, nearest: nearest, guess: guess, current: function () { return lastR ? { place: lastR, times: lastT } : null; } };
 
   /* ---------- UI (only runs on the home page section) ---------- */
   var root = typeof document !== 'undefined' && document.getElementById('prayer-times');
@@ -424,13 +428,17 @@
   function render() {
     if (!R) return;
     var now = new Date(), t = times(now, R.tz, R.lat, R.lng, R.method, false);
+    lastT = t;
     var next = null;
     NAMES.forEach(function (n) { if (!next && n[0] !== 'sunrise' && t[n[0]] && t[n[0]] > now) next = n[0]; });
     var tomorrow = null;
     if (!next) { tomorrow = times(new Date(now.getTime() + 864e5), R.tz, R.lat, R.lng, R.method, false); next = 'fajr'; }
-    var rows = NAMES.map(function (n) {
+    // الإمساك: القيمة المشتركة من imsak.js؛ الصف ما يظهرش خالص لحد ما القيمة تتحدد
+    var imsak = window.RK_IMSAK ? window.RK_IMSAK.at((tomorrow || t).fajr) : null;
+    var rows = imsak ? '<li><span>' + T.imsak + '</span><b>' + fmt(imsak, R.tz) + '</b></li>' : '';
+    rows += NAMES.map(function (n) {
       var tt = (n[0] === next && tomorrow) ? tomorrow[n[0]] : t[n[0]];
-      return '<li' + (n[0] === next ? ' class="next"' : '') + '><span>' + n[1] + '</span><b>' + fmt(tt, R.tz) + '</b></li>';
+      return '<li' + (n[0] === next ? ' class="next"' : '') + '><span>' + n[1] + (n[0] === 'maghrib' ? T.iftarTag : '') + '</span><b>' + fmt(tt, R.tz) + '</b></li>';
     }).join('');
     $('pt-list').innerHTML = rows;
     var nt = (tomorrow ? tomorrow : t)[next], diff = nt ? Math.max(0, Math.round((nt - now) / 60000)) : 0;
@@ -443,7 +451,7 @@
   }
   function init() {
     ['pt-country', 'pt-city', 'pt-method'].forEach(function (id) { enhance($(id)); });
-    mount({ country: $('pt-country'), city: $('pt-city'), gps: $('pt-gps'), method: $('pt-method') }, function (r) { R = r; render(); });
+    mount({ country: $('pt-country'), city: $('pt-city'), gps: $('pt-gps'), method: $('pt-method') }, function (r) { R = r; lastR = r; render(); });
     timer = setInterval(render, 30000);
   }
   init();
