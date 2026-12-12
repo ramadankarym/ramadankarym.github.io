@@ -539,14 +539,27 @@ async function main() {
       console.log(`${immediate ? 'NOW ' : 'OK  '} ${label} -> ${result.id} (${result.kind})${immediate ? ', published immediately' : ` for ${post.scheduled_for_utc}`}`);
 
       if (result.kind === 'reel') {
-        const chkRes = await fetch(`https://graph.facebook.com/${VERSION}/${result.id}?fields=status&access_token=${encodeURIComponent(TOKEN)}`);
-        const chk = await chkRes.json().catch(() => ({}));
-        if (chk.error) {
-          console.log(`     read-back failed: ${chk.error.message}`);
-        } else {
+        // Meta does not register the schedule in the same breath as the finish
+        // call: the first read-back often says publish_status=undefined. Keep
+        // reading until it reports a real phase, so a schedule that never
+        // registered fails here instead of silently missing its slot.
+        let confirmed = null;
+        for (let i = 0; i < 8; i += 1) {
+          const chkRes = await fetch(`https://graph.facebook.com/${VERSION}/${result.id}?fields=status,permalink_url&access_token=${encodeURIComponent(TOKEN)}`);
+          const chk = await chkRes.json().catch(() => ({}));
+          if (chk.error) {
+            console.log(`     read-back failed: ${chk.error.message}`);
+            break;
+          }
           const st = chk.status || {};
           const pub = st.publishing_phase || {};
-          console.log(`     read-back: video_status=${st.video_status} publish_status=${pub.publish_status} publish_time=${fmtTime(pub.publish_time)}`);
+          console.log(`     read-back ${i + 1}: video_status=${st.video_status} publish_status=${pub.publish_status} publish_time=${fmtTime(pub.publish_time)}${chk.permalink_url ? ` permalink=${chk.permalink_url}` : ''}`);
+          if (pub.publish_status) { confirmed = pub; break; }
+          await new Promise((r) => setTimeout(r, 15000));
+        }
+        if (!confirmed) throw new Error(`Meta never confirmed the reel schedule for ${result.id}; check it on the Page before its slot`);
+        if (confirmed.publish_status !== 'scheduled' && confirmed.publish_status !== 'published') {
+          throw new Error(`reel ${result.id} reports publish_status=${confirmed.publish_status}, not scheduled`);
         }
       } else {
         const chkRes = await fetch(`https://graph.facebook.com/${VERSION}/${result.id}?fields=id,scheduled_publish_time,created_time&access_token=${encodeURIComponent(TOKEN)}`);
