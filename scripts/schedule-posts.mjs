@@ -561,7 +561,10 @@ async function main() {
       const ahead = epoch - now;
       // Inside the 11-minute window (or already past): publish immediately if
       // the entry is marked, otherwise skip it with a reason. Never silent.
-      const late = ahead < MIN_AHEAD_S;
+      // A story publishes the moment it is created, so a story inside its
+      // 30-minute window after the slot is not "late" in the publish_now sense:
+      // the story branch below owns that decision.
+      const late = ahead < MIN_AHEAD_S && !(isStory(post) && ahead > -STORY_WINDOW_S);
       const publishNow = late && (PUBLISH_NOW || post.publish_now === true);
       const immediate = publishNow || isStory(post);
       if (late && !publishNow) {
