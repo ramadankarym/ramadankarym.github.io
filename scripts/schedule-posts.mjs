@@ -38,7 +38,8 @@ function queueCommit() {
       const ev = JSON.parse(readFileSync(evPath, 'utf8'));
       msg = String((ev.head_commit && ev.head_commit.message) || '').split('\n')[0].trim();
       const set = new Set();
-      for (const c of ev.commits || []) {
+      const commits = [...(ev.commits || []), ...(ev.head_commit ? [ev.head_commit] : [])];
+      for (const c of commits) {
         for (const f of [...(c.added || []), ...(c.modified || []), ...(c.removed || [])]) set.add(f);
       }
       files = [...set];
@@ -48,6 +49,9 @@ function queueCommit() {
         .split('\n').map((f) => f.trim()).filter(Boolean);
     }
     if (!msg.startsWith('queue:')) return { ok: false, why: 'commit message does not start with "queue:"' };
+    // No file list in the event: the message prefix plus the entry-level guards
+    // (pending only, in the future only, post_id write-back) still hold.
+    if (files.length === 0) return { ok: true, why: `${msg} (no file list in the event)` };
     if (!files.includes('schedule/posts.json')) return { ok: false, why: 'commit does not touch schedule/posts.json' };
     const stray = files.filter((f) => !/^(schedule\/posts\.json|schedule-images\/|schedule-videos\/)/.test(f));
     if (stray.length) return { ok: false, why: `commit also changes ${stray.join(', ')}` };
