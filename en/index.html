@@ -39,7 +39,7 @@
     <script src="../countdown-core.js?v=24"></script>
     <script src="../app.js?v=28" defer></script>
     <script>
-    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('../'+(k==='daily'?'daily-card.js?v=23':'tool.js?v=27'));}
+    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('../'+(k==='daily'?'daily-card.js?v=23':'tool.js?v=26'));}
     function all(){load('daily');load('tool')}
     var ia=0,pend=[];function touch(){if(ia)return;ia=1;['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){removeEventListener(t,touch)});pend.forEach(load)}
     ['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){addEventListener(t,touch,{passive:true})});
@@ -233,7 +233,7 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
   <script src="../rajab-celebration.js?v=1" defer></script>
   <link rel="stylesheet" href="../desktop-pages.css?v=1" />
   <link rel="stylesheet" href="../date-highlight.css?v=1" />
-  <link rel="stylesheet" href="../ibtihal.css?v=3" />
+  <link rel="stylesheet" href="../ibtihal.css?v=4" />
 <link rel="stylesheet" href="/social-buttons.css">
 </head>
   <body>
@@ -364,17 +364,18 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
                 </span>
                 <span id="quran-radio-label">Quran Radio · Cairo</span>
               </button>
+              <a class="qr-source" href="https://misrquran.gov.eg/" target="_blank" rel="noopener noreferrer" aria-label="Official source: Quran Radio of Egypt (misrquran.gov.eg)">
+                <span>Official source</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
             </div>
             <div class="ibt-cell">
               <button class="ambience-button ibt-button" id="ibt-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ibt-sheet" aria-label="Open ibtihalat from the Quran Radio archive">
                 <span class="ibt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 17.4V6.6l9-1.7v10.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.7" cy="17.6" r="2.3" stroke="currentColor" stroke-width="1.7"/><circle cx="15.7" cy="15.9" r="2.3" stroke="currentColor" stroke-width="1.7"/></svg></span>
-                <span>Radio ibtihalat</span>
+                <span>Ibtihalat</span>
               </button>
+              <p class="ibt-note">Audio uses about 1 MB per minute of your data, and nothing loads before you tap.</p>
             </div>
-            <p class="ambience-caption"><a class="qr-source" href="https://misrquran.gov.eg/" target="_blank" rel="noopener noreferrer" aria-label="Official source: Quran Radio of Egypt (misrquran.gov.eg)">
-                <span>Official source</span>
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a><span class="cap-dot" aria-hidden="true">·</span><span class="ibt-note">Audio uses about 1 MB per minute of your data, and nothing loads before you tap.</span></p>
           </div>
           <p class="today-date" id="today-date"></p>
         </section>
@@ -649,6 +650,6 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
     <ul class="ibt-list" id="ibt-list" aria-label="Selected ibtihalat"></ul>
     <p class="ibt-credit">Source: Egyptian Quran Radio (<a href="https://misrquran.gov.eg/" target="_blank" rel="noopener noreferrer">misrquran.gov.eg</a>). The audio streams from their servers; all rights belong to its owners, and this site is not affiliated with the radio.</p>
   </section>
-  <script src="../ibtihal.js?v=3" defer></script>
+  <script src="../ibtihal.js?v=4" defer></script>
 </body>
 </html>
