@@ -316,6 +316,68 @@ async function createStory(pageId, post, imageUrl) {
   return { id: story.post_id || story.id || photoId, kind: 'story' };
 }
 
+
+// Cairo calendar date (YYYY-MM-DD) of an instant, used to find the entries that
+// are due today.
+function cairoDate(epoch, tz) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(epoch * 1000));
+}
+
+// Re-reads every entry due today and reports whether it is really going out.
+// A reel must be publish_status scheduled or published with video_status ready;
+// a pending entry that should already be queued is reported too. This never
+// publishes anything and never stops the run: it sets the exit code so the run
+// goes red and someone looks before the slot, not after it.
+async function checkToday(all, pageId, tz, now) {
+  const today = cairoDate(now, tz);
+  let bad = 0;
+  for (const post of all) {
+    if (!post || !post.when) continue;
+    let epoch;
+    try { epoch = localToEpochSeconds(post.when, tz); } catch { continue; }
+    if (cairoDate(epoch, tz) !== today) continue;
+    const label = post.id || '(no id)';
+    const kind = isStory(post) ? 'story' : isReel(post) ? 'reel' : 'post';
+    const ahead = epoch - now;
+    if (!post.post_id) {
+      if ((post.status || 'pending') === 'pending' && ahead > MIN_AHEAD_S) {
+        console.log(`CHECK ${label} (${kind}, ${post.when}): still pending and not scheduled — queue it now`);
+        bad += 1;
+      } else if ((post.status || 'pending') === 'pending') {
+        console.log(`CHECK ${label} (${kind}, ${post.when}): pending and its slot is ${Math.round(ahead / 60)} min away — too late to schedule, publish_now needed`);
+        bad += 1;
+      }
+      continue;
+    }
+    try {
+      const res = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=status,permalink_url&access_token=${encodeURIComponent(TOKEN)}`);
+      const b = await res.json().catch(() => ({}));
+      if (b.error) { console.log(`CHECK ${label} (${kind}, ${post.when}): Meta read failed: ${b.error.message}`); bad += 1; continue; }
+      const st = b.status || {};
+      const pub = st.publishing_phase || {};
+      const ok = pub.publish_status === 'scheduled' || pub.publish_status === 'published';
+      if (kind === 'reel' && !ok) {
+        console.log(`CHECK ${label} (${kind}, ${post.when}): publish_status=${pub.publish_status} video_status=${st.video_status} — NOT going out as planned`);
+        bad += 1;
+      } else if (kind === 'reel' && st.video_status && st.video_status !== 'ready' && pub.publish_status === 'scheduled') {
+        console.log(`CHECK ${label} (${kind}, ${post.when}): scheduled but video_status=${st.video_status} — not processed yet`);
+        bad += 1;
+      } else {
+        console.log(`CHECK ${label} (${kind}, ${post.when}): ${pub.publish_status || st.video_status || 'ok'}${b.permalink_url ? ` ${b.permalink_url}` : ''}`);
+      }
+    } catch (e) {
+      console.log(`CHECK ${label}: ${e.message}`);
+      bad += 1;
+    }
+  }
+  if (bad) {
+    fail(`${bad} item(s) due today are not in a publishable state`);
+  } else {
+    console.log('CHECK: every item due today is in a publishable state.');
+  }
+  return bad;
+}
+
 async function main() {
   const data = readSchedule();
   const pageId = String(data.page_id || '').trim();
@@ -356,6 +418,10 @@ async function main() {
   } catch (e) {
     fail(e.message);
     return;
+  }
+
+  if (!DRY) {
+    await checkToday(all, pageId, tz, now);
   }
 
   if (CANCEL) {
