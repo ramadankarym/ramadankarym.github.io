@@ -503,7 +503,13 @@ async function main() {
       let result;
       if (isStory(post)) {
         if (Math.abs(ahead) > STORY_WINDOW_S) {
-          throw new Error(`a story publishes only in its own slot (${Math.round(ahead / 60)} min away; allowed 30 min either side). Stories cannot be scheduled ahead.`);
+          if (ahead > 0) {
+            // Not its slot yet: leave it pending for the run that lands in the
+            // slot (the 19:00 cron). Not an error, and nothing is published.
+            console.log(`WAIT ${label}: story publishes only in its own slot, ${Math.round(ahead / 60)} min away`);
+            continue;
+          }
+          throw new Error(`the story slot passed ${Math.round(-ahead / 60)} min ago (allowed 30 min late); post it by hand`);
         }
         const storyImage = absoluteImageUrl(post, data);
         if (!storyImage) throw new Error('story entry needs "image" (repo path or https URL)');
