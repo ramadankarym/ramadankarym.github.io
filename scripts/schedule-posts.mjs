@@ -340,6 +340,12 @@ async function checkToday(all, pageId, tz, now) {
     const kind = isStory(post) ? 'story' : isReel(post) ? 'reel' : 'post';
     const ahead = epoch - now;
     if (!post.post_id) {
+      if (kind === 'story' && ahead > 0) {
+        // A story is never scheduled ahead: it is published by the run that
+        // lands in its slot. Waiting with no post_id is its normal state.
+        console.log(`CHECK ${label} (story, ${post.when}): waits for its slot (${Math.round(ahead / 60)} min away)`);
+        continue;
+      }
       if ((post.status || 'pending') === 'pending' && ahead > MIN_AHEAD_S) {
         console.log(`CHECK ${label} (${kind}, ${post.when}): still pending and not scheduled — queue it now`);
         bad += 1;
