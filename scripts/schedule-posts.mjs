@@ -10,6 +10,9 @@
 //   ONLY_ID     Optional: schedule only the entry with this id.
 //   CANCEL_POST_ID  Optional: delete that post id on the Page and stop.
 //   GRAPH_VERSION  Optional, default v27.0.
+//   PUBLISH_NOW     Optional "true": publish every pending entry immediately,
+//                   whatever its "when" says. Otherwise only entries marked
+//                   "publish_now": true in the file are published immediately.
 
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -21,6 +24,7 @@ const DRY = String(process.env.DRY_RUN ?? 'true').toLowerCase() !== 'false';
 const ONLY = (process.env.ONLY_ID || '').trim();
 const CANCEL = (process.env.CANCEL_POST_ID || '').trim();
 const VERSION = (process.env.GRAPH_VERSION || 'v27.0').trim();
+const PUBLISH_NOW = String(process.env.PUBLISH_NOW ?? 'false').toLowerCase() === 'true';
 
 const MIN_AHEAD_S = 11 * 60;          // Meta requires > 10 minutes
 const MAX_AHEAD_S = 29 * 24 * 3600;   // Meta allows up to 30 days (29 for reels)
@@ -161,14 +165,19 @@ async function checkToken(pageId) {
   return body;
 }
 
-async function createScheduledPost(pageId, post, imageUrl, epoch) {
+async function createScheduledPost(pageId, post, imageUrl, epoch, publishNow) {
   const text = post.text || '';
-  const common = {
-    access_token: TOKEN,
-    published: 'false',
-    scheduled_publish_time: String(epoch),
-    unpublished_content_type: 'SCHEDULED',
-  };
+  // publishNow: post it now (no scheduled_publish_time). Meta rejects a
+  // scheduled_publish_time that is less than ~10 minutes ahead, so a late
+  // entry can only go out immediately or not at all.
+  const common = publishNow
+    ? { access_token: TOKEN, published: 'true' }
+    : {
+        access_token: TOKEN,
+        published: 'false',
+        scheduled_publish_time: String(epoch),
+        unpublished_content_type: 'SCHEDULED',
+      };
 
   if (!imageUrl) {
     const body = await graphPost(`${pageId}/feed`, { ...common, message: text });
@@ -190,7 +199,7 @@ async function createScheduledPost(pageId, post, imageUrl, epoch) {
   }
 }
 
-async function createScheduledReel(pageId, post, epoch) {
+async function createScheduledReel(pageId, post, epoch, publishNow) {
   const start = await graphPost(`${pageId}/video_reels`, { upload_phase: 'start', access_token: TOKEN });
   const videoId = start.video_id;
   if (!videoId) throw new Error('reels start phase returned no video_id');
@@ -230,10 +239,10 @@ async function createScheduledReel(pageId, post, epoch) {
     access_token: TOKEN,
     upload_phase: 'finish',
     video_id: videoId,
-    video_state: 'SCHEDULED',
-    scheduled_publish_time: String(epoch),
+    video_state: publishNow ? 'PUBLISHED' : 'SCHEDULED',
     description: post.description || post.text || '',
   };
+  if (!publishNow) finish.scheduled_publish_time = String(epoch);
   if (post.title) finish.title = post.title;
   await graphPost(`${pageId}/video_reels`, finish);
   return { id: videoId, kind: 'reel' };
@@ -329,7 +338,8 @@ async function main() {
         const imageUrl = reel ? null : absoluteImageUrl(post, data);
         const videoUrl = reel ? absoluteVideoUrl(post, data) : null;
         line += ` | unix=${epoch} | UTC=${new Date(epoch * 1000).toISOString()}`;
-        line += ` | ${ahead >= MIN_AHEAD_S && ahead <= MAX_AHEAD_S ? 'window OK' : 'OUT OF WINDOW'}`;
+        const lateMarked = ahead < MIN_AHEAD_S && (PUBLISH_NOW || post.publish_now === true);
+        line += ` | ${ahead >= MIN_AHEAD_S && ahead <= MAX_AHEAD_S ? 'window OK' : lateMarked ? 'LATE -> publish now' : 'OUT OF WINDOW (skipped)'}`;
         if (reel) {
           line += ` | reel ${videoUrl || '(no video)'}`;
           const local = localVideoPath(post);
@@ -405,8 +415,15 @@ async function main() {
       if (!post.id) throw new Error('entry has no id');
       const epoch = localToEpochSeconds(post.when, tz);
       const ahead = epoch - now;
-      if (ahead < MIN_AHEAD_S) throw new Error(`scheduled time is less than 11 minutes away (${ahead}s)`);
-      if (ahead > MAX_AHEAD_S) throw new Error('scheduled time is more than 29 days away');
+      // Inside the 11-minute window (or already past): publish immediately if
+      // the entry is marked, otherwise skip it with a reason. Never silent.
+      const late = ahead < MIN_AHEAD_S;
+      const publishNow = late && (PUBLISH_NOW || post.publish_now === true);
+      if (late && !publishNow) {
+        const why = ahead < 0 ? `${-ahead}s in the past` : `less than 11 minutes away (${ahead}s)`;
+        throw new Error(`scheduled time is ${why}; set "publish_now": true on the entry (or run with PUBLISH_NOW=true) to publish it immediately`);
+      }
+      if (!late && ahead > MAX_AHEAD_S) throw new Error('scheduled time is more than 29 days away');
       const bodyText = post.text || post.description || '';
       if (!String(bodyText).trim()) throw new Error('entry has no text/description');
 
@@ -416,20 +433,24 @@ async function main() {
         const near = reelsWithin24h(all, epoch, tz);
         if (near > MAX_REELS_24H) throw new Error(`reel rate limit: ${near} entries within 24h (Meta allows ${MAX_REELS_24H})`);
         if (post.cover) console.log('     note: cover ignored, the Reels publishing API has no cover parameter');
-        result = await createScheduledReel(pageId, post, epoch);
+        result = await createScheduledReel(pageId, post, epoch, publishNow);
       } else {
         const imageUrl = absoluteImageUrl(post, data);
-        result = await createScheduledPost(pageId, post, imageUrl, epoch);
+        result = await createScheduledPost(pageId, post, imageUrl, epoch, publishNow);
       }
 
-      post.status = 'scheduled';
+      post.status = publishNow ? 'published' : 'scheduled';
       post.post_id = result.id;
       post.kind = result.kind;
       post.scheduled_for_utc = new Date(epoch * 1000).toISOString();
       post.scheduled_at = new Date().toISOString();
+      if (publishNow) {
+        post.publish_now = true;
+        post.published_at = new Date().toISOString();
+      }
       post.error = null;
       writeSchedule(data);
-      console.log(`OK   ${label} -> ${result.id} (${result.kind}) for ${post.scheduled_for_utc}`);
+      console.log(`${publishNow ? 'NOW ' : 'OK  '} ${label} -> ${result.id} (${result.kind})${publishNow ? ', published immediately' : ` for ${post.scheduled_for_utc}`}`);
 
       if (result.kind === 'reel') {
         const chkRes = await fetch(`https://graph.facebook.com/${VERSION}/${result.id}?fields=status&access_token=${encodeURIComponent(TOKEN)}`);
