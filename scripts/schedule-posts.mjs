@@ -114,6 +114,10 @@ function fmtTime(v) {
   return Number.isNaN(d.getTime()) ? raw : d.toISOString();
 }
 
+function isStory(post) {
+  return String(post.kind || '').toLowerCase() === 'story';
+}
+
 function isReel(post) {
   const kind = String(post.kind || '').toLowerCase();
   return kind === 'reel' || !!post.video || !!post.video_url;
@@ -271,6 +275,27 @@ async function createScheduledReel(pageId, post, epoch, publishNow) {
   return { id: videoId, kind: 'reel' };
 }
 
+// Page Stories cannot be scheduled: the Stories API publishes the story the
+// moment it is created, and it has no scheduled_publish_time. So a story entry
+// is published only by a run that happens in its own slot (the 19:00 cron run),
+// and only within STORY_WINDOW_S of it.
+const STORY_WINDOW_S = 30 * 60;
+
+async function createStory(pageId, post, imageUrl) {
+  const upload = await graphPost(`${pageId}/photos`, {
+    access_token: TOKEN,
+    published: 'false',
+    url: imageUrl,
+  });
+  const photoId = upload.id;
+  if (!photoId) throw new Error('story photo upload returned no id');
+  const story = await graphPost(`${pageId}/photo_stories`, {
+    access_token: TOKEN,
+    photo_id: photoId,
+  });
+  return { id: story.post_id || story.id || photoId, kind: 'story' };
+}
+
 async function main() {
   const data = readSchedule();
   const pageId = String(data.page_id || '').trim();
@@ -359,12 +384,15 @@ async function main() {
         const epoch = localToEpochSeconds(when, tz);
         const ahead = epoch - now;
         const reel = isReel(post);
+        const story = isStory(post);
         const imageUrl = reel ? null : absoluteImageUrl(post, data);
         const videoUrl = reel ? absoluteVideoUrl(post, data) : null;
         line += ` | unix=${epoch} | UTC=${new Date(epoch * 1000).toISOString()}`;
         const lateMarked = ahead < MIN_AHEAD_S && (PUBLISH_NOW || post.publish_now === true);
         line += ` | ${ahead >= MIN_AHEAD_S && ahead <= MAX_AHEAD_S ? 'window OK' : lateMarked ? 'LATE -> publish now' : 'OUT OF WINDOW (skipped)'}`;
-        if (reel) {
+        if (story) {
+          line += ` | story ${absoluteImageUrl(post, data) || '(no image)'} | ${Math.abs(ahead) <= STORY_WINDOW_S ? 'in slot' : 'not in its slot (stories cannot be scheduled)'}`;
+        } else if (reel) {
           line += ` | reel ${videoUrl || '(no video)'}`;
           const local = localVideoPath(post);
           if (local) {
@@ -443,6 +471,7 @@ async function main() {
       // the entry is marked, otherwise skip it with a reason. Never silent.
       const late = ahead < MIN_AHEAD_S;
       const publishNow = late && (PUBLISH_NOW || post.publish_now === true);
+      const immediate = publishNow || isStory(post);
       if (late && !publishNow) {
         const why = ahead < 0 ? `${-ahead}s in the past` : `less than 11 minutes away (${ahead}s)`;
         throw new Error(`scheduled time is ${why}; set "publish_now": true on the entry (or run with PUBLISH_NOW=true) to publish it immediately`);
@@ -452,7 +481,14 @@ async function main() {
       if (!String(bodyText).trim()) throw new Error('entry has no text/description');
 
       let result;
-      if (isReel(post)) {
+      if (isStory(post)) {
+        if (Math.abs(ahead) > STORY_WINDOW_S) {
+          throw new Error(`a story publishes only in its own slot (${Math.round(ahead / 60)} min away; allowed 30 min either side). Stories cannot be scheduled ahead.`);
+        }
+        const storyImage = absoluteImageUrl(post, data);
+        if (!storyImage) throw new Error('story entry needs "image" (repo path or https URL)');
+        result = await createStory(pageId, post, storyImage);
+      } else if (isReel(post)) {
         if (!post.video && !post.video_url) throw new Error('reel entry needs "video" (repo path) or "video_url"');
         const near = reelsWithin24h(all, epoch, tz);
         if (near > MAX_REELS_24H) throw new Error(`reel rate limit: ${near} entries within 24h (Meta allows ${MAX_REELS_24H})`);
@@ -463,18 +499,18 @@ async function main() {
         result = await createScheduledPost(pageId, post, imageUrl, epoch, publishNow);
       }
 
-      post.status = publishNow ? 'published' : 'scheduled';
+      post.status = immediate ? 'published' : 'scheduled';
       post.post_id = result.id;
       post.kind = result.kind;
       post.scheduled_for_utc = new Date(epoch * 1000).toISOString();
       post.scheduled_at = new Date().toISOString();
-      if (publishNow) {
-        post.publish_now = true;
+      if (immediate) {
+        if (publishNow) post.publish_now = true;
         post.published_at = new Date().toISOString();
       }
       post.error = null;
       writeSchedule(data);
-      console.log(`${publishNow ? 'NOW ' : 'OK  '} ${label} -> ${result.id} (${result.kind})${publishNow ? ', published immediately' : ` for ${post.scheduled_for_utc}`}`);
+      console.log(`${immediate ? 'NOW ' : 'OK  '} ${label} -> ${result.id} (${result.kind})${immediate ? ', published immediately' : ` for ${post.scheduled_for_utc}`}`);
 
       if (result.kind === 'reel') {
         const chkRes = await fetch(`https://graph.facebook.com/${VERSION}/${result.id}?fields=status&access_token=${encodeURIComponent(TOKEN)}`);
