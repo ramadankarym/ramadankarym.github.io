@@ -20,6 +20,9 @@ on:
         type: string
         required: false
   schedule:
+    # 13:15 UTC = 15:15 Cairo: the daily readiness check. Every live run re-reads
+    # everything due today and goes red if one is not in a publishable state.
+    - cron: "15 13 * * *"
     # 17:00 UTC = 19:00 Cairo. Page stories cannot be scheduled through the API,
     # so the 19:00 story is published by this run, in its own slot.
     - cron: "0 17 * * *"
