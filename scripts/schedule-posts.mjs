@@ -441,13 +441,13 @@ async function main() {
         }
         if (post.post_id) {
           if (reel) {
-            const r = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=status&access_token=${encodeURIComponent(TOKEN)}`);
+            const r = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=status,permalink_url,created_time&access_token=${encodeURIComponent(TOKEN)}`);
             const b = await r.json().catch(() => ({}));
             if (b.error) line += ` | meta check failed: ${b.error.message}`;
             else {
               const st = b.status || {};
               const pub = st.publishing_phase || {};
-              line += ` | meta: video_status=${st.video_status} publish_status=${pub.publish_status} publish_time=${fmtTime(pub.publish_time)}`;
+              line += ` | meta: video_status=${st.video_status} publish_status=${pub.publish_status} publish_time=${fmtTime(pub.publish_time)} created=${b.created_time || '(none)'} permalink=${b.permalink_url || '(none)'}`;
             }
           }
         }
