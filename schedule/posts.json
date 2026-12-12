@@ -2,7 +2,7 @@
  "page_id": "1466390256827471",
  "timezone": "Africa/Cairo",
  "site_base_url": "https://ramadankarym.github.io",
- "notes": "status: pending = will be scheduled. example/draft = ignored. post_id filled by the workflow. A commit whose message starts with 'queue:' and that changes only this file plus schedule-images/ or schedule-videos/ runs the workflow live; every other push stays a dry run. Push-trigger test. Retest. Retest 2.",
+ "notes": "status: pending = will be scheduled. example/draft = ignored. post_id filled by the workflow. A commit whose message starts with 'queue:' and that changes only this file plus schedule-images/ or schedule-videos/ runs the workflow live; every other push stays a dry run. Push-trigger test. Retest. Retest 2. Status check.",
  "posts": [
   {
    "id": "example-winter",
