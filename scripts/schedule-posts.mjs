@@ -15,12 +15,35 @@
 //                   "publish_now": true in the file are published immediately.
 
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const FILE = 'schedule/posts.json';
 const TOKEN = (process.env.PAGE_TOKEN || '').trim();
-const DRY = String(process.env.DRY_RUN ?? 'true').toLowerCase() !== 'false';
+// The workflow forces every push run to dry. A queue commit — the daily commit
+// that adds the day's entry and nothing but its media — therefore carries its
+// own instruction in the commit message, and that is the one push allowed to go
+// live. Every other push stays dry; a manual dispatch still decides with its
+// dry_run input.
+function queueCommit() {
+  try {
+    const msg = execFileSync('git', ['log', '-1', '--format=%s'], { encoding: 'utf8' }).trim();
+    if (!msg.startsWith('queue:')) return { ok: false, why: 'commit message does not start with "queue:"' };
+    const files = execFileSync('git', ['show', '--name-only', '--format=', 'HEAD'], { encoding: 'utf8' })
+      .split('\n').map((f) => f.trim()).filter(Boolean);
+    if (!files.includes('schedule/posts.json')) return { ok: false, why: 'commit does not touch schedule/posts.json' };
+    const stray = files.filter((f) => !/^(schedule\/posts\.json|schedule-images\/|schedule-videos\/)/.test(f));
+    if (stray.length) return { ok: false, why: `commit also changes ${stray.join(', ')}` };
+    return { ok: true, why: msg };
+  } catch (e) {
+    return { ok: false, why: `git unavailable: ${e.message}` };
+  }
+}
+
+const ENV_DRY = String(process.env.DRY_RUN ?? 'true').toLowerCase() !== 'false';
+const QUEUE = ENV_DRY ? queueCommit() : { ok: false, why: '' };
+const DRY = ENV_DRY && !QUEUE.ok;
 const ONLY = (process.env.ONLY_ID || '').trim();
 const CANCEL = (process.env.CANCEL_POST_ID || '').trim();
 const VERSION = (process.env.GRAPH_VERSION || 'v27.0').trim();
@@ -264,7 +287,8 @@ async function main() {
     return (p.status || 'pending') === 'pending';
   });
 
-  console.log(`Page ${pageId} | ${all.length} entries | ${todo.length} to schedule | ${DRY ? 'DRY RUN (nothing will be posted)' : 'LIVE'}`);
+  console.log(`Page ${pageId} | ${all.length} entries | ${todo.length} to schedule | ${DRY ? 'DRY RUN (nothing will be posted)' : 'LIVE'}${QUEUE.ok ? ` (queue commit: ${QUEUE.why})` : ''}`);
+  if (ENV_DRY && !QUEUE.ok && QUEUE.why) console.log(`push run stays dry: ${QUEUE.why}`);
 
   if (!TOKEN) {
     fail('PAGE_TOKEN is empty. Add the repo secret PAGE_TOKEN (Settings > Secrets and variables > Actions).');
