@@ -19,10 +19,15 @@ on:
         description: "Optional: delete this post id from the Page and stop (ignores dry_run)"
         type: string
         required: false
+  schedule:
+    # 17:00 UTC = 19:00 Cairo. Page stories cannot be scheduled through the API,
+    # so the 19:00 story is published by this run, in its own slot.
+    - cron: "0 17 * * *"
   push:
     paths:
       - .github/workflows/schedule-facebook-posts.yml
       - scripts/schedule-posts.mjs
+      - schedule/posts.json
 
 permissions:
   contents: write
@@ -48,8 +53,9 @@ jobs:
       - name: Schedule posts
         env:
           PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
-          # Push runs are always dry. Only a manual run can post.
-          DRY_RUN: ${{ github.event_name == 'push' && 'true' || inputs.dry_run }}
+          # Push runs are always dry unless the commit says "queue:" (the script
+          # decides); a schedule run publishes the story in its slot.
+          DRY_RUN: ${{ (github.event_name == 'push' && 'true') || (github.event_name == 'schedule' && 'false') || inputs.dry_run }}
           ONLY_ID: ${{ inputs.only }}
           CANCEL_POST_ID: ${{ inputs.cancel_post_id }}
         run: node scripts/schedule-posts.mjs
@@ -64,5 +70,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add schedule/posts.json
-          git commit -m "schedule: record post ids (run ${{ github.run_id }})"
+          git commit -m "schedule: record post ids (run ${{ github.run_id }}) [skip ci]"
           git push origin "HEAD:${{ github.ref_name }}"
