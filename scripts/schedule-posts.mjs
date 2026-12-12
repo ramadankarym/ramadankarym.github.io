@@ -28,10 +28,26 @@ const TOKEN = (process.env.PAGE_TOKEN || '').trim();
 // dry_run input.
 function queueCommit() {
   try {
-    const msg = execFileSync('git', ['log', '-1', '--format=%s'], { encoding: 'utf8' }).trim();
+    let msg = '';
+    let files = [];
+    const evPath = process.env.GITHUB_EVENT_PATH;
+    if (evPath && existsSync(evPath)) {
+      // The push event carries the exact file list. Do not use `git show` here:
+      // the Actions checkout is shallow, so HEAD has no parent and every file in
+      // the repo would look "changed".
+      const ev = JSON.parse(readFileSync(evPath, 'utf8'));
+      msg = String((ev.head_commit && ev.head_commit.message) || '').split('\n')[0].trim();
+      const set = new Set();
+      for (const c of ev.commits || []) {
+        for (const f of [...(c.added || []), ...(c.modified || []), ...(c.removed || [])]) set.add(f);
+      }
+      files = [...set];
+    } else {
+      msg = execFileSync('git', ['log', '-1', '--format=%s'], { encoding: 'utf8' }).trim();
+      files = execFileSync('git', ['show', '--name-only', '--format=', 'HEAD'], { encoding: 'utf8' })
+        .split('\n').map((f) => f.trim()).filter(Boolean);
+    }
     if (!msg.startsWith('queue:')) return { ok: false, why: 'commit message does not start with "queue:"' };
-    const files = execFileSync('git', ['show', '--name-only', '--format=', 'HEAD'], { encoding: 'utf8' })
-      .split('\n').map((f) => f.trim()).filter(Boolean);
     if (!files.includes('schedule/posts.json')) return { ok: false, why: 'commit does not touch schedule/posts.json' };
     const stray = files.filter((f) => !/^(schedule\/posts\.json|schedule-images\/|schedule-videos\/)/.test(f));
     if (stray.length) return { ok: false, why: `commit also changes ${stray.join(', ')}` };
