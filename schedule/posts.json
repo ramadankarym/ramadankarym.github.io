@@ -1,87 +1,85 @@
 {
- "page_id": "1466390256827471",
- "timezone": "Africa/Cairo",
- "site_base_url": "https://ramadankarym.github.io",
- "notes": "status: pending = will be scheduled. example/draft = ignored. post_id filled by the workflow. A commit whose message starts with 'queue:' and that changes only this file plus schedule-images/ or schedule-videos/ runs the workflow live; every other push stays a dry run. Push-trigger test. Retest. Retest 2. Status check. Check test. Slot run. Story window fix.",
- "posts": [
-  {
-   "id": "example-winter",
-   "when": "2026-12-20T21:00",
-   "text": "نص البوست",
-   "image": "",
-   "status": "example",
-   "post_id": null
-  },
-  {
-   "id": "example-summer",
-   "when": "2026-07-01T21:00",
-   "text": "نص البوست",
-   "image": "2-logo-full-320.webp",
-   "status": "example",
-   "post_id": null
-  },
-  {
-   "id": "2026-12-11-0052-friday",
-   "when": "2026-12-11T01:05",
-   "text": "الليلة ليلة الجمعة 🌙\nقال الله تعالى: ﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾\nودار الإفتاء المصرية بتقول إن يوم الجمعة مختص بمزيد فضل في الصلاة على النبي، الفتوى ١٩٠٤٠.\nاللهم صلّ وسلم على نبينا محمد.\nوباقي على رمضان ٥٨ يوم.\n👇\n🔗 https://ramadankarym.github.io/\n▶️ يوتيوب: https://www.youtube.com/@ramadankareem_eg\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n#رمضان_كريم #رمضان_١٤٤٨ #عداد_رمضان #تهنئة_رمضان #فيديو_تهنئة #رمضان_مبارك #كم_باقي_على_رمضان #رمضان_٢٠٢٧",
-   "image": "schedule-images/page_friday_salat_58.png",
-   "status": "scheduled",
-   "post_id": "1199121792469976",
-   "kind": "photo",
-   "scheduled_for_utc": "2026-12-10T23:05:00.000Z",
-   "scheduled_at": "2026-12-10T22:47:01.903Z",
-   "error": null
-  },
-  {
-   "id": "2026-12-11-1600-page",
-   "when": "2026-12-11T16:00",
-   "text": "سؤال النهارده بأرقام 🌙\nقبل رمضان، فيه حاجة واحدة نفسك تظبطها في حياتك. اختار رقم:\n١ نومي\n٢ أكلي\n٣ وقتي\n٤ مصروفي\nاكتب الرقم في كومنت، وقولنا ليه.\nوباقي على رمضان ٥٨ يوم.\nتابع الصفحة عشان تلاقي سؤال كل يوم.\nخدمة الموقع: عدّاد رمضان بيقولك باقي كام يوم بالثانية، وتقدر تبعته لأي حد بتحبه.\n👇\n🔗 https://ramadankarym.github.io/\n▶️ يوتيوب: https://www.youtube.com/@ramadankareem_eg\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n#رمضان_كريم #رمضان_١٤٤٨ #عداد_رمضان #تهنئة_رمضان #فيديو_تهنئة #رمضان_مبارك #كم_باقي_على_رمضان #رمضان_٢٠٢٧",
-   "image": "schedule-images/d2_campaign_58.png",
-   "status": "scheduled",
-   "post_id": "1199121862469969",
-   "kind": "photo",
-   "scheduled_for_utc": "2026-12-11T14:00:00.000Z",
-   "scheduled_at": "2026-12-10T22:47:03.676Z",
-   "error": null
-  },
-  {
-   "id": "2026-12-12-1730-count-reel",
-   "when": "2026-12-12T17:30",
-   "kind": "reel",
-   "description": "باقي ٥٦ يوم على رمضان، ودي أيام الزرع: ابدأ حاجة صغيرة النهاردة. ابعت الفيديو لمين يزرع معاك؟\n👇\n🔗 https://ramadankarym.github.io/\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n🎵 Desert City — Kevin MacLeod · CC BY 4.0 · creativecommons.org/licenses/by/4.0\n#رمضان_كريم #عداد_رمضان #كم_باقي",
-   "video": "schedule-videos/reel_56_2026-12-12-e2f70e05.mp4",
-   "status": "scheduled",
-   "post_id": "2631519534007414",
-   "scheduled_for_utc": "2026-12-12T15:30:00.000Z",
-   "scheduled_at": "2026-12-12T14:43:50.146Z",
-   "error": null
-  },
-  {
-   "id": "2026-12-12-2045-page-reel",
-   "when": "2026-12-12T20:45",
-   "kind": "reel",
-   "description": "رجب كالزرع، وشعبان كالغيم، ورمضان كالمطر. ابعت الريل لمين يزرع معاك؟\n👇\n🔗 https://ramadankarym.github.io/\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n🎵 Desert City — Kevin MacLeod · CC BY 4.0 · creativecommons.org/licenses/by/4.0\n#رمضان_كريم #عداد_رمضان #كم_باقي",
-   "video": "schedule-videos/reel-rajab-shaban-ramadan-237b9192.mp4",
-   "status": "scheduled",
-   "post_id": "2089002421803313",
-   "scheduled_for_utc": "2026-12-12T18:45:00.000Z",
-   "scheduled_at": "2026-12-12T14:43:59.076Z",
-   "error": null
-  },
-  {
-   "id": "2026-12-12-1900-story",
-   "when": "2026-12-12T19:00",
-   "kind": "story",
-   "status": "pending",
-   "post_id": null,
-   "text": "رجب من الأشهر الحُرُم 🌙\nالأربعة الحُرُم رجب وذو القعدة وذو الحجة والمحرم.\nوإحنا ماشيين خطوة كل يوم لحد رمضان.\nستيكر الموقع: https://ramadankarym.github.io/\nستيكر الصفحة: https://www.facebook.com/share/1EBsuiFdBc/",
-   "image": "schedule-images/Story_1212_9x16.png",
-   "error": {
-    "message": "scheduled time is 574s in the past; set \"publish_now\": true on the entry (or run with PUBLISH_NOW=true) to publish it immediately",
-    "code": null,
-    "subcode": null,
-    "at": "2026-12-12T17:09:36.327Z"
-   }
-  }
- ]
+  "page_id": "1466390256827471",
+  "timezone": "Africa/Cairo",
+  "site_base_url": "https://ramadankarym.github.io",
+  "notes": "status: pending = will be scheduled. example/draft = ignored. post_id filled by the workflow. A commit whose message starts with 'queue:' and that changes only this file plus schedule-images/ or schedule-videos/ runs the workflow live; every other push stays a dry run. Push-trigger test. Retest. Retest 2. Status check. Check test. Slot run. Story window fix.",
+  "posts": [
+    {
+      "id": "example-winter",
+      "when": "2026-12-20T21:00",
+      "text": "نص البوست",
+      "image": "",
+      "status": "example",
+      "post_id": null
+    },
+    {
+      "id": "example-summer",
+      "when": "2026-07-01T21:00",
+      "text": "نص البوست",
+      "image": "2-logo-full-320.webp",
+      "status": "example",
+      "post_id": null
+    },
+    {
+      "id": "2026-12-11-0052-friday",
+      "when": "2026-12-11T01:05",
+      "text": "الليلة ليلة الجمعة 🌙\nقال الله تعالى: ﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾\nودار الإفتاء المصرية بتقول إن يوم الجمعة مختص بمزيد فضل في الصلاة على النبي، الفتوى ١٩٠٤٠.\nاللهم صلّ وسلم على نبينا محمد.\nوباقي على رمضان ٥٨ يوم.\n👇\n🔗 https://ramadankarym.github.io/\n▶️ يوتيوب: https://www.youtube.com/@ramadankareem_eg\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n#رمضان_كريم #رمضان_١٤٤٨ #عداد_رمضان #تهنئة_رمضان #فيديو_تهنئة #رمضان_مبارك #كم_باقي_على_رمضان #رمضان_٢٠٢٧",
+      "image": "schedule-images/page_friday_salat_58.png",
+      "status": "scheduled",
+      "post_id": "1199121792469976",
+      "kind": "photo",
+      "scheduled_for_utc": "2026-12-10T23:05:00.000Z",
+      "scheduled_at": "2026-12-10T22:47:01.903Z",
+      "error": null
+    },
+    {
+      "id": "2026-12-11-1600-page",
+      "when": "2026-12-11T16:00",
+      "text": "سؤال النهارده بأرقام 🌙\nقبل رمضان، فيه حاجة واحدة نفسك تظبطها في حياتك. اختار رقم:\n١ نومي\n٢ أكلي\n٣ وقتي\n٤ مصروفي\nاكتب الرقم في كومنت، وقولنا ليه.\nوباقي على رمضان ٥٨ يوم.\nتابع الصفحة عشان تلاقي سؤال كل يوم.\nخدمة الموقع: عدّاد رمضان بيقولك باقي كام يوم بالثانية، وتقدر تبعته لأي حد بتحبه.\n👇\n🔗 https://ramadankarym.github.io/\n▶️ يوتيوب: https://www.youtube.com/@ramadankareem_eg\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n#رمضان_كريم #رمضان_١٤٤٨ #عداد_رمضان #تهنئة_رمضان #فيديو_تهنئة #رمضان_مبارك #كم_باقي_على_رمضان #رمضان_٢٠٢٧",
+      "image": "schedule-images/d2_campaign_58.png",
+      "status": "scheduled",
+      "post_id": "1199121862469969",
+      "kind": "photo",
+      "scheduled_for_utc": "2026-12-11T14:00:00.000Z",
+      "scheduled_at": "2026-12-10T22:47:03.676Z",
+      "error": null
+    },
+    {
+      "id": "2026-12-12-1730-count-reel",
+      "when": "2026-12-12T17:30",
+      "kind": "reel",
+      "description": "باقي ٥٦ يوم على رمضان، ودي أيام الزرع: ابدأ حاجة صغيرة النهاردة. ابعت الفيديو لمين يزرع معاك؟\n👇\n🔗 https://ramadankarym.github.io/\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n🎵 Desert City — Kevin MacLeod · CC BY 4.0 · creativecommons.org/licenses/by/4.0\n#رمضان_كريم #عداد_رمضان #كم_باقي",
+      "video": "schedule-videos/reel_56_2026-12-12-e2f70e05.mp4",
+      "status": "scheduled",
+      "post_id": "2631519534007414",
+      "scheduled_for_utc": "2026-12-12T15:30:00.000Z",
+      "scheduled_at": "2026-12-12T14:43:50.146Z",
+      "error": null
+    },
+    {
+      "id": "2026-12-12-2045-page-reel",
+      "when": "2026-12-12T20:45",
+      "kind": "reel",
+      "description": "رجب كالزرع، وشعبان كالغيم، ورمضان كالمطر. ابعت الريل لمين يزرع معاك؟\n👇\n🔗 https://ramadankarym.github.io/\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n🎵 Desert City — Kevin MacLeod · CC BY 4.0 · creativecommons.org/licenses/by/4.0\n#رمضان_كريم #عداد_رمضان #كم_باقي",
+      "video": "schedule-videos/reel-rajab-shaban-ramadan-237b9192.mp4",
+      "status": "scheduled",
+      "post_id": "2089002421803313",
+      "scheduled_for_utc": "2026-12-12T18:45:00.000Z",
+      "scheduled_at": "2026-12-12T14:43:59.076Z",
+      "error": null
+    },
+    {
+      "id": "2026-12-12-1900-story",
+      "when": "2026-12-12T19:00",
+      "kind": "story",
+      "status": "published",
+      "post_id": "1718776526498047",
+      "text": "رجب من الأشهر الحُرُم 🌙\nالأربعة الحُرُم رجب وذو القعدة وذو الحجة والمحرم.\nوإحنا ماشيين خطوة كل يوم لحد رمضان.\nستيكر الموقع: https://ramadankarym.github.io/\nستيكر الصفحة: https://www.facebook.com/share/1EBsuiFdBc/",
+      "image": "schedule-images/Story_1212_9x16.png",
+      "error": null,
+      "scheduled_for_utc": "2026-12-12T17:00:00.000Z",
+      "scheduled_at": "2026-12-12T17:10:45.289Z",
+      "published_at": "2026-12-12T17:10:45.289Z"
+    }
+  ]
 }
