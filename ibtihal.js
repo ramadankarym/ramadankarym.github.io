@@ -234,7 +234,9 @@
     "dur": 66
   },
   {"id": "4f2d19c9-c93f-49ea-a085-bfa611d05670", "ref": "8745912", "title": "ختام الصوم وإخراج الزكاة", "reciter": "المبتهل سيد النقشبندي", "dur": 253},
-  {"id": "2353b2db-39e7-4bc6-a2a1-e69c001b5d7a", "ref": "9068459", "title": "يا عين جودي بالدموع وودعي شهر الصيام", "reciter": "المبتهل محمد عمران", "dur": 438}
+  {"id": "2353b2db-39e7-4bc6-a2a1-e69c001b5d7a", "ref": "9068459", "title": "يا عين جودي بالدموع وودعي شهر الصيام", "reciter": "المبتهل محمد عمران", "dur": 438},
+  {"id": "3e4e6300-85c7-437b-bf48-e0a5da4121de", "ref": "8745904", "title": "حيوا أناسًا زكاة الفطر تشغلهم", "reciter": "المبتهل سيد النقشبندي", "dur": 196},
+  {"id": "27017a40-713d-42af-a440-44520d5d66ef", "ref": "9654233", "title": "دعاء ختم القرآن الكريم", "reciter": "الشيخ عبد الباسط عبد الصمد", "dur": 294}
 ]);
   var API = 'https://api.misrquran.gov.eg/api/MediaService/GetVideoHlsUrl?videoRefno=';
   var PAGE = 'https://misrquran.gov.eg/audio-details/';
