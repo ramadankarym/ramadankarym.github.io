@@ -79,7 +79,9 @@ async function api(path, init = {}) {
   if (!res.ok) {
     const e = body.message || `HTTP ${res.status}`;
     const hint = /workflow/i.test(e) ? ' (the token needs Workflows: read/write for .github/workflows/ changes)' : '';
-    throw new Error(`${init.method || 'GET'} ${path}: ${e}${hint}`);
+    const err = new Error(`${init.method || 'GET'} ${path}: ${e}${hint}`);
+    err.status = res.status;
+    throw err;
   }
   return body;
 }
@@ -88,7 +90,7 @@ async function getFile(path, ref = 'main') {
   try {
     return await api(`/contents/${encodeURI(path)}?ref=${ref}`);
   } catch (e) {
-    if (/HTTP 404/.test(e.message)) return null;
+    if (e.status === 404 || /HTTP 404|Not Found/.test(e.message)) return null;
     throw e;
   }
 }
