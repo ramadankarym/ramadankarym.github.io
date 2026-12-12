@@ -232,7 +232,9 @@
     "title": "دعاء رمضان",
     "reciter": "طه الفشني",
     "dur": 66
-  }
+  },
+  {"id": "4f2d19c9-c93f-49ea-a085-bfa611d05670", "ref": "8745912", "title": "ختام الصوم وإخراج الزكاة", "reciter": "المبتهل سيد النقشبندي", "dur": 253},
+  {"id": "2353b2db-39e7-4bc6-a2a1-e69c001b5d7a", "ref": "9068459", "title": "يا عين جودي بالدموع وودعي شهر الصيام", "reciter": "المبتهل محمد عمران", "dur": 438}
 ]);
   var API = 'https://api.misrquran.gov.eg/api/MediaService/GetVideoHlsUrl?videoRefno=';
   var PAGE = 'https://misrquran.gov.eg/audio-details/';
