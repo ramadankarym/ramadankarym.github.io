@@ -39,7 +39,7 @@
     <script src="../countdown-core.js?v=24"></script>
     <script src="../app.js?v=28" defer></script>
     <script>
-    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('../'+(k==='daily'?'daily-card.js?v=23':'tool.js?v=26'));}
+    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('../'+(k==='daily'?'daily-card.js?v=23':'tool.js?v=27'));}
     function all(){load('daily');load('tool')}
     var ia=0,pend=[];function touch(){if(ia)return;ia=1;['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){removeEventListener(t,touch)});pend.forEach(load)}
     ['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){addEventListener(t,touch,{passive:true})});
@@ -548,7 +548,7 @@ if(/facebook|fb\.com|l\.messenger/.test(r)||q.has('fbclid'))x='facebook';else if
 var p=location.pathname.indexOf('/en')>=0?'/en/':'/';hit(p,0,'&r='+encodeURIComponent(x==='direct'?'':(document.referrer||('https://'+x+'.com')))+(t?'&q='+encodeURIComponent('utm_campaign='+t):''));hit('src-'+x,1);if(t)hit('tag-'+t,1)}
 addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 </script>
-  <script src="../rk-layout.js?v=2" defer></script>
+  <script src="../rk-layout.js?v=3" defer></script>
   <script src="../prayer-times-en.js?v=1" defer></script>
   <script src="../prayer-times.js?v=3" defer></script>
 

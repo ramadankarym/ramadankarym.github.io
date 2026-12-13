@@ -1,6 +1,7 @@
 /* Ramadan Kareem - maker page layout.
-   Preview sits directly under the template grid; on phones it shrinks into a small
-   sticky preview that follows the visitor and opens full size on tap.
+   Preview sits directly under the template grid and stays in the page flow on phones, so it
+   never covers the format pills, the font-size rows or the text inputs. Desktop (>=760px)
+   keeps the sticky preview column (rk-layout.css).
    Revert = delete this file and the two lines that load it in index.html / en/index.html. */
 (function () {
   var isAR = (document.documentElement.lang || 'ar').toLowerCase().indexOf('ar') === 0;
@@ -33,6 +34,11 @@
 
     var docked = false, expanded = false, raf = 0;
 
+    // Phones: the floating mini preview used to sit over the المقاس pills, the حجم الخط rows
+    // and the text inputs while the visitor scrolled the form. The preview now scrolls with
+    // the page instead, so no control is ever covered. Set to true to bring the dock back.
+    var DOCK_ON_PHONES = false;
+
     function setExpanded(v) {
       expanded = v;
       if (v && stage.parentNode !== document.body) document.body.appendChild(stage);
@@ -47,12 +53,19 @@
       docked = v;
       panel.classList.toggle('rk-dock-open', v);
       stage.classList.toggle('rk-docked', v);
+      if (v) {
+        stage.setAttribute('role', 'button');
+        stage.setAttribute('aria-label', isAR ? 'معاينة الفيديو' : 'Video preview');
+      } else {
+        stage.removeAttribute('role');
+        stage.removeAttribute('aria-label');
+      }
       if (!v) setExpanded(false);
     }
 
     function measure() {
       raf = 0;
-      if (window.innerWidth >= 760) { apply(false); return; }
+      if (!DOCK_ON_PHONES || window.innerWidth >= 760) { apply(false); return; }
       var resOn = !result.hidden && result.getBoundingClientRect().top < window.innerHeight;
       var inSection = panel.getBoundingClientRect().bottom > 60;
       apply(slot.getBoundingClientRect().bottom < 6 && inSection && !resOn);
@@ -64,8 +77,6 @@
     window.addEventListener('resize', onScroll);
     stage.addEventListener('click', function () { if (docked) setExpanded(!expanded); });
     scrim.addEventListener('click', function () { setExpanded(false); });
-    stage.setAttribute('role', 'button');
-    stage.setAttribute('aria-label', isAR ? 'معاينة الفيديو' : 'Video preview');
     measure();
     return true;
   }
