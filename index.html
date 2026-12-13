@@ -302,6 +302,23 @@ body.hc-locked{ overflow:hidden; }
 @media (prefers-reduced-motion: reduce){ .hc-dialog, .hc-backdrop, .today-date, .today-date .today-chev{ transition:none !important; } }
 </style>
 <link rel="stylesheet" href="/social-buttons.css">
+<style id="sponsor-banner-style">
+#sponsor-banner{display:flex;align-items:center;gap:12px;max-width:720px;margin:26px auto 6px;padding:13px 16px;border:1px solid rgba(228,199,131,.34);border-radius:16px;background:linear-gradient(135deg,rgba(228,199,131,.12),rgba(228,199,131,.03));text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.28);transition:border-color .2s,background .2s}
+#sponsor-banner:hover,#sponsor-banner:focus-visible{border-color:rgba(228,199,131,.6);background:linear-gradient(135deg,rgba(228,199,131,.18),rgba(228,199,131,.05))}
+#sponsor-banner:focus-visible{outline:2px solid #f5deb0;outline-offset:3px}
+#sponsor-banner .sb-tag{flex:0 0 auto;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#f0d796,#d9b45f);color:#241a05;font-weight:700;font-size:13px;line-height:1.5}
+#sponsor-banner .sb-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+#sponsor-banner .sb-body strong{color:#f5deb0;font-size:16px;line-height:1.4;font-weight:700}
+#sponsor-banner .sb-body span{color:#a8bcae;font-size:13px;line-height:1.5}
+#sponsor-banner .sb-go{flex:0 0 auto;margin-inline-start:auto;color:#e4c783;font-size:20px;line-height:1}
+@media(max-width:420px){#sponsor-banner{padding:12px 13px;gap:10px}#sponsor-banner .sb-body strong{font-size:15px}}
+
+.sponsor-slot{display:flex;align-items:center;justify-content:center;gap:14px;max-width:720px;margin:26px auto 0;padding:14px 18px;border:1px solid rgba(228,199,131,.3);border-radius:16px;background:rgba(255,255,255,.03)}
+.sponsor-slot[hidden]{display:none}
+.sponsor-slot .ss-label{color:#a8bcae;font-size:13px;line-height:1.5;white-space:nowrap}
+.sponsor-slot .ss-logo{display:block;line-height:0;text-decoration:none}
+.sponsor-slot .ss-logo img{display:block;max-width:170px;max-height:64px;width:auto;height:auto}
+</style>
 </head>
   <body>
   <svg class="rk-icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -590,6 +607,16 @@ body.hc-locked{ overflow:hidden; }
           </div>
           <p class="creator-credit" id="t-privacy">الفيديو يُصنع بالكامل على جهازك؛ لا يُرفع أي نص أو اسم أو صورة إلى الإنترنت. الموقع بيستخدم عدّاد زيارات بدون كوكيز (GoatCounter)، وأي خدمة خارجية بتشوف عنوان IP زي أي موقع.</p>
         </section>
+      <!-- بلوك الراعي الرسمي: مخفي دلوقتي. لما يبقى فيه راعي: حط شعاره جوه .ss-logo وشيل hidden. -->
+      <section class="sponsor-slot" id="sponsor-slot" hidden aria-label="الراعي الرسمي لموسم رمضان ١٤٤٨">
+        <span class="ss-label">الراعي الرسمي</span>
+        <!-- <a class="ss-logo" href="https://example.com" rel="noopener"><img src="./sponsor-logo.png" alt="شعار الراعي الرسمي" width="170" height="64" loading="lazy" decoding="async"></a> -->
+      </section>
+      <a class="sponsor-banner" id="sponsor-banner" href="./sponsors/" aria-label="الرعاية متاحة لموسم رمضان، اعرف الباقات">
+  <span class="sb-tag">رعاية</span>
+  <span class="sb-body"><strong>الرعاية متاحة لموسم رمضان</strong><span>٣ باقات للصفحة والمجموعة والموقع</span></span>
+  <span class="sb-go" aria-hidden="true">←</span>
+</a>
       <section class="seo-text" id="about-ramadan-1448" aria-label="عن عدّاد رمضان ١٤٤٨">
 <h2>كم باقي على رمضان؟</h2>
 <p>في الصفحة دي عدّاد تنازلي لشهر رمضان ١٤٤٨ هجريًا، الموافق فبراير ٢٠٢٧ ميلاديًا (2027). الرقم اللي فوق بيتحدث تلقائيًا، وبيقل يوم واحد كل يوم مع غروب الشمس بتوقيت القاهرة.</p>
