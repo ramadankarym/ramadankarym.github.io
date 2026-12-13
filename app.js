@@ -157,7 +157,8 @@
     const minutes = Math.floor((secondsTotal % 3600) / 60);
     const seconds = secondsTotal % 60;
 
-    nodes.days.textContent = numberFormat.format(days).padStart(3, T.numPad);
+    // the day cell carries the number as it is: 55, not 055
+    nodes.days.textContent = numberFormat.format(days);
     nodes.hours.textContent = numberFormat.format(hours).padStart(2, T.numPad);
     nodes.minutes.textContent = numberFormat.format(minutes).padStart(2, T.numPad);
     nodes.seconds.textContent = numberFormat.format(seconds).padStart(2, T.numPad);
