@@ -605,8 +605,11 @@ const gridTiles = [];
 let gridRaf = 0;
 let gridLast = 0;
 let gridIo = null;
+const GRID_VISIBLE = 6;
 function buildTemplateGrid(containerId, entries, current, onPick) {
   const box = $(containerId);
+  const oldMore = box.parentNode && box.parentNode.querySelector('.rk-more');
+  if (oldMore) oldMore.remove();
   box.textContent = '';
   box.classList.add('rk-grid');
   gridTiles.length = 0;
@@ -644,6 +647,22 @@ function buildTemplateGrid(containerId, entries, current, onPick) {
       drawScene(tile.ctx, tile.template, 108, 192, (t + tile.phase) % 20, text());
     }
   };
+  // six templates are enough to choose from; the rest stay one tap away
+  const rest = gridTiles.slice(GRID_VISIBLE);
+  if (rest.length) {
+    for (const tile of rest) tile.el.classList.add('rk-hide');
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'rk-more';
+    more.textContent = state.lang === 'en'
+      ? `Show all ${entries.length} templates`
+      : `شوف الـ${s().arNum(entries.length)} قالب كلهم`;
+    more.addEventListener('click', () => {
+      for (const tile of rest) tile.el.classList.remove('rk-hide');
+      more.remove();
+    });
+    box.parentNode.insertBefore(more, box.nextSibling);
+  }
   // animate only while the grid is on screen
   if (gridIo) gridIo.disconnect();
   const io = new IntersectionObserver((obs) => {
