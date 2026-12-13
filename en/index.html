@@ -246,6 +246,12 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 #sponsor-banner .sb-body span{color:#a8bcae;font-size:13px;line-height:1.5}
 #sponsor-banner .sb-go{flex:0 0 auto;margin-inline-start:auto;color:#e4c783;font-size:20px;line-height:1}
 @media(max-width:420px){#sponsor-banner{padding:12px 13px;gap:10px}#sponsor-banner .sb-body strong{font-size:15px}}
+
+.sponsor-slot{display:flex;align-items:center;justify-content:center;gap:14px;max-width:720px;margin:26px auto 0;padding:14px 18px;border:1px solid rgba(228,199,131,.3);border-radius:16px;background:rgba(255,255,255,.03)}
+.sponsor-slot[hidden]{display:none}
+.sponsor-slot .ss-label{color:#a8bcae;font-size:13px;line-height:1.5;white-space:nowrap}
+.sponsor-slot .ss-logo{display:block;line-height:0;text-decoration:none}
+.sponsor-slot .ss-logo img{display:block;max-width:170px;max-height:64px;width:auto;height:auto}
 </style>
 </head>
   <body>
@@ -518,6 +524,11 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
           </div>
           <p class="creator-credit" id="t-privacy">The video renders entirely on your device; no text, name or photo is uploaded anywhere. The site uses one visit counter without cookies (GoatCounter); like any website, those services can see your IP address.</p>
         </section>
+      <!-- Official sponsor block: hidden for now. When there is a sponsor, put the logo inside .ss-logo and remove hidden. -->
+      <section class="sponsor-slot" id="sponsor-slot" hidden aria-label="Official sponsor for the Ramadan 1448 season">
+        <span class="ss-label">Official sponsor</span>
+        <!-- <a class="ss-logo" href="https://example.com" rel="noopener"><img src="../sponsor-logo.png" alt="Official sponsor logo" width="170" height="64" loading="lazy" decoding="async"></a> -->
+      </section>
       <a class="sponsor-banner" id="sponsor-banner" href="./sponsors/" aria-label="Sponsorship is open for the Ramadan season, see the packages">
   <span class="sb-tag">Sponsor</span>
   <span class="sb-body"><strong>Sponsorship is open for the Ramadan season</strong><span>Three packages across the page, group and site</span></span>
