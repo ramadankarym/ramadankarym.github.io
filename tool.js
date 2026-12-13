@@ -605,11 +605,13 @@ const gridTiles = [];
 let gridRaf = 0;
 let gridLast = 0;
 let gridIo = null;
+let gridCollapse = null;
 const GRID_VISIBLE = 6;
 function buildTemplateGrid(containerId, entries, current, onPick) {
   const box = $(containerId);
   const oldMore = box.parentNode && box.parentNode.querySelector('.rk-more');
   if (oldMore) oldMore.remove();
+  if (gridCollapse) { document.removeEventListener('pointerdown', gridCollapse, true); gridCollapse = null; }
   box.textContent = '';
   box.classList.add('rk-grid');
   gridTiles.length = 0;
@@ -647,21 +649,33 @@ function buildTemplateGrid(containerId, entries, current, onPick) {
       drawScene(tile.ctx, tile.template, 108, 192, (t + tile.phase) % 20, text());
     }
   };
-  // six templates are enough to choose from; the rest stay one tap away
+  // six templates are enough to choose from; the rest stay one tap away. The button works both
+  // ways, and a click anywhere outside the grid folds it back to six.
   const rest = gridTiles.slice(GRID_VISIBLE);
   if (rest.length) {
     for (const tile of rest) tile.el.classList.add('rk-hide');
     const more = document.createElement('button');
     more.type = 'button';
     more.className = 'rk-more';
-    more.textContent = state.lang === 'en'
-      ? `Show all ${entries.length} templates`
-      : `شوف الـ${s().arNum(entries.length)} قالب كلهم`;
-    more.addEventListener('click', () => {
-      for (const tile of rest) tile.el.classList.remove('rk-hide');
-      more.remove();
-    });
+    let expanded = false;
+    const moreLabel = (open) => (state.lang === 'en'
+      ? (open ? `Show the first ${GRID_VISIBLE}` : `Show all ${entries.length} templates`)
+      : (open ? `اقفل، اعرض ${s().arNum(GRID_VISIBLE)} بس` : `شوف الـ${s().arNum(entries.length)} قالب كلهم`));
+    const setOpen = (open) => {
+      expanded = open;
+      for (const tile of rest) tile.el.classList.toggle('rk-hide', !open);
+      more.textContent = moreLabel(open);
+      more.setAttribute('aria-expanded', String(open));
+    };
+    setOpen(false);
+    more.addEventListener('click', () => setOpen(!expanded));
     box.parentNode.insertBefore(more, box.nextSibling);
+    const field = box.closest('.rk-field') || box.parentNode;
+    gridCollapse = (ev) => {
+      if (!expanded || field.contains(ev.target)) return;
+      setOpen(false);
+    };
+    document.addEventListener('pointerdown', gridCollapse, true);
   }
   // animate only while the grid is on screen
   if (gridIo) gridIo.disconnect();
