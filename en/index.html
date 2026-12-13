@@ -236,6 +236,17 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
   <link rel="stylesheet" href="../date-highlight.css?v=1" />
   <link rel="stylesheet" href="../ibtihal.css?v=7" />
 <link rel="stylesheet" href="/social-buttons.css">
+<style id="sponsor-banner-style">
+#sponsor-banner{display:flex;align-items:center;gap:12px;max-width:720px;margin:26px auto 6px;padding:13px 16px;border:1px solid rgba(228,199,131,.34);border-radius:16px;background:linear-gradient(135deg,rgba(228,199,131,.12),rgba(228,199,131,.03));text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.28);transition:border-color .2s,background .2s}
+#sponsor-banner:hover,#sponsor-banner:focus-visible{border-color:rgba(228,199,131,.6);background:linear-gradient(135deg,rgba(228,199,131,.18),rgba(228,199,131,.05))}
+#sponsor-banner:focus-visible{outline:2px solid #f5deb0;outline-offset:3px}
+#sponsor-banner .sb-tag{flex:0 0 auto;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#f0d796,#d9b45f);color:#241a05;font-weight:700;font-size:13px;line-height:1.5}
+#sponsor-banner .sb-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+#sponsor-banner .sb-body strong{color:#f5deb0;font-size:16px;line-height:1.4;font-weight:700}
+#sponsor-banner .sb-body span{color:#a8bcae;font-size:13px;line-height:1.5}
+#sponsor-banner .sb-go{flex:0 0 auto;margin-inline-start:auto;color:#e4c783;font-size:20px;line-height:1}
+@media(max-width:420px){#sponsor-banner{padding:12px 13px;gap:10px}#sponsor-banner .sb-body strong{font-size:15px}}
+</style>
 </head>
   <body>
   <svg class="rk-icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -507,6 +518,11 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
           </div>
           <p class="creator-credit" id="t-privacy">The video renders entirely on your device; no text, name or photo is uploaded anywhere. The site uses one visit counter without cookies (GoatCounter); like any website, those services can see your IP address.</p>
         </section>
+      <a class="sponsor-banner" id="sponsor-banner" href="./sponsors/" aria-label="Sponsorship is open for the Ramadan season, see the packages">
+  <span class="sb-tag">Sponsor</span>
+  <span class="sb-body"><strong>Sponsorship is open for the Ramadan season</strong><span>Three packages across the page, group and site</span></span>
+  <span class="sb-go" aria-hidden="true">→</span>
+</a>
       <section class="seo-faq" aria-labelledby="faq-h">
         <h2 id="faq-h">Ramadan 1448 questions</h2>
         <details><summary>When does Ramadan 1448 start?</summary><p>Astronomical calculations expect the first night at sunset on Sunday 7 February 2027, and the first fasting day on Monday 8 February 2027. The official announcement depends on moon sighting, so it can differ by a day.</p></details><details><summary>How many days are left until Ramadan?</summary><p>The countdown at the top of the page counts days, hours, minutes and seconds until sunset on 7 February 2027 in your area (from your device time zone, or Cairo time if we cannot tell). You can switch between first-night sunset and first-day Fajr.</p></details><details><summary>Is the greeting video maker free?</summary><p>Yes. It is completely free, with no sign-up, no subscription and no watermark. The video is made on your device and no text or photo is uploaded.</p></details><details><summary>Which video sizes are available?</summary><p>Story 9:16, Facebook 4:5, square 1:1 and wide 16:9, in Arabic or English, with a font size choice and a live preview while you type.</p></details>
