@@ -12,7 +12,6 @@
     minutes: byId('minutes'),
     seconds: byId('seconds'),
     status: byId('timer-status'),
-    nights: byId('nights-line'),
     hijri: byId('ramadan-date'),
     gregorian: byId('gregorian-date'),
     today: byId('today-hijri-value'),
@@ -165,9 +164,6 @@
     nodes.status.textContent = remaining === 0
       ? T.ramadanArrived
       : T.closer;
-    if (nodes.nights) {
-      nodes.nights.textContent = remaining === 0 ? '' : numberFormat.format(days + 1) + (LANG === 'en' ? ' nights to Ramadan' : ' ليلة على رمضان');
-    }
   }
 
   async function shareCountdown() {
