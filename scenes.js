@@ -392,10 +392,19 @@ function layoutLine(ctx, txt, weight, family, maxW, cap, floor, comfort) {
 //   line 1  900 weight, fills the safe width (or breaks to two balanced rows)
 //   line 2  700 weight, up to 0.82x line 1 so it always reads at phone size
 //   name    500 weight, up to 0.40x line 1
-function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, opts) {
+// templates whose artwork owns the middle of the frame, so the type stays where it was tuned
+const MID_KEEP = new Set(['door', 'tanoura', 'gate']);
+let currentTemplate = '';
+export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, opts) {
     opts = opts || {};
     // square and wide canvases scale the art by height, so some templates need a different free zone
-    const zone = (zoneAlt && W / H > 0.7) ? zoneAlt : zoneIn;
+    let zone = (zoneAlt && W / H > 0.7) ? zoneAlt : zoneIn;
+    // Placement ب (approved): in the portrait greeting video the type sits in the
+    // middle of the frame with the artwork above and below it, instead of hugging
+    // whichever edge its template was tuned for. Three templates keep their own
+    // placement because their artwork fills the middle of the frame (the iftar
+    // table, the tanoura dancer, the gate lantern), and square/wide keep theirs.
+    if (H > W && !MID_KEEP.has(currentTemplate)) { cy = H * 0.60; zone = [0.44, 0.78]; }
     const u = W / 1080;
     const appear = easeOutCubic(Math.min(1, t / 1.4));
     const breathe = 1 + 0.012 * Math.sin(t * 1.1);
@@ -1420,6 +1429,7 @@ function drawBird(ctx, x, y, s, flap, color) {
 }
 
 export function drawScene(ctx, template, W, H, t, text) {
+    currentTemplate = template;
     const u = W / 1080;
     const mu = Math.min(W, H) / 1080;
     t *= 1.3; // 30% faster motion in every template
@@ -4284,4 +4294,3 @@ function sceneCairoMinarets(ctx, W, H, t, text, u, mu) {
     drawScrim(ctx, W, H * 0.33, H * 0.26);
     drawTextBlock(ctx, W, H, H * 0.375, t, text, '#ffe9b8', [0.14, 0.60]);
 }
-

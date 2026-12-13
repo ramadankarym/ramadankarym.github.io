@@ -298,16 +298,6 @@ html.motion-paused .dust span { animation: none; opacity: 0; }
 
 /* ===== v6: survey-driven upgrades ===== */
 
-/* warm nights line under the digits */
-.nights-line {
-  margin: 10px 0 0;
-  color: #f6c860;
-  font-family: 'Amiri', serif;
-  font-size: 21px;
-  font-weight: 700;
-  text-shadow: 0 0 18px rgba(246, 200, 96, .35);
-}
-
 /* premium serif accent: italic Amiri on the support line */
 .headline-support {
   font-family: 'Amiri', serif !important;
@@ -431,6 +421,22 @@ html.motion-paused .moon-rays { animation: none; }
   box-shadow: 0 0 0 1px #e9cf8f, 0 6px 22px rgba(228, 199, 131, .25);
 }
 .rk-tile canvas { width: 100%; height: auto; display: block; }
+.rk-grid .rk-hide { display: none; }
+.rk-more {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  min-height: 44px;
+  border: 1px dashed rgba(228, 199, 131, .45);
+  border-radius: 12px;
+  background: rgba(228, 199, 131, .06);
+  color: #f0d796;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rk-more:hover { border-color: rgba(228, 199, 131, .8); background: rgba(228, 199, 131, .12); }
 .rk-tile-name {
   position: absolute;
   inset-inline: 0;
