@@ -740,20 +740,16 @@ function themeFrame(ctx, W, H, theme, bg) {
 export const THEMES = ['khayamiya', 'arabesque', 'minimal'];
 
 // ---------- text ink ----------
-// One colour for the whole greeting: white, gold or black. The light behind the words is
+// One colour for the whole greeting: white or gold. The light behind the words is
 // measured first, and a colour that would disappear on that light is swapped for the readable
 // shade of the same family, so a card is never left with unreadable type.
 const INK_FAMILIES = {
     white: { hero: [255, 253, 247], body: [255, 250, 238], quiet: [255, 245, 220] },
     gold: { hero: [246, 200, 96], body: [255, 226, 160], quiet: [255, 212, 135] },
-    deep: { hero: [138, 90, 16], body: [122, 79, 12], quiet: [104, 66, 10] },
-    black: { hero: [26, 21, 15], body: [38, 31, 22], quiet: [52, 42, 30] },
 };
 const INK_FOIL = {
     white: ['#ffffff', '#f4f0e6', '#d6d1c3', '#ffffff', '#e6e1d4', '#bdb7a8', '#f7f4ec'],
     gold: ['#fff8dc', '#f2cd7c', '#c0913a', '#ffe9ab', '#dcae56', '#a9762a', '#e8c47a'],
-    deep: ['#8a5a14', '#6f460c', '#5a3806', '#7d4f10', '#4d2f05', '#3d2504', '#6a4209'],
-    black: ['#2a2318', '#1c1710', '#100c07', '#241d13', '#171208', '#0b0906', '#201a11'],
 };
 
 function relLum(rgb) {
@@ -781,36 +777,30 @@ function backdropLuma(ctx, W, top, height) {
 }
 
 // null when no ink was asked for, so the card keeps its own gold-and-cream palette.
-// The chosen colour is kept; a soft veil behind the words thickens just enough to reach a
-// 4.5:1 contrast, so a colour never disappears into the artwork.
+// The chosen colour is kept; on artwork too bright for it a thin dark veil sits behind the
+// words, just strong enough to reach a 4.5:1 contrast.
 function cardInk(choice, bg) {
     if (!choice) return null;
-    const want = ['white', 'gold', 'black'].indexOf(choice) >= 0 ? choice : 'gold';
-    const score = (name) => contrastRatio(relLum(INK_FAMILIES[name].hero), bg);
-    const name = want;
+    const name = ['white', 'gold'].indexOf(choice) >= 0 ? choice : 'gold';
     const fam = INK_FAMILIES[name];
-    // the card's artwork is full-bleed, so a veil behind the words would wash it out: a colour
-    // that cannot read on this background is swapped for the one that can instead
-    let name2 = name;
-    if (name2 === 'black' && bg < 0.55) name2 = 'white';
-    if (name2 === 'white' && bg > 0.55) name2 = 'black';
-    const adjusted = name2 !== want ? name2 : null;
-    const fam2 = INK_FAMILIES[name2];
-    const heroLum = relLum(fam2.hero);
-    const dark = heroLum < 0.35;
+    const heroLum = relLum(fam.hero);
+    let alpha = 0;
+    if (contrastRatio(heroLum, bg) < 4.5) {
+        const target = (heroLum + 0.05) / 4.5 - 0.05;
+        alpha = Math.abs(0.02 - bg) < 0.02 ? 0.6 : (target - bg) / (0.02 - bg);
+    }
     const rgb = (c, a) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
     return {
-        key: name2,
-        adjusted,
-        dark,
-        hero: rgb(fam2.hero, 1),
-        body: rgb(fam2.body, 0.94),
-        quiet: rgb(fam2.quiet, 0.84),
-        glow: dark ? 'rgba(255, 250, 236, 0.5)' : 'rgba(0, 0, 0, 0.45)',
-        glowStrong: dark ? 'rgba(255, 250, 236, 0.45)' : 'rgba(0, 0, 0, 0.5)',
-        under: dark ? 'rgba(255, 250, 236, 0.30)' : 'rgba(9, 26, 20, 0.55)',
-        rim: dark ? 'rgba(255, 255, 255, 0.30)' : 'rgba(255, 247, 214, 0.38)',
-        foil: INK_FOIL[name2],
+        key: name,
+        hero: rgb(fam.hero, 1),
+        body: rgb(fam.body, 0.94),
+        quiet: rgb(fam.quiet, 0.84),
+        glow: 'rgba(0, 0, 0, 0.45)',
+        glowStrong: 'rgba(0, 0, 0, 0.5)',
+        under: 'rgba(9, 26, 20, 0.55)',
+        rim: 'rgba(255, 247, 214, 0.38)',
+        veil: Math.max(0, Math.min(0.6, alpha)),
+        foil: INK_FOIL[name],
     };
 }
 
@@ -833,6 +823,17 @@ export function drawCard(ctx, W, H, opt) {
   ctx.direction = 'rtl';
 
   const ink = cardInk(opt.ink, backdropLuma(ctx, W, 330, 1370));
+
+  // a thin dark veil behind the words, only as strong as the chosen colour needs
+  if (ink && ink.veil > 0.02) {
+    const veil = ctx.createLinearGradient(0, 330, 0, 1700);
+    veil.addColorStop(0, 'rgba(3, 10, 8, 0)');
+    veil.addColorStop(0.14, `rgba(3, 10, 8, ${ink.veil})`);
+    veil.addColorStop(0.86, `rgba(3, 10, 8, ${ink.veil})`);
+    veil.addColorStop(1, 'rgba(3, 10, 8, 0)');
+    ctx.fillStyle = veil;
+    ctx.fillRect(0, 330, W, 1370);
+  }
 
 
   // title first, then the small date line, then the name as the hero
