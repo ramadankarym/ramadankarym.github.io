@@ -342,6 +342,26 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
               <span class="time-separator" aria-hidden="true">:</span>
               <div class="time-unit"><span class="time-value seconds-value" id="seconds">00</span><span class="time-label">Seconds</span></div>
             </div>
+            <script>
+            // Paint the numbers synchronously, before the first paint, so the placeholders
+            // never reach the screen. app.js takes over on the next tick and keeps them live.
+            (function () {
+              try {
+                var RK = window.RK;
+                if (!RK) return;
+                var en = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0;
+                var nf = new Intl.NumberFormat(en ? 'en-US' : 'ar-EG', { useGrouping: false });
+                var pad = en ? '0' : '٠';
+                var left = Math.max(0, RK.target.getTime() - Date.now());
+                var total = Math.floor(left / 1000);
+                var paint = function (id, text) { var el = document.getElementById(id); if (el) el.textContent = text; };
+                paint('days', nf.format(RK.daysLeft()));
+                paint('hours', nf.format(Math.floor((total % 86400) / 3600)).padStart(2, pad));
+                paint('minutes', nf.format(Math.floor((total % 3600) / 60)).padStart(2, pad));
+                paint('seconds', nf.format(total % 60).padStart(2, pad));
+              } catch (error) {}
+            })();
+            </script>
             <p class="timer-status" id="timer-status" aria-live="polite">Counting together...</p>
             <div class="journey" aria-hidden="true">
               <span class="journey-label">Road to Ramadan</span>
