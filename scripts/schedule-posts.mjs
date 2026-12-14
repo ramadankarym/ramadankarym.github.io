@@ -426,10 +426,6 @@ async function main() {
     return;
   }
 
-  if (!DRY) {
-    await checkToday(all, pageId, tz, now);
-  }
-
   if (CANCEL) {
     try {
       const res = await fetch(`https://graph.facebook.com/${VERSION}/${encodeURIComponent(CANCEL)}?access_token=${encodeURIComponent(TOKEN)}`, { method: 'DELETE' });
@@ -549,6 +545,7 @@ async function main() {
   }
 
   if (!todo.length) {
+    if (!DRY) await checkToday(all, pageId, tz, now);
     console.log('Nothing pending. Exiting.');
     return;
   }
@@ -652,6 +649,7 @@ async function main() {
       fail(`${label}: ${e.message}${e.code ? ` (code ${e.code}${e.subcode ? '/' + e.subcode : ''})` : ''}`);
     }
   }
+  if (!DRY) await checkToday(all, pageId, tz, now);
 }
 
 main().catch((e) => fail(e.stack || e.message));
