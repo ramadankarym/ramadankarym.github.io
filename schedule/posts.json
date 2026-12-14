@@ -32,7 +32,7 @@
       "id": "2026-12-14-story-1900",
       "when": "2026-12-14T19:00",
       "kind": "story",
-      "image": "schedule-images/2-Story_1214_9x16.png",
+      "image": "schedule-images/1-Story_1214_9x16.png",
       "text": "تحدي ٧ أيام 🌙\n٥ دقايق قرآن كل يوم. نفسك تبدأ إمتى؟ وابعت الستوري لحد محتاج يبدأ.\nستيكر الموقع: https://ramadankarym.github.io/\nستيكر يوتيوب: https://www.youtube.com/@ramadankareem_eg\nستيكر الصفحة: https://www.facebook.com/share/1EBsuiFdBc/",
       "status": "pending",
       "post_id": null
@@ -52,14 +52,11 @@
     {
       "id": "2026-12-14-page-card-2120",
       "when": "2026-12-14T21:20",
-      "image": "schedule-images/1-Page_card_1214_54.png",
+      "image": "schedule-images/2-Page_card_1214_54.png",
       "text": "تحدي ٧ أيام 🌙 ٥ دقايق قرآن كل يوم. هتبدأ إمتى؟ وابعت الكارت لحد يبدأ معاك. باقي على رمضان ٥٤ يوم.\nhttps://ramadankarym.github.io/\nيوتيوب https://www.youtube.com/@ramadankareem_eg\nصفحتنا https://www.facebook.com/share/1EBsuiFdBc/\nالمجموعة https://www.facebook.com/share/g/1ECezVvJub/\nتيك توك https://tiktok.com/@ramadankarym\n#رمضان_كريم #عداد_رمضان #كم_باقي",
-      "status": "scheduled",
-      "post_id": "1202996365415852",
-      "kind": "photo",
-      "scheduled_for_utc": "2026-12-14T19:20:00.000Z",
-      "scheduled_at": "2026-12-14T13:34:19.233Z",
-      "error": null
+      "status": "pending",
+      "post_id": null,
+      "kind": "photo"
     }
   ]
 }
