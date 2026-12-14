@@ -54,9 +54,12 @@
       "when": "2026-12-14T21:20",
       "image": "schedule-images/2-Page_card_1214_54.png",
       "text": "تحدي ٧ أيام 🌙 ٥ دقايق قرآن كل يوم. هتبدأ إمتى؟ وابعت الكارت لحد يبدأ معاك. باقي على رمضان ٥٤ يوم.\nhttps://ramadankarym.github.io/\nيوتيوب https://www.youtube.com/@ramadankareem_eg\nصفحتنا https://www.facebook.com/share/1EBsuiFdBc/\nالمجموعة https://www.facebook.com/share/g/1ECezVvJub/\nتيك توك https://tiktok.com/@ramadankarym\n#رمضان_كريم #عداد_رمضان #كم_باقي",
-      "status": "pending",
-      "post_id": null,
-      "kind": "photo"
+      "status": "scheduled",
+      "post_id": "1203106298738192",
+      "kind": "photo",
+      "scheduled_for_utc": "2026-12-14T19:20:00.000Z",
+      "scheduled_at": "2026-12-14T15:30:33.957Z",
+      "error": null
     }
   ]
 }
