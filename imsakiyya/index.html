@@ -151,6 +151,12 @@ tbody tr:active{background:rgba(228,199,131,.12)}
 .times span{display:block;font-size:10.5px;color:#8fa496}
 .times b{display:block;margin-top:2px;font-size:14px;color:#f3ead0;font-weight:700}
 .times div.hi b{color:var(--gold)}
+/* the iftar tile is the one that stands out: light gold wash, clearer edge */
+.times div.maghrib{background:rgba(228,199,131,.15);border-color:rgba(228,199,131,.6);box-shadow:0 0 0 1px rgba(228,199,131,.14) inset,0 10px 20px -14px rgba(228,199,131,.55)}
+.times div.maghrib span{color:#d8c79f}
+.times div.maghrib b{color:var(--gold-soft)}
+/* fajr: the same idea, one step quieter than iftar */
+.times div.fajr{background:rgba(228,199,131,.1);border-color:rgba(228,199,131,.45)}
 
 
 
@@ -325,7 +331,7 @@ function render(){
  document.title='إمساكية رمضان ١٤٤٨ - '+R.cityName;
 }
 
-/* ---------- fasting length: from imsak to maghrib, same times as the card ---------- */
+/* ---------- fasting length: from fajr to maghrib, same times as the card ---------- */
 function minsOfDay(d){
  if(!d) return null;
  var p=new Intl.DateTimeFormat('en-GB',{timeZone:R.tz,hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d),h=0,m=0;
@@ -336,7 +342,7 @@ function fastLen(i){
  var t=TIMES[i]; if(!t) return '—';
  var a=minsOfDay(t.fajr),b=minsOfDay(t.maghrib);
  if(a==null||b==null) return '—';
- var d=b-(a-10); if(d<0) d+=1440;
+ var d=b-a; if(d<0) d+=1440;
  return nf.format(Math.floor(d/60))+':'+(d%60<10?nf.format(0)+nf.format(d%60):nf.format(d%60));
 }
 
@@ -344,14 +350,14 @@ function fastLen(i){
 var DAYSHEET=(function(){
  var sheet=$('sheet'), bg=$('sheet-bg'), x=$('sheet-x'), tTitle=$('sheet-title'), tDate=$('sheet-date'),
   tTimes=$('sheet-times'), p3d=$('sheet3d'), lastRow=null;
- var LAB=[['الإمساك',1,1],['الفجر',2,0],['الشروق',3,0],['الظهر',4,0],['العصر',5,0],['المغرب (الإفطار)',6,1],['العشاء',7,0]];
+ var LAB=[['الإمساك',1,1],['الفجر',2,0,'fajr'],['الشروق',3,0],['الظهر',4,0],['العصر',5,0],['المغرب (الإفطار)',6,1,'maghrib'],['العشاء',7,0]];
  function open(row){
   var c=row.cells, cell=c[0].cloneNode(true), dy0=cell.querySelector('.dy'); if(dy0) dy0.parentNode.removeChild(dy0);
   var small=cell.querySelector('small');
   tTitle.textContent=cell.textContent.replace(small?small.textContent:'','').trim();
   tDate.textContent=small?small.textContent.trim():'';
   var h='';
-  for(var k=0;k<LAB.length;k++) h+='<div'+(LAB[k][2]?' class="hi"':'')+'><span>'+LAB[k][0]+'</span><b>'+c[LAB[k][1]].textContent.trim()+'</b></div>';
+  for(var k=0;k<LAB.length;k++){ var cls=((LAB[k][2]?'hi ':'')+(LAB[k][3]||'')).trim(); h+='<div'+(cls?' class="'+cls+'"':'')+'><span>'+LAB[k][0]+'</span><b>'+c[LAB[k][1]].textContent.trim()+'</b></div>'; }
   var idx=Array.prototype.indexOf.call($('rows').children,row);
   tTimes.innerHTML=h+'<div class="hi fast"><span>مدة الصيام</span><b>'+fastLen(idx)+'</b></div>';
   lastRow=row;
