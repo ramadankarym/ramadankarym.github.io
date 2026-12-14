@@ -329,8 +329,9 @@ var DAYSHEET=(function(){
   tTimes=$('sheet-times'), p3d=$('sheet3d'), lastRow=null;
  var LAB=[['الإمساك',1,1],['الفجر',2,0],['الشروق',3,0],['الظهر',4,0],['العصر',5,0],['المغرب (الإفطار)',6,1],['العشاء',7,0]];
  function open(row){
-  var c=row.cells, small=c[0].querySelector('small');
-  tTitle.textContent=c[0].textContent.replace(small?small.textContent:'','').trim();
+  var c=row.cells, cell=c[0].cloneNode(true), dy0=cell.querySelector('.dy'); if(dy0) dy0.parentNode.removeChild(dy0);
+  var small=cell.querySelector('small');
+  tTitle.textContent=cell.textContent.replace(small?small.textContent:'','').trim();
   tDate.textContent=small?small.textContent.trim():'';
   var h='';
   for(var k=0;k<LAB.length;k++) h+='<div'+(LAB[k][2]?' class="hi"':'')+'><span>'+LAB[k][0]+'</span><b>'+c[LAB[k][1]].textContent.trim()+'</b></div>';
