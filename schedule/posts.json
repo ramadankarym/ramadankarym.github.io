@@ -37,10 +37,10 @@
       "status": "pending",
       "post_id": null,
       "error": {
-        "message": "scheduled time is 10694s in the past; set \"publish_now\": true on the entry (or run with PUBLISH_NOW=true) to publish it immediately",
+        "message": "scheduled time is 11047s in the past; set \"publish_now\": true on the entry (or run with PUBLISH_NOW=true) to publish it immediately",
         "code": null,
         "subcode": null,
-        "at": "2026-12-14T19:58:14.814Z"
+        "at": "2026-12-14T20:04:08.272Z"
       }
     },
     {
