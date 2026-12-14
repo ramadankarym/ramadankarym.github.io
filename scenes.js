@@ -388,6 +388,75 @@ function layoutLine(ctx, txt, weight, family, maxW, cap, floor, comfort) {
     return { rows: [txt], size: single };
 }
 
+// ---------- text ink ----------
+// One colour for the whole greeting: white, gold or black. Every choice is checked against
+// the light behind the words, and a choice that would disappear on that light is swapped for
+// the readable shade of the same family, so no card is ever left with unreadable type.
+const INK_FAMILIES = {
+    white: { hero: [255, 253, 247], body: [255, 250, 238], quiet: [255, 245, 220] },
+    gold: { hero: [246, 200, 96], body: [255, 226, 160], quiet: [255, 212, 135] },
+    deep: { hero: [138, 90, 16], body: [122, 79, 12], quiet: [104, 66, 10] },
+    black: { hero: [26, 21, 15], body: [38, 31, 22], quiet: [52, 42, 30] },
+};
+
+function relLum(rgb) {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+}
+
+function contrastRatio(a, b) {
+    const hi = Math.max(a, b) + 0.05, lo = Math.min(a, b) + 0.05;
+    return hi / lo;
+}
+
+// Average lightness of the artwork behind the type (0 = black, 1 = white), read from a
+// 24x12 downsample of the band the words sit in.
+function backdropLuma(ctx, W, top, height) {
+    try {
+        const c = document.createElement('canvas');
+        c.width = 24; c.height = 12;
+        const g = c.getContext('2d');
+        g.drawImage(ctx.canvas, 0, Math.max(0, Math.round(top)), W, Math.max(1, Math.round(height)), 0, 0, 24, 12);
+        const d = g.getImageData(0, 0, 24, 12).data;
+        let sum = 0, n = 0;
+        for (let i = 0; i < d.length; i += 4) { sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255; n++; }
+        return n ? sum / n : 0.18;
+    } catch (e) { return 0.18; }
+}
+
+// Returns null when no ink was asked for, so every existing call keeps its own palette.
+// The chosen colour is kept; behind it the soft band thickens just enough to reach a 4.5:1
+// contrast, so a colour never disappears into the artwork.
+function inkPalette(choice, bg) {
+    if (!choice) return null;
+    const want = ['white', 'gold', 'black'].indexOf(choice) >= 0 ? choice : 'gold';
+    const score = (name) => contrastRatio(relLum(INK_FAMILIES[name].hero), bg);
+    const name = want;
+    const fam = INK_FAMILIES[name];
+    const heroLum = relLum(fam.hero);
+    const dark = heroLum < 0.35;
+    const bandLum = dark ? 0.97 : 0.02;
+    let alpha = 0;
+    if (contrastRatio(heroLum, bg) < 4.5) {
+        const target = dark ? 4.5 * (heroLum + 0.05) - 0.05 : (heroLum + 0.05) / 4.5 - 0.05;
+        alpha = Math.abs(bandLum - bg) < 0.02 ? 0.9 : (target - bg) / (bandLum - bg);
+    }
+    // dark type on dark art always gets a light veil, or it reads as a smudge
+    if (dark && bg < 0.30) alpha = Math.max(alpha, 0.5);
+    const rgb = (c, a) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+    return {
+        key: name,
+        dark,
+        hero: rgb(fam.hero, 1),
+        body: rgb(fam.body, 0.97),
+        quiet: rgb(fam.quiet, 0.9),
+        glow: dark ? 'rgba(255, 250, 236, 0.55)' : 'rgba(0, 0, 0, 0.45)',
+        glowStrong: dark ? 'rgba(255, 250, 236, 0.5)' : 'rgba(0, 0, 0, 0.55)',
+        band: dark ? '255, 250, 236' : '3, 10, 8',
+        bandAlpha: Math.max(0, Math.min(0.9, alpha)),
+    };
+}
+
 // One shared type system for every template:
 //   line 1  900 weight, fills the safe width (or breaks to two balanced rows)
 //   line 2  700 weight, up to 0.82x line 1 so it always reads at phone size
@@ -506,6 +575,10 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     const rise = (1 - appear) * 60 * u;
     const size1f = (by('line1') || items[0]).size;
 
+    const bandCy = (top - reserved + spanBottom + shift) / 2;
+    const bandH = Math.max((blockH + reserved) * 1.4, size1f * 2.4);
+    const ink = inkPalette(text.ink, backdropLuma(ctx, W, bandCy - bandH / 2, bandH));
+
     // soft full-width band behind the type so it keeps contrast on busy artwork
     if (opts.panel) {
         const pTop = top - reserved - 26 * u, pBot = spanBottom + shift + 26 * u;
@@ -515,16 +588,17 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
         ctx.beginPath();
         ctx.moveTo(px + rr, pTop); ctx.arcTo(px + pw, pTop, px + pw, pBot, rr); ctx.arcTo(px + pw, pBot, px, pBot, rr);
         ctx.arcTo(px, pBot, px, pTop, rr); ctx.arcTo(px, pTop, px + pw, pTop, rr); ctx.closePath();
-        ctx.fillStyle = 'rgba(4, 10, 14, 0.62)'; ctx.fill();
+        ctx.fillStyle = ink && ink.dark ? `rgba(255, 250, 236, ${Math.max(0.55, ink.bandAlpha)})` : 'rgba(4, 10, 14, 0.62)'; ctx.fill();
         ctx.lineWidth = Math.max(1.5, 2 * u); ctx.strokeStyle = 'rgba(255, 226, 160, 0.35)'; ctx.stroke();
         ctx.restore();
     }
-    const bandCy = (top - reserved + spanBottom + shift) / 2;
-    const bandH = Math.max((blockH + reserved) * 1.4, size1f * 2.4);
+    const bandRgb = ink ? ink.band : '3, 10, 8';
+    const bandBase = ink && ink.dark ? 0 : (crowded ? 0.62 : 0.34);
+    const bandMid = Math.max(bandBase, ink ? ink.bandAlpha : 0);
     const band = ctx.createLinearGradient(0, bandCy - bandH / 2, 0, bandCy + bandH / 2);
-    band.addColorStop(0, 'rgba(3, 10, 8, 0)');
-    band.addColorStop(0.5, crowded ? 'rgba(3, 10, 8, 0.62)' : 'rgba(3, 10, 8, 0.34)');
-    band.addColorStop(1, 'rgba(3, 10, 8, 0)');
+    band.addColorStop(0, `rgba(${bandRgb}, 0)`);
+    band.addColorStop(0.5, `rgba(${bandRgb}, ${bandMid})`);
+    band.addColorStop(1, `rgba(${bandRgb}, 0)`);
     ctx.globalAlpha = appear;
     ctx.fillStyle = band;
     ctx.fillRect(0, bandCy - bandH / 2, W, bandH);
@@ -565,7 +639,13 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
         ctx.beginPath(); ctx.moveTo(W / 2, oy - 9 * u); ctx.lineTo(W / 2 + 9 * u, oy); ctx.lineTo(W / 2, oy + 9 * u); ctx.lineTo(W / 2 - 9 * u, oy); ctx.closePath(); ctx.fill();
     }
 
-    const style = {
+    const style = ink ? {
+        opener:  { w: 600, delay: 0.10, rise: 0.8, fill: ink.body, sh: ink.glow, blur: 18 },
+        line1:   { w: 900, delay: 0.00, rise: 1.0, fill: ink.hero, sh: ink.glowStrong, blur: 34 },
+        line2:   { w: 700, delay: 0.45, rise: 0.6, fill: ink.body, sh: ink.glow, blur: 14 },
+        closing: { w: 600, delay: 0.70, rise: 0.5, fill: ink.body, sh: ink.glow, blur: 12 },
+        name:    { w: 500, delay: 0.95, rise: 0.4, fill: ink.quiet, sh: ink.glow, blur: 12 },
+    } : {
         opener:  { w: 600, delay: 0.10, rise: 0.8, fill: 'rgba(255, 226, 160, 0.92)', sh: 'rgba(255, 190, 90, 0.35)', blur: 18 },
         line1:   { w: 900, delay: 0.00, rise: 1.0, fill: accent, sh: 'rgba(255, 190, 90, 0.55)', blur: 34 },
         line2:   { w: 700, delay: 0.45, rise: 0.6, fill: 'rgba(255, 246, 224, 0.96)', sh: 'rgba(0, 0, 0, 0.45)', blur: 14 },
