@@ -151,7 +151,20 @@ tbody tr:active{background:rgba(228,199,131,.12)}
 .times span{display:block;font-size:10.5px;color:#8fa496}
 .times b{display:block;margin-top:2px;font-size:14px;color:#f3ead0;font-weight:700}
 .times div.hi b{color:var(--gold)}
-.sheet .grab{margin:10px 0 0;text-align:center;font-size:11px;color:#7d9285}
+
+
+
+
+/* variant B: small ornament in the empty tile */
+.times div.orn-cell{background:rgba(228,199,131,.04);border-color:rgba(228,199,131,.16);display:flex;align-items:center;justify-content:center}
+.times div.orn-cell svg{width:20px;height:20px;opacity:.55}
+
+
+/* thin ornamental rule that closes the card */
+.sheet .fin{margin:12px 0 2px;display:flex;align-items:center;justify-content:center;gap:8px;opacity:.55}
+.sheet .fin i{display:block;height:1px;width:38%;background:linear-gradient(90deg,rgba(228,199,131,0),rgba(228,199,131,.85))}
+.sheet .fin i:last-child{background:linear-gradient(270deg,rgba(228,199,131,0),rgba(228,199,131,.85))}
+.sheet .fin b{display:block;width:7px;height:7px;border:1px solid rgba(228,199,131,.9);transform:rotate(45deg)}
 
 @media print{
  @page{size:A4 portrait;margin:0}
@@ -267,7 +280,7 @@ tbody tr:active{background:rgba(228,199,131,.12)}
       <h3 id="sheet-title"></h3>
       <span class="sd" id="sheet-date"></span>
       <div class="times" id="sheet-times"></div>
-      <p class="grab noprint">اسحب الكارت بإيدك، بيميل معاك</p>
+      <div class="fin" aria-hidden="true"><i></i><b></b><i></i></div>
     </div>
   </div>
 </div>
@@ -319,12 +332,14 @@ var DAYSHEET=(function(){
   tTimes=$('sheet-times'), p3d=$('sheet3d'), lastRow=null;
  var LAB=[['الإمساك',1,1],['الفجر',2,0],['الشروق',3,0],['الظهر',4,0],['العصر',5,0],['المغرب (الإفطار)',6,1],['العشاء',7,0]];
  function open(row){
-  var c=row.cells, small=c[0].querySelector('small');
-  tTitle.textContent=c[0].textContent.replace(small?small.textContent:'','').trim();
+  var c=row.cells, cell=c[0].cloneNode(true), dy0=cell.querySelector('.dy'); if(dy0) dy0.parentNode.removeChild(dy0);
+  var small=cell.querySelector('small');
+  tTitle.textContent=cell.textContent.replace(small?small.textContent:'','').trim();
   tDate.textContent=small?small.textContent.trim():'';
   var h='';
   for(var k=0;k<LAB.length;k++) h+='<div'+(LAB[k][2]?' class="hi"':'')+'><span>'+LAB[k][0]+'</span><b>'+c[LAB[k][1]].textContent.trim()+'</b></div>';
-  tTimes.innerHTML=h; lastRow=row;
+  tTimes.innerHTML=h+'<div class="orn-cell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e4c783" stroke-width=".8" aria-hidden="true"><path d="M12 1.6 14 9.4 21.9 12 14 14.6 12 22.4 10 14.6 2.1 12 10 9.4Z"/><circle cx="12" cy="12" r="2.6" stroke-opacity=".8"/></svg></div>';
+  lastRow=row;
   sheet.hidden=false;
   p3d.style.setProperty('--rx','0deg'); p3d.style.setProperty('--ry','0deg'); p3d.style.setProperty('--sc','1');
   requestAnimationFrame(function(){requestAnimationFrame(function(){sheet.classList.add('open')})});
@@ -354,7 +369,7 @@ $('print').onclick=function(){window.print()};
 var tilt=(function(){
  var card=$('card'), tbody=$('rows'), reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches,
   phone=window.matchMedia('(max-width:699px)'), fine=window.matchMedia('(hover:hover) and (pointer:fine)'),
-  MAX=19, active=null, raf=0, last={x:0,y:0};
+  MAX=19, active=null, raf=0, last={x:0,y:0}, moved=false, sx=0, sy=0;
  function targetFor(e){
   if(!phone.matches) return card;
   var tr=e.target.closest ? e.target.closest('tr') : null;
