@@ -126,12 +126,56 @@ tr.friday td.d{color:#f0d796}
   tr.today td{background:none!important}
 }
 
+
+/* ===== tabs + calendar + day sheet ===== */
+.tabs{display:flex;gap:8px;justify-content:center;margin:14px 0 2px;transform:translateZ(14px)}
+.tabs button{flex:1 1 0;max-width:170px;min-height:42px;border-radius:999px;border:1px solid rgba(228,199,131,.4);background:rgba(7,27,23,.75);color:#d3dfd6;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.tabs button[aria-selected="true"]{background:linear-gradient(135deg,#f0d796,#d9b45f);color:#241a05;border-color:transparent;box-shadow:0 8px 20px -12px rgba(228,199,131,.9)}
+.calcap{text-align:center;font-size:11.5px;color:#8fa496;margin:10px 0 0}
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:8px;transform:translateZ(10px)}
+@media(min-width:700px){.cal{grid-template-columns:repeat(7,1fr);gap:10px}}
+.day{position:relative;padding:9px 4px 8px;border-radius:15px;border:1px solid rgba(228,199,131,.22);background:linear-gradient(158deg,rgba(22,62,50,.95),rgba(9,32,26,.97));color:inherit;font-family:inherit;cursor:pointer;text-align:center;touch-action:pan-y;-webkit-user-select:none;user-select:none;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));
+  transition:transform .5s cubic-bezier(.22,1.35,.36,1),box-shadow .3s ease;will-change:transform}
+.day.is-live{transition:transform .06s linear,box-shadow .2s ease;box-shadow:0 22px 34px -22px rgba(0,0,0,.98),0 0 0 1px rgba(228,199,131,.45)}
+.day .n{display:block;font-family:'Amiri',serif;font-size:19px;line-height:1.5;color:var(--gold-soft)}
+.day .g{display:block;font-size:10.5px;color:#8fa496;margin-top:-2px}
+.day .t{display:block;margin-top:6px;font-size:11px;color:#b9cabd;white-space:nowrap}
+.day .t b{color:var(--gold);font-weight:700}
+.day.today{box-shadow:0 0 0 1px rgba(228,199,131,.65),0 0 26px -12px rgba(228,199,131,.6)}
+.day.friday .n{color:#f0d796}
+
+/* day sheet */
+.sheet{position:fixed;inset:0;z-index:60;display:grid;place-items:end center;padding:14px}
+.sheet[hidden]{display:none}
+.sheet .backdrop{position:absolute;inset:0;background:rgba(3,12,10,.74);opacity:0;transition:opacity .3s ease;border:0;padding:0;cursor:pointer;width:100%;height:100%}
+.sheet.open .backdrop{opacity:1}
+.sheet .panel{position:relative;width:100%;max-width:430px;margin-bottom:6px;border-radius:24px;padding:16px 16px 14px;
+  border:1px solid rgba(228,199,131,.4);background:linear-gradient(158deg,#16432f 0%,#0d2a22 55%,#08201a 100%);
+  box-shadow:0 34px 70px -26px rgba(0,0,0,.98),0 0 0 1px rgba(228,199,131,.07) inset;
+  transform:translateY(26px) scale(.94);opacity:0;
+  transition:transform .36s cubic-bezier(.22,1.32,.36,1),opacity .24s ease}
+.sheet.open .panel{transform:translateY(0) scale(1);opacity:1}
+.sheet .panel3d{transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));
+  transition:transform .55s cubic-bezier(.22,1.35,.36,1);will-change:transform}
+.sheet .panel3d.is-live{transition:transform .06s linear}
+.sheet .shut{position:absolute;top:10px;inset-inline-end:10px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(228,199,131,.4);background:rgba(7,27,23,.8);color:var(--gold);font-size:17px;line-height:1;cursor:pointer}
+.sheet h3{margin:6px 0 2px;font-family:'Amiri',serif;font-size:24px;color:var(--gold-soft);text-align:center}
+.sheet .sd{display:block;text-align:center;font-size:12.5px;color:#8fa496;margin-bottom:10px}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 4px;margin-top:4px}
+.times div{text-align:center;padding:6px 2px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid rgba(228,199,131,.12)}
+.times span{display:block;font-size:10.5px;color:#8fa496}
+.times b{display:block;margin-top:2px;font-size:14px;color:#f3ead0;font-weight:700}
+.times div.hi b{color:var(--gold)}
+.sheet .grab{margin:10px 0 0;text-align:center;font-size:11px;color:#7d9285}
+
 @media print{
  @page{size:A4 portrait;margin:0}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  html,body{background:#071b17!important;color:#f3ead0!important}
  main{max-width:none;padding:8mm}
- .ctl,.btn,.noprint,.center,.hint{display:none!important}
+ .ctl,.btn,.noprint,.center,.hint,.tabs,.cal,.calcap,.sheet{display:none!important}
+ .tw[hidden]{display:block!important}
  .logo{width:46px;height:46px;display:block;margin:0 auto}
  h1{color:#f5deb0!important;font-size:21px;margin:2px 0}
  .head{margin:0}
@@ -192,7 +236,13 @@ tr.friday td.d{color:#f0d796}
     <span class="c3d-city" id="cityline"></span>
   </div>
   <p class="small" id="start"></p>
-  <div class="tw"><table>
+  <div class="tabs" role="tablist" aria-label="طريقة العرض">
+  <button type="button" id="tab-cal" role="tab" aria-selected="true" aria-controls="cal">تقويم</button>
+  <button type="button" id="tab-list" role="tab" aria-selected="false" aria-controls="listView">قايمة</button>
+</div>
+<p class="calcap noprint">الإمساك · الإفطار</p>
+<div class="cal" id="cal" role="list" aria-label="تقويم الإمساكية"></div>
+<div class="tw" id="listView" hidden><table>
   <thead><tr><th>اليوم</th><th class="i">الإمساك</th><th>الفجر</th><th>الشروق</th><th>الظهر</th><th>العصر</th><th class="i">المغرب (الإفطار)</th><th>العشاء</th></tr></thead>
   <tbody id="rows"><tr class=""><td class="d">١ رمضان<small>الاثنين ٨ فبراير</small></td><td class="i" data-l="الإمساك">٥:٠٣ ص</td><td data-l="الفجر">٥:١٣ ص</td><td data-l="الشروق">٦:٤١ ص</td><td data-l="الظهر">١٢:٠٩ م</td><td data-l="العصر">٣:١٥ م</td><td class="i" data-l="المغرب (الإفطار)">٥:٣٨ م</td><td data-l="العشاء">٦:٥٧ م</td></tr>
 <tr class=""><td class="d">٢ رمضان<small>الثلاثاء ٩ فبراير</small></td><td class="i" data-l="الإمساك">٥:٠٢ ص</td><td data-l="الفجر">٥:١٢ ص</td><td data-l="الشروق">٦:٤٠ ص</td><td data-l="الظهر">١٢:٠٩ م</td><td data-l="العصر">٣:١٥ م</td><td class="i" data-l="المغرب (الإفطار)">٥:٣٨ م</td><td data-l="العشاء">٦:٥٧ م</td></tr>
@@ -231,6 +281,20 @@ tr.friday td.d{color:#f0d796}
 </section>
 </div>
 
+
+<div class="sheet" id="sheet" hidden>
+  <button class="backdrop" type="button" id="sheet-bg" aria-label="إغلاق"></button>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" id="sheet-panel">
+    <button class="shut" type="button" id="sheet-x" aria-label="إغلاق">✕</button>
+    <div class="panel3d" id="sheet3d">
+      <h3 id="sheet-title"></h3>
+      <span class="sd" id="sheet-date"></span>
+      <div class="times" id="sheet-times"></div>
+      <p class="grab noprint">اسحب الكارت بإيدك، بيميل معاك</p>
+    </div>
+  </div>
+</div>
+
 <div class="center noprint"><a class="btn" href="https://ramadankarym.github.io/">العدّاد التنازلي</a></div>
 <p class="made">جميع الحقوق محفوظة <a class="brand-link" href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(228,199,131,.55);text-underline-offset:3px">رمضان كريم</a><br><a href="https://ramadankarym.github.io/terms/">شروط الاستخدام</a></p>
 </main>
@@ -266,11 +330,71 @@ function render(){
  $('rows').innerHTML=rows;
  $('cityline').textContent=R.cityName+' · '+R.how;
  if(window.__rkTilt) window.__rkTilt.rows();
+ if(window.__rkCal) window.__rkCal.build();
  var first=new Intl.DateTimeFormat('ar-EG',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(START+shift*864e5+12*36e5));
  $('start').textContent='أول رمضان ١٤٤٨ المتوقع: '+first+(shift===0?' (حسب إعلان مصر)':shift<0?' (قبل إعلان مصر بيوم)':' (بعد إعلان مصر بيوم)')+'. ممكن يختلف يوم حسب رؤية الهلال في بلدك، عدّل البداية من القائمة.';
  $('note').textContent='مواقيت تقريبية · طريقة الحساب: '+P.METHODS[R.method].name+(P.METHODS[R.method].ishaMin?' (العشاء بعد المغرب بـ ٩٠ دقيقة و١٢٠ في رمضان)':'')+' · الإمساك = الفجر ناقص ١٠ دقائق · المغرب = وقت الإفطار. الحساب يتم على جهازك ولا يُرسل موقعك لأي جهة.';
  document.title='إمساكية رمضان ١٤٤٨ - '+R.cityName;
 }
+
+/* ---------- calendar + tabs + day sheet (presentation over the same table) ---------- */
+var CAL=(function(){
+ var cal=$('cal'), listView=$('listView'), tabCal=$('tab-cal'), tabList=$('tab-list'),
+  sheet=$('sheet'), panel=$('sheet-panel'), bg=$('sheet-bg'), x=$('sheet-x'),
+  tTitle=$('sheet-title'), tDate=$('sheet-date'), tTimes=$('sheet-times'), p3d=$('sheet3d'), lastCell=null;
+ var LAB=[['الإمساك',1,1],['الفجر',2,0],['الشروق',3,0],['الظهر',4,0],['العصر',5,0],['المغرب (الإفطار)',6,1],['العشاء',7,0]];
+ function build(){
+  var rows=document.querySelectorAll('#rows tr'), out='';
+  for(var i=0;i<rows.length;i++){
+   var c=rows[i].cells, d=c[0], small=d.querySelector('small');
+   var dayTxt=d.textContent.replace(small?small.textContent:'','').trim();
+   out+='<button type="button" class="day'+(rows[i].classList.contains('today')?' today':'')+(rows[i].classList.contains('friday')?' friday':'')+'" role="listitem" data-i="'+i+'">'
+     +'<span class="n">'+dayTxt+'</span>'
+     +'<span class="g">'+(small?small.textContent.trim():'')+'</span>'
+     +'<span class="t"><b>'+c[1].textContent.trim()+'</b> · '+c[6].textContent.trim()+'</span></button>';
+  }
+  cal.innerHTML=out;
+ }
+ function openDay(i,cell){
+  var row=document.querySelectorAll('#rows tr')[i]; if(!row) return;
+  var c=row.cells, small=c[0].querySelector('small');
+  tTitle.textContent=c[0].textContent.replace(small?small.textContent:'' ,'').trim();
+  tDate.textContent=small?small.textContent.trim():'';
+  var h='';
+  for(var k=0;k<LAB.length;k++){
+   h+='<div'+(LAB[k][2]?' class="hi"':'')+'><span>'+LAB[k][0]+'</span><b>'+c[LAB[k][1]].textContent.trim()+'</b></div>';
+  }
+  tTimes.innerHTML=h;
+  lastCell=cell||null;
+  sheet.hidden=false;
+  p3d.style.setProperty('--rx','0deg'); p3d.style.setProperty('--ry','0deg'); p3d.style.setProperty('--sc','1');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){sheet.classList.add('open')})});
+  x.focus({preventScroll:true});
+ }
+ function close(){
+  sheet.classList.remove('open');
+  setTimeout(function(){sheet.hidden=true;},300);
+  if(lastCell) lastCell.focus({preventScroll:true});
+ }
+ function view(name){
+  var isCal=name!=='list';
+  tabCal.setAttribute('aria-selected',isCal?'true':'false');
+  tabList.setAttribute('aria-selected',isCal?'false':'true');
+  cal.hidden=!isCal; document.querySelector('.calcap').hidden=!isCal;
+  listView.hidden=isCal;
+ }
+ cal.addEventListener('click',function(e){
+  var d=e.target.closest?e.target.closest('.day'):null;
+  if(d) openDay(+d.getAttribute('data-i'),d);
+ });
+ tabCal.onclick=function(){view('cal')};
+ tabList.onclick=function(){view('list')};
+ bg.onclick=close; x.onclick=close;
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sheet.hidden) close(); });
+ return {build:build,open:openDay,close:close,view:view};
+})();
+
+window.__rkCal=CAL; CAL.build();
 ['country','city','method','shift'].forEach(function(id){P.enhance($(id))});
 P.mount({country:$('country'),city:$('city'),gps:$('gps'),method:$('method')},function(r){R=r;render()});
 $('shift').addEventListener('change',function(){shift=+$('shift').value;render()});
@@ -282,8 +406,11 @@ var tilt=(function(){
   phone=window.matchMedia('(max-width:699px)'), fine=window.matchMedia('(hover:hover) and (pointer:fine)'),
   MAX=19, active=null, raf=0, last={x:0,y:0};
  function targetFor(e){
+  if(!e.target||!e.target.closest) return null;
+  var day=e.target.closest('.day'); if(day) return day;
+  var pan=e.target.closest('.panel3d'); if(pan) return pan;
   if(!phone.matches) return card;
-  var tr=e.target.closest ? e.target.closest('tr') : null;
+  var tr=e.target.closest('tr');
   return (tr && tbody.contains(tr)) ? tr : null;
  }
  function paint(el,x,y,deg,glow){
@@ -325,7 +452,7 @@ var tilt=(function(){
   if(!active||reduce) return;
   last={x:e.clientX,y:e.clientY};
   if(raf) return;
-  raf=requestAnimationFrame(function(){raf=0;paint(active,last.x,last.y,MAX,true)});
+  raf=requestAnimationFrame(function(){raf=0;if(!active)return;paint(active,last.x,last.y,MAX,true)});
  }
  function up(){ if(active){clear(active); active=null;} }
  function hover(e){
@@ -342,6 +469,7 @@ var tilt=(function(){
  if(fine.matches){card.addEventListener('pointermove',hover,{passive:true});card.addEventListener('pointerleave',leave);}
  // rebuild-safe: nothing to bind on rows (event delegation)
  var api={rows:function(){ if(active){active=null;} }};
+ window.__rkCal=CAL;
  window.__rkTilt=api; return api;
 })();
 })();
