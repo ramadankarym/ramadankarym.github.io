@@ -372,10 +372,25 @@ async function checkToday(all, pageId, tz, now) {
       console.log(`CHECK ${label} (story, ${post.when}): published as ${post.post_id}`);
       continue;
     }
+    // Ask each object only for fields it answers. A reel is a Video and reports
+    // status/publishing_phase; a photo post has neither status nor
+    // scheduled_publish_time, and Meta rejects the whole request with #100 when
+    // one field does not belong to the node — which used to mark every photo
+    // entry as a failure. Try the kind's fields, then fall back to the smallest
+    // set every node answers.
+    const fieldSets = kind === 'reel'
+      ? ['status,permalink_url', 'id,permalink_url']
+      : ['id,scheduled_publish_time,permalink_url', 'id,permalink_url'];
     try {
-      const res = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=status,permalink_url&access_token=${encodeURIComponent(TOKEN)}`);
-      const b = await res.json().catch(() => ({}));
-      if (b.error) { console.log(`CHECK ${label} (${kind}, ${post.when}): Meta read failed: ${b.error.message}`); bad += 1; continue; }
+      let b = null;
+      let lastError = null;
+      for (const fields of fieldSets) {
+        const res = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=${fields}&access_token=${encodeURIComponent(TOKEN)}`);
+        const body = await res.json().catch(() => ({}));
+        if (!body.error) { b = body; break; }
+        lastError = body.error;
+      }
+      if (!b) { console.log(`CHECK ${label} (${kind}, ${post.when}): Meta read failed: ${lastError.message}`); bad += 1; continue; }
       const st = b.status || {};
       const pub = st.publishing_phase || {};
       const ok = pub.publish_status === 'scheduled' || pub.publish_status === 'published';
@@ -385,8 +400,17 @@ async function checkToday(all, pageId, tz, now) {
       } else if (kind === 'reel' && st.video_status && st.video_status !== 'ready' && pub.publish_status === 'scheduled') {
         console.log(`CHECK ${label} (${kind}, ${post.when}): scheduled but video_status=${st.video_status} — not processed yet`);
         bad += 1;
-      } else {
+      } else if (kind === 'reel') {
         console.log(`CHECK ${label} (${kind}, ${post.when}): ${pub.publish_status || st.video_status || 'ok'}${b.permalink_url ? ` ${b.permalink_url}` : ''}`);
+      } else if (b.permalink_url || b.scheduled_publish_time) {
+        const when = b.scheduled_publish_time ? new Date(b.scheduled_publish_time * 1000).toISOString() : '';
+        console.log(`CHECK ${label} (${kind}, ${post.when}): ${when ? `scheduled ${when}` : 'published'}${b.permalink_url ? ` ${b.permalink_url}` : ''}`);
+      } else if (ahead > 0) {
+        // The post exists on the Page and its slot has not come yet: it is queued.
+        console.log(`CHECK ${label} (${kind}, ${post.when}): queued, ${Math.round(ahead / 60)} min before its slot`);
+      } else {
+        console.log(`CHECK ${label} (${kind}, ${post.when}): no permalink and no scheduled time — check it on the Page`);
+        bad += 1;
       }
     } catch (e) {
       console.log(`CHECK ${label}: ${e.message}`);
