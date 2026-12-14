@@ -13,7 +13,7 @@ So: no backend, no database, no login, no third-party script we don't already sh
 ## Brand
 
 - The name is «رمضان كريم» / "Ramadan Kareem". Never a personal name, never "Ramadan1448", never a variant spelling.
-- The owner's name stays off everything public: pages, repo, commits, metadata, images, videos. The copyright line is "جميع الحقوق محفوظة رمضان كريم" / "All rights reserved Ramadan Kareem".
+- The owner's real name appears in one place only: the author's structured data, the `Person` JSON-LD (`"name": "Hamada Zakaria Dawod"`, with his GitHub profile as `sameAs`). Anywhere a visitor can see it, it stays off: page text, design, images, videos, posts and visible metadata. It also stays off the repo and commits. The copyright line is "جميع الحقوق محفوظة رمضان كريم" / "All rights reserved Ramadan Kareem".
 - The logo is his original drawing: brass cannon and wheels sitting outside the gold ring. Use the file as it is. Never redraw it, restyle it in 3D, extend the barrel, crop the ring, or recolour it. Only the favicon and the share image use the circle-cropped version.
 - The repo deliberately has no code license. Do not add one.
 
