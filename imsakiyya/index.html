@@ -126,12 +126,39 @@ tr.friday td.d{color:#f0d796}
   tr.today td{background:none!important}
 }
 
+
+/* ===== day sheet (tap a day to open it big) ===== */
+tbody tr{cursor:pointer}
+tbody tr:active{background:rgba(228,199,131,.12)}
+.sheet{position:fixed;inset:0;z-index:60;display:grid;place-items:end center;padding:14px}
+.sheet[hidden]{display:none}
+.sheet .backdrop{position:absolute;inset:0;background:rgba(3,12,10,.74);opacity:0;transition:opacity .3s ease;border:0;padding:0;cursor:pointer;width:100%;height:100%}
+.sheet.open .backdrop{opacity:1}
+.sheet .panel{position:relative;width:100%;max-width:430px;margin-bottom:6px;border-radius:24px;padding:16px 16px 14px;
+  border:1px solid rgba(228,199,131,.4);background:linear-gradient(158deg,#16432f 0%,#0d2a22 55%,#08201a 100%);
+  box-shadow:0 34px 70px -26px rgba(0,0,0,.98),0 0 0 1px rgba(228,199,131,.07) inset;
+  transform:translateY(26px) scale(.94);opacity:0;
+  transition:transform .36s cubic-bezier(.22,1.32,.36,1),opacity .24s ease}
+.sheet.open .panel{transform:translateY(0) scale(1);opacity:1}
+.sheet .panel3d{transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));
+  transition:transform .55s cubic-bezier(.22,1.35,.36,1);will-change:transform}
+.sheet .panel3d.is-live{transition:transform .06s linear}
+.sheet .shut{position:absolute;top:10px;inset-inline-end:10px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(228,199,131,.4);background:rgba(7,27,23,.8);color:var(--gold);font-size:17px;line-height:1;cursor:pointer}
+.sheet h3{margin:6px 0 2px;font-family:'Amiri',serif;font-size:24px;color:var(--gold-soft);text-align:center}
+.sheet .sd{display:block;text-align:center;font-size:12.5px;color:#8fa496;margin-bottom:10px}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 4px;margin-top:4px}
+.times div{text-align:center;padding:6px 2px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid rgba(228,199,131,.12)}
+.times span{display:block;font-size:10.5px;color:#8fa496}
+.times b{display:block;margin-top:2px;font-size:14px;color:#f3ead0;font-weight:700}
+.times div.hi b{color:var(--gold)}
+.sheet .grab{margin:10px 0 0;text-align:center;font-size:11px;color:#7d9285}
+
 @media print{
  @page{size:A4 portrait;margin:0}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  html,body{background:#071b17!important;color:#f3ead0!important}
  main{max-width:none;padding:8mm}
- .ctl,.btn,.noprint,.center,.hint{display:none!important}
+ .ctl,.btn,.noprint,.center,.hint,.sheet{display:none!important}
  .logo{width:46px;height:46px;display:block;margin:0 auto}
  h1{color:#f5deb0!important;font-size:21px;margin:2px 0}
  .head{margin:0}
@@ -231,6 +258,20 @@ tr.friday td.d{color:#f0d796}
 </section>
 </div>
 
+
+<div class="sheet" id="sheet" hidden>
+  <button class="backdrop" type="button" id="sheet-bg" aria-label="إغلاق"></button>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <button class="shut" type="button" id="sheet-x" aria-label="إغلاق">✕</button>
+    <div class="panel3d" id="sheet3d">
+      <h3 id="sheet-title"></h3>
+      <span class="sd" id="sheet-date"></span>
+      <div class="times" id="sheet-times"></div>
+      <p class="grab noprint">اسحب الكارت بإيدك، بيميل معاك</p>
+    </div>
+  </div>
+</div>
+
 <div class="center noprint"><a class="btn" href="https://ramadankarym.github.io/">العدّاد التنازلي</a></div>
 <p class="made">جميع الحقوق محفوظة <a class="brand-link" href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(228,199,131,.55);text-underline-offset:3px">رمضان كريم</a><br><a href="https://ramadankarym.github.io/terms/">شروط الاستخدام</a></p>
 </main>
@@ -271,6 +312,39 @@ function render(){
  $('note').textContent='مواقيت تقريبية · طريقة الحساب: '+P.METHODS[R.method].name+(P.METHODS[R.method].ishaMin?' (العشاء بعد المغرب بـ ٩٠ دقيقة و١٢٠ في رمضان)':'')+' · الإمساك = الفجر ناقص ١٠ دقائق · المغرب = وقت الإفطار. الحساب يتم على جهازك ولا يُرسل موقعك لأي جهة.';
  document.title='إمساكية رمضان ١٤٤٨ - '+R.cityName;
 }
+
+/* ---------- tap a day: open it big (the table stays the source) ---------- */
+var DAYSHEET=(function(){
+ var sheet=$('sheet'), bg=$('sheet-bg'), x=$('sheet-x'), tTitle=$('sheet-title'), tDate=$('sheet-date'),
+  tTimes=$('sheet-times'), p3d=$('sheet3d'), lastRow=null;
+ var LAB=[['الإمساك',1,1],['الفجر',2,0],['الشروق',3,0],['الظهر',4,0],['العصر',5,0],['المغرب (الإفطار)',6,1],['العشاء',7,0]];
+ function open(row){
+  var c=row.cells, small=c[0].querySelector('small');
+  tTitle.textContent=c[0].textContent.replace(small?small.textContent:'','').trim();
+  tDate.textContent=small?small.textContent.trim():'';
+  var h='';
+  for(var k=0;k<LAB.length;k++) h+='<div'+(LAB[k][2]?' class="hi"':'')+'><span>'+LAB[k][0]+'</span><b>'+c[LAB[k][1]].textContent.trim()+'</b></div>';
+  tTimes.innerHTML=h; lastRow=row;
+  sheet.hidden=false;
+  p3d.style.setProperty('--rx','0deg'); p3d.style.setProperty('--ry','0deg'); p3d.style.setProperty('--sc','1');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){sheet.classList.add('open')})});
+  x.focus({preventScroll:true});
+ }
+ function close(){
+  sheet.classList.remove('open');
+  setTimeout(function(){sheet.hidden=true;},300);
+  if(lastRow) lastRow.focus&&lastRow.focus({preventScroll:true});
+ }
+ document.getElementById('rows').addEventListener('click',function(e){
+  if(window.__rkTilt&&window.__rkTilt.dragged()) return;
+  var tr=e.target.closest?e.target.closest('tr'):null;
+  if(tr&&this.contains(tr)) open(tr);
+ });
+ bg.onclick=close; x.onclick=close;
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sheet.hidden) close(); });
+ return {open:open,close:close};
+})();
+
 ['country','city','method','shift'].forEach(function(id){P.enhance($(id))});
 P.mount({country:$('country'),city:$('city'),gps:$('gps'),method:$('method')},function(r){R=r;render()});
 $('shift').addEventListener('change',function(){shift=+$('shift').value;render()});
@@ -317,15 +391,16 @@ var tilt=(function(){
  function down(e){
   if(reduce) return;
   var el=targetFor(e); if(!el) return;
-  active=el; el.classList.add('is-live');
+  active=el; moved=false; sx=e.clientX; sy=e.clientY; el.classList.add('is-live');
   if(el.setPointerCapture&&e.pointerId!=null){try{el.setPointerCapture(e.pointerId)}catch(err){}}
   paint(el,e.clientX,e.clientY,MAX,true);
  }
  function move(e){
   if(!active||reduce) return;
   last={x:e.clientX,y:e.clientY};
+  if(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8) moved=true;
   if(raf) return;
-  raf=requestAnimationFrame(function(){raf=0;paint(active,last.x,last.y,MAX,true)});
+  raf=requestAnimationFrame(function(){raf=0;if(!active)return;paint(active,last.x,last.y,MAX,true)});
  }
  function up(){ if(active){clear(active); active=null;} }
  function hover(e){
@@ -341,7 +416,7 @@ var tilt=(function(){
  document.addEventListener('pointercancel',up,{passive:true});
  if(fine.matches){card.addEventListener('pointermove',hover,{passive:true});card.addEventListener('pointerleave',leave);}
  // rebuild-safe: nothing to bind on rows (event delegation)
- var api={rows:function(){ if(active){active=null;} }};
+ var api={rows:function(){ if(active){active=null;} },dragged:function(){ return moved; }};
  window.__rkTilt=api; return api;
 })();
 })();
