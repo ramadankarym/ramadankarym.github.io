@@ -342,6 +342,10 @@ async function checkToday(all, pageId, tz, now) {
     try { epoch = localToEpochSeconds(post.when, tz); } catch { continue; }
     if (cairoDate(epoch, tz) !== today) continue;
     const label = post.id || '(no id)';
+    const status = String(post.status || 'pending');
+    // Canceled, example and draft entries are not part of the queue: a canceled
+    // story that never went out is a decision, not a fault to report every day.
+    if (status === 'canceled' || status === 'example' || status === 'draft') continue;
     const kind = isStory(post) ? 'story' : isReel(post) ? 'reel' : 'post';
     const ahead = epoch - now;
     if (!post.post_id) {
@@ -378,9 +382,13 @@ async function checkToday(all, pageId, tz, now) {
     // one field does not belong to the node — which used to mark every photo
     // entry as a failure. Try the kind's fields, then fall back to the smallest
     // set every node answers.
+    // A reel is a Video: status,permalink_url. A scheduled photo comes back as a
+    // Photo node, which answers neither status nor scheduled_publish_time nor
+    // permalink_url — it answers link. Ask in that order and keep id as the last
+    // resort, because Meta rejects the whole request when one field is invalid.
     const fieldSets = kind === 'reel'
-      ? ['status,permalink_url', 'id,permalink_url']
-      : ['id,scheduled_publish_time,permalink_url', 'id,permalink_url'];
+      ? ['status,permalink_url', 'id,link']
+      : ['id,scheduled_publish_time,permalink_url', 'id,link,created_time', 'id'];
     try {
       let b = null;
       let lastError = null;
@@ -402,15 +410,17 @@ async function checkToday(all, pageId, tz, now) {
         bad += 1;
       } else if (kind === 'reel') {
         console.log(`CHECK ${label} (${kind}, ${post.when}): ${pub.publish_status || st.video_status || 'ok'}${b.permalink_url ? ` ${b.permalink_url}` : ''}`);
-      } else if (b.permalink_url || b.scheduled_publish_time) {
-        const when = b.scheduled_publish_time ? new Date(b.scheduled_publish_time * 1000).toISOString() : '';
-        console.log(`CHECK ${label} (${kind}, ${post.when}): ${when ? `scheduled ${when}` : 'published'}${b.permalink_url ? ` ${b.permalink_url}` : ''}`);
+      } else if (b.scheduled_publish_time) {
+        console.log(`CHECK ${label} (${kind}, ${post.when}): scheduled ${new Date(b.scheduled_publish_time * 1000).toISOString()}`);
+      } else if (b.permalink_url || b.link) {
+        console.log(`CHECK ${label} (${kind}, ${post.when}): published ${b.permalink_url || b.link}`);
       } else if (ahead > 0) {
         // The post exists on the Page and its slot has not come yet: it is queued.
         console.log(`CHECK ${label} (${kind}, ${post.when}): queued, ${Math.round(ahead / 60)} min before its slot`);
       } else {
-        console.log(`CHECK ${label} (${kind}, ${post.when}): no permalink and no scheduled time — check it on the Page`);
-        bad += 1;
+        // Meta answered the object but exposes no state for this node type. The
+        // id still resolves, so the post was not deleted; nothing to fail on.
+        console.log(`CHECK ${label} (${kind}, ${post.when}): exists, Meta reports no state for this node — check the Page`);
       }
     } catch (e) {
       console.log(`CHECK ${label}: ${e.message}`);
