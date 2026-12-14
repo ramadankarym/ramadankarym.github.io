@@ -1,6 +1,6 @@
 // Greeting-video creator: canvas + MediaRecorder, fully client-side.
 // Scene rendering lives in scenes.js and is deterministic in t.
-import { FORMATS as BASE_FORMATS, drawScene } from './scenes.js?v=22';
+import { FORMATS as BASE_FORMATS, drawScene } from './scenes.js?v=23';
 // 4:5 is the Facebook/Instagram feed size: it is not center-cropped like 9:16.
 const FORMATS = [{ id: 'portrait', width: 1080, height: 1350 }, ...BASE_FORMATS];
 
@@ -40,6 +40,8 @@ const STR = {
     title: 'أنشئ فيديو تهنئة رمضانية',
     sub: 'اختر القالب، اكتب تهنئتك واسمك، ثم حمّل الفيديو جاهزًا للمشاركة. مجاني، بدون اشتراك، بدون علامة مائية.',
     template: 'القالب',
+    ink: 'لون الخط',
+    inks: { white: 'أبيض', gold: 'ذهبي' },
     templates: { night: 'المسحراتي', lanterns: 'خيامية', crescent: 'هلال النيل', mosque: 'القلعة', fanous: 'الفانوس', calligraphy: 'مشربية', iftar: 'مدفع الإفطار', geo: 'زخرفة إسلامية', minaret: 'مآذن القاهرة', dawn: 'فجر القاهرة', quran: 'المصحف', suhoor: 'سفرة السحور', clock: 'ساعة رمضان', taraweeh: 'التراويح', misbaha: 'المسبحة', zeina: 'زينة رمضان', gate: 'بوابة القاهرة', qadr: 'ليلة القدر', najma: 'نجمة الزخرفة', qandeel: 'قناديل المسجد', sajjada: 'سجادة الصلاة', mabkhara: 'المبخرة', pyramids: 'الأهرامات', daymosque: 'الجامع نهارًا', windows: 'نوافذ رمضان', door: 'سفرة الإفطار', dome: 'قبة ومئذنة', tanoura: 'التنورة', canopy: 'الفوانيس المعلقة', medallion: 'ميدالية رمضان' },
     format: 'المقاس',
     formats: { portrait: 'فيسبوك 4:5', story: 'ستوري 9:16', square: 'مربع 1:1', wide: 'عريض 16:9' },
@@ -94,6 +96,8 @@ const STR = {
     title: 'Create a Ramadan greeting video',
     sub: 'Pick a template, write your greeting and name, then download the video, ready to share. Free, no sign-up, no watermark.',
     template: 'Template',
+    ink: 'Text colour',
+    inks: { white: 'White', gold: 'Gold' },
     templates: { night: 'Mesaharaty', lanterns: 'Khayamiya', crescent: 'Nile crescent', mosque: 'The Citadel', fanous: 'The fanous', calligraphy: 'Mashrabiya', iftar: 'Iftar cannon', geo: 'Islamic pattern', minaret: 'Cairo minarets', dawn: 'Cairo dawn', quran: 'The Quran', suhoor: 'Suhoor table', clock: 'Ramadan watch', taraweeh: 'Taraweeh arches', misbaha: 'Prayer beads', zeina: 'Ramadan lights', gate: 'Cairo gate', qadr: 'Night of Power', najma: 'Star medallion', qandeel: 'Mosque lamps', sajjada: 'Prayer rug', mabkhara: 'Incense burner', pyramids: 'The pyramids', daymosque: 'Mosque by day', windows: 'Ramadan windows', door: 'Iftar table', dome: 'Dome and minaret', tanoura: 'Tanoura', canopy: 'Lantern ceiling', medallion: 'Ramadan medallion' },
     format: 'Size',
     formats: { portrait: 'Feed 4:5', story: 'Story 9:16', square: 'Square 1:1', wide: 'Wide 16:9' },
@@ -334,6 +338,37 @@ function playVoice() {
 // Sound controls are injected here so the page markup stays untouched.
 const SOUND_CSS = ".rk-sound { gap: 9px; padding: 12px; border: 1px solid rgba(228, 199, 131, .2); border-radius: 14px; background: rgba(228, 199, 131, .035); }\n.rk-check { display: flex; align-items: center; gap: 10px; min-height: 44px; color: #ecd8a4; font-size: 14px; font-weight: 600; cursor: pointer; }\n.rk-check input { width: 22px; height: 22px; accent-color: #e4c783; }\n.rk-voice-row { display: flex; flex-wrap: wrap; gap: 8px; }\n.rk-voice-row .ambience-button { min-height: 44px; }\n.rk-voice-row .is-rec { border-color: #e0795f; color: #ffd9cc; background: rgba(224, 121, 95, .18); }\n.rk-voice-status:empty { display: none; }\n.rk-hint { color: #9caf9f; font-size: 12px; line-height: 1.7; }\n\n.rk-music-credit a { color: #e4c783; }\n";
 const SOUND_HTML = "<div class=\"rk-field rk-sound\">\n                <span class=\"rk-label\" id=\"t-sound\">الصوت</span>\n                <label class=\"rk-check\"><input type=\"checkbox\" id=\"rk-music\" checked /> <span id=\"t-music\">موسيقى خلفية</span></label>\n                <label class=\"rk-label\" for=\"rk-music-vol\" id=\"t-music-vol\">مستوى الموسيقى</label>\n                <input class=\"rk-range\" id=\"rk-music-vol\" type=\"range\" min=\"10\" max=\"100\" step=\"5\" value=\"55\" />\n                <span class=\"rk-label\" id=\"t-voice\">تعليق صوتي بصوتك (اختياري)</span>\n                <div class=\"rk-voice-row\">\n                  <button class=\"ambience-button\" id=\"rk-voice-rec\" type=\"button\">🎙 سجّل صوتك</button>\n                  <button class=\"ambience-button\" id=\"rk-voice-play\" type=\"button\" hidden>▶ استمع</button>\n                  <button class=\"ambience-button\" id=\"rk-voice-del\" type=\"button\" hidden>حذف التسجيل</button>\n                </div>\n                <span class=\"rk-note rk-voice-status\" id=\"rk-voice-status\" aria-live=\"polite\"></span>\n                <span class=\"rk-hint\" id=\"rk-voice-hint\"></span>\n              </div>";
+// Text colour: white, gold or black for the whole greeting. Tap the active one again to go
+// back to the template's own palette.
+const INK_KEYS = ['white', 'gold'];
+function renderInkPills() {
+  const box = $('rk-inks');
+  if (!box) return;
+  box.textContent = '';
+  for (const v of INK_KEYS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'rk-pill';
+    b.textContent = s().inks[v];
+    b.setAttribute('aria-pressed', String(state.ink === v));
+    b.addEventListener('click', () => {
+      state.ink = state.ink === v ? '' : v;
+      renderInkPills();
+      startPreview();
+    });
+    box.appendChild(b);
+  }
+}
+
+function injectInk() {
+  if ($('rk-inks')) return;
+  const anchor = $('rk-formats').closest('.rk-field');
+  const field = document.createElement('div');
+  field.className = 'rk-field';
+  field.innerHTML = '<span class="rk-label" id="t-ink"></span><div class="rk-pills" id="rk-inks" role="group"></div>';
+  anchor.insertAdjacentElement('afterend', field);
+}
+
 function injectSound() {
   if ($('rk-music')) return;
   try { injectPin(); } catch (e) { console.warn(e); }
@@ -351,7 +386,7 @@ const CREDIT = {
 const canvas = $('rk-canvas');
 const state = {
   lang: (document.documentElement.lang || 'ar').toLowerCase().startsWith('en') ? 'en' : 'ar',
-  template: 'night', format: /iphone|ipad|ipod/i.test(navigator.userAgent || '') ? 'portrait' : 'story', duration: 8, recording: false, video: null, photo: null,
+  template: 'night', format: /iphone|ipad|ipod/i.test(navigator.userAgent || '') ? 'portrait' : 'story', duration: 8, recording: false, video: null, photo: null, ink: '',
   sizes: { opener: 1, line1: 1, line2: 1, closing: 1, name: 1 },
 };
 
@@ -393,7 +428,7 @@ const s = () => STR[state.lang];
 function sceneText() {
   return {
     opener: $('rk-opener').value, line1: $('rk-line1').value, line2: $('rk-line2').value, closing: $('rk-closing').value, name: $('rk-name').value,
-    namePrefix: $('rk-name').value.trim() ? s().namePrefix : '', sizes: state.sizes, font: 'Cairo, Tajawal, sans-serif', dir: s().dir, photo: state.photo,
+    namePrefix: $('rk-name').value.trim() ? s().namePrefix : '', sizes: state.sizes, font: 'Cairo, Tajawal, sans-serif', dir: s().dir, photo: state.photo, ink: state.ink || undefined,
   };
 }
 
@@ -767,6 +802,8 @@ function renderControls() {
   $('t-sub').textContent = t.sub;
   $('t-template').textContent = t.template;
   $('t-format').textContent = t.format;
+  if ($('t-ink')) $('t-ink').textContent = t.ink;
+  renderInkPills();
   $('t-lang').textContent = t.lang;
   $('t-opener').textContent = t.opener;
   $('t-closing').textContent = t.closing;
@@ -812,6 +849,7 @@ function renderControls() {
 }
 
 function init() {
+  injectInk();
   injectSound();
   $('rk-line1').value = s().line1Default;
   $('rk-line2').value = s().line2Default;
