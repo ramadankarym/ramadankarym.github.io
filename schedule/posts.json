@@ -43,16 +43,23 @@
       "kind": "reel",
       "video": "schedule-videos/3-ayah_183_reel.mp4",
       "text": "آيات الصيام — ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ﴾\nسورة البقرة · الآية ١٨٣ · تلاوة عبد الباسط عبد الصمد (مرتل)\nإيه أكتر آية بتحب تسمعها في رمضان؟ ابعت الريل لحد تحب يسمعها معاك.\n👇\n🔗 https://ramadankarym.github.io/\n▶️ يوتيوب: https://www.youtube.com/@ramadankareem_eg\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n#رمضان_كريم #عداد_رمضان #كم_باقي",
-      "status": "pending",
-      "post_id": null
+      "status": "scheduled",
+      "post_id": "2637796356642544",
+      "scheduled_for_utc": "2026-12-14T18:45:00.000Z",
+      "scheduled_at": "2026-12-14T13:33:30.802Z",
+      "error": null
     },
     {
       "id": "2026-12-14-page-card-2120",
       "when": "2026-12-14T21:20",
       "image": "schedule-images/1-Page_card_1214_54.png",
       "text": "تحدي ٧ أيام 🌙 ٥ دقايق قرآن كل يوم. هتبدأ إمتى؟ وابعت الكارت لحد يبدأ معاك. باقي على رمضان ٥٤ يوم.\nhttps://ramadankarym.github.io/\nيوتيوب https://www.youtube.com/@ramadankareem_eg\nصفحتنا https://www.facebook.com/share/1EBsuiFdBc/\nالمجموعة https://www.facebook.com/share/g/1ECezVvJub/\nتيك توك https://tiktok.com/@ramadankarym\n#رمضان_كريم #عداد_رمضان #كم_باقي",
-      "status": "pending",
-      "post_id": null
+      "status": "scheduled",
+      "post_id": "1202996365415852",
+      "kind": "photo",
+      "scheduled_for_utc": "2026-12-14T19:20:00.000Z",
+      "scheduled_at": "2026-12-14T13:34:19.233Z",
+      "error": null
     }
   ]
 }
