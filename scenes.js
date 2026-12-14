@@ -502,9 +502,14 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     if (groupTop + shift < edge) shift = edge - groupTop;
     if (spanBottom + shift > H - edge) shift = H - edge - spanBottom;
     const blockH = spanBottom - spanTop;
+    const size1f = (by('line1') || items[0]).size;
+    // Room for the ornament under the type: the rule above the words is repeated under them,
+    // so the block lifts by however much the lower rule would otherwise leave the frame.
+    const ornGap = Math.max(size1f * 0.55, 34 * u);
+    const ornOver = spanBottom + shift + ornGap - (H - edge);
+    if (ornOver > 0 && spanTop + shift - ornOver >= zTop) shift -= ornOver;
     const top = spanTop + shift;
     const rise = (1 - appear) * 60 * u;
-    const size1f = (by('line1') || items[0]).size;
 
     // soft full-width band behind the type so it keeps contrast on busy artwork
     if (opts.panel) {
@@ -556,13 +561,19 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     }
 
     if (!hasPhoto && !opts.noOrn) {
-        const oy = top - Math.max(size1f * 0.55, 34 * u);
+        // the same hairline-and-diamond rule above and below the type, so the words sit
+        // between two matching lines
+        const rules = [top - ornGap];
+        const lowRule = spanBottom + shift + ornGap;
+        if (lowRule <= H - edge) rules.push(lowRule);
         const ow = Math.min(W * 0.22, 180 * u);
         ctx.globalAlpha = appear * 0.85;
         ctx.strokeStyle = 'rgba(255, 226, 160, 0.8)'; ctx.fillStyle = 'rgba(255, 226, 160, 0.9)';
         ctx.lineWidth = Math.max(1.5, 2 * u); ctx.shadowBlur = 0;
-        ctx.beginPath(); ctx.moveTo(W / 2 - ow, oy); ctx.lineTo(W / 2 - 16 * u, oy); ctx.moveTo(W / 2 + 16 * u, oy); ctx.lineTo(W / 2 + ow, oy); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(W / 2, oy - 9 * u); ctx.lineTo(W / 2 + 9 * u, oy); ctx.lineTo(W / 2, oy + 9 * u); ctx.lineTo(W / 2 - 9 * u, oy); ctx.closePath(); ctx.fill();
+        for (const oy of rules) {
+            ctx.beginPath(); ctx.moveTo(W / 2 - ow, oy); ctx.lineTo(W / 2 - 16 * u, oy); ctx.moveTo(W / 2 + 16 * u, oy); ctx.lineTo(W / 2 + ow, oy); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(W / 2, oy - 9 * u); ctx.lineTo(W / 2 + 9 * u, oy); ctx.lineTo(W / 2, oy + 9 * u); ctx.lineTo(W / 2 - 9 * u, oy); ctx.closePath(); ctx.fill();
+        }
     }
 
     const style = {
@@ -4293,4 +4304,4 @@ function sceneCairoMinarets(ctx, W, H, t, text, u, mu) {
     drawParticles(ctx, W, H, t, st.particles.slice(0, 18), 'rgba(255, 209, 128, 0.5)');
     drawScrim(ctx, W, H * 0.33, H * 0.26);
     drawTextBlock(ctx, W, H, H * 0.375, t, text, '#ffe9b8', [0.14, 0.60]);
-}
+        }
