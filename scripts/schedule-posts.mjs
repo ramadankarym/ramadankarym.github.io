@@ -68,6 +68,11 @@ const ONLY = (process.env.ONLY_ID || '').trim();
 const CANCEL = (process.env.CANCEL_POST_ID || '').trim();
 const VERSION = (process.env.GRAPH_VERSION || 'v27.0').trim();
 const PUBLISH_NOW = String(process.env.PUBLISH_NOW ?? 'false').toLowerCase() === 'true';
+// Story-slot step (see the workflow): process only story entries, and let a run
+// that lands before the slot hold until the slot instead of doing nothing.
+const STORY_ONLY = String(process.env.STORY_ONLY ?? 'false').toLowerCase() === 'true';
+const WAIT_FOR_SLOT = String(process.env.WAIT_FOR_SLOT ?? 'false').toLowerCase() === 'true';
+const STORY_WAIT_MAX_S = Number(process.env.STORY_WAIT_MAX_S || 4.5 * 3600);
 
 const MIN_AHEAD_S = 11 * 60;          // Meta requires > 10 minutes
 const MAX_AHEAD_S = 29 * 24 * 3600;   // Meta allows up to 30 days (29 for reels)
@@ -340,10 +345,16 @@ async function checkToday(all, pageId, tz, now) {
     const kind = isStory(post) ? 'story' : isReel(post) ? 'reel' : 'post';
     const ahead = epoch - now;
     if (!post.post_id) {
-      if (kind === 'story' && ahead > -STORY_WINDOW_S) {
+      if (kind === 'story') {
         // A story is never scheduled ahead: it is published by the run that
-        // lands in its slot, and it stays publishable for 30 minutes after.
-        console.log(`CHECK ${label} (story, ${post.when}): ${ahead > 0 ? `waits for its slot (${Math.round(ahead / 60)} min away)` : `in its window, will publish now (${Math.round(-ahead / 60)} min late)`}`);
+        // lands in its slot, so pending before the slot is its normal state,
+        // not a fault. It is a fault only once the slot has gone by unpublished.
+        if (ahead > -STORY_WINDOW_S) {
+          console.log(`CHECK ${label} (story, ${post.when}): ${ahead > 0 ? `waits for its slot (${Math.round(ahead / 60)} min away)` : `in its window, will publish now (${Math.round(-ahead / 60)} min late)`}`);
+          continue;
+        }
+        console.log(`CHECK ${label} (story, ${post.when}): its slot passed ${Math.round(-ahead / 60)} min ago and it never went out — publish it by hand`);
+        bad += 1;
         continue;
       }
       if ((post.status || 'pending') === 'pending' && ahead > MIN_AHEAD_S) {
@@ -353,6 +364,12 @@ async function checkToday(all, pageId, tz, now) {
         console.log(`CHECK ${label} (${kind}, ${post.when}): pending and its slot is ${Math.round(ahead / 60)} min away — too late to schedule, publish_now needed`);
         bad += 1;
       }
+      continue;
+    }
+    if (kind === 'story') {
+      // A story's post id answers no status/permalink fields; it is published
+      // the moment it is created, so its id being here is the whole check.
+      console.log(`CHECK ${label} (story, ${post.when}): published as ${post.post_id}`);
       continue;
     }
     try {
@@ -396,6 +413,7 @@ async function main() {
   const todo = all.filter((p) => {
     if (!p || typeof p !== 'object') return false;
     if (ONLY && p.id !== ONLY) return false;
+    if (STORY_ONLY && !isStory(p)) return false;
     if (p.post_id) return false;                 // already scheduled
     return (p.status || 'pending') === 'pending';
   });
@@ -555,7 +573,7 @@ async function main() {
     try {
       if (!post.id) throw new Error('entry has no id');
       const epoch = localToEpochSeconds(post.when, tz);
-      const ahead = epoch - now;
+      let ahead = epoch - now;
       // Inside the 11-minute window (or already past): publish immediately if
       // the entry is marked, otherwise skip it with a reason. Never silent.
       // A story publishes the moment it is created, so a story inside its
@@ -574,6 +592,20 @@ async function main() {
 
       let result;
       if (isStory(post)) {
+        // A story cannot be scheduled through the API: something has to be
+        // running at its slot. This repo's scheduled events do not arrive at
+        // their cron time, so a run that lands early — the daily queue commit,
+        // ~3.5h ahead — holds here until the slot and publishes the story.
+        if (ahead > 0 && WAIT_FOR_SLOT && ahead <= STORY_WAIT_MAX_S) {
+          console.log(`WAIT ${label}: story slot is ${Math.round(ahead / 60)} min away; holding this run until ${post.when} ${tz}`);
+          while (ahead > 0) {
+            await new Promise((r) => setTimeout(r, Math.min(60000, Math.max(1000, ahead * 1000))));
+            ahead = epoch - Math.floor(Date.now() / 1000);
+          }
+          console.log(`SLOT ${label}: ${post.when} ${tz} is due now, publishing the story`);
+        } else if (ahead > 0 && WAIT_FOR_SLOT && ahead > STORY_WAIT_MAX_S) {
+          console.log(`WAIT ${label}: story slot is ${(ahead / 3600).toFixed(1)}h away, past the ${(STORY_WAIT_MAX_S / 3600).toFixed(1)}h wait cap — leaving it pending`);
+        }
         if (Math.abs(ahead) > STORY_WINDOW_S) {
           if (ahead > 0) {
             // Not its slot yet: leave it pending for the run that lands in the

@@ -24,7 +24,10 @@ on:
     # everything due today and goes red if one is not in a publishable state.
     - cron: "15 13 * * *"
     # 17:00 UTC = 19:00 Cairo. Page stories cannot be scheduled through the API,
-    # so the 19:00 story is published by this run, in its own slot.
+    # so the 19:00 story needs a run inside its slot. This cron is the fallback:
+    # GitHub does not deliver this workflow's scheduled events at their cron
+    # time (every fire since Dec 12 landed hours off), so the slot is normally
+    # served by the story step below, which waits for it in the queue run.
     - cron: "0 17 * * *"
   push:
     paths:
@@ -61,6 +64,20 @@ jobs:
           DRY_RUN: ${{ (github.event_name == 'push' && 'true') || (github.event_name == 'schedule' && 'false') || inputs.dry_run }}
           ONLY_ID: ${{ inputs.only }}
           CANCEL_POST_ID: ${{ inputs.cancel_post_id }}
+        run: node scripts/schedule-posts.mjs
+
+      - name: Publish the story at its slot
+        # The 19:00 story cannot be scheduled through the API, and the 17:00 UTC
+        # cron does not arrive on time, so the run that lands before the slot
+        # holds here until it and publishes the story itself. Bounded by
+        # STORY_WAIT_MAX_S (4.5h), which covers the daily queue commit landing
+        # ~3.5h before the slot. Reels and cards are untouched: this step reads
+        # story entries only, and the step above already scheduled the rest.
+        env:
+          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
+          DRY_RUN: ${{ (github.event_name == 'push' && 'true') || (github.event_name == 'schedule' && 'false') || inputs.dry_run }}
+          STORY_ONLY: "true"
+          WAIT_FOR_SLOT: "true"
         run: node scripts/schedule-posts.mjs
 
       - name: Commit the recorded post ids
