@@ -2,8 +2,10 @@ name: Schedule Facebook Page posts
 
 # Manual only. Nothing here posts on a timer.
 # A push that touches this file or the script runs a DRY RUN (token check +
-# payload preview) and never posts, so the workflow can be tested on a branch
-# before it lands on main.
+# payload preview) and schedules nothing, so the workflow can be tested on a
+# branch before it lands on main. The one exception is the story step: a story
+# cannot be scheduled through the API, so it is published live by the run that
+# reaches its slot (see that step below).
 on:
   workflow_dispatch:
     inputs:
@@ -73,9 +75,16 @@ jobs:
         # STORY_WAIT_MAX_S (4.5h), which covers the daily queue commit landing
         # ~3.5h before the slot. Reels and cards are untouched: this step reads
         # story entries only, and the step above already scheduled the rest.
+        #
+        # Always live on main, push or schedule: STORY_ONLY keeps it to story
+        # entries, so the dry rule that protects the reel and the card on push
+        # runs has nothing to protect here. Without this, a push run that is not
+        # a queue commit leaves the story dry and it never goes out. A manual
+        # dispatch keeps its own dry_run input.
+        if: github.ref == 'refs/heads/main'
         env:
           PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
-          DRY_RUN: ${{ (github.event_name == 'push' && 'true') || (github.event_name == 'schedule' && 'false') || inputs.dry_run }}
+          DRY_RUN: "${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) || 'false' }}"
           STORY_ONLY: "true"
           WAIT_FOR_SLOT: "true"
         run: node scripts/schedule-posts.mjs
