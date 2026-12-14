@@ -1,6 +1,6 @@
 // Greeting-video creator: canvas + MediaRecorder, fully client-side.
 // Scene rendering lives in scenes.js and is deterministic in t.
-import { FORMATS as BASE_FORMATS, drawScene } from './scenes.js?v=22';
+import { FORMATS as BASE_FORMATS, drawScene } from './scenes.js?v=23';
 // 4:5 is the Facebook/Instagram feed size: it is not center-cropped like 9:16.
 const FORMATS = [{ id: 'portrait', width: 1080, height: 1350 }, ...BASE_FORMATS];
 
@@ -40,6 +40,8 @@ const STR = {
     title: 'أنشئ فيديو تهنئة رمضانية',
     sub: 'اختر القالب، اكتب تهنئتك واسمك، ثم حمّل الفيديو جاهزًا للمشاركة. مجاني، بدون اشتراك، بدون علامة مائية.',
     template: 'القالب',
+    ink: 'لون الخط',
+    inks: { white: 'أبيض', gold: 'ذهبي' },
     templates: { night: 'المسحراتي', lanterns: 'خيامية', crescent: 'هلال النيل', mosque: 'القلعة', fanous: 'الفانوس', calligraphy: 'مشربية', iftar: 'مدفع الإفطار', geo: 'زخرفة إسلامية', minaret: 'مآذن القاهرة', dawn: 'فجر القاهرة', quran: 'المصحف', suhoor: 'سفرة السحور', clock: 'ساعة رمضان', taraweeh: 'التراويح', misbaha: 'المسبحة', zeina: 'زينة رمضان', gate: 'بوابة القاهرة', qadr: 'ليلة القدر', najma: 'نجمة الزخرفة', qandeel: 'قناديل المسجد', sajjada: 'سجادة الصلاة', mabkhara: 'المبخرة', pyramids: 'الأهرامات', daymosque: 'الجامع نهارًا', windows: 'نوافذ رمضان', door: 'سفرة الإفطار', dome: 'قبة ومئذنة', tanoura: 'التنورة', canopy: 'الفوانيس المعلقة', medallion: 'ميدالية رمضان' },
     format: 'المقاس',
     formats: { portrait: 'فيسبوك 4:5', story: 'ستوري 9:16', square: 'مربع 1:1', wide: 'عريض 16:9' },
@@ -83,6 +85,9 @@ const STR = {
     line1Default: 'رمضان كريم',
     line2Default: 'كل عام وأنتم بخير',
     namePrefix: 'من ',
+    pinTitle: 'معاينة الفيديو',
+    pinHint: 'اضغط للتكبير',
+    pinAria: 'معاينة الفيديو — اضغط للرجوع إلى المعاينة الكبيرة',
     arNum: (n) => new Intl.NumberFormat('ar-EG', { useGrouping: false }).format(n),
   },
   en: {
@@ -91,6 +96,8 @@ const STR = {
     title: 'Create a Ramadan greeting video',
     sub: 'Pick a template, write your greeting and name, then download the video, ready to share. Free, no sign-up, no watermark.',
     template: 'Template',
+    ink: 'Text colour',
+    inks: { white: 'White', gold: 'Gold' },
     templates: { night: 'Mesaharaty', lanterns: 'Khayamiya', crescent: 'Nile crescent', mosque: 'The Citadel', fanous: 'The fanous', calligraphy: 'Mashrabiya', iftar: 'Iftar cannon', geo: 'Islamic pattern', minaret: 'Cairo minarets', dawn: 'Cairo dawn', quran: 'The Quran', suhoor: 'Suhoor table', clock: 'Ramadan watch', taraweeh: 'Taraweeh arches', misbaha: 'Prayer beads', zeina: 'Ramadan lights', gate: 'Cairo gate', qadr: 'Night of Power', najma: 'Star medallion', qandeel: 'Mosque lamps', sajjada: 'Prayer rug', mabkhara: 'Incense burner', pyramids: 'The pyramids', daymosque: 'Mosque by day', windows: 'Ramadan windows', door: 'Iftar table', dome: 'Dome and minaret', tanoura: 'Tanoura', canopy: 'Lantern ceiling', medallion: 'Ramadan medallion' },
     format: 'Size',
     formats: { portrait: 'Feed 4:5', story: 'Story 9:16', square: 'Square 1:1', wide: 'Wide 16:9' },
@@ -134,6 +141,9 @@ const STR = {
     line1Default: 'Ramadan Kareem',
     line2Default: 'Wishing you a blessed month',
     namePrefix: 'From ',
+    pinTitle: 'Live preview',
+    pinHint: 'Tap to enlarge',
+    pinAria: 'Live preview — tap to go back to the full preview',
     arNum: (n) => String(n),
   },
 };
@@ -328,9 +338,40 @@ function playVoice() {
 // Sound controls are injected here so the page markup stays untouched.
 const SOUND_CSS = ".rk-sound { gap: 9px; padding: 12px; border: 1px solid rgba(228, 199, 131, .2); border-radius: 14px; background: rgba(228, 199, 131, .035); }\n.rk-check { display: flex; align-items: center; gap: 10px; min-height: 44px; color: #ecd8a4; font-size: 14px; font-weight: 600; cursor: pointer; }\n.rk-check input { width: 22px; height: 22px; accent-color: #e4c783; }\n.rk-voice-row { display: flex; flex-wrap: wrap; gap: 8px; }\n.rk-voice-row .ambience-button { min-height: 44px; }\n.rk-voice-row .is-rec { border-color: #e0795f; color: #ffd9cc; background: rgba(224, 121, 95, .18); }\n.rk-voice-status:empty { display: none; }\n.rk-hint { color: #9caf9f; font-size: 12px; line-height: 1.7; }\n\n.rk-music-credit a { color: #e4c783; }\n";
 const SOUND_HTML = "<div class=\"rk-field rk-sound\">\n                <span class=\"rk-label\" id=\"t-sound\">الصوت</span>\n                <label class=\"rk-check\"><input type=\"checkbox\" id=\"rk-music\" checked /> <span id=\"t-music\">موسيقى خلفية</span></label>\n                <label class=\"rk-label\" for=\"rk-music-vol\" id=\"t-music-vol\">مستوى الموسيقى</label>\n                <input class=\"rk-range\" id=\"rk-music-vol\" type=\"range\" min=\"10\" max=\"100\" step=\"5\" value=\"55\" />\n                <span class=\"rk-label\" id=\"t-voice\">تعليق صوتي بصوتك (اختياري)</span>\n                <div class=\"rk-voice-row\">\n                  <button class=\"ambience-button\" id=\"rk-voice-rec\" type=\"button\">🎙 سجّل صوتك</button>\n                  <button class=\"ambience-button\" id=\"rk-voice-play\" type=\"button\" hidden>▶ استمع</button>\n                  <button class=\"ambience-button\" id=\"rk-voice-del\" type=\"button\" hidden>حذف التسجيل</button>\n                </div>\n                <span class=\"rk-note rk-voice-status\" id=\"rk-voice-status\" aria-live=\"polite\"></span>\n                <span class=\"rk-hint\" id=\"rk-voice-hint\"></span>\n              </div>";
+// Text colour: white, gold or black for the whole greeting. Tap the active one again to go
+// back to the template's own palette.
+const INK_KEYS = ['white', 'gold'];
+function renderInkPills() {
+  const box = $('rk-inks');
+  if (!box) return;
+  box.textContent = '';
+  for (const v of INK_KEYS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'rk-pill';
+    b.textContent = s().inks[v];
+    b.setAttribute('aria-pressed', String(state.ink === v));
+    b.addEventListener('click', () => {
+      state.ink = state.ink === v ? '' : v;
+      renderInkPills();
+      startPreview();
+    });
+    box.appendChild(b);
+  }
+}
+
+function injectInk() {
+  if ($('rk-inks')) return;
+  const anchor = $('rk-formats').closest('.rk-field');
+  const field = document.createElement('div');
+  field.className = 'rk-field';
+  field.innerHTML = '<span class="rk-label" id="t-ink"></span><div class="rk-pills" id="rk-inks" role="group"></div>';
+  anchor.insertAdjacentElement('afterend', field);
+}
+
 function injectSound() {
   if ($('rk-music')) return;
-  try { injectMini(); } catch (e) { console.warn(e); }
+  try { injectPin(); } catch (e) { console.warn(e); }
   try { injectSizes(); } catch (e) { console.warn(e); }
   const st = document.createElement('style'); st.textContent = SOUND_CSS; document.head.appendChild(st);
   const anchor = $('rk-duration').closest('.rk-field');
@@ -345,7 +386,7 @@ const CREDIT = {
 const canvas = $('rk-canvas');
 const state = {
   lang: (document.documentElement.lang || 'ar').toLowerCase().startsWith('en') ? 'en' : 'ar',
-  template: 'night', format: /iphone|ipad|ipod/i.test(navigator.userAgent || '') ? 'portrait' : 'story', duration: 8, recording: false, video: null, photo: null,
+  template: 'night', format: /iphone|ipad|ipod/i.test(navigator.userAgent || '') ? 'portrait' : 'story', duration: 8, recording: false, video: null, photo: null, ink: '',
   sizes: { opener: 1, line1: 1, line2: 1, closing: 1, name: 1 },
 };
 
@@ -387,52 +428,103 @@ const s = () => STR[state.lang];
 function sceneText() {
   return {
     opener: $('rk-opener').value, line1: $('rk-line1').value, line2: $('rk-line2').value, closing: $('rk-closing').value, name: $('rk-name').value,
-    namePrefix: $('rk-name').value.trim() ? s().namePrefix : '', sizes: state.sizes, font: 'Cairo, Tajawal, sans-serif', dir: s().dir, photo: state.photo,
+    namePrefix: $('rk-name').value.trim() ? s().namePrefix : '', sizes: state.sizes, font: 'Cairo, Tajawal, sans-serif', dir: s().dir, photo: state.photo, ink: state.ink || undefined,
   };
 }
 
 // Live preview loop (paused while recording).
 let previewRaf = 0;
-const mini = { show: false, canvas: null };
-function injectMini() {
-  if (mini.canvas) return;
-  const st = document.createElement('style');
-  st.textContent = '.rk-mini { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 96px; padding: 0; border: 0; border-top: 1px solid rgba(228, 199, 131, .6); background: rgba(5, 12, 20, .97); cursor: pointer; display: none; align-items: center; justify-content: center; }\n.rk-mini.on { display: flex; }\n.rk-mini canvas { display: block; height: 82px; width: auto; border-radius: 8px; border: 1px solid rgba(228, 199, 131, .5); }\nhtml.rk-mini-on body { padding-bottom: 96px; }\n';
-  document.head.appendChild(st);
-  const box = document.createElement('button');
-  box.type = 'button'; box.className = 'rk-mini'; box.setAttribute('aria-label', 'Preview');
-  const mc = document.createElement('canvas');
-  box.appendChild(mc); document.body.appendChild(box);
-  mini.canvas = mc;
-  box.addEventListener('click', () => canvas.scrollIntoView({ behavior: 'smooth', block: 'center' }));
-  // The bar shows only while the visitor is typing in (or tapping the size rows of) the sentence boxes,
-  // the big preview is off screen, and those boxes are still on screen.
-  const IDS = ['rk-opener', 'rk-line1', 'rk-line2', 'rk-closing', 'rk-name'];
-  const inGroup = (el) => !!el && ((el.id && IDS.indexOf(el.id) >= 0) || (el.closest && el.closest('.rk-size')));
-  let typing = false, bigVisible = true, off = 0;
-  const groupOnScreen = () => {
-    const first = $(IDS[0]), last = $(IDS[IDS.length - 1]);
-    if (!first || !last) return false;
-    const top = first.getBoundingClientRect().top, bot = last.getBoundingClientRect().bottom + 70;
-    return bot > 0 && top < window.innerHeight;
+// Pinned preview: on phones the video holds the top of the screen while the visitor scrolls and
+// types in the fields below, the way the mushaf player stays put while you read.
+const pin = { box: null, canvas: null, title: null, meta: null, hint: null, show: false };
+function injectPin() {
+  if (pin.box) return;
+  const box = document.createElement('div');
+  box.className = 'rk-pin';
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'rk-pin-btn';
+  const cv = document.createElement('canvas');
+  cv.className = 'rk-pin-canvas'; cv.width = 108; cv.height = 192;
+  const txt = document.createElement('span'); txt.className = 'rk-pin-txt';
+  const title = document.createElement('b'), meta = document.createElement('em'), hint = document.createElement('span');
+  txt.append(title, meta, hint);
+  btn.append(cv, txt); box.append(btn);
+  document.body.appendChild(box);
+  pin.box = box; pin.canvas = cv; pin.title = title; pin.meta = meta; pin.hint = hint;
+  pinText();
+  btn.addEventListener('click', () => {
+    const target = canvas.closest('.creator-stage') || canvas;
+    target.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'center' });
+  });
+  let raf = 0;
+  const check = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; updatePin(); }); };
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  // The keyboard shrinks the visible area and the browser scrolls the field it thinks is best;
+  // it does not know about the pinned bar, so lift the field clear of it. Runs after the keyboard settles.
+  const lift = () => {
+    if (!pin.show) return;
+    const el = document.activeElement;
+    if (!el || !el.getBoundingClientRect || !el.closest || !el.closest('#creator')) return;
+    const r = el.getBoundingClientRect(), top = pin.box.getBoundingClientRect().bottom + 12;
+    if (r.top < top) window.scrollBy(0, -(top - r.top));
   };
-  const update = () => {
-    const on = typing && !bigVisible && groupOnScreen();
-    if (on === mini.show) return;
-    mini.show = on; box.classList.toggle('on', on); document.documentElement.classList.toggle('rk-mini-on', on);
-    if (!on) startPreview();
-  };
-  document.addEventListener('focusin', (e) => { clearTimeout(off); typing = inGroup(e.target); update(); });
-  document.addEventListener('focusout', () => { clearTimeout(off); off = setTimeout(() => { if (!inGroup(document.activeElement)) { typing = false; update(); } }, 200); });
-  document.addEventListener('pointerdown', (e) => { clearTimeout(off); typing = inGroup(e.target); update(); }, true);
-  window.addEventListener('scroll', () => { if (typing) update(); }, { passive: true });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((es) => { bigVisible = es[0].isIntersecting; update(); }, { threshold: 0.15 }).observe(canvas);
+  document.addEventListener('focusin', () => setTimeout(lift, 260));
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', () => setTimeout(lift, 180));
+  updatePin();
+}
+function prefersReduced() {
+  try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
+}
+function pinText() {
+  if (!pin.box) return;
+  const t = s(), meta = t.formats[state.format] || '';
+  if (pin.title.textContent !== t.pinTitle) pin.title.textContent = t.pinTitle;
+  if (pin.meta.textContent !== meta) pin.meta.textContent = meta;
+  if (pin.hint.textContent !== t.pinHint) pin.hint.textContent = t.pinHint;
+  pin.box.setAttribute('aria-label', t.pinAria);
+  pin.box.setAttribute('dir', t.dir);
+}
+// The pinned bar shows while the big preview is above the fold and the maker is still on screen.
+function wantPin() {
+  if (state.recording || !pin.box) return false;
+  if (window.innerWidth >= 760) return false;
+  const creator = $('creator');
+  if (!creator) return false;
+  if (creator.getBoundingClientRect().bottom < 80) return false;
+  return canvas.getBoundingClientRect().bottom < 24;
+}
+function updatePin() {
+  if (!pin.box) return;
+  const on = wantPin();
+  if (on === pin.show) return;
+  pin.show = on;
+  pin.box.classList.toggle('on', on);
+  document.documentElement.classList.toggle('rk-pin-on', on);
+  if (on) {
+    pinText();
+    const h = Math.round(pin.box.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--rk-pin-h', h + 'px');
+    drawPin(0);
+  } else {
+    document.documentElement.style.removeProperty('--rk-pin-h');
+    startPreview();
   }
+}
+function drawPin(t) {
+  const f = fmt(), mc = pin.canvas;
+  if (!mc) return;
+  const h = 192, w = Math.max(40, Math.round(h * f.width / f.height));
+  if (mc.width !== w || mc.height !== h) { mc.width = w; mc.height = h; }
+  const ctx = mc.getContext('2d');
+  if (!ctx) return;
+  drawScene(ctx, state.template, w, h, t, sceneText());
+  stampLogo(ctx, w, h);
 }
 function startPreview() {
   cancelAnimationFrame(previewRaf);
   if (state.recording) return;
+  if (pin.show) pinText();
   const f = fmt();
   canvas.width = Math.round(f.width * 0.5);
   canvas.height = Math.round(f.height * 0.5);
@@ -443,13 +535,9 @@ function startPreview() {
   const tick = (now) => {
     const t = ((now - start) / 1000) % 20;
     n++;
-    if (mini.show) {
-      // pinned mini preview while the visitor types below the big one: small canvas, redrawn at about 10 fps
-      if (n % 6 === 0 && !document.hidden) {
-        const mc = mini.canvas, mh = 164, mw = Math.round(164 * f.width / f.height);
-        if (mc.width !== mw || mc.height !== mh) { mc.width = mw; mc.height = mh; }
-        drawScene(mc.getContext('2d'), state.template, mw, mh, t, sceneText());
-      }
+    if (pin.show) {
+      // The pinned bar is on screen and the big preview is not: draw the small canvas only (~20 fps).
+      if (n % 3 === 0 && !document.hidden) drawPin(t);
     } else {
       drawScene(ctx, state.template, canvas.width, canvas.height, t, sceneText());
       stampLogo(ctx, canvas.width, canvas.height);
@@ -476,6 +564,7 @@ async function generate() {
   hideResult();
   await ensureFont();
   state.recording = true;
+  updatePin();
   let wakeLock = null;
   try { if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request('screen'); } catch { wakeLock = null; }
   cancelAnimationFrame(previewRaf);
@@ -533,6 +622,7 @@ async function generate() {
     width: f.width, height: f.height, secs: state.duration,
   };
   state.recording = false;
+  updatePin();
   makeBtn.disabled = false;
   $('rk-make-label').textContent = s().make;
   setProgress(null);
@@ -712,6 +802,8 @@ function renderControls() {
   $('t-sub').textContent = t.sub;
   $('t-template').textContent = t.template;
   $('t-format').textContent = t.format;
+  if ($('t-ink')) $('t-ink').textContent = t.ink;
+  renderInkPills();
   $('t-lang').textContent = t.lang;
   $('t-opener').textContent = t.opener;
   $('t-closing').textContent = t.closing;
@@ -757,6 +849,7 @@ function renderControls() {
 }
 
 function init() {
+  injectInk();
   injectSound();
   $('rk-line1').value = s().line1Default;
   $('rk-line2').value = s().line2Default;
