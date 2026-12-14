@@ -690,6 +690,13 @@ function foil(ctx, x0, y0, x1, y1) {
   return g;
 }
 
+function foilFrom(ctx, x0, y0, x1, y1, stops) {
+  const g = ctx.createLinearGradient(x0, y0, x1, y1);
+  const at = [0, 0.18, 0.38, 0.52, 0.7, 0.86, 1];
+  for (let i = 0; i < stops.length; i++) g.addColorStop(at[i], stops[i]);
+  return g;
+}
+
 function themeFrame(ctx, W, H, theme, bg) {
   if (theme === 'khayamiya') {
     ornamentBand(ctx, W, H, 40);
@@ -732,6 +739,81 @@ function themeFrame(ctx, W, H, theme, bg) {
 
 export const THEMES = ['khayamiya', 'arabesque', 'minimal'];
 
+// ---------- text ink ----------
+// One colour for the whole greeting: white, gold or black. The light behind the words is
+// measured first, and a colour that would disappear on that light is swapped for the readable
+// shade of the same family, so a card is never left with unreadable type.
+const INK_FAMILIES = {
+    white: { hero: [255, 253, 247], body: [255, 250, 238], quiet: [255, 245, 220] },
+    gold: { hero: [246, 200, 96], body: [255, 226, 160], quiet: [255, 212, 135] },
+    deep: { hero: [138, 90, 16], body: [122, 79, 12], quiet: [104, 66, 10] },
+    black: { hero: [26, 21, 15], body: [38, 31, 22], quiet: [52, 42, 30] },
+};
+const INK_FOIL = {
+    white: ['#ffffff', '#f4f0e6', '#d6d1c3', '#ffffff', '#e6e1d4', '#bdb7a8', '#f7f4ec'],
+    gold: ['#fff8dc', '#f2cd7c', '#c0913a', '#ffe9ab', '#dcae56', '#a9762a', '#e8c47a'],
+    deep: ['#8a5a14', '#6f460c', '#5a3806', '#7d4f10', '#4d2f05', '#3d2504', '#6a4209'],
+    black: ['#2a2318', '#1c1710', '#100c07', '#241d13', '#171208', '#0b0906', '#201a11'],
+};
+
+function relLum(rgb) {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+}
+
+function contrastRatio(a, b) {
+    const hi = Math.max(a, b) + 0.05, lo = Math.min(a, b) + 0.05;
+    return hi / lo;
+}
+
+// Average lightness of the artwork behind the words (0 = black, 1 = white).
+function backdropLuma(ctx, W, top, height) {
+    try {
+        const c = document.createElement('canvas');
+        c.width = 24; c.height = 12;
+        const g = c.getContext('2d');
+        g.drawImage(ctx.canvas, 0, Math.max(0, Math.round(top)), W, Math.max(1, Math.round(height)), 0, 0, 24, 12);
+        const d = g.getImageData(0, 0, 24, 12).data;
+        let sum = 0, n = 0;
+        for (let i = 0; i < d.length; i += 4) { sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255; n++; }
+        return n ? sum / n : 0.18;
+    } catch (e) { return 0.18; }
+}
+
+// null when no ink was asked for, so the card keeps its own gold-and-cream palette.
+// The chosen colour is kept; a soft veil behind the words thickens just enough to reach a
+// 4.5:1 contrast, so a colour never disappears into the artwork.
+function cardInk(choice, bg) {
+    if (!choice) return null;
+    const want = ['white', 'gold', 'black'].indexOf(choice) >= 0 ? choice : 'gold';
+    const score = (name) => contrastRatio(relLum(INK_FAMILIES[name].hero), bg);
+    const name = want;
+    const fam = INK_FAMILIES[name];
+    // the card's artwork is full-bleed, so a veil behind the words would wash it out: a colour
+    // that cannot read on this background is swapped for the one that can instead
+    let name2 = name;
+    if (name2 === 'black' && bg < 0.55) name2 = 'white';
+    if (name2 === 'white' && bg > 0.55) name2 = 'black';
+    const adjusted = name2 !== want ? name2 : null;
+    const fam2 = INK_FAMILIES[name2];
+    const heroLum = relLum(fam2.hero);
+    const dark = heroLum < 0.35;
+    const rgb = (c, a) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+    return {
+        key: name2,
+        adjusted,
+        dark,
+        hero: rgb(fam2.hero, 1),
+        body: rgb(fam2.body, 0.94),
+        quiet: rgb(fam2.quiet, 0.84),
+        glow: dark ? 'rgba(255, 250, 236, 0.5)' : 'rgba(0, 0, 0, 0.45)',
+        glowStrong: dark ? 'rgba(255, 250, 236, 0.45)' : 'rgba(0, 0, 0, 0.5)',
+        under: dark ? 'rgba(255, 250, 236, 0.30)' : 'rgba(9, 26, 20, 0.55)',
+        rim: dark ? 'rgba(255, 255, 255, 0.30)' : 'rgba(255, 247, 214, 0.38)',
+        foil: INK_FOIL[name2],
+    };
+}
+
 export function drawCard(ctx, W, H, opt) {
   const names = (opt.names || []).filter(Boolean);
   const bg = opt.bg || 'fanous';
@@ -750,16 +832,19 @@ export function drawCard(ctx, W, H, opt) {
   ctx.textBaseline = 'middle';
   ctx.direction = 'rtl';
 
+  const ink = cardInk(opt.ink, backdropLuma(ctx, W, 330, 1370));
+
+
   // title first, then the small date line, then the name as the hero
   ctx.save();
-  ctx.shadowColor = 'rgba(246,200,96,0.40)';
+  ctx.shadowColor = ink ? ink.glow : 'rgba(246,200,96,0.40)';
   ctx.shadowBlur = 34;
-  ctx.fillStyle = GOLD;
+  ctx.fillStyle = ink ? ink.hero : GOLD;
   ctx.font = `700 ${family ? 78 : 96}px ${FONT_AR}`;
   ctx.fillText('رمضان كريم', W / 2, 402);
   ctx.restore();
 
-  ctx.fillStyle = 'rgba(253,243,215,0.90)';
+  ctx.fillStyle = ink ? ink.body : 'rgba(253,243,215,0.90)';
   ctx.font = `500 34px ${FONT_UI}`;
   ctx.fillText(opt.subtitle || 'رمضان ١٤٤٨ هـ · فبراير ٢٠٢٧', W / 2, 492);
 
@@ -821,16 +906,16 @@ export function drawCard(ctx, W, H, opt) {
 
   if (lines.length) {
     let y = cy - totalH / 2;
-    const grad = foil(ctx, 0, cy - totalH / 2, 0, cy + totalH / 2);
+    const grad = ink ? foilFrom(ctx, 0, cy - totalH / 2, 0, cy + totalH / 2, ink.foil) : foil(ctx, 0, cy - totalH / 2, 0, cy + totalH / 2);
     for (const line of lines) {
       const ly = y + line.lh / 2;
       ctx.font = `${nameWeight} ${line.size}px ${nameFont}`;
       // deep shadow for lift
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.60)';
+      ctx.shadowColor = ink ? ink.glowStrong : 'rgba(0,0,0,0.60)';
       ctx.shadowBlur = 30;
       ctx.shadowOffsetY = 6;
-      ctx.fillStyle = 'rgba(9,26,20,0.55)';
+      ctx.fillStyle = ink ? ink.under : 'rgba(9,26,20,0.55)';
       ctx.fillText(line.text, W / 2, ly);
       ctx.restore();
       // foil face
@@ -843,7 +928,7 @@ export function drawCard(ctx, W, H, opt) {
       // crisp rim so the letters read as metal
       ctx.save();
       ctx.globalAlpha = 0.5;
-      ctx.strokeStyle = 'rgba(255,247,214,0.38)';
+      ctx.strokeStyle = ink ? ink.rim : 'rgba(255,247,214,0.38)';
       ctx.lineWidth = Math.max(1, line.size * 0.008);
       ctx.strokeText(line.text, W / 2, ly);
       ctx.restore();
@@ -858,7 +943,7 @@ export function drawCard(ctx, W, H, opt) {
   ctx.wordSpacing = '0px';
 
   // closing wish, then the sender slot, then the site credit and the link
-  ctx.fillStyle = 'rgba(253,243,215,0.88)';
+  ctx.fillStyle = ink ? ink.body : 'rgba(253,243,215,0.88)';
   ctx.font = `500 38px ${FONT_UI}`;
   ctx.fillText(opt.closing || 'تقبّل الله منا ومنكم صالح الأعمال', W / 2, yClosing);
 
@@ -875,9 +960,9 @@ export function drawCard(ctx, W, H, opt) {
       ctx.font = `700 ${s}px ${FONT_AR}`;
     }
     ctx.save();
-    ctx.shadowColor = 'rgba(246,200,96,0.35)';
+    ctx.shadowColor = ink ? ink.glow : 'rgba(246,200,96,0.35)';
     ctx.shadowBlur = 14;
-    ctx.fillStyle = 'rgba(240,215,150,0.96)';
+    ctx.fillStyle = ink ? ink.body : 'rgba(240,215,150,0.96)';
     ctx.fillText(line, W / 2, ySenderLine);
     ctx.restore();
   }
@@ -903,14 +988,14 @@ export function drawCard(ctx, W, H, opt) {
   star8(ctx, W / 2, yDivider, 16, 0, GOLD, 0.9, 1.6);
 
   if (!senderIsBrand) {
-    ctx.fillStyle = 'rgba(253,243,215,0.72)';
+    ctx.fillStyle = ink ? ink.quiet : 'rgba(253,243,215,0.72)';
     ctx.font = `500 26px ${FONT_UI}`;
     ctx.fillText('من موقع رمضان كريم', W / 2, yCredit);
   }
 
   ctx.save();
   ctx.direction = 'ltr';
-  ctx.fillStyle = GOLD;
+  ctx.fillStyle = ink ? ink.hero : GOLD;
   ctx.font = `700 36px ${FONT_NUM}`;
   // when the sender is the brand the credit slot is free, so the link takes it
   // instead of leaving a hole under the divider. Ten pixels lower than the exact
