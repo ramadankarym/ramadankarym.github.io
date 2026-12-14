@@ -34,14 +34,16 @@
       "kind": "story",
       "image": "schedule-images/1-Story_1214_9x16.png",
       "text": "تحدي ٧ أيام 🌙\n٥ دقايق قرآن كل يوم. نفسك تبدأ إمتى؟ وابعت الستوري لحد محتاج يبدأ.\nستيكر الموقع: https://ramadankarym.github.io/\nستيكر يوتيوب: https://www.youtube.com/@ramadankareem_eg\nستيكر الصفحة: https://www.facebook.com/share/1EBsuiFdBc/",
-      "status": "pending",
+      "status": "canceled",
       "post_id": null,
       "error": {
         "message": "scheduled time is 11047s in the past; set \"publish_now\": true on the entry (or run with PUBLISH_NOW=true) to publish it immediately",
         "code": null,
         "subcode": null,
         "at": "2026-12-14T20:04:08.272Z"
-      }
+      },
+      "canceled_at": "2026-12-14T22:04:00+02:00",
+      "note": "slot passed 2026-12-14T19:00 Africa/Cairo and it was never published from the repo (posted by hand if at all); no post_id to record"
     },
     {
       "id": "2026-12-14-reel-2045",
