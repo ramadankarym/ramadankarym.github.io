@@ -1210,7 +1210,7 @@ const NAME_STYLES = { A: namesQuiet, B: namesPanel, C: namesGrid };
 // gets long. Nobody has to pick.
 function nameStyleFor(count) {
   if (count <= 4) return 'A';
-  if (count <= 7) return 'B';
+  if (count <= 6) return 'B';
   return 'C';
 }
 
