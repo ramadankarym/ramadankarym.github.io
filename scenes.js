@@ -453,8 +453,46 @@ function inkPalette(choice, bg) {
 //   line 2  700 weight, up to 0.82x line 1 so it always reads at phone size
 //   name    500 weight, up to 0.40x line 1
 // templates whose artwork owns the middle of the frame, so the type stays where it was tuned
-const MID_KEEP = new Set(['door', 'tanoura', 'gate']);
 let currentTemplate = '';
+// The band of the frame each template's artwork leaves clear, as fractions of the
+// frame height: [top, bottom]. The greeting text is centred inside that band, so
+// every drawing keeps its own breathing room and there is no per-template offset
+// maths to redo. A new template adds one line here; anything not listed falls back
+// to DEFAULT_SAFE_ZONE.
+export const SAFE_ZONES = {
+    night: [0.18, 0.60],       // houses and the drummer sit on the bottom fifth
+    lanterns: [0.44, 0.78],    // the patterned wall covers the whole frame
+    crescent: [0.18, 0.60],    // lit horizon band along the bottom
+    mosque: [0.18, 0.55],      // dome and minarets reach up to .58
+    fanous: [0.38, 0.90],      // lanterns hang in the top third
+    calligraphy: [0.44, 0.78], // the panel sits over the dotted arch, as before
+    iftar: [0.18, 0.60],       // cannon and table across the bottom
+    geo: [0.60, 0.92],         // mandala in the middle
+    dawn: [0.18, 0.68],        // low mosque silhouette
+    quran: [0.18, 0.58],       // open book and light rays
+    suhoor: [0.18, 0.38],      // window and table leave the top free
+    clock: [0.52, 0.92],       // clock face sits in the upper middle
+    taraweeh: [0.44, 0.78],    // arch fills the frame
+    misbaha: [0.50, 0.92],     // bead arc in the middle
+    zeina: [0.33, 0.58],       // lanterns above, city below
+    gate: [0.62, 0.92],        // gate and ground in the top two thirds
+    qadr: [0.18, 0.58],        // minaret skyline along the bottom
+    najma: [0.60, 0.92],       // star motif in the middle
+    qandeel: [0.40, 0.92],     // hanging lamps in the top third
+    sajjada: [0.18, 0.43],     // prayer rug fills the lower half
+    mabkhara: [0.18, 0.58],    // burner and smoke in the lower half
+    pyramids: [0.18, 0.64],    // pyramids on the bottom third
+    daymosque: [0.68, 0.94],   // bright mosque fills the middle
+    windows: [0.66, 0.92],     // arched windows fill the middle
+    door: [0.16, 0.48],        // iftar table below, arch above
+    minaret: [0.18, 0.58],     // minarets along the bottom
+    dome: [0.18, 0.58],        // dome along the bottom
+    tanoura: [0.44, 0.78],     // dancer fills the frame
+    canopy: [0.44, 0.78],      // lanterns fill the frame
+    medallion: [0.70, 0.92],   // medallion in the upper middle
+};
+const DEFAULT_SAFE_ZONE = [0.18, 0.78];
+
 export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, opts) {
     opts = opts || {};
     // square and wide canvases scale the art by height, so some templates need a different free zone
@@ -464,7 +502,13 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     // whichever edge its template was tuned for. Three templates keep their own
     // placement because their artwork fills the middle of the frame (the iftar
     // table, the tanoura dancer, the gate lantern), and square/wide keep theirs.
-    if (H > W && !MID_KEEP.has(currentTemplate)) { cy = H * 0.60; zone = [0.44, 0.78]; }
+    // portrait: every template declares the band its artwork leaves clear and the
+    // block centres itself in it, so no template needs its own offset
+    if (H > W) {
+        const z = SAFE_ZONES[currentTemplate] || DEFAULT_SAFE_ZONE;
+        zone = [z[0], z[1]];
+        cy = (z[0] + z[1]) / 2 * H;
+    }
     const u = W / 1080;
     const appear = easeOutCubic(Math.min(1, t / 1.4));
     const breathe = 1 + 0.012 * Math.sin(t * 1.1);
@@ -563,9 +607,14 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     if (spanBottom + shift > zBot) shift = zBot - spanBottom;
     if (groupTop + shift < edge) shift = edge - groupTop;
     if (spanBottom + shift > H - edge) shift = H - edge - spanBottom;
-    // lift the whole block a little, so the closing lines keep clear of the artwork at the base
-    const lift = H * 0.085;
-    if (spanTop + shift - lift >= edge) shift -= lift;
+    // a band narrower than the block still has to keep the type off the drawing, so the
+    // block hangs from the bottom of the band instead of being centred in it
+    const shallow = (spanBottom - spanTop + reserved) > (zBot - zTop) + 1e-6;
+    if (shallow) {
+        shift = zBot - spanBottom;
+        if (groupTop + shift < edge) shift = edge - groupTop;
+    }
+    window.__rkdbg = { tpl: currentTemplate, top: spanTop + shift, bottom: spanBottom + shift, zone, shallow, H };
     const blockH = spanBottom - spanTop;
     const top = spanTop + shift;
     const rise = (1 - appear) * 60 * u;
