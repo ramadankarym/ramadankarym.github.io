@@ -342,6 +342,19 @@ async function pagePostState(pageId, text, published) {
  return hit ? { post: hit } : {};
 }
 
+// 15 Dec: read-only diagnostic. Which Instagram account is linked to the Page,
+// and can this token see it? Printed on every dry run so the answer is in the log.
+async function diagnoseInstagram(pageId) {
+ try {
+ const res = await fetch(`https://graph.facebook.com/${VERSION}/${pageId}?fields=name,instagram_business_account{id,username,followers_count,media_count}&access_token=${encodeURIComponent(TOKEN)}`);
+ const b = await res.json().catch(() => ({}));
+ if (b.error) { console.log(`IG: page read failed: ${b.error.message}`); return; }
+ const ig = b.instagram_business_account;
+ if (!ig) { console.log('IG: no instagram_business_account is linked to this Page (or the token cannot read it)'); return; }
+ console.log(`IG: linked @${ig.username} id=${ig.id} followers=${ig.followers_count} media=${ig.media_count}`);
+ } catch (e) { console.log(`IG: ${e.message}`); }
+}
+
 async function checkToday(all, pageId, tz, now) {
  const today = cairoDate(now, tz);
  let bad = 0;
@@ -585,6 +598,7 @@ async function main() {
  } catch (e) {
  console.log(`scheduled_posts: request failed (${e.message})`);
  }
+ await diagnoseInstagram(pageId);
  console.log('Dry run finished. Nothing was sent to Meta.');
  return;
  }
