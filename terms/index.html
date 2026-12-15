@@ -52,6 +52,21 @@ a{color:var(--gold)}
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://ramadankarym.github.io/#author", "name": "Hamada Zakaria Dawood", "url": "https://github.com/HamadaZakaria", "sameAs": ["https://github.com/HamadaZakaria"]}, {"@type": "WebPage", "@id": "https://ramadankarym.github.io/terms/#webpage", "url": "https://ramadankarym.github.io/terms/", "name": "شروط الاستخدام والترخيص", "inLanguage": "ar", "isPartOf": {"@id": "https://ramadankarym.github.io/#website"}, "author": {"@id": "https://ramadankarym.github.io/#author"}, "publisher": {"@id": "https://ramadankarym.github.io/#author"}}]}</script>
 </head>
 <body>
+<style>
+/* رجوع للصفحة الرئيسية: زرار ثابت في نفس المكان في كل صفحة */
+.rk-home{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:10px;z-index:25;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 15px 0 13px;border-radius:999px;background:rgba(6,26,21,.9);border:1px solid rgba(228,199,131,.6);color:#ffd98a;font-family:Cairo,Tajawal,system-ui,sans-serif;font-size:15px;font-weight:700;line-height:1;white-space:nowrap;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rk-home svg{width:17px;height:17px;flex:none}
+.rk-home:hover{background:rgba(11,44,36,.95);border-color:#ffd98a}
+.rk-home:focus-visible{outline:2px solid #ffd98a;outline-offset:3px}
+/* الصفحات اللي فيها شريط علوي ثابت: الزرار يقف تحته على طول */
+.rk-home--below{top:calc(125px + env(safe-area-inset-top,0px))}
+@media (min-width:561px){.rk-home--below{top:calc(87px + env(safe-area-inset-top,0px))}}
+/* صفحة بتبدأ من أول فوق من غير مساحة: الزرار يمشي مع النص بدل ما يغطيه */
+.rk-home--flow{position:static;margin:0 0 14px}
+@media (max-width:360px){.rk-home{padding:0 12px 0 11px;font-size:14px}}
+@media print{.rk-home{display:none}}
+</style>
+<a class="rk-home" href="https://ramadankarym.github.io/" lang="ar" aria-label="رجوع للصفحة الرئيسية" title="رجوع للصفحة الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="transform:scaleX(-1)"><path d="M15 5 8 12l7 7"/></svg><span>الرئيسية</span></a>
 <main>
 <div class="head">
 <img class="logo" src="https://ramadankarym.github.io/logo-256.webp" width="88" height="88" alt="شعار رمضان كريم">
