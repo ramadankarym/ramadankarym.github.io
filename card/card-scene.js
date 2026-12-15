@@ -1205,6 +1205,15 @@ function namesGrid(ctx, W, names, band, font) {
 
 const NAME_STYLES = { A: namesQuiet, B: namesPanel, C: namesGrid };
 
+// The card chooses the treatment from how many names it is given: the quiet
+// list for a small family, the panel for a medium one, the grid once the list
+// gets long. Nobody has to pick.
+function nameStyleFor(count) {
+  if (count <= 4) return 'A';
+  if (count <= 7) return 'B';
+  return 'C';
+}
+
 function drawFrame(ctx, W, H) {
   const k = Math.min(W / 1080, H / 1920);
   ctx.save();
@@ -1736,8 +1745,8 @@ export function drawCard(ctx, W, H, opt) {
   });
   const cy = (bandTop + bandBottom) / 2;
   const totalH = lay.height;
-  const styleFn = NAME_STYLES[opt.nameStyle];
-  if (styleFn) styleFn(ctx, W, names, { top: bandTop, bottom: bandBottom }, nameFont);
+  const styleFn = NAME_STYLES[opt.nameStyle || nameStyleFor(names.length)];
+  if (styleFn && names.length) styleFn(ctx, W, names, { top: bandTop, bottom: bandBottom }, nameFont);
 
   if (theme === 'arabesque' && lay.lines.length) {
     const top = cy - Math.max(totalH / 2 + 175, 320);
