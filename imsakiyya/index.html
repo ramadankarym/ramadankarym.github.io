@@ -147,17 +147,19 @@ tbody tr:active{background:rgba(228,199,131,.12)}
 .sheet h3{margin:6px 0 2px;font-family:'Amiri',serif;font-size:24px;color:var(--gold-soft);text-align:center}
 .sheet .sd{display:block;text-align:center;font-size:12.5px;color:#8fa496;margin-bottom:10px}
 .times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 4px;margin-top:4px}
-.times div{text-align:center;padding:6px 2px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid rgba(228,199,131,.12)}
+.times div{text-align:center;padding:6px 2px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid rgba(228,199,131,.22)}
 .times span{display:block;font-size:10.5px;color:#8fa496}
 .times b{display:block;margin-top:2px;font-size:14px;color:#f3ead0;font-weight:700}
 .times div.hi b{color:var(--gold)}
+/* the iftar tile is the one that stands out: gold wash + clearer edge, same box */
+.times div.maghrib{background:rgba(228,199,131,.15);border-color:rgba(228,199,131,.55)}
+.times div.maghrib span{color:#d8c79f}
+.times div.maghrib b{color:var(--gold-soft)}
+/* fajr: the same idea, one step quieter than iftar */
+.times div.fajr{background:rgba(228,199,131,.09);border-color:rgba(228,199,131,.38)}
 
 
 
-
-/* variant B: small ornament in the empty tile */
-.times div.orn-cell{background:rgba(228,199,131,.04);border-color:rgba(228,199,131,.16);display:flex;align-items:center;justify-content:center}
-.times div.orn-cell svg{width:20px;height:20px;opacity:.55}
 
 
 /* thin ornamental rule that closes the card */
@@ -307,14 +309,17 @@ function row(i,tz,t,wd,dt,fri,isToday){
   +'<td class="i" data-l="المغرب (الإفطار)">'+f(t.maghrib,tz)+'</td>'
   +'<td data-l="العشاء">'+f(t.isha,tz)+'</td></tr>';
 }
+var TIMES=[];
 function render(){
  if(!R)return;
  var rows='',today=new Date(),tp=P.parts(today,R.tz),todayKey=Date.UTC(tp.year,tp.month-1,tp.day);
+ TIMES=[];
  for(var i=0;i<30;i++){
   var dayMs=START+(i+shift)*864e5,noon=new Date(dayMs+12*36e5),t=P.times(noon,R.tz,R.lat,R.lng,R.method,false),
   wd=new Intl.DateTimeFormat('ar-EG',{timeZone:'UTC',weekday:'long'}).format(noon),
   dt=new Intl.DateTimeFormat('ar-EG',{timeZone:'UTC',day:'numeric',month:'long'}).format(noon),
   fri=new Date(dayMs).getUTCDay()===5;
+  TIMES[i]=t;
   rows+=row(i,R.tz,t,wd,dt,fri,dayMs===todayKey);
  }
  $('rows').innerHTML=rows;
@@ -326,19 +331,35 @@ function render(){
  document.title='إمساكية رمضان ١٤٤٨ - '+R.cityName;
 }
 
+/* ---------- fasting length: from fajr to maghrib, same times as the card ---------- */
+function minsOfDay(d){
+ if(!d) return null;
+ var p=new Intl.DateTimeFormat('en-GB',{timeZone:R.tz,hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d),h=0,m=0;
+ for(var i=0;i<p.length;i++){ if(p[i].type==='hour') h=(+p[i].value)%24; else if(p[i].type==='minute') m=+p[i].value; }
+ return h*60+m;
+}
+function fastLen(i){
+ var t=TIMES[i]; if(!t) return '—';
+ var a=minsOfDay(t.fajr),b=minsOfDay(t.maghrib);
+ if(a==null||b==null) return '—';
+ var d=b-a; if(d<0) d+=1440;
+ return nf.format(Math.floor(d/60))+':'+(d%60<10?nf.format(0)+nf.format(d%60):nf.format(d%60));
+}
+
 /* ---------- tap a day: open it big (the table stays the source) ---------- */
 var DAYSHEET=(function(){
  var sheet=$('sheet'), bg=$('sheet-bg'), x=$('sheet-x'), tTitle=$('sheet-title'), tDate=$('sheet-date'),
   tTimes=$('sheet-times'), p3d=$('sheet3d'), lastRow=null;
- var LAB=[['الإمساك',1,1],['الفجر',2,0],['الشروق',3,0],['الظهر',4,0],['العصر',5,0],['المغرب (الإفطار)',6,1],['العشاء',7,0]];
+ var LAB=[['الإمساك',1,1],['الفجر',2,0,'fajr'],['الشروق',3,0],['الظهر',4,0],['العصر',5,0],['المغرب (الإفطار)',6,1,'maghrib'],['العشاء',7,0]];
  function open(row){
   var c=row.cells, cell=c[0].cloneNode(true), dy0=cell.querySelector('.dy'); if(dy0) dy0.parentNode.removeChild(dy0);
   var small=cell.querySelector('small');
   tTitle.textContent=cell.textContent.replace(small?small.textContent:'','').trim();
   tDate.textContent=small?small.textContent.trim():'';
   var h='';
-  for(var k=0;k<LAB.length;k++) h+='<div'+(LAB[k][2]?' class="hi"':'')+'><span>'+LAB[k][0]+'</span><b>'+c[LAB[k][1]].textContent.trim()+'</b></div>';
-  tTimes.innerHTML=h+'<div class="orn-cell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#e4c783" stroke-width=".8" aria-hidden="true"><path d="M12 1.6 14 9.4 21.9 12 14 14.6 12 22.4 10 14.6 2.1 12 10 9.4Z"/><circle cx="12" cy="12" r="2.6" stroke-opacity=".8"/></svg></div>';
+  for(var k=0;k<LAB.length;k++){ var cls=((LAB[k][2]?'hi ':'')+(LAB[k][3]||'')).trim(); h+='<div'+(cls?' class="'+cls+'"':'')+'><span>'+LAB[k][0]+'</span><b>'+c[LAB[k][1]].textContent.trim()+'</b></div>'; }
+  var idx=Array.prototype.indexOf.call($('rows').children,row);
+  tTimes.innerHTML=h+'<div class="hi fast"><span>مدة الصيام</span><b>'+fastLen(idx)+'</b></div>';
   lastRow=row;
   sheet.hidden=false;
   p3d.style.setProperty('--rx','0deg'); p3d.style.setProperty('--ry','0deg'); p3d.style.setProperty('--sc','1');
