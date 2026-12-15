@@ -294,12 +294,12 @@ function bgMasjid(ctx, W, H) {
     ctx.bezierCurveTo(x - w / 2, base - 10 * k - h, x + w / 2, base - 10 * k - h, x + w / 2, base - 10 * k - h * 0.42);
     ctx.lineTo(x + w / 2, base - 10 * k);
   };
-  minaret(W * 0.10, 40 * k, 215 * k);
-  dome(W * 0.26, 180 * k, 168 * k);
-  dome(W * 0.46, 240 * k, 220 * k);
-  minaret(W * 0.62, 44 * k, 255 * k);
-  dome(W * 0.78, 175 * k, 158 * k);
-  minaret(W * 0.92, 38 * k, 205 * k);
+  minaret(W * 0.10, 40 * k, 198 * k);
+  dome(W * 0.26, 180 * k, 150 * k);
+  dome(W * 0.46, 240 * k, 196 * k);
+  minaret(W * 0.62, 44 * k, 232 * k);
+  dome(W * 0.78, 175 * k, 142 * k);
+  minaret(W * 0.92, 38 * k, 186 * k);
   ctx.lineTo(W, base - 10 * k);
   ctx.lineTo(W, H);
   ctx.closePath();
@@ -503,14 +503,14 @@ function bgCitadel(ctx, W, H) {
   ctx.stroke();
   ctx.restore();
   // mosque of Muhammad Ali: two minarets, a wide dome and two half domes
-  minaretSil(ctx, W * 0.185, baseY - 8 * k, H * 0.150, 21 * k, fill, rim);
-  minaretSil(ctx, W * 0.815, baseY - 8 * k, H * 0.150, 21 * k, fill, rim);
-  domeSil(ctx, W * 0.335, baseY - 6 * k, 120 * k, 86 * k, fill, rim);
-  domeSil(ctx, W * 0.665, baseY - 6 * k, 120 * k, 86 * k, fill, rim);
+  minaretSil(ctx, W * 0.185, baseY - 8 * k, H * 0.098, 20 * k, fill, rim);
+  minaretSil(ctx, W * 0.815, baseY - 8 * k, H * 0.098, 20 * k, fill, rim);
+  domeSil(ctx, W * 0.335, baseY - 6 * k, 116 * k, 66 * k, fill, rim);
+  domeSil(ctx, W * 0.665, baseY - 6 * k, 116 * k, 66 * k, fill, rim);
   ctx.fillStyle = fill;
-  ctx.fillRect(W * 0.28, baseY - 78 * k, W * 0.44, 78 * k);
-  domeSil(ctx, W * 0.50, baseY - 74 * k, 224 * k, 138 * k, fill, rim);
-  crescentMark(ctx, W * 0.50, baseY - 222 * k, 11 * k, 0.75);
+  ctx.fillRect(W * 0.28, baseY - 62 * k, W * 0.44, 62 * k);
+  domeSil(ctx, W * 0.50, baseY - 58 * k, 214 * k, 104 * k, fill, rim);
+  crescentMark(ctx, W * 0.50, baseY - 170 * k, 10 * k, 0.75);
 }
 
 function bgMinarets(ctx, W, H) {
@@ -519,7 +519,7 @@ function bgMinarets(ctx, W, H) {
   starField(ctx, W, H, 83, 120, H * 0.6);
   glowBall(ctx, W * 0.30, H * 0.16, W * 0.55, '255,226,160', 0.10);
   glowBall(ctx, W * 0.5, H * 0.90, W * 0.85, '255,206,120', 0.26);
-  const baseY = H * 0.945;
+  const baseY = H - 6 * k;
   const fill = 'rgba(3,12,9,0.97)', rim = 'rgba(246,200,96,0.34)';
   // low rooftops
   ctx.save();
@@ -539,10 +539,10 @@ function bgMinarets(ctx, W, H) {
   ctx.fillStyle = fill;
   ctx.fill();
   ctx.restore();
-  minaretSil(ctx, W * 0.16, baseY, H * 0.215, 24 * k, fill, 'rgba(246,200,96,0.62)');
-  minaretSil(ctx, W * 0.40, baseY - 30 * k, H * 0.245, 28 * k, fill, 'rgba(246,200,96,0.62)');
-  minaretSil(ctx, W * 0.66, baseY, H * 0.200, 23 * k, fill, 'rgba(246,200,96,0.62)');
-  minaretSil(ctx, W * 0.88, baseY - 20 * k, H * 0.180, 20 * k, fill, 'rgba(246,200,96,0.62)');
+  minaretSil(ctx, W * 0.16, baseY, H * 0.112, 22 * k, fill, 'rgba(246,200,96,0.62)');
+  minaretSil(ctx, W * 0.40, baseY - 22 * k, H * 0.130, 26 * k, fill, 'rgba(246,200,96,0.62)');
+  minaretSil(ctx, W * 0.66, baseY, H * 0.104, 21 * k, fill, 'rgba(246,200,96,0.62)');
+  minaretSil(ctx, W * 0.88, baseY - 14 * k, H * 0.094, 19 * k, fill, 'rgba(246,200,96,0.62)');
 }
 
 function bgKhayamiya(ctx, W, H) {
@@ -667,12 +667,12 @@ function bgGate(ctx, W, H) {
   starField(ctx, W, H, 97, 100, H * 0.5);
   moonDisc(ctx, W * 0.72, H * 0.105, W * 0.045);
   glowBall(ctx, W * 0.5, H * 0.82, W * 0.9, '246,200,96', 0.10);
-  const baseY = H * 0.935;
+  const baseY = H - 4 * k;
   const fill = 'rgba(3,12,9,0.97)', rim = 'rgba(246,200,96,0.40)';
-  minaretSil(ctx, W * 0.30, baseY - 150 * k, H * 0.19, 20 * k, fill, rim);
-  minaretSil(ctx, W * 0.70, baseY - 150 * k, H * 0.19, 20 * k, fill, rim);
+  minaretSil(ctx, W * 0.30, baseY - 108 * k, H * 0.070, 18 * k, fill, rim);
+  minaretSil(ctx, W * 0.70, baseY - 108 * k, H * 0.070, 18 * k, fill, rim);
   // the gate: two round towers flanking a tall pointed arch
-  const tw = 120 * k, th = 300 * k, cx = W / 2;
+  const tw = 112 * k, th = 208 * k, cx = W / 2;
   ctx.save();
   ctx.fillStyle = fill;
   for (const sgn of [-1, 1]) {
@@ -707,10 +707,10 @@ function bgGate(ctx, W, H) {
   ctx.stroke();
   // the arch opening, cut back to the night
   ctx.beginPath();
-  ctx.moveTo(cx - 92 * k, baseY);
-  ctx.lineTo(cx - 92 * k, baseY - 210 * k);
-  ctx.bezierCurveTo(cx - 92 * k, baseY - 300 * k, cx + 92 * k, baseY - 300 * k, cx + 92 * k, baseY - 210 * k);
-  ctx.lineTo(cx + 92 * k, baseY);
+  ctx.moveTo(cx - 84 * k, baseY);
+  ctx.lineTo(cx - 84 * k, baseY - 146 * k);
+  ctx.bezierCurveTo(cx - 84 * k, baseY - 208 * k, cx + 84 * k, baseY - 208 * k, cx + 84 * k, baseY - 146 * k);
+  ctx.lineTo(cx + 84 * k, baseY);
   ctx.closePath();
   ctx.fillStyle = 'rgba(2,9,7,0.98)';
   ctx.fill();
@@ -829,7 +829,7 @@ function bgMedallion(ctx, W, H) {
 
 function bgNile(ctx, W, H) {
   const k = Math.min(W / 1080, H / 1920);
-  const waterTop = H * 0.725;
+  const waterTop = H * 0.875;
   skyFill(ctx, W, H, [[0, '#03120e'], [0.42, '#0b2c23'], [0.62, '#154335'], [0.685, '#2a5b45'], [1, '#03120e']]);
   starField(ctx, W, H, 37, 95, H * 0.52);
   // crescent moon over the river
@@ -873,7 +873,7 @@ function bgNile(ctx, W, H) {
   ctx.restore();
   // a felucca with its lateen sail, riding at the horizon
   ctx.save();
-  const fx = W * 0.775, fy = waterTop + 26 * k;
+  const fx = W * 0.865, fy = waterTop + 20 * k;
   ctx.fillStyle = 'rgba(3,12,9,0.95)';
   ctx.beginPath();
   ctx.moveTo(fx - 86 * k, fy);
@@ -957,34 +957,47 @@ function fitNames(ctx, text, opt) {
   return last;
 }
 
-// One uniform type size and one uniform line rhythm for the whole list, laid out in one or
-// two centred columns inside the template's free band. The size is the largest that fits every
-// name at once, so no name comes out bigger than its neighbour and the block never looks ragged.
+// One uniform type size for the whole list, laid out in one or two centred columns and
+// packed on its real ink rather than the font's line box, so the names read as one block.
+// The size is the largest that fits every name at once: no per-name shrinking.
 function layoutNames(ctx, names, o) {
   const padX = 108;
   const availW = o.W - padX * 2;
   const availH = Math.max(80, o.bottom - o.top);
-  const LH = o.LH || 1.30;
   if (!names.length) return { lines: [], height: 0, size: 0 };
-  const maxSize = o.maxSize || (names.length === 1 ? 300 : names.length <= 4 ? 208 : 168);
-  const minSize = 34;
 
-  const measure = (size, cols) => {
+  const ink = (text, size) => {
     ctx.font = `${o.weight} ${size}px ${o.font}`;
-    const colW = availW / cols;
-    const fits = names.every((n) => ctx.measureText(n).width <= colW - 26);
-    const rows = Math.ceil(names.length / cols);
-    const height = rows * size * LH;
-    return { fits: fits && height <= availH, rows, height, colW };
+    const m = ctx.measureText(text);
+    const asc = m.actualBoundingBoxAscent || size * 0.72;
+    const desc = m.actualBoundingBoxDescent || size * 0.22;
+    return { w: m.width, asc, desc, h: asc + desc };
   };
 
+  const measure = (size, cols) => {
+    const colW = availW / cols;
+    const rows = Math.ceil(names.length / cols);
+    const gap = size * 0.30;
+    let maxInk = 0, fits = true;
+    for (const n of names) {
+      const m = ink(n, size);
+      if (m.w > colW - 26) fits = false;
+      if (m.h > maxInk) maxInk = m.h;
+    }
+    const box = maxInk + gap;
+    const height = rows * box - gap;
+    return { fits: fits && height <= availH, rows, height, colW, box };
+  };
+
+  const maxSize = o.maxSize || (names.length === 1 ? 300 : names.length <= 4 ? 216 : 176);
+  const minSize = 34;
   const colsList = names.length === 1 ? [1] : names.length >= 5 ? [2, 1] : [1];
   let best = null;
   for (const cols of colsList) {
     for (let size = Math.round(maxSize); size >= minSize; size -= 2) {
       const m = measure(size, cols);
       if (m.fits) {
-        if (!best || size > best.size) best = { size, cols, rows: m.rows, height: m.height, colW: m.colW };
+        if (!best || size > best.size) best = { size, cols, rows: m.rows, height: m.height, colW: m.colW, box: m.box };
         break;
       }
     }
@@ -992,21 +1005,25 @@ function layoutNames(ctx, names, o) {
   if (!best) {
     const cols = names.length >= 5 ? 2 : 1;
     const m = measure(minSize, cols);
-    best = { size: minSize, cols, rows: m.rows, height: Math.min(m.height, availH), colW: m.colW };
+    best = { size: minSize, cols, rows: m.rows, height: Math.min(m.height, availH), colW: m.colW, box: m.box };
   }
 
-  const size = best.size, cols = best.cols, colW = best.colW;
-  const height = best.height;
-  const top = o.top + (availH - height) / 2;
+  const size = best.size, cols = best.cols, colW = best.colW, box = best.box;
+  const top = o.top + (availH - best.height) / 2;
   const lines = names.map((n, i) => {
     const row = Math.floor(i / cols);
     const col = i % cols;
-    // columns fill from the right, the way the list is read
-    const x = o.W - padX - colW * (col + 0.5);
-    const y = top + row * size * LH + (size * LH) / 2;
-    return { text: n, size, x, y };
+    const m = ink(n, size);
+    const rowCentre = top + row * box + box / 2;
+    return {
+      text: n, size, asc: m.asc, desc: m.desc,
+      // columns fill from the right, the way the list is read
+      x: o.W - padX - colW * (col + 0.5),
+      // baseline placed so the letters themselves, not the font box, sit on the row centre
+      y: rowCentre + (m.asc - m.desc) / 2,
+    };
   });
-  return { lines, size, cols, rows: best.rows, height };
+  return { lines, size, cols, rows: best.rows, height: best.height };
 }
 
 function drawFrame(ctx, W, H) {
@@ -1536,7 +1553,7 @@ export function drawCard(ctx, W, H, opt) {
   const bandBottom = Math.min(zone[1] * H, namesBottom - 6);
   const lay = layoutNames(ctx, names, {
     W, top: bandTop, bottom: bandBottom, font: nameFont, weight: nameWeight,
-    maxSize: opt.maxNameSize, LH: 1.30,
+    maxSize: opt.maxNameSize,
   });
   const cy = (bandTop + bandBottom) / 2;
   const totalH = lay.height;
@@ -1548,10 +1565,11 @@ export function drawCard(ctx, W, H, opt) {
   }
 
   if (lay.lines.length) {
-    const grad = ink ? foilFrom(ctx, 0, cy - totalH / 2, 0, cy + totalH / 2, ink.foil) : foil(ctx, 0, cy - totalH / 2, 0, cy + totalH / 2);
+    ctx.textBaseline = 'alphabetic';
     for (const line of lay.lines) {
       ctx.font = `${nameWeight} ${line.size}px ${nameFont}`;
-      // deep shadow for lift
+      // the foil runs over each name's own box, so no name is brighter or duller than its neighbour
+      const grad = ink ? foilFrom(ctx, 0, line.y - line.asc, 0, line.y + line.desc, ink.foil) : foil(ctx, 0, line.y - line.asc, 0, line.y + line.desc);
       ctx.save();
       ctx.shadowColor = ink ? ink.glowStrong : 'rgba(0,0,0,0.60)';
       ctx.shadowBlur = 30;
@@ -1559,14 +1577,12 @@ export function drawCard(ctx, W, H, opt) {
       ctx.fillStyle = ink ? ink.under : 'rgba(9,26,20,0.55)';
       ctx.fillText(line.text, line.x, line.y);
       ctx.restore();
-      // foil face
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.35)';
       ctx.shadowBlur = 10;
       ctx.fillStyle = grad;
       ctx.fillText(line.text, line.x, line.y);
       ctx.restore();
-      // crisp rim so the letters read as metal
       ctx.save();
       ctx.globalAlpha = 0.5;
       ctx.strokeStyle = ink ? ink.rim : 'rgba(255,247,214,0.38)';
@@ -1574,6 +1590,7 @@ export function drawCard(ctx, W, H, opt) {
       ctx.strokeText(line.text, line.x, line.y);
       ctx.restore();
     }
+    ctx.textBaseline = 'middle';
   } else {
     ctx.fillStyle = 'rgba(253,243,215,0.55)';
     ctx.font = `500 40px ${FONT_UI}`;
