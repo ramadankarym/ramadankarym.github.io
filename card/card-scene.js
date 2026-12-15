@@ -669,8 +669,6 @@ function bgGate(ctx, W, H) {
   glowBall(ctx, W * 0.5, H * 0.82, W * 0.9, '246,200,96', 0.10);
   const baseY = H - 4 * k;
   const fill = 'rgba(3,12,9,0.97)', rim = 'rgba(246,200,96,0.40)';
-  minaretSil(ctx, W * 0.30, baseY - 96 * k, H * 0.052, 17 * k, fill, rim);
-  minaretSil(ctx, W * 0.70, baseY - 96 * k, H * 0.052, 17 * k, fill, rim);
   // the gate: two round towers flanking a tall pointed arch
   const tw = 112 * k, th = 208 * k, cx = W / 2;
   ctx.save();
