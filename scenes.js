@@ -4375,4 +4375,4 @@ function sceneCairoMinarets(ctx, W, H, t, text, u, mu) {
     drawParticles(ctx, W, H, t, st.particles.slice(0, 18), 'rgba(255, 209, 128, 0.5)');
     drawScrim(ctx, W, H * 0.33, H * 0.26);
     drawTextBlock(ctx, W, H, H * 0.375, t, text, '#ffe9b8', [0.14, 0.60]);
-}
+                }
