@@ -1176,30 +1176,51 @@ function namesPanel(ctx, W, names, band, font) {
   ctx.textBaseline = 'middle';
 }
 
-// C: family grid — two columns, even gutters, one size, a hairline between the columns.
+// C: family grid — two or three columns, even gutters, one size, and rows that
+// share the names out evenly so no card ends with one lonely name under a full row.
+function gridCounts(n, cols) {
+  const rows = Math.ceil(n / cols);
+  const counts = [];
+  for (let r = 0, left = n; r < rows; r++) {
+    const k = Math.ceil(left / (rows - r));
+    counts.push(k);
+    left -= k;
+  }
+  return counts;
+}
+
 function namesGrid(ctx, W, names, band, font) {
-  const cols = 2;
+  const n = names.length;
   const availW = W - 220, availH = (band.bottom - band.top) * 0.94;
-  const m = fitBlock(ctx, names, { availW, availH, cols, maxSize: 142, minSize: 34, gapRatio: 0.40, weight: 700, font });
+  let best = null;
+  for (const cols of [2, 3]) {
+    const m = fitBlock(ctx, names, { availW, availH, cols, maxSize: 142, minSize: 34, gapRatio: 0.40, weight: 700, font });
+    const counts = gridCounts(n, cols);
+    // a row of one is what makes a family card look unfinished; never choose it
+    if (n > 1 && Math.min.apply(null, counts) < 2) continue;
+    if (!best || m.size > best.m.size) best = { m: m, cols: cols, counts: counts };
+  }
+  if (!best) {
+    const cols = 3;
+    const m = fitBlock(ctx, names, { availW, availH, cols, maxSize: 142, minSize: 34, gapRatio: 0.40, weight: 700, font });
+    best = { m: m, cols: cols, counts: gridCounts(n, cols) };
+  }
+  const m = best.m, counts = best.counts;
   const top = band.top + (band.bottom - band.top - m.height) / 2;
-  ctx.save();
-  ctx.strokeStyle = 'rgba(246,200,96,0.20)';
-  ctx.lineWidth = 1.2;
-  ctx.beginPath();
-  ctx.moveTo(W / 2, top + 10);
-  ctx.lineTo(W / 2, top + m.height - 10);
-  ctx.stroke();
-  ctx.restore();
   ctx.textBaseline = 'alphabetic';
-  names.forEach((n, i) => {
-    const row = Math.floor(i / cols);
-    const col = i % cols;
-    const k = nameInk(ctx, n, m.size, 700, font);
-    const cy = top + row * m.box + m.box / 2;
-    const x = W - 110 - m.colW * (col + 0.5);
-    ctx.font = `700 ${m.size}px ${font}`;
-    paintFoilName(ctx, n, x, cy + (k.asc - k.desc) / 2, k.asc, k.desc);
-  });
+  let i = 0;
+  for (let r = 0; r < counts.length; r++) {
+    const k = counts[r];
+    const cy = top + r * m.box + m.box / 2;
+    for (let j = 0; j < k; j++) {
+      const nm = names[i++];
+      const ink = nameInk(ctx, nm, m.size, 700, font);
+      const x = W / 2 + ((k - 1) / 2 - j) * m.colW;
+      ctx.font = `700 ${m.size}px ${font}`;
+      paintFoilName(ctx, nm, x, cy + (ink.asc - ink.desc) / 2, ink.asc, ink.desc);
+      if (j < k - 1) sepDiamond(ctx, x - m.colW / 2, cy, m.size * 0.028, 0.3);
+    }
+  }
   ctx.textBaseline = 'middle';
 }
 
