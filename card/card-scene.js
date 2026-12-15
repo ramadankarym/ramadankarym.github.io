@@ -1023,6 +1023,188 @@ function layoutNames(ctx, names, o) {
   return { lines, size, cols, rows: best.rows, height: best.height };
 }
 
+// ---------- alternative name treatments (offered to the owner for the card) ----------
+function nameInk(ctx, text, size, weight, font) {
+  ctx.font = `${weight} ${size}px ${font}`;
+  const m = ctx.measureText(text);
+  const asc = m.actualBoundingBoxAscent || size * 0.72;
+  const desc = m.actualBoundingBoxDescent || size * 0.22;
+  return { w: m.width, asc, desc, h: asc + desc };
+}
+
+function fitBlock(ctx, names, o) {
+  const cols = o.cols;
+  const colW = o.availW / cols;
+  for (let size = Math.round(o.maxSize); size >= o.minSize; size -= 2) {
+    let maxInk = 0, fits = true;
+    for (const n of names) {
+      const k = nameInk(ctx, n, size, o.weight, o.font);
+      if (k.w > colW - 24) fits = false;
+      if (k.h > maxInk) maxInk = k.h;
+    }
+    const gap = size * o.gapRatio;
+    const box = maxInk + gap;
+    const rows = Math.ceil(names.length / cols);
+    const height = rows * box - gap;
+    if (fits && height <= o.availH) return { size, box, gap, height, colW, rows };
+  }
+  const size = o.minSize;
+  let maxInk = 0;
+  for (const n of names) maxInk = Math.max(maxInk, nameInk(ctx, n, size, o.weight, o.font).h);
+  const gap = size * o.gapRatio;
+  const box = maxInk + gap;
+  const rows = Math.ceil(names.length / cols);
+  return { size, box, gap, height: rows * box - gap, colW, rows };
+}
+
+// One flat gold tone, a light shadow, no foil: the quiet treatment.
+function paintQuiet(ctx, text, x, y, size) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.45)';
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetY = 2;
+  ctx.fillStyle = '#e8cb90';
+  ctx.font = ctx.font;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+function paintFoilName(ctx, text, x, y, asc, desc) {
+  const grad = foil(ctx, 0, y - asc, 0, y + desc);
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.55)';
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = 4;
+  ctx.fillStyle = 'rgba(9,26,20,0.5)';
+  ctx.fillText(text, x, y);
+  ctx.restore();
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.3)';
+  ctx.shadowBlur = 8;
+  ctx.fillStyle = grad;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+  ctx.save();
+  ctx.globalAlpha = 0.45;
+  ctx.strokeStyle = 'rgba(255,247,214,0.35)';
+  ctx.lineWidth = Math.max(1, 1.6);
+  ctx.strokeText(text, x, y);
+  ctx.restore();
+}
+
+function sepDiamond(ctx, x, y, r, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = GOLD;
+  ctx.beginPath();
+  ctx.moveTo(x, y - r); ctx.lineTo(x + r * 0.72, y);
+  ctx.lineTo(x, y + r); ctx.lineTo(x - r * 0.72, y);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+// A: elegant and quiet — Amiri regular, smaller, even rhythm, a diamond between names.
+function namesQuiet(ctx, W, names, band, font) {
+  const availW = W - 260, availH = (band.bottom - band.top) * 0.88;
+  const m = fitBlock(ctx, names, { availW, availH, cols: 1, maxSize: 152, minSize: 34, gapRatio: 0.30, weight: 400, font });
+  const top = band.top + (band.bottom - band.top - m.height) / 2;
+  // a soft, edgeless veil so a thin regular face stays legible on a busy cloth
+  const R = m.height / 2 + 110;
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+  g.addColorStop(0, 'rgba(3,16,12,0.46)');
+  g.addColorStop(0.62, 'rgba(3,16,12,0.32)');
+  g.addColorStop(1, 'rgba(3,16,12,0)');
+  ctx.save();
+  ctx.translate(W / 2, top + m.height / 2);
+  ctx.scale(0.66, 1);
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(0, 0, R, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  ctx.textBaseline = 'alphabetic';
+  let y = top;
+  names.forEach((n, i) => {
+    const k = nameInk(ctx, n, m.size, 400, font);
+    const cy = y + m.box / 2;
+    ctx.font = `400 ${m.size}px ${font}`;
+    paintQuiet(ctx, n, W / 2, cy + (k.asc - k.desc) / 2, m.size);
+    if (i < names.length - 1) sepDiamond(ctx, W / 2, cy + m.box / 2, m.size * 0.075, 0.55);
+    y += m.box;
+  });
+  ctx.textBaseline = 'middle';
+}
+
+// B: ornamental panel — the names sit inside a quiet inner panel with arabesque corners.
+function namesPanel(ctx, W, names, band, font) {
+  const padTop = 54, padBot = 54, padX = 78;
+  const px = 128, pw = W - 256;
+  const ph = band.bottom - band.top;
+  const py = band.top - 14;
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(px, py, pw, ph, 26);
+  ctx.fillStyle = 'rgba(4,18,14,0.34)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(246,200,96,0.34)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(246,200,96,0.14)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.roundRect(px + 14, py + 14, pw - 28, ph - 28, 18);
+  ctx.stroke();
+  ctx.restore();
+  for (const [cx, cy] of [[px + 30, py + 30], [px + pw - 30, py + 30], [px + 30, py + ph - 30], [px + pw - 30, py + ph - 30]]) {
+    star8(ctx, cx, cy, 13, 0, GOLD, 0.6, 1.4);
+  }
+  const availW = pw - padX * 2;
+  const availH = ph - padTop - padBot;
+  const m = fitBlock(ctx, names, { availW, availH, cols: 1, maxSize: 146, minSize: 32, gapRatio: 0.32, weight: 700, font });
+  const top = py + padTop + (availH - m.height) / 2;
+  ctx.textBaseline = 'alphabetic';
+  let y = top;
+  names.forEach((n, i) => {
+    const k = nameInk(ctx, n, m.size, 700, font);
+    const cy = y + m.box / 2;
+    ctx.font = `700 ${m.size}px ${font}`;
+    paintFoilName(ctx, n, W / 2, cy + (k.asc - k.desc) / 2, k.asc, k.desc);
+    if (i < names.length - 1) star8(ctx, W / 2, cy + m.box / 2, m.size * 0.085, 0, GOLD, 0.5, 1.3);
+    y += m.box;
+  });
+  ctx.textBaseline = 'middle';
+}
+
+// C: family grid — two columns, even gutters, one size, a hairline between the columns.
+function namesGrid(ctx, W, names, band, font) {
+  const cols = 2;
+  const availW = W - 220, availH = (band.bottom - band.top) * 0.94;
+  const m = fitBlock(ctx, names, { availW, availH, cols, maxSize: 142, minSize: 34, gapRatio: 0.40, weight: 700, font });
+  const top = band.top + (band.bottom - band.top - m.height) / 2;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(246,200,96,0.20)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(W / 2, top + 10);
+  ctx.lineTo(W / 2, top + m.height - 10);
+  ctx.stroke();
+  ctx.restore();
+  ctx.textBaseline = 'alphabetic';
+  names.forEach((n, i) => {
+    const row = Math.floor(i / cols);
+    const col = i % cols;
+    const k = nameInk(ctx, n, m.size, 700, font);
+    const cy = top + row * m.box + m.box / 2;
+    const x = W - 110 - m.colW * (col + 0.5);
+    ctx.font = `700 ${m.size}px ${font}`;
+    paintFoilName(ctx, n, x, cy + (k.asc - k.desc) / 2, k.asc, k.desc);
+  });
+  ctx.textBaseline = 'middle';
+}
+
+const NAME_STYLES = { A: namesQuiet, B: namesPanel, C: namesGrid };
+
 function drawFrame(ctx, W, H) {
   const k = Math.min(W / 1080, H / 1920);
   ctx.save();
@@ -1554,6 +1736,8 @@ export function drawCard(ctx, W, H, opt) {
   });
   const cy = (bandTop + bandBottom) / 2;
   const totalH = lay.height;
+  const styleFn = NAME_STYLES[opt.nameStyle];
+  if (styleFn) styleFn(ctx, W, names, { top: bandTop, bottom: bandBottom }, nameFont);
 
   if (theme === 'arabesque' && lay.lines.length) {
     const top = cy - Math.max(totalH / 2 + 175, 320);
@@ -1561,7 +1745,9 @@ export function drawCard(ctx, W, H, opt) {
     archPanel(ctx, W, top, bottom, W * 0.395);
   }
 
-  if (lay.lines.length) {
+  if (styleFn) {
+    // drawn by the chosen treatment above
+  } else if (lay.lines.length) {
     ctx.textBaseline = 'alphabetic';
     for (const line of lay.lines) {
       ctx.font = `${nameWeight} ${line.size}px ${nameFont}`;
