@@ -506,7 +506,7 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     if (line1) items.push({ key: 'line1', rows: main.rows, size: size1, gap: 1.35 });
     // the rule that sits between the title and this line needs a little more air than the
     // plain stack did, so the diamond never touches the letters above or below it
-    if (line2) add('line2', line2, 700, base1 * (extra ? 0.70 : 0.82) * sc('line2'), base1 * 0.46 * Math.min(1, sc('line2')), comfort * 0.8, (hasPhotoEarly || opts.noOrn) ? 1.42 : 1.66);
+    if (line2) add('line2', line2, 700, base1 * (extra ? 0.70 : 0.82) * sc('line2'), base1 * 0.46 * Math.min(1, sc('line2')), comfort * 0.8, (hasPhotoEarly || opts.noOrn) ? 1.42 : 2.05);
     if (closing) add('closing', closing, 600, base1 * 0.54 * sc('closing'), base1 * 0.34 * Math.min(1, sc('closing')), comfort * 0.65, 1.5);
     if (nameLine) {
         const L = layoutLine(ctx, nameLine, 500, family, maxW, base1 * 0.38 * sc('name'), 1, comfort * 0.5);
@@ -563,6 +563,9 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     if (spanBottom + shift > zBot) shift = zBot - spanBottom;
     if (groupTop + shift < edge) shift = edge - groupTop;
     if (spanBottom + shift > H - edge) shift = H - edge - spanBottom;
+    // lift the whole block a little, so the closing lines keep clear of the artwork at the base
+    const lift = H * 0.055;
+    if (spanTop + shift - lift >= edge) shift -= lift;
     const blockH = spanBottom - spanTop;
     const top = spanTop + shift;
     const rise = (1 - appear) * 60 * u;
@@ -4378,4 +4381,4 @@ function sceneCairoMinarets(ctx, W, H, t, text, u, mu) {
     drawParticles(ctx, W, H, t, st.particles.slice(0, 18), 'rgba(255, 209, 128, 0.5)');
     drawScrim(ctx, W, H * 0.33, H * 0.26);
     drawTextBlock(ctx, W, H, H * 0.375, t, text, '#ffe9b8', [0.14, 0.60]);
-}
+                   }
