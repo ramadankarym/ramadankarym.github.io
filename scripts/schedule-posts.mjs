@@ -352,6 +352,10 @@ async function checkToday(all, pageId, tz, now) {
  if (cairoDate(epoch, tz) !== today) continue;
  const label = post.id || '(no id)';
  const kind = isStory(post) ? 'story' : isReel(post) ? 'reel' : 'post';
+ if (String(post.status || '').toLowerCase() === 'canceled') {
+ console.log(`CHECK ${label} (${kind}, ${post.when}): canceled, nothing to verify`);
+ continue;
+ }
  const ahead = epoch - now;
  if (!post.post_id) {
  if (kind === 'story' && ahead > -STORY_WINDOW_S) {
@@ -370,7 +374,8 @@ async function checkToday(all, pageId, tz, now) {
  continue;
  }
  try {
- const res = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=status,permalink_url&access_token=${encodeURIComponent(TOKEN)}`);
+ const want = kind === 'reel' ? 'status,permalink_url' : kind === 'story' ? 'id' : 'created_time,permalink_url';
+ const res = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=${want}&access_token=${encodeURIComponent(TOKEN)}`);
  const b = await res.json().catch(() => ({}));
  if (b.error) { console.log(`CHECK ${label} (${kind}, ${post.when}): Meta read failed: ${b.error.message}`); bad += 1; continue; }
  const st = b.status || {};
