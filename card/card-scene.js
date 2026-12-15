@@ -2,12 +2,31 @@
 // Backgrounds, Arabic text layout, the logo stamp and the printed site link all live here so
 // the page and any offline preview render the exact same card.
 
+// Every background declares the vertical band its artwork leaves free for the names,
+// as fractions of the card height: [top, bottom]. The name block is centred in that band,
+// so a new template only needs its zone, never a hand-tuned offset.
 export const BACKGROUNDS = [
-  { id: 'fanous', label: 'فانوس' },
-  { id: 'hilal', label: 'هلال' },
-  { id: 'masjid', label: 'مسجد' },
-  { id: 'najma', label: 'نجمة' },
+  { id: 'fanous', label: 'فانوس', zone: [0.315, 0.735], theme: 'khayamiya' },
+  { id: 'hilal', label: 'هلال', zone: [0.315, 0.735], theme: 'minimal' },
+  { id: 'masjid', label: 'مسجد', zone: [0.315, 0.705], theme: 'arabesque', ownBase: true },
+  { id: 'najma', label: 'نجمة', zone: [0.315, 0.735], theme: 'minimal' },
+  { id: 'citadel', label: 'القلعة', zone: [0.315, 0.675], theme: 'minimal', ownBase: true },
+  { id: 'minarets', label: 'مآذن القاهرة', zone: [0.315, 0.685], theme: 'minimal', ownBase: true },
+  { id: 'khayamiya', label: 'خيامية', zone: [0.325, 0.725], theme: 'khayamiya' },
+  { id: 'mashrabiya', label: 'مشربية', zone: [0.325, 0.725], theme: 'arabesque' },
+  { id: 'gate', label: 'بوابة القاهرة', zone: [0.315, 0.655], theme: 'minimal', ownBase: true },
+  { id: 'qandeel', label: 'قناديل', zone: [0.345, 0.735], theme: 'minimal', ownBase: true },
+  { id: 'medallion', label: 'ميدالية', zone: [0.335, 0.725], theme: 'arabesque' },
+  { id: 'nile', label: 'هلال النيل', zone: [0.315, 0.655], theme: 'minimal', ownBase: true },
 ];
+
+const ZONE_BY_ID = Object.fromEntries(BACKGROUNDS.map((b) => [b.id, b.zone]));
+const THEME_BY_ID = Object.fromEntries(BACKGROUNDS.map((b) => [b.id, b.theme || 'khayamiya']));
+const OWN_BASE = new Set(BACKGROUNDS.filter((b) => b.ownBase).map((b) => b.id));
+const DEFAULT_ZONE = [0.315, 0.725];
+function zoneFor(id) { return ZONE_BY_ID[id] || DEFAULT_ZONE; }
+function themeFor(id) { return THEME_BY_ID[id] || 'khayamiya'; }
+function ownBase(id) { return OWN_BASE.has(id); }
 
 export const GOLD = '#f6c860';
 const GOLD_DEEP = '#d9a93f';
@@ -83,8 +102,8 @@ function bgFanous(ctx, W, H) {
   ctx.fillRect(0, 0, W, H);
 
   const lanterns = [
-    { x: W * 0.172, y: H * 0.052, s: 1.02, a: 1 },
-    { x: W * 0.828, y: H * 0.088, s: 0.92, a: 1 },
+    { x: W * 0.150, y: H * 0.060, s: 0.86, a: 1 },
+    { x: W * 0.850, y: H * 0.098, s: 0.78, a: 1 },
   ];
   const k = Math.min(W / 1080, H / 1920);
   for (const L of lanterns) fanous(ctx, L.x, L.y, 150 * L.s * k, L.a, H * 0.028);
@@ -275,12 +294,12 @@ function bgMasjid(ctx, W, H) {
     ctx.bezierCurveTo(x - w / 2, base - 10 * k - h, x + w / 2, base - 10 * k - h, x + w / 2, base - 10 * k - h * 0.42);
     ctx.lineTo(x + w / 2, base - 10 * k);
   };
-  minaret(W * 0.10, 40 * k, 215 * k);
-  dome(W * 0.26, 180 * k, 168 * k);
-  dome(W * 0.46, 240 * k, 220 * k);
-  minaret(W * 0.62, 44 * k, 255 * k);
-  dome(W * 0.78, 175 * k, 158 * k);
-  minaret(W * 0.92, 38 * k, 205 * k);
+  minaret(W * 0.10, 40 * k, 198 * k);
+  dome(W * 0.26, 180 * k, 150 * k);
+  dome(W * 0.46, 240 * k, 196 * k);
+  minaret(W * 0.62, 44 * k, 232 * k);
+  dome(W * 0.78, 175 * k, 142 * k);
+  minaret(W * 0.92, 38 * k, 186 * k);
   ctx.lineTo(W, base - 10 * k);
   ctx.lineTo(W, H);
   ctx.closePath();
@@ -315,7 +334,584 @@ function bgNajma(ctx, W, H) {
   eightStar(ctx, W / 2, H * 0.135, W * 0.12, GOLD_SOFT, 0.7, 3);
 }
 
-const PAINTERS = { fanous: bgFanous, hilal: bgHilal, masjid: bgMasjid, najma: bgNajma };
+
+// ---------- parts shared by the card's own scene set ----------
+function skyFill(ctx, W, H, stops) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  for (const st of stops) g.addColorStop(st[0], st[1]);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+}
+
+function glowBall(ctx, x, y, r, rgb, a) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')');
+  g.addColorStop(0.5, 'rgba(' + rgb + ',' + (a * 0.32) + ')');
+  g.addColorStop(1, 'rgba(' + rgb + ',0)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function moonDisc(ctx, x, y, r) {
+  glowBall(ctx, x, y, r * 3.2, '255,226,160', 0.22);
+  const g = ctx.createRadialGradient(x - r * 0.32, y - r * 0.36, r * 0.08, x, y, r);
+  g.addColorStop(0, '#fffaea');
+  g.addColorStop(0.55, '#ffe8b2');
+  g.addColorStop(1, '#e6c078');
+  ctx.save();
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+// Slim Mamluk minaret: square shaft, two balconies, a ribbed cap and a crescent finial.
+function minaretSil(ctx, x, baseY, h, w, fill, rim) {
+  const half = w / 2;
+  const cap = baseY - h * 0.985;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(x - half, baseY);
+  ctx.lineTo(x - half, baseY - h * 0.60);
+  ctx.lineTo(x - half * 2.0, baseY - h * 0.60);
+  ctx.lineTo(x - half * 2.0, baseY - h * 0.638);
+  ctx.lineTo(x - half * 0.66, baseY - h * 0.648);
+  ctx.lineTo(x - half * 0.66, baseY - h * 0.855);
+  ctx.lineTo(x - half * 1.28, baseY - h * 0.858);
+  ctx.lineTo(x - half * 1.28, baseY - h * 0.888);
+  ctx.lineTo(x - half * 0.54, baseY - h * 0.893);
+  ctx.lineTo(x, cap);
+  ctx.lineTo(x + half * 0.54, baseY - h * 0.893);
+  ctx.lineTo(x + half * 1.28, baseY - h * 0.888);
+  ctx.lineTo(x + half * 1.28, baseY - h * 0.858);
+  ctx.lineTo(x + half * 0.66, baseY - h * 0.855);
+  ctx.lineTo(x + half * 0.66, baseY - h * 0.648);
+  ctx.lineTo(x + half * 2.0, baseY - h * 0.638);
+  ctx.lineTo(x + half * 2.0, baseY - h * 0.60);
+  ctx.lineTo(x + half, baseY - h * 0.60);
+  ctx.lineTo(x + half, baseY);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (rim) {
+    ctx.strokeStyle = rim;
+    ctx.lineWidth = Math.max(1.4, w * 0.07);
+    ctx.stroke();
+  }
+  ctx.restore();
+  crescentMark(ctx, x, cap - h * 0.022, w * 0.46, 0.75);
+}
+
+// A dome on its drum, filled as a silhouette with an optional gold rim.
+function domeSil(ctx, x, baseY, w, h, fill, rim) {
+  const half = w / 2;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(x - half, baseY);
+  ctx.lineTo(x - half, baseY - h * 0.46);
+  ctx.bezierCurveTo(x - half, baseY - h * 0.98, x + half, baseY - h * 0.98, x + half, baseY - h * 0.46);
+  ctx.lineTo(x + half, baseY);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (rim) {
+    ctx.strokeStyle = rim;
+    ctx.lineWidth = Math.max(1.4, w * 0.008);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Turned-wood mashrabiya lattice: rows of small circles joined by diagonals.
+function lattice(ctx, x, y, w, h, cell, color, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = Math.max(1.2, cell * 0.055);
+  const cols = Math.max(2, Math.round(w / cell));
+  const rows = Math.max(2, Math.round(h / cell));
+  const cw = w / cols, ch = h / rows;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const cx = x + cw * (c + 0.5), cy = y + ch * (r + 0.5);
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.min(cw, ch) * 0.17, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x + cw * c, y + ch * r);
+      ctx.lineTo(x + cw * (c + 1), y + ch * (r + 1));
+      ctx.moveTo(x + cw * (c + 1), y + ch * r);
+      ctx.lineTo(x + cw * c, y + ch * (r + 1));
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+// Eight-fold girih medallion: interlocking star rings.
+function girih(ctx, cx, cy, R, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = Math.max(1.4, R * 0.008);
+  for (const [rr, rot] of [[1, 0], [0.74, Math.PI / 8], [0.46, 0], [0.2, Math.PI / 8]]) {
+    ctx.beginPath();
+    for (let i = 0; i < 16; i++) {
+      const a = rot + (i * Math.PI) / 8;
+      const rad = i % 2 ? R * rr : R * rr * 0.78;
+      const x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+      if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+  for (let i = 0; i < 16; i++) {
+    const a = (i * Math.PI) / 8;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * R * 0.2, cy + Math.sin(a) * R * 0.2);
+    ctx.lineTo(cx + Math.cos(a) * R * 0.74, cy + Math.sin(a) * R * 0.74);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function bgCitadel(ctx, W, H) {
+  const k = Math.min(W / 1080, H / 1920);
+  skyFill(ctx, W, H, [[0, '#03130f'], [0.40, '#0a2b22'], [0.76, '#0a231c'], [1, '#04140f']]);
+  starField(ctx, W, H, 61, 90, H * 0.52);
+  moonDisc(ctx, W * 0.755, H * 0.128, W * 0.058);
+  glowBall(ctx, W * 0.5, H * 0.88, W * 0.95, '255,208,120', 0.26);
+  const baseY = H * 0.985;
+  const fill = 'rgba(3,12,9,0.97)', rim = 'rgba(246,200,96,0.58)';
+  // the Muqattam hill the citadel stands on
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(0, H);
+  ctx.lineTo(0, baseY - 26 * k);
+  ctx.quadraticCurveTo(W * 0.24, baseY - 58 * k, W * 0.44, baseY - 8 * k);
+  ctx.lineTo(W * 0.58, baseY - 8 * k);
+  ctx.quadraticCurveTo(W * 0.78, baseY - 58 * k, W, baseY - 26 * k);
+  ctx.lineTo(W, H);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.strokeStyle = rim;
+  ctx.lineWidth = 2 * k;
+  ctx.stroke();
+  ctx.restore();
+  // mosque of Muhammad Ali: two minarets, a wide dome and two half domes
+  minaretSil(ctx, W * 0.185, baseY - 8 * k, H * 0.098, 20 * k, fill, rim);
+  minaretSil(ctx, W * 0.815, baseY - 8 * k, H * 0.098, 20 * k, fill, rim);
+  domeSil(ctx, W * 0.335, baseY - 6 * k, 116 * k, 66 * k, fill, rim);
+  domeSil(ctx, W * 0.665, baseY - 6 * k, 116 * k, 66 * k, fill, rim);
+  ctx.fillStyle = fill;
+  ctx.fillRect(W * 0.28, baseY - 62 * k, W * 0.44, 62 * k);
+  domeSil(ctx, W * 0.50, baseY - 58 * k, 214 * k, 104 * k, fill, rim);
+  crescentMark(ctx, W * 0.50, baseY - 170 * k, 10 * k, 0.75);
+}
+
+function bgMinarets(ctx, W, H) {
+  const k = Math.min(W / 1080, H / 1920);
+  skyFill(ctx, W, H, [[0, '#02110d'], [0.45, '#0a2a21'], [0.8, '#08211a'], [1, '#04120e']]);
+  starField(ctx, W, H, 83, 120, H * 0.6);
+  glowBall(ctx, W * 0.30, H * 0.16, W * 0.55, '255,226,160', 0.10);
+  glowBall(ctx, W * 0.5, H * 0.90, W * 0.85, '255,206,120', 0.26);
+  const baseY = H - 6 * k;
+  const fill = 'rgba(3,12,9,0.97)', rim = 'rgba(246,200,96,0.34)';
+  // low rooftops
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(0, H);
+  ctx.lineTo(0, baseY - 40 * k);
+  for (let i = 0; i < 9; i++) {
+    const x = (W / 9) * i;
+    const hh = (i % 3 === 0 ? 78 : i % 3 === 1 ? 54 : 66) * k;
+    ctx.lineTo(x + 6 * k, baseY - hh);
+    ctx.lineTo(x + W / 9 - 6 * k, baseY - hh);
+    ctx.lineTo(x + W / 9 - 6 * k, baseY - 40 * k);
+  }
+  ctx.lineTo(W, baseY - 40 * k);
+  ctx.lineTo(W, H);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.restore();
+  minaretSil(ctx, W * 0.16, baseY, H * 0.112, 22 * k, fill, 'rgba(246,200,96,0.62)');
+  minaretSil(ctx, W * 0.40, baseY - 22 * k, H * 0.130, 26 * k, fill, 'rgba(246,200,96,0.62)');
+  minaretSil(ctx, W * 0.66, baseY, H * 0.104, 21 * k, fill, 'rgba(246,200,96,0.62)');
+  minaretSil(ctx, W * 0.88, baseY - 14 * k, H * 0.094, 19 * k, fill, 'rgba(246,200,96,0.62)');
+}
+
+function bgKhayamiya(ctx, W, H) {
+  const k = Math.min(W / 1080, H / 1920);
+  skyFill(ctx, W, H, [[0, '#061c16'], [0.5, '#08251d'], [1, '#051a14']]);
+  // appliqué field: a large eight-point star lattice, very low contrast
+  const step = Math.round(W * 0.17);
+  for (let y = -step; y < H + step; y += step) {
+    for (let x = -step; x < W + step; x += step) {
+      eightStar(ctx, x + (Math.round(y / step) % 2 ? step / 2 : 0), y, step * 0.30, GOLD, 0.10, 2);
+    }
+  }
+  girih(ctx, W / 2, H * 0.52, W * 0.40, 0.07);
+  // the tent panel the names sit on
+  ctx.save();
+  ctx.fillStyle = 'rgba(4,18,14,0.42)';
+  ctx.beginPath();
+  ctx.roundRect(96 * k, 372 * k, W - 192 * k, H - 712 * k, 22 * k);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(246,200,96,0.40)';
+  ctx.lineWidth = 2.2 * k;
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(246,200,96,0.20)';
+  ctx.lineWidth = 1.2 * k;
+  ctx.beginPath();
+  ctx.roundRect(112 * k, 388 * k, W - 224 * k, H - 744 * k, 16 * k);
+  ctx.stroke();
+  ctx.restore();
+  // stitched border bands, top and bottom, in the Khayamiya manner
+  for (const [y0, dir] of [[300 * k, 1], [H - 150 * k, -1]]) {
+    const bandH = 74 * k;
+    ctx.save();
+    ctx.fillStyle = 'rgba(246,200,96,0.10)';
+    ctx.fillRect(0, dir > 0 ? y0 : y0 - bandH, W, bandH);
+    ctx.strokeStyle = 'rgba(246,200,96,0.45)';
+    ctx.lineWidth = 2 * k;
+    ctx.beginPath();
+    ctx.moveTo(0, dir > 0 ? y0 : y0 - bandH);
+    ctx.lineTo(W, dir > 0 ? y0 : y0 - bandH);
+    ctx.moveTo(0, dir > 0 ? y0 + bandH : y0);
+    ctx.lineTo(W, dir > 0 ? y0 + bandH : y0);
+    ctx.stroke();
+    const unit = 96 * k;
+    for (let x = unit * 0.5; x < W; x += unit) {
+      ctx.beginPath();
+      ctx.moveTo(x - unit * 0.32, dir > 0 ? y0 + bandH : y0 - bandH);
+      ctx.lineTo(x, dir > 0 ? y0 : y0);
+      ctx.lineTo(x + unit * 0.32, dir > 0 ? y0 + bandH : y0 - bandH);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(246,200,96,0.16)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(246,200,96,0.40)';
+      ctx.lineWidth = 1.6 * k;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // vertical side bands
+  for (const x0 of [0, W - 52 * k]) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(246,200,96,0.08)';
+    ctx.fillRect(x0, 0, 52 * k, H);
+    ctx.strokeStyle = 'rgba(246,200,96,0.30)';
+    ctx.lineWidth = 1.6 * k;
+    ctx.beginPath();
+    ctx.moveTo(x0 + 52 * k, 0);
+    ctx.lineTo(x0 + 52 * k, H);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+
+function bgMashrabiya(ctx, W, H) {
+  const k = Math.min(W / 1080, H / 1920);
+  skyFill(ctx, W, H, [[0, '#03110d'], [0.5, '#071e18'], [1, '#04130f']]);
+  // the wall the window is set into
+  ctx.save();
+  ctx.fillStyle = 'rgba(9,36,29,0.55)';
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+  const ax = W / 2, top = H * 0.235, bot = H * 0.80, hw = W * 0.335;
+  const arch = (pad) => {
+    ctx.beginPath();
+    ctx.moveTo(ax - hw + pad, bot - pad);
+    ctx.lineTo(ax - hw + pad, top + 260 * k);
+    ctx.bezierCurveTo(ax - hw + pad, top + 90 * k, ax - 150 * k, top + pad, ax, top - 40 * k + pad);
+    ctx.bezierCurveTo(ax + 150 * k, top + pad, ax + hw - pad, top + 90 * k, ax + hw - pad, top + 260 * k);
+    ctx.lineTo(ax + hw - pad, bot - pad);
+    ctx.closePath();
+  };
+  // dark interior behind the lattice
+  ctx.save();
+  arch(0);
+  ctx.fillStyle = 'rgba(3,14,10,0.90)';
+  ctx.fill();
+  ctx.clip();
+  lattice(ctx, ax - hw, top - 40 * k, hw * 2, bot - top + 40 * k, 58 * k, GOLD, 0.20);
+  // a soft dark pool in the middle so the names read cleanly over the woodwork
+  const pool = ctx.createRadialGradient(ax, H * 0.52, 0, ax, H * 0.52, W * 0.66);
+  pool.addColorStop(0, 'rgba(3,14,10,0.80)');
+  pool.addColorStop(1, 'rgba(3,14,10,0)');
+  ctx.fillStyle = pool;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+  // frame: two gold outlines, the outer one heavier
+  ctx.save();
+  ctx.strokeStyle = 'rgba(246,200,96,0.62)';
+  ctx.lineWidth = 4 * k;
+  arch(0);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(246,200,96,0.26)';
+  ctx.lineWidth = 1.6 * k;
+  arch(18 * k);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function bgGate(ctx, W, H) {
+  const k = Math.min(W / 1080, H / 1920);
+  skyFill(ctx, W, H, [[0, '#02110d'], [0.42, '#0a2a21'], [0.72, '#0a251d'], [1, '#04130f']]);
+  starField(ctx, W, H, 97, 100, H * 0.5);
+  moonDisc(ctx, W * 0.72, H * 0.105, W * 0.045);
+  glowBall(ctx, W * 0.5, H * 0.82, W * 0.9, '246,200,96', 0.10);
+  const baseY = H - 4 * k;
+  const fill = 'rgba(3,12,9,0.97)', rim = 'rgba(246,200,96,0.40)';
+  // the gate: two round towers flanking a tall pointed arch
+  const tw = 112 * k, th = 208 * k, cx = W / 2;
+  ctx.save();
+  ctx.fillStyle = fill;
+  for (const sgn of [-1, 1]) {
+    const tx = cx + sgn * 250 * k;
+    ctx.beginPath();
+    ctx.moveTo(tx - tw / 2, baseY);
+    ctx.lineTo(tx - tw / 2, baseY - th);
+    ctx.quadraticCurveTo(tx, baseY - th - tw * 0.62, tx + tw / 2, baseY - th);
+    ctx.lineTo(tx + tw / 2, baseY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = rim;
+    ctx.lineWidth = 2 * k;
+    ctx.stroke();
+  }
+  // curtain wall with crenellations
+  ctx.beginPath();
+  ctx.moveTo(cx - 250 * k, baseY);
+  ctx.lineTo(cx - 250 * k, baseY - th * 0.72);
+  for (let i = 0; i < 6; i++) {
+    const x = cx - 250 * k + i * (500 * k / 6);
+    ctx.lineTo(x + 12 * k, baseY - th * 0.72 - 26 * k);
+    ctx.lineTo(x + 500 * k / 6 - 12 * k, baseY - th * 0.72 - 26 * k);
+    ctx.lineTo(x + 500 * k / 6 - 12 * k, baseY - th * 0.72);
+  }
+  ctx.lineTo(cx + 250 * k, baseY);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = rim;
+  ctx.lineWidth = 2 * k;
+  ctx.stroke();
+  // the arch opening, cut back to the night
+  ctx.beginPath();
+  ctx.moveTo(cx - 84 * k, baseY);
+  ctx.lineTo(cx - 84 * k, baseY - 146 * k);
+  ctx.bezierCurveTo(cx - 84 * k, baseY - 208 * k, cx + 84 * k, baseY - 208 * k, cx + 84 * k, baseY - 146 * k);
+  ctx.lineTo(cx + 84 * k, baseY);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(2,9,7,0.98)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(246,200,96,0.55)';
+  ctx.lineWidth = 2.6 * k;
+  ctx.stroke();
+  ctx.restore();
+  // ground
+  ctx.fillStyle = fill;
+  ctx.fillRect(0, baseY, W, H - baseY);
+}
+
+
+// A mosque lamp: flared neck, bellied glass, a chain up out of frame.
+function qandeel(ctx, x, topY, w, alpha) {
+  const h = w * 2.05;
+  const cy = topY + h * 0.60;
+  glowBall(ctx, x, cy, w * 1.9, '255,206,110', 0.20 * alpha);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = 'rgba(228,199,131,0.7)';
+  ctx.lineWidth = Math.max(1.6, w * 0.018);
+  ctx.beginPath();
+  ctx.moveTo(x, 0);
+  ctx.lineTo(x, topY + w * 0.16);
+  ctx.stroke();
+  ctx.fillStyle = GOLD;
+  ctx.beginPath();
+  ctx.ellipse(x, topY + w * 0.22, w * 0.20, w * 0.09, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // body
+  ctx.beginPath();
+  ctx.moveTo(x - w * 0.16, topY + w * 0.26);
+  ctx.bezierCurveTo(x - w * 0.62, topY + h * 0.28, x - w * 0.56, topY + h * 0.70, x - w * 0.16, topY + h * 0.86);
+  ctx.lineTo(x + w * 0.16, topY + h * 0.86);
+  ctx.bezierCurveTo(x + w * 0.56, topY + h * 0.70, x + w * 0.62, topY + h * 0.28, x + w * 0.16, topY + w * 0.26);
+  ctx.closePath();
+  const glass = ctx.createLinearGradient(x, topY, x, topY + h);
+  glass.addColorStop(0, 'rgba(255,236,178,0.85)');
+  glass.addColorStop(0.55, 'rgba(246,200,96,0.55)');
+  glass.addColorStop(1, 'rgba(255,226,150,0.35)');
+  ctx.fillStyle = glass;
+  ctx.fill();
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = Math.max(2, w * 0.03);
+  ctx.stroke();
+  // foot
+  ctx.beginPath();
+  ctx.moveTo(x - w * 0.26, topY + h * 0.86);
+  ctx.lineTo(x + w * 0.26, topY + h * 0.86);
+  ctx.lineTo(x + w * 0.16, topY + h * 0.96);
+  ctx.lineTo(x - w * 0.16, topY + h * 0.96);
+  ctx.closePath();
+  ctx.fillStyle = '#0d3a2c';
+  ctx.fill();
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = Math.max(1.6, w * 0.022);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function bgQandeel(ctx, W, H) {
+  const k = Math.min(W / 1080, H / 1920);
+  skyFill(ctx, W, H, [[0, '#02100c'], [0.40, '#082219'], [1, '#04140f']]);
+  starField(ctx, W, H, 53, 70, H * 0.40);
+  const row = [
+    { x: 0.075, y: 0.010, s: 0.72 },
+    { x: 0.215, y: 0.055, s: 0.56 },
+    { x: 0.375, y: 0.022, s: 0.64 },
+    { x: 0.625, y: 0.022, s: 0.64 },
+    { x: 0.785, y: 0.055, s: 0.56 },
+    { x: 0.925, y: 0.010, s: 0.72 },
+  ];
+  for (const L of row) fanous(ctx, W * L.x, H * L.y, 150 * L.s * k, 1, 0);
+  ctx.save();
+  ctx.fillStyle = 'rgba(4,18,14,0.88)';
+  ctx.fillRect(0, H - 128 * k, W, 128 * k);
+  ctx.strokeStyle = 'rgba(246,200,96,0.34)';
+  ctx.lineWidth = 1.8 * k;
+  ctx.beginPath();
+  ctx.moveTo(0, H - 128 * k);
+  ctx.lineTo(W, H - 128 * k);
+  ctx.stroke();
+  const unit = 84 * k;
+  for (let x = unit * 0.5; x < W; x += unit) {
+    star8(ctx, x, H - 86 * k, 15 * k, 0, GOLD, 0.5, 1.4 * k);
+  }
+  ctx.restore();
+}
+
+function bgMedallion(ctx, W, H) {
+  const k = Math.min(W / 1080, H / 1920);
+  skyFill(ctx, W, H, [[0, '#04150f'], [0.5, '#0a2a21'], [1, '#04140f']]);
+  glowBall(ctx, W / 2, H * 0.50, W * 0.72, '246,200,96', 0.13);
+  // a big eight-fold medallion sitting behind the names
+  girih(ctx, W / 2, H * 0.50, W * 0.40, 0.22);
+  girih(ctx, W / 2, H * 0.50, W * 0.27, 0.14);
+  star8(ctx, W / 2, H * 0.50, W * 0.105, 0, GOLD, 0.10, 2.2 * k, true);
+  // radiating hairlines
+  ctx.save();
+  ctx.strokeStyle = 'rgba(246,200,96,0.10)';
+  ctx.lineWidth = 1.4 * k;
+  for (let i = 0; i < 32; i++) {
+    const a = (i * Math.PI) / 16;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 + Math.cos(a) * W * 0.30, H * 0.50 + Math.sin(a) * W * 0.30);
+    ctx.lineTo(W / 2 + Math.cos(a) * W * 0.52, H * 0.50 + Math.sin(a) * W * 0.52);
+    ctx.stroke();
+  }
+  ctx.restore();
+  starField(ctx, W, H, 71, 70, H * 0.30);
+  for (const [x, y] of [[0, 0], [W, 0], [0, H], [W, H]]) {
+    arabesqueCorner(ctx, x, y, x ? -1 : 1, y ? -1 : 1, 240 * k);
+  }
+}
+
+function bgNile(ctx, W, H) {
+  const k = Math.min(W / 1080, H / 1920);
+  const waterTop = H * 0.875;
+  skyFill(ctx, W, H, [[0, '#03120e'], [0.42, '#0b2c23'], [0.62, '#154335'], [0.685, '#2a5b45'], [1, '#03120e']]);
+  starField(ctx, W, H, 37, 95, H * 0.52);
+  // crescent moon over the river
+  const cx = W * 0.30, cy = H * 0.135, R = W * 0.072;
+  glowBall(ctx, cx, cy, R * 3, '255,222,150', 0.20);
+  const gold = ctx.createLinearGradient(cx - R, cy - R, cx + R * 0.5, cy + R);
+  gold.addColorStop(0, '#fff6d6');
+  gold.addColorStop(0.42, '#f0c877');
+  gold.addColorStop(1, '#a9762a');
+  ctx.save();
+  ctx.fillStyle = gold;
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.arc(cx + R * 0.44, cy - R * 0.16, R * 0.86, 0, Math.PI * 2, true);
+  ctx.fill();
+  ctx.restore();
+  // the water
+  const water = ctx.createLinearGradient(0, waterTop, 0, H);
+  water.addColorStop(0, 'rgba(18,58,45,0.98)');
+  water.addColorStop(0.5, 'rgba(8,32,25,0.99)');
+  water.addColorStop(1, 'rgba(3,14,10,1)');
+  ctx.fillStyle = water;
+  ctx.fillRect(0, waterTop, W, H - waterTop);
+  ctx.strokeStyle = 'rgba(246,200,96,0.28)';
+  ctx.lineWidth = 1.6 * k;
+  ctx.beginPath();
+  ctx.moveTo(0, waterTop);
+  ctx.lineTo(W, waterTop);
+  ctx.stroke();
+  // moon path on the water
+  ctx.save();
+  for (let i = 0; i < 22; i++) {
+    const y = waterTop + 16 * k + i * 26 * k;
+    const w = (60 + i * 12) * k;
+    ctx.globalAlpha = 0.16 - i * 0.005;
+    ctx.fillStyle = '#ffe7ae';
+    ctx.beginPath();
+    ctx.ellipse(cx + Math.sin(i * 1.7) * 30 * k, y, w, 4.4 * k, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+  // a felucca with its lateen sail, riding at the horizon
+  ctx.save();
+  const fx = W * 0.865, fy = waterTop + 20 * k;
+  ctx.fillStyle = 'rgba(3,12,9,0.95)';
+  ctx.beginPath();
+  ctx.moveTo(fx - 86 * k, fy);
+  ctx.quadraticCurveTo(fx, fy + 36 * k, fx + 92 * k, fy);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(246,200,96,0.55)';
+  ctx.lineWidth = 2 * k;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(fx - 6 * k, fy);
+  ctx.lineTo(fx - 6 * k, fy - 176 * k);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(fx - 4 * k, fy - 172 * k);
+  ctx.quadraticCurveTo(fx + 92 * k, fy - 120 * k, fx + 68 * k, fy - 14 * k);
+  ctx.lineTo(fx - 4 * k, fy - 14 * k);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(246,200,96,0.16)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(246,200,96,0.60)';
+  ctx.stroke();
+  ctx.restore();
+  // reeds at the near bank
+  ctx.save();
+  ctx.strokeStyle = 'rgba(246,200,96,0.20)';
+  ctx.lineWidth = 2 * k;
+  for (let i = 0; i < 26; i++) {
+    const x = (W / 26) * i + 8 * k;
+    const hh = (70 + ((i * 37) % 90)) * k;
+    ctx.beginPath();
+    ctx.moveTo(x, H);
+    ctx.quadraticCurveTo(x + 14 * k, H - hh * 0.6, x + 8 * k, H - hh);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+const PAINTERS = { fanous: bgFanous, hilal: bgHilal, masjid: bgMasjid, najma: bgNajma,
+  citadel: bgCitadel, minarets: bgMinarets, khayamiya: bgKhayamiya, mashrabiya: bgMashrabiya,
+  gate: bgGate, qandeel: bgQandeel, medallion: bgMedallion, nile: bgNile };
 
 export function drawBackground(ctx, W, H, id) {
   (PAINTERS[id] || bgFanous)(ctx, W, H);
@@ -356,6 +952,287 @@ function fitNames(ctx, text, opt) {
     }
   }
   return last;
+}
+
+// One uniform type size for the whole list, laid out in one or two centred columns and
+// packed on its real ink rather than the font's line box, so the names read as one block.
+// The size is the largest that fits every name at once: no per-name shrinking.
+function layoutNames(ctx, names, o) {
+  const padX = 108;
+  const availW = o.W - padX * 2;
+  const availH = Math.max(80, o.bottom - o.top);
+  if (!names.length) return { lines: [], height: 0, size: 0 };
+
+  const ink = (text, size) => {
+    ctx.font = `${o.weight} ${size}px ${o.font}`;
+    const m = ctx.measureText(text);
+    const asc = m.actualBoundingBoxAscent || size * 0.72;
+    const desc = m.actualBoundingBoxDescent || size * 0.22;
+    return { w: m.width, asc, desc, h: asc + desc };
+  };
+
+  const measure = (size, cols) => {
+    const colW = availW / cols;
+    const rows = Math.ceil(names.length / cols);
+    const gap = size * 0.30;
+    let maxInk = 0, fits = true;
+    for (const n of names) {
+      const m = ink(n, size);
+      if (m.w > colW - 26) fits = false;
+      if (m.h > maxInk) maxInk = m.h;
+    }
+    const box = maxInk + gap;
+    const height = rows * box - gap;
+    return { fits: fits && height <= availH, rows, height, colW, box };
+  };
+
+  const maxSize = o.maxSize || (names.length === 1 ? 300 : names.length <= 4 ? 216 : 176);
+  const minSize = 34;
+  const colsList = names.length === 1 ? [1] : names.length >= 5 ? [2, 1] : [1];
+  let best = null;
+  for (const cols of colsList) {
+    for (let size = Math.round(maxSize); size >= minSize; size -= 2) {
+      const m = measure(size, cols);
+      if (m.fits) {
+        if (!best || size > best.size) best = { size, cols, rows: m.rows, height: m.height, colW: m.colW, box: m.box };
+        break;
+      }
+    }
+  }
+  if (!best) {
+    const cols = names.length >= 5 ? 2 : 1;
+    const m = measure(minSize, cols);
+    best = { size: minSize, cols, rows: m.rows, height: Math.min(m.height, availH), colW: m.colW, box: m.box };
+  }
+
+  const size = best.size, cols = best.cols, colW = best.colW, box = best.box;
+  const top = o.top + (availH - best.height) / 2;
+  const lines = names.map((n, i) => {
+    const row = Math.floor(i / cols);
+    const col = i % cols;
+    const m = ink(n, size);
+    const rowCentre = top + row * box + box / 2;
+    return {
+      text: n, size, asc: m.asc, desc: m.desc,
+      // columns fill from the right, the way the list is read
+      x: o.W - padX - colW * (col + 0.5),
+      // baseline placed so the letters themselves, not the font box, sit on the row centre
+      y: rowCentre + (m.asc - m.desc) / 2,
+    };
+  });
+  return { lines, size, cols, rows: best.rows, height: best.height };
+}
+
+// ---------- alternative name treatments (offered to the owner for the card) ----------
+function nameInk(ctx, text, size, weight, font) {
+  ctx.font = `${weight} ${size}px ${font}`;
+  const m = ctx.measureText(text);
+  const asc = m.actualBoundingBoxAscent || size * 0.72;
+  const desc = m.actualBoundingBoxDescent || size * 0.22;
+  return { w: m.width, asc, desc, h: asc + desc };
+}
+
+function fitBlock(ctx, names, o) {
+  const cols = o.cols;
+  const colW = o.availW / cols;
+  for (let size = Math.round(o.maxSize); size >= o.minSize; size -= 2) {
+    let maxInk = 0, fits = true;
+    for (const n of names) {
+      const k = nameInk(ctx, n, size, o.weight, o.font);
+      if (k.w > colW - 24) fits = false;
+      if (k.h > maxInk) maxInk = k.h;
+    }
+    const gap = size * o.gapRatio;
+    const box = maxInk + gap;
+    const rows = Math.ceil(names.length / cols);
+    const height = rows * box - gap;
+    if (fits && height <= o.availH) return { size, box, gap, height, colW, rows };
+  }
+  const size = o.minSize;
+  let maxInk = 0;
+  for (const n of names) maxInk = Math.max(maxInk, nameInk(ctx, n, size, o.weight, o.font).h);
+  const gap = size * o.gapRatio;
+  const box = maxInk + gap;
+  const rows = Math.ceil(names.length / cols);
+  return { size, box, gap, height: rows * box - gap, colW, rows };
+}
+
+// One flat gold tone, a light shadow, no foil: the quiet treatment.
+function paintQuiet(ctx, text, x, y, size) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.45)';
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetY = 2;
+  ctx.fillStyle = '#e8cb90';
+  ctx.font = ctx.font;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+function paintFoilName(ctx, text, x, y, asc, desc) {
+  const grad = foil(ctx, 0, y - asc, 0, y + desc);
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.55)';
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = 4;
+  ctx.fillStyle = 'rgba(9,26,20,0.5)';
+  ctx.fillText(text, x, y);
+  ctx.restore();
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.3)';
+  ctx.shadowBlur = 8;
+  ctx.fillStyle = grad;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+  ctx.save();
+  ctx.globalAlpha = 0.45;
+  ctx.strokeStyle = 'rgba(255,247,214,0.35)';
+  ctx.lineWidth = Math.max(1, 1.6);
+  ctx.strokeText(text, x, y);
+  ctx.restore();
+}
+
+function sepDiamond(ctx, x, y, r, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = GOLD;
+  ctx.beginPath();
+  ctx.moveTo(x, y - r); ctx.lineTo(x + r * 0.72, y);
+  ctx.lineTo(x, y + r); ctx.lineTo(x - r * 0.72, y);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+// A: elegant and quiet — Amiri regular, smaller, even rhythm, a diamond between names.
+function namesQuiet(ctx, W, names, band, font) {
+  const availW = W - 260, availH = (band.bottom - band.top) * 0.88;
+  const m = fitBlock(ctx, names, { availW, availH, cols: 1, maxSize: 152, minSize: 34, gapRatio: 0.30, weight: 400, font });
+  const top = band.top + (band.bottom - band.top - m.height) / 2;
+  // a soft, edgeless veil so a thin regular face stays legible on a busy cloth
+  const R = m.height / 2 + 110;
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+  g.addColorStop(0, 'rgba(3,16,12,0.46)');
+  g.addColorStop(0.62, 'rgba(3,16,12,0.32)');
+  g.addColorStop(1, 'rgba(3,16,12,0)');
+  ctx.save();
+  ctx.translate(W / 2, top + m.height / 2);
+  ctx.scale(0.66, 1);
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(0, 0, R, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  ctx.textBaseline = 'alphabetic';
+  let y = top;
+  names.forEach((n, i) => {
+    const k = nameInk(ctx, n, m.size, 400, font);
+    const cy = y + m.box / 2;
+    ctx.font = `400 ${m.size}px ${font}`;
+    paintQuiet(ctx, n, W / 2, cy + (k.asc - k.desc) / 2, m.size);
+    if (i < names.length - 1) sepDiamond(ctx, W / 2, cy + m.box / 2, m.size * 0.075, 0.55);
+    y += m.box;
+  });
+  ctx.textBaseline = 'middle';
+}
+
+// B: ornamental panel — the names sit inside a quiet inner panel with arabesque corners.
+function namesPanel(ctx, W, names, band, font) {
+  const padTop = 54, padBot = 54, padX = 78;
+  const px = 128, pw = W - 256;
+  const ph = band.bottom - band.top;
+  const py = band.top - 14;
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(px, py, pw, ph, 26);
+  ctx.fillStyle = 'rgba(4,18,14,0.34)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(246,200,96,0.34)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(246,200,96,0.14)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.roundRect(px + 14, py + 14, pw - 28, ph - 28, 18);
+  ctx.stroke();
+  ctx.restore();
+  for (const [cx, cy] of [[px + 30, py + 30], [px + pw - 30, py + 30], [px + 30, py + ph - 30], [px + pw - 30, py + ph - 30]]) {
+    star8(ctx, cx, cy, 13, 0, GOLD, 0.6, 1.4);
+  }
+  const availW = pw - padX * 2;
+  const availH = ph - padTop - padBot;
+  const m = fitBlock(ctx, names, { availW, availH, cols: 1, maxSize: 146, minSize: 32, gapRatio: 0.32, weight: 700, font });
+  const top = py + padTop + (availH - m.height) / 2;
+  ctx.textBaseline = 'alphabetic';
+  let y = top;
+  names.forEach((n, i) => {
+    const k = nameInk(ctx, n, m.size, 700, font);
+    const cy = y + m.box / 2;
+    ctx.font = `700 ${m.size}px ${font}`;
+    paintFoilName(ctx, n, W / 2, cy + (k.asc - k.desc) / 2, k.asc, k.desc);
+    if (i < names.length - 1) star8(ctx, W / 2, cy + m.box / 2, m.size * 0.085, 0, GOLD, 0.5, 1.3);
+    y += m.box;
+  });
+  ctx.textBaseline = 'middle';
+}
+
+// C: family grid — two or three columns, even gutters, one size, and rows that
+// share the names out evenly so no card ends with one lonely name under a full row.
+function gridCounts(n, cols) {
+  const rows = Math.ceil(n / cols);
+  const counts = [];
+  for (let r = 0, left = n; r < rows; r++) {
+    const k = Math.ceil(left / (rows - r));
+    counts.push(k);
+    left -= k;
+  }
+  return counts;
+}
+
+function namesGrid(ctx, W, names, band, font) {
+  const n = names.length;
+  const availW = W - 220, availH = (band.bottom - band.top) * 0.94;
+  let best = null;
+  for (const cols of [2, 3]) {
+    const m = fitBlock(ctx, names, { availW, availH, cols, maxSize: 142, minSize: 34, gapRatio: 0.40, weight: 700, font });
+    const counts = gridCounts(n, cols);
+    // a row of one is what makes a family card look unfinished; never choose it
+    if (n > 1 && Math.min.apply(null, counts) < 2) continue;
+    if (!best || m.size > best.m.size) best = { m: m, cols: cols, counts: counts };
+  }
+  if (!best) {
+    const cols = 3;
+    const m = fitBlock(ctx, names, { availW, availH, cols, maxSize: 142, minSize: 34, gapRatio: 0.40, weight: 700, font });
+    best = { m: m, cols: cols, counts: gridCounts(n, cols) };
+  }
+  const m = best.m, counts = best.counts;
+  const top = band.top + (band.bottom - band.top - m.height) / 2;
+  ctx.textBaseline = 'alphabetic';
+  let i = 0;
+  for (let r = 0; r < counts.length; r++) {
+    const k = counts[r];
+    const cy = top + r * m.box + m.box / 2;
+    for (let j = 0; j < k; j++) {
+      const nm = names[i++];
+      const ink = nameInk(ctx, nm, m.size, 700, font);
+      const x = W / 2 + ((k - 1) / 2 - j) * m.colW;
+      ctx.font = `700 ${m.size}px ${font}`;
+      paintFoilName(ctx, nm, x, cy + (ink.asc - ink.desc) / 2, ink.asc, ink.desc);
+      if (j < k - 1) sepDiamond(ctx, x - m.colW / 2, cy, m.size * 0.028, 0.3);
+    }
+  }
+  ctx.textBaseline = 'middle';
+}
+
+const NAME_STYLES = { A: namesQuiet, B: namesPanel, C: namesGrid };
+
+// The card chooses the treatment from how many names it is given: the quiet
+// list for a small family, the panel for a medium one, the grid once the list
+// gets long. Nobody has to pick.
+function nameStyleFor(count) {
+  if (count <= 4) return 'A';
+  if (count <= 6) return 'B';
+  return 'C';
 }
 
 function drawFrame(ctx, W, H) {
@@ -807,7 +1684,7 @@ function cardInk(choice, bg) {
 export function drawCard(ctx, W, H, opt) {
   const names = (opt.names || []).filter(Boolean);
   const bg = opt.bg || 'fanous';
-  const theme = THEMES.indexOf(opt.theme) >= 0 ? opt.theme : 'khayamiya';
+  const theme = THEMES.indexOf(opt.theme) >= 0 ? opt.theme : themeFor(bg);
   const link = opt.link || 'ramadankarym.github.io';
   const family = names.length > 1;
 
@@ -817,6 +1694,22 @@ export function drawCard(ctx, W, H, opt) {
   surfaceDepth(ctx, W, H);
   themeFrame(ctx, W, H, theme, bg);
   stampLogo(ctx, W, H, opt.logo);
+
+  // Top and bottom plates: a soft dark wash under the logo/title and under the closing
+  // lines, so every scene keeps the printed lines readable without hiding its artwork.
+  const topPlate = ctx.createLinearGradient(0, 0, 0, H * 0.34);
+  topPlate.addColorStop(0, 'rgba(3,12,9,0.62)');
+  topPlate.addColorStop(0.55, 'rgba(3,12,9,0.30)');
+  topPlate.addColorStop(1, 'rgba(3,12,9,0)');
+  ctx.fillStyle = topPlate;
+  ctx.fillRect(0, 0, W, H * 0.34);
+  const botFade = ctx.createLinearGradient(0, H * 0.70, 0, H);
+  botFade.addColorStop(0, 'rgba(3,12,9,0)');
+  botFade.addColorStop(0.42, 'rgba(3,12,9,0.42)');
+  botFade.addColorStop(0.74, 'rgba(3,12,9,0.70)');
+  botFade.addColorStop(1, 'rgba(3,12,9,0.80)');
+  ctx.fillStyle = botFade;
+  ctx.fillRect(0, H * 0.70, W, H * 0.30);
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -857,84 +1750,60 @@ export function drawCard(ctx, W, H, opt) {
   const yClosing = 1442, yDivider = 1502, ySenderLine = 1562, yCredit = 1606, yLinkLine = 1656;
   const namesBottom = yClosing - 59;
 
-  const cy = 1040;
-  const LH = 1.26;
-  // the display face for the name: Amiri Bold, the site's own face, so the card
-  // sits in the same visual family as the rest of the site and the reels
+  // ---- names: one size for the whole list, one rhythm, centred in the template's free band ----
+  // The display face for the name: Amiri Bold, the site's own face, so the card sits in the
+  // same visual family as the rest of the site and the reels.
   const nameFont = opt.fontFamily || FONT_AR;
   const nameWeight = opt.nameWeight || 700;
-  // letter and word spacing are tuned per font so every face reads at the same weight
   ctx.letterSpacing = `${opt.tracking || 0}px`;
   ctx.wordSpacing = `${opt.wordSpacing || 0}px`;
-  const maxW = names.length > 1 ? W - 320 : W - 250;
-  const lines = [];
-  if (names.length === 1) {
-    const one = fitNames(ctx, names[0], {
-      maxW, maxH: 640, maxLines: 1, maxSize: opt.maxNameSize || 268, minSize: 56, preferSingle: true, font: nameFont, weight: nameWeight,
-    });
-    lines.push({ text: names[0], size: one.size, lh: one.size * LH });
-  } else if (names.length > 1) {
-    // One name per line, and never split inside a name. A name that is much longer
-    // than the rest shrinks on its own instead of dragging the whole block down.
-    const maxSize = opt.maxNameSize || (names.length <= 4 ? 190 : 150), minSize = 40;
-    const fits = names.map((n) => {
-      let s = maxSize;
-      while (s > minSize) {
-        ctx.font = `${nameWeight} ${s}px ${nameFont}`;
-        if (ctx.measureText(n).width <= maxW) break;
-        s -= 2;
-      }
-      return s;
-    });
-    // one size for every name, set by the longest name in the list
-    let base = Math.min(...fits);
-    let sizes = fits.map(() => base);
-    const blockH = () => sizes.reduce((a, s) => a + s * LH, 0);
-    const capH = Math.min(700, (namesBottom - cy) * 2);
-    if (blockH() > capH) {
-      const k = capH / blockH();
-      sizes = sizes.map((s) => Math.max(minSize, s * k));
-    }
-    names.forEach((n, i) => lines.push({ text: n, size: sizes[i], lh: sizes[i] * LH }));
-  }
-  const totalH = lines.length ? lines.reduce((a, l) => a + l.lh, 0) : 110;
+  const zone = zoneFor(bg);
+  const bandTop = Math.max(zone[0] * H, 604);
+  const bandBottom = Math.min(zone[1] * H, namesBottom - 6);
+  const lay = layoutNames(ctx, names, {
+    W, top: bandTop, bottom: bandBottom, font: nameFont, weight: nameWeight,
+    maxSize: opt.maxNameSize,
+  });
+  const cy = (bandTop + bandBottom) / 2;
+  const totalH = lay.height;
+  const styleFn = NAME_STYLES[opt.nameStyle || nameStyleFor(names.length)];
+  if (styleFn && names.length) styleFn(ctx, W, names, { top: bandTop, bottom: bandBottom }, nameFont);
 
-  if (theme === 'arabesque') {
+  if (theme === 'arabesque' && lay.lines.length) {
     const top = cy - Math.max(totalH / 2 + 175, 320);
     const bottom = Math.min(cy + totalH / 2 + 120, 1420);
     archPanel(ctx, W, top, bottom, W * 0.395);
   }
 
-  if (lines.length) {
-    let y = cy - totalH / 2;
-    const grad = ink ? foilFrom(ctx, 0, cy - totalH / 2, 0, cy + totalH / 2, ink.foil) : foil(ctx, 0, cy - totalH / 2, 0, cy + totalH / 2);
-    for (const line of lines) {
-      const ly = y + line.lh / 2;
+  if (styleFn) {
+    // drawn by the chosen treatment above
+  } else if (lay.lines.length) {
+    ctx.textBaseline = 'alphabetic';
+    for (const line of lay.lines) {
       ctx.font = `${nameWeight} ${line.size}px ${nameFont}`;
-      // deep shadow for lift
+      // the foil runs over each name's own box, so no name is brighter or duller than its neighbour
+      const grad = ink ? foilFrom(ctx, 0, line.y - line.asc, 0, line.y + line.desc, ink.foil) : foil(ctx, 0, line.y - line.asc, 0, line.y + line.desc);
       ctx.save();
       ctx.shadowColor = ink ? ink.glowStrong : 'rgba(0,0,0,0.60)';
       ctx.shadowBlur = 30;
       ctx.shadowOffsetY = 6;
       ctx.fillStyle = ink ? ink.under : 'rgba(9,26,20,0.55)';
-      ctx.fillText(line.text, W / 2, ly);
+      ctx.fillText(line.text, line.x, line.y);
       ctx.restore();
-      // foil face
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.35)';
       ctx.shadowBlur = 10;
       ctx.fillStyle = grad;
-      ctx.fillText(line.text, W / 2, ly);
+      ctx.fillText(line.text, line.x, line.y);
       ctx.restore();
-      // crisp rim so the letters read as metal
       ctx.save();
       ctx.globalAlpha = 0.5;
       ctx.strokeStyle = ink ? ink.rim : 'rgba(255,247,214,0.38)';
       ctx.lineWidth = Math.max(1, line.size * 0.008);
-      ctx.strokeText(line.text, W / 2, ly);
+      ctx.strokeText(line.text, line.x, line.y);
       ctx.restore();
-      y += line.lh;
     }
+    ctx.textBaseline = 'middle';
   } else {
     ctx.fillStyle = 'rgba(253,243,215,0.55)';
     ctx.font = `500 40px ${FONT_UI}`;
@@ -1004,7 +1873,6 @@ export function drawCard(ctx, W, H, opt) {
   ctx.fillText(link, W / 2, senderIsBrand ? yCredit + 10 : yLinkLine);
   ctx.restore();
 
-  if (bg !== 'masjid') mosqueBase(ctx, W, H);
 
   ctx.restore();
 }
