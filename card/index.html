@@ -46,6 +46,7 @@ input[type=text],textarea{width:100%;padding:12px 14px;border-radius:12px;border
 textarea{min-height:196px;resize:vertical}
 input:focus,textarea:focus,.tab:focus-visible,.bg:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
 .hint{margin:6px 0 0;color:#93a89a;font-size:13px}
+.count{color:#93a89a;font-weight:400;font-size:13px}
 .bgs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .bg{padding:5px;border-radius:14px;border:1px solid var(--line);background:rgba(4,18,14,.5);color:#c3d2c7;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .bg canvas{display:block;width:100%;height:auto;border-radius:9px}
@@ -67,12 +68,17 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .made{margin:22px 0 0;color:#8fa496;font-size:13px;text-align:center;line-height:2}
 .made a{color:inherit;text-decoration:underline;text-decoration-color:rgba(228,199,131,.55);text-underline-offset:3px}
 @media(max-width:759px){
-  .preview{order:-1;gap:8px}
-  #card{max-width:184px}
+  .wrap{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+  .preview{order:-1;position:sticky;top:0;z-index:30;flex-direction:row;align-items:center;justify-content:center;
+    margin:0 -16px;padding:10px 16px 9px;gap:10px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#081d18 0%,#071b17 100%);
+    box-shadow:0 10px 26px rgba(0,0,0,.42)}
+  #card{max-width:none;width:auto;height:min(32vh,250px);border-radius:12px}
+  .preview .note{display:none}
+  .bgs{grid-template-columns:repeat(3,1fr)}
   h1{font-size:26px}
   .lead{font-size:14px}
   .logo{width:64px;height:64px}
-  .preview .note{font-size:12px}
 }
 @media(min-width:760px){
   body{padding-top:34px}
@@ -126,7 +132,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
       </div>
 
       <div class="field">
-        <span class="label">الخلفية</span>
+        <span class="label">الخلفية <span id="bg-count" class="count"></span></span>
         <div class="bgs" id="bgs" role="group" aria-label="الخلفية"></div>
       </div>
 
@@ -152,7 +158,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <p class="made">جميع الحقوق محفوظة <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener">رمضان كريم</a><br><a href="../">العدّاد التنازلي</a> &middot; <a href="../terms/">شروط الاستخدام</a> &middot; <a href="../privacy/">الخصوصية</a></p>
 </main>
 <script type="module">
-import { BACKGROUNDS, drawBackground, drawCard, loadCardAssets } from './card-scene.js?v=1';
+import { BACKGROUNDS, drawBackground, drawCard, loadCardAssets } from './card-scene.js?v=2';
 
 const cv = document.getElementById('card');
 const ctx = cv.getContext('2d');
@@ -296,6 +302,9 @@ if (q.get('names')) {
   document.getElementById('tab-family').click();
 }
 
+const bgCount = el('bg-count');
+if (bgCount) bgCount.textContent = '(' + arNum(BACKGROUNDS.length) + ' خلفية)';
+
 loadCardAssets(new URL('../logo-256.webp', import.meta.url).href).then((a) => {
   assets = a;
   for (const btn of bgs.children) {
@@ -304,8 +313,7 @@ loadCardAssets(new URL('../logo-256.webp', import.meta.url).href).then((a) => {
     off.width = c.width; off.height = c.height;
     drawBackground(off.getContext('2d'), off.width, off.height, btn.dataset.bg);
     const g = c.getContext('2d');
-    if (btn.dataset.bg === 'masjid') g.drawImage(off, 0, off.height * 0.44, off.width, off.height * 0.56, 0, 0, c.width, c.height);
-    else g.drawImage(off, 0, 0);
+    g.drawImage(off, 0, 0);
   }
   render();
 });
