@@ -564,7 +564,7 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     if (groupTop + shift < edge) shift = edge - groupTop;
     if (spanBottom + shift > H - edge) shift = H - edge - spanBottom;
     // lift the whole block a little, so the closing lines keep clear of the artwork at the base
-    const lift = H * 0.055;
+    const lift = H * 0.085;
     if (spanTop + shift - lift >= edge) shift -= lift;
     const blockH = spanBottom - spanTop;
     const top = spanTop + shift;
@@ -4381,4 +4381,4 @@ function sceneCairoMinarets(ctx, W, H, t, text, u, mu) {
     drawParticles(ctx, W, H, t, st.particles.slice(0, 18), 'rgba(255, 209, 128, 0.5)');
     drawScrim(ctx, W, H * 0.33, H * 0.26);
     drawTextBlock(ctx, W, H, H * 0.375, t, text, '#ffe9b8', [0.14, 0.60]);
-                   }
+}
