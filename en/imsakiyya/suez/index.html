@@ -36,7 +36,7 @@ td.d{text-align:left;right:auto;left:0}
   <div class="head">
     <a href="https://ramadankarym.github.io/"><img class="logo" id="logoImg" src="../../../logo-256.webp" width="84" height="84" alt="Ramadan Kareem logo"></a>
     <h1>Ramadan 1448 Imsakiyya in Suez</h1>
-    <p class="where">Suez · Suez Governorate · 30 days</p>
+    <p class="where">Suez Governorate · 30 days</p>
   </div>
 
   <section class="today-card noprint" id="todayCard" aria-label="Today's imsak and iftar">
@@ -62,7 +62,7 @@ td.d{text-align:left;right:auto;left:0}
       <span class="orn orn-b" aria-hidden="true"><svg viewBox="0 0 48 64" fill="none"><path d="M24 2v7" stroke="#e4c783" stroke-width="2" stroke-linecap="round"/><path d="M13 12h22l-2.5 6H15.5z" fill="#c9a24f"/><path d="M15 18h18c2.6 6.4 3.9 12.6 3.9 18.5S35.6 48 33 50H15c-2.6-2-3.9-7.6-3.9-13.5S12.4 24.4 15 18z" fill="url(#gl)"/><path d="M17 22h14M17 27h14M17 32h14M17 37h14M17 42h14" stroke="#0b241e" stroke-opacity=".45" stroke-width="1.4"/><path d="M19 50h10l-1.5 6h-7z" fill="#c9a24f"/><path d="M24 56v5" stroke="#e4c783" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="gl" x1="13" y1="18" x2="35" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#f7e6bd" stop-opacity=".95"/><stop offset="1" stop-color="#d9b45f" stop-opacity=".55"/></linearGradient></defs></svg></span>
       <div class="c3d-head">
         <span class="c3d-badge">30-day imsakiyya</span>
-        <span class="c3d-city">Suez · Suez · Egyptian General Survey Authority method</span>
+        <span class="c3d-city">Suez · Egyptian General Survey Authority method</span>
       </div>
       <p class="small" id="start">The first day of Ramadan 1448 in Egypt is expected to be Monday 8 February 2027, pending Dar al-Ifta's moon-sighting announcement. Day 30 applies only if Ramadan lasts 30 days.</p>
       <div class="tw"><table>
@@ -135,7 +135,7 @@ td.d{text-align:left;right:auto;left:0}
 
 <script>
 (function(){
-  var GOV='Suez · Suez', GOVSLUG='suez';
+  var GOV='Suez', GOVSLUG='suez';
   var $=function(i){return document.getElementById(i)};
   var rows=$('rows'), trs=[].slice.call(rows.querySelectorAll('tr'));
   function isoLocal(d){var p=function(n){return String(n).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
@@ -195,7 +195,7 @@ td.d{text-align:left;right:auto;left:0}
     x.textAlign='center'; x.direction='ltr';
     x.fillStyle='#f7e6bd'; x.font='400 76px Amiri, serif'; x.fillText('Ramadan 1448 Imsakiyya',540,392);
     x.fillStyle='#f0d796'; x.font='700 36px Tajawal, sans-serif'; x.fillText(GOV,540,448);
-    x.fillStyle='#b9cabd'; x.font='400 29px Tajawal, sans-serif'; x.fillText(dayTitle+' · '+dayDate,540,502);
+    x.fillStyle='#b9cabd'; x.font='400 29px Tajawal, sans-serif'; x.fillText(dayTitle+' · '+dayDate+' 2027',540,502);
     function tile(cx,label,val,gold){
       x.strokeStyle=gold?'rgba(228,199,131,0.85)':'rgba(228,199,131,0.35)'; x.lineWidth=3;
       rr(x,cx-215,548,430,232,30); x.stroke();

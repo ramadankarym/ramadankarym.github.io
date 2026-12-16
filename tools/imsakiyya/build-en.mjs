@@ -81,14 +81,15 @@ for(const g of govs){
     .replaceAll('{{CANONICAL}}',`https://ramadankarym.github.io/en/imsakiyya/${g.slug}/`)
     .replaceAll('{{ALT_AR}}',`https://ramadankarym.github.io/imsakiyya/${g.slug}/`)
     .replaceAll('{{H1}}',`Ramadan 1448 Imsakiyya in ${EN[g.slug]}`)
-    .replaceAll('{{WHERE}}',`${CITY[g.slug]} · ${EN[g.slug]} Governorate · ${RAMADAN_DAYS} days`)
-    .replaceAll('{{CITYLINE}}',`${CITY[g.slug]} · ${EN[g.slug]} · Egyptian General Survey Authority method`)
+    .replaceAll('{{WHERE}}',(CITY[g.slug]===EN[g.slug]?`${EN[g.slug]} Governorate`:`${CITY[g.slug]} · ${EN[g.slug]} Governorate`)+` · ${RAMADAN_DAYS} days`)
+    .replaceAll('{{CITYLINE}}',(EN[g.slug]===CITY[g.slug]?CITY[g.slug]:`${CITY[g.slug]} · ${EN[g.slug]}`)+' · Egyptian General Survey Authority method')
     .replaceAll('{{STARTNOTE}}','The first day of Ramadan 1448 in Egypt is expected to be Monday 8 February 2027, pending Dar al-Ifta\'s moon-sighting announcement. Day 30 applies only if Ramadan lasts 30 days.')
     .replaceAll('{{ROWS}}',rows)
     .replaceAll('{{ACCURACY}}',accuracyNote(g))
     .replaceAll('{{CHIPS}}',`<nav class="govs noprint" aria-label="Other governorates"><h2>Other governorates</h2><div class="chips">${chips(g.slug)}</div></nav>`)
-    .replaceAll('{{GOV}}',`${EN[g.slug]} · ${CITY[g.slug]}`)
+    .replaceAll('{{GOV}}',EN[g.slug]===CITY[g.slug]?CITY[g.slug]:`${EN[g.slug]} · ${CITY[g.slug]}`)
     .replaceAll('{{DAYS}}',String(RAMADAN_DAYS))
+    .replaceAll('{{YEAR}}','2027')
     .replaceAll('{{SLUG}}',g.slug);
   const dir=`${OUT}/${g.slug}`; fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(`${dir}/index.html`,page);
