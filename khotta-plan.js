@@ -316,7 +316,7 @@
 
   function todayNoon() {
     var n = new Date();
-    return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate(), 12);
+    return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate() + 1, 12);
   }
 
   function arNum(n) {
