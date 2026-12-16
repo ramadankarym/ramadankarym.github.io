@@ -412,6 +412,8 @@
   var R = null, timer = null;
   var LOCALE = LANG === 'en' ? 'en-GB' : 'ar-EG';
   var NFD = new Intl.NumberFormat(LOCALE);
+  // years never carry a thousands separator (١٤٤٨, not ١٬٤٤٨)
+  var NFY = new Intl.NumberFormat(LOCALE, { useGrouping: false });
 
   function fmt(d, tz) {
     return d ? new Intl.DateTimeFormat(LOCALE, { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(d) : '—';
@@ -426,8 +428,8 @@
       .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
     var h = H.fromMs(Date.UTC(+p.year, +p.month - 1, +p.day, 12));
     if (!h) return '';
-    if (LANG === 'en') return h.d + ' ' + h.en + ' ' + h.y + ' AH';
-    return NFD.format(h.d) + ' ' + h.ar + ' ' + NFD.format(h.y) + ' هـ';
+    if (LANG === 'en') return h.d + ' ' + h.en + ' ' + NFY.format(h.y) + ' AH';
+    return NFD.format(h.d) + ' ' + h.ar + ' ' + NFY.format(h.y) + ' هـ';
   }
   function render() {
     if (!R) return;
