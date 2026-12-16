@@ -94,7 +94,7 @@
 
   const ramadanHijri = HIJRI && HIJRI.fromMs(ramadanDay.getTime());
   if (ramadanHijri) nodes.hijri.textContent = hijriLabel(ramadanHijri);
-  nodes.gregorian.textContent = `${weekdayFormatter.format(ramadanDay)}، ${gregorianFormatter.format(ramadanDay)}`;
+  nodes.gregorian.textContent = `${weekdayFormatter.format(ramadanDay)}${LANG === 'en' ? ', ' : '، '}${gregorianFormatter.format(ramadanDay)}`;
   // the small line under the date card follows the selected target: sunset of the first night, or first Fajr
   function renderTargetLine() {
     const isFajr = window.RK.which === 'fajr';
