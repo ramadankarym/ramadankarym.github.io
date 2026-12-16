@@ -184,9 +184,11 @@
   }
   // returns {key: Date}, rounded to the nearest minute
   function times(date, tz, lat, lng, methodKey, hanafi) {
-    var p = parts(date, tz), hm = 0;
-    try { hm = +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { timeZone: tz, month: 'numeric' }).format(date); } catch (e) {}
-    var t = compute(p.year, p.month, p.day, lat, lng, methodKey, hanafi, hm === 9);
+    var p = parts(date, tz);
+    // Ramadan comes from the site's own Hijri table (hijri.js), never from the device calendar.
+    var H = (typeof window !== 'undefined' && window.RKHijri) || null;
+    var ramadan = !!(H && H.isRamadan(Date.UTC(p.year, p.month - 1, p.day, 12)));
+    var t = compute(p.year, p.month, p.day, lat, lng, methodKey, hanafi, ramadan);
     var base = Date.UTC(p.year, p.month - 1, p.day), out = {};
     Object.keys(t).forEach(function (k) {
       if (isNaN(t[k])) { out[k] = null; return; }
@@ -409,17 +411,23 @@
   var NAMES = [['fajr', T.names.fajr], ['sunrise', T.names.sunrise], ['dhuhr', T.names.dhuhr], ['asr', T.names.asr], ['maghrib', T.names.maghrib], ['isha', T.names.isha]];
   var R = null, timer = null;
   var LOCALE = LANG === 'en' ? 'en-GB' : 'ar-EG';
-  var HIJRI_LOCALE = LANG === 'en' ? 'en-u-ca-islamic-umalqura' : 'ar-SA-u-ca-islamic-umalqura';
   var NFD = new Intl.NumberFormat(LOCALE);
 
   function fmt(d, tz) {
     return d ? new Intl.DateTimeFormat(LOCALE, { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(d) : '—';
   }
+  // The Hijri date under the prayer table comes from the site's own table (hijri.js).
+  // Empty when the day is outside it: the line then shows the Gregorian date only.
   function hijri(d, tz) {
+    var H = (typeof window !== 'undefined' && window.RKHijri) || null;
+    if (!H) return '';
     var p = {};
-    new Intl.DateTimeFormat(HIJRI_LOCALE, { timeZone: tz, day: 'numeric', month: 'long', year: 'numeric' })
+    new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric' })
       .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
-    return p.day + ' ' + p.month + ' ' + p.year + (LANG === 'en' ? ' AH' : ' هـ');
+    var h = H.fromMs(Date.UTC(+p.year, +p.month - 1, +p.day, 12));
+    if (!h) return '';
+    if (LANG === 'en') return h.d + ' ' + h.en + ' ' + h.y + ' AH';
+    return NFD.format(h.d) + ' ' + h.ar + ' ' + NFD.format(h.y) + ' هـ';
   }
   function render() {
     if (!R) return;
@@ -438,7 +446,8 @@
     var nm = NAMES.filter(function (n) { return n[0] === next; })[0][1];
     $('pt-next').textContent = T.nextPrefix + nm + T.nextIn + (h ? NFD.format(h) + (h === 1 ? T.hourOne : T.hourMany) : '') + NFD.format(m) + (m === 1 ? T.minOne : T.minMany);
     $('pt-where').textContent = R.place + ' · ' + R.how;
-    $('pt-date').textContent = new Intl.DateTimeFormat(LOCALE, { timeZone: R.tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now) + ' · ' + hijri(now, R.tz);
+    var hj = hijri(now, R.tz);
+    $('pt-date').textContent = new Intl.DateTimeFormat(LOCALE, { timeZone: R.tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now) + (hj ? ' · ' + hj : '');
     $('pt-note').textContent = T.note + mname(R.method) + (METHODS[R.method].ishaMin ? T.noteIsha : '') + T.notePrivacy;
   }
   function init() {
