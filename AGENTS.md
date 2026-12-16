@@ -8,7 +8,7 @@ If a rule blocks what you were asked to do, stop and ask. Do not work around it.
 
 A static site: no build step, no server, no framework, no npm. GitHub Pages serves `main` at https://ramadankarym.github.io/ (Arabic) and `/en/`, with a Pi Browser copy at https://ramadankarym2985.pinet.com. Everything runs in the visitor's browser and nothing is uploaded anywhere.
 
-So: no backend, no database, no login, no third-party script we don't already ship, no paid service. A change that needs any of those is the wrong change.
+So: no backend, no database, no sign-up of our own, no paid service. One third-party script is allowed: the Pi SDK, and only when a visitor taps the Pi sign-in button (see Privacy). A change that needs anything else is the wrong change.
 
 ## Brand
 
@@ -58,7 +58,7 @@ So: no backend, no database, no login, no third-party script we don't already sh
 
 ## Privacy
 
-- No accounts, no sign-up, no payments, no uploads, no cookie beyond the cookie-free GoatCounter counter. Video, audio, names and location stay on the visitor's device.
+- No accounts of our own, no sign-up forms, no payments, no uploads, no cookie beyond the cookie-free GoatCounter counter. Pi sign-in is the one exception and it is optional: it works inside Pi Browser only, Pi hands the site the visitor's Pi username and an app-local uid, and the site keeps them on the visitor's device. No access token is stored, no server of ours is involved, and signing in unlocks nothing. Video, audio, names and location stay on the visitor's device.
 
 ## The repo and the site
 
