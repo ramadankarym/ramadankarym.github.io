@@ -20,7 +20,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const FILE = 'schedule/posts.json';
-const TOKEN = (process.env.PAGE_TOKEN || '').trim();
+let TOKEN = (process.env.PAGE_TOKEN || '').trim();
+// PAGE_TOKEN normally holds a Page access token and is used as it is. If it
+// holds a System User token instead, it is exchanged once for the Page token
+// below, so the rest of this script only ever deals with a Page token.
 // The workflow forces every push run to dry. A queue commit — the daily commit
 // that adds the day's entry and nothing but its media — therefore carries its
 // own instruction in the commit message, and that is the one push allowed to go
@@ -192,6 +195,31 @@ async function graphPost(path, params) {
  throw err;
  }
  return body;
+}
+
+// A System User token (Business Settings) is not a Page token: Meta answers
+// "#190 This method must be called with a Page Access Token" for every Page
+// edge until it is exchanged. Ask debug_token what we were given, and when it
+// is not a Page token, fetch the Page's own token and use that.
+async function resolvePageToken(pageId) {
+ let type = null;
+ try {
+ const res = await fetch(`https://graph.facebook.com/${VERSION}/debug_token?input_token=${encodeURIComponent(TOKEN)}&access_token=${encodeURIComponent(TOKEN)}`);
+ const body = await res.json().catch(() => ({}));
+ if (body && body.data && body.data.type) type = body.data.type;
+ } catch {
+ // debug_token is best-effort; a Page token still works without it.
+ }
+ if (!type || type === 'PAGE') return TOKEN;
+ const res = await fetch(`https://graph.facebook.com/${VERSION}/${pageId}?fields=access_token&access_token=${encodeURIComponent(TOKEN)}`);
+ const body = await res.json().catch(() => ({}));
+ if (!res.ok || body.error || !body.access_token) {
+ const why = (body.error && body.error.message) || `HTTP ${res.status}`;
+ fail(`تعذر استخراج توكن الصفحة من توكن الـSystem User: ${why}. تأكد إن توكن الـSystem User موجود فيه الصفحة ${pageId}، أو حط توكن الصفحة نفسه في PAGE_TOKEN.`);
+ return null;
+ }
+ console.log(`PAGE_TOKEN is a ${type} token, not a Page token: using the Page access token derived from it for ${pageId}.`);
+ return body.access_token;
 }
 
 async function checkToken(pageId) {
@@ -464,6 +492,9 @@ async function main() {
 
  let page;
  try {
+ const derived = await resolvePageToken(pageId);
+ if (!derived) return;
+ TOKEN = derived;
  page = await checkToken(pageId);
  console.log(`Token OK for Page "${page.name}" (${page.id}).`);
  if (page.actsAsPage) {
@@ -710,4 +741,5 @@ async function main() {
 }
 
 main().catch((e) => fail(e.stack || e.message));
+
 
