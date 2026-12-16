@@ -71,6 +71,12 @@ const ONLY = (process.env.ONLY_ID || '').trim();
 const CANCEL = (process.env.CANCEL_POST_ID || '').trim();
 const VERSION = (process.env.GRAPH_VERSION || 'v27.0').trim();
 const PUBLISH_NOW = String(process.env.PUBLISH_NOW ?? 'false').toLowerCase() === 'true';
+// The workflow's second step runs this script again with STORY_ONLY + WAIT_FOR_SLOT
+// so the story goes out at its own second instead of the moment any run lands in
+// its 30-minute window. Both are off by default: a queue run only schedules.
+const STORY_ONLY = String(process.env.STORY_ONLY ?? 'false').toLowerCase() === 'true';
+const WAIT_FOR_SLOT = String(process.env.WAIT_FOR_SLOT ?? 'false').toLowerCase() === 'true';
+const STORY_WAIT_MAX_S = Number(process.env.STORY_WAIT_MAX_S || 4.5 * 3600);
 
 const MIN_AHEAD_S = 11 * 60; // Meta requires > 10 minutes
 const MAX_AHEAD_S = 29 * 24 * 3600; // Meta allows up to 30 days (29 for reels)
@@ -511,6 +517,15 @@ async function main() {
  if (p.post_id) return false; // already scheduled
  return (p.status || 'pending') === 'pending';
  });
+ // The story step re-runs this script with STORY_ONLY: it must not touch a reel
+ // or a card, because the step above already scheduled them.
+ const todoAll = todo.length;
+ if (STORY_ONLY) {
+ const stories = todo.filter((p) => isStory(p));
+ todo.length = 0;
+ todo.push(...stories);
+ console.log(`STORY_ONLY: ${todo.length} of ${todoAll} pending entries are stories.`);
+ }
 
  console.log(`Page ${pageId} | ${all.length} entries | ${todo.length} to schedule | ${DRY ? 'DRY RUN (nothing will be posted)' : 'LIVE'}${QUEUE.ok ? ` (queue commit: ${QUEUE.why})` : ''}`);
  if (ENV_DRY && !QUEUE.ok && QUEUE.why) console.log(`push run stays dry: ${QUEUE.why}`);
@@ -690,13 +705,24 @@ async function main() {
 
  let result;
  if (isStory(post)) {
- if (Math.abs(ahead) > STORY_WINDOW_S) {
  if (ahead > 0) {
- // Not its slot yet: leave it pending for the run that lands in the
- // slot (the 19:00 cron). Not an error, and nothing is published.
+ // A story publishes the moment it is created, so a run that arrives
+ // early must not create it. WAIT_FOR_SLOT (the workflow's story step)
+ // holds here until the slot itself; without it the entry stays pending
+ // for that step. Either way it goes out at its time, not before.
+ if (WAIT_FOR_SLOT && ahead <= STORY_WAIT_MAX_S) {
+ console.log(`WAIT ${label}: story publishes at its slot, ${Math.round(ahead / 60)} min away — holding`);
+ let left = epoch - Math.floor(Date.now() / 1000);
+ while (left > 0) {
+ await new Promise((r) => setTimeout(r, Math.min(left, 60) * 1000));
+ left = epoch - Math.floor(Date.now() / 1000);
+ }
+ console.log(`SLOT ${label}: slot reached, publishing`);
+ } else {
  console.log(`WAIT ${label}: story publishes only in its own slot, ${Math.round(ahead / 60)} min away`);
  continue;
  }
+ } else if (ahead <= -STORY_WINDOW_S) {
  throw new Error(`the story slot passed ${Math.round(-ahead / 60)} min ago (allowed 30 min late); post it by hand`);
  }
  const storyImage = absoluteImageUrl(post, data);
