@@ -198,6 +198,7 @@ details p{margin:10px 0 0;font-size:14.5px}
 ]}
 ]}
 </script>
+<script src="../hijri.js?v=1"></script>
 <script src="../qada-plan.js"></script>
 <script>
 (function () {
@@ -219,6 +220,13 @@ details p{margin:10px 0 0;font-size:14.5px}
 
   function N(n) { return num.format(n); }
   function F(ms) { return fmtFull.format(new Date(ms)); }
+
+  // الشهور اللي لسه مفيش لها بداية معلنة/منشورة: بنقولها بدل ما نحسب من الجهاز
+  function coverageNote(p) {
+    if (!p || !p.unknownDays) return '';
+    return '<p class="res-sub" style="margin-top:10px">الخطة بتغطي الشهور اللي عندنا بدايتها (' + P.knownLabel('ar') +
+      '). الشهور اللي بعدها لسه مفيش إعلان رسمي لبدايتها، فمش داخلة في الحساب، ومفيش أي تاريخ هجري محسوب من تقويم الجهاز.</p>';
+  }
 
   function selectedWeekdays() {
     var a = [];
@@ -264,7 +272,7 @@ details p{margin:10px 0 0;font-size:14.5px}
     var white = whiteBtn.classList.contains('is-on');
     var start = startMs();
 
-    whiteHint.textContent = 'الأيام البيض محسوبة على التقويم (تقديري) لحد ما دار الإفتاء تعلن شعبان.';
+    whiteHint.textContent = 'الأيام البيض بتتحسب من بدايات الشهور اللي عندنا (' + P.knownLabel('ar') + '). أي شهر لسه دار الإفتاء معلنتش بدايته مش داخل الحساب، ومفيش أي تاريخ هجري بيتاخد من تقويم الجهاز.';
 
     if (!(days > 0)) {
       out.innerHTML = '<div class="res"><p class="res-kicker">اكتب عدد الأيام</p><p class="res-sub">اكتب فوق كام يوم عليك، والخطة هتظهر هنا على طول.</p></div>';
@@ -294,6 +302,7 @@ details p{margin:10px 0 0;font-size:14.5px}
         '<p class="res-sub" style="margin-top:14px">' +
         (p.available - days > 0 ? 'عندك ' + N(p.available - days) + ' يوم زيادة عن اللي محتاجه، يعني لو فاتك يوم تقدر تعوّضه بسهولة.' : 'الخطة مضغوطة لآخر يوم قبل رمضان.') +
         ' والأيام دي اقتراح — تقدر تقدّم وتأخّر، المهم تخلص العدد قبل رمضان.</p>' +
+        coverageNote(p) +
         '</div>';
       return;
     }
@@ -312,6 +321,7 @@ details p{margin:10px 0 0;font-size:14.5px}
       intensive +
       '<p>ومش لازم تخلص قبل رمضان: دار الإفتاء تقول «لَزِمَهُ فقط القضاء بَعدَهُ ولا فدية عليه» لو دخل رمضان وعليك أيام. ' +
       '<a href="https://www.dar-alifta.org/ar/fatwa/details/18377/%D9%85%D8%AF%D9%89-%D9%88%D8%AC%D9%88%D8%A8-%D8%A5%D8%AE%D8%B1%D8%A7%D8%AC-%D8%A7%D9%84%D9%81%D8%AF%D9%8A%D8%A9-%D8%A8%D8%B3%D8%A8%D8%A8-%D8%AA%D8%A3%D8%AE%D9%8A%D8%B1-%D9%82%D8%B6%D8%A7%D8%A1-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D8%AD%D8%AA%D9%89-%D8%AC%D8%A7%D8%A1-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D8%A2%D8%AE%D8%B1" target="_blank" rel="noopener">الفتوى</a></p>' +
+      coverageNote(p) +
       '</div>';
 
     var allBtn = document.getElementById('qd-all');

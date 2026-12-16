@@ -41,8 +41,9 @@
     <link rel="manifest" href="./manifest.webmanifest?v=10" />
     <link rel="apple-touch-icon" href="./apple-touch-logo.png" />
     <script>if ('serviceWorker' in navigator) { var hadController=!!navigator.serviceWorker.controller;var swRef=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadController||swRef)return;swRef=true;window.location.reload();}); window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); }); }</script>
+    <script src="./hijri.js?v=1"></script>
     <script src="./countdown-core.js?v=24"></script>
-    <script src="./app.js?v=28" defer></script>
+    <script src="./app.js?v=29" defer></script>
     <script src="./pi-signin.js?v=1" defer></script>
     <script src="./v10.js?v=26" type="module"></script>
     <script>
@@ -246,6 +247,7 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
   <link rel="stylesheet" href="./ibtihal.css?v=8" />
 <style id="hijri-calendar-style">
 /* ===== Hijri calendar: tap the Hijri date to open the month ===== */
+.hc-note{margin:18px auto;max-width:26em;text-align:center;font-size:14px;line-height:1.9;color:rgba(245,222,176,.86)}
 .today-date{ position:relative; appearance:none; -webkit-appearance:none; font:inherit; cursor:pointer; padding-inline:36px; transition:border-color .18s ease, background .18s ease, box-shadow .18s ease; }
 .today-date .today-label{ display:inline-flex; align-items:center; justify-content:center; gap:6px; }
 .today-date .today-label svg{ width:16px; height:16px; flex:none; opacity:.9; }
@@ -483,7 +485,7 @@ body.hc-locked{ overflow:hidden; }
           <span class="scroll-hint" aria-hidden="true">اسحب لتحت<br>⌄</span>
           <button class="today-date" id="today-date" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="hc-overlay">
             <span class="today-label"><svg class="btn-ico" aria-hidden="true"><use href="#i-hijri"/></svg>التاريخ الهجري اليوم</span>
-            <span class="today-value" id="today-hijri-value">٢٩ جمادى الآخرة ١٤٤٨ هـ</span>
+            <span class="today-value" id="today-hijri-value">رجب ١٤٤٨ هـ</span>
             <svg class="today-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </section>
@@ -700,7 +702,7 @@ hit(p,0,'&r='+encodeURIComponent(x==='direct'?'':(document.referrer||('https://'
 addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 </script>
   <script src="./rk-layout.js?v=3" defer></script>
-  <script src="./prayer-times.js?v=3" defer></script>
+  <script src="./prayer-times.js?v=4" defer></script>
 
 <script>
 (function(){
@@ -795,7 +797,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="hc-headmid">
-        <h2 class="hc-title" id="hc-title">جمادى الآخرة ١٤٤٨ هـ</h2>
+        <h2 class="hc-title" id="hc-title">رجب ١٤٤٨ هـ</h2>
         <p class="hc-sub" id="hc-sub"></p>
       </div>
       <button class="hc-nav" id="hc-next" type="button" aria-label="الشهر التالي">
@@ -828,94 +830,53 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 
   var DAY = 86400000;
   var CAIRO = 'Africa/Cairo';
+  // كل التاريخ الهجري هنا من hijri.js: بدايات الشهور اللي تعلنها دار الإفتاء، مفيش تقويم من الجهاز.
+  var H = window.RKHijri;
   var gregParts = new Intl.DateTimeFormat('en-US', {timeZone:CAIRO, year:'numeric', month:'numeric', day:'numeric'});
-  var hijriPartsFmt = new Intl.DateTimeFormat('en-u-ca-islamic', {timeZone:CAIRO, day:'numeric', month:'numeric', year:'numeric'});
-  var monthNameFmt = new Intl.DateTimeFormat('ar-EG-u-ca-islamic', {timeZone:CAIRO, month:'long'});
   var gregDayFmt = new Intl.DateTimeFormat('ar-EG', {timeZone:'UTC', day:'numeric', month:'long'});
   var gregYearFmt = new Intl.DateTimeFormat('ar-EG', {timeZone:'UTC', year:'numeric'});
   var weekdayFmt = new Intl.DateTimeFormat('en-US', {timeZone:'UTC', weekday:'short'});
   var num = new Intl.NumberFormat('ar-EG', {useGrouping:false});
   var WD = {Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6};
 
-  // same basis as the date line in app.js: Cairo civil date, tabular Hijri, one day back
+  // Cairo civil date from the device clock (Gregorian only); the Hijri side comes from hijri.js
   function cairoTodayMs(){
     var o = {};
     gregParts.formatToParts(new Date()).forEach(function(p){ if (p.type !== 'literal') o[p.type] = Number(p.value); });
     return Date.UTC(o.year, o.month - 1, o.day, 12);
   }
-  // Month starts as announced by Dar al-Ifta al-Misriyyah. Add each month as it is announced.
-  // Any month not listed here falls back to the computed calendar exactly as before.
-  var IFTA_1448 = { 7: '2026-12-10' };
-  var IFTA_STARTS = (function(){
-    var out = [];
-    for (var k in IFTA_1448){
-      var p = IFTA_1448[k].split('-');
-      out.push({ ms: Date.UTC(+p[0], +p[1] - 1, +p[2], 12), y: 1448, m: +k });
-    }
-    out.sort(function(a, b){ return a.ms - b.ms; });
-    return out;
-  })();
-  function hijriFromIfta(ms){
-    var hit = null;
-    for (var i = 0; i < IFTA_STARTS.length; i++) if (IFTA_STARTS[i].ms <= ms) hit = IFTA_STARTS[i];
-    if (!hit) return null;
-    var d = Math.round((ms - hit.ms) / 86400000) + 1;
-    if (d < 1 || d > 30) return null;
-    return { y: hit.y, m: hit.m, d: d };
-  }
-
-  function hijriOf(ms){
-    var t = hijriFromIfta(ms);
-    if (t) return t;
-    return hijriFallback(ms);
-  }
-  function hijriFallback(ms){
-    var o = {};
-    hijriPartsFmt.formatToParts(new Date(ms - DAY)).forEach(function(p){ if (p.type !== 'literal') o[p.type] = Number(p.value); });
-    return {y:o.year, m:o.month, d:o.day};
-  }
-  function monthNameOf(ms){
-    var t = hijriFromIfta(ms);
-    if (t) return monthNameFmt.format(new Date(ms + (15 - t.d) * DAY));
-    return monthNameFmt.format(new Date(ms - DAY)).replace('ربيع الآخر', 'ربيع الثاني');
-  }
   var todayMs = cairoTodayMs();
-  var todayH = hijriOf(todayMs);
-  var view = {y:todayH.y, m:todayH.m};
+  var todayH = H ? H.fromMs(todayMs) : null;
+  var lastKnown = H ? H.STARTS[H.STARTS.length - 1] : {y:1448, m:7};
+  var view = todayH ? {y:todayH.y, m:todayH.m} : {y:lastKnown.y, m:lastKnown.m};
   var selectedMs = todayMs;
 
-  function firstOfHijriMonth(hy, hm){
-    if (hy === 1448 && IFTA_1448[hm]){
-      var p = IFTA_1448[hm].split('-');
-      return Date.UTC(+p[0], +p[1] - 1, +p[2], 12);
-    }
-    // months outside the table keep the computed calendar end to end
-    var base = hijriFallback(todayMs);
-    var ms = todayMs + Math.round(((hy - base.y) * 12 + (hm - base.m)) * 29.530588) * DAY;
-    for (var i = 0; i < 90; i++){
-      var h = hijriFallback(ms);
-      var dm = (h.y - hy) * 12 + (h.m - hm);
-      if (dm !== 0){ ms += Math.round(dm * 29.530588) * DAY; continue; }
-      if (h.d !== 1){ ms -= (h.d - 1) * DAY; continue; }
-      return ms;
-    }
-    return null;
-  }
-
   function render(){
-    var ms1 = firstOfHijriMonth(view.y, view.m);
-    if (ms1 === null) return;
-    var len = hijriOf(ms1 + 29 * DAY).d === 1 ? 29 : 30;
-    var name = monthNameOf(ms1);
-    titleEl.textContent = name + ' ';
-    var yr = document.createElement('span');
-    yr.className = 'hc-yr';
-    yr.textContent = num.format(view.y) + ' هـ';
-    titleEl.appendChild(yr);
+    var ms1 = H ? H.monthStart(view.y, view.m) : null;
+    var len = H ? H.monthLength(view.y, view.m) : null;
+    var name = H ? H.name(view.y, view.m, 'ar') : '';
+    titleEl.textContent = name ? name + ' ' : '';
+    if (name){
+      var yr = document.createElement('span');
+      yr.className = 'hc-yr';
+      yr.textContent = num.format(view.y) + ' هـ';
+      titleEl.appendChild(yr);
+    }
+    todayText.textContent = todayH ? num.format(todayH.d) + ' ' + todayH.ar + ' ' + num.format(todayH.y) + ' هـ' : '—';
+    todayBtn.hidden = !!todayH && view.y === todayH.y && view.m === todayH.m;
+    grid.textContent = '';
+
+    // a month we have no start for is shown as unavailable, never computed here
+    if (ms1 === null || len === null){
+      subEl.textContent = '';
+      var note = document.createElement('p');
+      note.className = 'hc-note';
+      note.textContent = 'تقويم الشهر ده لسه مش متاح: بنضيف كل شهر أول ما دار الإفتاء تعلنه.';
+      grid.appendChild(note);
+      return;
+    }
     var lastMs = ms1 + (len - 1) * DAY;
     subEl.textContent = gregDayFmt.format(new Date(ms1)) + ' – ' + gregDayFmt.format(new Date(lastMs)) + ' ' + gregYearFmt.format(new Date(lastMs));
-    todayText.textContent = num.format(todayH.d) + ' ' + monthNameOf(todayMs) + ' ' + num.format(todayH.y) + ' هـ';
-    todayBtn.hidden = (view.y === todayH.y && view.m === todayH.m);
 
     var frag = document.createDocumentFragment();
     var pad = WD[weekdayFmt.format(new Date(ms1))];
@@ -937,7 +898,6 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       if ((pad + d - 1) % 7 === 5) cell.classList.add('is-friday');
       frag.appendChild(cell);
     }
-    grid.textContent = '';
     grid.appendChild(frag);
   }
 
@@ -950,7 +910,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 
   var lastFocus = null;
   function open(){
-    view = {y:todayH.y, m:todayH.m};
+    if (todayH) view = {y:todayH.y, m:todayH.m};
     selectedMs = todayMs;
     render();
     lastFocus = document.activeElement;
@@ -973,7 +933,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
   prevBtn.addEventListener('click', function(){ step(-1); });
   nextBtn.addEventListener('click', function(){ step(1); });
   todayBtn.addEventListener('click', function(){
-    view = {y:todayH.y, m:todayH.m};
+    if (todayH) view = {y:todayH.y, m:todayH.m};
     selectedMs = todayMs;
     render();
   });
@@ -1003,7 +963,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
   // keep "today" honest if the page stays open past midnight
   setInterval(function(){
     var t = cairoTodayMs();
-    if (t !== todayMs){ todayMs = t; todayH = hijriOf(t); if (isOpen()) render(); }
+    if (t !== todayMs){ todayMs = t; todayH = H ? H.fromMs(t) : null; if (isOpen()) render(); }
   }, 60000);
 })();
 </script>

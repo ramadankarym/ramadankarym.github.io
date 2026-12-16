@@ -24,7 +24,7 @@
 
   const LANG = (document.documentElement.lang || 'ar').toLowerCase().startsWith('en') ? 'en' : 'ar';
   const T = LANG === 'en' ? {
-    locale: 'en-GB', hijriLocale: 'en-u-ca-islamic-umalqura', todayHijriLocale: 'en-u-ca-islamic',
+    locale: 'en-GB',
     numPad: '0', todayPrefix: '',
     ramadanArrived: 'Ramadan night has arrived - Ramadan Mubarak, may Allah accept our good deeds',
     closer: 'One moment closer to the month of mercy',
@@ -34,7 +34,7 @@
     shareFail: 'Could not share; copy the link from the browser',
     motionOn: 'Turn motion off', motionOff: 'Turn motion on',
   } : {
-    locale: 'ar-EG', hijriLocale: 'ar-SA-u-ca-islamic-umalqura', todayHijriLocale: 'ar-EG-u-ca-islamic',
+    locale: 'ar-EG',
     numPad: '٠', todayPrefix: '',
     ramadanArrived: 'حان مغرب ليلة رمضان — رمضان مبارك، تقبّل الله منّا ومنكم صالح الأعمال',
     closer: 'لحظةٌ أقرب إلى شهر الرحمة',
@@ -49,9 +49,6 @@
   const PLACE = window.RK.place;
   T.sunsetPrefix = LANG === 'en' ? `Expected sunset in ${PLACE.en}: ` : `غروب ${PLACE.ar} المتوقع: `;
   const numberFormat = new Intl.NumberFormat(LANG === 'en' ? 'en-US' : 'ar-EG', { useGrouping: false });
-  const hijriFormatter = new Intl.DateTimeFormat(T.hijriLocale, {
-    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo',
-  });
   const weekdayFormatter = new Intl.DateTimeFormat(T.locale, {
     weekday: 'long', timeZone: 'Africa/Cairo',
   });
@@ -64,36 +61,18 @@
   const sunsetTimeFormatter = new Intl.DateTimeFormat(T.locale, {
     hour: 'numeric', minute: '2-digit', hour12: true, timeZone: PLACE.tz,
   });
-  const todayFormatter = new Intl.DateTimeFormat(T.todayHijriLocale, {
-    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo',
-  });
   const cairoDatePartsFormatter = new Intl.DateTimeFormat('en-US', {
     year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'Africa/Cairo',
   });
 
-  // Month starts as announced by Dar al-Ifta al-Misriyyah. Add each month as it is announced.
-  // Any month not listed here falls back to the computed calendar exactly as before.
-  var IFTA_1448 = { 7: '2026-12-10' };
-  var IFTA_STARTS = (function(){
-    var out = [];
-    for (var k in IFTA_1448){
-      var p = IFTA_1448[k].split('-');
-      out.push({ ms: Date.UTC(+p[0], +p[1] - 1, +p[2], 12), y: 1448, m: +k });
-    }
-    out.sort(function(a, b){ return a.ms - b.ms; });
-    return out;
-  })();
-  function hijriFromIfta(ms){
-    var hit = null;
-    for (var i = 0; i < IFTA_STARTS.length; i++) if (IFTA_STARTS[i].ms <= ms) hit = IFTA_STARTS[i];
-    if (!hit) return null;
-    var d = Math.round((ms - hit.ms) / 86400000) + 1;
-    if (d < 1 || d > 30) return null;
-    return { y: hit.y, m: hit.m, d: d };
+  // كل تاريخ هجري في الموقع من hijri.js: بدايات الشهور اللي تعلنها دار الإفتاء، مفيش تقويم من الجهاز.
+  const HIJRI = window.RKHijri;
+  function hijriLabel(h) {
+    if (!h) return '';
+    if (LANG === 'en') return `${h.d} ${h.en} ${h.y} AH`;
+    return `${numberFormat.format(h.d)} ${h.ar} ${numberFormat.format(h.y)} هـ`;
   }
 
-  // معايرة مصرية: صيغة ar-EG مع طرح يوم لمطابقة التواريخ التي أكدها المستخدم.
-  const HIJRI_DAY_OFFSET = -1;
   let renderedTodayKey = '';
   function updateTodayDate() {
     // the English page has no Hijri line by design; without this guard the whole countdown threw and froze
@@ -107,21 +86,14 @@
     if (dateKey === renderedTodayKey) return;
     renderedTodayKey = dateKey;
     const cairoMs = Date.UTC(year, month - 1, day, 12);
-    const ifta = hijriFromIfta(cairoMs);
-    let hijriText;
-    if (ifta) {
-      // month name from the same formatter, read mid-month so the day never straddles a boundary
-      const monthName = new Intl.DateTimeFormat(T.todayHijriLocale, { month: 'long', timeZone: 'Africa/Cairo' })
-        .format(new Date(cairoMs + (15 - ifta.d) * 86400000));
-      hijriText = `${numberFormat.format(ifta.d)} ${monthName} ${numberFormat.format(ifta.y)}`;
-    } else {
-      const correctedDate = new Date(cairoMs + HIJRI_DAY_OFFSET * 86400000);
-      hijriText = todayFormatter.format(correctedDate).replace('ربيع الآخر', 'ربيع الثاني');
-    }
-    nodes.today.textContent = `${T.todayPrefix}${hijriText}`;
+    const h = HIJRI && HIJRI.fromMs(cairoMs);
+    // no Hijri date in the table for today: leave the line as it is instead of computing one from the device
+    if (!h) return;
+    nodes.today.textContent = `${T.todayPrefix}${hijriLabel(h)}`;
   }
 
-  nodes.hijri.textContent = hijriFormatter.format(ramadanDay);
+  const ramadanHijri = HIJRI && HIJRI.fromMs(ramadanDay.getTime());
+  if (ramadanHijri) nodes.hijri.textContent = hijriLabel(ramadanHijri);
   nodes.gregorian.textContent = `${weekdayFormatter.format(ramadanDay)}، ${gregorianFormatter.format(ramadanDay)}`;
   // the small line under the date card follows the selected target: sunset of the first night, or first Fajr
   function renderTargetLine() {

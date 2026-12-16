@@ -202,6 +202,7 @@ details p{margin:10px 0 0;font-size:14.5px}
 ]}
 ]}
 </script>
+<script src="../../hijri.js?v=1"></script>
 <script src="../../qada-plan.js"></script>
 <script>
 (function () {
@@ -224,6 +225,13 @@ details p{margin:10px 0 0;font-size:14.5px}
   function N(n) { return num.format(n); }
   function F(ms) { return fmtFull.format(new Date(ms)); }
   function plural(n, word) { return N(n) + ' ' + word + (n === 1 ? '' : 's'); }
+
+  // Months we have no announced or published start for: say so instead of computing one on the device
+  function coverageNote(p) {
+    if (!p || !p.unknownDays) return '';
+    return '<p class="res-sub" style="margin-top:10px">The plan covers the months we have a start for (' + P.knownLabel('en') +
+      '). The months after them have no official start yet, so they are left out of the count, and no Hijri date is computed from the device calendar.</p>';
+  }
 
   function selectedWeekdays() {
     var a = [];
@@ -265,7 +273,7 @@ details p{margin:10px 0 0;font-size:14.5px}
     var white = whiteBtn.classList.contains('is-on');
     var start = startMs();
 
-    whiteHint.textContent = 'White days follow the calculated calendar (an estimate) until Dar al-Ifta announces Sha\'ban.';
+    whiteHint.textContent = 'White days are counted from the month starts we have (' + P.knownLabel('en') + '). A month Dar al-Ifta has not announced yet is left out of the count, and no Hijri date is taken from the device calendar.';
 
     if (!(days > 0)) {
       out.innerHTML = '<div class="res"><p class="res-kicker">Enter the number of days</p><p class="res-sub">Type how many days you owe above and the plan appears here.</p></div>';
@@ -295,6 +303,7 @@ details p{margin:10px 0 0;font-size:14.5px}
         '<p class="res-sub" style="margin-top:14px">' +
         (p.available - days > 0 ? 'You have ' + plural(p.available - days, 'spare day') + ', so a missed day is easy to make up.' : 'The plan runs to the last day before Ramadan.') +
         ' The dates are a suggestion: move them around, as long as the count is done before Ramadan.</p>' +
+        coverageNote(p) +
         '</div>';
       return;
     }
@@ -313,6 +322,7 @@ details p{margin:10px 0 0;font-size:14.5px}
       intensive +
       '<p>And you do not have to finish before Ramadan: Dar al-Ifta says that if Ramadan arrives with days still owed, only the make-up is owed afterwards, with no expiation payment. ' +
       '<a href="https://www.dar-alifta.org/ar/fatwa/details/18377/%D9%85%D8%AF%D9%89-%D9%88%D8%AC%D9%88%D8%A8-%D8%A5%D8%AE%D8%B1%D8%A7%D8%AC-%D8%A7%D9%84%D9%81%D8%AF%D9%8A%D8%A9-%D8%A8%D8%B3%D8%A8%D8%A8-%D8%AA%D8%A3%D8%AE%D9%8A%D8%B1-%D9%82%D8%B6%D8%A7%D8%A1-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D8%AD%D8%AA%D9%89-%D8%AC%D8%A7%D8%A1-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D8%A2%D8%AE%D8%B1" target="_blank" rel="noopener">The fatwa</a></p>' +
+      coverageNote(p) +
       '</div>';
 
     var allBtn = document.getElementById('qd-all');

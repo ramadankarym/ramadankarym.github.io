@@ -13,9 +13,11 @@
   /* Celebration windows. The overlay renders only while the real clock is inside one of these,
      and does nothing at all (no field, no canvas, no node) outside them.
      A window is the evening Dar al-Ifta announces the crescent: the evening before the first day
-     of the month. New entries are added once that is announced, never guessed. Shape:
-       { start: '2027-01-18T18:00:00+02:00', end: '2027-01-18T23:00:00+02:00' },  // Sha'ban
-       { start: '2027-02-17T18:00:00+02:00', end: '2027-02-17T23:00:00+02:00' }   // Ramadan */
+     of the month: the evening before the month's first day in hijri.js. New entries are added once
+     that is announced, never guessed. Shape (the two evenings below are the site's current estimates,
+     Sha'ban 1 = 9 Jan 2027 and Ramadan 1 = 8 Feb 2027 — check hijri.js before adding either):
+       { start: '2027-01-08T18:00:00+02:00', end: '2027-01-08T23:00:00+02:00' },  // Sha'ban
+       { start: '2027-02-07T18:00:00+02:00', end: '2027-02-07T23:00:00+02:00' }   // Ramadan */
   var WINDOWS = [
     { start: '2026-12-09T18:00:00+02:00', end: '2026-12-09T23:00:00+02:00' }   /* tonight */
   ];
