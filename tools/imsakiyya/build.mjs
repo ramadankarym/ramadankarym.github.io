@@ -101,6 +101,7 @@ for(const g of govs){
     .replaceAll('{{CHIPS}}',`<nav class="govs noprint" aria-label="محافظات تانية"><h2>إمساكية محافظات تانية</h2><div class="chips">${chips(g.slug)}</div></nav>`)
     .replaceAll('{{GOV}}',(g.city===g.gov?g.city:`محافظة ${g.gov} · ${g.city}`))
     .replaceAll('{{DAYS}}',ar(RAMADAN_DAYS))
+    .replaceAll('{{YEAR}}','٢٠٢٧')
     .replaceAll('{{SLUG}}',g.slug);
   const dir=`${OUT}/${g.slug}`;
   fs.mkdirSync(dir,{recursive:true});
