@@ -146,7 +146,7 @@
     // المحاور
     var labels = (opts.themeLabels || []).slice(0, 3);
     if (labels.length) {
-      var cy = Math.max(y + 40, 1020);
+      var cy = Math.max(y + 60, 1112);
       var padX = 30, gap = 16, fs = 30;
       ctx.font = '700 ' + fs + 'px Tajawal, sans-serif';
       var widths = labels.map(function (t) { return ctx.measureText(t).width + padX * 2; });
