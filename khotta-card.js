@@ -19,7 +19,39 @@
     ctx.closePath();
   }
 
-  function wrap(ctx, text, maxWidth, maxLines) {
+  function allLines(ctx, text, maxWidth) {
+    var words = String(text).split(/\s+/).filter(Boolean);
+    var lines = [], line = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width <= maxWidth || !line) line = test;
+      else { lines.push(line); line = words[i]; }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  // أكبر حجم خط يخلي الجملة تدخل في المساحة المتاحة من غير ما تتقطع.
+  function fitText(ctx, text, maxWidth, bandH, maxLines, ar) {
+    var sizes = [136, 124, 112, 104, 96, 88, 80, 72, 66, 60, 54, 48, 44, 40, 36, 32, 28];
+    var font = ar ? 'Amiri, serif' : 'Tajawal, sans-serif';
+    for (var i = 0; i < sizes.length; i++) {
+      var sz = sizes[i];
+      ctx.font = '400 ' + sz + 'px ' + font;
+      var lines = allLines(ctx, text, maxWidth);
+      var lh = Math.round(sz * (ar ? 1.5 : 1.42));
+      if (lines.length <= maxLines && lines.length * lh <= bandH) return { size: sz, lines: lines, lh: lh };
+    }
+    var s2 = 28;
+    ctx.font = '400 ' + s2 + 'px ' + font;
+    var ls = allLines(ctx, text, maxWidth).slice(0, maxLines);
+    var last = ls[maxLines - 1] || '';
+    while (last.length > 6 && ctx.measureText(last + ' \u2026').width > maxWidth) last = last.slice(0, -1);
+    ls[maxLines - 1] = last.replace(/[\s\u060C,.-]+$/, '') + ' \u2026';
+    return { size: s2, lines: ls, lh: Math.round(s2 * (ar ? 1.5 : 1.42)) };
+  }
+
+  function wrapUnused(ctx, text, maxWidth, maxLines) {
     var words = String(text).split(/\s+/).filter(Boolean);
     var lines = [];
     var line = '';
@@ -133,20 +165,20 @@
     ctx.fillText(ar ? 'نيتي' : 'MY INTENTION', W / 2, 596);
 
     var goal = String(opts.goal || '').trim();
-    var bodyFont = ar ? '400 44px Amiri, serif' : '400 38px Tajawal, sans-serif';
-    ctx.font = bodyFont;
-    var lines = goal ? wrap(ctx, goal, 820, 5) : [ar ? 'أصلح حاجة في نفسي قبل رمضان' : 'One thing to change before Ramadan'];
+    if (!goal) goal = ar ? 'أصلح حاجة في نفسي قبل رمضان' : 'One thing to change before Ramadan';
+    var bandTop = 636, bandH = 424, maxLines = 6;
+    var fit = fitText(ctx, goal, 830, bandH, maxLines, ar);
     ctx.fillStyle = CREAM;
-    var y = 676;
-    for (var l = 0; l < lines.length; l++) {
-      ctx.fillText(lines[l], W / 2, y);
-      y += ar ? 66 : 54;
-    }
+    ctx.font = '400 ' + fit.size + 'px ' + (ar ? 'Amiri, serif' : 'Tajawal, sans-serif');
+    var blockH = fit.lines.length * fit.lh;
+    var startY = bandTop + (bandH - blockH) / 2 + fit.size * 0.8;
+    for (var l = 0; l < fit.lines.length; l++) ctx.fillText(fit.lines[l], W / 2, startY + l * fit.lh);
+    var y = bandTop + bandH;
 
     // المحاور
     var labels = (opts.themeLabels || []).slice(0, 3);
     if (labels.length) {
-      var cy = Math.max(y + 60, 1112);
+      var cy = 1218;
       var padX = 30, gap = 16, fs = 30;
       ctx.font = '700 ' + fs + 'px Tajawal, sans-serif';
       var widths = labels.map(function (t) { return ctx.measureText(t).width + padX * 2; });
@@ -169,11 +201,18 @@
     // سطر الخطة
     ctx.fillStyle = GOLD;
     ctx.font = '700 58px Amiri, serif';
-    ctx.fillText(ar ? '٣٠ يوم · خطوة كل يوم' : '30 days · one step a day', W / 2, y + 140);
+    ctx.fillText(ar ? '٣٠ يوم · خطوة كل يوم' : '30 days · one step a day', W / 2, y + 226);
 
     ctx.fillStyle = 'rgba(255,249,233,.82)';
     ctx.font = '400 30px Tajawal, sans-serif';
-    ctx.fillText(opts.dateLine || '', W / 2, y + 196);
+    ctx.fillText(opts.dateLine || '', W / 2, y + 282);
+
+    ctx.strokeStyle = 'rgba(228,199,131,.22)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 120, y + 352);
+    ctx.lineTo(W / 2 + 120, y + 352);
+    ctx.stroke();
 
     // الفوتر
     ctx.strokeStyle = 'rgba(228,199,131,.25)';

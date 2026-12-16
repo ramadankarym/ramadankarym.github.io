@@ -90,7 +90,7 @@ input:focus,button:focus-visible,summary:focus-visible,a:focus-visible,textarea:
 .day .d-sub{margin:5px 0 0;font-size:12.5px;line-height:1.8;color:#9fb4a6}
 .day .d-tool{margin:6px 0 0;font-size:12.5px;line-height:1.8}
 .day .d-tool a{color:var(--gold)}
-.day .d-date{margin:5px 0 0;font-size:11.5px;color:#7f9587;line-height:1.7}
+.day .d-date{margin:6px 0 0;font-size:13px;color:#a8bcae;line-height:1.8}
 .day.is-start{border-color:rgba(228,199,131,.5);background:rgba(228,199,131,.08)}
 .day.is-review{border-style:dashed;border-color:rgba(228,199,131,.4);background:rgba(228,199,131,.045)}
 .day.is-last{border-color:rgba(228,199,131,.55);background:linear-gradient(135deg,rgba(228,199,131,.14),rgba(228,199,131,.04))}
@@ -289,7 +289,7 @@ details p{margin:10px 0 0;font-size:14.5px}
   var state = { goal: '', themes: [], plan: null, done: {}, touched: false, mode: 'now' };
   var logo = null, blob = null;
 
-  var fmtDay = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+  var fmtDay = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   var fmtFull = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
 
   var left = P.daysUntil(Date.now());
@@ -315,13 +315,18 @@ details p{margin:10px 0 0;font-size:14.5px}
       });
       chipsEl.appendChild(b);
     });
-    chipsHint.textContent = state.themes.length
-      ? (state.themes.length >= MAX ? 'Three themes is the most, so the plan stays focused.' : 'You can add up to three.')
-      : 'Pick at least one theme, or write above and the tool will pick.';
+    chipsHint.textContent = state.fallback
+      ? 'No clear theme came out of your sentence, so three common ones are picked for you — change them before you build the plan.'
+      : (state.themes.length
+        ? (state.themes.length >= MAX ? 'Three themes is the most, so the plan stays focused.' : 'You can add up to three.')
+        : 'Pick at least one theme, or write above and the tool will pick.');
   }
 
   function autoDetect() {
-    state.themes = P.detect(goalEl.value, 'en').slice(0, MAX).map(function (x) { return x.id; });
+    var found = P.detect(goalEl.value, 'en').slice(0, MAX).map(function (x) { return x.id; });
+    state.fallback = !found.length && !!goalEl.value.trim();
+    if (state.fallback) found = ['salah', 'quran', 'deen'];
+    state.themes = found;
     renderChips();
   }
 

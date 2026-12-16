@@ -127,6 +127,25 @@
       ]
     },
     {
+      id: 'deen',
+      ar: 'القرب من ربنا',
+      en: 'Closeness to God',
+      em: '✿',
+      tool: { href: '/adhkar/', ar: 'أذكار الصباح والمساء', en: 'Morning and evening adhkar' },
+      kw: ['ربنا', 'الله', 'دين', 'ايمان', 'تقوي', 'تقوى', 'صالح', 'التزام', 'طاعه', 'متقرب', 'التقرب', 'اقترب', 'توبه', 'ذنوب', 'ذنب', 'استغفار', 'دعاء', 'ادعي', 'استقامه', 'روحاني', 'هدايه'],
+      kwEn: ['god', 'allah', 'faith', 'iman', 'closer', 'closeness', 'dua', 'repent', 'sin', 'spiritual', 'religio', 'righteous'],
+      actions: [
+        { ar: 'اقعد خمس دقايق بعد الفجر أو قبل النوم، من غير موبايل، وادعي ربنا بكلامك انت.', en: 'Sit for five minutes after Fajr or before sleep, no phone, and talk to God in your own words.' },
+        { ar: 'استغفر مية مرة وانت ماشي أو سايق.', en: 'Say istighfar a hundred times while walking or driving.' },
+        { ar: 'ادعي لنفسك ولحد بتحبه دعوة واحدة، وانت حاضر بقلبك.', en: 'Make one dua for yourself and one for someone you love, with your heart present.' },
+        { ar: 'اقرا آية واحدة بس، وافهم معناها، وردّدها في يومك.', en: 'Read one ayah only, understand it, and repeat it through your day.' },
+        { ar: 'بالليل اسأل نفسك سؤال واحد: إيه اللي عملته النهاردة قرّبني؟', en: 'At night ask yourself one question: what did I do today that brought me closer?' },
+        { ar: 'سيب ذنب واحد صغير النهاردة، ومتقربلوش خالص.', en: 'Leave one small sin today, and do not go near it.' },
+        { ar: 'اشكر ربنا على تلات حاجات حصلت لك النهاردة، ولو صغيرة.', en: 'Thank God for three things that happened today, even small ones.' },
+        { ar: 'صلي ركعتين لوحدك في نص اليوم، مش في وقت الفرض.', en: 'Pray two rak‘as on your own in the middle of the day, outside the fard times.' }
+      ]
+    },
+    {
       id: 'money',
       ar: 'الصدقة والمال',
       en: 'Giving and money',

@@ -91,7 +91,7 @@ input:focus,button:focus-visible,summary:focus-visible,a:focus-visible,textarea:
 .day .d-sub{margin:5px 0 0;font-size:12.5px;line-height:1.8;color:#9fb4a6}
 .day .d-tool{margin:6px 0 0;font-size:12.5px;line-height:1.8}
 .day .d-tool a{color:var(--gold)}
-.day .d-date{margin:5px 0 0;font-size:11.5px;color:#7f9587;line-height:1.7}
+.day .d-date{margin:6px 0 0;font-size:13px;color:#a8bcae;line-height:1.8}
 .day.is-start{border-color:rgba(228,199,131,.5);background:rgba(228,199,131,.08)}
 .day.is-review{border-style:dashed;border-color:rgba(228,199,131,.4);background:rgba(228,199,131,.045)}
 .day.is-last{border-color:rgba(228,199,131,.55);background:linear-gradient(135deg,rgba(228,199,131,.14),rgba(228,199,131,.04))}
@@ -294,7 +294,7 @@ details p{margin:10px 0 0;font-size:14.5px}
   var state = { goal: '', themes: [], plan: null, done: {}, touched: false, mode: 'now' };
   var logo = null, blob = null;
 
-  var fmtDay = new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+  var fmtDay = new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   var fmtFull = new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
 
   // ---- العداد ----
@@ -323,13 +323,17 @@ details p{margin:10px 0 0;font-size:14.5px}
       });
       chipsEl.appendChild(b);
     });
-    chipsHint.textContent = state.themes.length
-      ? (state.themes.length >= MAX ? 'اختارت ٣ محاور، وده أقصى حاجة عشان الخطة تفضل مركّزة.' : 'تقدر تضيف لحد ٣ محاور.')
-      : 'اختار محور واحد على الأقل، أو اكتب كلامك فوق والأداة تختار.';
+    chipsHint.textContent = state.fallback
+      ? 'مقدرناش نطلع محور واضح من كلامك، فاخترنا لك تلاتة شائعة — عدّلهم قبل ما تعمل الخطة.'
+      : (state.themes.length
+        ? (state.themes.length >= MAX ? 'اختارت ٣ محاور، وده أقصى حاجة عشان الخطة تفضل مركّزة.' : 'تقدر تضيف لحد ٣ محاور.')
+        : 'اختار محور واحد على الأقل، أو اكتب كلامك فوق والأداة تختار.');
   }
 
   function autoDetect() {
     var found = P.detect(goalEl.value, 'ar').slice(0, MAX).map(function (x) { return x.id; });
+    state.fallback = !found.length && !!goalEl.value.trim();
+    if (state.fallback) found = ['salah', 'quran', 'deen'];
     state.themes = found;
     renderChips();
   }
