@@ -89,8 +89,9 @@
 th.f,td.f{color:#f0d796;font-weight:700}
 tbody tr.today td.f{color:#ffe6a8}
 @media screen and (max-width:699px){
-  td.f{grid-column:1/-1;margin-top:4px;padding-top:8px;border-top:1px dashed rgba(228,199,131,.22);font-size:15.5px;color:#ffe6a8}
-  td.f::before{display:inline;margin-bottom:0;margin-inline-end:7px;font-size:11.5px;color:#9fb3a6;font-weight:400;letter-spacing:.2px}
+  /* مدة الصيام بقت خانة عادية في آخر الصف التاني، بنفس شكل باقي الخانات */
+  td.f{color:#f3ead0;font-weight:400}
+  tbody tr.today td.f{color:#f3ead0}
 }
 @media print{
   td.f,th.f{color:#7a5a12!important;font-weight:700}
