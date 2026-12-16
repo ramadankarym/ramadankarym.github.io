@@ -160,6 +160,15 @@
       "scheduled_for_utc": "2026-12-15T19:35:00.000Z",
       "scheduled_at": "2026-12-15T18:48:04.715Z",
       "error": null
+    },
+    {
+      "id": "2026-12-16-2045-reel",
+      "when": "2026-12-16T20:45",
+      "kind": "reel",
+      "video": "schedule-videos/reel_1216_v2.mp4",
+      "text": "«تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ» — الترمذي ١٩٥٦ وقال حسن.\nالصدقة مش فلوس بس. في حاجات صغيرة بتعملها كل يوم وتكون صدقة من غير ما تحس. إيه اللي هتبدأ بيه؟ وباقي ٥٢ يوم على رمضان. وابعت الريل لحد يبدأ معاك.\n🎵 Desert City — Kevin MacLeod · CC BY 4.0 · creativecommons.org/licenses/by/4.0\n👇\n🔗 https://ramadankarym.github.io/\n▶️ يوتيوب: https://www.youtube.com/@ramadankareem_eg\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n#رمضان_كريم #عداد_رمضان #كم_باقي",
+      "status": "pending",
+      "post_id": null
     }
   ]
 }
