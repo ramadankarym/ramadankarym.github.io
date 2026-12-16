@@ -129,6 +129,36 @@ function absoluteImageUrl(post, data) {
  return `${base}/${img.replace(/^\/+/, '')}`;
 }
 
+// The queue commit lands the image and its entry together, so the Pages CDN can
+// still be a build behind when this runs: on 16 Dec Meta fetched a card's PNG
+// before Pages served it and answered 324/2069019 "Missing or invalid image
+// file", while the same URL returned 200 a minute later. Wait for the URL to
+// answer as an image before asking Meta to fetch it.
+async function waitForImage(url, label, tries = 8, delayMs = 12000) {
+ if (!url) return;
+ let last = '';
+ for (let i = 0; i < tries; i += 1) {
+ try {
+ let res = await fetch(url, { method: 'HEAD', redirect: 'follow' });
+ if (res.status === 405 || res.status === 403) {
+ // Some hosts answer HEAD with a method error; ask with GET instead.
+ res = await fetch(url, { redirect: 'follow' });
+ }
+ const type = res.headers.get('content-type') || '';
+ if (res.ok && /^image\//i.test(type)) {
+ if (i > 0) console.log(` image ready after ${i + 1} checks: ${url}`);
+ return;
+ }
+ last = `HTTP ${res.status} ${type}`.trim();
+ } catch (e) {
+ last = e.message;
+ }
+ console.log(` image not ready (${last}), retry ${i + 1}/${tries} in ${Math.round(delayMs / 1000)}s: ${label}`);
+ if (i < tries - 1) await new Promise((r) => setTimeout(r, delayMs));
+ }
+ throw new Error(`image is not reachable as an image after ${tries} checks (${last}): ${url}`);
+}
+
 function fmtTime(v) {
  if (v === null || v === undefined || v === '') return '(none)';
  const raw = String(v).trim();
@@ -671,6 +701,7 @@ async function main() {
  }
  const storyImage = absoluteImageUrl(post, data);
  if (!storyImage) throw new Error('story entry needs "image" (repo path or https URL)');
+ await waitForImage(storyImage, label);
  result = await createStory(pageId, post, storyImage);
  } else if (isReel(post)) {
  if (!post.video && !post.video_url) throw new Error('reel entry needs "video" (repo path) or "video_url"');
@@ -680,6 +711,7 @@ async function main() {
  result = await createScheduledReel(pageId, post, epoch, publishNow);
  } else {
  const imageUrl = absoluteImageUrl(post, data);
+ await waitForImage(imageUrl, label);
  result = await createScheduledPost(pageId, post, imageUrl, epoch, publishNow);
  }
 
