@@ -54,6 +54,7 @@
 | كارت تهنئة صورة | https://ramadankarym.github.io/card/ |
 | موعد رمضان ٢٠٢٧ في مصر | https://ramadankarym.github.io/ramadan-2027-egypt/ |
 | رمضان ١٤٤٨ كم يوافق ميلادي | https://ramadankarym.github.io/ramadan-1448-gregorian/ |
+| من نحن: صاحب المشروع والمصادر | https://ramadankarym.github.io/about/ |
 | شروط الاستخدام | https://ramadankarym.github.io/terms/ |
 | الخصوصية | https://ramadankarym.github.io/privacy/ |
 
@@ -194,7 +195,7 @@
 | `adhkar/index.html` | صفحة الأذكار |
 | `muallem/index.html` | صفحة المصحف، ومعاها `muallem/quran/` (ملف لكل سورة + نص ترخيص مشروع تنزيل) |
 | `card/index.html` + `card/card-scene.js` | كارت التهنئة الصورة |
-| `terms/`, `privacy/`, `ramadan-2027-egypt/`, `ramadan-1448-gregorian/` | صفحات الشروط والخصوصية وصفحات الظهور في جوجل |
+| `about/`, `terms/`, `privacy/`, `ramadan-2027-egypt/`, `ramadan-1448-gregorian/` | صفحة «من نحن»، والشروط، والخصوصية، وصفحات الظهور في جوجل |
 | `404.html` | صفحة ٤٠٤ |
 | `app.js`, `v10.js`, `countdown-core.js` | العدّاد، الحركة، والتقويم الهجري |
 | `tool.js`, `scenes.js` | أداة الفيديو والـ ٣٠ قالب |
@@ -235,6 +236,7 @@ Ramadan 1448 AH countdown plus a set of free tools, all in one static site. Ever
 | Image greeting card | https://ramadankarym.github.io/card/ |
 | Ramadan 2027 in Egypt | https://ramadankarym.github.io/ramadan-2027-egypt/ |
 | Ramadan 1448 in the Gregorian calendar | https://ramadankarym.github.io/ramadan-1448-gregorian/ |
+| About: owner and sources | https://ramadankarym.github.io/about/ |
 | Terms of use | https://ramadankarym.github.io/terms/ |
 | Privacy | https://ramadankarym.github.io/privacy/ |
 | Pi Browser copy | https://ramadankarym2985.pinet.com |
