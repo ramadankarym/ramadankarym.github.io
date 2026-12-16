@@ -9,8 +9,8 @@
 <link rel="canonical" href="https://ramadankarym.github.io/imsakiyya/gharbia/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ramadankarym.github.io/imsakiyya/gharbia/#page","url":"https://ramadankarym.github.io/imsakiyya/gharbia/","name":"امساكية رمضان ٢٠٢٧ في الغربية: مواعيد الإمساك والإفطار","description":"امساكية رمضان ٢٠٢٧ في الغربية (رمضان ١٤٤٨ هـ): مواعيد الإمساك والإفطار والفجر والمغرب لكل يوم في طنطا.","inLanguage":"ar","isPartOf":{"@id":"https://ramadankarym.github.io/#website"},"about":{"@type":"Thing","name":"امساكية رمضان ٢٠٢٧ في الغربية"},"primaryImageOfPage":{"@id":"https://ramadankarym.github.io/#social-card"},"dateModified":"2026-12-17"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"رمضان كريم","item":"https://ramadankarym.github.io/"},{"@type":"ListItem","position":2,"name":"إمساكية رمضان ١٤٤٨","item":"https://ramadankarym.github.io/imsakiyya/"},{"@type":"ListItem","position":3,"name":"إمساكية الغربية","item":"https://ramadankarym.github.io/imsakiyya/gharbia/"}]}]}</script>
 <link rel="stylesheet" href="https://ramadankarym.github.io/fonts.css?v=1">
-<link rel="stylesheet" href="../page.css">
-<link rel="stylesheet" href="../gov.css">
+<link rel="stylesheet" href="../page.css?v=2">
+<link rel="stylesheet" href="../gov.css?v=2">
 </head>
 <body>
 <style>
@@ -185,21 +185,20 @@
     x.fillStyle='#f7e6bd'; x.font='400 76px Amiri, serif'; x.fillText('إمساكية رمضان ١٤٤٨',540,392);
     x.fillStyle='#f0d796'; x.font='700 36px Tajawal, sans-serif'; x.fillText(GOV,540,448);
     x.fillStyle='#b9cabd'; x.font='400 29px Tajawal, sans-serif'; x.fillText(dayTitle+' · '+dayDate+' ٢٠٢٧',540,502);
+    // تلات خانات بنفس الستايل: الإمساك، الإفطار، ومدة الصيام جنبهم
     function tile(cx,label,val,gold){
+      var w=280, top=596, h=250;
       x.strokeStyle=gold?'rgba(228,199,131,0.85)':'rgba(228,199,131,0.35)'; x.lineWidth=3;
-      rr(x,cx-215,548,430,232,30); x.stroke();
-      if(gold){ var gg=x.createLinearGradient(0,548,0,780); gg.addColorStop(0,'rgba(228,199,131,0.22)'); gg.addColorStop(1,'rgba(228,199,131,0.05)'); x.fillStyle=gg; x.fill(); }
-      x.fillStyle='#9fb3a6'; x.font='400 30px Tajawal, sans-serif'; x.fillText(label,cx,600);
-      x.fillStyle=gold?'#ffe6a8':'#f3ead0'; x.font='700 72px Tajawal, sans-serif'; x.fillText(val,cx,704);
+      rr(x,cx-w/2,top,w,h,30); x.stroke();
+      if(gold){ var gg=x.createLinearGradient(0,top,0,top+h); gg.addColorStop(0,'rgba(228,199,131,0.22)'); gg.addColorStop(1,'rgba(228,199,131,0.05)'); x.fillStyle=gg; x.fill(); }
+      x.fillStyle='#9fb3a6'; x.font='400 27px Tajawal, sans-serif'; x.fillText(label,cx,top+50);
+      x.fillStyle=gold?'#ffe6a8':'#f3ead0'; x.font='700 58px Tajawal, sans-serif'; x.fillText(val,cx,top+152);
     }
-    tile(780,'الإمساك',imsak,false); tile(300,'الإفطار',iftar,true);
-    x.strokeStyle='rgba(228,199,131,0.3)'; x.lineWidth=3; rr(x,110,812,860,132,26); x.stroke();
-    x.fillStyle='#9fb3a6'; x.font='400 26px Tajawal, sans-serif'; x.fillText('مدة الصيام',540,852);
-    x.fillStyle='#f3ead0'; x.font='700 52px Tajawal, sans-serif'; x.fillText(fast,540,916);
+    tile(862,'الإمساك',imsak,false); tile(540,'الإفطار',iftar,true); tile(218,'مدة الصيام',fast,false);
     x.fillStyle='#8fa496'; x.font='400 23px Tajawal, sans-serif';
-    x.fillText('الإمساك = الفجر ناقص ٢٠ دقيقة · الإفطار = المغرب · مدة الصيام من الفجر للإفطار',540,1010);
+    x.fillText('الإمساك = الفجر ناقص ٢٠ دقيقة · الإفطار = المغرب · مدة الصيام من الفجر للإفطار',540,930);
     x.fillStyle='#8fa496'; x.font='400 24px Tajawal, sans-serif';
-    x.fillText('مواقيت محسوبة بطريقة الهيئة المصرية العامة للمساحة',540,1180);
+    x.fillText('مواقيت محسوبة بطريقة الهيئة المصرية العامة للمساحة',540,1080);
     x.fillStyle='#e4c783'; x.fillText('ramadankarym.github.io',540,1224);
     return cv;
   }

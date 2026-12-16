@@ -53,7 +53,7 @@ function rowHtml(r){
     +`<td data-l="Asr">${t12(r.asr)}</td>`
     +`<td class="i" data-l="Iftar (Maghrib)">${t12(r.maghrib)}</td>`
     +`<td data-l="Isha">${t12(r.isha)}</td>`
-    +`<td class="f" data-l="Fasting">${fastT}</td></tr>`;
+    +`<td class="f" data-l="Fasting length">${fastT}</td></tr>`;
 }
 const chips=(slug)=>govs.map(g=>`<a href="/en/imsakiyya/${g.slug}/"${g.slug===slug?' aria-current="page"':''}>${EN[g.slug]}</a>`).join('');
 
