@@ -46,9 +46,12 @@ function daysFor(g){
 }
 function IMSakOFF(){return IMSAK_OFFSET_MIN;}
 
-function rowHtml(r){
+function rowHtml(r,noFast){
   let im=r.fajr[0]*60+r.fajr[1]-IMSakOFF(); if(im<0)im+=1440;
   const imsakT=t12(Math.floor(im/60)%24,im%60);
+  let fast= (r.maghrib[0]*60+r.maghrib[1]) - im; if(fast<0) fast+=1440;
+  const fastT=ar(Math.floor(fast/60))+':'+arPad(fast%60);
+  const fastCell= noFast ? '' : `<td class="f" data-l="مدة الصيام">${fastT}</td>`;
   const fajrT=t12(r.fajr[0],r.fajr[1]), maghT=t12(r.maghrib[0],r.maghrib[1]);
   const cls=[r.friday?'friday':''].filter(Boolean).join(' ');
   return `<tr class="${cls}" data-iso="${r.iso}" data-day="${r.i}"><td class="d">${ar(r.i)} رمضان<small>${r.weekday} ${r.date}</small></td>`
@@ -58,7 +61,8 @@ function rowHtml(r){
     +`<td data-l="الظهر">${t12(...r.dhuhr)}</td>`
     +`<td data-l="العصر">${t12(...r.asr)}</td>`
     +`<td class="i" data-l="الإفطار (المغرب)">${maghT}</td>`
-    +`<td data-l="العشاء">${t12(...r.isha)}</td></tr>`;
+    +`<td data-l="العشاء">${t12(...r.isha)}</td>`
+    +fastCell+`</tr>`;
 }
 
 const chips=(slug)=>govs.map(g=>`<a href="/imsakiyya/${g.slug}/"${g.slug===slug?' aria-current="page"':''}>${g.gov}</a>`).join('');
@@ -82,7 +86,7 @@ function accuracyNote(g){
 const manifest=[];
 for(const g of govs){
   const days=daysFor(g);
-  const rows=days.map(rowHtml).join('\n');
+  const rows=days.map(r=>rowHtml(r)).join('\n');
   const page=tpl
     .replaceAll('{{TITLE}}',`إمساكية رمضان ١٤٤٨ في ${g.gov} | ${g.city} | رمضان كريم`)
     .replaceAll('{{DESC}}',`إمساكية رمضان ١٤٤٨ هـ (٢٠٢٧) لمحافظة ${g.gov}: مواعيد الإمساك والإفطار والفجر والمغرب لكل يوم في ${g.city}، بطريقة الهيئة المصرية العامة للمساحة، مع نسخة للطباعة وكارت تبعته.`)
@@ -112,8 +116,13 @@ hub=hub.replace('<title>إمساكية رمضان ١٤٤٨ (٢٠٢٧) | مواق
   '<title>إمساكية رمضان ١٤٤٨ (٢٠٢٧) لكل محافظات مصر | رمضان كريم</title>');
 hub=hub.replace(/<meta name="description" content="[^"]*">/,
   '<meta name="description" content="إمساكية رمضان ١٤٤٨ هـ (٢٠٢٧) لكل محافظة مصرية: مواعيد الإمساك والإفطار والفجر والمغرب لكل يوم، بطريقة الهيئة المصرية العامة للمساحة، ولأي مدينة في العالم.">');
-hub=hub.replace('<link rel="stylesheet" href="https://ramadankarym.github.io/fonts.css?v=1">',
-  '<link rel="stylesheet" href="https://ramadankarym.github.io/fonts.css?v=1">\n<link rel="stylesheet" href="./gov.css">');
+if(!hub.includes('href="./gov.css"')){
+  hub=hub.replace('<link rel="stylesheet" href="https://ramadankarym.github.io/fonts.css?v=1">',
+    '<link rel="stylesheet" href="https://ramadankarym.github.io/fonts.css?v=1">\n<link rel="stylesheet" href="./gov.css">');
+} else {
+  // idempotent: an older run appended the link again on every rebuild
+  hub=hub.replace(/(<link rel="stylesheet" href="\.\/gov\.css">\n)+/,'<link rel="stylesheet" href="./gov.css">\n');
+}
 // grid section after the page head
 const grid=('<div class="govs noprint" style="margin-top:18px">'
   +'<h2 style="text-align:center">إمساكية محافظتك</h2>'
@@ -128,7 +137,7 @@ hub=hub.replace('الإمساك = الفجر ناقص ١٠ دقائق','الإم
 hub=hub.replace('<h1>إمساكية رمضان ١٤٤٨</h1>','<h1>إمساكية رمضان ١٤٤٨</h1>');
 // static fallback rows on the hub: Cairo, same 20-minute convention (the page re-renders live anyway)
 const cairo=govs.find(g=>g.slug==='cairo');
-const hubRows=daysFor(cairo).map(rowHtml).join('\n');
+const hubRows=daysFor(cairo).map(r=>rowHtml(r,true)).join('\n');
 hub=hub.replace(/(<tbody id="rows">)[\s\S]*?(<\/tbody>)/, (m,a,b)=>a+'\n'+hubRows+'\n'+b);
 fs.writeFileSync(`${OUT}/index.html`,hub);
 
