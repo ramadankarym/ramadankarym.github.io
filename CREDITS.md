@@ -18,7 +18,7 @@ All fonts are self-hosted in this repo (files copied from Google Fonts) and lice
 
 ## Quran text
 
-- **Tanzil Quran Text (Uthmani, Version 1.1)** — the written text on https://ramadankarym.github.io/muallem/
+- **Tanzil Quran Text (Uthmani, Version 1.1)** — the written text in the Quran reader and the Ramadan days series
   - Source: https://tanzil.net/download/ (file `quran-uthmani.txt`)
   - Files in this repo: `muallem/quran/001.json` ... `114.json` (one file per surah, loaded on demand). How they were built and checked: `muallem/quran/README.md`.
   - The text is stored unaltered. The copyright notice below is reproduced in `muallem/quran/COPYRIGHT.txt` and in every data file (`notice` field), and is credited with a link to tanzil.net on the page itself.

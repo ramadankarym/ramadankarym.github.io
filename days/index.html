@@ -4,171 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b17">
-<title>ستين يوم قبل رمضان: صفحة لكل يوم من رجب وشعبان | رمضان كريم</title>
-<meta name="description" content="ستين صفحة، يوم لكل يوم من ١ رجب لحد رمضان ١٤٤٨: التاريخ الهجري والميلادي، والعداد، وآية أو حديث بمصدره من دار الإفتاء المصرية، وعمل واحد تعمله النهاردة.">
+<title>٦٠ يوم قبل رمضان | رمضان كريم</title>
+<meta name="description" content="١٠ محاور من العلم والعبادة لحقوق الناس، في ٦٠ قراءة قصيرة. كل يوم فيه آية أو حديث موثّق وخطوة عملية.">
 <link rel="canonical" href="https://ramadankarym.github.io/days/">
+<link rel="alternate" hreflang="ar" href="https://ramadankarym.github.io/days/">
+<link rel="alternate" hreflang="en" href="https://ramadankarym.github.io/en/days/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:site_name" content="رمضان كريم">
-<meta property="og:title" content="ستين يوم قبل رمضان: صفحة لكل يوم">
-<meta property="og:description" content="صفحة لكل يوم من رجب وشعبان: التاريخ، والعداد، وآية أو حديث بمصدره، وعمل واحد.">
+<meta property="og:title" content="٦٠ يوم قبل رمضان | رمضان كريم">
+<meta property="og:description" content="١٠ محاور من العلم والعبادة لحقوق الناس، في ٦٠ قراءة قصيرة. كل يوم فيه آية أو حديث موثّق وخطوة عملية.">
 <meta property="og:url" content="https://ramadankarym.github.io/days/">
 <meta property="og:image" content="https://ramadankarym.github.io/social-card-v2.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="../icon-logo-32.png">
+<link rel="icon" href="../icon-logo-32.png">
 <link rel="stylesheet" href="../fonts.css?v=1">
-<style>
-@font-face{font-family:'Amiri Quran';font-style:normal;font-weight:400;font-display:swap;src:url(../../amiri-quran-ar.woff2) format('woff2')}
-:root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17;--line:rgba(228,199,131,.28)}
-*{box-sizing:border-box}
-html{background:var(--night);-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;padding:22px 16px 40px;color:var(--cream);font-family:'Tajawal',Tahoma,sans-serif;background:radial-gradient(ellipse at 50% 6%,rgba(32,81,62,.34),transparent 38rem),radial-gradient(ellipse at 8% 84%,rgba(174,130,52,.07),transparent 28rem),linear-gradient(160deg,#081b17 0%,#0a211b 58%,#071814 100%)}
-main{max-width:720px;margin:0 auto}
-.head{text-align:center}
-.logo{width:76px;height:76px;border-radius:50%;box-shadow:0 0 0 1px rgba(228,199,131,.25),0 0 0 10px rgba(228,199,131,.04)}
-h1{margin:12px 0 6px;font-family:'Amiri',serif;font-size:30px;line-height:1.35;color:var(--gold-soft)}
-.gdate{margin:0;color:#c3d2c7;font-size:15px;line-height:1.8}
-p,li{color:#cfdcd2;line-height:1.9;font-size:15.5px}
-a{color:var(--gold)}
-.count{margin:18px 0 0;padding:16px 14px;border-radius:18px;border:1px solid rgba(228,199,131,.42);background:linear-gradient(158deg,rgba(21,60,49,.94),rgba(9,32,26,.97));text-align:center}
-.count .k{margin:0;color:#9fb4a6;font-size:13px;font-weight:700}
-.count .n{margin:4px 0 0;font-family:'Amiri',serif;font-size:34px;color:var(--gold);line-height:1.4}
-.count .n span{font-size:19px;color:var(--cream)}
-.axis{margin-top:18px;padding:14px 15px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
-.axis .k{margin:0;color:#9fb4a6;font-size:12.5px;font-weight:700}
-.axis h2{margin:4px 0 0;font-family:'Amiri',serif;font-size:21px;color:var(--gold-soft);line-height:1.5}
-.axis .c{margin:6px 0 0;color:#93a89a;font-size:13px}
-.item{margin-top:16px;padding:18px 16px 14px;border-radius:18px;border:1px solid rgba(228,199,131,.42);background:rgba(255,255,255,.03)}
-.item .k{margin:0 0 8px;color:var(--gold);font-size:13px;font-weight:700}
-.item .t{margin:0;font-family:'Amiri Quran','Amiri',serif;font-size:22px;line-height:2.1;color:#f3ead0}
-.item .src{margin:12px 0 0;color:#8fa496;font-size:13px;line-height:1.9}
-.item .src a{color:var(--gold)}
-.act{margin-top:16px;padding:16px 15px;border-radius:16px;border:1px dashed rgba(228,199,131,.5);background:rgba(228,199,131,.08)}
-.act .k{margin:0 0 6px;color:var(--gold);font-size:13px;font-weight:700}
-.act p{margin:0;color:#f0e8d4;font-size:16.5px;line-height:1.9}
-.nav{display:flex;gap:10px;margin-top:22px}
-.nav a{flex:1;text-align:center;padding:13px 10px;border-radius:14px;border:1px solid var(--line);background:rgba(4,18,14,.5);color:var(--gold-soft);font-size:15px;font-weight:700;text-decoration:none}
-.nav a.off{opacity:.35;pointer-events:none}
-.made{margin:26px 0 0;color:#8fa496;font-size:13px;text-align:center;line-height:2}
-.made a{color:inherit;text-decoration:underline;text-decoration-color:rgba(228,199,131,.55);text-underline-offset:3px}
-.note{margin:14px 0 0;color:#8fa496;font-size:12.5px;text-align:center;line-height:1.9}
-@media(max-width:420px){h1{font-size:26px}.item .t{font-size:20px}.count .n{font-size:30px}}
-
-.list{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.list li{margin:0}
-.list a{display:inline-block;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(228,199,131,.07);color:#e8dcc0;font-size:13.5px;text-decoration:none;white-space:nowrap}
-h2{margin:26px 0 10px;font-family:'Amiri',serif;font-size:20px;color:var(--gold-soft)}
-.lead{margin:0 auto;max-width:36rem;color:#c3d2c7;font-size:15px;line-height:1.9;text-align:center}
-</style>
+<link rel="stylesheet" href="../days/days.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "٦٠ يوم قبل رمضان | رمضان كريم", "url": "https://ramadankarym.github.io/days/", "inLanguage": "ar", "description": "١٠ محاور من العلم والعبادة لحقوق الناس، في ٦٠ قراءة قصيرة. كل يوم فيه آية أو حديث موثّق وخطوة عملية."}</script>
 </head>
 <body>
-<style>
-.rk-home{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:10px;z-index:25;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 15px 0 13px;border-radius:999px;background:rgba(6,26,21,.9);border:1px solid rgba(228,199,131,.6);color:#ffd98a;font-family:Cairo,Tajawal,system-ui,sans-serif;font-size:15px;font-weight:700;line-height:1;white-space:nowrap;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.rk-home svg{width:17px;height:17px;flex:none}
-.rk-home:hover{background:rgba(11,44,36,.95);border-color:#ffd98a}
-.rk-home:focus-visible{outline:2px solid #ffd98a;outline-offset:3px}
-@media (max-width:360px){.rk-home{padding:0 12px 0 11px;font-size:14px}}
-@media print{.rk-home{display:none}}
-</style>
-<a class="rk-home" href="https://ramadankarym.github.io/" lang="ar" aria-label="رجوع للصفحة الرئيسية" title="رجوع للصفحة الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="transform:scaleX(-1)"><path d="M15 5 8 12l7 7"/></svg><span>الرئيسية</span></a>
+<nav class="top" aria-label="التنقل الرئيسي"><a class="pill" href="../">الرئيسية</a><a class="pill" lang="en" href="../en/days/">English</a></nav>
 <main>
-  <div class="head">
-    <a href="../"><img class="logo" src="../logo-256.webp" width="76" height="76" alt="شعار رمضان كريم"></a>
-    <h1>ستين يوم قبل رمضان</h1>
-    <p class="lead">صفحة لكل يوم من ١ رجب ١٤٤٨ لحد آخر شعبان. كل يوم فيه تاريخه وعداد رمضان، ومحوره، وآية أو حديث بمصدره من دار الإفتاء المصرية، وعمل واحد تعمله النهاردة.</p>
-  </div>
-<h2>العلم وتصحيح الفهم</h2>
-<ul class="list">
-<li><a href="01/">يوم ١ &middot; ١٠ ديسمبر</a></li>
-<li><a href="02/">يوم ٢ &middot; ١١ ديسمبر</a></li>
-<li><a href="03/">يوم ٣ &middot; ١٢ ديسمبر</a></li>
-<li><a href="04/">يوم ٤ &middot; ١٣ ديسمبر</a></li>
-<li><a href="05/">يوم ٥ &middot; ١٤ ديسمبر</a></li>
-<li><a href="06/">يوم ٦ &middot; ١٥ ديسمبر</a></li>
-</ul>
-<h2>العقيدة</h2>
-<ul class="list">
-<li><a href="07/">يوم ٧ &middot; ١٦ ديسمبر</a></li>
-<li><a href="08/">يوم ٨ &middot; ١٧ ديسمبر</a></li>
-<li><a href="09/">يوم ٩ &middot; ١٨ ديسمبر</a></li>
-<li><a href="10/">يوم ١٠ &middot; ١٩ ديسمبر</a></li>
-<li><a href="11/">يوم ١١ &middot; ٢٠ ديسمبر</a></li>
-<li><a href="12/">يوم ١٢ &middot; ٢١ ديسمبر</a></li>
-</ul>
-<h2>العبادة وإقامتها</h2>
-<ul class="list">
-<li><a href="13/">يوم ١٣ &middot; ٢٢ ديسمبر</a></li>
-<li><a href="14/">يوم ١٤ &middot; ٢٣ ديسمبر</a></li>
-<li><a href="15/">يوم ١٥ &middot; ٢٤ ديسمبر</a></li>
-<li><a href="16/">يوم ١٦ &middot; ٢٥ ديسمبر</a></li>
-<li><a href="17/">يوم ١٧ &middot; ٢٦ ديسمبر</a></li>
-<li><a href="18/">يوم ١٨ &middot; ٢٧ ديسمبر</a></li>
-</ul>
-<h2>الأخلاق الفردية: صدق وأمانة وحياء</h2>
-<ul class="list">
-<li><a href="19/">يوم ١٩ &middot; ٢٨ ديسمبر</a></li>
-<li><a href="20/">يوم ٢٠ &middot; ٢٩ ديسمبر</a></li>
-<li><a href="21/">يوم ٢١ &middot; ٣٠ ديسمبر</a></li>
-<li><a href="22/">يوم ٢٢ &middot; ٣١ ديسمبر</a></li>
-<li><a href="23/">يوم ٢٣ &middot; ١ يناير</a></li>
-<li><a href="24/">يوم ٢٤ &middot; ٢ يناير</a></li>
-</ul>
-<h2>الأسرة وبر الوالدين وصلة الرحم</h2>
-<ul class="list">
-<li><a href="25/">يوم ٢٥ &middot; ٣ يناير</a></li>
-<li><a href="26/">يوم ٢٦ &middot; ٤ يناير</a></li>
-<li><a href="27/">يوم ٢٧ &middot; ٥ يناير</a></li>
-<li><a href="28/">يوم ٢٨ &middot; ٦ يناير</a></li>
-<li><a href="29/">يوم ٢٩ &middot; ٧ يناير</a></li>
-<li><a href="30/">يوم ٣٠ &middot; ٨ يناير</a></li>
-</ul>
-<h2>إصلاح ذات البين والصلح بين الناس</h2>
-<ul class="list">
-<li><a href="31/">يوم ٣١ &middot; ٩ يناير</a></li>
-<li><a href="32/">يوم ٣٢ &middot; ١٠ يناير</a></li>
-<li><a href="33/">يوم ٣٣ &middot; ١١ يناير</a></li>
-<li><a href="34/">يوم ٣٤ &middot; ١٢ يناير</a></li>
-<li><a href="35/">يوم ٣٥ &middot; ١٣ يناير</a></li>
-<li><a href="36/">يوم ٣٦ &middot; ١٤ يناير</a></li>
-</ul>
-<h2>الأمر بالمعروف بأدبه</h2>
-<ul class="list">
-<li><a href="37/">يوم ٣٧ &middot; ١٥ يناير</a></li>
-<li><a href="38/">يوم ٣٨ &middot; ١٦ يناير</a></li>
-<li><a href="39/">يوم ٣٩ &middot; ١٧ يناير</a></li>
-<li><a href="40/">يوم ٤٠ &middot; ١٨ يناير</a></li>
-<li><a href="41/">يوم ٤١ &middot; ١٩ يناير</a></li>
-<li><a href="42/">يوم ٤٢ &middot; ٢٠ يناير</a></li>
-</ul>
-<h2>المال: الحلال والصدقة</h2>
-<ul class="list">
-<li><a href="43/">يوم ٤٣ &middot; ٢١ يناير</a></li>
-<li><a href="44/">يوم ٤٤ &middot; ٢٢ يناير</a></li>
-<li><a href="45/">يوم ٤٥ &middot; ٢٣ يناير</a></li>
-<li><a href="46/">يوم ٤٦ &middot; ٢٤ يناير</a></li>
-<li><a href="47/">يوم ٤٧ &middot; ٢٥ يناير</a></li>
-<li><a href="48/">يوم ٤٨ &middot; ٢٦ يناير</a></li>
-</ul>
-<h2>الوقت والعمل والإتقان</h2>
-<ul class="list">
-<li><a href="49/">يوم ٤٩ &middot; ٢٧ يناير</a></li>
-<li><a href="50/">يوم ٥٠ &middot; ٢٨ يناير</a></li>
-<li><a href="51/">يوم ٥١ &middot; ٢٩ يناير</a></li>
-<li><a href="52/">يوم ٥٢ &middot; ٣٠ يناير</a></li>
-<li><a href="53/">يوم ٥٣ &middot; ٣١ يناير</a></li>
-<li><a href="54/">يوم ٥٤ &middot; ١ فبراير</a></li>
-</ul>
-<h2>الرحمة والعدل مع الضعيف والجار</h2>
-<ul class="list">
-<li><a href="55/">يوم ٥٥ &middot; ٢ فبراير</a></li>
-<li><a href="56/">يوم ٥٦ &middot; ٣ فبراير</a></li>
-<li><a href="57/">يوم ٥٧ &middot; ٤ فبراير</a></li>
-<li><a href="58/">يوم ٥٨ &middot; ٥ فبراير</a></li>
-<li><a href="59/">يوم ٥٩ &middot; ٦ فبراير</a></li>
-<li><a href="60/">يوم ٦٠ &middot; ٧ فبراير</a></li>
-</ul>
-  <p class="made">جميع الحقوق محفوظة <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener">رمضان كريم</a><br><a href="../">العدّاد التنازلي</a> &middot; <a href="../adhkar/">الأذكار</a> &middot; <a href="../qada/">قضاء الصيام</a> &middot; <a href="../privacy/">الخصوصية</a></p>
-  <p class="note">المادة كلها من فتاوى دار الإفتاء المصرية بلينك كل فتوى. والتواريخ الهجرية تقديرية لحد ما دار الإفتاء تعلن شعبان ورمضان.</p>
+<header class="head"><img class="logo" src="../2-logo-full-320.webp" alt="" width="84" height="84"><h1>٦٠ يوم قبل رمضان</h1><p class="lead">١٠ محاور من العلم والعبادة لحقوق الناس، في ٦٠ قراءة قصيرة. كل يوم فيه آية أو حديث موثّق وخطوة عملية.</p><p class="note">١ رجب ١٤٤٨ بدأ الخميس ١٠ ديسمبر ٢٠٢٦ <a href="https://www.dar-alifta.org/ar/articles/details/12627/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D8%B1%D9%88%D9%8A%D8%A9-%D9%87%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1-%D8%B1%D8%AC%D8%A8-%D9%84%D8%B9%D8%A7%D9%85-1448%D9%87%D9%80">وفق إعلان دار الإفتاء المصرية</a>. تتحدث التواريخ بعد إعلان شعبان ورمضان.</p><p class="note">القراءات مرقّمة، وعدد أيام رجب وشعبان يتحدد بالرؤية؛ لو السلسلة أطول من الفترة، تكمل القراءات بعنوان «قراءة ختامية».</p></header><section class="panel"><h2>العلم وتصحيح الفهم</h2><ul class="list"><li><a class="pill" href="01/">١ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="02/">٢ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="03/">٣ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="04/">٤ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="05/">٥ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="06/">٦ رجب ١٤٤٨ هـ</a></li></ul></section><section class="panel"><h2>العقيدة</h2><ul class="list"><li><a class="pill" href="07/">٧ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="08/">٨ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="09/">٩ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="10/">١٠ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="11/">١١ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="12/">١٢ رجب ١٤٤٨ هـ</a></li></ul></section><section class="panel"><h2>العبادة وإقامتها</h2><ul class="list"><li><a class="pill" href="13/">١٣ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="14/">١٤ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="15/">١٥ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="16/">١٦ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="17/">١٧ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="18/">١٨ رجب ١٤٤٨ هـ</a></li></ul></section><section class="panel"><h2>الأخلاق الفردية: صدق وأمانة وحياء</h2><ul class="list"><li><a class="pill" href="19/">١٩ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="20/">٢٠ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="21/">٢١ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="22/">٢٢ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="23/">٢٣ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="24/">٢٤ رجب ١٤٤٨ هـ</a></li></ul></section><section class="panel"><h2>الأسرة وبر الوالدين وصلة الرحم</h2><ul class="list"><li><a class="pill" href="25/">٢٥ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="26/">٢٦ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="27/">٢٧ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="28/">٢٨ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="29/">٢٩ رجب ١٤٤٨ هـ</a></li><li><a class="pill" href="30/">٣٠ رجب ١٤٤٨ هـ *</a></li></ul></section><section class="panel"><h2>إصلاح ذات البين والصلح بين الناس</h2><ul class="list"><li><a class="pill" href="31/">١ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="32/">٢ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="33/">٣ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="34/">٤ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="35/">٥ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="36/">٦ شعبان ١٤٤٨ هـ *</a></li></ul></section><section class="panel"><h2>الأمر بالمعروف بأدبه</h2><ul class="list"><li><a class="pill" href="37/">٧ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="38/">٨ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="39/">٩ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="40/">١٠ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="41/">١١ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="42/">١٢ شعبان ١٤٤٨ هـ *</a></li></ul></section><section class="panel"><h2>المال: الحلال والصدقة</h2><ul class="list"><li><a class="pill" href="43/">١٣ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="44/">١٤ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="45/">١٥ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="46/">١٦ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="47/">١٧ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="48/">١٨ شعبان ١٤٤٨ هـ *</a></li></ul></section><section class="panel"><h2>الوقت والعمل والإتقان</h2><ul class="list"><li><a class="pill" href="49/">١٩ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="50/">٢٠ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="51/">٢١ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="52/">٢٢ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="53/">٢٣ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="54/">٢٤ شعبان ١٤٤٨ هـ *</a></li></ul></section><section class="panel"><h2>الرحمة والعدل مع الضعيف والجار</h2><ul class="list"><li><a class="pill" href="55/">٢٥ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="56/">٢٦ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="57/">٢٧ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="58/">٢٨ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="59/">٢٩ شعبان ١٤٤٨ هـ *</a></li><li><a class="pill" href="60/">٣٠ شعبان ١٤٤٨ هـ *</a></li></ul></section><p class="note">* التاريخ الهجري تقديري.</p>
+<footer><p>جميع الحقوق محفوظة رمضان كريم</p><p><a href="../">عداد رمضان</a> · <a href="../privacy/">الخصوصية</a></p></footer>
 </main>
+
 </body>
 </html>
