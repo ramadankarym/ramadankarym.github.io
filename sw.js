@@ -1,5 +1,5 @@
 // Ramadan page service worker: always-fresh assets with offline fallback.
-const CACHE = 'ramadan-site-v38';
+const CACHE = 'ramadan-site-v39';
 const CORE = [
   './', './fonts.css?v=1', './styles.css?v=10', './preview-hero.css?v=11', './desktop-fit.css?v=1',
   './desktop-pages.css?v=1', './rk-layout.css?v=1', './date-highlight.css?v=1', './social-buttons.css',
