@@ -49,7 +49,8 @@ function IMSakOFF(){return IMSAK_OFFSET_MIN;}
 function rowHtml(r,noFast){
   let im=r.fajr[0]*60+r.fajr[1]-IMSakOFF(); if(im<0)im+=1440;
   const imsakT=t12(Math.floor(im/60)%24,im%60);
-  let fast= (r.maghrib[0]*60+r.maghrib[1]) - im; if(fast<0) fast+=1440;
+  let fj=r.fajr[0]*60+r.fajr[1];
+  let fast= (r.maghrib[0]*60+r.maghrib[1]) - fj; if(fast<0) fast+=1440;
   const fastT=ar(Math.floor(fast/60))+':'+arPad(fast%60);
   const fastCell= noFast ? '' : `<td class="f" data-l="مدة الصيام">${fastT}</td>`;
   const fajrT=t12(r.fajr[0],r.fajr[1]), maghT=t12(r.maghrib[0],r.maghrib[1]);

@@ -349,7 +349,7 @@ function render(){
  document.title='إمساكية رمضان ١٤٤٨ - '+R.cityName;
 }
 
-/* ---------- fasting length: from imsak (fajr - 20) to maghrib, same as the governorate pages ---------- */
+/* ---------- fasting length: fajr to maghrib (the white thread of dawn to iftar) ---------- */
 function minsOfDay(d){
  if(!d) return null;
  var p=new Intl.DateTimeFormat('en-GB',{timeZone:R.tz,hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d),h=0,m=0;
@@ -360,7 +360,6 @@ function fastLen(i){
  var t=TIMES[i]; if(!t) return '—';
  var a=minsOfDay(t.fajr),b=minsOfDay(t.maghrib);
  if(a==null||b==null) return '—';
- a-=20;
  var d=b-a; if(d<0) d+=1440;
  return nf.format(Math.floor(d/60))+':'+(d%60<10?nf.format(0)+nf.format(d%60):nf.format(d%60));
 }

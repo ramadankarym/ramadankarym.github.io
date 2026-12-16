@@ -47,7 +47,7 @@ td.d{text-align:left;right:auto;left:0}
     <div class="tc-tiles">
       <div class="tile"><span>Imsak</span><b id="tcImsak">٤:٥٣ ص</b></div>
       <div class="tile gold"><span>Iftar</span><b id="tcIftar">٥:٣٦ م</b></div>
-      <div class="tile"><span>Fasting length</span><b id="tcFast">12:45</b></div>
+      <div class="tile"><span>Fasting length</span><b id="tcFast">12:25</b></div>
     </div>
   </section>
 
@@ -76,7 +76,7 @@ td.d{text-align:left;right:auto;left:0}
   <section class="credit">
     <h2>Where the times come from</h2>
     <p>Times are computed with the method of the Egyptian General Survey Authority: fajr at 19.5° below the horizon, isha at 17.5°, asr on the majority view (shadow equal to the object), sunrise and sunset at 0.833° with refraction correction.</p>
-    <p>Imsak is 20 minutes before fajr, as in the Authority's own imsakiyya. Iftar is maghrib, and the fasting length in the table runs from imsak to iftar.</p>
+    <p>Imsak is 20 minutes before fajr, as in the Authority's own imsakiyya. Iftar is maghrib, and the fasting length in the table runs from fajr to iftar.</p>
     {{ACCURACY}}
     <div class="links">
       <a href="https://www.esa.gov.eg/Emskaya.aspx" target="_blank" rel="noopener">The Authority's official imsakiyya</a>
@@ -124,7 +124,7 @@ td.d{text-align:left;right:auto;left:0}
     $('tcDay').textContent=c[0].childNodes[0].textContent.trim()+' · '+c[0].querySelector('small').textContent.trim();
     $('tcImsak').textContent=c[1].textContent.trim();
     $('tcIftar').textContent=c[6].textContent.trim();
-    $('tcFast').textContent=fastLen(c[1].textContent.trim(),c[6].textContent.trim());
+    $('tcFast').textContent=fastLen(c[2].textContent.trim(),c[6].textContent.trim());
   }
   var hit=null;
   trs.forEach(function(tr){ tr.classList.remove('today'); if(tr.dataset.iso===todayISO) hit=tr; });
@@ -136,7 +136,7 @@ td.d{text-align:left;right:auto;left:0}
     $('sheet-title').textContent=c[0].childNodes[0].textContent.trim();
     $('sheet-date').textContent=c[0].querySelector('small').textContent.trim();
     var h=''; LAB.forEach(function(l){h+='<div'+(l[2]?' class="hi"':'')+'><span>'+l[0]+'</span><b>'+c[l[1]].textContent.trim()+'</b></div>';});
-    h+='<div class="hi fast"><span>Fasting length</span><b>'+fastLen(c[1].textContent.trim(),c[6].textContent.trim())+'</b></div>';
+    h+='<div class="hi fast"><span>Fasting length</span><b>'+fastLen(c[2].textContent.trim(),c[6].textContent.trim())+'</b></div>';
     $('sheet-times').innerHTML=h; lastRow=tr; sheet.hidden=false;
     p3d.style.setProperty('--rx','0deg');p3d.style.setProperty('--ry','0deg');p3d.style.setProperty('--sc','1');
     sheet.classList.add('open');
@@ -154,7 +154,7 @@ td.d{text-align:left;right:auto;left:0}
     var dayTitle=c[0].childNodes[0].textContent.trim();
     var dayDate=c[0].querySelector('small').textContent.trim();
     var imsak=c[1].textContent.trim(), iftar=c[6].textContent.trim();
-    var fast=fastLen(c[1].textContent.trim(),c[6].textContent.trim());
+    var fast=fastLen(c[2].textContent.trim(),c[6].textContent.trim());
     var cv=document.createElement('canvas'); cv.width=1080; cv.height=1350;
     var x=cv.getContext('2d');
     var g=x.createLinearGradient(0,0,1080,1350); g.addColorStop(0,'#0a241d'); g.addColorStop(1,'#05130f');
