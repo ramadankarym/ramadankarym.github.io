@@ -511,10 +511,6 @@ async function main() {
  return;
  }
 
- if (!DRY) {
- await checkToday(all, pageId, tz, now);
- }
-
  if (CANCEL) {
  try {
  const res = await fetch(`https://graph.facebook.com/${VERSION}/${encodeURIComponent(CANCEL)}?access_token=${encodeURIComponent(TOKEN)}`, { method: 'DELETE' });
@@ -635,7 +631,8 @@ async function main() {
  }
 
  if (!todo.length) {
- console.log('Nothing pending. Exiting.');
+ console.log('Nothing pending. Running the readiness check.');
+ await checkToday(all, pageId, tz, now);
  return;
  }
 
@@ -738,6 +735,13 @@ async function main() {
  fail(`${label}: ${e.message}${e.code ? ` (code ${e.code}${e.subcode ? '/' + e.subcode : ''})` : ''}`);
  }
  }
+
+ // Readiness check, after the queue and never before it: run before the loop it
+ // could only report the very entries it was about to schedule as missing, so
+ // every queue commit went red while doing its job. Here it verifies what this
+ // run just scheduled, and on the daily cron (nothing pending) it is the whole
+ // point of the run.
+ await checkToday(all, pageId, tz, now);
 }
 
 main().catch((e) => fail(e.stack || e.message));
