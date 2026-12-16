@@ -361,16 +361,12 @@ details p{margin:10px 0 0;font-size:14.5px}
   function render() {
     var plan = state.plan;
     result.hidden = false;
-    var nowMode = plan.mode === 'now';
     var todayTxt = fmtFull.format(new Date(plan.startMs));
     if (nowMode) { document.getElementById('kt-big').innerHTML = '٣٠ يوم من <strong>النهاردة</strong>'; whenEl.textContent = 'تبدأ ' + todayTxt + '. يوم مراجعة كل أسبوع، والخطة ٣٠ يوم.'; } else { document.getElementById('kt-big').innerHTML = '٣٠ يوم في رمضان <strong>١٤٤٨</strong>'; whenEl.textContent = 'تبدأ ١ رمضان — المتوقع ' + startTxt + '. يوم مراجعة كل أسبوع، والخطة ٣٠ يوم.'; }
 
     sThemes.textContent = arNum(plan.themeIds.length);
     sSteps.textContent = arNum(plan.actionDays);
-    var today = fmtFull.format(new Date(Date.now()));
-    var nowMode = plan.mode === 'now';
     document.getElementById('kt-big').innerHTML = nowMode ? '٣٠ يوم من <strong>النهاردة</strong>' : '٣٠ يوم في رمضان <strong>١٤٤٨</strong>';
-    whenEl.textContent = nowMode ? ('تبدأ بكرة ' + today + '. الخطة ماشية يوم بيوم، وفيه يوم مراجعة كل أسبوع.') : ('تبدأ ١ رمضان — المتوقع ' + startTxt + '. الخطة ماشية يوم بيوم، وفيه يوم مراجعة كل أسبوع.');
 
     daysEl.innerHTML = '';
     var weeks = [
