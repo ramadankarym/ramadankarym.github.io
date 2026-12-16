@@ -494,10 +494,76 @@ async function checkToday(all, pageId, tz, now) {
  bad += 1;
  }
  }
+ bad += await checkYesterday(all, pageId, tz, now);
  if (bad) {
- fail(`${bad} item(s) due today are not in a publishable state`);
+ fail(`${bad} item(s) are not in a publishable or published state`);
  } else {
- console.log('CHECK: every item due today is in a publishable state.');
+ console.log('CHECK: every item due today is publishable and everything due yesterday is published.');
+ }
+ return bad;
+}
+
+// Yesterday's entries must be published, not merely scheduled. This is the
+// morning answer to "did last night actually go out?" without opening the Page
+// by hand: a reel or a card still scheduled, or one that never got a post_id,
+// counts as a failure. Stories are write-only, so they are reported and skipped.
+async function checkYesterday(all, pageId, tz, now) {
+ const yesterday = cairoDate(now - 86400, tz);
+ let bad = 0;
+ for (const post of all) {
+ if (!post || !post.when) continue;
+ let epoch;
+ try { epoch = localToEpochSeconds(post.when, tz); } catch { continue; }
+ if (cairoDate(epoch, tz) !== yesterday) continue;
+ const label = post.id || '(no id)';
+ const kind = isStory(post) ? 'story' : isReel(post) ? 'reel' : 'post';
+ const status = String(post.status || 'pending').toLowerCase();
+ if (status === 'canceled' || status === 'example' || status === 'draft') {
+ console.log(`YESTERDAY ${label} (${kind}, ${post.when}): ${status}, nothing to verify`);
+ continue;
+ }
+ if (kind === 'story') {
+ console.log(`YESTERDAY ${label} (story, ${post.when}): stories are write-only, not verifiable through the Graph API`);
+ continue;
+ }
+ if (!post.post_id) {
+ console.log(`YESTERDAY ${label} (${kind}, ${post.when}): never scheduled (no post_id) — it did not go out`);
+ bad += 1;
+ continue;
+ }
+ try {
+ if (kind === 'post') {
+ const state = await pagePostState(pageId, post.text, true);
+ if (state.error) {
+ console.log(`YESTERDAY ${label} (${kind}, ${post.when}): page read failed: ${state.error}`);
+ bad += 1;
+ } else if (state.post) {
+ console.log(`YESTERDAY ${label} (${kind}, ${post.when}): published ${state.post.permalink_url || state.post.id || ''}`);
+ } else {
+ console.log(`YESTERDAY ${label} (${kind}, ${post.when}): NOT in the Page's published posts — it did not go out`);
+ bad += 1;
+ }
+ continue;
+ }
+ const res = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=status,permalink_url&access_token=${encodeURIComponent(TOKEN)}`);
+ const b = await res.json().catch(() => ({}));
+ if (b.error) {
+ console.log(`YESTERDAY ${label} (${kind}, ${post.when}): Meta read failed: ${b.error.message}`);
+ bad += 1;
+ continue;
+ }
+ const st = b.status || {};
+ const pub = st.publishing_phase || {};
+ if (pub.publish_status === 'published') {
+ console.log(`YESTERDAY ${label} (${kind}, ${post.when}): published${b.permalink_url ? ` ${b.permalink_url}` : ''}`);
+ } else {
+ console.log(`YESTERDAY ${label} (${kind}, ${post.when}): publish_status=${pub.publish_status} video_status=${st.video_status} — it did not go out`);
+ bad += 1;
+ }
+ } catch (e) {
+ console.log(`YESTERDAY ${label}: ${e.message}`);
+ bad += 1;
+ }
  }
  return bad;
 }
