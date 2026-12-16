@@ -187,14 +187,14 @@
     x.fillStyle='#b9cabd'; x.font='400 29px Tajawal, sans-serif'; x.fillText(dayTitle+' · '+dayDate+' ٢٠٢٧',540,502);
     // تلات خانات بنفس الستايل: الإمساك، الإفطار، ومدة الصيام جنبهم
     function tile(cx,label,val,gold){
-      var w=300, top=596, h=250;
+      var w=280, top=596, h=250;
       x.strokeStyle=gold?'rgba(228,199,131,0.85)':'rgba(228,199,131,0.35)'; x.lineWidth=3;
       rr(x,cx-w/2,top,w,h,30); x.stroke();
       if(gold){ var gg=x.createLinearGradient(0,top,0,top+h); gg.addColorStop(0,'rgba(228,199,131,0.22)'); gg.addColorStop(1,'rgba(228,199,131,0.05)'); x.fillStyle=gg; x.fill(); }
       x.fillStyle='#9fb3a6'; x.font='400 27px Tajawal, sans-serif'; x.fillText(label,cx,top+50);
       x.fillStyle=gold?'#ffe6a8':'#f3ead0'; x.font='700 58px Tajawal, sans-serif'; x.fillText(val,cx,top+152);
     }
-    tile(812,'الإمساك',imsak,false); tile(540,'الإفطار',iftar,true); tile(268,'مدة الصيام',fast,false);
+    tile(862,'الإمساك',imsak,false); tile(540,'الإفطار',iftar,true); tile(218,'مدة الصيام',fast,false);
     x.fillStyle='#8fa496'; x.font='400 23px Tajawal, sans-serif';
     x.fillText('الإمساك = الفجر ناقص ٢٠ دقيقة · الإفطار = المغرب · مدة الصيام من الفجر للإفطار',540,930);
     x.fillStyle='#8fa496'; x.font='400 24px Tajawal, sans-serif';

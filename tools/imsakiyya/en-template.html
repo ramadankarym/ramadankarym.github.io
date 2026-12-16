@@ -171,7 +171,7 @@ td.d{text-align:left;right:auto;left:0}
     x.fillStyle='#b9cabd'; x.font='400 29px Tajawal, sans-serif'; x.fillText(dayTitle+' · '+dayDate+' {{YEAR}}',540,502);
     // تلات خانات بنفس الستايل: الإمساك، الإفطار، ومدة الصيام جنبهم
     function tile(cx,label,val,gold){
-      var w=300, top=596, h=250;
+      var w=280, top=596, h=250;
       x.strokeStyle=gold?'rgba(228,199,131,0.85)':'rgba(228,199,131,0.35)'; x.lineWidth=3;
       rr(x,cx-w/2,top,w,h,30); x.stroke();
       if(gold){ var gg=x.createLinearGradient(0,top,0,top+h); gg.addColorStop(0,'rgba(228,199,131,0.22)'); gg.addColorStop(1,'rgba(228,199,131,0.05)'); x.fillStyle=gg; x.fill(); }
@@ -179,7 +179,7 @@ td.d{text-align:left;right:auto;left:0}
       x.fillStyle=gold?'#ffe6a8':'#f3ead0'; x.font='700 58px Tajawal, sans-serif'; x.fillText(val,cx,top+152);
     }
     // LTR order for the English card: Imsak, then Iftar, then fasting length
-    tile(268,'Imsak',imsak,false); tile(540,'Iftar',iftar,true); tile(812,'Fasting length',fast,false);
+    tile(218,'Imsak',imsak,false); tile(540,'Iftar',iftar,true); tile(862,'Fasting length',fast,false);
     x.fillStyle='#8fa496'; x.font='400 23px Tajawal, sans-serif';
     x.fillText('Imsak = fajr − 20 minutes · Iftar = maghrib · Fasting length from fajr to iftar',540,930);
     x.fillStyle='#8fa496'; x.font='400 24px Tajawal, sans-serif';
