@@ -349,6 +349,10 @@ details p{margin:10px 0 0;font-size:14.5px}
   function render() {
     var plan = state.plan;
     result.hidden = false;
+    var nowMode = plan.mode === 'now';
+    var todayTxt = fmtFull.format(new Date(Date.now()));
+    if (nowMode) { document.getElementById('kt-big').innerHTML = '30 days from <strong>today</strong>'; whenEl.textContent = 'It starts tomorrow, ' + todayTxt + '. A review day every week, 30 days in all.'; } else { document.getElementById('kt-big').innerHTML = '30 days of Ramadan <strong>1448</strong>'; whenEl.textContent = 'It starts on 1 Ramadan — expected ' + startTxt + '. A review day every week, 30 days in all.'; }
+
     sThemes.textContent = num.format(plan.themeIds.length);
     sSteps.textContent = num.format(plan.actionDays);
     var today = fmtFull.format(new Date(Date.now()));
@@ -562,7 +566,7 @@ details p{margin:10px 0 0;font-size:14.5px}
     state.mode = o.mode === 'ramadan' ? 'ramadan' : 'now';
     goalEl.value = o.goal;
     renderChips();
-    state.plan = P.build({ themeIds: state.themes });
+    state.plan = P.build({ themeIds: state.themes, mode: state.mode });
     render();
     return true;
   }

@@ -361,6 +361,10 @@ details p{margin:10px 0 0;font-size:14.5px}
   function render() {
     var plan = state.plan;
     result.hidden = false;
+    var nowMode = plan.mode === 'now';
+    var todayTxt = fmtFull.format(new Date(Date.now()));
+    if (nowMode) { document.getElementById('kt-big').innerHTML = '٣٠ يوم من <strong>النهاردة</strong>'; whenEl.textContent = 'تبدأ بكرة ' + todayTxt + '. يوم مراجعة كل أسبوع، والخطة ٣٠ يوم.'; } else { document.getElementById('kt-big').innerHTML = '٣٠ يوم في رمضان <strong>١٤٤٨</strong>'; whenEl.textContent = 'تبدأ ١ رمضان — المتوقع ' + startTxt + '. يوم مراجعة كل أسبوع، والخطة ٣٠ يوم.'; }
+
     sThemes.textContent = arNum(plan.themeIds.length);
     sSteps.textContent = arNum(plan.actionDays);
     var today = fmtFull.format(new Date(Date.now()));
@@ -480,7 +484,7 @@ details p{margin:10px 0 0;font-size:14.5px}
       return;
     }
     state.goal = goal;
-    state.plan = P.build({ themeIds: state.themes });
+    state.plan = P.build({ themeIds: state.themes, mode: state.mode });
     state.done = state.done || {};
     render();
     save();
@@ -577,7 +581,7 @@ details p{margin:10px 0 0;font-size:14.5px}
     state.mode = o.mode === 'ramadan' ? 'ramadan' : 'now';
     goalEl.value = o.goal;
     renderChips();
-    state.plan = P.build({ themeIds: state.themes });
+    state.plan = P.build({ themeIds: state.themes, mode: state.mode });
     render();
     return true;
   }
