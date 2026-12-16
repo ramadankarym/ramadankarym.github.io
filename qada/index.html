@@ -205,6 +205,8 @@ details p{margin:10px 0 0;font-size:14.5px}
   'use strict';
   var P = window.QadaPlan;
   var num = new Intl.NumberFormat('ar-EG');
+  // السنوات من غير فاصل آلاف: ١٤٤٨، مش ١٬٤٤٨
+  var numY = new Intl.NumberFormat('ar-EG', { useGrouping: false });
   var one = new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 1 });
   var fmtFull = new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   var fmtMonth = new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', month: 'long', year: 'numeric' });
@@ -284,7 +286,7 @@ details p{margin:10px 0 0;font-size:14.5px}
     }
 
     var p = P.plan({ days: days, weekdays: wds, white: white, startMs: start });
-    var ramadan = 'رمضان ' + N(p.ramadanYear) + ' (المتوقع ' + F(p.ramadanStart) + ')';
+    var ramadan = 'رمضان ' + numY.format(p.ramadanYear) + ' (المتوقع ' + F(p.ramadanStart) + ')';
 
     if (p.enough) {
       var spare = Math.round((p.ramadanStart - p.completion) / P.DAY) - 1;
