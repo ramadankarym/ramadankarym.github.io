@@ -71,13 +71,33 @@ function accuracyNote(g){
   return '';
 }
 
+// JSON-LD for each governorate page: the page itself plus its breadcrumb. Nothing that is not on the page.
+function jsonLd(o){
+  return {'@context':'https://schema.org','@graph':[
+    {'@type':'WebPage','@id':o.url+'#page','url':o.url,'name':o.title,'description':o.desc,'inLanguage':o.lang,
+     'isPartOf':{'@id':'https://ramadankarym.github.io/#website'},
+     'about':{'@type':'Thing','name':o.pageName},
+     'primaryImageOfPage':{'@id':'https://ramadankarym.github.io/#social-card'},
+     'dateModified':'2026-12-17'},
+    {'@type':'BreadcrumbList','itemListElement':o.crumbs.map((c,i)=>({'@type':'ListItem','position':i+1,'name':c[0],'item':c[1]}))}
+  ]};
+}
+
 const manifest=[];
 for(const g of govs){
   const days=daysFor(g,RAMADAN_DAYS);
   const rows=days.map(r=>rowHtml(r)).join('\n');
   const page=tpl
-    .replaceAll('{{TITLE}}',`Ramadan 1448 Imsakiyya in ${EN[g.slug]} (2027) | ${CITY[g.slug]} | Ramadan Kareem`)
-    .replaceAll('{{DESC}}',`Ramadan 1448 (2027) imsakiyya for ${EN[g.slug]}: imsak, iftar, fajr and maghrib for every day in ${CITY[g.slug]}, computed with the method of the Egyptian General Survey Authority, with a printable sheet and a share card.`)
+    .replaceAll('{{TITLE}}',`Ramadan 2027 Imsakiyya in ${EN[g.slug]}: Imsak and Iftar Times`)
+    .replaceAll('{{TODAYLINE}}',`Prayer times in ${EN[g.slug]} today`)
+    .replaceAll('{{JSONLD}}',JSON.stringify(jsonLd({
+      url:`https://ramadankarym.github.io/en/imsakiyya/${g.slug}/`,
+      title:`Ramadan 2027 Imsakiyya in ${EN[g.slug]}: Imsak and Iftar Times`,
+      desc:`Ramadan 2027 imsakiyya for ${EN[g.slug]} (Ramadan 1448 AH): imsak and iftar times, fajr and maghrib for every day in ${CITY[g.slug]}.`,
+      lang:'en', pageName:`Ramadan 2027 imsakiyya in ${EN[g.slug]}`,
+      crumbs:[['Ramadan Kareem','https://ramadankarym.github.io/en/'],['Ramadan 1448 imsakiyya','https://ramadankarym.github.io/en/imsakiyya/'],['Imsakiyya '+EN[g.slug],`https://ramadankarym.github.io/en/imsakiyya/${g.slug}/`]]
+    })))
+    .replaceAll('{{DESC}}',`Ramadan 2027 imsakiyya for ${EN[g.slug]} (Ramadan 1448 AH): imsak and iftar times, fajr and maghrib for every day in ${CITY[g.slug]}, Egyptian General Survey Authority method, with a printable sheet and a card you can download.`)
     .replaceAll('{{CANONICAL}}',`https://ramadankarym.github.io/en/imsakiyya/${g.slug}/`)
     .replaceAll('{{ALT_AR}}',`https://ramadankarym.github.io/imsakiyya/${g.slug}/`)
     .replaceAll('{{H1}}',`Ramadan 1448 Imsakiyya in ${EN[g.slug]}`)
