@@ -84,13 +84,32 @@ function accuracyNote(g){
   return '';
 }
 
+// JSON-LD مناسب لكل صفحة محافظة: الصفحة نفسها + مسار التصفح. مفيش أي بيانات مش ظاهرة على الصفحة.
+function jsonLd(o){
+  return {'@context':'https://schema.org','@graph':[
+    {'@type':'WebPage','@id':o.url+'#page','url':o.url,'name':o.title,'description':o.desc,'inLanguage':o.lang,
+     'isPartOf':{'@id':'https://ramadankarym.github.io/#website'},
+     'about':{'@type':'Thing','name':o.pageName},
+     'primaryImageOfPage':{'@id':'https://ramadankarym.github.io/#social-card'},
+     'dateModified':'2026-12-17'},
+    {'@type':'BreadcrumbList','itemListElement':o.crumbs.map((c,i)=>({'@type':'ListItem','position':i+1,'name':c[0],'item':c[1]}))}
+  ]};
+}
 const manifest=[];
 for(const g of govs){
   const days=daysFor(g);
   const rows=days.map(r=>rowHtml(r)).join('\n');
   const page=tpl
-    .replaceAll('{{TITLE}}',`إمساكية رمضان ١٤٤٨ في ${g.gov} | ${g.city} | رمضان كريم`)
-    .replaceAll('{{DESC}}',`إمساكية رمضان ١٤٤٨ هـ (٢٠٢٧) لمحافظة ${g.gov}: مواعيد الإمساك والإفطار والفجر والمغرب لكل يوم في ${g.city}، بطريقة الهيئة المصرية العامة للمساحة، مع نسخة للطباعة وكارت تبعته.`)
+    .replaceAll('{{TITLE}}',`امساكية رمضان ٢٠٢٧ في ${g.gov}: مواعيد الإمساك والإفطار`)
+    .replaceAll('{{DESC}}',`امساكية رمضان ٢٠٢٧ في ${g.gov} (رمضان ١٤٤٨ هـ): مواعيد الإمساك والإفطار والفجر والمغرب لكل يوم في ${g.city}، بطريقة الهيئة المصرية العامة للمساحة، مع جدول للطباعة وكارت تحمله معاك.`)
+    .replaceAll('{{TODAYLINE}}',`مواقيت الصلاة في ${g.gov} اليوم`)
+    .replaceAll('{{JSONLD}}',JSON.stringify(jsonLd({
+      url:`https://ramadankarym.github.io/imsakiyya/${g.slug}/`,
+      title:`امساكية رمضان ٢٠٢٧ في ${g.gov}: مواعيد الإمساك والإفطار`,
+      desc:`امساكية رمضان ٢٠٢٧ في ${g.gov} (رمضان ١٤٤٨ هـ): مواعيد الإمساك والإفطار والفجر والمغرب لكل يوم في ${g.city}.`,
+      lang:'ar', pageName:`امساكية رمضان ٢٠٢٧ في ${g.gov}`,
+      crumbs:[['رمضان كريم','https://ramadankarym.github.io/'],['إمساكية رمضان ١٤٤٨','https://ramadankarym.github.io/imsakiyya/'],['إمساكية '+g.gov,`https://ramadankarym.github.io/imsakiyya/${g.slug}/`]]
+    })))
     .replaceAll('{{CANONICAL}}',`https://ramadankarym.github.io/imsakiyya/${g.slug}/`)
     .replaceAll('{{H1}}',`إمساكية رمضان ١٤٤٨ في ${g.gov}`)
     .replaceAll('{{WHERE}}',(g.city===g.gov?`محافظة ${g.gov}`:`${g.city} · محافظة ${g.gov}`)+' · '+ar(RAMADAN_DAYS)+' يوم')

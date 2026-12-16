@@ -14,6 +14,7 @@ a{color:var(--gold)}
 .center{text-align:center}
 .small{color:#8fa496;font-size:13px;line-height:1.9;text-align:center;margin:8px 0}
 .where{margin:6px 0 0;color:#f0d796;font-weight:700;text-align:center;font-size:15px}
+.todaytimes{margin:5px 0 0;color:#f0d796;font-weight:600;text-align:center;font-size:13.5px;opacity:.92}
 
 /* controls */
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
