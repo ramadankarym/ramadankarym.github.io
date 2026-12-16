@@ -1,0 +1,272 @@
+[
+ {
+  "slug": "cairo",
+  "gov": "القاهرة",
+  "city": "القاهرة",
+  "firstDay": {
+   "imsak": "٤:٥٣ ص",
+   "fajr": "٥:١٣ ص",
+   "iftar": "٥:٣٨ م"
+  }
+ },
+ {
+  "slug": "alexandria",
+  "gov": "الأسكندرية",
+  "city": "الأسكندرية",
+  "firstDay": {
+   "imsak": "٤:٥٩ ص",
+   "fajr": "٥:١٩ ص",
+   "iftar": "٥:٤١ م"
+  }
+ },
+ {
+  "slug": "portsaid",
+  "gov": "بورسعيد",
+  "city": "بورسعيد",
+  "firstDay": {
+   "imsak": "٤:٤٩ ص",
+   "fajr": "٥:٠٩ ص",
+   "iftar": "٥:٣٢ م"
+  }
+ },
+ {
+  "slug": "suez",
+  "gov": "السويس",
+  "city": "السويس",
+  "firstDay": {
+   "imsak": "٤:٤٨ ص",
+   "fajr": "٥:٠٨ ص",
+   "iftar": "٥:٣٣ م"
+  }
+ },
+ {
+  "slug": "damietta",
+  "gov": "دمياط",
+  "city": "دمياط",
+  "firstDay": {
+   "imsak": "٤:٥١ ص",
+   "fajr": "٥:١١ ص",
+   "iftar": "٥:٣٣ م"
+  }
+ },
+ {
+  "slug": "dakahlia",
+  "gov": "الدقهلية",
+  "city": "المنصورة",
+  "firstDay": {
+   "imsak": "٤:٥٣ ص",
+   "fajr": "٥:١٣ ص",
+   "iftar": "٥:٣٦ م"
+  }
+ },
+ {
+  "slug": "sharqia",
+  "gov": "الشرقية",
+  "city": "الزقازيق",
+  "firstDay": {
+   "imsak": "٤:٥٢ ص",
+   "fajr": "٥:١٢ ص",
+   "iftar": "٥:٣٦ م"
+  }
+ },
+ {
+  "slug": "qalyubia",
+  "gov": "القليوبية",
+  "city": "بنها",
+  "firstDay": {
+   "imsak": "٤:٥٣ ص",
+   "fajr": "٥:١٣ ص",
+   "iftar": "٥:٣٧ م"
+  }
+ },
+ {
+  "slug": "kafrelsheikh",
+  "gov": "كفر الشيخ",
+  "city": "كفر الشيخ",
+  "firstDay": {
+   "imsak": "٤:٥٥ ص",
+   "fajr": "٥:١٥ ص",
+   "iftar": "٥:٣٧ م"
+  }
+ },
+ {
+  "slug": "gharbia",
+  "gov": "الغربية",
+  "city": "طنطا",
+  "firstDay": {
+   "imsak": "٤:٥٤ ص",
+   "fajr": "٥:١٤ ص",
+   "iftar": "٥:٣٨ م"
+  }
+ },
+ {
+  "slug": "menoufia",
+  "gov": "المنوفية",
+  "city": "شبين الكوم",
+  "firstDay": {
+   "imsak": "٤:٥٤ ص",
+   "fajr": "٥:١٤ ص",
+   "iftar": "٥:٣٨ م"
+  }
+ },
+ {
+  "slug": "beheira",
+  "gov": "البحيرة",
+  "city": "دمنهور",
+  "firstDay": {
+   "imsak": "٤:٥٦ ص",
+   "fajr": "٥:١٦ ص",
+   "iftar": "٥:٣٩ م"
+  }
+ },
+ {
+  "slug": "ismailia",
+  "gov": "الإسماعيلية",
+  "city": "الإسماعيلية",
+  "firstDay": {
+   "imsak": "٤:٤٩ ص",
+   "fajr": "٥:٠٩ ص",
+   "iftar": "٥:٣٣ م"
+  }
+ },
+ {
+  "slug": "giza",
+  "gov": "الجيزة",
+  "city": "الجيزة",
+  "firstDay": {
+   "imsak": "٤:٥٣ ص",
+   "fajr": "٥:١٣ ص",
+   "iftar": "٥:٣٨ م"
+  }
+ },
+ {
+  "slug": "benisuef",
+  "gov": "بني سويف",
+  "city": "بني سويف",
+  "firstDay": {
+   "imsak": "٤:٥٣ ص",
+   "fajr": "٥:١٣ ص",
+   "iftar": "٥:٤٠ م"
+  }
+ },
+ {
+  "slug": "fayoum",
+  "gov": "الفيوم",
+  "city": "الفيوم",
+  "firstDay": {
+   "imsak": "٤:٥٤ ص",
+   "fajr": "٥:١٤ ص",
+   "iftar": "٥:٤٠ م"
+  }
+ },
+ {
+  "slug": "minya",
+  "gov": "المنيا",
+  "city": "المنيا",
+  "firstDay": {
+   "imsak": "٤:٥٤ ص",
+   "fajr": "٥:١٤ ص",
+   "iftar": "٥:٤٢ م"
+  }
+ },
+ {
+  "slug": "asyut",
+  "gov": "أسيوط",
+  "city": "أسيوط",
+  "firstDay": {
+   "imsak": "٤:٥١ ص",
+   "fajr": "٥:١١ ص",
+   "iftar": "٥:٤٢ م"
+  }
+ },
+ {
+  "slug": "sohag",
+  "gov": "سوهاج",
+  "city": "سوهاج",
+  "firstDay": {
+   "imsak": "٤:٤٩ ص",
+   "fajr": "٥:٠٩ ص",
+   "iftar": "٥:٤١ م"
+  }
+ },
+ {
+  "slug": "qena",
+  "gov": "قنا",
+  "city": "قنا",
+  "firstDay": {
+   "imsak": "٤:٤٥ ص",
+   "fajr": "٥:٠٥ ص",
+   "iftar": "٥:٣٧ م"
+  }
+ },
+ {
+  "slug": "luxor",
+  "gov": "الأقصر",
+  "city": "الأقصر",
+  "firstDay": {
+   "imsak": "٤:٤٥ ص",
+   "fajr": "٥:٠٥ ص",
+   "iftar": "٥:٣٨ م"
+  }
+ },
+ {
+  "slug": "aswan",
+  "gov": "أسوان",
+  "city": "أسوان",
+  "firstDay": {
+   "imsak": "٤:٤٣ ص",
+   "fajr": "٥:٠٣ ص",
+   "iftar": "٥:٣٩ م"
+  }
+ },
+ {
+  "slug": "redsea",
+  "gov": "البحر الأحمر",
+  "city": "الغردقة",
+  "firstDay": {
+   "imsak": "٤:٤١ ص",
+   "fajr": "٥:٠١ ص",
+   "iftar": "٥:٣١ م"
+  }
+ },
+ {
+  "slug": "newvalley",
+  "gov": "الوادي الجديد",
+  "city": "الخارجة",
+  "firstDay": {
+   "imsak": "٤:٥٣ ص",
+   "fajr": "٥:١٣ ص",
+   "iftar": "٥:٤٧ م"
+  }
+ },
+ {
+  "slug": "matrouh",
+  "gov": "مطروح",
+  "city": "مرسى مطروح",
+  "firstDay": {
+   "imsak": "٥:٠٩ ص",
+   "fajr": "٥:٢٩ ص",
+   "iftar": "٥:٥٢ م"
+  }
+ },
+ {
+  "slug": "northsinai",
+  "gov": "شمال سيناء",
+  "city": "العريش",
+  "firstDay": {
+   "imsak": "٤:٤٣ ص",
+   "fajr": "٥:٠٣ ص",
+   "iftar": "٥:٢٦ م"
+  }
+ },
+ {
+  "slug": "southsinai",
+  "gov": "جنوب سيناء",
+  "city": "شرم الشيخ",
+  "firstDay": {
+   "imsak": "٤:٣٩ ص",
+   "fajr": "٤:٥٩ ص",
+   "iftar": "٥:٢٨ م"
+  }
+ }
+]

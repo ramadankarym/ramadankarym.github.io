@@ -1,0 +1,257 @@
+[
+ {
+  "slug": "cairo",
+  "gov": "القاهرة",
+  "en": "Cairo",
+  "city": "القاهرة",
+  "lat": 30.0444196,
+  "lon": 31.2357116,
+  "esaCity": "القاهرة"
+ },
+ {
+  "slug": "alexandria",
+  "gov": "الأسكندرية",
+  "en": "Alexandria",
+  "city": "الأسكندرية",
+  "lat": 31.2000924,
+  "lon": 29.9187387,
+  "esaCity": "الأسكندرية"
+ },
+ {
+  "slug": "portsaid",
+  "gov": "بورسعيد",
+  "en": "Port Said",
+  "city": "بورسعيد",
+  "lat": 31.2652893,
+  "lon": 32.3018661,
+  "esaCity": "بورسعيد"
+ },
+ {
+  "slug": "suez",
+  "gov": "السويس",
+  "en": "Suez",
+  "city": "السويس",
+  "lat": 29.9667903,
+  "lon": 32.5498277,
+  "esaCity": "السويس"
+ },
+ {
+  "slug": "damietta",
+  "gov": "دمياط",
+  "en": "Damietta",
+  "city": "دمياط",
+  "lat": 31.4175388,
+  "lon": 31.8144434,
+  "esaCity": "دمياط"
+ },
+ {
+  "slug": "dakahlia",
+  "gov": "الدقهلية",
+  "en": "Dakahlia",
+  "city": "المنصورة",
+  "lat": 31.0409483,
+  "lon": 31.3784704,
+  "esaCity": "المنصورة"
+ },
+ {
+  "slug": "sharqia",
+  "gov": "الشرقية",
+  "en": "Sharqia",
+  "city": "الزقازيق",
+  "lat": 30.5765383,
+  "lon": 31.5040656,
+  "esaCity": "الزقازيق"
+ },
+ {
+  "slug": "qalyubia",
+  "gov": "القليوبية",
+  "en": "Qalyubia",
+  "city": "بنها",
+  "lat": 30.4659929,
+  "lon": 31.1848307,
+  "esaCity": null
+ },
+ {
+  "slug": "kafrelsheikh",
+  "gov": "كفر الشيخ",
+  "en": "Kafr El-Sheikh",
+  "city": "كفر الشيخ",
+  "lat": 31.1090958,
+  "lon": 30.9426359,
+  "esaCity": "كفر الشيخ"
+ },
+ {
+  "slug": "gharbia",
+  "gov": "الغربية",
+  "en": "Gharbia",
+  "city": "طنطا",
+  "lat": 30.7865086,
+  "lon": 31.0003757,
+  "esaCity": "طنطا"
+ },
+ {
+  "slug": "menoufia",
+  "gov": "المنوفية",
+  "en": "Menoufia",
+  "city": "شبين الكوم",
+  "lat": 30.550334,
+  "lon": 31.0106341,
+  "esaCity": null,
+  "verifyCity": {
+   "city": "منوف",
+   "lat": 30.4642404,
+   "lon": 30.9359715,
+   "esaName": "منوف"
+  }
+ },
+ {
+  "slug": "beheira",
+  "gov": "البحيرة",
+  "en": "Beheira",
+  "city": "دمنهور",
+  "lat": 31.0424566,
+  "lon": 30.4727503,
+  "esaCity": "دمنهور"
+ },
+ {
+  "slug": "ismailia",
+  "gov": "الإسماعيلية",
+  "en": "Ismailia",
+  "city": "الإسماعيلية",
+  "lat": 30.5964923,
+  "lon": 32.2714587,
+  "esaCity": "الإسماعيلية"
+ },
+ {
+  "slug": "giza",
+  "gov": "الجيزة",
+  "en": "Giza",
+  "city": "الجيزة",
+  "lat": 30.0130557,
+  "lon": 31.2088526,
+  "esaCity": null,
+  "verifyCity": {
+   "city": "٦ أكتوبر",
+   "lat": 29.9611066,
+   "lon": 30.9295985,
+   "esaName": "6اكتوبر"
+  }
+ },
+ {
+  "slug": "benisuef",
+  "gov": "بني سويف",
+  "en": "Beni Suef",
+  "city": "بني سويف",
+  "lat": 29.0661274,
+  "lon": 31.0993845,
+  "esaCity": "بنى سويف"
+ },
+ {
+  "slug": "fayoum",
+  "gov": "الفيوم",
+  "en": "Fayoum",
+  "city": "الفيوم",
+  "lat": 29.3084021,
+  "lon": 30.8428497,
+  "esaCity": "الفيوم"
+ },
+ {
+  "slug": "minya",
+  "gov": "المنيا",
+  "en": "Minya",
+  "city": "المنيا",
+  "lat": 28.0870967,
+  "lon": 30.7618397,
+  "esaCity": "المنيا"
+ },
+ {
+  "slug": "asyut",
+  "gov": "أسيوط",
+  "en": "Asyut",
+  "city": "أسيوط",
+  "lat": 27.1783117,
+  "lon": 31.1859257,
+  "esaCity": "أسيوط"
+ },
+ {
+  "slug": "sohag",
+  "gov": "سوهاج",
+  "en": "Sohag",
+  "city": "سوهاج",
+  "lat": 26.5590737,
+  "lon": 31.6956705,
+  "esaCity": "سوهاج"
+ },
+ {
+  "slug": "qena",
+  "gov": "قنا",
+  "en": "Qena",
+  "city": "قنا",
+  "lat": 26.155061,
+  "lon": 32.7160121,
+  "esaCity": "قنا"
+ },
+ {
+  "slug": "luxor",
+  "gov": "الأقصر",
+  "en": "Luxor",
+  "city": "الأقصر",
+  "lat": 25.6872431,
+  "lon": 32.6396357,
+  "esaCity": "الأقصر"
+ },
+ {
+  "slug": "aswan",
+  "gov": "أسوان",
+  "en": "Aswan",
+  "city": "أسوان",
+  "lat": 24.088938,
+  "lon": 32.8998293,
+  "esaCity": "أسوان"
+ },
+ {
+  "slug": "redsea",
+  "gov": "البحر الأحمر",
+  "en": "Red Sea",
+  "city": "الغردقة",
+  "lat": 27.2578957,
+  "lon": 33.8116067,
+  "esaCity": "الغردقة"
+ },
+ {
+  "slug": "newvalley",
+  "gov": "الوادي الجديد",
+  "en": "New Valley",
+  "city": "الخارجة",
+  "lat": 25.4390388,
+  "lon": 30.5586043,
+  "esaCity": "الخارجة"
+ },
+ {
+  "slug": "matrouh",
+  "gov": "مطروح",
+  "en": "Matrouh",
+  "city": "مرسى مطروح",
+  "lat": 31.3543445,
+  "lon": 27.2373159,
+  "esaCity": "مطروح"
+ },
+ {
+  "slug": "northsinai",
+  "gov": "شمال سيناء",
+  "en": "North Sinai",
+  "city": "العريش",
+  "lat": 31.132093,
+  "lon": 33.8032762,
+  "esaCity": "العريش"
+ },
+ {
+  "slug": "southsinai",
+  "gov": "جنوب سيناء",
+  "en": "South Sinai",
+  "city": "شرم الشيخ",
+  "lat": 27.9654198,
+  "lon": 34.3617769,
+  "esaCity": "شرم الشيخ"
+ }
+]
