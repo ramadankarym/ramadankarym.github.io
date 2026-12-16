@@ -361,6 +361,7 @@ details p{margin:10px 0 0;font-size:14.5px}
   function render() {
     var plan = state.plan;
     result.hidden = false;
+    var nowMode = plan.mode === 'now';
     var todayTxt = fmtFull.format(new Date(plan.startMs));
     if (nowMode) { document.getElementById('kt-big').innerHTML = '٣٠ يوم من <strong>النهاردة</strong>'; whenEl.textContent = 'تبدأ ' + todayTxt + '. يوم مراجعة كل أسبوع، والخطة ٣٠ يوم.'; } else { document.getElementById('kt-big').innerHTML = '٣٠ يوم في رمضان <strong>١٤٤٨</strong>'; whenEl.textContent = 'تبدأ ١ رمضان — المتوقع ' + startTxt + '. يوم مراجعة كل أسبوع، والخطة ٣٠ يوم.'; }
 
