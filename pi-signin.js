@@ -37,6 +37,7 @@
 
   const style = document.createElement('style');
   style.textContent = `
+.rk-pi-wrap{display:flex;flex-direction:column;align-items:center;gap:9px;width:100%;flex-basis:100%;grid-column:1/-1;margin-top:10px}
 .rk-pi-btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 18px;border:1px solid rgba(228,199,131,.5);border-radius:999px;background:linear-gradient(135deg,rgba(228,199,131,.14),rgba(228,199,131,.04));color:#f5deb0;font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px rgba(0,0,0,.2);transition:border-color .18s ease,background .18s ease}
 .rk-pi-btn:hover{border-color:rgba(228,199,131,.82);background:linear-gradient(135deg,rgba(228,199,131,.22),rgba(228,199,131,.07))}
 .rk-pi-btn:active{transform:translateY(1px)}
@@ -44,7 +45,7 @@
 .rk-pi-btn[disabled]{opacity:.72;cursor:progress}
 .rk-pi-btn.is-in{border-color:rgba(228,199,131,.72);background:linear-gradient(135deg,rgba(240,215,150,.24),rgba(217,180,95,.08))}
 .rk-pi-glyph{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#f0d796,#d9b45f);color:#241a05;font-family:Georgia,serif;font-size:15px;font-weight:700;line-height:1;text-transform:none}
-.rk-pi-note{margin:10px 16px 0;color:#a9bdb0;font-size:12.5px;line-height:1.8;text-align:center}
+.rk-pi-note{margin:0;color:#a9bdb0;font-size:12.5px;line-height:1.8;text-align:center}
 .rk-pi-note[hidden]{display:none}
 .rk-pi-note a{color:#e4c783;text-decoration:underline;text-underline-offset:3px}
 .rk-pi-out{appearance:none;border:0;background:none;padding:0 2px;color:#c8ad70;font:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -64,8 +65,11 @@
   note.setAttribute('role', 'status');
   note.setAttribute('aria-live', 'polite');
 
-  host.appendChild(btn);
-  host.parentNode.insertBefore(note, host.nextSibling);
+  const wrap = document.createElement('div');
+  wrap.className = 'rk-pi-wrap';
+  wrap.appendChild(btn);
+  wrap.appendChild(note);
+  host.appendChild(wrap);
 
   const read = () => {
     try {
