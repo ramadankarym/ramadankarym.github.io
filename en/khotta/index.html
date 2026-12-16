@@ -355,10 +355,6 @@ details p{margin:10px 0 0;font-size:14.5px}
 
     sThemes.textContent = num.format(plan.themeIds.length);
     sSteps.textContent = num.format(plan.actionDays);
-    var today = fmtFull.format(new Date(Date.now()));
-    var nowMode = plan.mode === 'now';
-    document.getElementById('kt-big').innerHTML = nowMode ? '30 days from <strong>today</strong>' : '30 days of Ramadan <strong>1448</strong>';
-    whenEl.textContent = nowMode ? ('It starts tomorrow, ' + today + '. Day by day, with a review day every week.') : ('It starts on 1 Ramadan — expected ' + startTxt + '. Day by day, with a review day every week.');
 
     daysEl.innerHTML = '';
     var weeks = [
@@ -472,9 +468,6 @@ details p{margin:10px 0 0;font-size:14.5px}
     }
     state.goal = goal;
     state.plan = P.build({ themeIds: state.themes, mode: state.mode });
-    document.getElementById('kt-big').innerHTML = state.mode === 'now'
-      ? '30 days from <strong>today</strong>'
-      : '30 days of Ramadan <strong>1448</strong>';
     render();
     save();
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -573,8 +566,11 @@ details p{margin:10px 0 0;font-size:14.5px}
 
   var q = new URLSearchParams(location.search);
   if (q.get('goal')) goalEl.value = q.get('goal').slice(0, 300);
+  if (q.get('mode') === 'ramadan') state.mode = 'ramadan';
+  if (q.get('mode') === 'now') state.mode = 'now';
 
   renderChips();
+  syncMode();
   loadLogo();
   var restored = restore();
   if (q.get('go') === '1' && goalEl.value.trim()) {

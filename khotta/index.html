@@ -586,8 +586,11 @@ details p{margin:10px 0 0;font-size:14.5px}
   // ---- روابط للمعاينة: ?goal=...&go=1 ----
   var q = new URLSearchParams(location.search);
   if (q.get('goal')) goalEl.value = q.get('goal').slice(0, 300);
+  if (q.get('mode') === 'ramadan') state.mode = 'ramadan';
+  if (q.get('mode') === 'now') state.mode = 'now';
 
   renderChips();
+  syncMode();
   loadLogo();
   var restored = restore();
   if (q.get('go') === '1' && goalEl.value.trim()) {
