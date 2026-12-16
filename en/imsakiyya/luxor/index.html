@@ -12,8 +12,8 @@
 <link rel="alternate" hreflang="en" href="https://ramadankarym.github.io/en/imsakiyya/luxor/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="stylesheet" href="https://ramadankarym.github.io/fonts.css?v=1">
-<link rel="stylesheet" href="../../../imsakiyya/page.css">
-<link rel="stylesheet" href="../../../imsakiyya/gov.css">
+<link rel="stylesheet" href="../../../imsakiyya/page.css?v=2">
+<link rel="stylesheet" href="../../../imsakiyya/gov.css?v=2">
 <style>
 /* LTR mirror of the Arabic page: same design, direction flipped */
 td.d{text-align:left;right:auto;left:0}
@@ -198,21 +198,21 @@ td.d{text-align:left;right:auto;left:0}
     x.fillStyle='#f7e6bd'; x.font='400 76px Amiri, serif'; x.fillText('Ramadan 1448 Imsakiyya',540,392);
     x.fillStyle='#f0d796'; x.font='700 36px Tajawal, sans-serif'; x.fillText(GOV,540,448);
     x.fillStyle='#b9cabd'; x.font='400 29px Tajawal, sans-serif'; x.fillText(dayTitle+' · '+dayDate+' 2027',540,502);
+    // تلات خانات بنفس الستايل: الإمساك، الإفطار، ومدة الصيام جنبهم
     function tile(cx,label,val,gold){
+      var w=300, top=596, h=250;
       x.strokeStyle=gold?'rgba(228,199,131,0.85)':'rgba(228,199,131,0.35)'; x.lineWidth=3;
-      rr(x,cx-215,548,430,232,30); x.stroke();
-      if(gold){ var gg=x.createLinearGradient(0,548,0,780); gg.addColorStop(0,'rgba(228,199,131,0.22)'); gg.addColorStop(1,'rgba(228,199,131,0.05)'); x.fillStyle=gg; x.fill(); }
-      x.fillStyle='#9fb3a6'; x.font='400 30px Tajawal, sans-serif'; x.fillText(label,cx,600);
-      x.fillStyle=gold?'#ffe6a8':'#f3ead0'; x.font='700 72px Tajawal, sans-serif'; x.fillText(val,cx,704);
+      rr(x,cx-w/2,top,w,h,30); x.stroke();
+      if(gold){ var gg=x.createLinearGradient(0,top,0,top+h); gg.addColorStop(0,'rgba(228,199,131,0.22)'); gg.addColorStop(1,'rgba(228,199,131,0.05)'); x.fillStyle=gg; x.fill(); }
+      x.fillStyle='#9fb3a6'; x.font='400 27px Tajawal, sans-serif'; x.fillText(label,cx,top+50);
+      x.fillStyle=gold?'#ffe6a8':'#f3ead0'; x.font='700 58px Tajawal, sans-serif'; x.fillText(val,cx,top+152);
     }
-    tile(780,'Imsak',imsak,false); tile(300,'Iftar',iftar,true);
-    x.strokeStyle='rgba(228,199,131,0.3)'; x.lineWidth=3; rr(x,110,812,860,132,26); x.stroke();
-    x.fillStyle='#9fb3a6'; x.font='400 26px Tajawal, sans-serif'; x.fillText('Fasting length',540,852);
-    x.fillStyle='#f3ead0'; x.font='700 52px Tajawal, sans-serif'; x.fillText(fast,540,916);
+    // LTR order for the English card: Imsak, then Iftar, then fasting length
+    tile(268,'Imsak',imsak,false); tile(540,'Iftar',iftar,true); tile(812,'Fasting length',fast,false);
     x.fillStyle='#8fa496'; x.font='400 23px Tajawal, sans-serif';
-    x.fillText('Imsak = fajr − 20 minutes · Iftar = maghrib · Fasting length from fajr to iftar',540,1010);
+    x.fillText('Imsak = fajr − 20 minutes · Iftar = maghrib · Fasting length from fajr to iftar',540,930);
     x.fillStyle='#8fa496'; x.font='400 24px Tajawal, sans-serif';
-    x.fillText('Computed with the Egyptian General Survey Authority method',540,1180);
+    x.fillText('Computed with the Egyptian General Survey Authority method',540,1080);
     x.fillStyle='#e4c783'; x.fillText('ramadankarym.github.io',540,1224);
     return cv;
   }
