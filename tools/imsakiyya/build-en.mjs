@@ -44,6 +44,7 @@ function daysFor(g,days){
 function IMSakOFF(){return IMSAK_OFFSET_MIN;}
 function rowHtml(r){
   const cls=r.friday?'friday':'';
+  const fastT=fastLen(r.imsak[0]*60+r.imsak[1], r.maghrib[0]*60+r.maghrib[1]);
   return `<tr class="${cls}" data-iso="${r.iso}" data-day="${r.i}"><td class="d">${r.i} Ramadan<small>${r.weekday} ${r.date}</small></td>`
     +`<td class="i" data-l="Imsak">${t12(r.imsak)}</td>`
     +`<td data-l="Fajr">${t12(r.fajr)}</td>`
@@ -51,7 +52,8 @@ function rowHtml(r){
     +`<td data-l="Dhuhr">${t12(r.dhuhr)}</td>`
     +`<td data-l="Asr">${t12(r.asr)}</td>`
     +`<td class="i" data-l="Iftar (Maghrib)">${t12(r.maghrib)}</td>`
-    +`<td data-l="Isha">${t12(r.isha)}</td></tr>`;
+    +`<td data-l="Isha">${t12(r.isha)}</td>`
+    +`<td class="f" data-l="Fasting">${fastT}</td></tr>`;
 }
 const chips=(slug)=>govs.map(g=>`<a href="/en/imsakiyya/${g.slug}/"${g.slug===slug?' aria-current="page"':''}>${EN[g.slug]}</a>`).join('');
 
@@ -72,7 +74,7 @@ function accuracyNote(g){
 const manifest=[];
 for(const g of govs){
   const days=daysFor(g,RAMADAN_DAYS);
-  const rows=days.map(rowHtml).join('\n');
+  const rows=days.map(r=>rowHtml(r)).join('\n');
   const page=tpl
     .replaceAll('{{TITLE}}',`Ramadan 1448 Imsakiyya in ${EN[g.slug]} (2027) | ${CITY[g.slug]} | Ramadan Kareem`)
     .replaceAll('{{DESC}}',`Ramadan 1448 (2027) imsakiyya for ${EN[g.slug]}: imsak, iftar, fajr and maghrib for every day in ${CITY[g.slug]}, computed with the method of the Egyptian General Survey Authority, with a printable sheet and a share card.`)

@@ -84,3 +84,14 @@
 .govgrid a span{font-size:12px;color:#9fb3a6}
 .govgrid a:hover{border-color:rgba(228,199,131,.75)}
 .hubnote{margin:12px 0 0;font-size:13px;color:#9fb3a6;text-align:center}
+
+/* ===== fasting length: its own column on the table, one clear line on the phone card ===== */
+th.f,td.f{color:#f0d796;font-weight:700}
+tbody tr.today td.f{color:#ffe6a8}
+@media screen and (max-width:699px){
+  td.f{grid-column:1/-1;margin-top:4px;padding-top:8px;border-top:1px dashed rgba(228,199,131,.22);font-size:15.5px;color:#ffe6a8}
+  td.f::before{display:inline;margin-bottom:0;margin-inline-end:7px;font-size:11.5px;color:#9fb3a6;font-weight:400;letter-spacing:.2px}
+}
+@media print{
+  td.f,th.f{color:#7a5a12!important;font-weight:700}
+}
