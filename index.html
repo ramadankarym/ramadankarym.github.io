@@ -122,10 +122,10 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 }
 .follow a:focus-visible { outline: 2px solid #f5deb0; outline-offset: 3px; }
 .follow + .footer-logo { margin-top: 18px; }
-.imsak-govs{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;max-width:620px;margin:10px auto 0;font-size:12.5px;line-height:1.9}
-.imsak-govs .ig-label{color:#b9cabd}
-.imsak-govs a{color:#e4c783;text-decoration:none}
-.imsak-govs a:hover,.imsak-govs a:focus-visible{text-decoration:underline}
+.imsak-govs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px auto 0;max-width:560px}
+.imsak-govs a{display:inline-flex;align-items:center;padding:7px 13px;border:1px solid rgba(228,199,131,.42);border-radius:999px;background:rgba(228,199,131,.08);color:#f0d796;font-size:12.5px;font-weight:700;text-decoration:none;line-height:1.5}
+.imsak-govs a:hover,.imsak-govs a:focus-visible{background:rgba(228,199,131,.16);border-color:rgba(228,199,131,.7)}
+.imsak-govs a.all{border-color:rgba(228,199,131,.75);color:#f5deb0}
 @media print{.imsak-govs{display:none}}
 </style>
       <link rel="stylesheet" href="./v10.css?v=14" />
@@ -512,9 +512,7 @@ body.hc-locked{ overflow:hidden; }
             <p class="pt-note" id="pt-note"></p>
           </div>
           <p class="pt-imsak-link"><a href="./imsakiyya/">إمساكية رمضان ١٤٤٨ لكل محافظة ←</a></p>
-          <nav class="imsak-govs" aria-label="إمساكية رمضان ١٤٤٨ لكل محافظة">
-            <span class="ig-label">إمساكية محافظتك:</span><a href="./imsakiyya/cairo/">القاهرة</a><a href="./imsakiyya/alexandria/">الأسكندرية</a><a href="./imsakiyya/portsaid/">بورسعيد</a><a href="./imsakiyya/suez/">السويس</a><a href="./imsakiyya/damietta/">دمياط</a><a href="./imsakiyya/dakahlia/">الدقهلية</a><a href="./imsakiyya/sharqia/">الشرقية</a><a href="./imsakiyya/qalyubia/">القليوبية</a><a href="./imsakiyya/kafrelsheikh/">كفر الشيخ</a><a href="./imsakiyya/gharbia/">الغربية</a><a href="./imsakiyya/menoufia/">المنوفية</a><a href="./imsakiyya/beheira/">البحيرة</a><a href="./imsakiyya/ismailia/">الإسماعيلية</a><a href="./imsakiyya/giza/">الجيزة</a><a href="./imsakiyya/benisuef/">بني سويف</a><a href="./imsakiyya/fayoum/">الفيوم</a><a href="./imsakiyya/minya/">المنيا</a><a href="./imsakiyya/asyut/">أسيوط</a><a href="./imsakiyya/sohag/">سوهاج</a><a href="./imsakiyya/qena/">قنا</a><a href="./imsakiyya/luxor/">الأقصر</a><a href="./imsakiyya/aswan/">أسوان</a><a href="./imsakiyya/redsea/">البحر الأحمر</a><a href="./imsakiyya/newvalley/">الوادي الجديد</a><a href="./imsakiyya/matrouh/">مطروح</a><a href="./imsakiyya/northsinai/">شمال سيناء</a><a href="./imsakiyya/southsinai/">جنوب سيناء</a>
-          </nav>
+          <nav class="imsak-govs" aria-label="إمساكية رمضان ١٤٤٨ بالمحافظة"><a href="./imsakiyya/cairo/">القاهرة</a><a href="./imsakiyya/giza/">الجيزة</a><a href="./imsakiyya/alexandria/">الأسكندرية</a><a href="./imsakiyya/dakahlia/">الدقهلية</a><a href="./imsakiyya/asyut/">أسيوط</a><a href="./imsakiyya/aswan/">أسوان</a><a class="all" href="./imsakiyya/">كل المحافظات ←</a></nav>
         </section>
 
         <div class="adhkar-card-wrap"><a class="adhkar-card" href="./adhkar/"><span class="ac-icon" aria-hidden="true">☾</span><span class="ac-text"><strong>أذكار الصباح والمساء</strong><span class="ac-sub">من حصن المسلم، مكتوبة كاملة بالتشكيل</span></span><span class="ac-go" aria-hidden="true">‹</span></a></div>
