@@ -216,6 +216,14 @@
       ar: 'العشر الأواخر: قلل الكلام والشغل الزايد، وزوّد الدعاء والقرآن. ارجع لخطتك واختار أقوى خطوتين فيهم.',
       en: 'The last ten nights: less noise, more dua and Quran. Look back at your plan and keep the two steps that worked best.'
     },
+    finishA: {
+      ar: 'قربت تخلص: ارجع للي كتبته في الأول، وشوف إيه اللي اتغير فعلًا. اختار حاجة واحدة تكمل عليها بعد الـ٣٠ يوم.',
+      en: 'Nearly done: go back to what you wrote on day one and see what actually changed. Pick one thing to carry past the 30 days.'
+    },
+    finishB: {
+      ar: 'آخر يوم في الخطة: اكتب خطوة واحدة بس هتفضل تعملها، وحدد مين هيسألك عنها.',
+      en: 'The last day of the plan: write one step you will keep doing, and who will ask you about it.'
+    },
     last30: {
       ar: 'آخر يوم في رمضان: اكتب خطوة واحدة بس هتفضل تعملها بعد رمضان، وحدد مين هيسألك عنها.',
       en: 'The last day of Ramadan: write one step you will keep afterwards, and who will ask you about it.'
@@ -254,7 +262,8 @@
   function build(opts) {
     opts = opts || {};
     var ids = (opts.themeIds || []).filter(function (id) { return !!THEME_BY_ID[id]; }).slice(0, 3);
-    var startMs = opts.startMs || civil(RAMADAN.start);
+    var mode = opts.mode === 'now' ? 'now' : 'ramadan';
+    var startMs = opts.startMs || (mode === 'now' ? todayNoon() : civil(RAMADAN.start));
     var pointer = {};
     ids.forEach(function (id) { pointer[id] = 0; });
     var turn = 0;
@@ -266,7 +275,9 @@
         n: slot.n,
         kind: slot.kind,
         ms: ms,
-        hijri: slot.n === 30 ? { ar: 'آخر يوم في رمضان', en: 'Last day of Ramadan' } : { ar: arNum(slot.n) + ' رمضان', en: arNum(slot.n) + ' Ramadan' }
+        hijri: mode === 'now'
+          ? (slot.n === 30 ? { ar: 'آخر يوم', en: 'Last day' } : { ar: 'يوم ' + arNum(slot.n), en: 'Day ' + slot.n })
+          : (slot.n === 30 ? { ar: 'آخر يوم في رمضان', en: 'Last day of Ramadan' } : { ar: arNum(slot.n) + ' رمضان', en: arNum(slot.n) + ' Ramadan' })
       };
 
       if (slot.kind === 'action' && ids.length) {
@@ -283,13 +294,17 @@
         day.pass = pass > 2 ? 2 : pass;
         day.tool = theme.tool;
       } else {
-        day.text = KIND_TEXT[slot.kind];
+        var key = slot.kind;
+        if (mode === 'now' && key === 'last29') key = 'finishA';
+        if (mode === 'now' && key === 'last30') key = 'finishB';
+        day.text = KIND_TEXT[key];
         if (slot.kind === 'action') day.kind = 'start'; // مفيش محاور مختارة
       }
       days.push(day);
     });
 
     return {
+      mode: mode,
       ramadanYear: RAMADAN.year,
       startMs: startMs,
       estimated: RAMADAN.estimated,
@@ -297,6 +312,11 @@
       actionDays: days.filter(function (d) { return d.kind === 'action'; }).length,
       days: days
     };
+  }
+
+  function todayNoon() {
+    var n = new Date();
+    return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate(), 12);
   }
 
   function arNum(n) {

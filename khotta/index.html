@@ -142,7 +142,7 @@ details p{margin:10px 0 0;font-size:14.5px}
 <body>
 <style>
 /* رجوع للصفحة الرئيسية: زرار ثابت في نفس المكان في كل صفحة */
-.rk-home{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:10px;z-index:25;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 15px 0 13px;border-radius:999px;background:rgba(6,26,21,.9);border:1px solid rgba(228,199,131,.6);color:#ffd98a;font-family:Cairo,Tajawal,system-ui,sans-serif;font-size:15px;font-weight:700;line-height:1;white-space:nowrap;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rk-home{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:10px;z-index:25;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 15px 0 13px;border-radius:999px;background:rgba(6,26,21,.9);border:1px solid rgba(228,199,131,.6);color:#ffd98a;font-family:Cairo,Tajawal,system-ui,sans-serif;font-size:15px;font-weight:700;line-height:1;white-space:nowrap;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .rk-home svg{width:17px;height:17px;flex:none}
 .rk-home:hover{background:rgba(11,44,36,.95);border-color:#ffd98a}
 .rk-home:focus-visible{outline:2px solid #ffd98a;outline-offset:3px}
@@ -172,6 +172,15 @@ details p{margin:10px 0 0;font-size:14.5px}
       <p class="hint" id="kt-chips-hint"></p>
     </div>
 
+    <div class="field">
+      <span class="label" id="kt-mode-label">الخطة تبدأ إمتى؟</span>
+      <div class="chips" id="kt-mode" role="group" aria-labelledby="kt-mode-label">
+        <button type="button" class="chip is-on" data-mode="now" aria-pressed="true">ابدأ النهاردة</button>
+        <button type="button" class="chip" data-mode="ramadan" aria-pressed="false">ابدأ أول رمضان</button>
+      </div>
+      <p class="hint">لو اخترت النهاردة، الخطة ٣٠ يوم من بكرة. ولو اخترت رمضان، بتبدأ ١ رمضان (تقديري).</p>
+    </div>
+
     <div class="btn-row">
       <button class="btn" id="kt-go" type="button">اعمل خطتي</button>
     </div>
@@ -181,7 +190,7 @@ details p{margin:10px 0 0;font-size:14.5px}
   <div id="kt-result" hidden>
     <section class="res" aria-label="ملخص الخطة">
       <p class="res-kicker">خطتك جاهزة</p>
-      <p class="res-big">٣٠ يوم في رمضان <strong>١٤٤٨</strong></p>
+      <p class="res-big" id="kt-big">٣٠ يوم في رمضان <strong>١٤٤٨</strong></p>
       <p class="res-sub" id="kt-when"></p>
       <ul class="stats">
         <li><b id="kt-s-themes">٠</b><span>محاور</span></li>
@@ -282,7 +291,7 @@ details p{margin:10px 0 0;font-size:14.5px}
   var cl = document.getElementById('kt-clear');
   var status = document.getElementById('kt-status');
 
-  var state = { goal: '', themes: [], plan: null, done: {}, touched: false };
+  var state = { goal: '', themes: [], plan: null, done: {}, touched: false, mode: 'now' };
   var logo = null, blob = null;
 
   var fmtDay = new Intl.DateTimeFormat('ar-EG', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
@@ -325,6 +334,21 @@ details p{margin:10px 0 0;font-size:14.5px}
     renderChips();
   }
 
+  function syncMode() {
+    document.querySelectorAll('#kt-mode .chip').forEach(function (b) {
+      var on = b.dataset.mode === state.mode;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('#kt-mode .chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.mode = b.dataset.mode;
+      syncMode();
+      if (state.plan) { state.plan = P.build({ themeIds: state.themes, mode: state.mode }); render(); save(); }
+    });
+  });
+
   var timer = 0;
   goalEl.addEventListener('input', function () {
     clearTimeout(timer);
@@ -339,7 +363,10 @@ details p{margin:10px 0 0;font-size:14.5px}
     result.hidden = false;
     sThemes.textContent = arNum(plan.themeIds.length);
     sSteps.textContent = arNum(plan.actionDays);
-    whenEl.textContent = 'تبدأ ١ رمضان — المتوقع ' + startTxt + '. الخطة ماشية يوم بيوم، وفيه يوم مراجعة كل أسبوع.';
+    var today = fmtFull.format(new Date(Date.now()));
+    var nowMode = plan.mode === 'now';
+    document.getElementById('kt-big').innerHTML = nowMode ? '٣٠ يوم من <strong>النهاردة</strong>' : '٣٠ يوم في رمضان <strong>١٤٤٨</strong>';
+    whenEl.textContent = nowMode ? ('تبدأ بكرة ' + today + '. الخطة ماشية يوم بيوم، وفيه يوم مراجعة كل أسبوع.') : ('تبدأ ١ رمضان — المتوقع ' + startTxt + '. الخطة ماشية يوم بيوم، وفيه يوم مراجعة كل أسبوع.');
 
     daysEl.innerHTML = '';
     var weeks = [
@@ -469,7 +496,7 @@ details p{margin:10px 0 0;font-size:14.5px}
       themeLabels: labels,
       lang: 'ar',
       logo: logo,
-      dateLine: 'تبدأ ١ رمضان ١٤٤٨ — المتوقع ' + startTxt,
+      dateLine: (state.mode === 'now' ? 'تبدأ النهاردة — ٣٠ يوم' : 'تبدأ ١ رمضان ١٤٤٨ — المتوقع ' + startTxt),
       url: 'ramadankarym.github.io'
     });
     blob = null;
@@ -516,11 +543,12 @@ details p{margin:10px 0 0;font-size:14.5px}
   pr.addEventListener('click', function () { window.print(); });
 
   cl.addEventListener('click', function () {
-    state = { goal: '', themes: [], plan: null, done: {}, touched: false };
+    state = { goal: '', themes: [], plan: null, done: {}, touched: false, mode: 'now' };
     try { localStorage.removeItem(KEY); } catch (e) {}
     goalEl.value = '';
     result.hidden = true;
     renderChips();
+    syncMode();
     status.textContent = 'الكارت مقاس الستوري ١٠٨٠×١٩٢٠، بيتصنع على جهازك.';
   });
 
@@ -530,7 +558,7 @@ details p{margin:10px 0 0;font-size:14.5px}
   function save() {
     try {
       localStorage.setItem(KEY, JSON.stringify({
-        goal: state.goal, themes: state.themes, done: state.done, touched: state.touched
+        goal: state.goal, themes: state.themes, done: state.done, touched: state.touched, mode: state.mode
       }));
     } catch (e) {}
   }
@@ -546,6 +574,7 @@ details p{margin:10px 0 0;font-size:14.5px}
     state.themes = o.themes.filter(function (id) { return !!P.THEME_BY_ID[id]; }).slice(0, MAX);
     state.done = o.done || {};
     state.touched = !!o.touched;
+    state.mode = o.mode === 'ramadan' ? 'ramadan' : 'now';
     goalEl.value = o.goal;
     renderChips();
     state.plan = P.build({ themeIds: state.themes });
