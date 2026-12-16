@@ -1,0 +1,58 @@
+/* cards.css — مقياس المسافات الواحد لكل الكروت في الموقع.
+   الكارت اللي بعده ١٤ بكسل، حشو داخلي ١٤×١٦، نصف قطر ١٦، أقل ارتفاع لكارت لينك ٨٠،
+   العنوان ١٦.٥، الوصف ١٣، الأيقونة ٤٤، الشيفرون ٢٠.
+   شبكة المحافظات في الإمساكية بلاطات صغيرة مش كروت، فمسافتها ١٠ (الخطوة التانية في نفس السلم).
+   أي كارت جديد ياخد القيم من المتغيرات دي بدل أرقام جديدة. */
+:root{
+  --rk-card-gap:14px;
+  --rk-card-pad-y:14px;
+  --rk-card-pad-x:16px;
+  --rk-card-radius:16px;
+  --rk-link-min-h:80px;
+  --rk-card-title:16.5px;
+  --rk-card-sub:13px;
+  --rk-card-icon:44px;
+  --rk-card-chev:20px;
+  --rk-tile-gap:10px;
+}
+
+/* الرئيسية: كروت الخدمات */
+.adhkar-card-wrap{display:flex;justify-content:center}
+.adhkar-card{margin:calc(var(--rk-card-gap) / 2) 16px;padding:var(--rk-card-pad-y) var(--rk-card-pad-x);border-radius:var(--rk-card-radius);min-height:var(--rk-link-min-h)}
+.adhkar-card .ac-icon{width:var(--rk-card-icon);height:var(--rk-card-icon)}
+.adhkar-card strong{font-size:var(--rk-card-title)}
+.adhkar-card span.ac-sub{margin-top:3px;font-size:var(--rk-card-sub);line-height:1.55}
+.adhkar-card .ac-go{font-size:var(--rk-card-chev)}
+
+/* الرئيسية: كارت المصحف — نفس الحشو ونفس الإيقاع، وصف الأزرار متلموم */
+.muallem-wrap{margin:calc(var(--rk-card-gap) / 2) 16px}
+.muallem-card{padding:var(--rk-card-pad-y) var(--rk-card-pad-x);border-radius:var(--rk-card-radius)}
+.muallem-card .mc-tag{margin:0 0 4px}
+.muallem-card .mc-sub{margin-top:2px;line-height:1.5}
+.muallem-card .mc-chips{gap:6px;margin-top:6px}
+.muallem-card .mc-chips > span{padding:2px 8px;font-size:11.5px;line-height:1.5}
+
+/* الرئيسية: بطاقة الموعد */
+.date-card{padding:var(--rk-card-pad-y) var(--rk-card-pad-x);border-radius:var(--rk-card-radius)}
+
+/* الأذكار: كل ذكر كارت، والمسافة بينهم ١٤ بدل ٢٨ */
+.card article.dh{margin:calc(var(--rk-card-gap) / 2) 0;padding:var(--rk-card-pad-y) var(--rk-card-pad-x);border-radius:var(--rk-card-radius)}
+
+/* المصحف: المشغل والنص والكريدت */
+.player{padding:var(--rk-card-pad-y) var(--rk-card-pad-x);border-radius:var(--rk-card-radius)}
+.mushaf{margin-top:var(--rk-card-gap);padding:var(--rk-card-pad-y) var(--rk-card-pad-x);border-radius:var(--rk-card-radius)}
+.credit{margin-top:var(--rk-card-gap);padding:var(--rk-card-pad-y) var(--rk-card-pad-x);border-radius:var(--rk-card-radius)}
+
+/* الإمساكية: بلاطات المحافظات (الخطوة الصغيرة من السلم) وكارت الإمساكية */
+.govgrid{gap:var(--rk-tile-gap)}
+.govgrid a{border-radius:var(--rk-card-radius)}
+
+/* قضاء الصيام: صندوق الخطة وصندوق التنبيه */
+.res{padding:var(--rk-card-pad-y) var(--rk-card-pad-x);border-radius:var(--rk-card-radius)}
+.warn{padding:var(--rk-card-pad-y) var(--rk-card-pad-x);border-radius:var(--rk-card-radius)}
+
+/* خطة رمضان */
+.cardbox{gap:var(--rk-card-gap)}
+
+/* ٦٠ يوم لرمضان: اليوم الواحد كارت */
+.days-grid{gap:var(--rk-card-gap)}
