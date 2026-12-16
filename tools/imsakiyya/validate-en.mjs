@@ -21,11 +21,11 @@ for(const g of govs){
     if(mg<=fa) problems.push('maghrib '+r[1]);
     const fp=cells[8]&&cells[8].match(/(\d{1,2}):(\d{2})/);
     if(!fp) problems.push('no fasting length '+r[1]);
-    else { const got=(+fp[1])*60+ +fp[2], want=(mg-im+1440)%1440; if(got!==want) problems.push('fasting '+got+' vs '+want+' on '+r[1]); }
+    else { const got=(+fp[1])*60+ +fp[2], want=(mg-fa+1440)%1440; if(got!==want) problems.push('fasting '+got+' vs '+want+' on '+r[1]); }
   }
   if(!s.includes('lang="en"')||!s.includes('dir="ltr"')) problems.push('direction');
   if(problems.length){fails++;console.log('FAIL',g.slug,problems.slice(0,3).join('; '));}
 }
-console.log(fails?`${fails} EN pages with problems`:'all 27 EN pages pass: 30 rows, imsak = fajr - 20, fasting length = iftar - imsak, ltr');
+console.log(fails?`${fails} EN pages with problems`:'all 27 EN pages pass: 30 rows, imsak = fajr - 20, fasting length = iftar - fajr, ltr');
 const hub=fs.readFileSync(path.join(ROOT,'en','imsakiyya','index.html'),'utf8');
 console.log('EN hub cards:',(hub.match(/href="\.\//g)||[]).length);

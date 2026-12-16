@@ -44,7 +44,7 @@ function daysFor(g,days){
 function IMSakOFF(){return IMSAK_OFFSET_MIN;}
 function rowHtml(r){
   const cls=r.friday?'friday':'';
-  const fastT=fastLen(r.imsak[0]*60+r.imsak[1], r.maghrib[0]*60+r.maghrib[1]);
+  const fastT=fastLen(r.fajr[0]*60+r.fajr[1], r.maghrib[0]*60+r.maghrib[1]);
   return `<tr class="${cls}" data-iso="${r.iso}" data-day="${r.i}"><td class="d">${r.i} Ramadan<small>${r.weekday} ${r.date}</small></td>`
     +`<td class="i" data-l="Imsak">${t12(r.imsak)}</td>`
     +`<td data-l="Fajr">${t12(r.fajr)}</td>`
