@@ -556,7 +556,9 @@ function initJourney() {
   const pctEl = doc.getElementById('journey-pct');
   if (!fill || !moon || !pctEl) return;
   const target = window.RK.targets.sunset.getTime();
-  const SPAN = 354 * 24 * 3600 * 1000;
+  // The bar tracks the 60-day run-up to Ramadan: it starts 60 days before the same
+  // sunset target (9 Dec 2026, 5:34 PM Cairo) and reaches 100% at maghrib on 7 Feb 2027.
+  const SPAN = 60 * 24 * 3600 * 1000;
   const tick = () => {
     const rem = Math.max(0, target - Date.now());
     const pct = Math.min(99.4, Math.max(0, (1 - rem / SPAN) * 100));

@@ -13,6 +13,9 @@
   .prayer-panel > .pt-controls > * { flex: 0 0 auto; width: 100%; min-width: 0; }
   .prayer-panel > .pt-controls .rkdd-btn, .prayer-panel > .pt-controls button { min-height: 46px; font-size: 15px; }
   .prayer-panel > .pt-note { grid-column: 2; grid-row: 4; align-self: start; margin: 18px 0 0; }
+  /* imsakiyya is the card footer on desktop: full card width under the divider,
+     never squeezed into the times column. */
+  .prayer-panel > .imsak-block { grid-column: 1 / -1; grid-row: 5; margin-top: 26px; }
   .adhkar-card-wrap { max-width: 980px; margin-inline: auto; padding-inline: 32px; }
 
   /* ---- today's card: bigger card, buttons beside it ---- */
