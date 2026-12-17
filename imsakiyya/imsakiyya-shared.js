@@ -42,11 +42,10 @@
     var k=nextKey(c[2].textContent,c[6].textContent); if(!k) return;
     var cell=c[k==='fajr'?2:6]; if(cell) cell.classList.add('next');
   }
-  /* كارت اليوم المفتوح: الخانات فيها data-k */
+  /* كارت اليوم المفتوح: الخانات فيها data-k، والهايلايت للوقت الجاي دايمًا */
   function paintSheet(box,isToday,fajrTxt,maghribTxt){
     if(!box) return;
     var old=box.querySelectorAll('.next'); for(var i=0;i<old.length;i++) old[i].classList.remove('next');
-    if(!isToday) return;
     var k=nextKey(fajrTxt,maghribTxt); if(!k) return;
     var el=box.querySelector('[data-k="'+k+'"]'); if(el) el.classList.add('next');
   }
