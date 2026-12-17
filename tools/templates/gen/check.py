@@ -41,6 +41,10 @@ def boxes_overlap(a, b):
     return (x1 - x0) * (y1 - y0)
 
 
+def t_brand(r):
+    return r['tokens'].get('brand_font', '?')
+
+
 def check(rows):
     problems = []
     by_render = {}
@@ -88,6 +92,10 @@ def check(rows):
                     if area > (u * u * 0.5):
                         problems.append('%s: %s overlaps %s'
                                         % (name, bl[i]['role'], bl[j]['role']))
+            # the brand wordmark is Lalezar in every template, no exceptions
+            if t_brand(r) != 'lalezar':
+                problems.append('%s: brand wordmark set in %r, not Lalezar'
+                                % (name, t_brand(r)))
             # dna
             t = r['tokens']
             for k in ('palette', 'type', 'ornament', 'logo_u'):
@@ -113,7 +121,7 @@ def main():
         for p in problems:
             print('  -', p)
         return 1
-    print('all checks pass: hierarchy, fit, safe area, no overlap, same design DNA')
+    print('all checks pass: Lalezar wordmark, hierarchy, fit, safe area, no overlap, same design DNA')
     return 0
 
 

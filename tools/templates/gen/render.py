@@ -26,10 +26,11 @@ TPL = os.path.dirname(HERE)
 OUT = os.path.join(TPL, 'out')
 
 
-def design_tokens(family, variant, p):
+def design_tokens(family, variant, p, style=None):
     """The design DNA of one render, in `u`, for the cross-size drift check."""
     logo = p.get('logo') or {}
     return dict(
+        brand_font=(style or {}).get('fonts', {}).get('brand', '?'),
         palette=variant['palette'],
         type=variant['type'],
         ornament=variant['orn'],
@@ -45,6 +46,7 @@ def render_one(family, variant_id, canvas_key, outdir=OUT, seed=0, quiet=False):
     v = next(x for x in family.variants if x['id'] == variant_id)
     content = CONT.for_group(cv['group'])
     p = P.plan(cv)
+    style = family.style(v)
     t0 = time.time()
     img, metrics = family.render(cv, v, content, seed=seed)
     os.makedirs(outdir, exist_ok=True)
@@ -56,7 +58,7 @@ def render_one(family, variant_id, canvas_key, outdir=OUT, seed=0, quiet=False):
         family=family.key, family_ar=family.name_ar, variant=variant_id,
         variant_label=v['label'], canvas=canvas_key, canvas_label=cv['label'],
         group=cv['group'], w=cv['w'], h=cv['h'], mode=cv['mode'],
-        seed=seed, tokens=design_tokens(family, v, p), blocks=metrics,
+        seed=seed, tokens=design_tokens(family, v, p, style), blocks=metrics,
         safe=[round(x, 2) for x in p['safe']],
         seconds=round(time.time() - t0, 2),
     )

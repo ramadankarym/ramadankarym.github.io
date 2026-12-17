@@ -157,7 +157,7 @@ def overview(families, outdir=OUT):
     rh = row_height(imgs, cw, 700)
     sheet = Image.new('RGB', (W, int(320 + rh + 130)), BG)
     d = ImageDraw.Draw(sheet)
-    d.text((W - M, 34), 'مولّد تصاميم «رمضان كريم» — خمس عائلات', font=font('cairo_xb', 74),
+    d.text((W - M, 34), 'مولّد تصاميم «رمضان كريم» — خمس عائلات', font=font('lalezar', 78),
            fill=GOLD, anchor='ra')
     d.text((W - M, 176), 'five design families · one design system · produced by Instinct',
            font=font('tajawal', 38), fill=MUTE, anchor='ra')

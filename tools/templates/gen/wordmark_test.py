@@ -85,7 +85,7 @@ def highlight_preview(pal, out_dir):
     # how it looks in the highlight row: a 1080 circle shown at 180 and at 720
     sheet = Image.new('RGB', (1500, 900), (8, 20, 16))
     d = ImageDraw.Draw(sheet)
-    d.text((1440, 36), 'أيقونة الهايلايت — «رمضان» بخط Lalezar', font=T.font('tajawal', 44),
+    d.text((1440, 26), 'أيقونة الهايلايت — «رمضان» بخط Lalezar', font=T.font('lalezar', 52),
            fill=T.GOLD, anchor='ra')
     for (px, x, y) in ((180, 90, 200), (720, 700, 130)):
         im = icon.resize((px, int(px * icon.height / icon.width)), Image.LANCZOS)
@@ -106,7 +106,7 @@ def main():
     pal = T.PALETTES['classic']
     sheet = Image.new('RGB', (1600, 1240), (8, 20, 16))
     d = ImageDraw.Draw(sheet)
-    d.text((1520, 40), 'الاسم «رمضان كريم» بخط Lalezar', font=T.font('tajawal', 46),
+    d.text((1520, 30), 'الاسم «رمضان كريم» بخط Lalezar', font=T.font('lalezar', 54),
            fill=T.GOLD, anchor='ra')
     d.text((1520, 104), 'at exactly 90 px (1:1), inside a 180 px highlight icon, and at 4x',
            font=T.font('tajawal', 26), fill=(140, 160, 148), anchor='ra')
