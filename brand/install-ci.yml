@@ -1,0 +1,27 @@
+# حارس البراند — جاهز للتشغيل.
+# لتفعيله: انقله لـ .github/workflows/brand-guard.yml
+name: brand-guard
+
+on:
+  pull_request:
+    paths:
+      - "**/*.css"
+      - "**/*.html"
+      - "**/*.js"
+      - "**/*.svg"
+      - "brand/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Brand guard — colors and fonts
+        run: python3 brand/check.py
+      - name: Brand guard — logo copies match the site
+        run: python3 brand/check.py --logos
