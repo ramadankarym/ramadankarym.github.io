@@ -232,8 +232,12 @@
       "kind": "story",
       "image": "schedule-images/Story_1217_9x16.png",
       "text": "أنهي دعاء بتحب تقوله في رمضان؟ اختار واحد واكتبه، وباقي ٥١ يوم على رمضان. ابعت الستوري لحد تحب تدعي معاه.\n👇\nستيكر الموقع: https://ramadankarym.github.io/\nستيكر يوتيوب: https://www.youtube.com/@ramadankareem_eg\nستيكر الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n#رمضان_كريم #عداد_رمضان #كم_باقي",
-      "status": "pending",
-      "post_id": null
+      "status": "published",
+      "post_id": "1670246967356103",
+      "scheduled_for_utc": "2026-12-17T17:00:00.000Z",
+      "scheduled_at": "2026-12-17T17:00:06.236Z",
+      "published_at": "2026-12-17T17:00:06.236Z",
+      "error": null
     }
   ]
 }
