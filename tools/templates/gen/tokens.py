@@ -94,10 +94,10 @@ TYPESETS = {
                    head='cairo_b', counter='cairo_xb', body='tajawal',
                    eyebrow='tajawal', brand='lalezar'),
     'serif': dict(name='مخطوط', name_en='serif',
-                  head='amiri', counter='amiri', body='tajawal',
+                  head='amiri', counter='cairo_xb', body='tajawal',
                   eyebrow='tajawal', brand='lalezar'),
     'naskh': dict(name='نسخ', name_en='naskh',
-                  head='naskh', counter='cairo_b', body='tajawal_reg',
+                  head='naskh', counter='cairo_xb', body='tajawal_reg',
                   eyebrow='tajawal', brand='lalezar'),
 }
 

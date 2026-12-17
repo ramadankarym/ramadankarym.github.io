@@ -155,20 +155,20 @@ def overview(families, outdir=OUT):
     imgs = [Image.open(os.path.join(outdir, '%s-A-post.png' % f.key)).convert('RGB')
             for f in families]
     rh = row_height(imgs, cw, 700)
-    sheet = Image.new('RGB', (W, int(300 + rh + 120)), BG)
+    sheet = Image.new('RGB', (W, int(320 + rh + 130)), BG)
     d = ImageDraw.Draw(sheet)
-    d.text((W - M, 70), 'مولّد تصاميم «رمضان كريم» — خمس عائلات', font=font('cairo_xb', 74),
+    d.text((W - M, 34), 'مولّد تصاميم «رمضان كريم» — خمس عائلات', font=font('cairo_xb', 74),
            fill=GOLD, anchor='ra')
-    d.text((W - M, 168), 'five design families, one design system, produced by Instinct',
-           font=font('tajawal', 40), fill=INK, anchor='ra')
-    d.line([(M, 250), (W - M, 250)], fill=(50, 74, 62), width=2)
+    d.text((W - M, 176), 'five design families · one design system · produced by Instinct',
+           font=font('tajawal', 38), fill=MUTE, anchor='ra')
+    d.line([(M, 268), (W - M, 268)], fill=(50, 74, 62), width=2)
     x = M
     for f, im in zip(families, imgs):
-        w, h = paste_fit(sheet, im, x, 300, cw, 700)
-        d.rectangle([x + (cw - w) / 2 - 1, 299, x + (cw - w) / 2 + w, 300 + h],
+        w, h = paste_fit(sheet, im, x, 320, cw, 700)
+        d.rectangle([x + (cw - w) / 2 - 1, 319, x + (cw - w) / 2 + w, 320 + h],
                     outline=(58, 84, 70), width=1)
-        label(d, (x + cw / 2, 300 + rh + 26), f.name_ar, 44, GOLD, 'ma')
-        label(d, (x + cw / 2, 300 + rh + 78), f.name_en, 30, MUTE, 'ma')
+        label(d, (x + cw / 2, 320 + rh + 28), f.name_ar, 44, GOLD, 'ma')
+        label(d, (x + cw / 2, 320 + rh + 82), f.name_en, 30, MUTE, 'ma')
         x += cw + GAP
     os.makedirs(SHEETS, exist_ok=True)
     out = os.path.join(SHEETS, 'sheet-all-families.png')
