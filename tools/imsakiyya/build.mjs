@@ -130,39 +130,20 @@ for(const g of govs){
 }
 function rowImsak(r){let im=r.fajr[0]*60+r.fajr[1]-IMSakOFF();if(im<0)im+=1440;return t12(Math.floor(im/60)%24,im%60);}
 
-/* ---------- hub: the existing imsakiyya page + a governorate grid ---------- */
-let hub=fs.readFileSync(path.join(ROOT,'imsakiyya','index.html'),'utf8');
-hub=hub.replace('<meta name="robots" content="noindex,nofollow">','<meta name="robots" content="index,follow">');
-hub=hub.replace('<title>إمساكية رمضان ١٤٤٨ (٢٠٢٧) | مواقيت الإمساك والفجر والمغرب | رمضان كريم</title>',
-  '<title>إمساكية رمضان ١٤٤٨ (٢٠٢٧) لكل محافظات مصر | رمضان كريم</title>');
-hub=hub.replace(/<meta name="description" content="[^"]*">/,
-  '<meta name="description" content="إمساكية رمضان ١٤٤٨ هـ (٢٠٢٧) لكل محافظة مصرية: مواعيد الإمساك والإفطار والفجر والمغرب لكل يوم، بطريقة الهيئة المصرية العامة للمساحة، ولأي مدينة في العالم.">');
-if(!hub.includes('href="./gov.css"')){
-  hub=hub.replace('<link rel="stylesheet" href="../fonts.css?v=2">',
-    '<link rel="stylesheet" href="../fonts.css?v=2">\n<link rel="stylesheet" href="./gov.css">');
-} else {
-  // idempotent: an older run appended the link again on every rebuild
-  hub=hub.replace(/(<link rel="stylesheet" href="\.\/gov\.css">\n)+/,'<link rel="stylesheet" href="./gov.css">\n');
-}
-// grid section after the page head
-const grid=('<div class="govs noprint" style="margin-top:18px">'
+/* ---------- hub: built from tools/imsakiyya/hub-template.html, never from the live file ---------- */
+let hub=fs.readFileSync(path.join(HERE,'hub-template.html'),'utf8');
+const grid=govs.map(g=>`<a href="./${g.slug}/"><b>${g.gov}</b><span>${g.city}</span></a>`).join('');
+hub=hub.replace('{{GOVGRID}}','<div class="govs noprint" style="margin-top:18px">'
   +'<h2 style="text-align:center">إمساكية محافظتك</h2>'
-  +'<div class="govgrid">__GRID__</div>'
+  +'<div class="govgrid">'+grid+'</div>'
   +'<p class="hubnote">٢٧ محافظة · بطريقة الهيئة المصرية العامة للمساحة · الإمساك = الفجر ناقص ٢٠ دقيقة</p>'
-  +'</div>').replace('__GRID__',govs.map(g=>`<a href="./${g.slug}/"><b>${g.gov}</b><span>${g.city}</span></a>`).join(''));
-if(hub.includes('govgrid')){ console.log('hub already has the grid, leaving it as is'); }
-else { const headEnd=hub.indexOf('</div>',hub.indexOf('<p class="where">')); hub=hub.slice(0,headEnd+6)+grid+hub.slice(headEnd+6); }
-// imsak 10 -> 20 everywhere on the hub, and say the convention out loud
-hub=hub.replaceAll('-10*6e4','-20*6e4');
-hub=hub.replace('الإمساك = الفجر ناقص ١٠ دقائق','الإمساك = الفجر ناقص ٢٠ دقيقة زي إمساكية الهيئة المصرية للمساحة');
-hub=hub.replace('<h1>إمساكية رمضان ١٤٤٨</h1>','<h1>إمساكية رمضان ١٤٤٨</h1>');
-// static fallback rows on the hub: Cairo, same 20-minute convention (the page re-renders live anyway)
+  +'</div>');
 const cairo=govs.find(g=>g.slug==='cairo');
-const hubRows=daysFor(cairo).map(r=>rowHtml(r,true)).join('\n');
+const hubRows=daysFor(cairo).map(r=>rowHtml(r,false)).join('\n');
 hub=hub.replace(/(<tbody id="rows">)[\s\S]*?(<\/tbody>)/, (m,a,b)=>a+'\n'+hubRows+'\n'+b);
 fs.writeFileSync(`${OUT}/index.html`,hub);
 
 fs.writeFileSync(path.join(HERE,'manifest.json'),JSON.stringify(manifest,null,1));
 console.log('pages:',manifest.length+1);
 console.log('sample:',JSON.stringify(manifest[0]),JSON.stringify(manifest[26]));
-console.log('hub imsak 20:',hub.includes('-20*6e4'),'| note:',hub.includes('ناقص ٢٠ دقيقة زي إمساكية'));
+console.log('hub rows with fasting column:',/class="f" data-l="ساعات الصوم"/.test(hub),'| grid:',hub.includes('govgrid'),'| no placeholder:',!hub.includes('{{GOVGRID}}'));

@@ -8,8 +8,8 @@
 <meta name="description" content="امساكية رمضان ٢٠٢٧ في كفر الشيخ (رمضان ١٤٤٨ هـ): مواعيد الإمساك والإفطار والفجر والمغرب لكل يوم في كفر الشيخ، بطريقة الهيئة المصرية العامة للمساحة، مع جدول للطباعة وكارت تحمله معاك.">
 <link rel="canonical" href="https://ramadankarym.github.io/imsakiyya/kafrelsheikh/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ramadankarym.github.io/imsakiyya/kafrelsheikh/#page","url":"https://ramadankarym.github.io/imsakiyya/kafrelsheikh/","name":"امساكية رمضان ٢٠٢٧ في كفر الشيخ: مواعيد الإمساك والإفطار","description":"امساكية رمضان ٢٠٢٧ في كفر الشيخ (رمضان ١٤٤٨ هـ): مواعيد الإمساك والإفطار والفجر والمغرب لكل يوم في كفر الشيخ.","inLanguage":"ar","isPartOf":{"@id":"https://ramadankarym.github.io/#website"},"about":{"@type":"Thing","name":"امساكية رمضان ٢٠٢٧ في كفر الشيخ"},"primaryImageOfPage":{"@id":"https://ramadankarym.github.io/#social-card"},"dateModified":"2026-12-17"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"رمضان كريم","item":"https://ramadankarym.github.io/"},{"@type":"ListItem","position":2,"name":"إمساكية رمضان ١٤٤٨","item":"https://ramadankarym.github.io/imsakiyya/"},{"@type":"ListItem","position":3,"name":"إمساكية كفر الشيخ","item":"https://ramadankarym.github.io/imsakiyya/kafrelsheikh/"}]}]}</script>
-<link rel="stylesheet" href="../../fonts.css?v=2">
-<link rel="stylesheet" href="../page.css?v=2">
+<link rel="stylesheet" href="https://ramadankarym.github.io/fonts.css?v=2">
+<link rel="stylesheet" href="../page.css?v=3">
 <link rel="stylesheet" href="../gov.css?v=4">
 </head>
 <body>
@@ -122,6 +122,7 @@
   <p class="made">جميع الحقوق محفوظة <a class="brand-link" href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(228,199,131,.55);text-underline-offset:3px"><span class="rk-wordmark">رمضان كريم</span></a><br><a href="https://ramadankarym.github.io/terms/">شروط الاستخدام</a></p>
 </main>
 
+<script src="../imsakiyya-shared.js?v=1"></script>
 <script>
 (function(){
   var GOV='كفر الشيخ', GOVSLUG='kafrelsheikh';
@@ -146,16 +147,18 @@
   }
   var hit=null;
   trs.forEach(function(tr){ tr.classList.remove('today'); if(tr.dataset.iso===todayISO) hit=tr; });
-  if(hit){ hit.classList.add('today'); fillSummary(hit,'اليوم'); } else { fillSummary(trs[0],'أول يوم'); }
+  if(hit){ hit.classList.add('today'); fillSummary(hit,'اليوم'); if(window.RK) RK.paintRow(hit,true); } else { fillSummary(trs[0],'أول يوم'); }
 
   var sheet=$('sheet'),bg=$('sheet-bg'),x=$('sheet-x'),p3d=$('sheet3d'),lastRow=null;
-  var LAB=[['الإمساك',1,0],['الفجر',2,1],['الشروق',3,0],['الظهر',4,0],['العصر',5,0],['الإفطار (المغرب)',6,1],['العشاء',7,0]];
+  var LAB=[['الإمساك',1,'imsak'],['الفجر',2,'fajr'],['الشروق',3,'sunrise'],['الظهر',4,'dhuhr'],['العصر',5,'asr'],['الإفطار (المغرب)',6,'maghrib'],['العشاء',7,'isha']];
   function open(tr){var c=tr.cells;
     $('sheet-title').textContent=c[0].childNodes[0].textContent.trim();
     $('sheet-date').textContent=c[0].querySelector('small').textContent.trim();
-    var h=''; LAB.forEach(function(l){h+='<div'+(l[2]?' class="hi"':'')+'><span>'+l[0]+'</span><b>'+c[l[1]].textContent.trim()+'</b></div>';});
-    h+='<div class="hi fast"><span>ساعات الصوم</span><b>'+fastLen(c[2].textContent.trim(),c[6].textContent.trim())+'</b></div>';
+    var fj=c[2].textContent.trim(), mg=c[6].textContent.trim();
+    var h=''; LAB.forEach(function(l){h+='<div data-k="'+l[2]+'"><span>'+l[0]+'</span><b>'+c[l[1]].textContent.trim()+'</b></div>';});
+    h+='<div class="fast" data-k="fast"><span>ساعات الصوم</span><b>'+fastLen(fj,mg)+'</b></div>';
     $('sheet-times').innerHTML=h; lastRow=tr; sheet.hidden=false;
+    if(window.RK) RK.paintSheet($('sheet-times'),tr.classList.contains('today'),fj,mg);
     p3d.style.setProperty('--rx','0deg');p3d.style.setProperty('--ry','0deg');p3d.style.setProperty('--sc','1');
     sheet.classList.add('open');
   }
