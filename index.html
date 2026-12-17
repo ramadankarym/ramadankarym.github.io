@@ -745,7 +745,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       if(hlsLoading) return;
       hlsLoading=true;
       var sc=document.createElement('script');
-      sc.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+      sc.src='/vendor/hls.min.js';
       var fin=function(){ var q=hlsWaiters; hlsWaiters=[]; hlsLoading=false; q.forEach(function(fn){fn();}); };
       sc.onload=fin; sc.onerror=fin;
       document.head.appendChild(sc);
@@ -999,6 +999,6 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
     <ul class="ibt-list" id="ibt-list" aria-label="ابتهالات مختارة"></ul>
     <p class="ibt-credit">المصدر: إذاعة القرآن الكريم المصرية (<a href="https://misrquran.gov.eg/" target="_blank" rel="noopener noreferrer">misrquran.gov.eg</a>). الصوت بيتشغّل من عندهم مباشرة، والحقوق محفوظة لأصحابها، والموقع غير تابع للإذاعة.</p>
   </section>
-  <script src="./ibtihal.js?v=8" defer></script>
+  <script src="./ibtihal.js?v=9" defer></script>
 </body>
 </html>

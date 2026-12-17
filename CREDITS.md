@@ -63,7 +63,7 @@ Please check updates at: http://tanzil.net/updates/
 ## Libraries
 
 - **hls.js 1.5.17** — Apache License 2.0 (https://github.com/video-dev/hls.js/blob/master/LICENSE)
-  - Loaded from jsDelivr (https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js) only when a visitor starts the Quran radio, because the station's stream is HLS. Nothing else on the site uses a third-party library.
+  - Self-hosted in this repo as `vendor/hls.min.js` (license text: `vendor/hls.js-LICENSE.txt`), copied unmodified from https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js. It is loaded from our own origin only when a visitor starts the Quran radio, because the station's stream is HLS. No request goes to a CDN. Nothing else on the site uses a third-party library.
 
 ## Radio
 
