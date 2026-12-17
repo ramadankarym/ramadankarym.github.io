@@ -4,6 +4,8 @@ This file is the only rulebook for this repo. `CLAUDE.md` and `.github/copilot-i
 
 If a rule blocks what you were asked to do, stop and ask. Do not work around it.
 
+This file is also the single source of truth for the project's brand, voice, language and content rules, for the site, the cards, the reels, the shorts and the captions alike. The content pipelines keep working copies (`design_rules.md`, `voice_rules.md`, `copy_rules.md` in the content system); where one of them disagrees with this file, this file wins and the copy is corrected the same day.
+
 ## What this project is
 
 A static site: no build step, no server, no framework, no npm. GitHub Pages serves `main` at https://ramadankarym.github.io/ (Arabic) and `/en/`, with a Pi Browser copy at https://ramadankarym2985.pinet.com. Everything runs in the visitor's browser and nothing is uploaded anywhere.
@@ -15,6 +17,7 @@ So: no backend, no database, no sign-up of our own, no paid service. One third-p
 - The name is «رمضان كريم» / "Ramadan Kareem". Never a personal name, never "Ramadan1448", never a variant spelling.
 - The owner's real name appears in two places only: the author's structured data, the `Person` JSON-LD (`"name": "Hamada Zakaria Dawod"`, with his GitHub profile as `sameAs`), and the «من نحن» page at `/about/`, where he is named as the project's owner (his decision, Dec 16, 2026). Anywhere else a visitor can see it, it stays off: page text, design, images, videos, posts and visible metadata. The public name everywhere else stays «رمضان كريم». It also stays off the repo and commits. The copyright line is "جميع الحقوق محفوظة رمضان كريم" / "All rights reserved Ramadan Kareem".
 - The logo is his original drawing: brass cannon and wheels sitting outside the gold ring. Use the file as it is. Never redraw it, restyle it in 3D, extend the barrel, crop the ring, or recolour it. Only the favicon and the share image use the circle-cropped version.
+- The wordmark «رمضان كريم» sits on two lines — «رمضان» over «كريم» — at 80%, on cards, covers and posters (his rule, 18 Dec 2026). A one-line wordmark on a card is a defect, not a style choice.
 - The repo deliberately has no code license. Do not add one.
 
 ## Look
@@ -25,13 +28,46 @@ So: no backend, no database, no sign-up of our own, no paid service. One third-p
 - Check every change at phone and laptop width: text inside the frame with side margins, no overlap, no clipped logo, no empty hole in the layout.
 - Reduced motion: every animation stops when the OS asks, and all content stays readable. New motion obeys this too.
 
+## Language
+
+- A hadith, a Quranic verse, the narration of a prophetic dialogue, and any quotation are written and spoken in fuṣḥā, verbatim, with their diacritics, exactly as the official source prints them. Never paraphrased, never reworded, never from memory.
+- Our own words — commentary, explanation, the caption, the on-screen line we wrote ourselves — are Egyptian colloquial. Not fuṣḥā, and never a mix of the two inside one sentence.
+- One piece may carry both registers, split by part: the quoted line in fuṣḥā, the explanation around it in Egyptian.
+- Only the quoted religious line takes full diacritics. Our own words carry none.
+- Never end a negation with ـش: «ما عندي» not «عنديش», «ما فيه» not «مفيش», «ما بحب» not «مابحبش».
+- Spelling he has corrected: «تهنئتك» with a hamza, not «تهنيتك»; «باقي» with a ي, not «باقى».
+- Egyptian in the soul too, not only in the words: short sentences, direct, warm, no filler and no speech-making tone.
+
 ## Voice and video
 
 - One fixed voice: the Egyptian male voice used in the countdown, street and iftar videos. Don't swap it, don't add a second narrator, don't change it without his OK.
 - Every spoken line appears on screen as text, in sync with the words.
+- Every reel and video carries our own voiceover. A music-only or a silent video is not finished: it is not delivered, not even as a draft for his look.
+- The text handed to the voice is fully vocalised (مشكول) word by word before generation, and the finished file is transcribed and compared to that text before any edit or scheduling. A wrong word means a re-record, not "close enough".
+- The on-screen text matches the narration line by line. A card never carries a line the voice does not say, and never a line from an older script.
+- The end card is spoken as well as printed: «رمضان كريم» and «كل عام وأنتم بخير» are heard, not only shown.
 - Background music is "Desert City" (Kevin MacLeod, CC BY 4.0), quietly under the voice, with the credit line at the end of the video and in the caption. Any other track must be free-licensed and listed in `CREDITS.md` before it ships.
 - No third-party footage, song or voice in our videos. A reference reel is read for its format only; its clips, audio and words are never reused.
 - Videos close on the logo end card with the link inside it, then the Facebook and TikTok buttons under the link.
+
+## Reels
+
+- Structure: content card or cards, then the counter card, then the end card. One reel a day, not two.
+- The counter is merged into the religious idea: the number shows briefly before the end card, not as a reel of its own.
+- The cover frame is inside the video, in the first second, before the hook: the hook line and the logo, no number.
+- The hook lands in the first three seconds, and the first Arabic word of the reel is not a number.
+- Scene boundaries come from the voice's own silence map, never from the eye.
+- Length is 20 to 30 seconds. Shorter reads rushed; longer loses the loop.
+- The end card holds at least 1.9 seconds after the last word.
+- No fade from zero at a scene start: the pipeline cuts, so a fade flashes an empty frame. A small y or scale nudge is allowed.
+
+## Cards
+
+- A card that quotes a hadith carries the full wording with its source and grade; dropping a word changes the hadith.
+- ﷺ does not go into card text: no Arabic font we ship has the glyph. Write «صلى الله عليه وسلم».
+- Noto Kufi's shadda reads as a shin and its ٥ reads as a ٠ at card size. Any line with diacritics, and any source line with a number, is drawn in Noto Naskh Arabic Bold.
+- No YouTube icon or wordmark on any card, cover or frame.
+- Every card is rendered at full size and looked at with the eye before it is sent. Coordinates and a passing script are not a check.
 
 ## Religion and facts
 
@@ -50,7 +86,20 @@ So: no backend, no database, no sign-up of our own, no paid service. One third-p
 
 - Every post points at the counter and one of its services, and at all four places: the site, the Facebook page, the Facebook group, TikTok `@ramadankarym`.
 - Every caption ends with the arrow line 👇 then 🔗 https://ramadankarym.github.io/, then the hashtag set. Keep it short: Meta flags long captions with many tags, which is why the set went from 8 to 5 in December 2026.
+- The counter is mentioned inside a natural sentence, worded for each platform, never as a separate line at the end and never twice in one caption.
+- A caption that carries recitation puts the audio source next to the reciter's name: «المصدر: MP3Quran» or «المصدر: Quran Foundation (quran.com)».
 - Nothing is published or posted without his explicit approval. Deliver the file and the caption, show a preview, and wait for his yes.
+
+## Repetition
+
+- No wording repeats inside 30 days. A line 85% or more similar to one already used counts as a repeat.
+- No pattern repeats inside 5 days, and only with new wording when it does.
+
+## People in images
+
+- Ordinary, generic people are allowed in images and video, with every tool and style available to us.
+- Two things are forbidden: depicting or imitating a real, identifiable person, and any figure that reads as a religious figure (a prophet, a companion, a man of religion marked as one), or any visual hint of one.
+- Anyone who appears is an ordinary, unspecified person, with no religious marker.
 
 ## Money
 
@@ -67,3 +116,4 @@ So: no backend, no database, no sign-up of our own, no paid service. One third-p
 - Arabic and English stay in step: a new page or feature ships in Arabic and gets its `/en/` counterpart.
 - `CREDITS.md` is updated with every asset added.
 - Don't delete a page the site links to or Google has indexed; redirect instead.
+
