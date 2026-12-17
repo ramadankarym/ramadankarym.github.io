@@ -231,24 +231,86 @@ async function buildSoundtrack(secs) {
   return track ? { track, stop: () => { nodes.forEach((n) => { try { n.stop(); } catch { /* already stopped */ } }); track.stop(); } } : null;
 }
 
-// ---- Font size choice under each text box ----
+// ---- Font size: one control for the whole card, per-line overrides behind "more options" ----
 const SIZE_OPTS = [0.8, 1, 1.25];
 const SIZE_LABELS = { ar: ['صغير', 'وسط', 'كبير'], en: ['Small', 'Medium', 'Large'] };
 const SIZE_ARIA = { ar: 'حجم الخط', en: 'Font size' };
-const SIZE_CSS = '.rk-size { display: flex; align-items: center; gap: 6px; }\n.rk-size-label { color: #9caf9f; font-size: 12px; margin-inline-end: 4px; }\n.rk-size button { flex: 1; min-height: 36px; padding: 0 8px; border: 1px solid rgba(228, 199, 131, .22); border-radius: 9px; color: #ecd8a4; background: rgba(7, 27, 23, .55); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }\n.rk-size button[aria-pressed="true"] { border-color: #e4c783; background: rgba(228, 199, 131, .2); color: #fff4d2; }\n.rk-size button:focus-visible { outline: 2px solid #e4c783; outline-offset: 2px; }\n';
+const SIZE_AUTO = { ar: 'تلقائي', en: 'Auto' };
+const SIZE_HINT = { ar: 'تلقائي بيظبط كل سطر على قد طول النص. عايز تتحكم في سطر لوحده؟ افتح «خيارات أكتر».', en: 'Auto fits every line to its length. Want one line on its own? Open "More options".' };
+const MORE_LABEL = { ar: 'خيارات أكتر', en: 'More options' };
+const SIZE_KEYS = ['opener', 'line1', 'line2', 'closing', 'name'];
+const SIZE_MODES = ['auto', 'small', 'medium', 'large'];
+const SIZE_CSS = '.rk-size { display: flex; align-items: center; gap: 6px; }\n'
+  + '.rk-size-label { color: #9caf9f; font-size: 12px; margin-inline-end: 4px; }\n'
+  + '.rk-size button { flex: 1; min-height: 36px; padding: 0 8px; border: 1px solid rgba(228, 199, 131, .22); border-radius: 9px; color: #ecd8a4; background: rgba(7, 27, 23, .55); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }\n'
+  + '.rk-size button[aria-pressed="true"] { border-color: #e4c783; background: rgba(228, 199, 131, .2); color: #fff4d2; }\n'
+  + '.rk-size button:focus-visible { outline: 2px solid #e4c783; outline-offset: 2px; }\n'
+  + '.rk-size-hint { margin: 0; color: #9caf9f; font-size: 12px; line-height: 1.7; }\n'
+  + '.rk-adv { border: 1px solid rgba(228, 199, 131, .18); border-radius: 12px; background: rgba(228, 199, 131, .03); }\n'
+  + '.rk-adv summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; padding: 11px 13px; color: #dbcea9; font-size: 13px; font-weight: 600; list-style: none; }\n'
+  + '.rk-adv summary::-webkit-details-marker { display: none; }\n'
+  + '.rk-adv summary::after { content: "\\2039"; color: #e4c783; font-size: 15px; transform: rotate(-90deg); transition: transform .2s ease; }\n'
+  + '.rk-adv[open] summary::after { transform: rotate(90deg); }\n'
+  + '.rk-adv-body { display: flex; flex-direction: column; gap: 10px; padding: 2px 13px 13px; }';
+function masterValue() { return { small: 0.8, medium: 1, large: 1.25 }[state.sizeMode] || 1; }
+function effSizes() {
+  if (state.sizeMode === 'custom') return state.sizes;
+  const v = masterValue();
+  return { opener: v, line1: v, line2: v, closing: v, name: v };
+}
 function renderSizeRow(key) {
   const row = document.querySelector(`.rk-size[data-key="${key}"]`);
   if (!row) return;
-  row.querySelector('.rk-size-label').textContent = SIZE_ARIA[state.lang];
+  const lab = $('t-' + key);
+  row.querySelector('.rk-size-label').textContent = lab ? lab.textContent.trim() : SIZE_ARIA[state.lang];
   row.querySelectorAll('button').forEach((b, i) => {
     b.textContent = SIZE_LABELS[state.lang][i];
-    b.setAttribute('aria-pressed', String(state.sizes[key] === SIZE_OPTS[i]));
+    b.setAttribute('aria-pressed', String(state.sizeMode === 'custom' && state.sizes[key] === SIZE_OPTS[i]));
   });
 }
+function renderMasterSize() {
+  const row = document.querySelector('.rk-size-master');
+  if (!row) return;
+  row.querySelector('.rk-label').textContent = SIZE_ARIA[state.lang];
+  row.querySelectorAll('button').forEach((b, i) => {
+    b.textContent = i === 0 ? SIZE_AUTO[state.lang] : SIZE_LABELS[state.lang][i - 1];
+    b.setAttribute('aria-pressed', String(state.sizeMode === SIZE_MODES[i]));
+  });
+  row.querySelector('.rk-size-hint').textContent = SIZE_HINT[state.lang];
+}
+function advAudioLabel() {
+  const L = state.lang;
+  let voice = false, on = false;
+  try { voice = !!(audio && audio.voiceBlob); } catch (e) { voice = false; }
+  try { on = !!($('rk-music') && $('rk-music').checked); } catch (e) { on = false; }
+  if (voice) return L === 'en' ? 'your voice' : 'صوتك';
+  if (on) return L === 'en' ? 'background music' : 'موسيقى خلفية';
+  return L === 'en' ? 'no sound' : 'بدون صوت';
+}
+function renderAdvLabel() {
+  const sm = document.querySelector('.rk-adv summary');
+  if (sm) sm.textContent = MORE_LABEL[state.lang] + ' · ' + advAudioLabel();
+}
 function injectSizes() {
-  if (document.querySelector('.rk-size')) return;
+  if (document.querySelector('.rk-size-master')) return;
   const st = document.createElement('style'); st.textContent = SIZE_CSS; document.head.appendChild(st);
-  ['opener', 'line1', 'line2', 'closing', 'name'].forEach((key) => {
+  const anchor = $('rk-name') ? $('rk-name').closest('.rk-field') : null;
+  const host = anchor ? anchor.parentNode : $('rk-controls');
+  if (!host) return;
+  const field = document.createElement('div');
+  field.className = 'rk-field rk-size-master';
+  field.innerHTML = '<span class="rk-label"></span><div class="rk-pills" role="group"><button class="rk-pill" type="button"></button><button class="rk-pill" type="button"></button><button class="rk-pill" type="button"></button><button class="rk-pill" type="button"></button></div><p class="rk-size-hint"></p>';
+  field.querySelector('.rk-pills').setAttribute('aria-label', SIZE_ARIA[state.lang]);
+  field.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+    state.sizeMode = SIZE_MODES[i];
+    renderMasterSize(); SIZE_KEYS.forEach(renderSizeRow);
+    startPreview();
+  }));
+  const adv = document.createElement('details');
+  adv.className = 'rk-adv';
+  adv.innerHTML = '<summary></summary><div class="rk-adv-body"></div>';
+  const body = adv.querySelector('.rk-adv-body');
+  SIZE_KEYS.forEach((key) => {
     const input = $('rk-' + key);
     if (!input) return;
     const row = document.createElement('div');
@@ -256,15 +318,20 @@ function injectSizes() {
     row.innerHTML = '<span class="rk-size-label"></span><button type="button"></button><button type="button"></button><button type="button"></button>';
     row.setAttribute('aria-label', SIZE_ARIA[state.lang]);
     row.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+      const cur = effSizes();
+      state.sizes = { opener: cur.opener, line1: cur.line1, line2: cur.line2, closing: cur.closing, name: cur.name };
       state.sizes[key] = SIZE_OPTS[i];
-      renderSizeRow(key);
+      state.sizeMode = 'custom';
+      SIZE_KEYS.forEach(renderSizeRow); renderMasterSize();
       startPreview();
     }));
-    input.insertAdjacentElement('afterend', row);
-    renderSizeRow(key);
+    body.appendChild(row);
   });
+  if (anchor) anchor.insertAdjacentElement('afterend', field); else host.appendChild(field);
+  field.insertAdjacentElement('afterend', adv);
+  renderMasterSize(); renderAdvLabel(); SIZE_KEYS.forEach(renderSizeRow);
 }
-function applySizeLang() { ['opener', 'line1', 'line2', 'closing', 'name'].forEach(renderSizeRow); }
+function applySizeLang() { renderMasterSize(); renderAdvLabel(); SIZE_KEYS.forEach(renderSizeRow); }
 
 function micMime() {
   for (const m of ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus']) {
@@ -280,6 +347,7 @@ function setVoiceUi(mode) {
   del.hidden = mode !== 'ready';
   play.textContent = s().voicePlay;
   del.textContent = s().voiceDel;
+  try { renderAdvLabel(); } catch (e) { /* labels not injected yet */ }
 }
 function clearVoice() {
   audio.voice = null; audio.voiceBlob = null;
@@ -374,9 +442,17 @@ function injectSound() {
   try { injectPin(); } catch (e) { console.warn(e); }
   try { injectSizes(); } catch (e) { console.warn(e); }
   const st = document.createElement('style'); st.textContent = SOUND_CSS; document.head.appendChild(st);
-  const anchor = $('rk-duration').closest('.rk-field');
   const tpl = document.createElement('template'); tpl.innerHTML = SOUND_HTML.trim();
-  anchor.parentNode.insertBefore(tpl.content.firstElementChild, anchor);
+  const node = tpl.content.firstElementChild;
+  const adv = document.querySelector('.rk-adv-body');
+  if (adv) adv.appendChild(node);
+  else {
+    const anchor = $('rk-duration').closest('.rk-field');
+    anchor.parentNode.insertBefore(node, anchor);
+  }
+  const music = $('rk-music');
+  if (music) music.addEventListener('change', renderAdvLabel);
+  renderAdvLabel();
 }
 const CREDIT = {
   ar: 'الموسيقى: «Desert City» تأليف Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>)، رخصة <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.',
@@ -387,7 +463,7 @@ const canvas = $('rk-canvas');
 const state = {
   lang: (document.documentElement.lang || 'ar').toLowerCase().startsWith('en') ? 'en' : 'ar',
   template: 'night', format: /iphone|ipad|ipod/i.test(navigator.userAgent || '') ? 'portrait' : 'story', duration: 8, recording: false, video: null, photo: null, ink: '',
-  sizes: { opener: 1, line1: 1, line2: 1, closing: 1, name: 1 },
+  sizes: { opener: 1, line1: 1, line2: 1, closing: 1, name: 1 }, sizeMode: 'auto',
 };
 
 function pickMime() {
@@ -428,7 +504,7 @@ const s = () => STR[state.lang];
 function sceneText() {
   return {
     opener: $('rk-opener').value, line1: $('rk-line1').value, line2: $('rk-line2').value, closing: $('rk-closing').value, name: $('rk-name').value,
-    namePrefix: $('rk-name').value.trim() ? s().namePrefix : '', sizes: state.sizes, font: 'Cairo, Tajawal, sans-serif', dir: s().dir, photo: state.photo, ink: state.ink || undefined,
+    namePrefix: $('rk-name').value.trim() ? s().namePrefix : '', sizes: effSizes(), font: 'Cairo, Tajawal, sans-serif', dir: s().dir, photo: state.photo, ink: state.ink || undefined,
   };
 }
 

@@ -169,12 +169,12 @@ h1 .ramadan-word::after { right: -12px; content: '✧'; transform: translate(100
 .rk-range { width: 100%; accent-color: #e4c783; }
 .rk-make { gap: 10px; min-height: 48px; margin-top: 4px; font-size: 15px; }
 .rk-make[disabled] { cursor: default; opacity: .55; transform: none; }
-.rk-note { margin: 0; color: #e8b4a0; font-size: 12px; line-height: 1.8; }
+.rk-note { margin: 0; color: #eebfae; font-size: 12.5px; line-height: 1.8; }
 .rk-result { display: flex; flex: 1 1 100%; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; }
 .rk-result video { width: min(100%, 270px); max-height: 60vh; border: 1px solid rgba(226, 205, 159, .22); border-radius: 14px; background: #000; box-shadow: 0 14px 44px rgba(0, 0, 0, .3); }
-.rk-meta { margin: 0; color: #9caf9f; font-size: 12px; }
+.rk-meta { margin: 0; color: #b0c4b7; font-size: 12.5px; }
 .rk-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
-.creator-credit { margin: 18px 12px 0; color: #778c7f; font-size: 11px; line-height: 1.9; }
+.creator-credit { margin: 18px 12px 0; color: #9db4a6; font-size: 12.5px; line-height: 1.9; }
 @media (max-width: 560px) {
   .creator { padding: 24px 16px 26px; }
   .creator-title { font-size: 25px; }
@@ -216,4 +216,4 @@ html[lang="en"] .creator-controls { text-align: left; }
 .rk-file-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin: 4px 0; padding: 0 18px; border: 1px solid rgba(228, 199, 131, .33); border-radius: 999px; color: #ecd8a4; background: rgba(228, 199, 131, .07); cursor: pointer; font-size: 13px; font-weight: 600; transition: background .2s ease, border-color .2s ease; }
 .rk-file-btn:hover { border-color: rgba(228, 199, 131, .6); background: rgba(228, 199, 131, .13); }
 [hidden] { display: none !important; }
-.made-by { margin: 4px auto 10px; color: #6f8478; font-size: 11px; letter-spacing: .02em; text-align: center; }
+.made-by { margin: 4px auto 10px; color: #93a89a; font-size: 12px; letter-spacing: .02em; text-align: center; }
