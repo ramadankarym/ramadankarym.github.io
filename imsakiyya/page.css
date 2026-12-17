@@ -137,8 +137,6 @@ tbody tr:active{background:rgba(228,199,131,.12)}
 .times div.next{background:rgba(228,199,131,.20);border-color:rgba(228,199,131,.62)}
 .times div.next span{color:#e6d6ae}
 .times div.next b{color:#ffe6a8}
-/* ساعات الصوم سطر لوحده آخر الكارت، مش خانة وسط الصلوات */
-.times div.fast{grid-column:1/-1;margin-top:2px;border-top:1px dashed rgba(228,199,131,.2)}
 td.next{background:rgba(228,199,131,.16)!important;border-radius:12px}
 
 
