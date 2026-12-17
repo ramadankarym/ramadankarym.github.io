@@ -32,6 +32,9 @@ on:
     # served by the story step below, which waits for it in the queue run.
     - cron: "0 17 * * *"
   push:
+    # main only: any other branch (a PR branch, a diagnostic branch) must never
+    # reach the PAGE_TOKEN job, even when it touches the script or posts.json.
+    branches: [main]
     paths:
       - .github/workflows/schedule-facebook-posts.yml
       - scripts/schedule-posts.mjs
@@ -49,12 +52,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.ref_name }}
 
       - name: Set up Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22"
 
