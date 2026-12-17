@@ -34,6 +34,7 @@ const GOLD_SOFT = '#f0d796';
 const CREAM = '#fdf3d7';
 const NIGHT = '#04120e';
 const FONT_AR = 'Amiri, serif';
+const FONT_BRAND = 'Lalezar, Amiri, serif';
 const FONT_UI = 'Tajawal, Cairo, sans-serif';
 const FONT_NUM = 'Cairo, Tajawal, sans-serif';
 
@@ -195,6 +196,26 @@ function fanous(ctx, x, topY, w, alpha, chainFrom) {
   ctx.restore();
 }
 
+// The selected hero artwork is the only source for the card's display crescent.
+const CRESCENT_URL = new URL('../brand/assets/crescent/crescent.svg', import.meta.url).href;
+let crescentImage = null, crescentReady = null;
+function loadCrescent() {
+  if (!crescentReady) crescentReady = new Promise((resolve) => {
+    const image = new Image();
+    image.decoding = 'async';
+    image.onload = () => { crescentImage = image; resolve(); };
+    image.onerror = resolve;
+    image.src = CRESCENT_URL;
+  });
+  return crescentReady;
+}
+function paintCrescent(ctx, cx, cy, r) {
+  if (!crescentImage) return;
+  // The visible circle is centered on (94, 100), radius 62, in a 200-unit box.
+  const k = r / 62;
+  ctx.drawImage(crescentImage, cx - 94 * k, cy - 100 * k, 200 * k, 200 * k);
+}
+
 function bgHilal(ctx, W, H) {
   const g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, '#03130f');
@@ -205,44 +226,7 @@ function bgHilal(ctx, W, H) {
   starField(ctx, W, H, 21, 110, H * 0.55);
 
   const cx = W * 0.22, cy = H * 0.128, R = W * 0.088;
-  const halo = ctx.createRadialGradient(cx, cy, R * 0.7, cx, cy, R * 2.05);
-  halo.addColorStop(0, 'rgba(255,222,150,0.20)');
-  halo.addColorStop(1, 'rgba(255,222,150,0)');
-  ctx.fillStyle = halo;
-  ctx.fillRect(0, 0, W, H);
-
-  const crescent = () => {
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.arc(cx + R * 0.44, cy - R * 0.16, R * 0.86, 0, Math.PI * 2, true);
-  };
-  const gold = ctx.createLinearGradient(cx - R, cy - R, cx + R * 0.5, cy + R);
-  gold.addColorStop(0, '#fff6d6');
-  gold.addColorStop(0.42, '#f0c877');
-  gold.addColorStop(1, '#a9762a');
-  ctx.save();
-  ctx.fillStyle = gold;
-  crescent();
-  ctx.fill();
-  // rim light and inner shading so it reads as a crescent, not a flat disc
-  ctx.save();
-  crescent();
-  ctx.clip();
-  ctx.beginPath();
-  ctx.arc(cx + R * 0.44, cy - R * 0.16, R * 0.86, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(86,56,12,0.20)';
-  ctx.lineWidth = 26;
-  ctx.stroke();
-  ctx.strokeStyle = 'rgba(86,56,12,0.34)';
-  ctx.lineWidth = 9;
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(cx, cy, R, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255,248,220,0.55)';
-  ctx.lineWidth = 5;
-  ctx.stroke();
-  ctx.restore();
-  ctx.restore();
+  paintCrescent(ctx, cx, cy, R);
   sparkle(ctx, cx + R * 1.62, cy - R * 1.1, 10, GOLD, 0.85);
   sparkle(ctx, cx + R * 0.95, cy + R * 1.45, 6, GOLD, 0.55);
 
@@ -831,18 +815,7 @@ function bgNile(ctx, W, H) {
   starField(ctx, W, H, 37, 95, H * 0.52);
   // crescent moon over the river
   const cx = W * 0.30, cy = H * 0.135, R = W * 0.072;
-  glowBall(ctx, cx, cy, R * 3, '255,222,150', 0.20);
-  const gold = ctx.createLinearGradient(cx - R, cy - R, cx + R * 0.5, cy + R);
-  gold.addColorStop(0, '#fff6d6');
-  gold.addColorStop(0.42, '#f0c877');
-  gold.addColorStop(1, '#a9762a');
-  ctx.save();
-  ctx.fillStyle = gold;
-  ctx.beginPath();
-  ctx.arc(cx, cy, R, 0, Math.PI * 2);
-  ctx.arc(cx + R * 0.44, cy - R * 0.16, R * 0.86, 0, Math.PI * 2, true);
-  ctx.fill();
-  ctx.restore();
+  paintCrescent(ctx, cx, cy, R);
   // the water
   const water = ctx.createLinearGradient(0, waterTop, 0, H);
   water.addColorStop(0, 'rgba(18,58,45,0.98)');
@@ -1734,15 +1707,20 @@ export function drawCard(ctx, W, H, opt) {
   ctx.shadowColor = ink ? ink.glow : 'rgba(246,200,96,0.40)';
   ctx.shadowBlur = 34;
   ctx.fillStyle = ink ? ink.hero : GOLD;
-  ctx.font = `700 ${family ? 78 : 96}px ${FONT_AR}`;
-  ctx.fillText('رمضان كريم', W / 2, 402);
+  // the brand name is the mark itself: «رمضان» over «كريم» at 80% of it, centred on each other
+  const wmTop = family ? 78 : 96;
+  const wmY = 378;
+  ctx.font = `400 ${wmTop}px ${FONT_BRAND}`;
+  ctx.fillText('رمضان', W / 2, wmY);
+  ctx.font = `400 ${wmTop * 0.8}px ${FONT_BRAND}`;
+  ctx.fillText('كريم', W / 2, wmY + wmTop * 0.78);
   ctx.restore();
 
   ctx.fillStyle = ink ? ink.body : 'rgba(253,243,215,0.90)';
   ctx.font = `500 34px ${FONT_UI}`;
-  ctx.fillText(opt.subtitle || 'رمضان ١٤٤٨ هـ · فبراير ٢٠٢٧', W / 2, 492);
+  ctx.fillText(opt.subtitle || 'رمضان ١٤٤٨ هـ · فبراير ٢٠٢٧', W / 2, 506);
 
-  dividerOrnament(ctx, W, 556);
+  dividerOrnament(ctx, W, 566);
 
   // The closing block stands on a fixed floor above the mosque ornament: the
   // same positions on every card, with or without a sender. The names list is
@@ -1833,7 +1811,17 @@ export function drawCard(ctx, W, H, opt) {
     ctx.shadowColor = ink ? ink.glow : 'rgba(246,200,96,0.35)';
     ctx.shadowBlur = 14;
     ctx.fillStyle = ink ? ink.body : 'rgba(240,215,150,0.96)';
-    ctx.fillText(line, W / 2, ySenderLine);
+    if (senderIsBrand) {
+      const mark = 'رمضان كريم';
+      const prefix = `من ${sender.slice(0, -mark.length)}`;
+      const prefixW = ctx.measureText(prefix).width;
+      const senderFont = ctx.font;
+      ctx.font = `400 ${s}px ${FONT_BRAND}`;
+      const markW = ctx.measureText(mark).width;
+      ctx.fillText(mark, (W - prefixW) / 2, ySenderLine);
+      ctx.font = senderFont;
+      ctx.fillText(prefix, (W + markW) / 2, ySenderLine);
+    } else ctx.fillText(line, W / 2, ySenderLine);
     ctx.restore();
   }
 
@@ -1860,7 +1848,15 @@ export function drawCard(ctx, W, H, opt) {
   if (!senderIsBrand) {
     ctx.fillStyle = ink ? ink.quiet : 'rgba(253,243,215,0.72)';
     ctx.font = `500 26px ${FONT_UI}`;
-    ctx.fillText('من موقع رمضان كريم', W / 2, yCredit);
+    const creditLead = 'من موقع ';
+    const wordmark = 'رمضان كريم';
+    const leadW = ctx.measureText(creditLead).width;
+    const creditFont = ctx.font;
+    ctx.font = `400 26px ${FONT_BRAND}`;
+    const markW = ctx.measureText(wordmark).width;
+    ctx.fillText(wordmark, (W - leadW) / 2, yCredit);
+    ctx.font = creditFont;
+    ctx.fillText(creditLead, (W + markW) / 2, yCredit);
   }
 
   ctx.save();
@@ -1886,6 +1882,8 @@ export async function loadCardAssets(logoUrl) {
   try {
     await Promise.all([
       logoReady,
+      loadCrescent(),
+      document.fonts.load('400 96px Lalezar', 'رمضان كريم'),
       document.fonts.load(`700 100px ${FONT_AR}`, 'رمضان كريم'),
       document.fonts.load(`400 100px ${FONT_AR}`, 'رمضان كريم'),
       document.fonts.load(`500 40px ${FONT_UI}`, 'رمضان كريم'),

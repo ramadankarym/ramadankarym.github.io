@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="اكتب اللي نفسك تصلحه في رمضان، وخد خطة ٣٠ يوم خطوة كل يوم، وكارت تنزّله وتشاركه.">
 <meta name="twitter:image" content="https://ramadankarym.github.io/social-card-v2.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../icon-logo-32.png">
-<link rel="stylesheet" href="../fonts.css?v=1">
+<link rel="stylesheet" href="../fonts.css?v=2">
 <style>
 :root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17;--line:rgba(228,199,131,.28)}
 *{box-sizing:border-box}
@@ -250,7 +250,7 @@ details p{margin:10px 0 0;font-size:14.5px}
 
   <p class="privacy">كل حاجة في متصفحك: كلامك وخطتك وكارتك. مفيش بيانات بتتسجل عندنا ولا بتتبعت، ومفيش تتبع على الصفحة دي. التواريخ تقديرية لحد ما دار الإفتاء تعلن.</p>
 
-  <p class="made">جميع الحقوق محفوظة <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener">رمضان كريم</a><br><a href="../">العدّاد التنازلي</a> &middot; <a href="../qada/">قضاء الصيام</a> &middot; <a href="../adhkar/">الأذكار</a> &middot; <a href="../card/">كارت التهنئة</a> &middot; <a href="../about/">من نحن</a> &middot; <a href="../terms/">شروط الاستخدام</a> &middot; <a href="../privacy/">الخصوصية</a></p>
+  <p class="made">جميع الحقوق محفوظة <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener"><span class="rk-wordmark">رمضان كريم</span></a><br><a href="../">العدّاد التنازلي</a> &middot; <a href="../qada/">قضاء الصيام</a> &middot; <a href="../adhkar/">الأذكار</a> &middot; <a href="../card/">كارت التهنئة</a> &middot; <a href="../about/">من نحن</a> &middot; <a href="../terms/">شروط الاستخدام</a> &middot; <a href="../privacy/">الخصوصية</a></p>
 </main>
 
 <script type="application/ld+json">
@@ -265,7 +265,7 @@ details p{margin:10px 0 0;font-size:14.5px}
 ]}
 </script>
 <script src="../khotta-plan.js"></script>
-<script src="../khotta-card.js"></script>
+<script src="../khotta-card.js?v=2"></script>
 <script>
 (function () {
   'use strict';
@@ -593,6 +593,7 @@ details p{margin:10px 0 0;font-size:14.5px}
   renderChips();
   syncMode();
   loadLogo();
+  if (document.fonts) document.fonts.load('400 28px Lalezar', 'رمضان كريم Ramadan Kareem').then(drawCard, function () {});
   var restored = restore();
   if (q.get('go') === '1' && goalEl.value.trim()) {
     if (!state.touched) autoDetect();

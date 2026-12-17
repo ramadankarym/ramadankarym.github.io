@@ -74,7 +74,7 @@ def frame(n,ar,title,desc,body,cite=None):
 <meta property="og:image" content="{BASE}/social-card-v2.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}icon-logo-32.png">
-<link rel="stylesheet" href="{up}fonts.css?v=1">
+<link rel="stylesheet" href="{up}fonts.css?v=2">
 <link rel="stylesheet" href="{up}days/days.css">
 <script type="application/ld+json">{json.dumps(structured,ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>
 </head>
@@ -82,7 +82,7 @@ def frame(n,ar,title,desc,body,cite=None):
 <nav class="top" aria-label="{'التنقل الرئيسي' if ar else 'Main navigation'}"><a class="pill" href="{home}">{'الرئيسية' if ar else 'Home'}</a><a class="pill" lang="{'en' if ar else 'ar'}" href="{other}">{'English' if ar else 'العربية'}</a></nav>
 <main>
 {body}
-<footer><p>{'جميع الحقوق محفوظة رمضان كريم' if ar else 'All rights reserved Ramadan Kareem'}</p><p><a href="{home}">{'عداد رمضان' if ar else 'Ramadan countdown'}</a> · <a href="{up}privacy/">{'الخصوصية' if ar else 'Privacy'}</a></p></footer>
+<footer><p>{'جميع الحقوق محفوظة <span class="rk-wordmark">رمضان كريم</span>' if ar else 'All rights reserved <span class="rk-wordmark">Ramadan Kareem</span>'}</p><p><a href="{home}">{'عداد رمضان' if ar else 'Ramadan countdown'}</a> · <a href="{up}privacy/">{'الخصوصية' if ar else 'Privacy'}</a></p></footer>
 </main>
 {f'<script src="{up}countdown-core.js" defer></script><script src="{up}days/live.js" defer></script>' if n else ''}
 </body>

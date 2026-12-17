@@ -189,7 +189,16 @@
 
     ctx.fillStyle = MUTED;
     ctx.font = '400 28px Tajawal, sans-serif';
-    ctx.fillText(ar ? 'من رمضان كريم' : 'From Ramadan Kareem', W / 2, H - 122);
+    const creditLead = ar ? 'من ' : 'From ';
+    const wordmark = ar ? 'رمضان كريم' : 'Ramadan Kareem';
+    const leadW = ctx.measureText(creditLead).width;
+    const creditFont = ctx.font;
+    const dir = ar ? 1 : -1;
+    ctx.font = '400 28px Lalezar, Tajawal, sans-serif';
+    const markW = ctx.measureText(wordmark).width;
+    ctx.fillText(wordmark, W / 2 - dir * leadW / 2, H - 122);
+    ctx.font = creditFont;
+    ctx.fillText(creditLead, W / 2 + dir * markW / 2, H - 122);
   }
 
   global.KhottaCard = { draw: draw };
