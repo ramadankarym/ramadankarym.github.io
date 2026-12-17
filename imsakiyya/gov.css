@@ -89,10 +89,18 @@
 th.f,td.f{color:#f0d796;font-weight:700}
 tbody tr.today td.f{color:#ffe6a8}
 @media screen and (max-width:699px){
-  /* مدة الصيام بقت خانة عادية في آخر الصف التاني، بنفس شكل باقي الخانات */
+  /* ساعات الصوم بقت خانة عادية في آخر الصف التاني، بنفس شكل باقي الخانات */
   td.f{color:#f3ead0;font-weight:400}
   tbody tr.today td.f{color:#f3ead0}
 }
 @media print{
   td.f,th.f{color:#7a5a12!important;font-weight:700}
+}
+
+/* الإمساك احتياطي: علامة صغيرة جنبه، والهاي لايت بقى على الفجر والمغرب */
+td .opt{display:inline-block;margin-inline-start:5px;padding:0 6px;border-radius:999px;
+  border:1px solid rgba(228,199,131,.28);color:#9fb3a6;font-size:9.5px;font-weight:400;
+  vertical-align:middle;line-height:1.7}
+@media screen and (max-width:699px){
+  td .opt{display:block;margin:3px auto 0;padding:0 5px;font-size:8.5px;line-height:1.5;width:max-content}
 }

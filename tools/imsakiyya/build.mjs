@@ -52,12 +52,12 @@ function rowHtml(r,noFast){
   let fj=r.fajr[0]*60+r.fajr[1];
   let fast= (r.maghrib[0]*60+r.maghrib[1]) - fj; if(fast<0) fast+=1440;
   const fastT=ar(Math.floor(fast/60))+':'+arPad(fast%60);
-  const fastCell= noFast ? '' : `<td class="f" data-l="مدة الصيام">${fastT}</td>`;
+  const fastCell= noFast ? '' : `<td class="f" data-l="ساعات الصوم">${fastT}</td>`;
   const fajrT=t12(r.fajr[0],r.fajr[1]), maghT=t12(r.maghrib[0],r.maghrib[1]);
   const cls=[r.friday?'friday':''].filter(Boolean).join(' ');
   return `<tr class="${cls}" data-iso="${r.iso}" data-day="${r.i}"><td class="d">${ar(r.i)} رمضان<small>${r.weekday} ${r.date}</small></td>`
-    +`<td class="i" data-l="الإمساك">${imsakT}</td>`
-    +`<td data-l="الفجر">${fajrT}</td>`
+    +`<td data-l="الإمساك">${imsakT}<span class="opt">احتياطي</span></td>`
+    +`<td class="i" data-l="الفجر">${fajrT}</td>`
     +`<td data-l="الشروق">${t12(...r.sunrise)}</td>`
     +`<td data-l="الظهر">${t12(...r.dhuhr)}</td>`
     +`<td data-l="العصر">${t12(...r.asr)}</td>`
