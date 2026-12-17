@@ -388,6 +388,26 @@ function layoutLine(ctx, txt, weight, family, maxW, cap, floor, comfort) {
     return { rows: [txt], size: single };
 }
 
+// The brand name is set as the mark itself: the first word on top at full size and the
+// second under it at 80% of it, both centred on each other, instead of one long line.
+function layoutWordmark(ctx, words, family, maxWidth, maxSize, minSize) {
+    const SCALE = [1, 0.8];
+    const probe = 100;
+    ctx.font = `400 ${probe}px ${family}`;
+    const widest = Math.max(...words.map((w, i) => ctx.measureText(w).width * (SCALE[i] || 1)));
+    const at = (size) => widest * size / probe;
+    const rows = (size) => words.map((w, i) => size * (SCALE[i] || 1));
+    let hi = Math.max(maxSize, minSize);
+    if (at(hi) <= maxWidth) return { rows: words, size: hi, rowSizes: rows(hi) };
+    let lo = minSize;
+    for (let i = 0; i < 24; i++) {
+        const mid = (lo + hi) / 2;
+        if (at(mid) <= maxWidth) lo = mid; else hi = mid;
+    }
+    const size = Math.max(minSize, lo);
+    return { rows: words, size, rowSizes: rows(size) };
+}
+
 // ---------- text ink ----------
 // One colour for the whole greeting: white or gold. Every choice is checked against
 // the light behind the words, and a choice that would disappear on that light is swapped for
@@ -528,6 +548,7 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     const line1 = clean(text.line1);
     const brandTitle = /^(رمضان كريم|Ramadan Kareem)$/i.test(line1);
     const titleFamily = brandTitle ? `Lalezar, ${family}` : family;
+    const wmWords = brandTitle ? line1.split(/\s+/).filter(Boolean) : null;
     const line2 = clean(text.line2);
     const closing = clean(text.closing);
     const nameLine = `${text.namePrefix}${text.name}`.trim();
@@ -538,7 +559,9 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     //   title 1.00 > description <=.82/.70 > closing wish <=.54 > opener <=.46 > signature <=.38
     const SZ = text.sizes || {};
     const sc = (k) => (SZ[k] > 0 ? SZ[k] : 1);
-    const main = line1 ? layoutLine(ctx, line1, brandTitle ? 400 : 900, titleFamily, maxW, cap1 * sc('line1'), floor1 * Math.min(1, sc('line1')), comfort)
+    const main = line1 ? (wmWords && wmWords.length === 2
+        ? layoutWordmark(ctx, wmWords, titleFamily, maxW, cap1 * sc('line1'), floor1 * Math.min(1, sc('line1')))
+        : layoutLine(ctx, line1, brandTitle ? 400 : 900, titleFamily, maxW, cap1 * sc('line1'), floor1 * Math.min(1, sc('line1')), comfort))
         : { rows: [], size: cap1 * 0.8 };
     let size1 = main.size;
     const base1 = size1 / sc('line1');
@@ -549,7 +572,7 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
         items.push({ key, rows: L.rows, size: L.size, gap });
     };
     if (opener) add('opener', opener, 600, base1 * 0.46 * sc('opener'), base1 * 0.30 * Math.min(1, sc('opener')), comfort * 0.6, 1.30);
-    if (line1) items.push({ key: 'line1', rows: main.rows, size: size1, gap: 1.35 });
+    if (line1) items.push({ key: 'line1', rows: main.rows, size: size1, gap: 1.35, rowSizes: main.rowSizes });
     // the rule that sits between the title and this line needs a little more air than the
     // plain stack did, so the diamond never touches the letters above or below it
     if (line2) add('line2', line2, 700, base1 * (extra ? 0.70 : 0.82) * sc('line2'), base1 * 0.46 * Math.min(1, sc('line2')), comfort * 0.8, (hasPhotoEarly || opts.noOrn) ? 1.42 : 2.05);
@@ -568,18 +591,30 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     if (by('opener') && by('name') && by('name').size > by('opener').size * 0.9) by('name').size = by('opener').size * 0.9;
 
     if (!items.length) { ctx.restore(); return; }
-    const pitchOf = (it) => it.size * 1.30;
+    // rows are usually one size, but the brand mark sets its second word smaller, so every
+    // vertical measure goes through these helpers instead of assuming one row size
+    const rowSize = (it, i) => (it.rowSizes ? it.rowSizes[i] : it.size);
+    const pitchOf = (it, i) => (it.rowSizes ? it.rowSizes[i] * 0.80 : it.size * 1.30);
+    const rowOffsets = (it) => {
+        const o = [0];
+        for (let i = 1; i < it.rows.length; i++) o.push(o[i - 1] + pitchOf(it, i - 1));
+        return o;
+    };
+    const bottomOf = (it) => {
+        const o = rowOffsets(it);
+        return o[o.length - 1] + rowSize(it, it.rows.length - 1) * 0.5;
+    };
     const blockExtent = () => {
         let y = 0; const centers = []; let prev = null;
         items.forEach((it) => {
             if (prev) y += (prev.size + it.size) / 2 * it.gap - (prev.rows.length - 1) * 0 ;
             // distance from previous item's last row to this item's first row
             centers.push(y);
-            y += (it.rows.length - 1) * pitchOf(it);
+            y += rowOffsets(it)[it.rows.length - 1];
             prev = it;
         });
         const first = items[0], last = items[items.length - 1];
-        return { centers, top: -first.size / 2, bottom: y + last.size / 2 };
+        return { centers, top: -first.size / 2, bottom: y + rowSize(last, last.rows.length - 1) / 2 };
     };
     // keep the whole block inside the canvas height (matters on 16:9 and with all 5 fields)
     let ext = blockExtent();
@@ -594,9 +629,11 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     let crowded = false;
     if (ext.bottom - ext.top > maxBlock) {
         // never shrink below 52% so the type stays readable; any overflow past the zone gets a stronger band
-        const f = Math.max(0.52, maxBlock / (ext.bottom - ext.top));
+        // the stacked brand mark is taller than one line of the same size, so a card titled
+        // with it may have to shrink a little further before it sits inside its own zone
+        const f = Math.max(brandTitle ? 0.40 : 0.52, maxBlock / (ext.bottom - ext.top));
         crowded = f > maxBlock / (ext.bottom - ext.top) + 1e-6;
-        items.forEach((it) => { it.size *= f; });
+        items.forEach((it) => { it.size *= f; if (it.rowSizes) it.rowSizes = it.rowSizes.map((s) => s * f); });
         ext = blockExtent();
     }
     const spanTop = ext.top, spanBottom = ext.bottom;
@@ -684,7 +721,7 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
         for (let i = iTitle + 1; iTitle >= 0 && i < items.length; i++) { iNext = i; break; }
         if (iTitle >= 0 && iNext > iTitle) {
             const a = items[iTitle], b = items[iNext];
-            const aBottom = ext.centers[iTitle] + (a.rows.length - 1) * pitchOf(a) + a.size * 0.5;
+            const aBottom = ext.centers[iTitle] + bottomOf(a);
             const bTop = ext.centers[iNext] - b.size * 0.5;
             const oy = (aBottom + bTop) / 2 + shift;
             const ow = Math.min(W * 0.22, 180 * u);
@@ -715,14 +752,15 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
         const st = style[it.key];
         const ap = easeOutCubic(Math.max(0, Math.min(1, (t - st.delay) / 1.4)));
         ctx.globalAlpha = it.key === 'line1' ? appear : ap;
-        const size = it.key === 'line1' ? it.size * breathe : it.size;
         const isWordmark = brandTitle && it.key === 'line1';
-        ctx.font = `${isWordmark ? 400 : st.w} ${size}px ${isWordmark ? titleFamily : family}`;
+        const offs = rowOffsets(it);
         ctx.shadowColor = st.sh;
         ctx.shadowBlur = st.blur * u;
         ctx.fillStyle = st.fill;
         it.rows.forEach((row, i) => {
-            ctx.fillText(row, W / 2, ext.centers[idx] + i * pitchOf(it) + shift + rise * st.rise);
+            const size = rowSize(it, i) * (it.key === 'line1' ? breathe : 1);
+            ctx.font = `${isWordmark ? 400 : st.w} ${size}px ${isWordmark ? titleFamily : family}`;
+            ctx.fillText(row, W / 2, ext.centers[idx] + offs[i] + shift + rise * st.rise);
         });
     });
     ctx.restore();

@@ -1707,15 +1707,20 @@ export function drawCard(ctx, W, H, opt) {
   ctx.shadowColor = ink ? ink.glow : 'rgba(246,200,96,0.40)';
   ctx.shadowBlur = 34;
   ctx.fillStyle = ink ? ink.hero : GOLD;
-  ctx.font = `400 ${family ? 78 : 96}px ${FONT_BRAND}`;
-  ctx.fillText('رمضان كريم', W / 2, 402);
+  // the brand name is the mark itself: «رمضان» over «كريم» at 80% of it, centred on each other
+  const wmTop = family ? 78 : 96;
+  const wmY = 378;
+  ctx.font = `400 ${wmTop}px ${FONT_BRAND}`;
+  ctx.fillText('رمضان', W / 2, wmY);
+  ctx.font = `400 ${wmTop * 0.8}px ${FONT_BRAND}`;
+  ctx.fillText('كريم', W / 2, wmY + wmTop * 0.78);
   ctx.restore();
 
   ctx.fillStyle = ink ? ink.body : 'rgba(253,243,215,0.90)';
   ctx.font = `500 34px ${FONT_UI}`;
-  ctx.fillText(opt.subtitle || 'رمضان ١٤٤٨ هـ · فبراير ٢٠٢٧', W / 2, 492);
+  ctx.fillText(opt.subtitle || 'رمضان ١٤٤٨ هـ · فبراير ٢٠٢٧', W / 2, 506);
 
-  dividerOrnament(ctx, W, 556);
+  dividerOrnament(ctx, W, 566);
 
   // The closing block stands on a fixed floor above the mosque ornament: the
   // same positions on every card, with or without a sender. The names list is
