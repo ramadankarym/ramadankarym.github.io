@@ -104,11 +104,38 @@ class Composer:
 
     # -- blocks --------------------------------------------------------------
     def b_brand(self, b):
+        """The brand lockup: «رمضان» on top, «كريم» under it at 80%, centred.
+
+        Two lines, not one: the ratio and the stack are part of the identity, so
+        they are recorded in the manifest and checked on every render.
+        """
         size = b['size']
         key = self.f('brand')
+        ratio = self.st.get('brand_ratio', 0.80)
+        gap = self.st.get('brand_gap', 0.92)
+        ax, ay = b['anchor']
+        f1 = T.font(key, size)
+        f2 = T.font(key, size * ratio)
+        lay = paint.TypeLayer(self.img.size)
+        lay.text((ax, 0), 'رمضان', f1, anchor='mm')
+        lay.text((ax, size * gap), 'كريم', f2, anchor='mm')
+        box = lay.img.getbbox() or (0, 0, 0, 0)
+        dx = ax - (box[0] + box[2]) / 2.0
+        dy = ay - (box[1] + box[3]) / 2.0
+        lay = paint.TypeLayer(self.img.size)
+        lay.text((ax + dx, dy), 'رمضان', f1, anchor='mm')
+        lay.text((ax + dx, size * gap + dy), 'كريم', f2, anchor='mm')
+        box = lay.img.getbbox() or (0, 0, 0, 0)
+        grad = block_grad(self.img.size, box, self.grad())
         glow = (self.pal['glow'], size * 0.12, 0.16)
-        return self.text('brand', self.content['brand'], key, size, b['anchor'],
-                         b['align'], b['maxw'], max_lines=1, glow=glow, line_gap=1.15)
+        self.img = paint.paint_type(self.img, lay, fill=grad, glow=glow)
+        self.metrics.append(dict(role='brand', box=[int(v) for v in box],
+                                 size_u=round(size / self.u, 2),
+                                 planned_u=round(size / self.u, 2),
+                                 fit=1.0, lines=2, ratio=round(size * ratio / size, 3),
+                                 line_u=[round(size / self.u, 2),
+                                         round(size * ratio / self.u, 2)]))
+        return self.img
 
     def b_eyebrow(self, b):
         s = self.content.get('eyebrow', '')

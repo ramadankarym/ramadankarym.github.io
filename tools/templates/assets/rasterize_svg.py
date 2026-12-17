@@ -19,7 +19,11 @@ import sys
 
 
 def rasterize(svg_path, size, out_path, chrome='google-chrome'):
-    data = base64.b64encode(open(svg_path, 'rb').read()).decode()
+    svg = open(svg_path, encoding='utf-8').read()
+    # an inline SVG in HTML carries no xmlns; standalone it needs one to parse
+    if 'xmlns=' not in svg.split('>', 1)[0]:
+        svg = svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"', 1)
+    data = base64.b64encode(svg.encode('utf-8')).decode()
     html = """<!doctype html><html><body><script>
 const img = new Image();
 img.onload = () => {

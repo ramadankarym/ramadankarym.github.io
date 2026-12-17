@@ -41,6 +41,8 @@ class Base:
             outline=v.get('outline', False),
             head_gap=v.get('head_gap', 1.26),
             unit_ratio=v.get('unit_ratio', 0.44),
+            brand_ratio=0.80,
+            brand_gap=1.15,
         )
 
     def render(self, cv, v, content, seed=0):
@@ -91,7 +93,7 @@ class Base:
 
     def put_crescent(self, img, p, v, pal, glow_scale=2.2, glow_amt=None):
         size, center, tilt = self.crescent_spec(p, v)
-        amt = pal['glow_a'] * 0.45 if glow_amt is None else glow_amt
+        amt = pal['glow_a'] * 0.28 if glow_amt is None else glow_amt
         img = paint.add_glow(img, center, size * glow_scale, pal['glow'], amt, falloff=2.4)
         layer = assets.crescent(size, tilt)
         return paint.paste_center(img, layer, center, 1.0)
@@ -249,7 +251,12 @@ class Lantern(Base):
             spots = [(L + p['cw'] * 0.02, Tp - u * 1.0, 22),
                      (L + p['cw'] * 0.16, Tp - u * 5.0, 16),
                      (R - p['cw'] * 0.02, Tp - u * 1.0, 26)]
-        if p['mode'] in ('wide', 'cover', 'strip', 'thumb', 'banner'):
+        if p['mode'] == 'banner':
+            # the brand owns the left, the crescent the right: hang the
+            # lanterns in the space between them
+            spots = [(L + p['cw'] * 0.40, Tp - u * 1.0, 22),
+                     (L + p['cw'] * 0.55, Tp - u * 3.2, 15)]
+        elif p['mode'] in ('wide', 'cover', 'strip', 'thumb'):
             # keep the art on the empty side
             spots = [(L + p['cw'] * 0.05, Tp - u * 1.0, 24),
                      (L + p['cw'] * 0.30, Tp - u * 3.0, 17)]

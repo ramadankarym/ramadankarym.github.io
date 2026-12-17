@@ -32,8 +32,25 @@ shrink to fit.
 
 Each family carries four variants across the same four axes: **background**,
 **crescent and ornament**, **typography** (El Messiri / Cairo / Amiri / Noto
-Naskh) and **colour** (four green-and-gold palettes, never a second accent).
+Naskh for the headline and the eyebrow) and **colour** (four green-and-gold
+palettes, never a second accent). The brand wordmark is outside those axes: it
+is Lalezar in every family, every variant and every size.
 5 families × 4 variants × `--seed` is the pool the 60 days of posts draw from.
+
+## The brand lockup
+
+The name is set on two lines, both in Lalezar: «رمضان» on top, «كريم» directly
+under it at **80%** of its size, the two centred on each other. The owner's
+logo sits beside the lockup, on the same optical centre, never above it, so the
+pair reads as one brand block and leaves the vertical room to the crescent and
+the headline. The size and the gap live in `families.py` as `brand_ratio` and
+`brand_gap`; `compose.b_brand` draws it and records the shape.
+
+`check.py` holds that shape on every render, and not only as a config value:
+it fails when the wordmark is not Lalezar, when the manifest does not say two
+lines, when «كريم» is not 0.80 of «رمضان», and when the rendered pixels do not
+show two separate bands of ink inside the brand box (that last one caught a
+lantern hanging over the wordmark in the banner).
 
 ## The six size families
 

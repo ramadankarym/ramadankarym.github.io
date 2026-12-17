@@ -16,6 +16,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import assets                 # noqa: E402
 import canvases as C          # noqa: E402
 import content as CONT        # noqa: E402
 import families as F          # noqa: E402
@@ -59,6 +60,7 @@ def render_one(family, variant_id, canvas_key, outdir=OUT, seed=0, quiet=False):
         variant_label=v['label'], canvas=canvas_key, canvas_label=cv['label'],
         group=cv['group'], w=cv['w'], h=cv['h'], mode=cv['mode'],
         seed=seed, tokens=design_tokens(family, v, p, style), blocks=metrics,
+        crescent=assets.fingerprint(),
         safe=[round(x, 2) for x in p['safe']],
         seconds=round(time.time() - t0, 2),
     )
