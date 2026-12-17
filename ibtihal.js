@@ -398,7 +398,7 @@
 ]);
   var API = 'https://api.misrquran.gov.eg/api/MediaService/GetVideoHlsUrl?videoRefno=';
   var PAGE = 'https://misrquran.gov.eg/audio-details/';
-  var HLS_SRC = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+  var HLS_SRC = '/vendor/hls.min.js'; // hls.js 1.5.17, self-hosted (Apache-2.0, see CREDITS.md)
   var API_TIMEOUT = 8000;
 
 
