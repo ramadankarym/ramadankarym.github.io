@@ -134,9 +134,9 @@ class Composer:
             ft = T.font(key, size)
             tw = ft.getlength(s)
             y = b['anchor'][1]
-            span = tw / 2 + size * 1.1
+            span = tw / 2 + size * 2.1
             for sgn in (-1, 1):
-                x0 = b['anchor'][0] + sgn * (tw / 2 + size * 0.55)
+                x0 = b['anchor'][0] + sgn * (tw / 2 + size * 0.95)
                 x1 = b['anchor'][0] + sgn * span
                 self.img = paint.rule(self.img, (x0, y), (x1, y), self.u * 0.16,
                                       self.pal['line'], self.pal['line_a'] + 30)

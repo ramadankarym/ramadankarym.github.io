@@ -33,9 +33,9 @@ RHYTHM = {
         roles=['brand', 'headline', 'counter', 'unit', 'url'],
         headline_lines=1),
     'wide': dict(
-        y=dict(logo=0.150, brand=0.150, eyebrow=0.310, headline=0.500,
-               counter=0.745, url=0.910),
-        roles=['brand', 'eyebrow', 'headline', 'counter', 'url'],
+        y=dict(logo=0.150, brand=0.150, eyebrow=0.330, headline=0.560,
+               url=0.900),
+        roles=['brand', 'eyebrow', 'headline', 'url'],
         headline_lines=2),
     'cover': dict(
         y=dict(logo=0.190, brand=0.190, headline=0.430, sub=0.590,
@@ -44,12 +44,11 @@ RHYTHM = {
         headline_lines=1),
     'strip': dict(
         y=dict(),
-        roles=['brand', 'headline', 'counter'],
-        headline_lines=1),
+        roles=['brand', 'headline'],
+        headline_lines=2),
     'thumb': dict(
-        y=dict(logo=0.165, brand=0.165, eyebrow=0.310, headline=0.500,
-               counter=0.820),
-        roles=['brand', 'eyebrow', 'headline', 'counter'],
+        y=dict(logo=0.165, brand=0.165, eyebrow=0.330, headline=0.600),
+        roles=['brand', 'eyebrow', 'headline'],
         headline_lines=2),
     'banner': dict(
         y=dict(logo=0.330, brand=0.330, sub=0.600, services=0.790, url=0.790),
@@ -109,8 +108,6 @@ def plan(cv):
         block('eyebrow', (R, at('eyebrow')), 'right', cw * 0.44, sc['eyebrow'] * u)
         block('headline', (R, at('headline')), 'right', cw * 0.56,
               sc['headline'] * u, max_lines=rh['headline_lines'])
-        block('counter', (R, at('counter')), 'right', cw * 0.56, sc['counter'] * u,
-              inline_unit=True)
         block('url', (R, at('url')), 'right', cw * 0.50, sc['url'] * u)
         p['art']['crescent'] = dict(center=(L + cw * 0.24, Tp + ch * 0.50),
                                     size=min(ch * 0.80, cw * 0.38))
@@ -137,11 +134,9 @@ def plan(cv):
         p['logo'] = dict(center=(R - lw * 0.5, mid - ch * 0.17), width=lw)
         block('brand', (R - lw * 1.12, mid - ch * 0.17), 'right', cw * 0.40,
               sc['brand'] * u)
-        block('headline', (R, mid + ch * 0.23), 'right', cw * 0.42,
+        block('headline', (R, mid + ch * 0.24), 'right', cw * 0.56,
               sc['headline'] * u, max_lines=1)
-        block('counter', (L, mid), 'left', cw * 0.26, sc['counter'] * u,
-              inline_unit=True)
-        p['art']['crescent'] = dict(center=(L + cw * 0.36, mid), size=ch * 0.50)
+        p['art']['crescent'] = dict(center=(L + cw * 0.20, mid), size=ch * 0.58)
         p['art']['side'] = 'left'
 
     elif mode == 'thumb':
@@ -152,12 +147,10 @@ def plan(cv):
         block('brand', (L + lw * 1.12, Tp + ch * 0.16), 'left', cw * 0.44,
               sc['brand'] * u)
         block('eyebrow', (R, Tp + ch * 0.16), 'right', cw * 0.44, sc['eyebrow'] * u)
-        block('counter', (L, Tp + ch * 0.44), 'left', cw * 0.38, sc['counter'] * u,
-              inline_unit=True)
-        block('headline', (R, Tp + ch * 0.66), 'right', cw * 0.56,
+        block('headline', (R, Tp + ch * 0.60), 'right', cw * 0.60,
               sc['headline'] * u, max_lines=2)
-        p['art']['crescent'] = dict(center=(L + cw * 0.17, Tp + ch * 0.78),
-                                    size=ch * 0.26)
+        p['art']['crescent'] = dict(center=(L + cw * 0.20, Tp + ch * 0.70),
+                                    size=ch * 0.34)
         p['art']['side'] = 'left'
 
     elif mode == 'banner':

@@ -5,12 +5,13 @@ All fonts used by the templates live here, each with its licence file exactly as
 
 | Family | Used for | Files | Licence | Source |
 |---|---|---|---|---|
-| Amiri | Quran text, ayah lines, headline (current) | `fonts/Amiri/Amiri-Bold.ttf`, `Amiri-Regular.ttf` | SIL Open Font License 1.1 — `fonts/Amiri/OFL.txt` | https://github.com/aliftype/amiri |
+| Lalezar | **the brand wordmark «رمضان كريم»** in every template, fixed across all variants | `fonts/Lalezar/Lalezar-Regular.ttf` | SIL Open Font License 1.1 — `fonts/Lalezar/OFL.txt` | https://github.com/google/fonts/tree/main/ofl/lalezar |
+| Amiri | Quran text, ayah lines, headline option | `fonts/Amiri/Amiri-Bold.ttf`, `Amiri-Regular.ttf` | SIL Open Font License 1.1 — `fonts/Amiri/OFL.txt` | https://github.com/aliftype/amiri |
 | Tajawal | UI text, footer, credits | `fonts/Tajawal/Tajawal-Bold.ttf`, `Tajawal-Regular.ttf`, `Tajawal-ExtraBold.ttf` | SIL Open Font License 1.1 — `fonts/Tajawal/OFL.txt` | https://github.com/google/fonts/tree/main/ofl/tajawal |
 | Cairo | Option A — modern geometric | `fonts/Cairo/Cairo-Variable.ttf` | SIL Open Font License 1.1 — `fonts/Cairo/OFL.txt` | https://github.com/Gue3bara/Cairo |
 | Noto Naskh Arabic | Option B — clean Naskh | `fonts/NotoNaskhArabic/NotoNaskhArabic-Variable.ttf` | SIL Open Font License 1.1 — `fonts/NotoNaskhArabic/OFL.txt` | https://github.com/notofonts/arabic |
 | Rakkas | Option C — Ruqaa calligraphic | `fonts/Rakkas/Rakkas-Regular.ttf` | SIL Open Font License 1.1 — `fonts/Rakkas/OFL.txt` | https://github.com/google/fonts/tree/main/ofl/rakkas |
-| El Messiri | Episode 1 closing card headline (weight 700) | `fonts/ElMessiri/ElMessiri-Variable.ttf` | SIL Open Font License 1.1 — `fonts/ElMessiri/OFL.txt` | https://github.com/Gue3bara/El-Messiri |
+| El Messiri | Episode 1 closing card headline, template headline option (weight 700) | `fonts/ElMessiri/ElMessiri-Variable.ttf` | SIL Open Font License 1.1 — `fonts/ElMessiri/OFL.txt` | https://github.com/Gue3bara/El-Messiri |
 
 ## ما تسمح به الرخصة — what OFL 1.1 allows here
 
