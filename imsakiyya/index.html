@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#071b17">
-<title>إمساكية رمضان ١٤٤٨ (٢٠٢٧) لكل محافظات مصر | رمضان كريم</title>
+<title>إمساكية رمضان ١٤٤٨ - القاهرة، مصر | رمضان كريم</title>
 <meta name="description" content="إمساكية رمضان ١٤٤٨ هـ (٢٠٢٧) لكل محافظة مصرية: مواعيد الإمساك والإفطار والفجر والمغرب لكل يوم، بطريقة الهيئة المصرية العامة للمساحة، ولأي مدينة في العالم.">
 <link rel="canonical" href="https://ramadankarym.github.io/imsakiyya/">
 <meta property="og:type" content="article">
@@ -317,7 +317,7 @@ tbody tr:active{background:rgba(228,199,131,.12)}
 var P=window.PrayerTimes,$=function(i){return document.getElementById(i)};
 var START=Date.UTC(2027,1,8); // 1 Ramadan 1448 per Egypt announcement (expected), Mon 8 Feb 2027
 var nf=new Intl.NumberFormat('ar-EG');
-var R=null,shift=0;
+var R=null,shift=0,titleCitySelected=false;
 function f(d,tz){return d?new Intl.DateTimeFormat('ar-EG',{timeZone:tz,hour:'numeric',minute:'2-digit',hour12:true}).format(d):'—'}
 function row(i,tz,t,wd,dt,fri,isToday){
  var imsak=t.fajr?new Date(t.fajr.getTime()-20*6e4):null;
@@ -349,7 +349,7 @@ function render(){
  var first=new Intl.DateTimeFormat('ar-EG',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(START+shift*864e5+12*36e5));
  $('start').textContent='أول رمضان ١٤٤٨ المتوقع: '+first+(shift===0?' (الموعد المتوقع في مصر)':shift<0?' (قبل الموعد المتوقع في مصر بيوم)':' (بعد الموعد المتوقع في مصر بيوم)')+'. ممكن يختلف يوم حسب رؤية الهلال في بلدك، عدّل البداية من القائمة. يوم ٣٠ رمضان احتياطي لو الشهر كمل ٣٠ يوم.';
  $('note').textContent='مواقيت تقريبية · طريقة الحساب: '+P.METHODS[R.method].name+(P.METHODS[R.method].ishaMin?' (العشاء بعد المغرب بـ ٩٠ دقيقة و١٢٠ في رمضان)':'')+' · الإمساك = الفجر ناقص ٢٠ دقيقة زي إمساكية الهيئة المصرية للمساحة · المغرب = وقت الإفطار. الحساب يتم على جهازك ولا يُرسل موقعك لأي جهة.';
- document.title='إمساكية رمضان ١٤٤٨ - '+R.cityName;
+ if(titleCitySelected) document.title='إمساكية رمضان ١٤٤٨ - '+R.cityName;
 }
 
 /* ---------- fasting length: fajr to maghrib (the white thread of dawn to iftar) ---------- */
@@ -404,6 +404,9 @@ var DAYSHEET=(function(){
 
 ['country','city','method','shift'].forEach(function(id){P.enhance($(id))});
 P.mount({country:$('country'),city:$('city'),gps:$('gps'),method:$('method')},function(r){R=r;render()});
+function updateTitleAfterCityChoice(){titleCitySelected=true;if(R)document.title='إمساكية رمضان ١٤٤٨ - '+R.cityName;}
+$('country').addEventListener('change',updateTitleAfterCityChoice);
+$('city').addEventListener('change',updateTitleAfterCityChoice);
 $('shift').addEventListener('change',function(){shift=+$('shift').value;render()});
 $('print').onclick=function(){window.print()};
 
