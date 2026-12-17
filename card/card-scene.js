@@ -34,6 +34,7 @@ const GOLD_SOFT = '#f0d796';
 const CREAM = '#fdf3d7';
 const NIGHT = '#04120e';
 const FONT_AR = 'Amiri, serif';
+const FONT_BRAND = 'Lalezar, Amiri, serif';
 const FONT_UI = 'Tajawal, Cairo, sans-serif';
 const FONT_NUM = 'Cairo, Tajawal, sans-serif';
 
@@ -1734,7 +1735,7 @@ export function drawCard(ctx, W, H, opt) {
   ctx.shadowColor = ink ? ink.glow : 'rgba(246,200,96,0.40)';
   ctx.shadowBlur = 34;
   ctx.fillStyle = ink ? ink.hero : GOLD;
-  ctx.font = `700 ${family ? 78 : 96}px ${FONT_AR}`;
+  ctx.font = `400 ${family ? 78 : 96}px ${FONT_BRAND}`;
   ctx.fillText('رمضان كريم', W / 2, 402);
   ctx.restore();
 
@@ -1833,7 +1834,17 @@ export function drawCard(ctx, W, H, opt) {
     ctx.shadowColor = ink ? ink.glow : 'rgba(246,200,96,0.35)';
     ctx.shadowBlur = 14;
     ctx.fillStyle = ink ? ink.body : 'rgba(240,215,150,0.96)';
-    ctx.fillText(line, W / 2, ySenderLine);
+    if (senderIsBrand) {
+      const mark = 'رمضان كريم';
+      const prefix = `من ${sender.slice(0, -mark.length)}`;
+      const prefixW = ctx.measureText(prefix).width;
+      const senderFont = ctx.font;
+      ctx.font = `400 ${s}px ${FONT_BRAND}`;
+      const markW = ctx.measureText(mark).width;
+      ctx.fillText(mark, (W - prefixW) / 2, ySenderLine);
+      ctx.font = senderFont;
+      ctx.fillText(prefix, (W + markW) / 2, ySenderLine);
+    } else ctx.fillText(line, W / 2, ySenderLine);
     ctx.restore();
   }
 
@@ -1860,7 +1871,15 @@ export function drawCard(ctx, W, H, opt) {
   if (!senderIsBrand) {
     ctx.fillStyle = ink ? ink.quiet : 'rgba(253,243,215,0.72)';
     ctx.font = `500 26px ${FONT_UI}`;
-    ctx.fillText('من موقع رمضان كريم', W / 2, yCredit);
+    const creditLead = 'من موقع ';
+    const wordmark = 'رمضان كريم';
+    const leadW = ctx.measureText(creditLead).width;
+    const creditFont = ctx.font;
+    ctx.font = `400 26px ${FONT_BRAND}`;
+    const markW = ctx.measureText(wordmark).width;
+    ctx.fillText(wordmark, (W - leadW) / 2, yCredit);
+    ctx.font = creditFont;
+    ctx.fillText(creditLead, (W + markW) / 2, yCredit);
   }
 
   ctx.save();
@@ -1886,6 +1905,7 @@ export async function loadCardAssets(logoUrl) {
   try {
     await Promise.all([
       logoReady,
+      document.fonts.load('400 96px Lalezar', 'رمضان كريم'),
       document.fonts.load(`700 100px ${FONT_AR}`, 'رمضان كريم'),
       document.fonts.load(`400 100px ${FONT_AR}`, 'رمضان كريم'),
       document.fonts.load(`500 40px ${FONT_UI}`, 'رمضان كريم'),

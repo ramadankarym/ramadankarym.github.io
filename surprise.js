@@ -120,7 +120,7 @@
   if (dateTrigger) dateTrigger.addEventListener('click', fire);
   var st = document.createElement('style');
   st.textContent = '.rk-surprise-msg{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.4);opacity:0;white-space:nowrap;line-height:1.3;padding:0 .1em;' +
-    'font-family:Amiri,"Noto Naskh Arabic",serif;font-weight:700;font-size:clamp(60px,17vw,260px);' +
+    'font-family:Lalezar,Amiri,serif;font-weight:400;font-size:clamp(60px,17vw,260px);' +
     'background:linear-gradient(180deg,#fff3d0 0%,#f2cb6d 48%,#c99a3c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;' +
     'filter:drop-shadow(0 0 26px rgba(242,203,109,.55)) drop-shadow(0 6px 22px rgba(0,0,0,.65));animation:rkSurpriseMsg 2.3s cubic-bezier(.2,.8,.2,1) 3.15s both}' +
     '@keyframes rkSurpriseMsg{0%{opacity:0;transform:translate(-50%,10vh) scale(.4)}22%{opacity:1;transform:translate(-50%,-52%) scale(1.1)}34%{transform:translate(-50%,-50%) scale(1)}' +

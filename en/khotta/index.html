@@ -27,7 +27,7 @@
 <meta name="twitter:description" content="Write what you want to fix this Ramadan, and get a 30-day plan, one step a day, plus a card to share.">
 <meta name="twitter:image" content="https://ramadankarym.github.io/social-card-v2.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../icon-logo-32.png">
-<link rel="stylesheet" href="../../fonts.css?v=1">
+<link rel="stylesheet" href="../../fonts.css?v=2">
 <style>
 :root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17;--line:rgba(228,199,131,.28)}
 *{box-sizing:border-box}
@@ -245,7 +245,7 @@ details p{margin:10px 0 0;font-size:14.5px}
 
   <p class="privacy">Everything stays in your browser: your words, your plan and your card. Nothing is stored on our side, nothing is sent, and this page has no tracking. Dates are estimates until Dar al-Ifta announces the months.</p>
 
-  <p class="made">All rights reserved <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener">Ramadan Kareem</a><br><a href="../../">Countdown</a> &middot; <a href="../../en/qada/">Missed fasts</a> &middot; <a href="../../khotta/" hreflang="ar" lang="ar">خطة رمضان بالعربي</a> &middot; <a href="../../about/">About</a> &middot; <a href="../../terms/">Terms of use</a> &middot; <a href="../../privacy/">Privacy policy</a></p>
+  <p class="made">All rights reserved <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener"><span class="rk-wordmark">Ramadan Kareem</span></a><br><a href="../../">Countdown</a> &middot; <a href="../../en/qada/">Missed fasts</a> &middot; <a href="../../khotta/" hreflang="ar" lang="ar">خطة رمضان بالعربي</a> &middot; <a href="../../about/">About</a> &middot; <a href="../../terms/">Terms of use</a> &middot; <a href="../../privacy/">Privacy policy</a></p>
 </main>
 
 <script type="application/ld+json">
@@ -260,7 +260,7 @@ details p{margin:10px 0 0;font-size:14.5px}
 ]}
 </script>
 <script src="../../khotta-plan.js"></script>
-<script src="../../khotta-card.js"></script>
+<script src="../../khotta-card.js?v=2"></script>
 <script>
 (function () {
   'use strict';
@@ -573,6 +573,7 @@ details p{margin:10px 0 0;font-size:14.5px}
   renderChips();
   syncMode();
   loadLogo();
+  if (document.fonts) document.fonts.load('400 28px Lalezar', 'رمضان كريم Ramadan Kareem').then(drawCard, function () {});
   var restored = restore();
   if (q.get('go') === '1' && goalEl.value.trim()) {
     if (!state.touched) autoDetect();

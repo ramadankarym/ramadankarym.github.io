@@ -1,6 +1,6 @@
 // Greeting-video creator: canvas + MediaRecorder, fully client-side.
 // Scene rendering lives in scenes.js and is deterministic in t.
-import { FORMATS as BASE_FORMATS, drawScene } from './scenes.js?v=23';
+import { FORMATS as BASE_FORMATS, drawScene } from './scenes.js?v=24';
 // 4:5 is the Facebook/Instagram feed size: it is not center-cropped like 9:16.
 const FORMATS = [{ id: 'portrait', width: 1080, height: 1350 }, ...BASE_FORMATS];
 
@@ -490,6 +490,7 @@ let fontReady = null;
 function ensureFont() {
   if (!fontReady) {
     fontReady = Promise.all([
+      document.fonts.load('400 90px Lalezar', 'رمضان كريم Ramadan Kareem'),
       document.fonts.load('800 60px Cairo'),
       document.fonts.load('700 40px Cairo'),
       document.fonts.load('400 30px Cairo'),

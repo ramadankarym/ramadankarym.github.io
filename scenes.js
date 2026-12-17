@@ -526,6 +526,8 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     const clean = (v) => (v || '').trim();
     const opener = clean(text.opener);
     const line1 = clean(text.line1);
+    const brandTitle = /^(رمضان كريم|Ramadan Kareem)$/i.test(line1);
+    const titleFamily = brandTitle ? `Lalezar, ${family}` : family;
     const line2 = clean(text.line2);
     const closing = clean(text.closing);
     const nameLine = `${text.namePrefix}${text.name}`.trim();
@@ -536,7 +538,7 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     //   title 1.00 > description <=.82/.70 > closing wish <=.54 > opener <=.46 > signature <=.38
     const SZ = text.sizes || {};
     const sc = (k) => (SZ[k] > 0 ? SZ[k] : 1);
-    const main = line1 ? layoutLine(ctx, line1, 900, family, maxW, cap1 * sc('line1'), floor1 * Math.min(1, sc('line1')), comfort)
+    const main = line1 ? layoutLine(ctx, line1, brandTitle ? 400 : 900, titleFamily, maxW, cap1 * sc('line1'), floor1 * Math.min(1, sc('line1')), comfort)
         : { rows: [], size: cap1 * 0.8 };
     let size1 = main.size;
     const base1 = size1 / sc('line1');
@@ -714,7 +716,8 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
         const ap = easeOutCubic(Math.max(0, Math.min(1, (t - st.delay) / 1.4)));
         ctx.globalAlpha = it.key === 'line1' ? appear : ap;
         const size = it.key === 'line1' ? it.size * breathe : it.size;
-        ctx.font = `${st.w} ${size}px ${family}`;
+        const isWordmark = brandTitle && it.key === 'line1';
+        ctx.font = `${isWordmark ? 400 : st.w} ${size}px ${isWordmark ? titleFamily : family}`;
         ctx.shadowColor = st.sh;
         ctx.shadowBlur = st.blur * u;
         ctx.fillStyle = st.fill;

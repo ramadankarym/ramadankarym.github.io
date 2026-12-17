@@ -20,7 +20,7 @@ const html=`<!doctype html>
 <link rel="alternate" hreflang="en" href="https://ramadankarym.github.io/en/imsakiyya/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" type="image/png" sizes="32x32" href="../../icon-logo-32.png">
-<link rel="stylesheet" href="../../fonts.css?v=1">
+<link rel="stylesheet" href="../../fonts.css?v=2">
 <style>
 :root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17}
 *{box-sizing:border-box}
@@ -64,7 +64,7 @@ ${cards}
     <a href="https://www.dar-alifta.org/ar/services/details/21/%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9" target="_blank" rel="noopener">Dar al-Ifta prayer times</a>
     <a href="https://ramadankarym.github.io/imsakiyya/">العربية</a>
   </div>
-  <p class="made">All rights reserved <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener">Ramadan Kareem</a> · <a href="https://ramadankarym.github.io/terms/">Terms of use</a></p>
+  <p class="made">All rights reserved <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener"><span class="rk-wordmark">Ramadan Kareem</span></a> · <a href="https://ramadankarym.github.io/terms/">Terms of use</a></p>
 </main>
 </body>
 </html>

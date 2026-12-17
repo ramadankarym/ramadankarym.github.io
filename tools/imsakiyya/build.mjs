@@ -138,8 +138,8 @@ hub=hub.replace('<title>إمساكية رمضان ١٤٤٨ (٢٠٢٧) | مواق
 hub=hub.replace(/<meta name="description" content="[^"]*">/,
   '<meta name="description" content="إمساكية رمضان ١٤٤٨ هـ (٢٠٢٧) لكل محافظة مصرية: مواعيد الإمساك والإفطار والفجر والمغرب لكل يوم، بطريقة الهيئة المصرية العامة للمساحة، ولأي مدينة في العالم.">');
 if(!hub.includes('href="./gov.css"')){
-  hub=hub.replace('<link rel="stylesheet" href="https://ramadankarym.github.io/fonts.css?v=1">',
-    '<link rel="stylesheet" href="https://ramadankarym.github.io/fonts.css?v=1">\n<link rel="stylesheet" href="./gov.css">');
+  hub=hub.replace('<link rel="stylesheet" href="../fonts.css?v=2">',
+    '<link rel="stylesheet" href="../fonts.css?v=2">\n<link rel="stylesheet" href="./gov.css">');
 } else {
   // idempotent: an older run appended the link again on every rebuild
   hub=hub.replace(/(<link rel="stylesheet" href="\.\/gov\.css">\n)+/,'<link rel="stylesheet" href="./gov.css">\n');

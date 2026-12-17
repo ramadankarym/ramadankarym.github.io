@@ -72,6 +72,10 @@ Please check updates at: http://tanzil.net/updates/
   - License: none is published on the official site, so none is claimed. This is source attribution only. Rights belong to their owners, and this site is not affiliated with the radio.
   - No audio from the radio is stored in this repo.
 
+## Brand type
+
+- **Lalezar Regular** (Arabic and Latin WOFF2), by Borna Izadpanah. Self-hosted in `fonts/lalezar/`, under the SIL Open Font License 1.1. See the bundled `OFL.txt` and the [upstream source](https://github.com/BornaIz/Lalezar).
+
 ## Terms of use for this site
 
 Ramadan Kareem content (videos, images, designs and the countdown) is free to share and repost with credit to "Ramadan Kareem" and a link to ramadankarym.github.io. No claiming it as your own and no implied sponsorship or endorsement. Code and site are provided as is, without warranty. Full page: https://ramadankarym.github.io/terms/
