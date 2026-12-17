@@ -130,7 +130,7 @@ def iter_files(paths):
                         yield os.path.join(root, name)
 
 
-def scan(paths, palette, families, legacy, strict, baseline):
+def scan(paths, palette, families, legacy, strict, baseline, crescent_asset=None):
     allowed_colors = set(palette)
     allowed_fonts = set(families) | GENERIC_FAMILIES
     if not strict:
@@ -176,7 +176,8 @@ def scan(paths, palette, families, legacy, strict, baseline):
                     if family not in allowed_fonts:
                         font_hits.append((path, lineno, family))
 
-            if "brand/assets/crescent/" in line and not strict:
+            crescent_refs = re.findall(r"brand/assets/crescent/[^\s'\"<>?`]+", line)
+            if any(ref != crescent_asset for ref in crescent_refs):
                 crescent_hits.append((path, lineno))
 
     return color_hits, font_hits, crescent_hits, seen_colors, seen_fonts
@@ -235,6 +236,14 @@ def main(argv=None):
     guard = tokens.get("guard", {})
     paths = args.paths or guard.get("scope", [])
     root = os.path.abspath(os.path.join(HERE, ".."))
+    crescent = tokens.get("assets", {}).get("crescent", {})
+    crescent_asset = None
+    if crescent.get("status") == "selected":
+        candidate = crescent.get("file") or ""
+        if not re.fullmatch(r"brand/assets/crescent/[A-Za-z0-9_.-]+\.svg", candidate) or not os.path.isfile(os.path.join(root, candidate)):
+            print("brand/check.py: أصل الهلال المعتمد مفقود أو مساره غير صحيح", file=sys.stderr)
+            return 2
+        crescent_asset = candidate
     resolved = []
     for path in paths:
         resolved.append(path if os.path.isabs(path) else os.path.join(root, path))
@@ -245,7 +254,7 @@ def main(argv=None):
 
     if args.write_baseline:
         color_hits, font_hits, _, seen_colors, seen_fonts = scan(
-            resolved, palette, families, legacy, True, baseline
+            resolved, palette, families, legacy, True, baseline, crescent_asset
         )
         payload = {
             "note": "ألوان وخطوط قديمة موجودة قبل تشغيل الحارس. الحارس بيفشل على أي جديد. الملف بيتكتب بـ--write-baseline.",
@@ -260,7 +269,7 @@ def main(argv=None):
         return 0
 
     color_hits, font_hits, crescent_hits, _, _ = scan(
-        resolved, palette, families, legacy, args.strict, baseline
+        resolved, palette, families, legacy, args.strict, baseline, crescent_asset
     )
     logo_problems = check_logos() if args.logos else []
 
@@ -288,7 +297,7 @@ def main(argv=None):
     for file_path, lineno, family in font_hits[:40]:
         print("  خط مش في التوكنز: %s:%d  %s" % (rel(file_path, root), lineno, family), file=sys.stderr)
     for file_path, lineno in crescent_hits[:10]:
-        print("  بيستخدم هلال من الكيت قبل ما يتختار: %s:%d" % (rel(file_path, root), lineno), file=sys.stderr)
+        print("  مسار الهلال مختلف عن الأصل المعتمد، أو الهلال لسه ما اتختارش: %s:%d" % (rel(file_path, root), lineno), file=sys.stderr)
     for problem in logo_problems:
         print("  لوجو: %s" % problem, file=sys.stderr)
     print("\nالحل: استخدم لون أو خط من brand/tokens.json، أو أضف التوكن الجديد في PR وخلّي حمادة يراجعه.", file=sys.stderr)

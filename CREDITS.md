@@ -76,6 +76,10 @@ Please check updates at: http://tanzil.net/updates/
 
 - **Lalezar Regular** (Arabic and Latin WOFF2), by Borna Izadpanah. Self-hosted in `fonts/lalezar/`, under the SIL Open Font License 1.1. See the bundled `OFL.txt` and the [upstream source](https://github.com/BornaIz/Lalezar).
 
+## Greeting card crescent
+
+- `brand/assets/crescent/crescent.svg` is the previously rendered homepage hero crescent, selected as the reusable project asset.
+
 ## Terms of use for this site
 
 Ramadan Kareem content (videos, images, designs and the countdown) is free to share and repost with credit to "Ramadan Kareem" and a link to ramadankarym.github.io. No claiming it as your own and no implied sponsorship or endorsement. Code and site are provided as is, without warranty. Full page: https://ramadankarym.github.io/terms/

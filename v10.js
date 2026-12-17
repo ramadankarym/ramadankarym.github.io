@@ -282,45 +282,7 @@ function initSky() {
 }
 
 /* ---------------------------------------------- 2. crescent, skyline, lamps */
-const MOON_SVG = `
-<svg viewBox="0 0 200 200" aria-hidden="true">
-  <defs>
-    <radialGradient id="moonBloom" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffd27a" stop-opacity=".30"/>
-      <stop offset="38%" stop-color="#ffc266" stop-opacity=".10"/>
-      <stop offset="100%" stop-color="#ffb347" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="moonBody" x1="18%" y1="4%" x2="70%" y2="98%">
-      <stop offset="0%" stop-color="#fffdf4"/>
-      <stop offset="22%" stop-color="#ffeec0"/>
-      <stop offset="52%" stop-color="#f6d189"/>
-      <stop offset="78%" stop-color="#dcaa4c"/>
-      <stop offset="100%" stop-color="#a87a2c"/>
-    </linearGradient>
-    <linearGradient id="moonRim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fffef8" stop-opacity=".95"/>
-      <stop offset="60%" stop-color="#ffe8b0" stop-opacity=".35"/>
-      <stop offset="100%" stop-color="#ffcf76" stop-opacity="0"/>
-    </linearGradient>
-    <mask id="crescentMask">
-      <rect x="0" y="0" width="200" height="200" fill="#000"/>
-      <circle cx="94" cy="100" r="62" fill="#fff"/>
-      <circle cx="122" cy="86" r="56" fill="#000"/>
-    </mask>
-  </defs>
-  <circle class="moon-bloom" cx="100" cy="100" r="98" fill="url(#moonBloom)"/>
-  <g class="moon-float">
-    <g mask="url(#crescentMask)">
-      <circle cx="94" cy="100" r="62" fill="url(#moonBody)"/>
-      <circle cx="94" cy="100" r="62" fill="none" stroke="url(#moonRim)" stroke-width="3"/>
-      <circle cx="74" cy="84" r="5" fill="#c8952f" opacity=".13"/>
-      <circle cx="80" cy="122" r="7" fill="#c8952f" opacity=".10"/>
-    </g>
-  </g>
-  <g fill="#ffe6a6" opacity=".8">
-    <path d="M170 60l2 5.4 5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2z" opacity=".55"/>
-  </g>
-</svg>`;
+const CRESCENT_ASSET = new URL('./brand/assets/crescent/crescent.svg', import.meta.url).href;
 
 const SKYLINE_SVG = `
 <svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -405,7 +367,12 @@ function initStage(sky) {
     const moon = doc.createElement('div');
     moon.className = 'fx-moon';
     moon.setAttribute('aria-hidden', 'true');
-    moon.innerHTML = MOON_SVG;
+    const asset = doc.createElement('img');
+    asset.className = 'moon-float';
+    asset.src = CRESCENT_ASSET;
+    asset.alt = '';
+    asset.width = asset.height = 200;
+    moon.appendChild(asset);
     const anchor = hero.querySelector('.eyebrow');
     hero.insertBefore(moon, anchor || hero.firstChild);
   }

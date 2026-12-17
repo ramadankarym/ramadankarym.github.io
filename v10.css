@@ -177,7 +177,7 @@ html.v10-ready .fx-bokeh { opacity: 1; }
   will-change: transform;
 }
 html.v10-ready .fx-moon { opacity: 1; transform: none; }
-.fx-moon svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fx-moon img { display: block; width: 100%; height: 100%; }
 .fx-moon .moon-float { animation: v10-moon-float 11s ease-in-out infinite; transform-origin: 50% 50%; }
 @keyframes v10-moon-float {
   0%, 100% { transform: translateY(0) rotate(-1.2deg); }

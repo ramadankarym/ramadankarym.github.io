@@ -196,6 +196,26 @@ function fanous(ctx, x, topY, w, alpha, chainFrom) {
   ctx.restore();
 }
 
+// The selected hero artwork is the only source for the card's display crescent.
+const CRESCENT_URL = new URL('../brand/assets/crescent/crescent.svg', import.meta.url).href;
+let crescentImage = null, crescentReady = null;
+function loadCrescent() {
+  if (!crescentReady) crescentReady = new Promise((resolve) => {
+    const image = new Image();
+    image.decoding = 'async';
+    image.onload = () => { crescentImage = image; resolve(); };
+    image.onerror = resolve;
+    image.src = CRESCENT_URL;
+  });
+  return crescentReady;
+}
+function paintCrescent(ctx, cx, cy, r) {
+  if (!crescentImage) return;
+  // The visible circle is centered on (94, 100), radius 62, in a 200-unit box.
+  const k = r / 62;
+  ctx.drawImage(crescentImage, cx - 94 * k, cy - 100 * k, 200 * k, 200 * k);
+}
+
 function bgHilal(ctx, W, H) {
   const g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, '#03130f');
@@ -206,44 +226,7 @@ function bgHilal(ctx, W, H) {
   starField(ctx, W, H, 21, 110, H * 0.55);
 
   const cx = W * 0.22, cy = H * 0.128, R = W * 0.088;
-  const halo = ctx.createRadialGradient(cx, cy, R * 0.7, cx, cy, R * 2.05);
-  halo.addColorStop(0, 'rgba(255,222,150,0.20)');
-  halo.addColorStop(1, 'rgba(255,222,150,0)');
-  ctx.fillStyle = halo;
-  ctx.fillRect(0, 0, W, H);
-
-  const crescent = () => {
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.arc(cx + R * 0.44, cy - R * 0.16, R * 0.86, 0, Math.PI * 2, true);
-  };
-  const gold = ctx.createLinearGradient(cx - R, cy - R, cx + R * 0.5, cy + R);
-  gold.addColorStop(0, '#fff6d6');
-  gold.addColorStop(0.42, '#f0c877');
-  gold.addColorStop(1, '#a9762a');
-  ctx.save();
-  ctx.fillStyle = gold;
-  crescent();
-  ctx.fill();
-  // rim light and inner shading so it reads as a crescent, not a flat disc
-  ctx.save();
-  crescent();
-  ctx.clip();
-  ctx.beginPath();
-  ctx.arc(cx + R * 0.44, cy - R * 0.16, R * 0.86, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(86,56,12,0.20)';
-  ctx.lineWidth = 26;
-  ctx.stroke();
-  ctx.strokeStyle = 'rgba(86,56,12,0.34)';
-  ctx.lineWidth = 9;
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(cx, cy, R, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255,248,220,0.55)';
-  ctx.lineWidth = 5;
-  ctx.stroke();
-  ctx.restore();
-  ctx.restore();
+  paintCrescent(ctx, cx, cy, R);
   sparkle(ctx, cx + R * 1.62, cy - R * 1.1, 10, GOLD, 0.85);
   sparkle(ctx, cx + R * 0.95, cy + R * 1.45, 6, GOLD, 0.55);
 
@@ -832,18 +815,7 @@ function bgNile(ctx, W, H) {
   starField(ctx, W, H, 37, 95, H * 0.52);
   // crescent moon over the river
   const cx = W * 0.30, cy = H * 0.135, R = W * 0.072;
-  glowBall(ctx, cx, cy, R * 3, '255,222,150', 0.20);
-  const gold = ctx.createLinearGradient(cx - R, cy - R, cx + R * 0.5, cy + R);
-  gold.addColorStop(0, '#fff6d6');
-  gold.addColorStop(0.42, '#f0c877');
-  gold.addColorStop(1, '#a9762a');
-  ctx.save();
-  ctx.fillStyle = gold;
-  ctx.beginPath();
-  ctx.arc(cx, cy, R, 0, Math.PI * 2);
-  ctx.arc(cx + R * 0.44, cy - R * 0.16, R * 0.86, 0, Math.PI * 2, true);
-  ctx.fill();
-  ctx.restore();
+  paintCrescent(ctx, cx, cy, R);
   // the water
   const water = ctx.createLinearGradient(0, waterTop, 0, H);
   water.addColorStop(0, 'rgba(18,58,45,0.98)');
@@ -1905,6 +1877,7 @@ export async function loadCardAssets(logoUrl) {
   try {
     await Promise.all([
       logoReady,
+      loadCrescent(),
       document.fonts.load('400 96px Lalezar', 'رمضان كريم'),
       document.fonts.load(`700 100px ${FONT_AR}`, 'رمضان كريم'),
       document.fonts.load(`400 100px ${FONT_AR}`, 'رمضان كريم'),
