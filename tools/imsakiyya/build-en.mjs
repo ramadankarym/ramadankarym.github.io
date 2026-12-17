@@ -46,14 +46,14 @@ function rowHtml(r){
   const cls=r.friday?'friday':'';
   const fastT=fastLen(r.fajr[0]*60+r.fajr[1], r.maghrib[0]*60+r.maghrib[1]);
   return `<tr class="${cls}" data-iso="${r.iso}" data-day="${r.i}"><td class="d">${r.i} Ramadan<small>${r.weekday} ${r.date}</small></td>`
-    +`<td class="i" data-l="Imsak">${t12(r.imsak)}</td>`
-    +`<td data-l="Fajr">${t12(r.fajr)}</td>`
+    +`<td data-l="Imsak">${t12(r.imsak)}<span class="opt">precaution</span></td>`
+    +`<td class="i" data-l="Fajr">${t12(r.fajr)}</td>`
     +`<td data-l="Sunrise">${t12(r.sunrise)}</td>`
     +`<td data-l="Dhuhr">${t12(r.dhuhr)}</td>`
     +`<td data-l="Asr">${t12(r.asr)}</td>`
     +`<td class="i" data-l="Iftar (Maghrib)">${t12(r.maghrib)}</td>`
     +`<td data-l="Isha">${t12(r.isha)}</td>`
-    +`<td class="f" data-l="Fasting length">${fastT}</td></tr>`;
+    +`<td class="f" data-l="Fasting hours">${fastT}</td></tr>`;
 }
 const chips=(slug)=>govs.map(g=>`<a href="/en/imsakiyya/${g.slug}/"${g.slug===slug?' aria-current="page"':''}>${EN[g.slug]}</a>`).join('');
 
