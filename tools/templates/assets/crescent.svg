@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="224" viewBox="-28 -12 224 224" role="img" aria-label="هلال رمضان كريم">
+  <title>هلال رمضان كريم</title>
+  <defs>
+    <linearGradient id="body" gradientUnits="userSpaceOnUse" x1="28" y1="28" x2="136" y2="172">
+      <stop stop-color="#fff6d6"/>
+      <stop offset=".42" stop-color="#f0c877"/>
+      <stop offset="1" stop-color="#a9762a"/>
+    </linearGradient>
+    <radialGradient id="light" gradientUnits="userSpaceOnUse" cx="80" cy="103" r="100">
+      <stop offset=".35" stop-color="#ffde96" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#ffde96" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="70" y1="28" x2="121" y2="172">
+      <stop stop-color="#fff8dc" stop-opacity=".88"/>
+      <stop offset=".66" stop-color="#ffe4a0" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ffd078" stop-opacity=".17"/>
+    </linearGradient>
+    <path id="contour" d="M 155.790244 145.513171 A 72 72 0 1 1 113.524209 29.281574 A 61.920000 61.920000 0 0 0 155.790244 145.513171 Z"/>
+    <clipPath id="inside"><use href="#contour"/></clipPath>
+  </defs>
+  <circle cx="80" cy="103" r="100" fill="url(#light)"/>
+  <use href="#contour" fill="url(#body)"/>
+  <g clip-path="url(#inside)" fill="none">
+    <path d="M 113.524209 29.281574 A 61.920000 61.920000 0 0 0 155.790244 145.513171" stroke="#56380c" stroke-opacity=".2" stroke-width="18"/>
+    <path d="M 113.524209 29.281574 A 61.920000 61.920000 0 0 0 155.790244 145.513171" stroke="#56380c" stroke-opacity=".34" stroke-width="6"/>
+    <path d="M 155.790244 145.513171 A 72 72 0 1 1 113.524209 29.281574" stroke="url(#rim)" stroke-width="3.5"/>
+  </g>
+</svg>
