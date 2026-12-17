@@ -98,6 +98,7 @@ function jsonLd(o){
 const manifest=[];
 for(const g of govs){
   const days=daysFor(g);
+  const first=days[0];
   const rows=days.map(r=>rowHtml(r)).join('\n');
   const page=tpl
     .replaceAll('{{TITLE}}',`امساكية رمضان ٢٠٢٧ في ${g.gov}: مواعيد الإمساك والإفطار`)
@@ -110,6 +111,10 @@ for(const g of govs){
       lang:'ar', pageName:`امساكية رمضان ٢٠٢٧ في ${g.gov}`,
       crumbs:[['رمضان كريم','https://ramadankarym.github.io/'],['إمساكية رمضان ١٤٤٨','https://ramadankarym.github.io/imsakiyya/'],['إمساكية '+g.gov,`https://ramadankarym.github.io/imsakiyya/${g.slug}/`]]
     })))
+    .replaceAll('{{TCDAY}}',`${ar(first.i)} رمضان · ${first.weekday} ${first.date}`)
+    .replaceAll('{{TCFAJR}}',t12(...first.fajr))
+    .replaceAll('{{TCIFTAR}}',t12(...first.maghrib))
+    .replaceAll('{{TCFAST}}',fastLen(first.fajr[0]*60+first.fajr[1],first.maghrib[0]*60+first.maghrib[1]))
     .replaceAll('{{CANONICAL}}',`https://ramadankarym.github.io/imsakiyya/${g.slug}/`)
     .replaceAll('{{H1}}',`إمساكية رمضان ١٤٤٨ في ${g.gov}`)
     .replaceAll('{{WHERE}}',(g.city===g.gov?`محافظة ${g.gov}`:`${g.city} · محافظة ${g.gov}`)+' · '+ar(RAMADAN_DAYS)+' يوم')
@@ -125,7 +130,6 @@ for(const g of govs){
   const dir=`${OUT}/${g.slug}`;
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(`${dir}/index.html`,page);
-  const first=days[0];
   manifest.push({slug:g.slug,gov:g.gov,city:g.city,firstDay:{imsak:rowImsak(first),fajr:t12(...first.fajr),iftar:t12(...first.maghrib)}});
 }
 function rowImsak(r){let im=r.fajr[0]*60+r.fajr[1]-IMSakOFF();if(im<0)im+=1440;return t12(Math.floor(im/60)%24,im%60);}

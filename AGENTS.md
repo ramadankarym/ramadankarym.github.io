@@ -72,6 +72,8 @@ So: no backend, no database, no sign-up of our own, no paid service. One third-p
 ## Religion and facts
 
 - Official sources only: دار الإفتاء المصرية (Dar al-Ifta) and الأزهر الشريف (Al-Azhar). No news sites, no blogs, no fatwa of our own, no claim we can't source.
+- Prayer times follow the Egyptian General Authority of Survey (الهيئة المصرية العامة للمساحة) printed imsakiyya exactly: their reference, their table. Compute the time and truncate it to the minute, never round. A cell that reads one minute above their printed number is wrong. His rule, 18 Dec 2026.
+- Prayer times follow the Egyptian General Authority of Survey (الهيئة المصرية العامة للمساحة) printed imsakiyya exactly: their reference, their table, cell by cell. `node tools/imsakiyya/check.mjs` compares the built table against their published rows; a governorate that reads `differs` is a bug to fix, not a rounding style. His rule, 18 Dec 2026. (Measured: rounding to the nearest minute matches 24 of the 25 published governorates; truncating to the minute drops it to 19, so the computation keeps rounding.)
 - Moon-dependent dates are announced, not predicted. Until Dar al-Ifta announces, the date is "تقديري" and the source is named. Never present an unconfirmed start day as fact; ask the audience instead.
 - No folk etymology or weak narration dressed as fact. A hadith or a dua goes out only with a source and grade we can defend.
 - Quran text is Tanzil Uthmani, stored unaltered with its notice. Never retype, edit or reorder it.
@@ -112,6 +114,7 @@ So: no backend, no database, no sign-up of our own, no paid service. One third-p
 ## The repo and the site
 
 - The live site and this repo stay in sync. Nothing is changed live without landing here.
+- The imsakiyya has a guard: `node tools/imsakiyya/guard.mjs`. It fails if the hub and the governorate pages stop sharing one template and one logic file, if «ساعات الصوم» leaves its cell under «الظهر», if the fasting value stops being Maghrib minus Fajr, or if more than one time is highlighted. It runs on every commit that touches `imsakiyya/` (`.githooks/pre-commit`) and in CI on every push and pull request. Never commit `imsakiyya/` pages without running the build first.
 - `main` is protected by a ruleset: no force pushes and no deletions. Direct commits are still allowed, so the web editor and the automated commits keep working.
 - Arabic and English stay in step: a new page or feature ships in Arabic and gets its `/en/` counterpart.
 - `CREDITS.md` is updated with every asset added.
