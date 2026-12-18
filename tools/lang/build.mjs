@@ -184,7 +184,7 @@ const LANGS = {
 };
 
 /* ---------- القوالب ---------- */
-const CSS = `:root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17;--line:rgba(228,199,131,.30)}
+const CSS = (L) => `:root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17;--line:rgba(228,199,131,.30)}
 *{box-sizing:border-box}
 html{background:var(--night);-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;padding:22px 16px 44px;color:var(--cream);font-family:'Tajawal',Tahoma,system-ui,sans-serif;
@@ -227,7 +227,8 @@ border-radius:999px;color:#f0d796;text-decoration:none;font-weight:700;font-size
 .copy{padding:6px 12px;border:1px solid rgba(228,199,131,.45);border-radius:999px;background:rgba(7,27,23,.9);color:#f0d796;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
 ol.steps{margin:10px auto 0;max-width:720px;color:#d7e3d9;font-size:14px;line-height:1.95;padding-inline-start:22px}
 footer{margin-top:34px;padding-top:16px;border-top:1px solid rgba(228,199,131,.16);color:#9fb3a7;font-size:13px;text-align:center;line-height:1.9}
-footer a{color:#f0d796;text-decoration:none}`;
+footer a{color:#f0d796;text-decoration:none}
+${L.htmlLang === 'ur' ? "body{font-family:'Amiri','Noto Naskh Arabic',Tahoma,sans-serif;font-size:16px;line-height:2}" : ''}`;
 
 const LANGSWITCH = (cur) => {
   const items = [['ar', 'العربية', '/'], ['en', 'English', '/en/'], ['ur', 'اردو', '/ur/'], ['id', 'Indonesia', '/id/'], ['tr', 'Türkçe', '/tr/'], ['fr', 'Français', '/fr/']];
@@ -259,7 +260,7 @@ const head = (L, code, canon, title, desc, up) => `<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="${up}icon-logo-32.png">
 <link rel="stylesheet" href="${up}fonts.css?v=2">
-<style>${CSS}</style>
+<style>${CSS(L)}</style>
 </head>
 <body>
 <main>
@@ -399,7 +400,7 @@ ${foot(L, up)}
 :root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--line:rgba(228,199,131,.30)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:14px;color:var(--cream);
-font-family:'Tajawal',Tahoma,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0%,rgba(32,81,62,.55),transparent 70%),linear-gradient(160deg,#081b17 0%,#0a211b 60%,#071814 100%)}
+font-family:${L.htmlLang === 'ur' ? "'Amiri',Tahoma,sans-serif" : "'Tajawal',Tahoma,system-ui,sans-serif"};background:radial-gradient(ellipse at 50% 0%,rgba(32,81,62,.55),transparent 70%),linear-gradient(160deg,#081b17 0%,#0a211b 60%,#071814 100%)}
 .card{width:100%;max-width:460px;padding:20px 22px 18px;border:1px solid var(--line);border-radius:20px;text-align:center;
 background:linear-gradient(180deg,rgba(228,199,131,.07),rgba(228,199,131,.015));box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .kicker{margin:0 0 6px;font-size:13px;font-weight:700;color:#cfe0d3}
