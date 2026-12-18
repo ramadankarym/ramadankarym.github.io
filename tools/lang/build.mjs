@@ -17,7 +17,7 @@ const LANGS = {
     dir: 'rtl', name: 'اردو', htmlLang: 'ur', digits: 'ur',
     months: ['', 'محرم', 'صفر', 'ربیع الاول', 'ربیع الثانی', 'جمادی الاولی', 'جمادی الثانیہ', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدہ', 'ذو الحجہ'],
     hijriSuffix: ' ھ', kicker: 'رمضان ۱۴۴۸ تک کتنے دن باقی ہیں', calendarCta: 'رمضان کے اوقات اپنے کیلنڈر میں',
-    social: ['فیس بک صفحہ', 'فیس بک گروپ', 'ٹک ٹاک', 'یوٹیوب', 'واٹس ایپ کمیونٹی'],
+    social: ['فیس بک صفحہ', 'فیس بک گروپ', 'واٹس ایپ کمیونٹی', 'ٹیلی گرام چینل', 'ٹک ٹاک', 'ہمیں فالو کریں', 'یوٹیوب'],
     qrTitle: 'کوڈ اسکین کریں', qrSub: 'رمضان کریم اپنے موبائل پر کھولیں',
     title: 'رمضان 2027 کب ہے؟ باقی دن اور امساکیہ | رمضان کریم',
     desc: 'رمضان 2027 (۱۴۴۸ھ) ۸ فروری 2027 سے شروع ہونے کا امکان ہے۔ رمضان تک باقی دن، سحری اور افطار کے اوقات، اور مفت گریٹنگ کارڈ — بغیر اکاؤنٹ، آپ کے فون پر۔',
@@ -61,7 +61,7 @@ const LANGS = {
     dir: 'ltr', name: 'Bahasa Indonesia', htmlLang: 'id', digits: 'latin',
     months: ['', 'Muharam', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Syakban', 'Ramadan', 'Syawal', 'Zulkaidah', 'Zulhijah'],
     hijriSuffix: ' H', kicker: 'Menuju Ramadan 1448', calendarCta: 'Jadwal Ramadan di kalender Anda',
-    social: ['Halaman Facebook', 'Grup Facebook', 'TikTok', 'YouTube', 'Komunitas WhatsApp'],
+    social: ['Halaman Facebook', 'Grup Facebook', 'Komunitas WhatsApp', 'Saluran Telegram', 'TikTok', 'Ikuti kami', 'YouTube'],
     qrTitle: 'Pindai kode', qrSub: 'Buka Ramadan Kareem di ponsel Anda',
     title: 'Awal Ramadan 2027 tanggal berapa? Hitung mundur dan imsakiyah',
     desc: 'Ramadan 2027 (1448 H) diperkirakan mulai 8 Februari 2027. Sisa hari menuju Ramadan, jadwal imsak dan iftar, dan kartu ucapan gratis — tanpa akun, di ponsel Anda.',
@@ -105,7 +105,7 @@ const LANGS = {
     dir: 'ltr', name: 'Türkçe', htmlLang: 'tr', digits: 'latin',
     months: ['', 'Muharrem', 'Safer', 'Rebiülevvel', 'Rebiülahir', 'Cemaziyelevvel', 'Cemaziyelahir', 'Recep', 'Şaban', 'Ramazan', 'Şevval', 'Zilkade', 'Zilhicce'],
     hijriSuffix: ' H', kicker: 'Ramazan 1448’e kalan', calendarCta: 'Ramazan vakitleri takviminizde',
-    social: ['Facebook sayfası', 'Facebook grubu', 'TikTok', 'YouTube', 'WhatsApp topluluğu'],
+    social: ['Facebook sayfası', 'Facebook grubu', 'WhatsApp topluluğu', 'Telegram kanalı', 'TikTok', 'Bizi takip edin', 'YouTube'],
     qrTitle: 'Kodu okutun', qrSub: 'Ramadan Kareem’i telefonunuzda açın',
     title: 'Ramazan 2027 ne zaman başlıyor? Geri sayım ve imsakiye',
     desc: 'Ramazan 2027 (1448) 8 Şubat 2027’de başlıyor. Ramazan’a kalan gün sayısı, imsak ve iftar vakitleri, ücretsiz tebrik kartı — hesapsız, telefonunuzda.',
@@ -149,7 +149,7 @@ const LANGS = {
     dir: 'ltr', name: 'Français', htmlLang: 'fr', digits: 'latin',
     months: ['', 'Mouharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Joumada al-Oula', 'Joumada al-Akhira', 'Rajab', 'Chaabane', 'Ramadan', 'Chawwal', 'Dhou al-Qida', 'Dhou al-Hijja'],
     hijriSuffix: ' H', kicker: 'Avant le Ramadan 1448', calendarCta: 'Les horaires dans votre calendrier',
-    social: ['Page Facebook', 'Groupe Facebook', 'TikTok', 'YouTube', 'Communauté WhatsApp'],
+    social: ['Page Facebook', 'Groupe Facebook', 'Communauté WhatsApp', 'Chaîne Telegram', 'TikTok', 'Suivez-nous', 'YouTube'],
     qrTitle: 'Scannez le code', qrSub: 'Ouvrez Ramadan Kareem sur votre téléphone',
     title: 'Dates du ramadan 2027 : début, fin et compte à rebours',
     desc: 'Le ramadan 2027 (1448 H) est prévu le 8 février 2027. Jours restants, horaires d’imsak et d’iftar, et carte de vœux gratuite — sans compte, sur votre téléphone.',
@@ -243,6 +243,18 @@ border-radius:999px;color:#f0d796;text-decoration:none;font-weight:700;font-size
 ol.steps{margin:10px auto 0;max-width:720px;color:#d7e3d9;font-size:14px;line-height:1.95;padding-inline-start:22px}
 footer{margin-top:34px;padding-top:16px;border-top:1px solid rgba(228,199,131,.16);color:#9fb3a7;font-size:13px;text-align:center;line-height:1.9}
 footer a{color:#f0d796;text-decoration:none}
+.follow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:26px 0 0}
+.follow-label{grid-column:1/-1;text-align:center;color:#a9bdb0;font-size:13px;margin-bottom:2px}
+.follow a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 10px;border:1px solid rgba(228,199,131,.45);border-radius:999px;background:rgba(228,199,131,.07);color:#e4c783;font-size:14px;font-weight:700;text-decoration:none;text-align:center}
+.follow a:hover,.follow a:focus-visible{background:rgba(228,199,131,.15);border-color:rgba(228,199,131,.8)}
+.follow a:focus-visible{outline:2px solid #f5deb0;outline-offset:3px}
+@media (min-width:761px){.follow{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;max-width:860px;margin-inline:auto}}
+.qr-scan{display:flex;flex-direction:column;align-items:center;gap:10px;margin:24px 0 0;text-align:center}
+.qr-scan img{width:112px;height:112px;border-radius:12px;display:block}
+.qr-scan p{margin:0;line-height:1.9;text-align:center}
+.qr-scan strong{display:block;color:#f5deb0;font-size:14.5px;font-weight:800;line-height:1.9}
+.qr-scan span{display:block;color:#a9bdb0;font-size:12.5px;line-height:1.9}
+@media(max-width:420px){.qr-scan img{width:96px;height:96px}}
 ${L.htmlLang === 'ur' ? "body{font-family:'Amiri','Noto Naskh Arabic',Tahoma,sans-serif;font-size:16px;line-height:2}" : ''}`;
 
 const GLOBE = '<svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg>';
@@ -290,12 +302,15 @@ const head = (L, code, canon, title, desc, up) => `<!doctype html>
 
 const WA = 'https://chat.whatsapp.com/BnFgo6SITL71IDhUFScol3';
 const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="16" height="16" style="vertical-align:-3px;margin-inline-end:6px;fill:currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
-const followRow = (L) => `<nav class="follow" aria-label="Follow">
+const TG = 'https://t.me/ramadankarym_eg';
+const followRow = (L) => `<nav class="follow" aria-label="${L.social[5]}">
+  <span class="follow-label">${L.social[5]}</span>
   <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener">${L.social[0]}</a>
   <a href="https://www.facebook.com/share/g/1ECezVvJub/" target="_blank" rel="noopener">${L.social[1]}</a>
-  <a href="https://www.tiktok.com/@ramadankarym" target="_blank" rel="noopener">${L.social[2]}</a>
-  <a href="https://www.youtube.com/@ramadankareem_eg" target="_blank" rel="noopener">${L.social[3]}</a>
-  <a href="${WA}" target="_blank" rel="noopener">${WA_ICON}${L.social[4]}</a>
+  <a href="${WA}" target="_blank" rel="noopener">${L.social[2]}</a>
+  <a href="${TG}" target="_blank" rel="noopener">${L.social[3]}</a>
+  <a href="https://www.tiktok.com/@ramadankarym" target="_blank" rel="noopener">${L.social[4]}</a>
+  <a href="https://www.youtube.com/@ramadankareem_eg" target="_blank" rel="noopener">${L.social[6]}</a>
 </nav>
 `;
 const qrRow = (L, up) => `<div class="qr-scan">

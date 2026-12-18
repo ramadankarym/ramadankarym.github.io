@@ -14,8 +14,8 @@
     signIn: 'Sign in with Pi',
     hello: 'Hi @{u}',
     signOut: 'Sign out',
-    idle: 'Pi sign-in opens inside Pi Browser. No payments, no wallet.',
-    idlePi: 'Sign in with Pi so we know you next time. No payments, no wallet.',
+    idle: 'Pi sign-in opens inside Pi Browser.\nNo payments, no wallet.',
+    idlePi: 'Sign in with Pi so we know you next time.\nNo payments, no wallet.',
     working: 'Signing you in…',
     done: 'Signed in with Pi. No payments, no wallet.',
     failed: 'We could not sign you in. Try again.',
@@ -24,8 +24,8 @@
     signIn: 'سجّل بباي',
     hello: 'أهلاً @{u}',
     signOut: 'تسجيل الخروج',
-    idle: 'تسجيل الدخول بباي بيفتح من جوه Pi Browser. مفيش دفع ولا محفظة.',
-    idlePi: 'سجّل بباي عشان نعرفك المرة الجاية. مفيش دفع ولا محفظة.',
+    idle: 'تسجيل الدخول بباي بيفتح من جوه Pi Browser.\nمفيش دفع ولا محفظة.',
+    idlePi: 'سجّل بباي عشان نعرفك المرة الجاية.\nمفيش دفع ولا محفظة.',
     working: 'بنجهز تسجيل الدخول…',
     done: 'اتسجلت بباي. مفيش دفع ولا محفظة.',
     failed: 'مقدرناش نسجّل الدخول. جرّب تاني.',
@@ -37,15 +37,15 @@
 
   const style = document.createElement('style');
   style.textContent = `
-.rk-pi-wrap{display:flex;flex-direction:column;align-items:center;gap:9px;width:100%;flex-basis:100%;grid-column:1/-1;margin-top:10px}
-.rk-pi-btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 18px;border:1px solid rgba(228,199,131,.5);border-radius:999px;background:linear-gradient(135deg,rgba(228,199,131,.14),rgba(228,199,131,.04));color:#f5deb0;font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px rgba(0,0,0,.2);transition:border-color .18s ease,background .18s ease}
-.rk-pi-btn:hover{border-color:rgba(228,199,131,.82);background:linear-gradient(135deg,rgba(228,199,131,.22),rgba(228,199,131,.07))}
+.rk-pi-wrap{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;flex-basis:100%;grid-column:1/-1;margin-top:8px}
+.rk-pi-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;height:46px;padding:0 14px;border:1px solid rgba(228,199,131,.26);border-radius:999px;background:rgba(228,199,131,.04);color:#dcc99a;font-family:inherit;font-size:13.5px;font-weight:600;line-height:1.2;cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.rk-pi-btn:hover{border-color:rgba(228,199,131,.6);background:rgba(228,199,131,.1)}
 .rk-pi-btn:active{transform:translateY(1px)}
 .rk-pi-btn:focus-visible{outline:2px solid #f5deb0;outline-offset:3px}
 .rk-pi-btn[disabled]{opacity:.72;cursor:progress}
-.rk-pi-btn.is-in{border-color:rgba(228,199,131,.72);background:linear-gradient(135deg,rgba(240,215,150,.24),rgba(217,180,95,.08))}
+.rk-pi-btn.is-in{border-color:rgba(228,199,131,.62);background:rgba(240,215,150,.12)}
 .rk-pi-glyph{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#f0d796,#d9b45f);color:#241a05;font-family:Georgia,serif;font-size:15px;font-weight:700;line-height:1;text-transform:none}
-.rk-pi-note{margin:0;color:#a9bdb0;font-size:12.5px;line-height:1.8;text-align:center}
+.rk-pi-note{margin:0;color:#a9bdb0;font-size:12.5px;line-height:1.9;text-align:center;white-space:pre-line}
 .rk-pi-note[hidden]{display:none}
 .rk-pi-note a{color:#e4c783;text-decoration:underline;text-underline-offset:3px}
 .rk-pi-out{appearance:none;border:0;background:none;padding:0 2px;color:#c8ad70;font:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -107,7 +107,7 @@
       note.hidden = false;
       note.textContent = IS_PI ? T.idlePi : T.idle;
       if (!IS_PI) {
-        note.appendChild(document.createTextNode(' '));
+        note.appendChild(document.createElement('br'));
         const a = document.createElement('a');
         a.href = PI_COPY;
         a.rel = 'noopener';
