@@ -25,8 +25,8 @@
 <meta name="twitter:image" content="https://ramadankarym.github.io/social-card-v2.png">
 <meta name="twitter:image:alt" content="Ramadan Kareem: عداد رمضان ١٤٤٨ هـ وأداة فيديو التهنئة">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="../icon-logo-32.png">
-<link rel="stylesheet" href="../fonts.css?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icon-logo-32.png">
+<link rel="stylesheet" href="../../fonts.css?v=2">
 <style>
 :root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17;--line:rgba(228,199,131,.28)}
 *{box-sizing:border-box}
@@ -113,7 +113,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <a class="rk-home" href="https://ramadankarym.github.io/en/" lang="en" aria-label="Back to the home page" title="Back to the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="transform:scaleX(-1)"><path d="M15 5 8 12l7 7"/></svg><span>Home</span></a>
 <main>
   <div class="head">
-    <a href="../"><img class="logo" src="../logo-256.webp" width="84" height="84" alt="شعار Ramadan Kareem"></a>
+    <a href="../"><img class="logo" src="../../logo-256.webp" width="84" height="84" alt="شعار Ramadan Kareem"></a>
     <h1>A greeting card for family and friends</h1>
     <p class="lead">Write the names of the people you love, add your own, and download a story-sized card to send them on WhatsApp, Facebook or Instagram.</p>
   </div>
@@ -320,7 +320,7 @@ if (q.get('names')) {
 const bgCount = el('bg-count');
 if (bgCount) bgCount.textContent = '(' + arNum(BACKGROUNDS.length) + ' خلفية)';
 
-loadCardAssets(new URL('../logo-256.webp', import.meta.url).href).then((a) => {
+loadCardAssets(new URL('../../logo-256.webp', import.meta.url).href).then((a) => {
   assets = a;
   for (const btn of bgs.children) {
     const c = btn.querySelector('canvas');
