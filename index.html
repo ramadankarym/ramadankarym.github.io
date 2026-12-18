@@ -315,6 +315,16 @@ body.hc-locked{ overflow:hidden; }
 @media (prefers-reduced-motion: reduce){ .hc-dialog, .hc-backdrop, .today-date, .today-date .today-chev{ transition:none !important; } }
 </style>
 <link rel="stylesheet" href="/social-buttons.css">
+<style id="notify-card-style">
+  #rk-notify{max-width:720px;margin:18px auto 6px;padding:16px 18px;border:1px solid rgba(228,199,131,.30);border-radius:16px;
+    background:linear-gradient(180deg,rgba(228,199,131,.06),rgba(228,199,131,.015));text-align:center}
+  #rk-notify .kicker{margin:0 0 4px;font-size:12.5px;font-weight:700;color:#cfe0d3}
+  #rk-notify h2{margin:0 0 8px;font-size:19px;line-height:1.5;color:#f5deb0}
+  #rk-notify .note{margin:0 auto 10px;max-width:34rem;font-size:13.5px;line-height:1.85;color:#c3d2c7}
+  #rk-notify .note.small{font-size:12px;color:#9fb3a7;margin-top:10px}
+  #rk-notify .note b{color:#f0d796}
+  #rk-notify .share-button{margin:2px auto 0}
+  </style>
 <style id="sponsor-banner-style">
 #sponsor-banner{display:flex;align-items:center;gap:12px;max-width:720px;margin:26px auto 6px;padding:13px 16px;border:1px solid rgba(228,199,131,.34);border-radius:16px;background:linear-gradient(135deg,rgba(228,199,131,.12),rgba(228,199,131,.03));text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.28);transition:border-color .2s,background .2s}
 #sponsor-banner:hover,#sponsor-banner:focus-visible{border-color:rgba(228,199,131,.6);background:linear-gradient(135deg,rgba(228,199,131,.18),rgba(228,199,131,.05))}
@@ -524,6 +534,15 @@ body.hc-locked{ overflow:hidden; }
           </div>
         </section>
 
+        <section class="notify-card" id="rk-notify" aria-labelledby="rk-notify-title" hidden>
+          <p class="kicker">تذكير يومي</p>
+          <h2 id="rk-notify-title">نبّهني بالإمساك والإفطار</h2>
+          <p class="note">التنبيه على مواقيت <b id="rk-notify-place">مدينتك</b>: الإمساك قبل الفجر بعشرين دقيقة، والإفطار مع المغرب. من غير حساب، وكل حاجة على جهازك.</p>
+          <button class="share-button" id="rk-notify-btn" type="button" aria-pressed="false">شغّل التنبيهات</button>
+          <p class="note" id="rk-notify-state" hidden></p>
+          <p class="note small">التنبيه بيوصل والتطبيق مفتوح في الخلفية، وعلى أندرويد لو ضفت الموقع للشاشة الرئيسية بيشتغل وهو مقفول كمان. آيفون ما بيدعمش تنبيهات المواقع من غير سيرفر — لو عايز حاجة مضمونة استخدم ملف التقويم (.ics).</p>
+        </section>
+
         <div class="adhkar-card-wrap"><a class="adhkar-card" href="./adhkar/"><span class="ac-icon" aria-hidden="true">☾</span><span class="ac-text"><strong>أذكار الصباح والمساء</strong><span class="ac-sub">من حصن المسلم، مكتوبة كاملة بالتشكيل</span></span><span class="ac-go" aria-hidden="true">‹</span></a></div>
 
         <div class="adhkar-card-wrap" id="qada-card"><a class="adhkar-card" href="./qada/"><span class="ac-icon" aria-hidden="true">☑</span><span class="ac-text"><strong>قضاء الصيام</strong><span class="ac-sub">خطة تخلص أيام القضاء قبل رمضان</span></span><span class="ac-go" aria-hidden="true">‹</span></a></div>
@@ -718,6 +737,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 </script>
   <script src="./rk-layout.js?v=3" defer></script>
   <script src="./prayer-times.js?v=5" defer></script>
+<script src="./notify.js?v=1" defer></script>
 
 <script>
 (function(){
