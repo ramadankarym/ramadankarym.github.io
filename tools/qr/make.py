@@ -56,10 +56,6 @@ def draw_card(url, label_ar, line_text, fname, S=2400):
     f_line = ImageFont.truetype(TAJ, int(S*0.040))
     tw = d.textbbox((0,0), line_text, font=f_line)
     d.text(((S-(tw[2]-tw[0]))/2 - tw[0], int(S*0.872)), line_text, font=f_line, fill=INK)
-    # small brand line at the bottom
-    f_brand = ImageFont.truetype(AMIRI, int(S*0.030))
-    tw = d.textbbox((0,0), 'رمضان كريم', font=f_brand)
-    d.text(((S-(tw[2]-tw[0]))/2 - tw[0], int(S*0.928)), 'رمضان كريم', font=f_brand, fill=(140,110,45))
     path = os.path.join(OUT, fname)
     img.save(path, 'PNG')
     return path, img
@@ -87,7 +83,6 @@ def draw_svg(url, label_ar, line_text, fname):
   <circle cx="{S/2}" cy="{top+qr_px/2}" r="{qr_px*0.12}" fill="#fff9e9" stroke="#c4a25a" stroke-width="2"/>
   <image x="{S/2-qr_px*0.10}" y="{top+qr_px/2-qr_px*0.10}" width="{qr_px*0.20}" height="{qr_px*0.20}" href="data:image/png;base64,{LOGO_B64}"/>
   <text x="{S/2}" y="{S*0.895}" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="{int(S*0.040)}" fill="#071b17">{line_text}</text>
-  <text x="{S/2}" y="{S*0.945}" text-anchor="middle" font-family="Amiri, serif" font-size="{int(S*0.030)}" fill="#8c6e2d">رمضان كريم</text>
 </svg>'''
     p = os.path.join(OUT, fname)
     open(p, 'w', encoding='utf-8').write(svg)
