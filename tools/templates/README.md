@@ -20,22 +20,22 @@ Output: `out/<family>-<variant>-<canvas>.png` plus `out/manifest/<same>.json`,
 which records every block's position, type size in `u` and how much it had to
 shrink to fit.
 
-## The five families
+## The family: ليل (Night)
 
 | key | family | character |
 |---|---|---|
 | `night` | ليل | gradient night sky, star field, hairline frame; the crescent is the hero |
-| `lantern` | فانوس | hanging lanterns with warm light pools, mihrab arch around the text |
-| `khayamiya` | خيامية | appliqué bands of eight-point stars, corner medallions, inner panel |
-| `manuscript` | مخطوطة | dark paper grain, gold flourishes, double rule frame |
-| `geometric` | هندسي | disc and concentric arcs, counter inside a ring, corner brackets |
 
-Each family carries four variants across the same four axes: **background**,
+One family ships, on the owner's decision: five families would spread the brand
+thin. The other four (فانوس، خيامية، مخطوطة، هندسي) stay on the
+`templates/design-system` branch, not on main.
+
+The family carries four variants across the same four axes: **background**,
 **crescent and ornament**, **typography** (El Messiri / Cairo / Amiri / Noto
 Naskh for the headline and the eyebrow) and **colour** (four green-and-gold
 palettes, never a second accent). The brand wordmark is outside those axes: it
-is Lalezar in every family, every variant and every size.
-5 families × 4 variants × `--seed` is the pool the 60 days of posts draw from.
+is Lalezar in every variant and every size.
+1 family × 4 variants × `--seed` is the pool the 60 days of posts draw from.
 
 ## The brand lockup
 
@@ -97,7 +97,7 @@ Run that again only if the SVG changes.
     gen/canvases.py    the eight canvases and their safe areas
     gen/plan.py        layout planner: blocks and geometry in `u`
     gen/compose.py     shared block renderer (brand, headline, counter, url…)
-    gen/families.py    the five families and their variants
+    gen/families.py    the family and its four variants
     gen/paint.py       gradients, glows, stars, lanterns, arches, gold type
     gen/assets.py      the canonical crescent loader
     gen/content.py     placeholder copy for the sheets
