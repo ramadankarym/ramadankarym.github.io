@@ -1,0 +1,434 @@
+#!/usr/bin/env node
+/* صفحات اللغات: الأردية والإندونيسية والتركية والفرنسية.
+   نفس العداد ونفس مصدر المواقيت؛ الترجمات نص وظيفي فقط (مفيش نقل آيات أو أحاديث هنا).
+   الاستخدام: node tools/lang/build.mjs */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const govs = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/imsakiyya/governorates.json'), 'utf8'));
+
+const EN = { cairo: 'Cairo', alexandria: 'Alexandria', portsaid: 'Port Said', suez: 'Suez', damietta: 'Damietta', dakahlia: 'Dakahlia', sharqia: 'Sharqia', qalyubia: 'Qalyubia', kafrelsheikh: 'Kafr El-Sheikh', gharbia: 'Gharbia', menoufia: 'Menoufia', beheira: 'Beheira', ismailia: 'Ismailia', giza: 'Giza', benisuef: 'Beni Suef', fayoum: 'Fayoum', minya: 'Minya', asyut: 'Asyut', sohag: 'Sohag', qena: 'Qena', luxor: 'Luxor', aswan: 'Aswan', redsea: 'Red Sea', newvalley: 'New Valley', matrouh: 'Matrouh', northsinai: 'North Sinai', southsinai: 'South Sinai' };
+const CITY = { cairo: 'Cairo', alexandria: 'Alexandria', portsaid: 'Port Said', suez: 'Suez', damietta: 'Damietta', dakahlia: 'Mansoura', sharqia: 'Zagazig', qalyubia: 'Banha', kafrelsheikh: 'Kafr El-Sheikh', gharbia: 'Tanta', menoufia: 'Shebin El-Kom', beheira: 'Damanhur', ismailia: 'Ismailia', giza: 'Giza', benisuef: 'Beni Suef', fayoum: 'Fayoum', minya: 'Minya', asyut: 'Asyut', sohag: 'Sohag', qena: 'Qena', luxor: 'Luxor', aswan: 'Aswan', redsea: 'Hurghada', newvalley: 'Kharga', matrouh: 'Marsa Matruh', northsinai: 'Arish', southsinai: 'Sharm El-Sheikh' };
+
+const LANGS = {
+  ur: {
+    dir: 'rtl', name: 'اردو', htmlLang: 'ur', digits: 'ur',
+    title: 'رمضان ۱۴۴۸ کا کاؤنٹ ڈاؤن | رمضان کریم',
+    desc: 'رمضان ۱۴۴۸ تک کتنے دن باقی ہیں، مصر کے ہر صوبے کے لیے سحری اور افطار کے اوقات، اور مفت گریٹنگ کارڈ۔',
+    h1: 'رمضان ۱۴۴۸ تک کتنے دن باقی ہیں؟',
+    lead: 'یہ صفحہ آپ کے فون پر چلتا ہے، کوئی اکاؤنٹ یا رجسٹریشن نہیں، اور آپ کا کوئی ڈیٹا کہیں نہیں جاتا۔',
+    days: 'دن باقی',
+    hijriUnknown: 'ہجری تاریخ اعلان کے بعد',
+    servicesTitle: 'خدمات',
+    services: [
+      ['گریٹنگ کارڈ', 'اپنے نام یا گھر والوں کے نام کے ساتھ اسٹوری کارڈ بنائیں اور ڈاؤن لوڈ کریں۔', '../card/'],
+      ['ویڈیو میکر', 'رمضان کی مبارکباد کی ویڈیو بنائیں، بغیر واٹر مارک۔', '../#tool'],
+      ['اذکار', 'صبح و شام کے اذکار، مستند کتاب سے۔', '../adhkar/'],
+      ['امساکیہ', 'مصر کے ۲۷ صوبوں کے لیے سحری اور افطار کا پورا مہینہ۔', './imsakiyya/'],
+      ['ویب سائٹ میں لگائیں', 'ایک سطر میں اپنی سائٹ پر یہ کاؤنٹ ڈاؤن لگائیں۔', './embed/']
+    ],
+    sources: 'ماخذ: دار الافتاء المصریہ اور الازہر الشریف۔',
+    rights: 'جملہ حقوق محفوظ ہیں',
+    brand: 'رمضان کریم',
+    imsak: {
+      title: 'رمضان ۱۴۴۸ کا امساکیہ — مصر کے صوبے | رمضان کریم',
+      desc: 'مصر کے ۲۷ صوبوں کے لیے رمضان ۱۴۴۸ کے سحری اور افطار کے اوقات، مصری مساحت کے محکمے کے طریقے پر۔',
+      h1: 'رمضان ۱۴۴۸ کا امساکیہ',
+      lead: 'ہر صوبے کے لیے پورے تیس دن کے اوقات: سحری (فجر سے ۲۰ منٹ پہلے) اور افطار (مغرب)۔',
+      note: 'اوقات مصری مساحت کے محکمے کے طریقے پر شمار کیے گئے ہیں، اور جدول عربی ہندسوں میں ہے۔',
+      grid: 'اپنا صوبہ منتخب کریں',
+      cal: 'کیلنڈر فائل (‎.ics) کسی بھی کیلنڈر ایپ میں کام کرتی ہے اور فون بند ہونے پر بھی یاد دہانی دیتی ہے۔',
+      calLink: 'کیلنڈر فائل ڈاؤن لوڈ کریں'
+    },
+    embed: {
+      title: 'اپنی سائٹ پر رمضان کاؤنٹ ڈاؤن لگائیں | رمضان کریم',
+      desc: 'ایک سطر HTML آپ کی سائٹ پر رمضان ۱۴۴۸ کا کاؤنٹ ڈاؤن لگا دیتی ہے۔ خود بخود اپ ڈیٹ ہوتا ہے اور زائرین سے کوئی ڈیٹا نہیں لیتا۔',
+      h1: 'اپنی سائٹ پر کاؤنٹ ڈاؤن لگائیں',
+      lead: 'ایک سطر لگائیں، اور رمضان ۱۴۴۸ کا کاؤنٹ ڈاؤن اسی سبز اور سنہری رنگ میں آپ کی سائٹ پر نظر آئے گا۔',
+      preview: 'یہ ایسا دکھے گا',
+      code: 'کوڈ',
+      steps: ['سطر کاپی کریں اور اپنے صفحے میں وہاں رکھیں جہاں کاؤنٹ ڈاؤن چاہیے۔', 'اونچائی ۳۳۰ پکسل اور چوڑائی ۱۰۰٪ رکھیں۔', 'کاؤنٹ ڈاؤن پر ہمارے صفحے کا لنک ہوتا ہے، اسے نہ ہٹائیں۔'],
+      copy: 'کاپی کریں', copied: 'کاپی ہو گیا'
+    }
+  },
+  id: {
+    dir: 'ltr', name: 'Bahasa Indonesia', htmlLang: 'id', digits: 'latin',
+    title: 'Hitung mundur Ramadan 1448 | Ramadan Kareem',
+    desc: 'Berapa hari lagi menuju Ramadan 1448, jadwal imsak dan iftar untuk setiap provinsi di Mesir, dan kartu ucapan gratis.',
+    h1: 'Berapa hari lagi menuju Ramadan 1448?',
+    lead: 'Halaman ini berjalan di ponsel Anda, tanpa akun dan tanpa mengirim data ke mana pun.',
+    days: 'hari lagi',
+    hijriUnknown: 'Tanggal Hijriah setelah pengumuman',
+    servicesTitle: 'Layanan',
+    services: [
+      ['Kartu ucapan', 'Buat kartu ukuran story dengan nama Anda atau nama keluarga, lalu unduh.', '../card/'],
+      ['Pembuat video', 'Buat video ucapan Ramadan, tanpa tanda air.', '../#tool'],
+      ['Dzikir', 'Dzikir pagi dan petang dari kitab yang sahih.', '../adhkar/'],
+      ['Imsakiyah', 'Imsak dan iftar sebulan penuh untuk 27 provinsi di Mesir.', './imsakiyya/'],
+      ['Sematkan di situs', 'Pasang hitung mundur ini di situs Anda dengan satu baris kode.', './embed/']
+    ],
+    sources: 'Sumber: Dar al-Ifta Mesir dan Al-Azhar.',
+    rights: 'Hak cipta dilindungi',
+    brand: 'Ramadan Kareem',
+    imsak: {
+      title: 'Imsakiyah Ramadan 1448 — provinsi di Mesir | Ramadan Kareem',
+      desc: 'Jadwal imsak dan iftar Ramadan 1448 untuk 27 provinsi di Mesir, dengan metode Otoritas Survei Mesir.',
+      h1: 'Imsakiyah Ramadan 1448',
+      lead: 'Jadwal tiga puluh hari untuk setiap provinsi: imsak (dua puluh menit sebelum fajar) dan iftar (maghrib).',
+      note: 'Waktu dihitung dengan metode Otoritas Survei Mesir; tabelnya dalam angka Arab.',
+      grid: 'Pilih provinsi Anda',
+      cal: 'Berkas kalender (.ics) bekerja di aplikasi kalender apa pun dan tetap mengingatkan saat ponsel terkunci.',
+      calLink: 'Unduh berkas kalender'
+    },
+    embed: {
+      title: 'Sematkan hitung mundur Ramadan di situs Anda | Ramadan Kareem',
+      desc: 'Satu baris HTML memasang hitung mundur Ramadan 1448 di situs Anda. Memperbarui sendiri dan tidak mengambil data pengunjung.',
+      h1: 'Sematkan hitung mundur di situs Anda',
+      lead: 'Satu baris, dan hitung mundur Ramadan 1448 tampil di situs Anda dengan warna hijau dan emas yang sama.',
+      preview: 'Tampilannya',
+      code: 'Kode',
+      steps: ['Salin baris ini dan letakkan di tempat hitung mundur seharusnya.', 'Biarkan tinggi 330 piksel dan lebar 100%.', 'Hitung mundur ini menautkan ke situs kami, jangan hapus tautannya.'],
+      copy: 'Salin', copied: 'Tersalin'
+    }
+  },
+  tr: {
+    dir: 'ltr', name: 'Türkçe', htmlLang: 'tr', digits: 'latin',
+    title: 'Ramazan 1448 geri sayımı | Ramadan Kareem',
+    desc: 'Ramazan 1448’e kaç gün kaldı, Mısır’daki her il için imsak ve iftar vakitleri ve ücretsiz tebrik kartı.',
+    h1: 'Ramazan 1448’e kaç gün kaldı?',
+    lead: 'Bu sayfa telefonunuzda çalışır; hesap yok, kayıt yok ve hiçbir veriniz bir yere gönderilmez.',
+    days: 'gün kaldı',
+    hijriUnknown: 'Hicri tarih duyurudan sonra',
+    servicesTitle: 'Hizmetler',
+    services: [
+      ['Tebrik kartı', 'Kendi adınız veya ailenizin adlarıyla hikâye boyutunda kart hazırlayın ve indirin.', '../card/'],
+      ['Video aracı', 'Filigransız Ramazan tebrik videosu hazırlayın.', '../#tool'],
+      ['Zikirler', 'Sabah ve akşam zikirleri, güvenilir kaynaktan.', '../adhkar/'],
+      ['İmsakiye', 'Mısır’daki 27 il için tam ay imsak ve iftar vakitleri.', './imsakiyya/'],
+      ['Sitenize ekleyin', 'Bu geri sayımı tek satırla sitenize koyun.', './embed/']
+    ],
+    sources: 'Kaynak: Mısır Darü’l-İftası ve Ezher.',
+    rights: 'Tüm hakları saklıdır',
+    brand: 'Ramadan Kareem',
+    imsak: {
+      title: 'Ramazan 1448 imsakiyesi — Mısır illeri | Ramadan Kareem',
+      desc: 'Mısır’daki 27 il için Ramazan 1448 imsak ve iftar vakitleri, Mısır Ölçüm Kurumu yöntemiyle.',
+      h1: 'Ramazan 1448 imsakiyesi',
+      lead: 'Her il için otuz günlük vakitler: imsak (fecirden yirmi dakika önce) ve iftar (akşam).',
+      note: 'Vakitler Mısır Ölçüm Kurumu yöntemiyle hesaplanır; tablo Arap rakamlarıyladır.',
+      grid: 'İlinizi seçin',
+      cal: 'Takvim dosyası (.ics) her takvim uygulamasında çalışır ve telefon kilitliyken de hatırlatır.',
+      calLink: 'Takvim dosyasını indir'
+    },
+    embed: {
+      title: 'Ramazan geri sayımını sitenize ekleyin | Ramadan Kareem',
+      desc: 'Tek satır HTML, Ramazan 1448 geri sayımını sitenize koyar. Kendini günceller ve ziyaretçilerden veri almaz.',
+      h1: 'Geri sayımı sitenize ekleyin',
+      lead: 'Tek satır, ve Ramazan 1448 geri sayımı aynı yeşil ve altın rengiyle sitenizde görünür.',
+      preview: 'Görünümü',
+      code: 'Kod',
+      steps: ['Satırı kopyalayın ve geri sayımın görünmesini istediğiniz yere koyun.', 'Yüksekliği 330 piksel, genişliği %100 bırakın.', 'Geri sayım sitemize bağlantı verir; bağlantıyı kaldırmayın.'],
+      copy: 'Kopyala', copied: 'Kopyalandı'
+    }
+  },
+  fr: {
+    dir: 'ltr', name: 'Français', htmlLang: 'fr', digits: 'latin',
+    title: 'Compte à rebours du Ramadan 1448 | Ramadan Kareem',
+    desc: 'Combien de jours reste-t-il avant le Ramadan 1448, les horaires d’imsak et d’iftar pour chaque gouvernorat d’Égypte, et une carte de vœux gratuite.',
+    h1: 'Combien de jours reste-t-il avant le Ramadan 1448 ?',
+    lead: 'Cette page fonctionne sur votre téléphone, sans compte et sans envoyer vos données où que ce soit.',
+    days: 'jours restants',
+    hijriUnknown: 'Date hégirienne après l’annonce',
+    servicesTitle: 'Services',
+    services: [
+      ['Carte de vœux', 'Créez une carte au format story avec votre nom ou ceux de votre famille, puis téléchargez-la.', '../card/'],
+      ['Créateur de vidéo', 'Créez une vidéo de vœux de Ramadan, sans filigrane.', '../#tool'],
+      ['Adhkar', 'Les invocations du matin et du soir, d’un recueil sûr.', '../adhkar/'],
+      ['Imsakiyya', 'Imsak et iftar pour tout le mois, dans les 27 gouvernorats d’Égypte.', './imsakiyya/'],
+      ['Intégrer à votre site', 'Placez ce compte à rebours sur votre site en une ligne.', './embed/']
+    ],
+    sources: 'Source : Dar al-Ifta d’Égypte et Al-Azhar.',
+    rights: 'Tous droits réservés',
+    brand: 'Ramadan Kareem',
+    imsak: {
+      title: 'Imsakiyya du Ramadan 1448 — gouvernorats d’Égypte | Ramadan Kareem',
+      desc: 'Horaires d’imsak et d’iftar du Ramadan 1448 dans les 27 gouvernorats d’Égypte, selon la méthode de l’Autorité égyptienne de topographie.',
+      h1: 'Imsakiyya du Ramadan 1448',
+      lead: 'Trente jours d’horaires pour chaque gouvernorat : imsak (vingt minutes avant l’aube) et iftar (maghreb).',
+      note: 'Les horaires sont calculés selon la méthode de l’Autorité égyptienne de topographie ; le tableau est en chiffres arabes.',
+      grid: 'Choisissez votre gouvernorat',
+      cal: 'Le fichier calendrier (.ics) fonctionne dans n’importe quelle application et rappelle les horaires même téléphone verrouillé.',
+      calLink: 'Télécharger le fichier calendrier'
+    },
+    embed: {
+      title: 'Intégrez le compte à rebours du Ramadan à votre site | Ramadan Kareem',
+      desc: 'Une ligne de HTML place le compte à rebours du Ramadan 1448 sur votre site. Il se met à jour seul et ne collecte rien.',
+      h1: 'Intégrez le compte à rebours à votre site',
+      lead: 'Une ligne, et le compte à rebours du Ramadan 1448 apparaît sur votre site, dans le même vert et or.',
+      preview: 'Aperçu',
+      code: 'Le code',
+      steps: ['Copiez cette ligne et placez-la là où le compte à rebours doit apparaître.', 'Gardez une hauteur de 330 px et une largeur de 100 %.', 'Le compte à rebours renvoie vers notre site ; ne retirez pas ce lien.'],
+      copy: 'Copier', copied: 'Copié'
+    }
+  }
+};
+
+/* ---------- القوالب ---------- */
+const CSS = `:root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17;--line:rgba(228,199,131,.30)}
+*{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;padding:22px 16px 44px;color:var(--cream);font-family:'Tajawal',Tahoma,system-ui,sans-serif;
+background:radial-gradient(ellipse at 50% 4%,rgba(32,81,62,.34),transparent 38rem),linear-gradient(160deg,#081b17 0%,#0a211b 58%,#071814 100%)}
+main{max-width:860px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold-soft)}
+.brand img{width:46px;height:46px;border-radius:50%}
+.brand b{font-size:16px}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs a{padding:5px 10px;border:1px solid rgba(228,199,131,.32);border-radius:999px;color:#e8d9b2;font-size:12px;text-decoration:none}
+.langs a[aria-current]{background:rgba(228,199,131,.16);border-color:rgba(228,199,131,.7);color:#f5deb0}
+h1{margin:8px 0 10px;font-family:'Amiri',serif;font-size:30px;line-height:1.4;color:var(--gold-soft);text-align:center}
+.lead{margin:0 auto 18px;max-width:38rem;text-align:center;color:#c3d2c7;font-size:15px;line-height:1.9}
+.count{margin:0 auto 20px;max-width:460px;padding:18px;border:1px solid var(--line);border-radius:20px;text-align:center;
+background:linear-gradient(180deg,rgba(228,199,131,.07),rgba(228,199,131,.015))}
+.count .num{display:flex;align-items:baseline;justify-content:center;gap:8px}
+.count b{font-family:'Amiri',serif;font-size:62px;color:var(--gold);font-weight:700}
+.count span{font-size:16px;font-weight:700;color:var(--gold-soft)}
+.count .hijri{margin:4px 0 0;font-size:13.5px;color:#b9cbc0}
+h2{font-size:18px;color:var(--gold-soft);margin:26px 0 10px;text-align:center}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{display:block;padding:14px 16px;border:1px solid rgba(228,199,131,.30);border-radius:14px;text-decoration:none;
+background:rgba(228,199,131,.05)}
+.card:hover,.card:focus-visible{background:rgba(228,199,131,.12);border-color:rgba(228,199,131,.6)}
+.card strong{display:block;color:#f5deb0;font-size:15px;margin-bottom:4px}
+.card span{color:#b9cbc0;font-size:13px;line-height:1.7}
+.govgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.govgrid a{display:block;padding:10px 12px;border:1px solid rgba(228,199,131,.28);border-radius:12px;text-decoration:none;color:#e8d9b2;font-size:13.5px;background:rgba(228,199,131,.04)}
+.govgrid a:hover,.govgrid a:focus-visible{background:rgba(228,199,131,.12)}
+.govgrid a span{display:block;color:#9fb3a7;font-size:12px;margin-top:2px}
+.note{color:#b9cbc0;font-size:13.5px;line-height:1.9;text-align:center;max-width:38rem;margin:10px auto}
+.cta{display:inline-flex;align-items:center;justify-content:center;margin:8px auto 0;padding:10px 18px;border:1px solid rgba(228,199,131,.5);
+border-radius:999px;color:#f0d796;text-decoration:none;font-weight:700;font-size:14px;background:rgba(228,199,131,.09)}
+.preview{border:1px solid var(--line);border-radius:18px;padding:10px;background:rgba(255,255,255,.02);max-width:520px;margin:0 auto}
+.preview iframe{display:block;width:100%;height:330px;border:0;border-radius:12px}
+.code{position:relative;margin:0 auto;max-width:720px;border:1px solid var(--line);border-radius:14px;background:#061713;overflow:auto}
+.code pre{margin:0;padding:16px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:#dfe9df;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;top:9px;inset-inline-end:9px;padding:6px 12px;border:1px solid rgba(228,199,131,.45);border-radius:999px;background:rgba(7,27,23,.9);color:#f0d796;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+ol.steps{margin:10px auto 0;max-width:720px;color:#d7e3d9;font-size:14px;line-height:1.95;padding-inline-start:22px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid rgba(228,199,131,.16);color:#9fb3a7;font-size:13px;text-align:center;line-height:1.9}
+footer a{color:#f0d796;text-decoration:none}`;
+
+const LANGSWITCH = (cur) => {
+  const items = [['ar', 'العربية', '/'], ['en', 'English', '/en/'], ['ur', 'اردو', '/ur/'], ['id', 'Indonesia', '/id/'], ['tr', 'Türkçe', '/tr/'], ['fr', 'Français', '/fr/']];
+  return '<nav class="langs" aria-label="Language">' + items.map(([code, label, href]) =>
+    '<a href="' + href + '"' + (code === cur ? ' aria-current="page"' : '') + ' hreflang="' + code + '">' + label + '</a>').join('') + '</nav>';
+};
+
+const head = (L, code, canon, title, desc, up) => `<!doctype html>
+<html lang="${L.htmlLang}" dir="${L.dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b17">
+<title>${title}</title>
+<meta name="description" content="${desc}">
+<link rel="canonical" href="${canon}">
+<link rel="alternate" hreflang="ar" href="${canon.replace('https://ramadankarym.github.io/' + code + '/', 'https://ramadankarym.github.io/')}">
+<link rel="alternate" hreflang="en" href="${canon.replace('https://ramadankarym.github.io/' + code + '/', 'https://ramadankarym.github.io/en/')}">
+<link rel="alternate" hreflang="ur" href="${canon.replace('https://ramadankarym.github.io/' + code + '/', 'https://ramadankarym.github.io/ur/')}">
+<link rel="alternate" hreflang="id" href="${canon.replace('https://ramadankarym.github.io/' + code + '/', 'https://ramadankarym.github.io/id/')}">
+<link rel="alternate" hreflang="tr" href="${canon.replace('https://ramadankarym.github.io/' + code + '/', 'https://ramadankarym.github.io/tr/')}">
+<link rel="alternate" hreflang="fr" href="${canon.replace('https://ramadankarym.github.io/' + code + '/', 'https://ramadankarym.github.io/fr/')}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${L.brand}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${canon}">
+<meta property="og:image" content="https://ramadankarym.github.io/social-card-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="${up}icon-logo-32.png">
+<link rel="stylesheet" href="${up}fonts.css?v=2">
+<style>${CSS}</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <a class="brand" href="./"><img src="${up}2-logo-full-320.webp" width="46" height="46" alt=""><b>${L.brand}</b></a>
+  ${LANGSWITCH(code)}
+</div>`;
+
+const foot = (L, up) => `<footer>
+  <p>${L.rights} <a href="${up}">${L.brand}</a></p>
+  <p><a href="${up}terms/">Terms</a> · <a href="${up}privacy/">Privacy</a></p>
+</footer>
+</main>
+<script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>
+</body>
+</html>`;
+
+/* ---------- بناء الصفحات ---------- */
+const AR_D = { ur: '۰۱۲۳۴۵۶۷۸۹', latin: null };
+const base = 'https://ramadankarym.github.io/';
+const written = [];
+
+function write(rel, html) {
+  const p = path.join(ROOT, rel);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, html);
+  written.push(rel);
+}
+
+for (const [code, L] of Object.entries(LANGS)) {
+  const upHome = '../';
+  const up = '../../';
+
+  /* الصفحة الرئيسية */
+  const homeCanon = base + code + '/';
+  const cards = L.services.map(([t, d, href]) =>
+    '<a class="card" href="' + href + '"><strong>' + t + '</strong><span>' + d + '</span></a>').join('\n    ');
+  const home = head(L, code, homeCanon, L.title, L.desc, upHome) + `
+<h1>${L.h1}</h1>
+<p class="lead">${L.lead}</p>
+<div class="count">
+  <div class="num"><b id="rk-days">—</b><span>${L.days}</span></div>
+  <p class="hijri" id="rk-hijri"></p>
+</div>
+<h2>${L.servicesTitle}</h2>
+<div class="grid">
+    ${cards}
+</div>
+<p class="note">${L.sources}</p>
+${foot(L, upHome)}
+<script src="${upHome}countdown-core.js?v=24"></script>
+<script src="${upHome}hijri.js?v=1"></script>
+<script>
+(function () {
+  var DIG = ${L.digits === 'ur' ? "'۰۱۲۳۴۵۶۷۸۹'" : 'null'};
+  function num(n) { return DIG ? String(n).replace(/\\d/g, function (d) { return DIG[+d]; }) : String(n); }
+  var days = document.getElementById('rk-days');
+  var hijri = document.getElementById('rk-hijri');
+  function paint() {
+    if (window.RK) days.textContent = num(RK.daysLeft(Date.now()));
+    if (window.RKHijri && RK.cairoToday) {
+      var c = RK.cairoToday(Date.now());
+      var h = RKHijri.fromMs(Date.UTC(c.year, c.month, c.day, 12));
+      if (h) hijri.textContent = num(h.d) + ' ' + h.en + ' ' + num(h.y) + ' AH';
+    }
+  }
+  paint();
+  setInterval(paint, 30000);
+})();
+</script>`;
+  write(code + '/index.html', home);
+
+  /* الإمساكية */
+  const imsCanon = base + code + '/imsakiyya/';
+  const govCards = govs.map(g => {
+    const govName = code === 'ur' ? g.gov : (EN[g.slug] || g.gov);
+    const cityName = code === 'ur' ? g.city : (CITY[g.slug] || g.city);
+    return '<a href="../../imsakiyya/' + g.slug + '/">' + govName + '<span>' + cityName + '</span></a>';
+  }).join('\n    ');
+  const ims = head(L, code, imsCanon, L.imsak.title, L.imsak.desc, up) + `
+<h1>${L.imsak.h1}</h1>
+<p class="lead">${L.imsak.lead}</p>
+<p class="note">${L.imsak.note}</p>
+<h2>${L.imsak.grid}</h2>
+<div class="govgrid">
+    ${govCards}
+</div>
+<p class="note">${L.imsak.cal}</p>
+<p style="text-align:center"><a class="cta" href="../../imsakiyya/cairo/ramadan-1448.ics" download>${L.imsak.calLink}</a></p>
+${foot(L, up)}`;
+  write(code + '/imsakiyya/index.html', ims);
+
+  /* التضمين */
+  const embCanon = base + code + '/embed/';
+  const widgetSrc = 'https://ramadankarym.github.io/' + code + '/embed/counter/';
+  const snippet = '<iframe src="' + widgetSrc + '" width="100%" height="330" style="border:0;border-radius:16px;max-width:460px" title="Ramadan 1448" loading="lazy"></iframe>';
+  const emb = head(L, code, embCanon, L.embed.title, L.embed.desc, up) + `
+<h1>${L.embed.h1}</h1>
+<p class="lead">${L.embed.lead}</p>
+<h2>${L.embed.preview}</h2>
+<div class="preview"><iframe src="./counter/" title="Ramadan 1448" loading="lazy"></iframe></div>
+<h2>${L.embed.code}</h2>
+<div class="code"><button class="copy" id="copy" type="button">${L.embed.copy}</button><pre id="snippet">${snippet.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre></div>
+<ol class="steps">${L.embed.steps.map(s => '<li>' + s + '</li>').join('')}</ol>
+${foot(L, up)}
+<script>
+(function () {
+  var b = document.getElementById('copy'), pre = document.getElementById('snippet');
+  if (!b || !pre) return;
+  b.addEventListener('click', function () {
+    var t = pre.textContent;
+    function done() { b.textContent = ${JSON.stringify(L.embed.copied)}; setTimeout(function () { b.textContent = ${JSON.stringify(L.embed.copy)}; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
+    else {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); done(); } catch (e) {}
+    }
+  });
+})();
+</script>`;
+  write(code + '/embed/index.html', emb);
+
+  /* عداد التضمين بلغة الصفحة */
+  const widget = `<!doctype html>
+<html lang="${L.htmlLang}" dir="${L.dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramadan 1448 — ${L.brand}</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../icon-logo-32.png">
+<link rel="stylesheet" href="../../../fonts.css?v=2">
+<style>
+:root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--line:rgba(228,199,131,.30)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:14px;color:var(--cream);
+font-family:'Tajawal',Tahoma,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0%,rgba(32,81,62,.55),transparent 70%),linear-gradient(160deg,#081b17 0%,#0a211b 60%,#071814 100%)}
+.card{width:100%;max-width:460px;padding:20px 22px 18px;border:1px solid var(--line);border-radius:20px;text-align:center;
+background:linear-gradient(180deg,rgba(228,199,131,.07),rgba(228,199,131,.015));box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.kicker{margin:0 0 6px;font-size:13px;font-weight:700;color:#cfe0d3}
+.num{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:2px 0 4px}
+.num b{font-family:'Amiri',serif;font-size:64px;line-height:1.05;color:var(--gold)}
+.num span{font-size:17px;font-weight:700;color:var(--gold-soft)}
+.hijri{margin:2px 0 0;font-size:13.5px;color:#b9cbc0}
+.brand{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:7px 14px;border:1px solid rgba(228,199,131,.42);
+border-radius:999px;color:#f0d796;font-size:12.5px;font-weight:700;text-decoration:none;background:rgba(228,199,131,.08)}
+</style>
+</head>
+<body>
+<main class="card">
+  <p class="kicker">${L.h1.replace(/\?/g, '')}</p>
+  <p class="num"><b id="rk-days">—</b><span>${L.days}</span></p>
+  <p class="hijri" id="rk-hijri"></p>
+  <a class="brand" href="https://ramadankarym.github.io/${code}/" target="_blank" rel="noopener">${L.brand}</a>
+</main>
+<script src="../../../countdown-core.js?v=24"></script>
+<script src="../../../hijri.js?v=1"></script>
+<script>
+(function () {
+  var DIG = ${L.digits === 'ur' ? "'۰۱۲۳۴۵۶۷۸۹'" : 'null'};
+  function num(n) { return DIG ? String(n).replace(/\\d/g, function (d) { return DIG[+d]; }) : String(n); }
+  var d = document.getElementById('rk-days'), h = document.getElementById('rk-hijri');
+  function paint() {
+    if (window.RK) d.textContent = num(RK.daysLeft(Date.now()));
+    if (window.RKHijri && RK.cairoToday) {
+      var c = RK.cairoToday(Date.now());
+      var x = RKHijri.fromMs(Date.UTC(c.year, c.month, c.day, 12));
+      if (x) h.textContent = num(x.d) + ' ' + x.en + ' ' + num(x.y) + ' AH';
+    }
+  }
+  paint(); setInterval(paint, 30000);
+})();
+</script>
+</body>
+</html>`;
+  write(code + '/embed/counter/index.html', widget);
+}
+
+console.log('pages written:', written.length);
+for (const w of written) console.log('  ', w);
