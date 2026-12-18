@@ -302,7 +302,8 @@
    "post_id": "1206919411690214",
    "scheduled_for_utc": "2026-12-18T19:20:00.000Z",
    "scheduled_at": "2026-12-18T09:19:24.568Z",
-   "error": null
+   "error": null,
+   "note": "handed to the scheduler for 21:20 Cairo; verify run after the slot"
   },
   {
    "id": "2026-12-18-2215-ig",
