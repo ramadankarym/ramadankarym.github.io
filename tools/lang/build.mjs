@@ -16,9 +16,9 @@ const LANGS = {
   ur: {
     dir: 'rtl', name: 'اردو', htmlLang: 'ur', digits: 'ur',
     months: ['', 'محرم', 'صفر', 'ربیع الاول', 'ربیع الثانی', 'جمادی الاولی', 'جمادی الثانیہ', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدہ', 'ذو الحجہ'],
-    hijriSuffix: ' ھ', kicker: 'رمضان ۱۴۴۸ تک کتنے دن باقی ہیں',
-    title: 'رمضان ۱۴۴۸ کا کاؤنٹ ڈاؤن | رمضان کریم',
-    desc: 'رمضان ۱۴۴۸ تک کتنے دن باقی ہیں، مصر کے ہر صوبے کے لیے سحری اور افطار کے اوقات، اور مفت گریٹنگ کارڈ۔',
+    hijriSuffix: ' ھ', kicker: 'رمضان ۱۴۴۸ تک کتنے دن باقی ہیں', calendarCta: 'رمضان کے اوقات اپنے کیلنڈر میں',
+    title: 'رمضان 2027 کب ہے؟ باقی دن اور امساکیہ | رمضان کریم',
+    desc: 'رمضان 2027 (۱۴۴۸ھ) ۸ فروری 2027 سے شروع ہونے کا امکان ہے۔ رمضان تک باقی دن، سحری اور افطار کے اوقات، اور مفت گریٹنگ کارڈ — بغیر اکاؤنٹ، آپ کے فون پر۔',
     h1: 'رمضان ۱۴۴۸ تک کتنے دن باقی ہیں؟',
     lead: 'یہ صفحہ آپ کے فون پر چلتا ہے، کوئی اکاؤنٹ یا رجسٹریشن نہیں، اور آپ کا کوئی ڈیٹا کہیں نہیں جاتا۔',
     days: 'دن باقی',
@@ -58,9 +58,9 @@ const LANGS = {
   id: {
     dir: 'ltr', name: 'Bahasa Indonesia', htmlLang: 'id', digits: 'latin',
     months: ['', 'Muharam', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Syakban', 'Ramadan', 'Syawal', 'Zulkaidah', 'Zulhijah'],
-    hijriSuffix: ' H', kicker: 'Menuju Ramadan 1448',
-    title: 'Hitung mundur Ramadan 1448 | Ramadan Kareem',
-    desc: 'Berapa hari lagi menuju Ramadan 1448, jadwal imsak dan iftar untuk setiap provinsi di Mesir, dan kartu ucapan gratis.',
+    hijriSuffix: ' H', kicker: 'Menuju Ramadan 1448', calendarCta: 'Jadwal Ramadan di kalender Anda',
+    title: 'Awal Ramadan 2027 tanggal berapa? Hitung mundur dan imsakiyah',
+    desc: 'Ramadan 2027 (1448 H) diperkirakan mulai 8 Februari 2027. Sisa hari menuju Ramadan, jadwal imsak dan iftar, dan kartu ucapan gratis — tanpa akun, di ponsel Anda.',
     h1: 'Berapa hari lagi menuju Ramadan 1448?',
     lead: 'Halaman ini berjalan di ponsel Anda, tanpa akun dan tanpa mengirim data ke mana pun.',
     days: 'hari lagi',
@@ -100,9 +100,9 @@ const LANGS = {
   tr: {
     dir: 'ltr', name: 'Türkçe', htmlLang: 'tr', digits: 'latin',
     months: ['', 'Muharrem', 'Safer', 'Rebiülevvel', 'Rebiülahir', 'Cemaziyelevvel', 'Cemaziyelahir', 'Recep', 'Şaban', 'Ramazan', 'Şevval', 'Zilkade', 'Zilhicce'],
-    hijriSuffix: ' H', kicker: 'Ramazan 1448’e kalan',
-    title: 'Ramazan 1448 geri sayımı | Ramadan Kareem',
-    desc: 'Ramazan 1448’e kaç gün kaldı, Mısır’daki her il için imsak ve iftar vakitleri ve ücretsiz tebrik kartı.',
+    hijriSuffix: ' H', kicker: 'Ramazan 1448’e kalan', calendarCta: 'Ramazan vakitleri takviminizde',
+    title: 'Ramazan 2027 ne zaman başlıyor? Geri sayım ve imsakiye',
+    desc: 'Ramazan 2027 (1448) 8 Şubat 2027’de başlıyor. Ramazan’a kalan gün sayısı, imsak ve iftar vakitleri, ücretsiz tebrik kartı — hesapsız, telefonunuzda.',
     h1: 'Ramazan 1448’e kaç gün kaldı?',
     lead: 'Bu sayfa telefonunuzda çalışır; hesap yok, kayıt yok ve hiçbir veriniz bir yere gönderilmez.',
     days: 'gün kaldı',
@@ -142,9 +142,9 @@ const LANGS = {
   fr: {
     dir: 'ltr', name: 'Français', htmlLang: 'fr', digits: 'latin',
     months: ['', 'Mouharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Joumada al-Oula', 'Joumada al-Akhira', 'Rajab', 'Chaabane', 'Ramadan', 'Chawwal', 'Dhou al-Qida', 'Dhou al-Hijja'],
-    hijriSuffix: ' H', kicker: 'Avant le Ramadan 1448',
-    title: 'Compte à rebours du Ramadan 1448 | Ramadan Kareem',
-    desc: 'Combien de jours reste-t-il avant le Ramadan 1448, les horaires d’imsak et d’iftar pour chaque gouvernorat d’Égypte, et une carte de vœux gratuite.',
+    hijriSuffix: ' H', kicker: 'Avant le Ramadan 1448', calendarCta: 'Les horaires dans votre calendrier',
+    title: 'Dates du ramadan 2027 : début, fin et compte à rebours',
+    desc: 'Le ramadan 2027 (1448 H) est prévu le 8 février 2027. Jours restants, horaires d’imsak et d’iftar, et carte de vœux gratuite — sans compte, sur votre téléphone.',
     h1: 'Combien de jours reste-t-il avant le Ramadan 1448 ?',
     lead: 'Cette page fonctionne sur votre téléphone, sans compte et sans envoyer vos données où que ce soit.',
     days: 'jours restants',
@@ -304,6 +304,7 @@ for (const [code, L] of Object.entries(LANGS)) {
 <div class="count">
   <div class="num"><b id="rk-days">—</b><span>${L.days}</span></div>
   <p class="hijri" id="rk-hijri"></p>
+  <a class="cta" id="calendar-cta" href="./imsakiyya/">${L.calendarCta}</a>
 </div>
 <h2>${L.servicesTitle}</h2>
 <div class="grid">
