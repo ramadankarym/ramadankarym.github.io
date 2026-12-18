@@ -1,0 +1,48 @@
+name: Weekly error report
+
+# كل جمعة ٩ مساءً بتوقيت القاهرة: تقرير بالأخطاء اللي وصلت، وسببها، وإيه اللي اتغير.
+# بيفتح issue في الريبو (أرشيف)، والنص نفسه جاهز يتبعت لحمادة زي ما هو.
+
+on:
+  schedule:
+    - cron: '0 19 * * 5'
+      timezone: 'Africa/Cairo'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 100
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+      - name: Build the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: node tools/weekly-report.mjs --days 7 --out "$RUNNER_TEMP/report.md"
+      - name: Open the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          title="تقرير أخطاء الأسبوع — $(TZ=Africa/Cairo date +%d/%m/%Y)"
+          body=$(jq -Rs . < "$RUNNER_TEMP/report.md")
+          curl -sS -X POST \
+            -H "authorization: Bearer $GH_TOKEN" \
+            -H "accept: application/vnd.github+json" \
+            -H "user-agent: weekly-report" \
+            "https://api.github.com/repos/$REPO/issues" \
+            -d "{\"title\":\"$title\",\"body\":$body}" > /dev/null
+      - name: Show it in the run log
+        run: cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"

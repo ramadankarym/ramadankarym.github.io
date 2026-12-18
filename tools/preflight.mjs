@@ -1,0 +1,210 @@
+#!/usr/bin/env node
+/* فحص شامل قبل أي «خلصت» أو PR.
+   بيجمع كل الحراس اللي عندنا في أمر واحد، وبيضيف الفحوص اللي كانت بتفوت:
+   - كل صفحة HTML في الموقع معدودة ومعروفة (مفيش صفحة بتنسى)
+   - كل ملف ستايل/سكريبت مشترك بيوصل لكل صفحة في عيلته بنفس النسخة
+   - كل لينك داخلي بيوصل لملف موجود
+   - كل صفحة قابلة للفهرسة موجودة في sitemap.xml، وكل لينك في الـ sitemap بيوصل لصفحة
+
+   الاستخدام:
+     node tools/preflight.mjs            فحص كامل، كود الخروج 1 لو فيه فشل
+     node tools/preflight.mjs --pages    كشف الصفحات بس (العدد والعيلات)
+     node tools/preflight.mjs --json     نفس الفحص بمخرجات JSON
+*/
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'vendor']);
+const JSON_OUT = process.argv.includes('--json');
+const PAGES_ONLY = process.argv.includes('--pages');
+
+const walk = (dir, out = []) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) walk(path.join(dir, e.name), out); }
+    else if (e.name.endsWith('.html')) out.push(path.join(dir, e.name));
+  }
+  return out;
+};
+const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
+const read = (p) => fs.readFileSync(p, 'utf8');
+
+/* ---------- الصفحات وعيلاتها ---------- */
+function familyOf(relPath) {
+  const seg = relPath.split('/');
+  if (seg.length === 1) return '(root)';
+  if (seg[0] === 'en' && seg.length > 2) return `en/${seg[1]}`;
+  if (seg[0] === 'imsakiyya' || seg[0] === 'days') return seg[0];
+  return seg[0];
+}
+
+/* صفحات التمبلت في tools/ مش بتتنشر، فمش داخلة في الفحص */
+const pages = walk(ROOT).filter((abs) => !rel(abs).startsWith('tools/')).map((abs) => {
+  const r = rel(abs);
+  const raw = read(abs);
+  return { abs, rel: r, family: familyOf(r), html: raw.replace(/<!--[\s\S]*?-->/g, ''), raw };
+});
+
+/* كل ملف ستايل/سكريبت محلي في صفحة: {name, ver} */
+function assetsOf(html) {
+  const out = [];
+  for (const m of html.matchAll(/<(?:link|script)\b[^>]*?(?:href|src)="([^"]+)"[^>]*>/gi)) {
+    const url = m[1];
+    if (!/\.(css|js)(\?|$)/i.test(url)) continue;
+    if (/^[a-z]+:/i.test(url) || url.startsWith('//')) continue;
+    const clean = url.split('#')[0];
+    const [p, q] = clean.split('?');
+    const ver = (q || '').match(/(?:^|&)v=([^&]+)/)?.[1] ?? '';
+    out.push({ name: path.posix.basename(p), path: p, ver });
+  }
+  return out;
+}
+
+const results = [];
+const add = (id, title, ok, details = []) => results.push({ id, title, ok, details });
+
+/* ---------- ١) الحراس الموجودين ---------- */
+function runGuard(id, title, cmd, args) {
+  try {
+    execFileSync(cmd, args, { cwd: ROOT, stdio: 'pipe', encoding: 'utf8' });
+    add(id, title, true);
+  } catch (e) {
+    const out = `${e.stdout || ''}${e.stderr || ''}`.trim().split('\n').filter(Boolean);
+    add(id, title, false, out.slice(0, 12));
+  }
+}
+
+if (!PAGES_ONLY) {
+  runGuard('share-wa', 'سطر زر واتساب في كل صفحة', process.execPath, ['tools/share/apply.mjs', '--check']);
+  runGuard('imsakiyya-guard', 'حارس الإمساكية', process.execPath, ['tools/imsakiyya/guard.mjs']);
+}
+
+/* ---------- ٢) الستايل المشترك: نفس الملف بنفس النسخة في كل صفحة ---------- */
+if (!PAGES_ONLY) {
+  /* داخل العيلة الواحدة بس: لو الملف نفسه بيتحمّل بنسختين مختلفتين، صفحة منهم قديمة */
+  const verDrift = [];
+  const famPages = new Map();
+  for (const p of pages) {
+    if (!famPages.has(p.family)) famPages.set(p.family, []);
+    famPages.get(p.family).push(p);
+  }
+  for (const [fam, list] of famPages) {
+    const perName = new Map();
+    for (const p of list) {
+      const seen = new Map();
+      for (const a of assetsOf(p.html)) {
+        const prev = seen.get(a.name);
+        if (!prev || (!prev.ver && a.ver)) seen.set(a.name, a); // النسخة المرقّمة هي الصح
+      }
+      for (const a of seen.values()) {
+        if (!perName.has(a.name)) perName.set(a.name, []);
+        perName.get(a.name).push({ rel: p.rel, ver: a.ver });
+      }
+    }
+    for (const [name, uses] of perName) {
+      const versions = [...new Set(uses.map((u) => u.ver))];
+      if (versions.length < 2) continue;
+      verDrift.push(`${fam}: ${versions.map((v) => {
+        const where = uses.filter((u) => u.ver === v).map((u) => u.rel);
+        return `${name}${v ? `?v=${v}` : ' (من غير نسخة)'} في ${where.length} (${where.slice(0, 3).join(', ')}${where.length > 3 ? ' …' : ''})`;
+      }).join(' مقابل ')}`);
+    }
+  }
+  add('asset-versions', 'نفس نسخة الملف المشترك في كل الصفحات', verDrift.length === 0, verDrift.slice(0, 20));
+
+  /* ٣) الصفحات اللي فاتت عليها حاجة عيلتها كلها فيها */
+  const drift = [];
+  const families = new Map();
+  for (const p of pages) {
+    if (!families.has(p.family)) families.set(p.family, []);
+    families.get(p.family).push(p);
+  }
+  for (const [fam, listAll] of families) {
+    /* صفحة الهَب في العيلة بتختلف بشكلها عن صفحاتها، فهي مش مقياس */
+    const hubRel = fam === '(root)' ? 'index.html' : `${fam}/index.html`;
+    const list = listAll.filter((p) => p.rel !== hubRel);
+    if (list.length < 3) continue;
+    const count = new Map();
+    for (const p of list) for (const a of new Set(assetsOf(p.html).map((x) => x.name))) count.set(a, (count.get(a) || 0) + 1);
+    for (const [name, n] of count) {
+      if (n / list.length < 0.8) continue;
+      const missing = list.filter((p) => !assetsOf(p.html).some((a) => a.name === name)).map((p) => p.rel);
+      if (missing.length) drift.push(`${fam}: ${missing.length} صفحة من غير ${name} (${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ' …' : ''})`);
+    }
+  }
+  add('family-drift', 'كل صفحة واخدة ملفات عيلتها', drift.length === 0, drift.slice(0, 20));
+}
+
+/* ---------- ٤) اللينكات الداخلية ---------- */
+if (!PAGES_ONLY) {
+  const broken = [];
+  for (const p of pages) {
+    const dir = path.dirname(p.abs);
+    for (const m of p.html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      let url = m[1].split('#')[0].split('?')[0];
+      if (!url || /^([a-z]+:|\/\/)/i.test(url)) continue;
+      const target = url.startsWith('/') ? path.join(ROOT, url) : path.resolve(dir, url);
+      let exists = fs.existsSync(target);
+      if (!exists && !path.extname(target)) exists = fs.existsSync(path.join(target, 'index.html'));
+      if (!exists) broken.push(`${p.rel} → ${m[1]}`);
+    }
+  }
+  add('local-links', 'كل لينك داخلي بيوصل لملف موجود', broken.length === 0, broken.slice(0, 25));
+}
+
+/* ---------- ٥) الـ sitemap ---------- */
+const sitemapPath = path.join(ROOT, 'sitemap.xml');
+const locs = [...read(sitemapPath).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const fileForUrl = (u) => {
+  let p = u.replace(/^https?:\/\/[^/]+/, '');
+  p = decodeURIComponent(p.split('#')[0].split('?')[0]);
+  if (p === '' || p.endsWith('/')) p += 'index.html';
+  else if (!path.extname(p)) p += '/index.html';
+  return p.replace(/^\//, '');
+};
+const sitemapBroken = locs.filter((u) => !fs.existsSync(path.join(ROOT, fileForUrl(u))));
+
+const NOINDEX_DIRS = ['parked/', 'tools/', 'embed/', 'schedule-images/', 'schedule-videos/'];
+const indexable = pages.filter((p) => {
+  if (NOINDEX_DIRS.some((d) => p.rel.startsWith(d))) return false;
+  if (/en\/embed\//.test(p.rel) || /\/(ur|tr|id|fr)\/embed\//.test(p.rel)) return false;
+  return !/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(p.html);
+});
+const locSet = new Set(locs.map(fileForUrl));
+const missingFromSitemap = indexable.filter((p) => !locSet.has(p.rel)).map((p) => p.rel);
+
+if (!PAGES_ONLY) {
+  const details = [];
+  if (sitemapBroken.length) details.push(`لينكات في الـ sitemap من غير صفحة: ${sitemapBroken.slice(0, 10).join(', ')}`);
+  if (missingFromSitemap.length) details.push(`صفحات قابلة للفهرسة ومش في الـ sitemap: ${missingFromSitemap.length} (${missingFromSitemap.slice(0, 10).join(', ')}${missingFromSitemap.length > 10 ? ' …' : ''})`);
+  add('sitemap', 'الـ sitemap والصفحات متطابقين', details.length === 0, details);
+}
+
+/* ---------- المخرجات ---------- */
+const familyCount = new Map();
+for (const p of pages) familyCount.set(p.family, (familyCount.get(p.family) || 0) + 1);
+const inventory = [...familyCount.entries()].sort((a, b) => b[1] - a[1]);
+
+if (JSON_OUT) {
+  console.log(JSON.stringify({
+    ok: results.every((r) => r.ok),
+    checks: results,
+    pages: { total: pages.length, indexable: indexable.length, sitemap_urls: locs.length, families: Object.fromEntries(inventory) },
+  }, null, 2));
+} else {
+  const bad = results.filter((r) => !r.ok);
+  console.log(`صفحات HTML: ${pages.length} — قابلة للفهرسة: ${indexable.length} — لينكات sitemap: ${locs.length}`);
+  console.log('العيلات: ' + inventory.map(([f, n]) => `${f} ${n}`).join(' · '));
+  if (!PAGES_ONLY) {
+    console.log('');
+    for (const r of results) {
+      console.log(`${r.ok ? '✓' : '✗'} ${r.title}`);
+      if (!r.ok) for (const d of r.details) console.log(`    - ${d}`);
+    }
+    console.log('');
+    console.log(bad.length ? `فشل ${bad.length} فحص من ${results.length}` : `كله تمام — ${results.length} فحص عدّوا`);
+  }
+}
+process.exit(results.every((r) => r.ok) ? 0 : 1);
