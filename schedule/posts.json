@@ -289,7 +289,8 @@
    "scheduled_for_utc": "2026-12-18T18:45:00.000Z",
    "scheduled_at": "2026-12-18T09:27:20.904Z",
    "error": null,
-   "canceled_at": "2026-12-18T11:24:00+02:00"
+   "canceled_at": "2026-12-18T11:24:00+02:00",
+   "note": "Meta holds the approved cut uploaded 11:27 (2.0s cover); the repo file is the 0.8s-cover cut that becomes the default from 19 Dec"
   },
   {
    "id": "2026-12-18-2120-card-b",
