@@ -215,7 +215,8 @@ border-radius:999px;color:#f0d796;text-decoration:none;font-weight:700;font-size
 .preview iframe{display:block;width:100%;height:330px;border:0;border-radius:12px}
 .code{position:relative;margin:0 auto;max-width:720px;border:1px solid var(--line);border-radius:14px;background:#061713;overflow:auto}
 .code pre{margin:0;padding:16px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:#dfe9df;white-space:pre-wrap;word-break:break-word}
-.copy{position:absolute;top:9px;inset-inline-end:9px;padding:6px 12px;border:1px solid rgba(228,199,131,.45);border-radius:999px;background:rgba(7,27,23,.9);color:#f0d796;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.codebar{display:flex;justify-content:flex-end;padding:8px 8px 0}
+.copy{padding:6px 12px;border:1px solid rgba(228,199,131,.45);border-radius:999px;background:rgba(7,27,23,.9);color:#f0d796;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
 ol.steps{margin:10px auto 0;max-width:720px;color:#d7e3d9;font-size:14px;line-height:1.95;padding-inline-start:22px}
 footer{margin-top:34px;padding-top:16px;border-top:1px solid rgba(228,199,131,.16);color:#9fb3a7;font-size:13px;text-align:center;line-height:1.9}
 footer a{color:#f0d796;text-decoration:none}`;
@@ -355,7 +356,7 @@ ${foot(L, up)}`;
 <h2>${L.embed.preview}</h2>
 <div class="preview"><iframe src="./counter/" title="Ramadan 1448" loading="lazy"></iframe></div>
 <h2>${L.embed.code}</h2>
-<div class="code"><button class="copy" id="copy" type="button">${L.embed.copy}</button><pre id="snippet">${snippet.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre></div>
+<div class="code"><div class="codebar"><button class="copy" id="copy" type="button">${L.embed.copy}</button></div><pre id="snippet">${snippet.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre></div>
 <ol class="steps">${L.embed.steps.map(s => '<li>' + s + '</li>').join('')}</ol>
 ${foot(L, up)}
 <script>
