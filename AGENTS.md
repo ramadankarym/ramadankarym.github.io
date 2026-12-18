@@ -15,7 +15,7 @@ So: no backend, no database, no sign-up of our own, no paid service. One third-p
 ## Brand
 
 - The name is «رمضان كريم» / "Ramadan Kareem". Never a personal name, never "Ramadan1448", never a variant spelling.
-- The owner's real name appears in one place only: the author's structured data, the `Person` JSON-LD (`"name": "Hamada Zakaria Dawod"`, with his GitHub profile as `sameAs`). The «من نحن» / About page no longer names him (his decision, 18 Dec 2026): it says the project is owned and run by Ramadan Kareem, and the brand is the only public name. Anywhere else a visitor can see it, it stays off: page text, design, images, videos, posts and visible metadata. The public name everywhere else stays «رمضان كريم». It also stays off the repo and commits. The copyright line is "جميع الحقوق محفوظة رمضان كريم" / "All rights reserved Ramadan Kareem".
+- No personal name anywhere in the project: not in page text, design, images, videos, posts, visible metadata, structured data (JSON-LD), the «من نحن» / About page, the repo, or the commits. The project signs itself «رمضان كريم» and nothing else, and the copyright line is "جميع الحقوق محفوظة رمضان كريم" / "All rights reserved Ramadan Kareem". A rule that would put his name back in front of a visitor, or into a machine-readable tag, is a defect.
 - The logo is his original drawing: brass cannon and wheels sitting outside the gold ring. Use the file as it is. Never redraw it, restyle it in 3D, extend the barrel, crop the ring, or recolour it. Only the favicon and the share image use the circle-cropped version.
 - The wordmark «رمضان كريم» sits on two lines — «رمضان» over «كريم» — at 80%, on cards, covers and posters (his rule, 18 Dec 2026). A one-line wordmark on a card is a defect, not a style choice.
 - The repo deliberately has no code license. Do not add one.
@@ -119,4 +119,5 @@ So: no backend, no database, no sign-up of our own, no paid service. One third-p
 - Arabic and English stay in step: a new page or feature ships in Arabic and gets its `/en/` counterpart.
 - `CREDITS.md` is updated with every asset added.
 - Don't delete a page the site links to or Google has indexed; redirect instead.
+
 
