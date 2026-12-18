@@ -326,13 +326,14 @@
       "kind": "story",
       "image": "schedule-images/Story_1218_9x16.jpg",
       "text": "",
-      "status": "pending",
+      "status": "draft",
       "error": {
         "message": "entry has no text/description",
         "code": null,
         "subcode": null,
         "at": "2026-12-18T09:19:26.654Z"
-      }
+      },
+      "note": "parked as draft: it has no text, and this workflow publishes Facebook page stories only. It made every live run exit 1 (run #131), which skipped the story step. The Instagram story is handled by the Instagram path, not here."
     }
   ]
 }
