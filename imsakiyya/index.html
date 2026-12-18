@@ -354,7 +354,7 @@ function render(){
  $('cityline').textContent=R.cityName+' · '+R.how;
  if(window.__rkTilt) window.__rkTilt.rows();
  var first=new Intl.DateTimeFormat('ar-EG',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(START+shift*864e5+12*36e5));
- $('start').textContent='أول رمضان ١٤٤٨ المتوقع: '+first+(shift===0?' (الموعد المتوقع في مصر)':shift<0?' (قبل الموعد المتوقع في مصر بيوم)':' (بعد الموعد المتوقع في مصر بيوم)')+'. ممكن يختلف يوم حسب رؤية الهلال في بلدك، عدّل البداية من القائمة. يوم ٣٠ رمضان احتياطي لو الشهر كمل ٣٠ يوم.';
+ $('start').textContent='دار الإفتاء لسه ما أعلنتش بداية رمضان ١٤٤٨. التقدير الفلكي: '+first+(shift===0?' (الموعد المتوقع في مصر)':shift<0?' (قبل الموعد المتوقع في مصر بيوم)':' (بعد الموعد المتوقع في مصر بيوم)')+'. ممكن يختلف يوم حسب رؤية الهلال في بلدك، عدّل البداية من القائمة. يوم ٣٠ رمضان احتياطي لو الشهر كمل ٣٠ يوم.';
  $('note').textContent='مواقيت تقريبية · طريقة الحساب: '+P.METHODS[R.method].name+(P.METHODS[R.method].ishaMin?' (العشاء بعد المغرب بـ ٩٠ دقيقة و١٢٠ في رمضان)':'')+' · الإمساك = الفجر ناقص ٢٠ دقيقة زي إمساكية الهيئة المصرية للمساحة · المغرب = وقت الإفطار. الحساب يتم على جهازك ولا يُرسل موقعك لأي جهة.';
  if(titleCitySelected) document.title='إمساكية رمضان ١٤٤٨ - '+R.cityName;
 }
