@@ -54,4 +54,62 @@
       }
     }
   } catch (error) {}
+
+  // ---- ختم السلسلة ----
+  // الزائر بيختم القراءة اللي خلصها، والختم بيتحفظ على جهازه بس (localStorage).
+  // مفيش حساب، مفيش سيرفر، ولو الذاكرة اتمسحت بيبدأ من صفر من غير أي غلط.
+  try {
+    const CAP = 60;                       // أيام السلسلة
+    const KEY = 'rk-days-stamps';
+    const page = (location.pathname.match(/\/days\/(\d{2})\/?$/) || [])[1];
+    const dayNum = page ? parseInt(page, 10) : 0;
+    const anchor = document.querySelector('section.action');
+    if (dayNum >= 1 && dayNum <= CAP && anchor && !document.querySelector('.stamp-card')) {
+      const read = function () {
+        try {
+          const raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+          if (!Array.isArray(raw)) return [];
+          return raw.filter(function (n) { return Number.isInteger(n) && n >= 1 && n <= CAP; });
+        } catch (e) { return []; }
+      };
+      const save = function (list) {
+        try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+      };
+      let stamps = read();
+
+      const box = document.createElement('section');
+      box.className = 'action stamp-card';
+      box.setAttribute('aria-live', 'polite');
+      anchor.parentNode.insertBefore(box, anchor.nextSibling);
+
+      const paint = function () {
+        const count = Math.min(new Set(stamps).size, CAP);
+        const done = stamps.indexOf(dayNum) !== -1;
+        box.innerHTML = '';
+        const kicker = document.createElement('h2');
+        kicker.className = 'kicker';
+        kicker.textContent = LANG === 'ar' ? 'ختم السلسلة' : 'Your series stamp';
+        const line = document.createElement('p');
+        line.className = 'stamp-count';
+        line.innerHTML = '<b>' + localize.format(count) + '</b>'
+          + ' <span>' + (LANG === 'ar' ? '/ ' + localize.format(CAP) + ' يوم مختوم' : '/ ' + CAP + ' days stamped') + '</span>';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill stamp-btn';
+        btn.textContent = done
+          ? (LANG === 'ar' ? 'مختوم ✓' : 'Stamped ✓')
+          : (LANG === 'ar' ? 'اختم قراءة النهارده' : 'Stamp today\u2019s reading');
+        btn.disabled = done;
+        btn.addEventListener('click', function () {
+          if (stamps.indexOf(dayNum) === -1) stamps = stamps.concat([dayNum]).slice(0, CAP);
+          save(stamps);
+          paint();
+        });
+        box.appendChild(kicker);
+        box.appendChild(line);
+        box.appendChild(btn);
+      };
+      paint();
+    }
+  } catch (error) {}
 })();
