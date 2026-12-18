@@ -282,12 +282,14 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 .sponsor-slot .ss-logo img{display:block;max-width:170px;max-height:64px;width:auto;height:auto}
 </style>
 <link rel="stylesheet" href="../cards.css?v=1">
-<style id="lang-row-style">
-.lang-row{display:inline-flex;align-items:center;gap:6px}
-@media (max-width:760px){
-  .topbar-side .lang-row{grid-column:1/-1;grid-row:3;justify-self:stretch;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-  .lang-row .creator-link{min-height:30px;padding:0 11px;font-size:11.5px}
-}
+<style id="lang-switch-style">.lang-switch{position:relative;display:inline-flex}
+.lang-switch .globe{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;margin-inline-end:6px}
+.lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:90;display:flex;flex-direction:column;min-width:160px;padding:6px;border:1px solid rgba(228,199,131,.45);border-radius:14px;background:#0a241f;box-shadow:0 16px 36px rgba(0,0,0,.6)}
+.lang-menu[hidden]{display:none}
+.lang-menu a{padding:9px 12px;border-radius:9px;color:#e9dfc2;font-size:14px;text-decoration:none;text-align:start}
+.lang-menu a:hover,.lang-menu a:focus-visible{background:rgba(228,199,131,.14);outline:none}
+.lang-menu a[aria-current]{color:#f5deb0;font-weight:800;background:rgba(228,199,131,.1)}
+@media (max-width:760px){.topbar-side .lang-switch{grid-column:2;grid-row:1;justify-self:end}}
 </style>
 </head>
   <body>
@@ -331,7 +333,7 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
         </a>
         <span class="topbar-side">
           <a class="creator-link" href="#creator">Make your greeting <span class="emo" aria-hidden="true">🎬</span></a>
-          <span class="lang-row"><a class="creator-link" href="../" hreflang="ar" lang="ar">العربية</a><a class="creator-link" href=".en/" hreflang="en" lang="en">English</a><a class="creator-link" href=".ur/" hreflang="ur" lang="ur">اردو</a><a class="creator-link" href=".id/" hreflang="id" lang="id">Indonesia</a><a class="creator-link" href=".tr/" hreflang="tr" lang="tr">Türkçe</a><a class="creator-link" href=".fr/" hreflang="fr" lang="fr">Français</a></span>
+          <span class="lang-switch"><button class="creator-link lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg><span>English</span></button><span class="lang-menu" role="menu" hidden><a role="menuitem" href="/" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="/en/" hreflang="en" lang="en" aria-current="page">English</a><a role="menuitem" href="/ur/" hreflang="ur" lang="ur">اردو</a><a role="menuitem" href="/id/" hreflang="id" lang="id">Indonesia</a><a role="menuitem" href="/tr/" hreflang="tr" lang="tr">Türkçe</a><a role="menuitem" href="/fr/" hreflang="fr" lang="fr">Français</a></span></span>
           <span class="year-pill"><span class="year-dot" aria-hidden="true"></span> Ramadan 1448 AH</span>
         </span>
       </header>
@@ -771,5 +773,6 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
   </section>
   <script src="../ibtihal.js?v=9" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>
+<script src="../lang-switch.js?v=1" defer></script>
 </body>
 </html>
