@@ -66,6 +66,7 @@ ${cards}
   </div>
   <p class="made">All rights reserved <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener"><span class="rk-wordmark">Ramadan Kareem</span></a> · <a href="https://ramadankarym.github.io/terms/">Terms of use</a></p>
 </main>
+<script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>
 </body>
 </html>
 `;
