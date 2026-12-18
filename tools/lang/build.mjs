@@ -306,6 +306,8 @@ ${foot(L, upHome)}
 <script>
 (function () {
   var DIG = ${L.digits === 'ur' ? "'۰۱۲۳۴۵۶۷۸۹'" : 'null'};
+  var HJM = ${JSON.stringify(L.digits === 'ur' ? 'ar' : 'en')};
+  var HJS = ${JSON.stringify(L.digits === 'ur' ? ' ھ' : ' AH')};
   function num(n) { return DIG ? String(n).replace(/\\d/g, function (d) { return DIG[+d]; }) : String(n); }
   var days = document.getElementById('rk-days');
   var hijri = document.getElementById('rk-hijri');
@@ -314,7 +316,7 @@ ${foot(L, upHome)}
     if (window.RKHijri && RK.cairoToday) {
       var c = RK.cairoToday(Date.now());
       var h = RKHijri.fromMs(Date.UTC(c.year, c.month, c.day, 12));
-      if (h) hijri.textContent = num(h.d) + ' ' + h.en + ' ' + num(h.y) + ' AH';
+      if (h) hijri.textContent = num(h.d) + ' ' + (HJM === 'ar' ? h.ar : h.en) + ' ' + num(h.y) + HJS;
     }
   }
   paint();
@@ -412,6 +414,8 @@ border-radius:999px;color:#f0d796;font-size:12.5px;font-weight:700;text-decorati
 <script>
 (function () {
   var DIG = ${L.digits === 'ur' ? "'۰۱۲۳۴۵۶۷۸۹'" : 'null'};
+  var HJM = ${JSON.stringify(L.digits === 'ur' ? 'ar' : 'en')};
+  var HJS = ${JSON.stringify(L.digits === 'ur' ? ' ھ' : ' AH')};
   function num(n) { return DIG ? String(n).replace(/\\d/g, function (d) { return DIG[+d]; }) : String(n); }
   var d = document.getElementById('rk-days'), h = document.getElementById('rk-hijri');
   function paint() {
@@ -419,7 +423,7 @@ border-radius:999px;color:#f0d796;font-size:12.5px;font-weight:700;text-decorati
     if (window.RKHijri && RK.cairoToday) {
       var c = RK.cairoToday(Date.now());
       var x = RKHijri.fromMs(Date.UTC(c.year, c.month, c.day, 12));
-      if (x) h.textContent = num(x.d) + ' ' + x.en + ' ' + num(x.y) + ' AH';
+      if (x) h.textContent = num(x.d) + ' ' + (HJM === 'ar' ? x.ar : x.en) + ' ' + num(x.y) + HJS;
     }
   }
   paint(); setInterval(paint, 30000);

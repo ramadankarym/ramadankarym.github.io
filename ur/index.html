@@ -100,6 +100,8 @@ footer a{color:#f0d796;text-decoration:none}</style>
 <script>
 (function () {
   var DIG = '۰۱۲۳۴۵۶۷۸۹';
+  var HJM = "ar";
+  var HJS = " ھ";
   function num(n) { return DIG ? String(n).replace(/\d/g, function (d) { return DIG[+d]; }) : String(n); }
   var days = document.getElementById('rk-days');
   var hijri = document.getElementById('rk-hijri');
@@ -108,7 +110,7 @@ footer a{color:#f0d796;text-decoration:none}</style>
     if (window.RKHijri && RK.cairoToday) {
       var c = RK.cairoToday(Date.now());
       var h = RKHijri.fromMs(Date.UTC(c.year, c.month, c.day, 12));
-      if (h) hijri.textContent = num(h.d) + ' ' + h.en + ' ' + num(h.y) + ' AH';
+      if (h) hijri.textContent = num(h.d) + ' ' + (HJM === 'ar' ? h.ar : h.en) + ' ' + num(h.y) + HJS;
     }
   }
   paint();
