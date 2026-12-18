@@ -88,6 +88,13 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 .imsak-govs a:hover,.imsak-govs a:focus-visible{background:rgba(228,199,131,.16);border-color:rgba(228,199,131,.7)}
 .imsak-govs a.all{border-color:rgba(228,199,131,.75);color:#f5deb0}
 @media print{.imsak-govs{display:none}}
+.qr-scan{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px 16px 0}
+.qr-scan img{width:112px;height:112px;border-radius:12px;display:block}
+.qr-scan p{margin:0;text-align:start;line-height:1.6}
+.qr-scan strong{display:block;color:#f5deb0;font-size:14.5px;font-weight:800}
+.qr-scan span{color:#a9bdb0;font-size:12.5px}
+@media(max-width:420px){.qr-scan img{width:96px;height:96px}}
+@media print{.qr-scan{display:none}}
 </style>
       <link rel="stylesheet" href="../v10.css?v=15" />
     <style>
@@ -618,6 +625,10 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
         <details><summary>When does Ramadan 1448 start?</summary><p>Astronomical calculations expect the first night at sunset on Sunday 7 February 2027, and the first fasting day on Monday 8 February 2027. The official announcement depends on moon sighting, so it can differ by a day.</p></details><details><summary>How many days are left until Ramadan?</summary><p>The countdown at the top of the page counts days, hours, minutes and seconds until sunset on 7 February 2027 in your area (from your device time zone, or Cairo time if we cannot tell). You can switch between first-night sunset and first-day Fajr.</p></details><details><summary>Is the greeting video maker free?</summary><p>Yes. It is completely free, with no sign-up, no subscription and no watermark. The video is made on your device and no text or photo is uploaded.</p></details><details><summary>Which video sizes are available?</summary><p>Story 9:16, Facebook 4:5, square 1:1 and wide 16:9, in Arabic or English, with a font size choice and a live preview while you type.</p></details>
       </section>
       </main>
+      <div class="qr-scan">
+        <img src="../brand/qr-site-320.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+        <p><strong>Scan the code</strong><span>and open Ramadan Kareem on your phone</span></p>
+      </div>
       <img class="footer-logo" src="../2-logo-full-320.webp" srcset="../2-logo-full-320.webp 1x, ../3-logo-full-640.webp 2x" width="160" height="160" alt="Ramadan Kareem logo" loading="lazy" decoding="async">
 
       <footer class="footer"><span class="footer-star" aria-hidden="true">✧</span> May Allah let us reach Ramadan <span class="footer-star" aria-hidden="true">✧</span></footer>
