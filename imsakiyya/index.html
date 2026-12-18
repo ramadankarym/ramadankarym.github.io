@@ -385,9 +385,13 @@ var DAYSHEET=(function(){
   tTitle.textContent=cell.textContent.replace(small?small.textContent:'','').trim();
   tDate.textContent=small?small.textContent.trim():'';
   var h='';
-  for(var k=0;k<LAB.length;k++){ h+='<div data-k="'+LAB[k][2]+'"><span>'+LAB[k][0]+'</span><b>'+c[LAB[k][1]].textContent.trim()+'</b></div>'; }
+  var fastCell='<div class="fast" data-k="fast"><span>ساعات الصوم</span><b>'+RK.fastLen(c[2].textContent.trim(),c[6].textContent.trim())+'</b></div>';
+  for(var k=0;k<LAB.length;k++){
+    h+='<div data-k="'+LAB[k][2]+'"><span>'+LAB[k][0]+'</span><b>'+c[LAB[k][1]].textContent.trim()+'</b></div>';
+    if(LAB[k][2]==='dhuhr') h+=fastCell;
+  }
   var idx=Array.prototype.indexOf.call($('rows').children,row);
-  tTimes.innerHTML=h+'<div class="fast" data-k="fast"><span>ساعات الصوم</span><b>'+RK.fastLen(c[2].textContent.trim(),c[6].textContent.trim())+'</b></div>';
+  tTimes.innerHTML=h;
   RK.paintSheet(tTimes,row.classList.contains('today'),c[2].textContent.trim(),c[6].textContent.trim());
   lastRow=row;
   sheet.hidden=false;

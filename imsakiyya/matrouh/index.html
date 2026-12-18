@@ -156,8 +156,8 @@
     $('sheet-title').textContent=c[0].childNodes[0].textContent.trim();
     $('sheet-date').textContent=c[0].querySelector('small').textContent.trim();
     var fj=c[2].textContent.trim(), mg=c[6].textContent.trim();
-    var h=''; LAB.forEach(function(l){h+='<div data-k="'+l[2]+'"><span>'+l[0]+'</span><b>'+c[l[1]].textContent.trim()+'</b></div>';});
-    h+='<div class="fast" data-k="fast"><span>ساعات الصوم</span><b>'+fastLen(fj,mg)+'</b></div>';
+    var h=''; var fastCell='<div class="fast" data-k="fast"><span>ساعات الصوم</span><b>'+fastLen(fj,mg)+'</b></div>';
+    LAB.forEach(function(l){h+='<div data-k="'+l[2]+'"><span>'+l[0]+'</span><b>'+c[l[1]].textContent.trim()+'</b></div>'; if(l[2]==='dhuhr') h+=fastCell;});
     $('sheet-times').innerHTML=h; lastRow=tr; sheet.hidden=false;
     if(window.RK) RK.paintSheet($('sheet-times'),tr.classList.contains('today'),fj,mg);
     p3d.style.setProperty('--rx','0deg');p3d.style.setProperty('--ry','0deg');p3d.style.setProperty('--sc','1');

@@ -167,8 +167,8 @@ td.d{text-align:left;right:auto;left:0}
   function open(tr){var c=tr.cells;
     $('sheet-title').textContent=c[0].childNodes[0].textContent.trim();
     $('sheet-date').textContent=c[0].querySelector('small').textContent.trim();
-    var h=''; LAB.forEach(function(l){h+='<div'+(l[2]?' class="hi"':'')+'><span>'+l[0]+'</span><b>'+c[l[1]].textContent.trim()+'</b></div>';});
-    h+='<div class="hi fast"><span>Fasting hours</span><b>'+fastLen(c[2].textContent.trim(),c[6].textContent.trim())+'</b></div>';
+    var h=''; var fastCell='<div class="hi fast"><span>Fasting hours</span><b>'+fastLen(c[2].textContent.trim(),c[6].textContent.trim())+'</b></div>';
+    LAB.forEach(function(l){h+='<div'+(l[2]?' class="hi"':'')+'><span>'+l[0]+'</span><b>'+c[l[1]].textContent.trim()+'</b></div>'; if(l[0]==='Dhuhr') h+=fastCell;});
     $('sheet-times').innerHTML=h; lastRow=tr; sheet.hidden=false;
     p3d.style.setProperty('--rx','0deg');p3d.style.setProperty('--ry','0deg');p3d.style.setProperty('--sc','1');
     sheet.classList.add('open');
