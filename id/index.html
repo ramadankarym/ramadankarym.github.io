@@ -32,6 +32,13 @@ main{max-width:860px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold-soft)}
 .brand img{width:46px;height:46px;border-radius:50%}
 .brand b{font-size:16px}
+.lang-switch{position:relative;display:inline-flex}
+.lang-switch .globe{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;margin-inline-end:6px}
+.lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:90;display:flex;flex-direction:column;min-width:160px;padding:6px;border:1px solid rgba(228,199,131,.45);border-radius:14px;background:#0a241f;box-shadow:0 16px 36px rgba(0,0,0,.6)}
+.lang-menu[hidden]{display:none}
+.lang-menu a{padding:9px 12px;border-radius:9px;color:#e9dfc2;font-size:14px;text-decoration:none;text-align:start}
+.lang-menu a:hover,.lang-menu a:focus-visible{background:rgba(228,199,131,.14);outline:none}
+.lang-menu a[aria-current]{color:#f5deb0;font-weight:800;background:rgba(228,199,131,.1)}
 .langs{display:flex;gap:6px;flex-wrap:wrap}
 .langs a{padding:5px 10px;border:1px solid rgba(228,199,131,.32);border-radius:999px;color:#e8d9b2;font-size:12px;text-decoration:none}
 .langs a[aria-current]{background:rgba(228,199,131,.16);border-color:rgba(228,199,131,.7);color:#f5deb0}
@@ -72,7 +79,7 @@ footer a{color:#f0d796;text-decoration:none}
 <main>
 <div class="top">
   <a class="brand" href="./"><img src="../2-logo-full-320.webp" width="46" height="46" alt=""><b>Ramadan Kareem</b></a>
-  <nav class="langs" aria-label="Language"><a href="/" hreflang="ar">العربية</a><a href="/en/" hreflang="en">English</a><a href="/ur/" hreflang="ur">اردو</a><a href="/id/" aria-current="page" hreflang="id">Indonesia</a><a href="/tr/" hreflang="tr">Türkçe</a><a href="/fr/" hreflang="fr">Français</a></nav>
+  <span class="lang-switch"><button class="creator-link lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg><span>Indonesia</span></button><span class="lang-menu" role="menu" hidden><a role="menuitem" href="/" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="/en/" hreflang="en" lang="en">English</a><a role="menuitem" href="/ur/" hreflang="ur" lang="ur">اردو</a><a role="menuitem" href="/id/" hreflang="id" lang="id" aria-current="page">Indonesia</a><a role="menuitem" href="/tr/" hreflang="tr" lang="tr">Türkçe</a><a role="menuitem" href="/fr/" hreflang="fr" lang="fr">Français</a></span></span>
 </div>
 <h1>Berapa hari lagi menuju Ramadan 1448?</h1>
 <p class="lead">Halaman ini berjalan di ponsel Anda, tanpa akun dan tanpa mengirim data ke mana pun.</p>
@@ -106,6 +113,7 @@ footer a{color:#f0d796;text-decoration:none}
   <p><a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a></p>
 </footer>
 </main>
+<script src="../lang-switch.js?v=1" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>
 </body>
 </html>
