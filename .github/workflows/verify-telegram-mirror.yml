@@ -1,0 +1,52 @@
+name: Verify Facebook posts and mirror to Telegram
+
+on:
+  schedule:
+    - cron: '6 14 * * *'
+      timezone: 'Africa/Cairo'
+    - cron: '6 19 * * *'
+      timezone: 'Africa/Cairo'
+    - cron: '51 20 * * *'
+      timezone: 'Africa/Cairo'
+    - cron: '26 21 * * *'
+      timezone: 'Africa/Cairo'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: Cairo slot to verify today
+        type: choice
+        required: true
+        options: ['14:00', '19:00', '20:45', '21:20']
+      dry_run:
+        description: Do not send anything
+        type: boolean
+        default: true
+
+permissions:
+  contents: write  # The runtime GITHUB_TOKEN creates claims on the ledger branch only.
+
+jobs:
+  verify-and-mirror:
+    if: >-
+      github.ref == 'refs/heads/main' && vars.TELEGRAM_MIRROR_ENABLED == 'true' &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+      - name: Confirm published Facebook post and mirror once
+        env:
+          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+          GH_LEDGER_TOKEN: ${{ github.token }}
+          SLOT_CRON: ${{ github.event.schedule }}
+          MIRROR_MANUAL_LIVE: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run }}
+          SLOT_MANUAL: ${{ inputs.slot }}
+        run: node scripts/mirror-confirmed-facebook-to-telegram.mjs

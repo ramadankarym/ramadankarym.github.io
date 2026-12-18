@@ -43,3 +43,32 @@ Requires the repo secret `PAGE_TOKEN` (Page access token for
 - Facebook Groups cannot be automated: Meta removed the Groups API on
   2024-04-22. Group posts stay manual.
 - Reels publishing is capped at 30 API posts per 24 hours.
+
+## Telegram mirror (off by default)
+
+`Verify Facebook posts and mirror to Telegram` is independent from the publisher.
+It checks the 14:00, 19:00, 20:45 and 21:20 Cairo slots six minutes later. It
+writes nothing to Meta and copies only a confirmed published Page post with a
+public permalink. Stories without a verifiable public link are skipped. A
+late/missed GitHub scheduled run can be checked with a manual dispatch for the
+same slot (today, within two hours); manual dry runs never send anything.
+
+Setup before enabling:
+
+1. Add the bot to the intended Telegram channel as an administrator with
+   **Post Messages**. It does not need permission to edit/delete posts or add
+   admins. Store its token in the Actions secret `TELEGRAM_BOT_TOKEN`; set the
+   Actions variable `TELEGRAM_CHAT_ID` to the approved `@channel` or numeric ID.
+   The verifier reads the existing Actions secret `PAGE_TOKEN` and uses the
+   workflow's runtime GitHub token for its delivery ledger.
+2. Create the `automation/telegram-delivery-ledger` branch and allow the
+   workflow token to write there. It writes only claim hashes and delivery
+   state to that branch, never `main` and never a caption, URL or token.
+3. Only after approval and a test, set `TELEGRAM_MIRROR_ENABLED` to `true`.
+   Missing/false keeps both scheduled and manual dispatches from sending.
+
+Delivery is at most once per confirmed Facebook post ID. The workflow claims
+that ID before attempting Telegram. A timeout or crash after the claim leaves
+it in place; check Telegram before attempting any manual recovery. Do not remove
+claims as a routine retry. GitHub's scheduled runs can be delayed; outside the
+verification window the workflow logs and skips rather than mirroring old posts.
