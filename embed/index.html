@@ -40,7 +40,8 @@ p{line-height:1.85}
 .preview iframe{display:block;width:100%;height:330px;border:0;border-radius:14px}
 .code{position:relative;margin:0;border:1px solid var(--line);border-radius:14px;background:#061713;overflow:auto}
 .code pre{margin:0;padding:16px 16px 16px;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:#dfe9df;white-space:pre-wrap;word-break:break-word}
-.copy{position:absolute;top:9px;left:9px;padding:6px 12px;border:1px solid rgba(228,199,131,.45);border-radius:999px;background:rgba(7,27,23,.9);color:#f0d796;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.codebar{display:flex;justify-content:flex-end;padding:8px 8px 0}
+.copy{padding:6px 12px;border:1px solid rgba(228,199,131,.45);border-radius:999px;background:rgba(7,27,23,.9);color:#f0d796;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
 .copy:hover,.copy:focus-visible{background:rgba(228,199,131,.18)}
 .copy:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
 ol.steps{margin:8px 0 0;padding-inline-start:22px;color:#d7e3d9;font-size:14.5px;line-height:2}
@@ -61,7 +62,7 @@ footer a:hover{text-decoration:underline}
 <div class="preview"><iframe src="./counter/" title="عداد رمضان ١٤٤٨" loading="lazy"></iframe></div>
 
 <h2>الكود</h2>
-<div class="code"><button class="copy" id="copy" type="button">انسخ</button><pre id="snippet">&lt;iframe src="https://ramadankarym.github.io/embed/counter/" width="100%" height="330" style="border:0;border-radius:16px;max-width:460px" title="باقي على رمضان ١٤٤٨ — رمضان كريم" loading="lazy"&gt;&lt;/iframe&gt;</pre></div>
+<div class="code"><div class="codebar"><button class="copy" id="copy" type="button">انسخ</button></div><pre id="snippet">&lt;iframe src="https://ramadankarym.github.io/embed/counter/" width="100%" height="330" style="border:0;border-radius:16px;max-width:460px" title="باقي على رمضان ١٤٤٨ — رمضان كريم" loading="lazy"&gt;&lt;/iframe&gt;</pre></div>
 <ol class="steps">
   <li>انسخ السطر ده وحطه في مكان العداد جوه صفحتك.</li>
   <li>خلّي الارتفاع ٣٣٠ بكسل، والعرض ١٠٠٪ زي ما هو.</li>

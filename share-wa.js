@@ -9,13 +9,16 @@
   var lang = (document.documentElement.getAttribute('lang') || 'ar').toLowerCase();
   var isEn = lang.indexOf('en') === 0;
 
-  var L = isEn ? {
-    label: 'Share this page on WhatsApp',
-    text: 'Share on WhatsApp'
-  } : {
-    label: 'شارك الصفحة على واتساب',
-    text: 'شارك على واتساب'
+  var LANGS = {
+    en: { label: 'Share this page on WhatsApp', text: 'Share on WhatsApp' },
+    ur: { label: 'یہ صفحہ واٹس ایپ پر شیئر کریں', text: 'واٹس ایپ پر شیئر کریں' },
+    id: { label: 'Bagikan halaman ini di WhatsApp', text: 'Bagikan di WhatsApp' },
+    tr: { label: 'Bu sayfayı WhatsApp\u2019ta paylaş', text: 'WhatsApp\u2019ta paylaş' },
+    fr: { label: 'Partager cette page sur WhatsApp', text: 'Partager sur WhatsApp' },
+    ar: { label: 'شارك الصفحة على واتساب', text: 'شارك على واتساب' }
   };
+  var code = lang.split('-')[0];
+  var L = LANGS[code] || LANGS.ar;
 
   function pageUrl() {
     var c = document.querySelector('link[rel="canonical"]');
