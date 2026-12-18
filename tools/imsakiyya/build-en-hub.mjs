@@ -44,6 +44,7 @@ h2{margin:26px 0 10px;font-family:'Amiri',serif;font-size:22px;color:var(--gold-
 .links a{padding:8px 14px;border-radius:999px;border:1px solid rgba(228,199,131,.45);text-decoration:none;font-size:14px}
 .made{margin:26px 0 0;text-align:center;color:#8fa496;font-size:13px}
 </style>
+<link rel="stylesheet" href="../../imsakiyya/gold-type.css?v=1">
 </head>
 <body>
 <main>
