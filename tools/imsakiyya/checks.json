@@ -6,10 +6,10 @@
   "status": "matched",
   "maxDiff": 1,
   "diffs": [
+   -1,
+   -1,
    0,
    0,
-   1,
-   1,
    0,
    0
   ]
@@ -21,11 +21,11 @@
   "status": "matched",
   "maxDiff": 1,
   "diffs": [
+   -1,
+   -1,
    0,
    0,
    0,
-   0,
-   1,
    0
   ]
  },
@@ -34,14 +34,14 @@
   "city": "بورسعيد",
   "esaCity": "بورسعيد",
   "status": "matched",
-  "maxDiff": 0,
+  "maxDiff": 1,
   "diffs": [
    0,
    0,
+   -1,
    0,
    0,
-   0,
-   0
+   -1
   ]
  },
  {
@@ -51,12 +51,12 @@
   "status": "matched",
   "maxDiff": 1,
   "diffs": [
-   0,
-   0,
-   0,
    -1,
    0,
-   0
+   -1,
+   -1,
+   -1,
+   -1
   ]
  },
  {
@@ -67,9 +67,9 @@
   "maxDiff": 1,
   "diffs": [
    0,
-   0,
-   0,
-   0,
+   -1,
+   -1,
+   -1,
    -1,
    0
   ]
@@ -79,14 +79,14 @@
   "city": "المنصورة",
   "esaCity": "المنصورة",
   "status": "matched",
-  "maxDiff": 0,
+  "maxDiff": 1,
   "diffs": [
+   -1,
    0,
    0,
    0,
-   0,
-   0,
-   0
+   -1,
+   -1
   ]
  },
  {
@@ -94,14 +94,14 @@
   "city": "الزقازيق",
   "esaCity": "الزقازيق",
   "status": "matched",
-  "maxDiff": 0,
+  "maxDiff": 1,
   "diffs": [
+   -1,
+   -1,
    0,
+   -1,
    0,
-   0,
-   0,
-   0,
-   0
+   -1
   ]
  },
  {
@@ -116,12 +116,12 @@
   "city": "كفر الشيخ",
   "esaCity": "كفر الشيخ",
   "status": "matched",
-  "maxDiff": 0,
+  "maxDiff": 1,
   "diffs": [
+   -1,
    0,
    0,
-   0,
-   0,
+   -1,
    0,
    0
   ]
@@ -131,14 +131,14 @@
   "city": "طنطا",
   "esaCity": "طنطا",
   "status": "matched",
-  "maxDiff": 0,
+  "maxDiff": 1,
   "diffs": [
+   -1,
    0,
    0,
    0,
-   0,
-   0,
-   0
+   -1,
+   -1
   ]
  },
  {
@@ -156,9 +156,9 @@
   "maxDiff": 1,
   "diffs": [
    0,
-   1,
    0,
    0,
+   -1,
    0,
    0
   ]
@@ -170,12 +170,12 @@
   "status": "matched",
   "maxDiff": 1,
   "diffs": [
-   0,
-   0,
+   -1,
+   -1,
+   -1,
    -1,
    0,
-   0,
-   0
+   -1
   ]
  },
  {
@@ -185,8 +185,8 @@
   "status": "matched",
   "maxDiff": 1,
   "diffs": [
-   0,
-   0,
+   -1,
+   -1,
    0,
    0,
    -1,
@@ -202,10 +202,10 @@
   "diffs": [
    0,
    -1,
+   -1,
+   -1,
    0,
-   0,
-   0,
-   0
+   -1
   ]
  },
  {
@@ -213,13 +213,13 @@
   "city": "الفيوم",
   "esaCity": "الفيوم",
   "status": "matched",
-  "maxDiff": 0,
+  "maxDiff": 1,
   "diffs": [
    0,
+   -1,
+   -1,
    0,
-   0,
-   0,
-   0,
+   -1,
    0
   ]
  },
@@ -234,7 +234,7 @@
    0,
    -1,
    0,
-   0,
+   -1,
    0
   ]
  },
@@ -258,14 +258,14 @@
   "city": "سوهاج",
   "esaCity": "سوهاج",
   "status": "matched",
-  "maxDiff": 0,
+  "maxDiff": 1,
   "diffs": [
    0,
+   -1,
    0,
    0,
-   0,
-   0,
-   0
+   -1,
+   -1
   ]
  },
  {
@@ -273,10 +273,10 @@
   "city": "قنا",
   "esaCity": "قنا",
   "status": "matched",
-  "maxDiff": 0,
+  "maxDiff": 1,
   "diffs": [
-   0,
-   0,
+   -1,
+   -1,
    0,
    0,
    0,
@@ -287,21 +287,6 @@
   "slug": "luxor",
   "city": "الأقصر",
   "esaCity": "الأقصر",
-  "status": "matched",
-  "maxDiff": 0,
-  "diffs": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ]
- },
- {
-  "slug": "aswan",
-  "city": "أسوان",
-  "esaCity": "أسوان",
   "status": "matched",
   "maxDiff": 1,
   "diffs": [
@@ -314,17 +299,32 @@
   ]
  },
  {
+  "slug": "aswan",
+  "city": "أسوان",
+  "esaCity": "أسوان",
+  "status": "matched",
+  "maxDiff": 1,
+  "diffs": [
+   -1,
+   0,
+   0,
+   0,
+   -1,
+   -1
+  ]
+ },
+ {
   "slug": "redsea",
   "city": "الغردقة",
   "esaCity": "الغردقة",
   "status": "matched",
-  "maxDiff": 0,
+  "maxDiff": 1,
   "diffs": [
-   0,
-   0,
-   0,
-   0,
-   0,
+   -1,
+   -1,
+   -1,
+   -1,
+   -1,
    0
   ]
  },
@@ -339,7 +339,7 @@
    -1,
    -2,
    -1,
-   -1,
+   -2,
    -1
   ]
  },
@@ -348,14 +348,14 @@
   "city": "مرسى مطروح",
   "esaCity": "مطروح",
   "status": "matched",
-  "maxDiff": 0,
+  "maxDiff": 1,
   "diffs": [
+   -1,
+   -1,
    0,
    0,
    0,
-   0,
-   0,
-   0
+   -1
   ]
  },
  {
@@ -366,11 +366,11 @@
   "maxDiff": 1,
   "diffs": [
    -1,
+   -1,
+   -1,
    0,
-   0,
-   0,
-   0,
-   0
+   -1,
+   -1
   ]
  },
  {
@@ -380,12 +380,12 @@
   "status": "matched",
   "maxDiff": 1,
   "diffs": [
-   0,
-   0,
+   -1,
    0,
    -1,
    -1,
-   0
+   -1,
+   -1
   ]
  }
 ]

@@ -4,7 +4,6 @@ const HERE=path.dirname(fileURLToPath(import.meta.url));
 const ROOT=process.env.SITE_ROOT||process.cwd();
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {icsFor} from './ics.mjs';
 const ctx={window:{},Intl,Date,Math};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT,'prayer-times.js'),'utf8'),ctx);
 const P=ctx.window.PrayerTimes;
@@ -47,7 +46,7 @@ function rowHtml(r){
   const cls=r.friday?'friday':'';
   const fastT=fastLen(r.fajr[0]*60+r.fajr[1], r.maghrib[0]*60+r.maghrib[1]);
   return `<tr class="${cls}" data-iso="${r.iso}" data-day="${r.i}"><td class="d">${r.i} Ramadan<small>${r.weekday} ${r.date}</small></td>`
-    +`<td data-l="Imsak">${t12(r.imsak)}<span class="opt">precaution</span></td>`
+    +`<td data-l="Imsak">${t12(r.imsak)}</td>`
     +`<td class="i" data-l="Fajr">${t12(r.fajr)}</td>`
     +`<td data-l="Sunrise">${t12(r.sunrise)}</td>`
     +`<td data-l="Dhuhr">${t12(r.dhuhr)}</td>`
@@ -114,7 +113,6 @@ for(const g of govs){
     .replaceAll('{{SLUG}}',g.slug);
   const dir=`${OUT}/${g.slug}`; fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(`${dir}/index.html`,page);
-  fs.writeFileSync(`${dir}/ramadan-1448.ics`,icsFor({...g,gov:EN[g.slug]||g.gov,city:CITY[g.slug]||g.city},days,'en'));
   manifest.push({slug:g.slug});
 }
 console.log('EN pages:',manifest.length);
