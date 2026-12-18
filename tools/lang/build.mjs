@@ -18,6 +18,7 @@ const LANGS = {
     months: ['', 'محرم', 'صفر', 'ربیع الاول', 'ربیع الثانی', 'جمادی الاولی', 'جمادی الثانیہ', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدہ', 'ذو الحجہ'],
     hijriSuffix: ' ھ', kicker: 'رمضان ۱۴۴۸ تک کتنے دن باقی ہیں', calendarCta: 'رمضان کے اوقات اپنے کیلنڈر میں',
     social: ['فیس بک صفحہ', 'فیس بک گروپ', 'ٹک ٹاک', 'یوٹیوب', 'واٹس ایپ کمیونٹی'],
+    qrTitle: 'کوڈ اسکین کریں', qrSub: 'رمضان کریم اپنے موبائل پر کھولیں',
     title: 'رمضان 2027 کب ہے؟ باقی دن اور امساکیہ | رمضان کریم',
     desc: 'رمضان 2027 (۱۴۴۸ھ) ۸ فروری 2027 سے شروع ہونے کا امکان ہے۔ رمضان تک باقی دن، سحری اور افطار کے اوقات، اور مفت گریٹنگ کارڈ — بغیر اکاؤنٹ، آپ کے فون پر۔',
     h1: 'رمضان ۱۴۴۸ تک کتنے دن باقی ہیں؟',
@@ -61,6 +62,7 @@ const LANGS = {
     months: ['', 'Muharam', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Syakban', 'Ramadan', 'Syawal', 'Zulkaidah', 'Zulhijah'],
     hijriSuffix: ' H', kicker: 'Menuju Ramadan 1448', calendarCta: 'Jadwal Ramadan di kalender Anda',
     social: ['Halaman Facebook', 'Grup Facebook', 'TikTok', 'YouTube', 'Komunitas WhatsApp'],
+    qrTitle: 'Pindai kode', qrSub: 'Buka Ramadan Kareem di ponsel Anda',
     title: 'Awal Ramadan 2027 tanggal berapa? Hitung mundur dan imsakiyah',
     desc: 'Ramadan 2027 (1448 H) diperkirakan mulai 8 Februari 2027. Sisa hari menuju Ramadan, jadwal imsak dan iftar, dan kartu ucapan gratis — tanpa akun, di ponsel Anda.',
     h1: 'Berapa hari lagi menuju Ramadan 1448?',
@@ -104,6 +106,7 @@ const LANGS = {
     months: ['', 'Muharrem', 'Safer', 'Rebiülevvel', 'Rebiülahir', 'Cemaziyelevvel', 'Cemaziyelahir', 'Recep', 'Şaban', 'Ramazan', 'Şevval', 'Zilkade', 'Zilhicce'],
     hijriSuffix: ' H', kicker: 'Ramazan 1448’e kalan', calendarCta: 'Ramazan vakitleri takviminizde',
     social: ['Facebook sayfası', 'Facebook grubu', 'TikTok', 'YouTube', 'WhatsApp topluluğu'],
+    qrTitle: 'Kodu okutun', qrSub: 'Ramadan Kareem’i telefonunuzda açın',
     title: 'Ramazan 2027 ne zaman başlıyor? Geri sayım ve imsakiye',
     desc: 'Ramazan 2027 (1448) 8 Şubat 2027’de başlıyor. Ramazan’a kalan gün sayısı, imsak ve iftar vakitleri, ücretsiz tebrik kartı — hesapsız, telefonunuzda.',
     h1: 'Ramazan 1448’e kaç gün kaldı?',
@@ -147,6 +150,7 @@ const LANGS = {
     months: ['', 'Mouharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Joumada al-Oula', 'Joumada al-Akhira', 'Rajab', 'Chaabane', 'Ramadan', 'Chawwal', 'Dhou al-Qida', 'Dhou al-Hijja'],
     hijriSuffix: ' H', kicker: 'Avant le Ramadan 1448', calendarCta: 'Les horaires dans votre calendrier',
     social: ['Page Facebook', 'Groupe Facebook', 'TikTok', 'YouTube', 'Communauté WhatsApp'],
+    qrTitle: 'Scannez le code', qrSub: 'Ouvrez Ramadan Kareem sur votre téléphone',
     title: 'Dates du ramadan 2027 : début, fin et compte à rebours',
     desc: 'Le ramadan 2027 (1448 H) est prévu le 8 février 2027. Jours restants, horaires d’imsak et d’iftar, et carte de vœux gratuite — sans compte, sur votre téléphone.',
     h1: 'Combien de jours reste-t-il avant le Ramadan 1448 ?',
@@ -283,7 +287,12 @@ const followRow = (L) => `<nav class="follow" aria-label="Follow">
   <a href="${WA}" target="_blank" rel="noopener">${WA_ICON}${L.social[4]}</a>
 </nav>
 `;
-const foot = (L, up) => `${followRow(L)}<footer>
+const qrRow = (L, up) => `<div class="qr-scan">
+  <img src="${up}brand/qr-site-320.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+  <p><strong>${L.qrTitle}</strong><span>${L.qrSub}</span></p>
+</div>
+`;
+const foot = (L, up) => `${followRow(L)}${qrRow(L, up)}<footer>
   <p>${L.rights} <a href="${up}">${L.brand}</a></p>
   <p><a href="${up}terms/">Terms</a> · <a href="${up}privacy/">Privacy</a></p>
 </footer>
