@@ -159,5 +159,6 @@ function path(){var p=location.pathname||'/';p=p.replace(/\/index\.html$/,'/');i
 function go(){if(navigator.doNotTrack==='1')return;var p=path(),s=window.sessionStorage,k='rkv:'+p;if(s.getItem(k))return;s.setItem(k,'1');var r=(document.referrer||'').toLowerCase(),x='direct';if(/google|bing|duckduckgo|yahoo/.test(r))x='search';else if(r&&r.indexOf(H)<0)x='other';hit(p,0);hit('src-'+x,1)}
 addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 </script>
+<script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>
 </body>
 </html>
