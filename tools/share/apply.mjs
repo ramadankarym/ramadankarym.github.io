@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const TAG = '<script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>';
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'vendor', 'parked', 'tools', 'schedule-images', 'schedule-videos', 'brand', 'fonts', 'docs', 'scripts']);
+// صفحات العداد اللي بتتحط جوه iframe: زر المشاركة مش مكانه فيها.
+const SKIP_FILES = new Set(['embed/counter/index.html', 'en/embed/counter/index.html']);
 const checkOnly = process.argv.includes('--check');
 
 function walk(dir, out = []) {
@@ -17,7 +19,10 @@ function walk(dir, out = []) {
     if (e.isDirectory()) {
       if (SKIP_DIRS.has(e.name)) continue;
       walk(path.join(dir, e.name), out);
-    } else if (e.name.endsWith('.html')) out.push(path.join(dir, e.name));
+    } else if (e.name.endsWith('.html')) {
+      const rel = path.relative(ROOT, path.join(dir, e.name)).split(path.sep).join('/');
+      if (!SKIP_FILES.has(rel)) out.push(path.join(dir, e.name));
+    }
   }
   return out;
 }
