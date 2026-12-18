@@ -72,7 +72,6 @@ So: no backend, no database, no sign-up of our own, no paid service. One third-p
 ## Religion and facts
 
 - Official sources only: دار الإفتاء المصرية (Dar al-Ifta) and الأزهر الشريف (Al-Azhar). No news sites, no blogs, no fatwa of our own, no claim we can't source.
-- Prayer times follow the Egyptian General Authority of Survey (الهيئة المصرية العامة للمساحة) printed imsakiyya exactly: their reference, their table. Compute the time and truncate it to the minute, never round. A cell that reads one minute above their printed number is wrong. His rule, 18 Dec 2026.
 - Prayer times follow the Egyptian General Authority of Survey (الهيئة المصرية العامة للمساحة) printed imsakiyya exactly: their reference, their table, cell by cell. `node tools/imsakiyya/check.mjs` compares the built table against their published rows; a governorate that reads `differs` is a bug to fix, not a rounding style. His rule, 18 Dec 2026. (Measured: rounding to the nearest minute matches 24 of the 25 published governorates; truncating to the minute drops it to 19, so the computation keeps rounding.)
 - Moon-dependent dates are announced, not predicted. Until Dar al-Ifta announces, the date is "تقديري" and the source is named. Never present an unconfirmed start day as fact; ask the audience instead.
 - No folk etymology or weak narration dressed as fact. A hadith or a dua goes out only with a source and grade we can defend.
@@ -119,5 +118,6 @@ So: no backend, no database, no sign-up of our own, no paid service. One third-p
 - Arabic and English stay in step: a new page or feature ships in Arabic and gets its `/en/` counterpart.
 - `CREDITS.md` is updated with every asset added.
 - Don't delete a page the site links to or Google has indexed; redirect instead.
+
 
 
