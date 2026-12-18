@@ -44,6 +44,7 @@ h2{margin:26px 0 10px;font-family:'Amiri',serif;font-size:22px;color:var(--gold-
 .links a{padding:8px 14px;border-radius:999px;border:1px solid rgba(228,199,131,.45);text-decoration:none;font-size:14px}
 .made{margin:26px 0 0;text-align:center;color:#8fa496;font-size:13px}
 </style>
+<link rel="stylesheet" href="../../imsakiyya/gold-type.css?v=1">
 </head>
 <body>
 <main>
@@ -58,7 +59,6 @@ h2{margin:26px 0 10px;font-family:'Amiri',serif;font-size:22px;color:var(--gold-
 ${cards}
   </div>
 
-  <p class="note">Want the times on your phone's calendar? Open your governorate page and tap «Add to calendar (.ics)» — imsak and iftar for every day, in one file.</p>
   <p class="note">Times are computed with the method of the Egyptian General Survey Authority (fajr 19.5°, isha 17.5°, asr on the majority view). Imsak is 20 minutes before fajr, as in the Authority's own imsakiyya. Nothing about you is sent anywhere: every page is static.</p>
   <div class="links">
     <a href="https://www.esa.gov.eg/Emskaya.aspx" target="_blank" rel="noopener">The Authority's official imsakiyya</a>

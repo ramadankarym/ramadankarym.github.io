@@ -4,7 +4,6 @@ const HERE=path.dirname(fileURLToPath(import.meta.url));
 const ROOT=process.env.SITE_ROOT||process.cwd();
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {icsFor} from './ics.mjs';
 
 const ctx={window:{},Intl,Date,Math};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT,'prayer-times.js'),'utf8'),ctx);
@@ -57,7 +56,7 @@ function rowHtml(r,noFast){
   const fajrT=t12(r.fajr[0],r.fajr[1]), maghT=t12(r.maghrib[0],r.maghrib[1]);
   const cls=[r.friday?'friday':''].filter(Boolean).join(' ');
   return `<tr class="${cls}" data-iso="${r.iso}" data-day="${r.i}"><td class="d">${ar(r.i)} رمضان<small>${r.weekday} ${r.date}</small></td>`
-    +`<td data-l="الإمساك">${imsakT}<span class="opt">احتياطي</span></td>`
+    +`<td data-l="الإمساك">${imsakT}</td>`
     +`<td class="i" data-l="الفجر">${fajrT}</td>`
     +`<td data-l="الشروق">${t12(...r.sunrise)}</td>`
     +`<td data-l="الظهر">${t12(...r.dhuhr)}</td>`
@@ -131,7 +130,6 @@ for(const g of govs){
   const dir=`${OUT}/${g.slug}`;
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(`${dir}/index.html`,page);
-  fs.writeFileSync(`${dir}/ramadan-1448.ics`,icsFor(g,days,'ar'));
   manifest.push({slug:g.slug,gov:g.gov,city:g.city,firstDay:{imsak:rowImsak(first),fajr:t12(...first.fajr),iftar:t12(...first.maghrib)}});
 }
 function rowImsak(r){let im=r.fajr[0]*60+r.fajr[1]-IMSakOFF();if(im<0)im+=1440;return t12(Math.floor(im/60)%24,im%60);}
@@ -144,7 +142,6 @@ hub=hub.replace('{{GOVGRID}}','<div class="govs noprint" style="margin-top:18px"
   +'<h2 style="text-align:center">إمساكية محافظتك</h2>'
   +'<div class="govgrid">'+grid+'</div>'
   +'<p class="hubnote">٢٧ محافظة · بطريقة الهيئة المصرية العامة للمساحة · الإمساك = الفجر ناقص ٢٠ دقيقة</p>'
-  +'<p class="hubnote">عايز المواعيد على تقويم موبايلك؟ افتح صفحة محافظتك واضغط «أضف للتقويم (.ics)» — الإمساك والإفطار لكل يوم في ملف واحد.</p>'
   +'</div>');
 const cairo=govs.find(g=>g.slug==='cairo');
 const hubRows=daysFor(cairo).map(r=>rowHtml(r,false)).join('\n');

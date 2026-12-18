@@ -402,8 +402,6 @@ ${foot(L, upHome)}
 <div class="govgrid">
     ${govCards}
 </div>
-<p class="note">${L.imsak.cal}</p>
-<p style="text-align:center"><a class="cta" href="../../imsakiyya/cairo/ramadan-1448.ics" download>${L.imsak.calLink}</a></p>
 ${foot(L, up)}`;
   write(code + '/imsakiyya/index.html', ims);
 
