@@ -31,7 +31,11 @@ p.disclaimer.fb-links:has(a[href*="youtube.com"])::before {
 }
 
 @media (max-width: 420px) {
-  .follow a,
+  /* صف المتابعة بقى grid: كل زر بياخد عرض خليته كامل، مش نص العرض. */
+  .follow a {
+    flex-basis: auto;
+    width: 100%;
+  }
   p.disclaimer.fb-links:has(a[href*="youtube.com"]) a {
     flex-basis: calc(50% - 4px);
     width: calc(50% - 4px);
