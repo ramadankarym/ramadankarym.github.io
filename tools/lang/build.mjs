@@ -245,7 +245,8 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid rgba(228,199,131,.1
 footer a{color:#f0d796;text-decoration:none}
 .follow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:26px 0 0}
 .follow-label{grid-column:1/-1;text-align:center;color:#a9bdb0;font-size:13px;margin-bottom:2px}
-.follow a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 10px;border:1px solid rgba(228,199,131,.45);border-radius:999px;background:rgba(228,199,131,.07);color:#e4c783;font-size:14px;font-weight:700;text-decoration:none;text-align:center}
+.follow{align-items:stretch}
+.follow a{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:42px;height:100%;padding:8px 10px;border:1px solid rgba(228,199,131,.45);border-radius:999px;background:rgba(228,199,131,.07);color:#e4c783;font-size:13.5px;font-weight:700;text-decoration:none;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
 .follow a:hover,.follow a:focus-visible{background:rgba(228,199,131,.15);border-color:rgba(228,199,131,.8)}
 .follow a:focus-visible{outline:2px solid #f5deb0;outline-offset:3px}
 @media (min-width:761px){.follow{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;max-width:860px;margin-inline:auto}}
