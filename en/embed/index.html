@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b17">
+<title>Embed the Ramadan countdown on your site | Ramadan Kareem</title>
+<meta name="description" content="One line of HTML puts the Ramadan 1448 countdown on any blog or site, in the same green and gold. It updates itself and collects nothing from your visitors.">
+<link rel="canonical" href="https://ramadankarym.github.io/en/embed/">
+<link rel="alternate" hreflang="ar" href="https://ramadankarym.github.io/embed/">
+<link rel="alternate" hreflang="en" href="https://ramadankarym.github.io/en/embed/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en">
+<meta property="og:site_name" content="Ramadan Kareem">
+<meta property="og:title" content="Embed the Ramadan countdown on your site | Ramadan Kareem">
+<meta property="og:description" content="One line of HTML shows the Ramadan 1448 countdown on any page. It updates itself and collects nothing from your visitors.">
+<meta property="og:url" content="https://ramadankarym.github.io/en/embed/">
+<meta property="og:image" content="https://ramadankarym.github.io/social-card-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Embed the Ramadan countdown on your site | Ramadan Kareem">
+<meta name="twitter:description" content="One line of HTML shows the Ramadan 1448 countdown on any page. It updates itself and collects nothing from your visitors.">
+<meta name="twitter:image" content="https://ramadankarym.github.io/social-card-v2.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icon-logo-32.png">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<style>
+:root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17;--line:rgba(228,199,131,.30)}
+*{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;padding:22px 16px 44px;color:var(--cream);font-family:'Tajawal',Tahoma,system-ui,sans-serif;
+  background:radial-gradient(ellipse at 50% 4%,rgba(32,81,62,.34),transparent 38rem),radial-gradient(ellipse at 8% 86%,rgba(174,130,52,.07),transparent 28rem),linear-gradient(160deg,#081b17 0%,#0a211b 58%,#071814 100%)}
+main{max-width:820px;margin:0 auto}
+nav.top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+nav.top a{padding:7px 14px;border:1px solid rgba(228,199,131,.38);border-radius:999px;color:#f0d796;font-size:13px;font-weight:700;text-decoration:none;background:rgba(228,199,131,.06)}
+nav.top a:hover,nav.top a:focus-visible{background:rgba(228,199,131,.15);border-color:rgba(228,199,131,.7)}
+h1{margin:6px 0 8px;font-family:'Amiri',serif;font-size:31px;line-height:1.35;color:var(--gold-soft)}
+.lead{margin:0 0 20px;color:#c3d2c7;font-size:15.5px;line-height:1.9}
+h2{margin:26px 0 10px;font-size:18px;color:var(--gold-soft)}
+p{line-height:1.85}
+.preview{border:1px solid var(--line);border-radius:20px;padding:10px;background:rgba(255,255,255,.02)}
+.preview iframe{display:block;width:100%;height:330px;border:0;border-radius:14px}
+.code{position:relative;margin:0;border:1px solid var(--line);border-radius:14px;background:#061713;overflow:auto}
+.code pre{margin:0;padding:16px;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:#dfe9df;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;top:9px;right:9px;padding:6px 12px;border:1px solid rgba(228,199,131,.45);border-radius:999px;background:rgba(7,27,23,.9);color:#f0d796;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.copy:hover,.copy:focus-visible{background:rgba(228,199,131,.18)}
+.copy:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+ol.steps{margin:8px 0 0;padding-inline-start:22px;color:#d7e3d9;font-size:14.5px;line-height:2}
+ul.notes{margin:8px 0 0;padding-inline-start:22px;color:#b9cbc0;font-size:14px;line-height:1.95}
+ul.notes li::marker{color:var(--gold)}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid rgba(228,199,131,.16);color:#9fb3a7;font-size:13px;text-align:center;line-height:1.9}
+footer a{color:#f0d796;text-decoration:none}
+footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<main>
+<nav class="top" aria-label="Navigation"><a href="../">Home</a><a href="./counter/">The counter alone</a><a lang="ar" href="../../embed/">العربية</a></nav>
+<h1>Embed the Ramadan countdown on your site</h1>
+<p class="lead">One line of HTML puts the Ramadan 1448 countdown on any blog or site, in the same green and gold. It updates itself, it is computed on the visitor's device, and it asks them for nothing.</p>
+
+<h2>How it looks</h2>
+<div class="preview"><iframe src="./counter/" title="Ramadan 1448 countdown" loading="lazy"></iframe></div>
+
+<h2>The code</h2>
+<div class="code"><button class="copy" id="copy" type="button">Copy</button><pre id="snippet">&lt;iframe src="https://ramadankarym.github.io/en/embed/counter/" width="100%" height="330" style="border:0;border-radius:16px;max-width:460px" title="Days left until Ramadan 1448 — Ramadan Kareem" loading="lazy"&gt;&lt;/iframe&gt;</pre></div>
+<ol class="steps">
+  <li>Copy the line and paste it where the counter should sit on your page.</li>
+  <li>Keep the height at 330px and the width at 100%.</li>
+  <li>Want the counter to open the Ramadan Kareem site when someone taps it? Use the code on <a href="./counter/" style="color:#f0d796">the counter page</a> — that one carries the link.</li>
+</ol>
+
+<h2>Before you add it</h2>
+<ul class="notes">
+  <li>It works on phones and desktops, and the number drops at Cairo maghrib each day, like the site.</li>
+  <li>No cookies and no tracking from us: the whole calculation happens on the visitor's device.</li>
+  <li>The counter links back to the site. If you remove that link, please don't use it.</li>
+  <li>It is free, and it follows the site's own updates without you changing the code.</li>
+</ul>
+
+<footer>
+  <p>All rights reserved <a href="../">Ramadan Kareem</a> · <a href="../terms/">Terms of use</a> · <a href="../privacy/">Privacy policy</a></p>
+</footer>
+</main>
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var pre = document.getElementById('snippet');
+  if (!btn || !pre) return;
+  btn.addEventListener('click', function () {
+    var text = pre.textContent;
+    function done() { btn.textContent = 'Copied ✓'; setTimeout(function () { btn.textContent = 'Copy'; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Select and copy'; }
+    }
+  });
+})();
+</script>
+<script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>
+</body>
+</html>
