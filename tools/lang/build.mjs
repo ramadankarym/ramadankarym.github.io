@@ -15,6 +15,8 @@ const CITY = { cairo: 'Cairo', alexandria: 'Alexandria', portsaid: 'Port Said', 
 const LANGS = {
   ur: {
     dir: 'rtl', name: 'اردو', htmlLang: 'ur', digits: 'ur',
+    months: ['', 'محرم', 'صفر', 'ربیع الاول', 'ربیع الثانی', 'جمادی الاولی', 'جمادی الثانیہ', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدہ', 'ذو الحجہ'],
+    hijriSuffix: ' ھ', kicker: 'رمضان ۱۴۴۸ تک کتنے دن باقی ہیں',
     title: 'رمضان ۱۴۴۸ کا کاؤنٹ ڈاؤن | رمضان کریم',
     desc: 'رمضان ۱۴۴۸ تک کتنے دن باقی ہیں، مصر کے ہر صوبے کے لیے سحری اور افطار کے اوقات، اور مفت گریٹنگ کارڈ۔',
     h1: 'رمضان ۱۴۴۸ تک کتنے دن باقی ہیں؟',
@@ -55,6 +57,8 @@ const LANGS = {
   },
   id: {
     dir: 'ltr', name: 'Bahasa Indonesia', htmlLang: 'id', digits: 'latin',
+    months: ['', 'Muharam', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Syakban', 'Ramadan', 'Syawal', 'Zulkaidah', 'Zulhijah'],
+    hijriSuffix: ' H', kicker: 'Menuju Ramadan 1448',
     title: 'Hitung mundur Ramadan 1448 | Ramadan Kareem',
     desc: 'Berapa hari lagi menuju Ramadan 1448, jadwal imsak dan iftar untuk setiap provinsi di Mesir, dan kartu ucapan gratis.',
     h1: 'Berapa hari lagi menuju Ramadan 1448?',
@@ -95,6 +99,8 @@ const LANGS = {
   },
   tr: {
     dir: 'ltr', name: 'Türkçe', htmlLang: 'tr', digits: 'latin',
+    months: ['', 'Muharrem', 'Safer', 'Rebiülevvel', 'Rebiülahir', 'Cemaziyelevvel', 'Cemaziyelahir', 'Recep', 'Şaban', 'Ramazan', 'Şevval', 'Zilkade', 'Zilhicce'],
+    hijriSuffix: ' H', kicker: 'Ramazan 1448’e kalan',
     title: 'Ramazan 1448 geri sayımı | Ramadan Kareem',
     desc: 'Ramazan 1448’e kaç gün kaldı, Mısır’daki her il için imsak ve iftar vakitleri ve ücretsiz tebrik kartı.',
     h1: 'Ramazan 1448’e kaç gün kaldı?',
@@ -135,6 +141,8 @@ const LANGS = {
   },
   fr: {
     dir: 'ltr', name: 'Français', htmlLang: 'fr', digits: 'latin',
+    months: ['', 'Mouharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Joumada al-Oula', 'Joumada al-Akhira', 'Rajab', 'Chaabane', 'Ramadan', 'Chawwal', 'Dhou al-Qida', 'Dhou al-Hijja'],
+    hijriSuffix: ' H', kicker: 'Avant le Ramadan 1448',
     title: 'Compte à rebours du Ramadan 1448 | Ramadan Kareem',
     desc: 'Combien de jours reste-t-il avant le Ramadan 1448, les horaires d’imsak et d’iftar pour chaque gouvernorat d’Égypte, et une carte de vœux gratuite.',
     h1: 'Combien de jours reste-t-il avant le Ramadan 1448 ?',
@@ -307,8 +315,8 @@ ${foot(L, upHome)}
 <script>
 (function () {
   var DIG = ${L.digits === 'ur' ? "'۰۱۲۳۴۵۶۷۸۹'" : 'null'};
-  var HJM = ${JSON.stringify(L.digits === 'ur' ? 'ar' : 'en')};
-  var HJS = ${JSON.stringify(L.digits === 'ur' ? ' ھ' : ' AH')};
+  var HJM = ${JSON.stringify(L.months)};
+  var HJS = ${JSON.stringify(L.hijriSuffix)};
   function num(n) { return DIG ? String(n).replace(/\\d/g, function (d) { return DIG[+d]; }) : String(n); }
   var days = document.getElementById('rk-days');
   var hijri = document.getElementById('rk-hijri');
@@ -317,7 +325,7 @@ ${foot(L, upHome)}
     if (window.RKHijri && RK.cairoToday) {
       var c = RK.cairoToday(Date.now());
       var h = RKHijri.fromMs(Date.UTC(c.year, c.month, c.day, 12));
-      if (h) hijri.textContent = num(h.d) + ' ' + (HJM === 'ar' ? h.ar : h.en) + ' ' + num(h.y) + HJS;
+      if (h) hijri.textContent = num(h.d) + ' ' + (HJM[h.m] || h.en) + ' ' + num(h.y) + HJS;
     }
   }
   paint();
@@ -405,7 +413,7 @@ border-radius:999px;color:#f0d796;font-size:12.5px;font-weight:700;text-decorati
 </head>
 <body>
 <main class="card">
-  <p class="kicker">${L.h1.replace(/\?/g, '')}</p>
+  <p class="kicker">${L.kicker}</p>
   <p class="num"><b id="rk-days">—</b><span>${L.days}</span></p>
   <p class="hijri" id="rk-hijri"></p>
   <a class="brand" href="https://ramadankarym.github.io/${code}/" target="_blank" rel="noopener">${L.brand}</a>
@@ -415,8 +423,8 @@ border-radius:999px;color:#f0d796;font-size:12.5px;font-weight:700;text-decorati
 <script>
 (function () {
   var DIG = ${L.digits === 'ur' ? "'۰۱۲۳۴۵۶۷۸۹'" : 'null'};
-  var HJM = ${JSON.stringify(L.digits === 'ur' ? 'ar' : 'en')};
-  var HJS = ${JSON.stringify(L.digits === 'ur' ? ' ھ' : ' AH')};
+  var HJM = ${JSON.stringify(L.months)};
+  var HJS = ${JSON.stringify(L.hijriSuffix)};
   function num(n) { return DIG ? String(n).replace(/\\d/g, function (d) { return DIG[+d]; }) : String(n); }
   var d = document.getElementById('rk-days'), h = document.getElementById('rk-hijri');
   function paint() {
@@ -424,7 +432,7 @@ border-radius:999px;color:#f0d796;font-size:12.5px;font-weight:700;text-decorati
     if (window.RKHijri && RK.cairoToday) {
       var c = RK.cairoToday(Date.now());
       var x = RKHijri.fromMs(Date.UTC(c.year, c.month, c.day, 12));
-      if (x) h.textContent = num(x.d) + ' ' + (HJM === 'ar' ? x.ar : x.en) + ' ' + num(x.y) + HJS;
+      if (x) h.textContent = num(x.d) + ' ' + (HJM[x.m] || x.en) + ' ' + num(x.y) + HJS;
     }
   }
   paint(); setInterval(paint, 30000);

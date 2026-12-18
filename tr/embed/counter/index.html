@@ -25,7 +25,7 @@ border-radius:999px;color:#f0d796;font-size:12.5px;font-weight:700;text-decorati
 </head>
 <body>
 <main class="card">
-  <p class="kicker">Ramazan 1448’e kaç gün kaldı</p>
+  <p class="kicker">Ramazan 1448’e kalan</p>
   <p class="num"><b id="rk-days">—</b><span>gün kaldı</span></p>
   <p class="hijri" id="rk-hijri"></p>
   <a class="brand" href="https://ramadankarym.github.io/tr/" target="_blank" rel="noopener">Ramadan Kareem</a>
@@ -35,8 +35,8 @@ border-radius:999px;color:#f0d796;font-size:12.5px;font-weight:700;text-decorati
 <script>
 (function () {
   var DIG = null;
-  var HJM = "en";
-  var HJS = " AH";
+  var HJM = ["","Muharrem","Safer","Rebiülevvel","Rebiülahir","Cemaziyelevvel","Cemaziyelahir","Recep","Şaban","Ramazan","Şevval","Zilkade","Zilhicce"];
+  var HJS = " H";
   function num(n) { return DIG ? String(n).replace(/\d/g, function (d) { return DIG[+d]; }) : String(n); }
   var d = document.getElementById('rk-days'), h = document.getElementById('rk-hijri');
   function paint() {
@@ -44,7 +44,7 @@ border-radius:999px;color:#f0d796;font-size:12.5px;font-weight:700;text-decorati
     if (window.RKHijri && RK.cairoToday) {
       var c = RK.cairoToday(Date.now());
       var x = RKHijri.fromMs(Date.UTC(c.year, c.month, c.day, 12));
-      if (x) h.textContent = num(x.d) + ' ' + (HJM === 'ar' ? x.ar : x.en) + ' ' + num(x.y) + HJS;
+      if (x) h.textContent = num(x.d) + ' ' + (HJM[x.m] || x.en) + ' ' + num(x.y) + HJS;
     }
   }
   paint(); setInterval(paint, 30000);
