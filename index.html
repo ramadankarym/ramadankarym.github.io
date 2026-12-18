@@ -94,10 +94,10 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 .made-by { margin: 4px auto 10px; color: #93a89a; font-size: 12px; letter-spacing: .02em; text-align: center; line-height: 2; }
 .made-by a { white-space: nowrap; }
 .made-by a.brand-link { color: inherit; text-decoration: underline; text-decoration-color: rgba(201, 176, 112, .55); text-underline-offset: 3px; }
-.follow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 26px 16px 0; }
+.follow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 26px 16px 0; }
 .follow-label { grid-column: 1 / -1; text-align: center; color: #a9bdb0; font-size: 13px; margin-bottom: 2px; }
 .follow a { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 10px; border: 1px solid rgba(228, 199, 131, .45); border-radius: 999px; background: rgba(228, 199, 131, .07); color: #e4c783; font-size: 14px; font-weight: 700; text-decoration: none; text-align: center; }
-@media (min-width: 761px) { .follow { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 900px; margin-inline: auto; } }
+@media (min-width: 761px) { .follow { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; max-width: 860px; margin-inline: auto; } }
 .adhkar-card { display: flex; align-items: center; gap: 14px; max-width: 560px; margin: 26px 16px 26px; padding: 16px 18px; border: 1px solid rgba(228, 199, 131, .38); border-radius: 18px; background: linear-gradient(135deg, rgba(228, 199, 131, .12), rgba(228, 199, 131, .04)); color: inherit; text-decoration: none; }
 .adhkar-card-wrap { display: flex; justify-content: center; }
 .adhkar-card .ac-icon { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #f0d796, #d9b45f); color: #241a05; font-size: 22px; }
@@ -131,11 +131,12 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 .imsak-govs a:hover,.imsak-govs a:focus-visible{background:rgba(228,199,131,.16);border-color:rgba(228,199,131,.7)}
 .imsak-govs a.all{border-color:rgba(228,199,131,.75);color:#f5deb0}
 @media print{.imsak-govs{display:none}}
+.imsak-block .ib-cal{display:flex;width:100%;max-width:360px;height:46px;min-height:46px;margin:10px auto 0;font-size:13.5px;font-weight:700}
 .qr-scan{display:flex;flex-direction:column;align-items:center;gap:10px;margin:24px auto 0;text-align:center}
 .qr-scan img{width:112px;height:112px;border-radius:12px;display:block}
-.qr-scan p{margin:0;text-align:center;line-height:1.6}
-.qr-scan strong{display:block;color:#f5deb0;font-size:14.5px;font-weight:800}
-.qr-scan span{color:#a9bdb0;font-size:12.5px}
+.qr-scan p{margin:0;text-align:center;line-height:1.9}
+.qr-scan strong{display:block;color:#f5deb0;font-size:14.5px;font-weight:800;line-height:1.9}
+.qr-scan span{display:block;color:#a9bdb0;font-size:12.5px;line-height:1.9}
 @media(max-width:420px){.qr-scan img{width:96px;height:96px}}
 @media print{.qr-scan{display:none}}
 
@@ -550,9 +551,10 @@ body.hc-locked{ overflow:hidden; }
 
             <div class="imsak-block">
               <span class="ib-tag">إمساكية رمضان ١٤٤٨</span>
-              <p class="ib-sub">اختار محافظتك وشوف مواعيد الإمساك والإفطار، أو نزّل الإمساكية كاملة، أو ضيف مواعيدها على تقويم موبايلك من صفحة محافظتك <a href="./imsakiyya/">(.ics)</a>.</p>
+              <p class="ib-sub">اختار محافظتك تشوف مواعيد الإمساك والإفطار.<br>ومن صفحة محافظتك تنزّل الإمساكية كاملة أو تحطها على تقويمك.</p>
               <nav class="imsak-govs" aria-label="إمساكية رمضان ١٤٤٨ بالمحافظة"><a href="./imsakiyya/cairo/">القاهرة</a><a href="./imsakiyya/giza/">الجيزة</a><a href="./imsakiyya/alexandria/">الأسكندرية</a><a href="./imsakiyya/dakahlia/">الدقهلية</a><a href="./imsakiyya/asyut/">أسيوط</a><a href="./imsakiyya/aswan/">أسوان</a></nav>
               <a class="ib-cta" href="./imsakiyya/">كل المحافظات ←</a>
+              <a class="share-button ib-cal" href="./imsakiyya/"><svg class="btn-ico" aria-hidden="true"><use href="#i-calendar-plus"/></svg><span>ضيف الإمساكية على تقويمك</span></a>
             </div>
           </div>
         </section>

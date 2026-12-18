@@ -90,16 +90,16 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 @media print{.imsak-govs{display:none}}
 .qr-scan{display:flex;flex-direction:column;align-items:center;gap:10px;margin:24px auto 0;text-align:center}
 .qr-scan img{width:112px;height:112px;border-radius:12px;display:block}
-.qr-scan p{margin:0;text-align:center;line-height:1.6}
-.qr-scan strong{display:block;color:#f5deb0;font-size:14.5px;font-weight:800}
-.qr-scan span{color:#a9bdb0;font-size:12.5px}
+.qr-scan p{margin:0;text-align:center;line-height:1.9}
+.qr-scan strong{display:block;color:#f5deb0;font-size:14.5px;font-weight:800;line-height:1.9}
+.qr-scan span{display:block;color:#a9bdb0;font-size:12.5px;line-height:1.9}
 @media(max-width:420px){.qr-scan img{width:96px;height:96px}}
 @media print{.qr-scan{display:none}}
-.follow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 26px 16px 0; }
+.follow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 26px 16px 0; }
 .follow-label { grid-column: 1 / -1; text-align: center; color: #a9bdb0; font-size: 13px; margin-bottom: 2px; }
 .follow a { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 10px; border: 1px solid rgba(228, 199, 131, .45); border-radius: 999px; background: rgba(228, 199, 131, .07); color: #e4c783; font-size: 14px; font-weight: 700; text-decoration: none; text-align: center; }
-@media (min-width: 761px) { .follow { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 900px; margin-inline: auto; } }
-</style>
+@media (min-width: 761px) { .follow { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; max-width: 860px; margin-inline: auto; } }
+.imsak-block .ib-cal{display:flex;width:100%;max-width:360px;height:46px;min-height:46px;margin:10px auto 0;font-size:13.5px;font-weight:700}</style>
       <link rel="stylesheet" href="../v10.css?v=15" />
     <style>
       /* English wordmark is Latin script and much wider than the Arabic one the v10
@@ -488,9 +488,10 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 
             <div class="imsak-block">
               <span class="ib-tag">Ramadan 1448 imsakiyya</span>
-              <p class="ib-sub">Pick your governorate to see imsak and iftar times, download the full imsakiyya, or add the times to your phone calendar from your governorate page <a href="./imsakiyya/">(.ics)</a>.</p>
+              <p class="ib-sub">Pick your governorate to see imsak and iftar times.<br>From your governorate page you can download the full imsakiyya or add it to your calendar.</p>
               <nav class="imsak-govs" aria-label="Ramadan 1448 imsakiyya by governorate"><a href="./imsakiyya/cairo/">Cairo</a><a href="./imsakiyya/giza/">Giza</a><a href="./imsakiyya/alexandria/">Alexandria</a><a href="./imsakiyya/dakahlia/">Dakahlia</a><a href="./imsakiyya/asyut/">Asyut</a><a href="./imsakiyya/aswan/">Aswan</a></nav>
               <a class="ib-cta" href="./imsakiyya/">All governorates →</a>
+              <a class="share-button ib-cal" href="./imsakiyya/"><svg class="btn-ico" aria-hidden="true"><use href="#i-calendar-plus"/></svg><span>Add the imsakiyya to your calendar</span></a>
             </div>
           </div>
         </section>
