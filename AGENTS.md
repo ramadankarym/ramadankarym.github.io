@@ -117,6 +117,7 @@ So: no backend, no database, no sign-up of our own, no paid service. One third-p
 - `main` is protected by a ruleset: no force pushes and no deletions. Direct commits are still allowed, so the web editor and the automated commits keep working.
 - Arabic and English stay in step: a new page or feature ships in Arabic and gets its `/en/` counterpart.
 - `CREDITS.md` is updated with every asset added.
+- The QR code is generated, never hand-drawn: `python3 tools/qr/make.py` writes `brand/qr-site-*.png` and `.svg`, and every generated file is decoded with a different library than the one that drew it before it is used. **A custom domain means every printed code is wrong**: change `SITE` in `tools/qr/make.py`, regenerate, and replace `brand/qr-site-*` in the same commit.
 - Every page carries the WhatsApp share line: `<script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>` before `</body>`. A new page gets it with `node tools/share/apply.mjs`; the pre-commit hook runs `--check` and refuses a page without it. The two iframe counter pages under `/embed/counter/` are the only exceptions. Every page also gets a line in `sitemap.xml` (the embed counter itself stays `noindex`).
 - Don't delete a page the site links to or Google has indexed; redirect instead.
 
