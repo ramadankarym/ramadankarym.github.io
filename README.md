@@ -64,6 +64,7 @@
 - المجموعة: https://www.facebook.com/share/g/1ECezVvJub/
 - تيك توك: https://www.tiktok.com/@ramadankarym
 - يوتيوب: https://www.youtube.com/@ramadankareem_eg
+- مجتمع واتساب: https://chat.whatsapp.com/GQHaBM04Md3GGmmyBbMwLw
 
 ## ✨ اللي في الموقع
 
