@@ -1,0 +1,1032 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ramadan 1448 imsakiyya — Gharbia
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:Imsak and iftar times in Tanta\, Ramadan 1448 AH\, Egyptian Ge
+ neral Survey Authority method.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T025400Z
+DURATION:PT10M
+SUMMARY:Imsak · 1 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 1. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T153800Z
+DURATION:PT10M
+SUMMARY:Iftar · 1 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 1. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T025300Z
+DURATION:PT10M
+SUMMARY:Imsak · 2 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 2. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T153800Z
+DURATION:PT10M
+SUMMARY:Iftar · 2 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 2. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-10-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T025300Z
+DURATION:PT10M
+SUMMARY:Imsak · 3 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 3. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-10-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T153900Z
+DURATION:PT10M
+SUMMARY:Iftar · 3 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 3. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-11-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T025200Z
+DURATION:PT10M
+SUMMARY:Imsak · 4 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 4. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-11-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T154000Z
+DURATION:PT10M
+SUMMARY:Iftar · 4 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 4. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-12-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T025100Z
+DURATION:PT10M
+SUMMARY:Imsak · 5 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 5. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-12-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T154100Z
+DURATION:PT10M
+SUMMARY:Iftar · 5 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 5. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-13-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T025100Z
+DURATION:PT10M
+SUMMARY:Imsak · 6 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 6. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-13-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T154200Z
+DURATION:PT10M
+SUMMARY:Iftar · 6 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 6. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-14-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T025000Z
+DURATION:PT10M
+SUMMARY:Imsak · 7 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 7. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-14-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T154300Z
+DURATION:PT10M
+SUMMARY:Iftar · 7 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 7. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-15-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T024900Z
+DURATION:PT10M
+SUMMARY:Imsak · 8 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 8. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-15-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T154300Z
+DURATION:PT10M
+SUMMARY:Iftar · 8 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 8. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-16-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T024800Z
+DURATION:PT10M
+SUMMARY:Imsak · 9 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 9. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-16-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T154400Z
+DURATION:PT10M
+SUMMARY:Iftar · 9 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 9. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-17-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T024700Z
+DURATION:PT10M
+SUMMARY:Imsak · 10 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 10. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-17-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T154500Z
+DURATION:PT10M
+SUMMARY:Iftar · 10 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 10. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-18-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T024700Z
+DURATION:PT10M
+SUMMARY:Imsak · 11 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 11. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-18-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T154600Z
+DURATION:PT10M
+SUMMARY:Iftar · 11 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 11. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-19-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T024600Z
+DURATION:PT10M
+SUMMARY:Imsak · 12 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 12. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-19-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T154700Z
+DURATION:PT10M
+SUMMARY:Iftar · 12 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 12. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-20-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T024500Z
+DURATION:PT10M
+SUMMARY:Imsak · 13 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 13. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-20-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T154700Z
+DURATION:PT10M
+SUMMARY:Iftar · 13 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 13. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-21-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T024400Z
+DURATION:PT10M
+SUMMARY:Imsak · 14 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 14. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-21-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T154800Z
+DURATION:PT10M
+SUMMARY:Iftar · 14 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 14. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-22-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T024300Z
+DURATION:PT10M
+SUMMARY:Imsak · 15 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 15. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-22-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T154900Z
+DURATION:PT10M
+SUMMARY:Iftar · 15 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 15. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-23-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T024200Z
+DURATION:PT10M
+SUMMARY:Imsak · 16 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 16. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-23-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T155000Z
+DURATION:PT10M
+SUMMARY:Iftar · 16 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 16. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-24-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T024100Z
+DURATION:PT10M
+SUMMARY:Imsak · 17 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 17. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-24-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T155100Z
+DURATION:PT10M
+SUMMARY:Iftar · 17 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 17. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-25-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T024000Z
+DURATION:PT10M
+SUMMARY:Imsak · 18 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 18. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-25-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T155100Z
+DURATION:PT10M
+SUMMARY:Iftar · 18 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 18. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-26-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T023900Z
+DURATION:PT10M
+SUMMARY:Imsak · 19 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 19. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-26-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T155200Z
+DURATION:PT10M
+SUMMARY:Iftar · 19 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 19. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-27-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T023800Z
+DURATION:PT10M
+SUMMARY:Imsak · 20 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 20. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-27-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T155300Z
+DURATION:PT10M
+SUMMARY:Iftar · 20 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 20. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-28-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T023700Z
+DURATION:PT10M
+SUMMARY:Imsak · 21 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 21. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-28-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T155400Z
+DURATION:PT10M
+SUMMARY:Iftar · 21 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 21. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-01-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T023600Z
+DURATION:PT10M
+SUMMARY:Imsak · 22 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 22. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-01-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T155400Z
+DURATION:PT10M
+SUMMARY:Iftar · 22 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 22. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-02-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T023500Z
+DURATION:PT10M
+SUMMARY:Imsak · 23 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 23. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-02-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T155500Z
+DURATION:PT10M
+SUMMARY:Iftar · 23 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 23. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-03-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T023400Z
+DURATION:PT10M
+SUMMARY:Imsak · 24 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 24. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-03-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T155600Z
+DURATION:PT10M
+SUMMARY:Iftar · 24 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 24. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-04-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T023300Z
+DURATION:PT10M
+SUMMARY:Imsak · 25 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 25. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-04-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T155600Z
+DURATION:PT10M
+SUMMARY:Iftar · 25 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 25. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-05-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T023100Z
+DURATION:PT10M
+SUMMARY:Imsak · 26 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 26. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-05-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T155700Z
+DURATION:PT10M
+SUMMARY:Iftar · 26 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 26. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-06-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T023000Z
+DURATION:PT10M
+SUMMARY:Imsak · 27 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 27. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-06-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T155800Z
+DURATION:PT10M
+SUMMARY:Iftar · 27 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 27. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-07-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T022900Z
+DURATION:PT10M
+SUMMARY:Imsak · 28 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 28. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-07-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T155900Z
+DURATION:PT10M
+SUMMARY:Iftar · 28 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 28. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T022800Z
+DURATION:PT10M
+SUMMARY:Imsak · 29 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 29. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T155900Z
+DURATION:PT10M
+SUMMARY:Iftar · 29 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 29. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T022700Z
+DURATION:PT10M
+SUMMARY:Imsak · 30 Ramadan (Gharbia)
+DESCRIPTION:Imsak in Tanta — Ramadan 1448\, day 30. Source: Egyptian Gene
+ ral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/ims
+ akiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T160000Z
+DURATION:PT10M
+SUMMARY:Iftar · 30 Ramadan (Gharbia)
+DESCRIPTION:Iftar (maghrib) in Tanta — Ramadan 1448\, day 30. Source: Egy
+ ptian General Survey Authority. Ramadan Kareem https://ramadankarym.github
+ .io/en/imsakiyya/gharbia/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

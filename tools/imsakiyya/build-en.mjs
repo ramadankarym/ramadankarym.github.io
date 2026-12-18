@@ -4,6 +4,7 @@ const HERE=path.dirname(fileURLToPath(import.meta.url));
 const ROOT=process.env.SITE_ROOT||process.cwd();
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {icsFor} from './ics.mjs';
 const ctx={window:{},Intl,Date,Math};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT,'prayer-times.js'),'utf8'),ctx);
 const P=ctx.window.PrayerTimes;
@@ -113,6 +114,7 @@ for(const g of govs){
     .replaceAll('{{SLUG}}',g.slug);
   const dir=`${OUT}/${g.slug}`; fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(`${dir}/index.html`,page);
+  fs.writeFileSync(`${dir}/ramadan-1448.ics`,icsFor({...g,gov:EN[g.slug]||g.gov,city:CITY[g.slug]||g.city},days,'en'));
   manifest.push({slug:g.slug});
 }
 console.log('EN pages:',manifest.length);

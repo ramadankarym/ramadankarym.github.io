@@ -1,0 +1,1093 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:إمساكية رمضان ١٤٤٨ — الإسماعيلية
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:مواعيد الإمساك والإفطار في الإسما
+ عيلية، رمضان ١٤٤٨ هـ، بطريقة الهيئة المص
+ رية العامة للمساحة.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T024900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ١. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T153300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ١. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T024800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٢. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T153400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٢. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T024800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٣. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T153500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٣. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T024700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٤ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٤. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T153500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٤ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٤. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T024600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٥ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٥. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T153600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٥ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٥. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T024500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٦ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٦. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T153700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٦ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٦. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T024500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٧ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٧. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T153800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٧ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٧. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T024400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٨ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٨. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T153900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٨ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٨. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T024300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٩ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٩. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T153900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٩ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٩. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T024200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٠ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ١٠. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T154000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٠ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ١٠. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T024100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١١ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ١١. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T154100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١١ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ١١. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T024100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٢ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ١٢. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T154200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٢ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ١٢. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T024000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٣ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ١٣. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٣ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ١٣. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T023900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٤ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ١٤. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٤ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ١٤. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T023800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٥ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ١٥. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T154400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٥ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ١٥. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T023700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٦ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ١٦. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T154500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٦ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ١٦. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T023600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٧ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ١٧. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٧ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ١٧. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T023500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٨ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ١٨. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٨ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ١٨. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T023400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٩ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ١٩. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٩ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ١٩. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T023300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٠ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٢٠. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T154800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٠ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٢٠. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T023200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢١ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٢١. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢١ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٢١. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T023100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٢ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٢٢. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٢ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٢٢. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T023000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٣ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٢٣. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T155000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٣ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٢٣. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T022900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٤ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٢٤. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٤ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٢٤. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T022800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٥ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٢٥. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٥ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٢٥. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T022600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٦ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٢٦. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٦ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٢٦. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T022500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٧ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٢٧. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T155300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٧ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٢٧. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T022400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٨ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٢٨. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٨ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٢٨. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T022300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٩ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٢٩. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٩ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٢٩. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-imsak-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T022200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣٠ رمضان (الإسماعيلية)
+DESCRIPTION:الإمساك في الإسماعيلية — رمضان ١٤
+ ٤٨، اليوم ٣٠. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-ismailia-iftar-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T155500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣٠ رمضان (الإسماعيلية)
+DESCRIPTION:الإفطار (المغرب) في الإسماعيلية — 
+ رمضان ١٤٤٨، اليوم ٣٠. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/ismailia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

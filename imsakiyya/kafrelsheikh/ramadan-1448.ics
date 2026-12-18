@@ -1,0 +1,1093 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:إمساكية رمضان ١٤٤٨ — كفر الشيخ
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:مواعيد الإمساك والإفطار في كفر ال
+ شيخ، رمضان ١٤٤٨ هـ، بطريقة الهيئة المصري
+ ة العامة للمساحة.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T025500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ١. المصدر: الهيئة المصرية العامة ل
+ لمساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya
+ /kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T153700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ١. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T025400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٢. المصدر: الهيئة المصرية العامة ل
+ لمساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya
+ /kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T153800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٢. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T025300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٣. المصدر: الهيئة المصرية العامة ل
+ لمساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya
+ /kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T153900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٣. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T025200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٤ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٤. المصدر: الهيئة المصرية العامة ل
+ لمساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya
+ /kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T154000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٤ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٤. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T025200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٥ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٥. المصدر: الهيئة المصرية العامة ل
+ لمساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya
+ /kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T154100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٥ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٥. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T025100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٦ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٦. المصدر: الهيئة المصرية العامة ل
+ لمساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya
+ /kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T154200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٦ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٦. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T025000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٧ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٧. المصدر: الهيئة المصرية العامة ل
+ لمساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya
+ /kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T154200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٧ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٧. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T024900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٨ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٨. المصدر: الهيئة المصرية العامة ل
+ لمساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya
+ /kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٨ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٨. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T024900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٩ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٩. المصدر: الهيئة المصرية العامة ل
+ لمساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya
+ /kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T154400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٩ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٩. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T024800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٠ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ١٠. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T154500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٠ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ١٠. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T024700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١١ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ١١. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١١ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ١١. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T024600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٢ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ١٢. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٢ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ١٢. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T024500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٣ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ١٣. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٣ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ١٣. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T024400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٤ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ١٤. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T154800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٤ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ١٤. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T024300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٥ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ١٥. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٥ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ١٥. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T024200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٦ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ١٦. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T155000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٦ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ١٦. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T024100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٧ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ١٧. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T155000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٧ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ١٧. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T024000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٨ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ١٨. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٨ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ١٨. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T023900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٩ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ١٩. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٩ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ١٩. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T023800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٠ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٢٠. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T155300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٠ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٢٠. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T023700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢١ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٢١. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢١ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٢١. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T023600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٢ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٢٢. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٢ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٢٢. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T023500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٣ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٢٣. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T155500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٣ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٢٣. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T023400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٤ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٢٤. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T155600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٤ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٢٤. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T023300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٥ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٢٥. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T155600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٥ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٢٥. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T023200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٦ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٢٦. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T155700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٦ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٢٦. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T023000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٧ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٢٧. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T155800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٧ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٢٧. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T022900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٨ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٢٨. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T155900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٨ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٢٨. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T022800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٩ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٢٩. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T155900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٩ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٢٩. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-imsak-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T022700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣٠ رمضان (كفر الشيخ)
+DESCRIPTION:الإمساك في كفر الشيخ — رمضان ١٤٤٨،
+  اليوم ٣٠. المصدر: الهيئة المصرية العامة 
+ للمساحة. رمضان كريم https://ramadankarym.github.io/imsakiy
+ ya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-kafrelsheikh-iftar-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T160000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣٠ رمضان (كفر الشيخ)
+DESCRIPTION:الإفطار (المغرب) في كفر الشيخ — رمض
+ ان ١٤٤٨، اليوم ٣٠. المصدر: الهيئة المصرية
+  العامة للمساحة. رمضان كريم https://ramadankarym.git
+ hub.io/imsakiyya/kafrelsheikh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

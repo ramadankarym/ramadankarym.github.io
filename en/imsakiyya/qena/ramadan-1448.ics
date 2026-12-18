@@ -1,0 +1,1032 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ramadan 1448 imsakiyya — Qena
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:Imsak and iftar times in Qena\, Ramadan 1448 AH\, Egyptian Gen
+ eral Survey Authority method.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T024500Z
+DURATION:PT10M
+SUMMARY:Imsak · 1 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 1. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T153700Z
+DURATION:PT10M
+SUMMARY:Iftar · 1 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 1. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T024400Z
+DURATION:PT10M
+SUMMARY:Imsak · 2 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 2. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T153800Z
+DURATION:PT10M
+SUMMARY:Iftar · 2 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 2. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-10-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T024400Z
+DURATION:PT10M
+SUMMARY:Imsak · 3 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 3. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-10-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T153800Z
+DURATION:PT10M
+SUMMARY:Iftar · 3 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 3. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-11-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T024300Z
+DURATION:PT10M
+SUMMARY:Imsak · 4 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 4. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-11-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T153900Z
+DURATION:PT10M
+SUMMARY:Iftar · 4 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 4. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-12-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T024200Z
+DURATION:PT10M
+SUMMARY:Imsak · 5 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 5. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-12-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T154000Z
+DURATION:PT10M
+SUMMARY:Iftar · 5 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 5. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-13-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T024200Z
+DURATION:PT10M
+SUMMARY:Imsak · 6 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 6. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-13-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T154100Z
+DURATION:PT10M
+SUMMARY:Iftar · 6 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 6. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-14-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T024100Z
+DURATION:PT10M
+SUMMARY:Imsak · 7 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 7. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-14-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T154100Z
+DURATION:PT10M
+SUMMARY:Iftar · 7 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 7. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-15-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T024100Z
+DURATION:PT10M
+SUMMARY:Imsak · 8 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 8. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-15-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T154200Z
+DURATION:PT10M
+SUMMARY:Iftar · 8 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 8. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-16-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T024000Z
+DURATION:PT10M
+SUMMARY:Imsak · 9 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 9. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-16-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T154200Z
+DURATION:PT10M
+SUMMARY:Iftar · 9 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 9. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-17-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T023900Z
+DURATION:PT10M
+SUMMARY:Imsak · 10 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 10. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-17-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T154300Z
+DURATION:PT10M
+SUMMARY:Iftar · 10 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 10. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-18-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T023900Z
+DURATION:PT10M
+SUMMARY:Imsak · 11 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 11. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-18-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T154400Z
+DURATION:PT10M
+SUMMARY:Iftar · 11 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 11. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-19-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T023800Z
+DURATION:PT10M
+SUMMARY:Imsak · 12 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 12. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-19-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T154400Z
+DURATION:PT10M
+SUMMARY:Iftar · 12 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 12. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-20-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T023700Z
+DURATION:PT10M
+SUMMARY:Imsak · 13 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 13. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-20-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T154500Z
+DURATION:PT10M
+SUMMARY:Iftar · 13 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 13. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-21-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T023600Z
+DURATION:PT10M
+SUMMARY:Imsak · 14 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 14. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-21-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T154600Z
+DURATION:PT10M
+SUMMARY:Iftar · 14 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 14. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-22-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T023600Z
+DURATION:PT10M
+SUMMARY:Imsak · 15 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 15. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-22-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T154600Z
+DURATION:PT10M
+SUMMARY:Iftar · 15 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 15. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-23-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T023500Z
+DURATION:PT10M
+SUMMARY:Imsak · 16 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 16. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-23-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T154700Z
+DURATION:PT10M
+SUMMARY:Iftar · 16 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 16. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-24-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T023400Z
+DURATION:PT10M
+SUMMARY:Imsak · 17 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 17. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-24-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T154700Z
+DURATION:PT10M
+SUMMARY:Iftar · 17 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 17. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-25-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T023300Z
+DURATION:PT10M
+SUMMARY:Imsak · 18 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 18. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-25-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T154800Z
+DURATION:PT10M
+SUMMARY:Iftar · 18 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 18. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-26-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T023200Z
+DURATION:PT10M
+SUMMARY:Imsak · 19 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 19. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-26-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T154900Z
+DURATION:PT10M
+SUMMARY:Iftar · 19 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 19. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-27-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T023100Z
+DURATION:PT10M
+SUMMARY:Imsak · 20 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 20. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-27-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T154900Z
+DURATION:PT10M
+SUMMARY:Iftar · 20 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 20. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-28-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T023100Z
+DURATION:PT10M
+SUMMARY:Imsak · 21 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 21. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-28-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T155000Z
+DURATION:PT10M
+SUMMARY:Iftar · 21 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 21. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-01-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T023000Z
+DURATION:PT10M
+SUMMARY:Imsak · 22 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 22. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-01-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T155000Z
+DURATION:PT10M
+SUMMARY:Iftar · 22 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 22. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-02-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T022900Z
+DURATION:PT10M
+SUMMARY:Imsak · 23 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 23. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-02-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T155100Z
+DURATION:PT10M
+SUMMARY:Iftar · 23 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 23. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-03-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T022800Z
+DURATION:PT10M
+SUMMARY:Imsak · 24 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 24. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-03-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T155100Z
+DURATION:PT10M
+SUMMARY:Iftar · 24 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 24. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-04-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T022700Z
+DURATION:PT10M
+SUMMARY:Imsak · 25 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 25. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-04-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T155200Z
+DURATION:PT10M
+SUMMARY:Iftar · 25 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 25. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-05-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T022600Z
+DURATION:PT10M
+SUMMARY:Imsak · 26 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 26. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-05-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T155300Z
+DURATION:PT10M
+SUMMARY:Iftar · 26 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 26. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-06-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T022500Z
+DURATION:PT10M
+SUMMARY:Imsak · 27 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 27. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-06-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T155300Z
+DURATION:PT10M
+SUMMARY:Iftar · 27 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 27. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-07-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T022400Z
+DURATION:PT10M
+SUMMARY:Imsak · 28 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 28. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-07-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T155400Z
+DURATION:PT10M
+SUMMARY:Iftar · 28 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 28. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T022300Z
+DURATION:PT10M
+SUMMARY:Imsak · 29 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 29. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T155400Z
+DURATION:PT10M
+SUMMARY:Iftar · 29 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 29. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T022200Z
+DURATION:PT10M
+SUMMARY:Imsak · 30 Ramadan (Qena)
+DESCRIPTION:Imsak in Qena — Ramadan 1448\, day 30. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T155500Z
+DURATION:PT10M
+SUMMARY:Iftar · 30 Ramadan (Qena)
+DESCRIPTION:Iftar (maghrib) in Qena — Ramadan 1448\, day 30. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/qena/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,1063 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:إمساكية رمضان ١٤٤٨ — قنا
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:مواعيد الإمساك والإفطار في قنا، ر
+ مضان ١٤٤٨ هـ، بطريقة الهيئة المصرية العا
+ مة للمساحة.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T024500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ١. المصدر: الهيئة المصرية العامة للمساحة
+ . رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T153700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ١. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T024400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٢. المصدر: الهيئة المصرية العامة للمساحة
+ . رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T153800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٢. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T024400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٣. المصدر: الهيئة المصرية العامة للمساحة
+ . رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T153800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٣. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T024300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٤ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٤. المصدر: الهيئة المصرية العامة للمساحة
+ . رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T153900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٤ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٤. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T024200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٥ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٥. المصدر: الهيئة المصرية العامة للمساحة
+ . رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T154000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٥ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٥. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T024200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٦ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٦. المصدر: الهيئة المصرية العامة للمساحة
+ . رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T154100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٦ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٦. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T024100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٧ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٧. المصدر: الهيئة المصرية العامة للمساحة
+ . رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T154100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٧ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٧. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T024100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٨ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٨. المصدر: الهيئة المصرية العامة للمساحة
+ . رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T154200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٨ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٨. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T024000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٩ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٩. المصدر: الهيئة المصرية العامة للمساحة
+ . رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T154200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٩ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٩. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T023900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٠ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ١٠. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٠ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ١٠. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T023900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١١ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ١١. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T154400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١١ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ١١. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T023800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٢ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ١٢. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T154400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٢ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ١٢. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T023700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٣ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ١٣. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T154500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٣ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ١٣. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T023600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٤ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ١٤. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٤ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ١٤. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T023600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٥ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ١٥. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٥ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ١٥. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T023500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٦ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ١٦. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٦ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ١٦. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T023400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٧ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ١٧. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٧ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ١٧. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T023300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٨ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ١٨. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T154800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٨ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ١٨. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T023200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٩ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ١٩. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٩ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ١٩. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T023100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٠ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٢٠. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٠ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٢٠. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T023100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢١ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٢١. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T155000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢١ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٢١. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T023000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٢ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٢٢. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T155000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٢ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٢٢. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T022900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٣ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٢٣. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٣ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٢٣. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T022800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٤ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٢٤. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٤ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٢٤. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T022700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٥ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٢٥. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٥ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٢٥. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T022600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٦ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٢٦. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T155300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٦ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٢٦. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T022500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٧ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٢٧. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T155300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٧ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٢٧. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T022400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٨ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٢٨. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٨ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٢٨. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T022300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٩ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٢٩. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٩ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٢٩. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-imsak-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T022200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣٠ رمضان (قنا)
+DESCRIPTION:الإمساك في قنا — رمضان ١٤٤٨، اليوم
+  ٣٠. المصدر: الهيئة المصرية العامة للمساح
+ ة. رمضان كريم https://ramadankarym.github.io/imsakiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-qena-iftar-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T155500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣٠ رمضان (قنا)
+DESCRIPTION:الإفطار (المغرب) في قنا — رمضان ١٤٤
+ ٨، اليوم ٣٠. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/qena/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

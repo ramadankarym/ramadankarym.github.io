@@ -1,0 +1,1093 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:إمساكية رمضان ١٤٤٨ — القاهرة
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:مواعيد الإمساك والإفطار في القاهر
+ ة، رمضان ١٤٤٨ هـ، بطريقة الهيئة المصرية 
+ العامة للمساحة.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T025300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ١. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/cai
+ ro/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T153800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ١. المصدر: الهيئة المصرية ا
+ لعامة للمساحة. رمضان كريم https://ramadankarym.github
+ .io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T025200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٢. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/cai
+ ro/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T153900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٢. المصدر: الهيئة المصرية ا
+ لعامة للمساحة. رمضان كريم https://ramadankarym.github
+ .io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T025200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٣. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/cai
+ ro/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T153900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٣. المصدر: الهيئة المصرية ا
+ لعامة للمساحة. رمضان كريم https://ramadankarym.github
+ .io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T025100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٤ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٤. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/cai
+ ro/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T154000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٤ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٤. المصدر: الهيئة المصرية ا
+ لعامة للمساحة. رمضان كريم https://ramadankarym.github
+ .io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T025000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٥ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٥. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/cai
+ ro/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T154100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٥ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٥. المصدر: الهيئة المصرية ا
+ لعامة للمساحة. رمضان كريم https://ramadankarym.github
+ .io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T024900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٦ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٦. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/cai
+ ro/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T154200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٦ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٦. المصدر: الهيئة المصرية ا
+ لعامة للمساحة. رمضان كريم https://ramadankarym.github
+ .io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T024900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٧ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٧. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/cai
+ ro/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٧ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٧. المصدر: الهيئة المصرية ا
+ لعامة للمساحة. رمضان كريم https://ramadankarym.github
+ .io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T024800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٨ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٨. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/cai
+ ro/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٨ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٨. المصدر: الهيئة المصرية ا
+ لعامة للمساحة. رمضان كريم https://ramadankarym.github
+ .io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T024700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٩ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٩. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/cai
+ ro/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T154400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٩ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٩. المصدر: الهيئة المصرية ا
+ لعامة للمساحة. رمضان كريم https://ramadankarym.github
+ .io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T024600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٠ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ١٠. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T154500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٠ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ١٠. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T024500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١١ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ١١. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١١ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ١١. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T024500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٢ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ١٢. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٢ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ١٢. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T024400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٣ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ١٣. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٣ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ١٣. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T024300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٤ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ١٤. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T154800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٤ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ١٤. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T024200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٥ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ١٥. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٥ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ١٥. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T024100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٦ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ١٦. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٦ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ١٦. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T024000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٧ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ١٧. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T155000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٧ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ١٧. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T023900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٨ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ١٨. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٨ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ١٨. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T023800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٩ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ١٩. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٩ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ١٩. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T023700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٠ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٢٠. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٠ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٢٠. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T023600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢١ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٢١. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T155300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢١ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٢١. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T023500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٢ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٢٢. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٢ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٢٢. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T023400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٣ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٢٣. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٣ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٢٣. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T023300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٤ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٢٤. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T155500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٤ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٢٤. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T023200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٥ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٢٥. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T155600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٥ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٢٥. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T023100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٦ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٢٦. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T155700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٦ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٢٦. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T023000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٧ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٢٧. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T155700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٧ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٢٧. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T022800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٨ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٢٨. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T155800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٨ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٢٨. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T022700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٩ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٢٩. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T155900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٩ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٢٩. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-imsak-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T022600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣٠ رمضان (القاهرة)
+DESCRIPTION:الإمساك في القاهرة — رمضان ١٤٤٨، ا
+ ليوم ٣٠. المصدر: الهيئة المصرية العامة لل
+ مساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/c
+ airo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-cairo-iftar-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T155900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣٠ رمضان (القاهرة)
+DESCRIPTION:الإفطار (المغرب) في القاهرة — رمضا
+ ن ١٤٤٨، اليوم ٣٠. المصدر: الهيئة المصرية 
+ العامة للمساحة. رمضان كريم https://ramadankarym.gith
+ ub.io/imsakiyya/cairo/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

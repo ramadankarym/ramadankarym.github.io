@@ -1,0 +1,1093 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:إمساكية رمضان ١٤٤٨ — الشرقية
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:مواعيد الإمساك والإفطار في الزقاز
+ يق · محافظة الشرقية، رمضان ١٤٤٨ هـ، بطري
+ قة الهيئة المصرية العامة للمساحة.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T025200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ١. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T153600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ١. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T025100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٢. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T153700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٢. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T025100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٣. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T153800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٣. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T025000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٤ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٤. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T153800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٤ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٤. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T024900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٥ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٥. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T153900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٥ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٥. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T024900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٦ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٦. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T154000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٦ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٦. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T024800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٧ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٧. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T154100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٧ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٧. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T024700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٨ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٨. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T154200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٨ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٨. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T024600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٩ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٩. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٩ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٩. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T024500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٠ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ١٠. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٠ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ١٠. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T024500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١١ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ١١. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T154400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١١ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ١١. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T024400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٢ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ١٢. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T154500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٢ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ١٢. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T024300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٣ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ١٣. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٣ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ١٣. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T024200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٤ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ١٤. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٤ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ١٤. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T024100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٥ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ١٥. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٥ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ١٥. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T024000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٦ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ١٦. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T154800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٦ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ١٦. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T023900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٧ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ١٧. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٧ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ١٧. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T023800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٨ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ١٨. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٨ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ١٨. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T023700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٩ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ١٩. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T155000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٩ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ١٩. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T023600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٠ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٢٠. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٠ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٢٠. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T023500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢١ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٢١. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢١ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٢١. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T023400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٢ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٢٢. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٢ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٢٢. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T023300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٣ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٢٣. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T155300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٣ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٢٣. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T023200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٤ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٢٤. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٤ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٢٤. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T023100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٥ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٢٥. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٥ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٢٥. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T022900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٦ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٢٦. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T155500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٦ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٢٦. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T022800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٧ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٢٧. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T155600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٧ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٢٧. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T022700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٨ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٢٨. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T155700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٨ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٢٨. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T022600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٩ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٢٩. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T155700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٩ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٢٩. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-imsak-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T022500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣٠ رمضان (الشرقية)
+DESCRIPTION:الإمساك في الزقازيق · محافظة الشرق
+ ية — رمضان ١٤٤٨، اليوم ٣٠. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sharqia-iftar-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T155800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣٠ رمضان (الشرقية)
+DESCRIPTION:الإفطار (المغرب) في الزقازيق · محاف
+ ظة الشرقية — رمضان ١٤٤٨، اليوم ٣٠. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/sharqia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

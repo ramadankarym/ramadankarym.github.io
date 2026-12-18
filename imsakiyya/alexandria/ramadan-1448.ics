@@ -1,0 +1,1093 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:إمساكية رمضان ١٤٤٨ — الأسكندرية
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:مواعيد الإمساك والإفطار في الأسكن
+ درية، رمضان ١٤٤٨ هـ، بطريقة الهيئة المصر
+ ية العامة للمساحة.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T025900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ١. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T154100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ١. المصدر: الهيئة المصري
+ ة العامة للمساحة. رمضان كريم https://ramadankarym.g
+ ithub.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T025800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٢. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T154200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٢. المصدر: الهيئة المصري
+ ة العامة للمساحة. رمضان كريم https://ramadankarym.g
+ ithub.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T025700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٣. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٣. المصدر: الهيئة المصري
+ ة العامة للمساحة. رمضان كريم https://ramadankarym.g
+ ithub.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T025700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٤ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٤. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T154400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٤ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٤. المصدر: الهيئة المصري
+ ة العامة للمساحة. رمضان كريم https://ramadankarym.g
+ ithub.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T025600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٥ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٥. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T154500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٥ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٥. المصدر: الهيئة المصري
+ ة العامة للمساحة. رمضان كريم https://ramadankarym.g
+ ithub.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T025500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٦ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٦. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٦ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٦. المصدر: الهيئة المصري
+ ة العامة للمساحة. رمضان كريم https://ramadankarym.g
+ ithub.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T025400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٧ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٧. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٧ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٧. المصدر: الهيئة المصري
+ ة العامة للمساحة. رمضان كريم https://ramadankarym.g
+ ithub.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T025400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٨ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٨. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٨ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٨. المصدر: الهيئة المصري
+ ة العامة للمساحة. رمضان كريم https://ramadankarym.g
+ ithub.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T025300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٩ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٩. المصدر: الهيئة المصرية العامة
+  للمساحة. رمضان كريم https://ramadankarym.github.io/imsaki
+ yya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T154800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٩ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٩. المصدر: الهيئة المصري
+ ة العامة للمساحة. رمضان كريم https://ramadankarym.g
+ ithub.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T025200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٠ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ١٠. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٠ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ١٠. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T025100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١١ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ١١. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T155000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١١ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ١١. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T025000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٢ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ١٢. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٢ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ١٢. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T024900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٣ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ١٣. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٣ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ١٣. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T024800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٤ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ١٤. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٤ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ١٤. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T024700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٥ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ١٥. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T155300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٥ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ١٥. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T024600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٦ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ١٦. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٦ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ١٦. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T024500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٧ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ١٧. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T155500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٧ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ١٧. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T024400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٨ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ١٨. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T155500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٨ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ١٨. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T024300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٩ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ١٩. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T155600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٩ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ١٩. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T024200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٠ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٢٠. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T155700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٠ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٢٠. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T024100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢١ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٢١. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T155800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢١ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٢١. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T024000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٢ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٢٢. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T155800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٢ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٢٢. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T023900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٣ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٢٣. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T155900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٣ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٢٣. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T023800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٤ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٢٤. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T160000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٤ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٢٤. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T023700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٥ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٢٥. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T160000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٥ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٢٥. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T023600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٦ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٢٦. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T160100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٦ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٢٦. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T023400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٧ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٢٧. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T160200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٧ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٢٧. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T023300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٨ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٢٨. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T160300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٨ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٢٨. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T023200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٩ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٢٩. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T160300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٩ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٢٩. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-imsak-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T023100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣٠ رمضان (الأسكندرية)
+DESCRIPTION:الإمساك في الأسكندرية — رمضان ١٤٤
+ ٨، اليوم ٣٠. المصدر: الهيئة المصرية العام
+ ة للمساحة. رمضان كريم https://ramadankarym.github.io/imsa
+ kiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-alexandria-iftar-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T160400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣٠ رمضان (الأسكندرية)
+DESCRIPTION:الإفطار (المغرب) في الأسكندرية — ر
+ مضان ١٤٤٨، اليوم ٣٠. المصدر: الهيئة المصر
+ ية العامة للمساحة. رمضان كريم https://ramadankarym
+ .github.io/imsakiyya/alexandria/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
