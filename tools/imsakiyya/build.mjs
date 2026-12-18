@@ -119,7 +119,7 @@ for(const g of govs){
     .replaceAll('{{H1}}',`إمساكية رمضان ١٤٤٨ في ${g.gov}`)
     .replaceAll('{{WHERE}}',(g.city===g.gov?`محافظة ${g.gov}`:`${g.city} · محافظة ${g.gov}`)+' · '+ar(RAMADAN_DAYS)+' يوم')
     .replaceAll('{{CITYLINE}}',(g.city===g.gov?g.city:`${g.city} · محافظة ${g.gov}`)+' · بطريقة الهيئة المصرية للمساحة')
-    .replaceAll('{{STARTNOTE}}',`أول رمضان ١٤٤٨ في مصر متوقّع يوم الاثنين ٨ فبراير ٢٠٢٧، لحد إعلان دار الإفتاء بعد رؤية الهلال. يوم ٣٠ رمضان في الجدول احتياطي لو الشهر كمل ٣٠ يوم.`)
+    .replaceAll('{{STARTNOTE}}',`دار الإفتاء لسه ما أعلنتش بداية رمضان ١٤٤٨. الجدول تحت تقدير فلكي (الاثنين ٨ فبراير ٢٠٢٧) وبيتحدث أول ما تعلن دار الإفتاء بعد رؤية الهلال. يوم ٣٠ رمضان احتياطي لو الشهر كمل ٣٠ يوم.`)
     .replaceAll('{{ROWS}}',rows)
     .replaceAll('{{ACCURACY}}',accuracyNote(g))
     .replaceAll('{{CHIPS}}',`<nav class="govs noprint" aria-label="محافظات تانية"><h2>إمساكية محافظات تانية</h2><div class="chips">${chips(g.slug)}</div></nav>`)
