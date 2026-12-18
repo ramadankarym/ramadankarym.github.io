@@ -1,0 +1,1093 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:إمساكية رمضان ١٤٤٨ — المنيا
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:مواعيد الإمساك والإفطار في المنيا
+ ، رمضان ١٤٤٨ هـ، بطريقة الهيئة المصرية ا
+ لعامة للمساحة.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T025400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ١. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/minya
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T154200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ١. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T025300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٢. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/minya
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٢. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T025200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٣. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/minya
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T154400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٣. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T025200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٤ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٤. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/minya
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T154500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٤ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٤. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T025100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٥ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٥. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/minya
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T154500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٥ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٥. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T025100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٦ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٦. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/minya
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٦ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٦. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T025000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٧ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٧. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/minya
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٧ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٧. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T024900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٨ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٨. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/minya
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T154800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٨ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٨. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T024800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٩ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٩. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/minya
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T154800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٩ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٩. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T024800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٠ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ١٠. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٠ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ١٠. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T024700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١١ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ١١. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T155000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١١ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ١١. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T024600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٢ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ١٢. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T155000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٢ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ١٢. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T024500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٣ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ١٣. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٣ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ١٣. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T024400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٤ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ١٤. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٤ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ١٤. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T024400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٥ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ١٥. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٥ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ١٥. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T024300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٦ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ١٦. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T155300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٦ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ١٦. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T024200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٧ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ١٧. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٧ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ١٧. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T024100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٨ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ١٨. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٨ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ١٨. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T024000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٩ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ١٩. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T155500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٩ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ١٩. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T023900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٠ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٢٠. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T155600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٠ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٢٠. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T023800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢١ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٢١. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T155600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢١ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٢١. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T023700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٢ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٢٢. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T155700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٢ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٢٢. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T023600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٣ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٢٣. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T155800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٣ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٢٣. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T023500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٤ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٢٤. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T155800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٤ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٢٤. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T023400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٥ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٢٥. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T155900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٥ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٢٥. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T023300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٦ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٢٦. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T155900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٦ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٢٦. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T023200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٧ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٢٧. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T160000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٧ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٢٧. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T023100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٨ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٢٨. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T160100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٨ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٢٨. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T023000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٩ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٢٩. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T160100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٩ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٢٩. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-imsak-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T022900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣٠ رمضان (المنيا)
+DESCRIPTION:الإمساك في المنيا — رمضان ١٤٤٨، ال
+ يوم ٣٠. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/min
+ ya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-minya-iftar-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T160200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣٠ رمضان (المنيا)
+DESCRIPTION:الإفطار (المغرب) في المنيا — رمضان 
+ ١٤٤٨، اليوم ٣٠. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/minya/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

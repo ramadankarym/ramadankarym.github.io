@@ -1,0 +1,1084 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:إمساكية رمضان ١٤٤٨ — سوهاج
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:مواعيد الإمساك والإفطار في سوهاج،
+  رمضان ١٤٤٨ هـ، بطريقة الهيئة المصرية ال
+ عامة للمساحة.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T024900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ١. المصدر: الهيئة المصرية العامة للمسا
+ حة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T154100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ١. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T024800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٢. المصدر: الهيئة المصرية العامة للمسا
+ حة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T154100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٢. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T024800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٣. المصدر: الهيئة المصرية العامة للمسا
+ حة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T154200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٣. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T024700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٤ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٤. المصدر: الهيئة المصرية العامة للمسا
+ حة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٤ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٤. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T024700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٥ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٥. المصدر: الهيئة المصرية العامة للمسا
+ حة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٥ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٥. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T024600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٦ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٦. المصدر: الهيئة المصرية العامة للمسا
+ حة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T154400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٦ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٦. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T024600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٧ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٧. المصدر: الهيئة المصرية العامة للمسا
+ حة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T154500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٧ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٧. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T024500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٨ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٨. المصدر: الهيئة المصرية العامة للمسا
+ حة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T154500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٨ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٨. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T024400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٩ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٩. المصدر: الهيئة المصرية العامة للمسا
+ حة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٩ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٩. المصدر: الهيئة المصرية العا
+ مة للمساحة. رمضان كريم https://ramadankarym.github.io/im
+ sakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T024300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٠ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ١٠. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٠ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ١٠. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T024300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١١ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ١١. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١١ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ١١. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T024200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٢ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ١٢. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T154800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٢ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ١٢. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T024100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٣ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ١٣. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٣ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ١٣. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T024100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٤ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ١٤. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٤ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ١٤. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T024000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٥ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ١٥. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T155000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٥ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ١٥. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T023900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٦ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ١٦. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٦ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ١٦. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T023800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٧ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ١٧. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٧ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ١٧. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T023700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٨ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ١٨. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٨ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ١٨. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T023600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٩ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ١٩. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٩ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ١٩. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T023500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٠ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٢٠. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T155300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٠ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٢٠. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T023500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢١ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٢١. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢١ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٢١. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T023400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٢ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٢٢. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٢ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٢٢. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T023300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٣ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٢٣. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T155500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٣ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٢٣. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T023200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٤ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٢٤. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T155500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٤ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٢٤. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T023100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٥ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٢٥. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T155600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٥ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٢٥. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T023000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٦ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٢٦. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T155600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٦ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٢٦. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T022900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٧ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٢٧. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T155700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٧ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٢٧. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T022800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٨ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٢٨. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T155800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٨ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٢٨. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T022700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٩ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٢٩. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T155800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٩ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٢٩. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-imsak-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T022600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣٠ رمضان (سوهاج)
+DESCRIPTION:الإمساك في سوهاج — رمضان ١٤٤٨، الي
+ وم ٣٠. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sohag
+ /
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-sohag-iftar-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T155900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣٠ رمضان (سوهاج)
+DESCRIPTION:الإفطار (المغرب) في سوهاج — رمضان ١
+ ٤٤٨، اليوم ٣٠. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/sohag/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

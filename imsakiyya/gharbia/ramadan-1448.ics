@@ -1,0 +1,1093 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:إمساكية رمضان ١٤٤٨ — الغربية
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:مواعيد الإمساك والإفطار في طنطا · 
+ محافظة الغربية، رمضان ١٤٤٨ هـ، بطريقة ال
+ هيئة المصرية العامة للمساحة.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T025400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ١. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T153800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ١. المصدر: اله
+ يئة المصرية العامة للمساحة. رمضان كريم htt
+ ps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T025300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٢. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T153800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٢. المصدر: اله
+ يئة المصرية العامة للمساحة. رمضان كريم htt
+ ps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T025300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٣. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T153900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٣. المصدر: اله
+ يئة المصرية العامة للمساحة. رمضان كريم htt
+ ps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T025200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٤ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٤. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T154000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٤ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٤. المصدر: اله
+ يئة المصرية العامة للمساحة. رمضان كريم htt
+ ps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T025100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٥ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٥. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T154100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٥ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٥. المصدر: اله
+ يئة المصرية العامة للمساحة. رمضان كريم htt
+ ps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T025100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٦ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٦. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T154200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٦ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٦. المصدر: اله
+ يئة المصرية العامة للمساحة. رمضان كريم htt
+ ps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T025000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٧ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٧. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٧ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٧. المصدر: اله
+ يئة المصرية العامة للمساحة. رمضان كريم htt
+ ps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T024900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٨ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٨. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٨ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٨. المصدر: اله
+ يئة المصرية العامة للمساحة. رمضان كريم htt
+ ps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T024800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٩ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٩. المصدر: الهيئة المص
+ رية العامة للمساحة. رمضان كريم https://ramadankar
+ ym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T154400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٩ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٩. المصدر: اله
+ يئة المصرية العامة للمساحة. رمضان كريم htt
+ ps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T024700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٠ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ١٠. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T154500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٠ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ١٠. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T024700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١١ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ١١. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١١ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ١١. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T024600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٢ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ١٢. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٢ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ١٢. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T024500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٣ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ١٣. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٣ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ١٣. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T024400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٤ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ١٤. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T154800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٤ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ١٤. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T024300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٥ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ١٥. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٥ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ١٥. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T024200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٦ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ١٦. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T155000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٦ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ١٦. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T024100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٧ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ١٧. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٧ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ١٧. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T024000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٨ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ١٨. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٨ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ١٨. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T023900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٩ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ١٩. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٩ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ١٩. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T023800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٠ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٢٠. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T155300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٠ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٢٠. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T023700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢١ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٢١. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢١ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٢١. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T023600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٢ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٢٢. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٢ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٢٢. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T023500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٣ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٢٣. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T155500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٣ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٢٣. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T023400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٤ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٢٤. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T155600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٤ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٢٤. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T023300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٥ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٢٥. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T155600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٥ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٢٥. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T023100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٦ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٢٦. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T155700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٦ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٢٦. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T023000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٧ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٢٧. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T155800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٧ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٢٧. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T022900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٨ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٢٨. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T155900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٨ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٢٨. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T022800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٩ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٢٩. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T155900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٩ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٢٩. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-imsak-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T022700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣٠ رمضان (الغربية)
+DESCRIPTION:الإمساك في طنطا · محافظة الغربية —
+  رمضان ١٤٤٨، اليوم ٣٠. المصدر: الهيئة الم
+ صرية العامة للمساحة. رمضان كريم https://ramadank
+ arym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-gharbia-iftar-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T160000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣٠ رمضان (الغربية)
+DESCRIPTION:الإفطار (المغرب) في طنطا · محافظة ا
+ لغربية — رمضان ١٤٤٨، اليوم ٣٠. المصدر: ال
+ هيئة المصرية العامة للمساحة. رمضان كريم h
+ ttps://ramadankarym.github.io/imsakiyya/gharbia/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

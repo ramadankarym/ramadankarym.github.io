@@ -1,0 +1,1032 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ramadan 1448 imsakiyya — Red Sea
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:Imsak and iftar times in Hurghada\, Ramadan 1448 AH\, Egyptian
+  General Survey Authority method.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T024100Z
+DURATION:PT10M
+SUMMARY:Imsak · 1 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 1. Source: Egyptian Ge
+ neral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/i
+ msakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T153100Z
+DURATION:PT10M
+SUMMARY:Iftar · 1 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 1. Source: E
+ gyptian General Survey Authority. Ramadan Kareem https://ramadankarym.gith
+ ub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T024000Z
+DURATION:PT10M
+SUMMARY:Imsak · 2 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 2. Source: Egyptian Ge
+ neral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/i
+ msakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T153200Z
+DURATION:PT10M
+SUMMARY:Iftar · 2 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 2. Source: E
+ gyptian General Survey Authority. Ramadan Kareem https://ramadankarym.gith
+ ub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-10-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T024000Z
+DURATION:PT10M
+SUMMARY:Imsak · 3 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 3. Source: Egyptian Ge
+ neral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/i
+ msakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-10-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T153300Z
+DURATION:PT10M
+SUMMARY:Iftar · 3 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 3. Source: E
+ gyptian General Survey Authority. Ramadan Kareem https://ramadankarym.gith
+ ub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-11-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T023900Z
+DURATION:PT10M
+SUMMARY:Imsak · 4 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 4. Source: Egyptian Ge
+ neral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/i
+ msakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-11-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T153300Z
+DURATION:PT10M
+SUMMARY:Iftar · 4 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 4. Source: E
+ gyptian General Survey Authority. Ramadan Kareem https://ramadankarym.gith
+ ub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-12-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T023900Z
+DURATION:PT10M
+SUMMARY:Imsak · 5 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 5. Source: Egyptian Ge
+ neral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/i
+ msakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-12-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T153400Z
+DURATION:PT10M
+SUMMARY:Iftar · 5 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 5. Source: E
+ gyptian General Survey Authority. Ramadan Kareem https://ramadankarym.gith
+ ub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-13-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T023800Z
+DURATION:PT10M
+SUMMARY:Imsak · 6 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 6. Source: Egyptian Ge
+ neral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/i
+ msakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-13-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T153500Z
+DURATION:PT10M
+SUMMARY:Iftar · 6 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 6. Source: E
+ gyptian General Survey Authority. Ramadan Kareem https://ramadankarym.gith
+ ub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-14-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T023700Z
+DURATION:PT10M
+SUMMARY:Imsak · 7 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 7. Source: Egyptian Ge
+ neral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/i
+ msakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-14-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T153600Z
+DURATION:PT10M
+SUMMARY:Iftar · 7 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 7. Source: E
+ gyptian General Survey Authority. Ramadan Kareem https://ramadankarym.gith
+ ub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-15-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T023700Z
+DURATION:PT10M
+SUMMARY:Imsak · 8 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 8. Source: Egyptian Ge
+ neral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/i
+ msakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-15-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T153600Z
+DURATION:PT10M
+SUMMARY:Iftar · 8 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 8. Source: E
+ gyptian General Survey Authority. Ramadan Kareem https://ramadankarym.gith
+ ub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-16-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T023600Z
+DURATION:PT10M
+SUMMARY:Imsak · 9 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 9. Source: Egyptian Ge
+ neral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/i
+ msakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-16-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T153700Z
+DURATION:PT10M
+SUMMARY:Iftar · 9 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 9. Source: E
+ gyptian General Survey Authority. Ramadan Kareem https://ramadankarym.gith
+ ub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-17-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T023500Z
+DURATION:PT10M
+SUMMARY:Imsak · 10 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 10. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-17-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T153800Z
+DURATION:PT10M
+SUMMARY:Iftar · 10 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 10. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-18-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T023500Z
+DURATION:PT10M
+SUMMARY:Imsak · 11 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 11. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-18-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T153800Z
+DURATION:PT10M
+SUMMARY:Iftar · 11 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 11. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-19-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T023400Z
+DURATION:PT10M
+SUMMARY:Imsak · 12 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 12. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-19-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T153900Z
+DURATION:PT10M
+SUMMARY:Iftar · 12 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 12. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-20-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T023300Z
+DURATION:PT10M
+SUMMARY:Imsak · 13 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 13. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-20-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T154000Z
+DURATION:PT10M
+SUMMARY:Iftar · 13 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 13. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-21-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T023200Z
+DURATION:PT10M
+SUMMARY:Imsak · 14 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 14. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-21-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T154000Z
+DURATION:PT10M
+SUMMARY:Iftar · 14 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 14. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-22-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T023100Z
+DURATION:PT10M
+SUMMARY:Imsak · 15 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 15. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-22-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T154100Z
+DURATION:PT10M
+SUMMARY:Iftar · 15 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 15. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-23-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T023100Z
+DURATION:PT10M
+SUMMARY:Imsak · 16 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 16. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-23-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T154200Z
+DURATION:PT10M
+SUMMARY:Iftar · 16 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 16. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-24-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T023000Z
+DURATION:PT10M
+SUMMARY:Imsak · 17 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 17. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-24-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T154200Z
+DURATION:PT10M
+SUMMARY:Iftar · 17 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 17. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-25-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T022900Z
+DURATION:PT10M
+SUMMARY:Imsak · 18 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 18. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-25-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T154300Z
+DURATION:PT10M
+SUMMARY:Iftar · 18 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 18. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-26-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T022800Z
+DURATION:PT10M
+SUMMARY:Imsak · 19 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 19. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-26-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T154300Z
+DURATION:PT10M
+SUMMARY:Iftar · 19 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 19. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-27-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T022700Z
+DURATION:PT10M
+SUMMARY:Imsak · 20 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 20. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-27-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T154400Z
+DURATION:PT10M
+SUMMARY:Iftar · 20 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 20. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-02-28-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T022600Z
+DURATION:PT10M
+SUMMARY:Imsak · 21 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 21. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-02-28-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T154500Z
+DURATION:PT10M
+SUMMARY:Iftar · 21 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 21. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-03-01-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T022500Z
+DURATION:PT10M
+SUMMARY:Imsak · 22 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 22. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-03-01-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T154500Z
+DURATION:PT10M
+SUMMARY:Iftar · 22 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 22. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-03-02-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T022400Z
+DURATION:PT10M
+SUMMARY:Imsak · 23 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 23. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-03-02-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T154600Z
+DURATION:PT10M
+SUMMARY:Iftar · 23 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 23. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-03-03-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T022300Z
+DURATION:PT10M
+SUMMARY:Imsak · 24 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 24. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-03-03-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T154600Z
+DURATION:PT10M
+SUMMARY:Iftar · 24 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 24. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-03-04-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T022200Z
+DURATION:PT10M
+SUMMARY:Imsak · 25 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 25. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-03-04-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T154700Z
+DURATION:PT10M
+SUMMARY:Iftar · 25 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 25. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-03-05-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T022100Z
+DURATION:PT10M
+SUMMARY:Imsak · 26 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 26. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-03-05-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T154800Z
+DURATION:PT10M
+SUMMARY:Iftar · 26 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 26. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-03-06-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T022000Z
+DURATION:PT10M
+SUMMARY:Imsak · 27 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 27. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-03-06-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T154800Z
+DURATION:PT10M
+SUMMARY:Iftar · 27 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 27. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-03-07-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T021900Z
+DURATION:PT10M
+SUMMARY:Imsak · 28 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 28. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-03-07-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T154900Z
+DURATION:PT10M
+SUMMARY:Iftar · 28 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 28. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-03-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T021800Z
+DURATION:PT10M
+SUMMARY:Imsak · 29 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 29. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-03-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T154900Z
+DURATION:PT10M
+SUMMARY:Iftar · 29 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 29. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-imsak-2027-03-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T021700Z
+DURATION:PT10M
+SUMMARY:Imsak · 30 Ramadan (Red Sea)
+DESCRIPTION:Imsak in Hurghada — Ramadan 1448\, day 30. Source: Egyptian G
+ eneral Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/
+ imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-redsea-iftar-2027-03-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T155000Z
+DURATION:PT10M
+SUMMARY:Iftar · 30 Ramadan (Red Sea)
+DESCRIPTION:Iftar (maghrib) in Hurghada — Ramadan 1448\, day 30. Source: 
+ Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.git
+ hub.io/en/imsakiyya/redsea/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

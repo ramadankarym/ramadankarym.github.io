@@ -1,0 +1,1084 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:إمساكية رمضان ١٤٤٨ — السويس
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:مواعيد الإمساك والإفطار في السويس
+ ، رمضان ١٤٤٨ هـ، بطريقة الهيئة المصرية ا
+ لعامة للمساحة.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T024800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ١. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T153300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ١. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T024700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٢. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T153300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٢. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T024600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٣. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T153400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٣. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T024600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٤ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٤. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T153500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٤ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٤. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T024500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٥ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٥. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T153600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٥ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٥. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T024400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٦ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٦. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T153700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٦ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٦. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T024300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٧ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٧. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T153700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٧ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٧. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T024300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٨ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٨. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T153800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٨ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٨. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T024200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٩ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٩. المصدر: الهيئة المصرية العامة للمس
+ احة. رمضان كريم https://ramadankarym.github.io/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T153900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٩ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٩. المصدر: الهيئة المصرية الع
+ امة للمساحة. رمضان كريم https://ramadankarym.github.io/
+ imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T024100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٠ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ١٠. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T154000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٠ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ١٠. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T024000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١١ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ١١. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T154100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١١ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ١١. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T023900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٢ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ١٢. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T154100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٢ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ١٢. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T023800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٣ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ١٣. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T154200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٣ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ١٣. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T023800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٤ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ١٤. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٤ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ١٤. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T023700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٥ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ١٥. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T154400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٥ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ١٥. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T023600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٦ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ١٦. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T154400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٦ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ١٦. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T023500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٧ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ١٧. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T154500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٧ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ١٧. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T023400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٨ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ١٨. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٨ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ١٨. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T023300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٩ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ١٩. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٩ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ١٩. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T023200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٠ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٢٠. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٠ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٢٠. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T023100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢١ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٢١. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T154800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢١ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٢١. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T023000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٢ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٢٢. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٢ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٢٢. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T022900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٣ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٢٣. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٣ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٢٣. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T022800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٤ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٢٤. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T155000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٤ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٢٤. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T022700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٥ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٢٥. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٥ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٢٥. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T022600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٦ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٢٦. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T155100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٦ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٢٦. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T022400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٧ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٢٧. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٧ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٢٧. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T022300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٨ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٢٨. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T155300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٨ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٢٨. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T022200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٩ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٢٩. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T155300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٩ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٢٩. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-imsak-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T022100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣٠ رمضان (السويس)
+DESCRIPTION:الإمساك في السويس — رمضان ١٤٤٨، ال
+ يوم ٣٠. المصدر: الهيئة المصرية العامة للم
+ ساحة. رمضان كريم https://ramadankarym.github.io/imsakiyya/sue
+ z/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-suez-iftar-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣٠ رمضان (السويس)
+DESCRIPTION:الإفطار (المغرب) في السويس — رمضان 
+ ١٤٤٨، اليوم ٣٠. المصدر: الهيئة المصرية ال
+ عامة للمساحة. رمضان كريم https://ramadankarym.github.i
+ o/imsakiyya/suez/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

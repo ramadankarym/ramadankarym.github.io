@@ -1,0 +1,1093 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:إمساكية رمضان ١٤٤٨ — مطروح
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:مواعيد الإمساك والإفطار في مرسى م
+ طروح · محافظة مطروح، رمضان ١٤٤٨ هـ، بطري
+ قة الهيئة المصرية العامة للمساحة.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T030900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ١. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T155200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ١. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T030900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٢. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T155300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٢. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T030800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٣. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٣. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T030700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٤ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٤. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T155400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٤ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٤. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T030700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٥ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٥. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T155500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٥ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٥. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T030600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٦ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٦. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T155600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٦ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٦. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T030500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٧ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٧. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T155700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٧ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٧. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T030400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٨ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٨. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T155800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٨ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٨. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T030300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٩ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٩. المصدر: الهيئة 
+ المصرية العامة للمساحة. رمضان كريم https://ra
+ madankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T155900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٩ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٩. المصدر:
+  الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T030300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٠ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ١٠. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T160000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٠ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ١٠. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T030200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١١ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ١١. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T160000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١١ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ١١. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T030100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٢ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ١٢. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T160100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٢ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ١٢. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T030000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٣ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ١٣. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T160200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٣ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ١٣. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T025900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٤ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ١٤. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T160300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٤ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ١٤. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T025800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٥ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ١٥. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T160400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٥ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ١٥. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T025700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٦ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ١٦. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T160400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٦ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ١٦. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T025600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٧ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ١٧. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T160500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٧ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ١٧. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T025500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٨ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ١٨. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T160600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٨ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ١٨. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T025400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٩ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ١٩. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T160700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٩ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ١٩. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T025300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٠ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٢٠. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T160700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٠ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٢٠. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T025200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢١ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٢١. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T160800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢١ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٢١. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T025100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٢ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٢٢. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T160900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٢ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٢٢. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T025000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٣ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٢٣. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T161000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٣ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٢٣. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T024900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٤ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٢٤. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T161000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٤ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٢٤. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T024700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٥ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٢٥. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T161100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٥ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٢٥. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T024600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٦ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٢٦. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T161200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٦ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٢٦. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T024500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٧ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٢٧. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T161300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٧ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٢٧. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T024400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٨ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٢٨. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T161300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٨ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٢٨. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T024300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٩ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٢٩. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T161400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٩ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٢٩. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T024200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣٠ رمضان (مطروح)
+DESCRIPTION:الإمساك في مرسى مطروح · محافظة مطر
+ وح — رمضان ١٤٤٨، اليوم ٣٠. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T161500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣٠ رمضان (مطروح)
+DESCRIPTION:الإفطار (المغرب) في مرسى مطروح · مح
+ افظة مطروح — رمضان ١٤٤٨، اليوم ٣٠. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/matrouh/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

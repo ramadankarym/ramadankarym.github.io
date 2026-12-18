@@ -1,0 +1,1032 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ramadan 1448 imsakiyya — Giza
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:Imsak and iftar times in Giza\, Ramadan 1448 AH\, Egyptian Gen
+ eral Survey Authority method.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T025300Z
+DURATION:PT10M
+SUMMARY:Imsak · 1 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 1. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T153800Z
+DURATION:PT10M
+SUMMARY:Iftar · 1 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 1. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T025200Z
+DURATION:PT10M
+SUMMARY:Imsak · 2 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 2. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T153900Z
+DURATION:PT10M
+SUMMARY:Iftar · 2 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 2. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-10-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T025200Z
+DURATION:PT10M
+SUMMARY:Imsak · 3 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 3. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-10-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T154000Z
+DURATION:PT10M
+SUMMARY:Iftar · 3 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 3. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-11-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T025100Z
+DURATION:PT10M
+SUMMARY:Imsak · 4 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 4. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-11-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T154000Z
+DURATION:PT10M
+SUMMARY:Iftar · 4 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 4. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-12-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T025000Z
+DURATION:PT10M
+SUMMARY:Imsak · 5 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 5. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-12-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T154100Z
+DURATION:PT10M
+SUMMARY:Iftar · 5 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 5. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-13-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T025000Z
+DURATION:PT10M
+SUMMARY:Imsak · 6 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 6. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-13-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T154200Z
+DURATION:PT10M
+SUMMARY:Iftar · 6 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 6. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-14-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T024900Z
+DURATION:PT10M
+SUMMARY:Imsak · 7 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 7. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-14-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T154300Z
+DURATION:PT10M
+SUMMARY:Iftar · 7 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 7. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-15-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T024800Z
+DURATION:PT10M
+SUMMARY:Imsak · 8 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 8. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-15-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T154400Z
+DURATION:PT10M
+SUMMARY:Iftar · 8 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 8. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-16-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T024700Z
+DURATION:PT10M
+SUMMARY:Imsak · 9 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 9. Source: Egyptian Genera
+ l Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsak
+ iyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-16-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T154400Z
+DURATION:PT10M
+SUMMARY:Iftar · 9 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 9. Source: Egypt
+ ian General Survey Authority. Ramadan Kareem https://ramadankarym.github.i
+ o/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-17-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T024600Z
+DURATION:PT10M
+SUMMARY:Imsak · 10 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 10. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-17-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T154500Z
+DURATION:PT10M
+SUMMARY:Iftar · 10 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 10. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-18-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T024600Z
+DURATION:PT10M
+SUMMARY:Imsak · 11 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 11. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-18-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T154600Z
+DURATION:PT10M
+SUMMARY:Iftar · 11 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 11. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-19-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T024500Z
+DURATION:PT10M
+SUMMARY:Imsak · 12 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 12. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-19-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T154700Z
+DURATION:PT10M
+SUMMARY:Iftar · 12 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 12. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-20-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T024400Z
+DURATION:PT10M
+SUMMARY:Imsak · 13 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 13. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-20-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T154700Z
+DURATION:PT10M
+SUMMARY:Iftar · 13 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 13. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-21-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T024300Z
+DURATION:PT10M
+SUMMARY:Imsak · 14 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 14. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-21-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T154800Z
+DURATION:PT10M
+SUMMARY:Iftar · 14 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 14. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-22-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T024200Z
+DURATION:PT10M
+SUMMARY:Imsak · 15 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 15. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-22-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T154900Z
+DURATION:PT10M
+SUMMARY:Iftar · 15 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 15. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-23-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T024100Z
+DURATION:PT10M
+SUMMARY:Imsak · 16 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 16. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-23-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T155000Z
+DURATION:PT10M
+SUMMARY:Iftar · 16 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 16. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-24-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T024000Z
+DURATION:PT10M
+SUMMARY:Imsak · 17 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 17. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-24-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T155000Z
+DURATION:PT10M
+SUMMARY:Iftar · 17 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 17. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-25-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T023900Z
+DURATION:PT10M
+SUMMARY:Imsak · 18 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 18. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-25-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T155100Z
+DURATION:PT10M
+SUMMARY:Iftar · 18 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 18. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-26-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T023800Z
+DURATION:PT10M
+SUMMARY:Imsak · 19 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 19. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-26-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T155200Z
+DURATION:PT10M
+SUMMARY:Iftar · 19 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 19. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-27-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T023700Z
+DURATION:PT10M
+SUMMARY:Imsak · 20 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 20. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-27-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T155300Z
+DURATION:PT10M
+SUMMARY:Iftar · 20 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 20. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-02-28-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T023600Z
+DURATION:PT10M
+SUMMARY:Imsak · 21 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 21. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-02-28-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T155300Z
+DURATION:PT10M
+SUMMARY:Iftar · 21 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 21. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-03-01-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T023500Z
+DURATION:PT10M
+SUMMARY:Imsak · 22 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 22. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-03-01-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T155400Z
+DURATION:PT10M
+SUMMARY:Iftar · 22 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 22. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-03-02-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T023400Z
+DURATION:PT10M
+SUMMARY:Imsak · 23 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 23. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-03-02-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T155500Z
+DURATION:PT10M
+SUMMARY:Iftar · 23 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 23. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-03-03-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T023300Z
+DURATION:PT10M
+SUMMARY:Imsak · 24 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 24. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-03-03-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T155500Z
+DURATION:PT10M
+SUMMARY:Iftar · 24 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 24. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-03-04-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T023200Z
+DURATION:PT10M
+SUMMARY:Imsak · 25 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 25. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-03-04-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T155600Z
+DURATION:PT10M
+SUMMARY:Iftar · 25 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 25. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-03-05-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T023100Z
+DURATION:PT10M
+SUMMARY:Imsak · 26 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 26. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-03-05-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T155700Z
+DURATION:PT10M
+SUMMARY:Iftar · 26 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 26. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-03-06-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T023000Z
+DURATION:PT10M
+SUMMARY:Imsak · 27 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 27. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-03-06-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T155700Z
+DURATION:PT10M
+SUMMARY:Iftar · 27 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 27. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-03-07-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T022900Z
+DURATION:PT10M
+SUMMARY:Imsak · 28 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 28. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-03-07-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T155800Z
+DURATION:PT10M
+SUMMARY:Iftar · 28 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 28. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-03-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T022700Z
+DURATION:PT10M
+SUMMARY:Imsak · 29 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 29. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-03-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T155900Z
+DURATION:PT10M
+SUMMARY:Iftar · 29 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 29. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-imsak-2027-03-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T022600Z
+DURATION:PT10M
+SUMMARY:Imsak · 30 Ramadan (Giza)
+DESCRIPTION:Imsak in Giza — Ramadan 1448\, day 30. Source: Egyptian Gener
+ al Survey Authority. Ramadan Kareem https://ramadankarym.github.io/en/imsa
+ kiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-giza-iftar-2027-03-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T155900Z
+DURATION:PT10M
+SUMMARY:Iftar · 30 Ramadan (Giza)
+DESCRIPTION:Iftar (maghrib) in Giza — Ramadan 1448\, day 30. Source: Egyp
+ tian General Survey Authority. Ramadan Kareem https://ramadankarym.github.
+ io/en/imsakiyya/giza/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

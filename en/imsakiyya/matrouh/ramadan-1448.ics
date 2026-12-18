@@ -1,0 +1,1032 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ramadan 1448 imsakiyya — Matrouh
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:Imsak and iftar times in Marsa Matruh\, Ramadan 1448 AH\, Egyp
+ tian General Survey Authority method.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T030900Z
+DURATION:PT10M
+SUMMARY:Imsak · 1 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 1. Source: Egyptia
+ n General Survey Authority. Ramadan Kareem https://ramadankarym.github.io/
+ en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T155200Z
+DURATION:PT10M
+SUMMARY:Iftar · 1 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 1. Sourc
+ e: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.
+ github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T030900Z
+DURATION:PT10M
+SUMMARY:Imsak · 2 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 2. Source: Egyptia
+ n General Survey Authority. Ramadan Kareem https://ramadankarym.github.io/
+ en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T155300Z
+DURATION:PT10M
+SUMMARY:Iftar · 2 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 2. Sourc
+ e: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.
+ github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-10-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T030800Z
+DURATION:PT10M
+SUMMARY:Imsak · 3 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 3. Source: Egyptia
+ n General Survey Authority. Ramadan Kareem https://ramadankarym.github.io/
+ en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-10-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T155400Z
+DURATION:PT10M
+SUMMARY:Iftar · 3 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 3. Sourc
+ e: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.
+ github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-11-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T030700Z
+DURATION:PT10M
+SUMMARY:Imsak · 4 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 4. Source: Egyptia
+ n General Survey Authority. Ramadan Kareem https://ramadankarym.github.io/
+ en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-11-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T155400Z
+DURATION:PT10M
+SUMMARY:Iftar · 4 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 4. Sourc
+ e: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.
+ github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-12-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T030700Z
+DURATION:PT10M
+SUMMARY:Imsak · 5 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 5. Source: Egyptia
+ n General Survey Authority. Ramadan Kareem https://ramadankarym.github.io/
+ en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-12-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T155500Z
+DURATION:PT10M
+SUMMARY:Iftar · 5 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 5. Sourc
+ e: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.
+ github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-13-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T030600Z
+DURATION:PT10M
+SUMMARY:Imsak · 6 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 6. Source: Egyptia
+ n General Survey Authority. Ramadan Kareem https://ramadankarym.github.io/
+ en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-13-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T155600Z
+DURATION:PT10M
+SUMMARY:Iftar · 6 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 6. Sourc
+ e: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.
+ github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-14-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T030500Z
+DURATION:PT10M
+SUMMARY:Imsak · 7 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 7. Source: Egyptia
+ n General Survey Authority. Ramadan Kareem https://ramadankarym.github.io/
+ en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-14-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T155700Z
+DURATION:PT10M
+SUMMARY:Iftar · 7 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 7. Sourc
+ e: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.
+ github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-15-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T030400Z
+DURATION:PT10M
+SUMMARY:Imsak · 8 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 8. Source: Egyptia
+ n General Survey Authority. Ramadan Kareem https://ramadankarym.github.io/
+ en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-15-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T155800Z
+DURATION:PT10M
+SUMMARY:Iftar · 8 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 8. Sourc
+ e: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.
+ github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-16-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T030300Z
+DURATION:PT10M
+SUMMARY:Imsak · 9 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 9. Source: Egyptia
+ n General Survey Authority. Ramadan Kareem https://ramadankarym.github.io/
+ en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-16-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T155900Z
+DURATION:PT10M
+SUMMARY:Iftar · 9 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 9. Sourc
+ e: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym.
+ github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-17-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T030300Z
+DURATION:PT10M
+SUMMARY:Imsak · 10 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 10. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-17-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T160000Z
+DURATION:PT10M
+SUMMARY:Iftar · 10 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 10. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-18-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T030200Z
+DURATION:PT10M
+SUMMARY:Imsak · 11 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 11. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-18-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T160000Z
+DURATION:PT10M
+SUMMARY:Iftar · 11 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 11. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-19-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T030100Z
+DURATION:PT10M
+SUMMARY:Imsak · 12 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 12. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-19-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T160100Z
+DURATION:PT10M
+SUMMARY:Iftar · 12 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 12. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-20-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T030000Z
+DURATION:PT10M
+SUMMARY:Imsak · 13 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 13. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-20-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T160200Z
+DURATION:PT10M
+SUMMARY:Iftar · 13 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 13. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-21-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T025900Z
+DURATION:PT10M
+SUMMARY:Imsak · 14 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 14. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-21-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T160300Z
+DURATION:PT10M
+SUMMARY:Iftar · 14 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 14. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-22-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T025800Z
+DURATION:PT10M
+SUMMARY:Imsak · 15 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 15. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-22-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T160400Z
+DURATION:PT10M
+SUMMARY:Iftar · 15 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 15. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-23-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T025700Z
+DURATION:PT10M
+SUMMARY:Imsak · 16 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 16. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-23-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T160400Z
+DURATION:PT10M
+SUMMARY:Iftar · 16 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 16. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-24-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T025600Z
+DURATION:PT10M
+SUMMARY:Imsak · 17 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 17. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-24-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T160500Z
+DURATION:PT10M
+SUMMARY:Iftar · 17 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 17. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-25-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T025500Z
+DURATION:PT10M
+SUMMARY:Imsak · 18 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 18. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-25-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T160600Z
+DURATION:PT10M
+SUMMARY:Iftar · 18 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 18. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-26-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T025400Z
+DURATION:PT10M
+SUMMARY:Imsak · 19 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 19. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-26-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T160700Z
+DURATION:PT10M
+SUMMARY:Iftar · 19 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 19. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-27-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T025300Z
+DURATION:PT10M
+SUMMARY:Imsak · 20 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 20. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-27-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T160700Z
+DURATION:PT10M
+SUMMARY:Iftar · 20 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 20. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-02-28-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T025200Z
+DURATION:PT10M
+SUMMARY:Imsak · 21 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 21. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-02-28-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T160800Z
+DURATION:PT10M
+SUMMARY:Iftar · 21 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 21. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-01-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T025100Z
+DURATION:PT10M
+SUMMARY:Imsak · 22 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 22. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-01-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T160900Z
+DURATION:PT10M
+SUMMARY:Iftar · 22 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 22. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-02-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T025000Z
+DURATION:PT10M
+SUMMARY:Imsak · 23 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 23. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-02-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T161000Z
+DURATION:PT10M
+SUMMARY:Iftar · 23 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 23. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-03-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T024900Z
+DURATION:PT10M
+SUMMARY:Imsak · 24 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 24. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-03-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T161000Z
+DURATION:PT10M
+SUMMARY:Iftar · 24 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 24. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-04-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T024700Z
+DURATION:PT10M
+SUMMARY:Imsak · 25 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 25. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-04-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T161100Z
+DURATION:PT10M
+SUMMARY:Iftar · 25 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 25. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-05-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T024600Z
+DURATION:PT10M
+SUMMARY:Imsak · 26 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 26. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-05-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T161200Z
+DURATION:PT10M
+SUMMARY:Iftar · 26 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 26. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-06-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T024500Z
+DURATION:PT10M
+SUMMARY:Imsak · 27 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 27. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-06-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T161300Z
+DURATION:PT10M
+SUMMARY:Iftar · 27 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 27. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-07-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T024400Z
+DURATION:PT10M
+SUMMARY:Imsak · 28 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 28. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-07-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T161300Z
+DURATION:PT10M
+SUMMARY:Iftar · 28 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 28. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T024300Z
+DURATION:PT10M
+SUMMARY:Imsak · 29 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 29. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-08-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T161400Z
+DURATION:PT10M
+SUMMARY:Iftar · 29 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 29. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-imsak-2027-03-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T024200Z
+DURATION:PT10M
+SUMMARY:Imsak · 30 Ramadan (Matrouh)
+DESCRIPTION:Imsak in Marsa Matruh — Ramadan 1448\, day 30. Source: Egypti
+ an General Survey Authority. Ramadan Kareem https://ramadankarym.github.io
+ /en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Imsak — Ramadan Kareem
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-matrouh-iftar-2027-03-09-en@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T161500Z
+DURATION:PT10M
+SUMMARY:Iftar · 30 Ramadan (Matrouh)
+DESCRIPTION:Iftar (maghrib) in Marsa Matruh — Ramadan 1448\, day 30. Sour
+ ce: Egyptian General Survey Authority. Ramadan Kareem https://ramadankarym
+ .github.io/en/imsakiyya/matrouh/
+CATEGORIES:Ramadan
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Iftar — Ramadan Kareem
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

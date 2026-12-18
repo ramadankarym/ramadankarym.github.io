@@ -1,0 +1,1093 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ramadan Kareem//Imsakiyya 1448//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:إمساكية رمضان ١٤٤٨ — شمال سيناء
+X-WR-TIMEZONE:Africa/Cairo
+X-WR-CALDESC:مواعيد الإمساك والإفطار في العريش
+  · محافظة شمال سيناء، رمضان ١٤٤٨ هـ، بطري
+ قة الهيئة المصرية العامة للمساحة.
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T024300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ١. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270208T152600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ١. المصدر
+ : الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T024200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٢. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270209T152700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٢. المصدر
+ : الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T024200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٣. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-10@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270210T152800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٣. المصدر
+ : الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T024100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٤ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٤. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-11@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270211T152900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٤ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٤. المصدر
+ : الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T024000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٥ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٥. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-12@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270212T152900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٥ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٥. المصدر
+ : الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T024000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٦ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٦. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-13@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270213T153000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٦ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٦. المصدر
+ : الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T023900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٧ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٧. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-14@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270214T153100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٧ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٧. المصدر
+ : الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T023800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٨ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٨. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-15@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270215T153200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٨ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٨. المصدر
+ : الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T023700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٩ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٩. المصدر: الهيئة
+  المصرية العامة للمساحة. رمضان كريم https://r
+ amadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-16@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270216T153300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٩ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٩. المصدر
+ : الهيئة المصرية العامة للمساحة. رمضان كر
+ يم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T023600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٠ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ١٠. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-17@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270217T153300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٠ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ١٠. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T023500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١١ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ١١. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-18@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270218T153400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١١ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ١١. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T023500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٢ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ١٢. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-19@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270219T153500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٢ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ١٢. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T023400Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٣ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ١٣. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-20@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270220T153600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٣ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ١٣. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T023300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٤ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ١٤. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-21@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270221T153700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٤ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ١٤. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T023200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٥ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ١٥. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-22@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270222T153700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٥ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ١٥. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T023100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٦ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ١٦. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-23@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270223T153800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٦ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ١٦. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T023000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٧ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ١٧. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-24@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270224T153900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٧ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ١٧. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T022900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٨ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ١٨. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-25@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270225T154000Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٨ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ١٨. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T022800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ١٩ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ١٩. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-26@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270226T154100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ١٩ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ١٩. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T022700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٠ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٢٠. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-27@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270227T154100Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٠ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٢٠. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T022600Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢١ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٢١. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-02-28@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270228T154200Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢١ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٢١. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T022500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٢ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٢٢. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-03-01@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270301T154300Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٢ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٢٢. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T022300Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٣ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٢٣. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-03-02@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270302T154400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٣ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٢٣. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T022200Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٤ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٢٤. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-03-03@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270303T154400Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٤ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٢٤. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T022100Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٥ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٢٥. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-03-04@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270304T154500Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٥ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٢٥. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T022000Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٦ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٢٦. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-03-05@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270305T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٦ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٢٦. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T021900Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٧ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٢٧. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-03-06@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270306T154600Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٧ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٢٧. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T021800Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٨ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٢٨. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-03-07@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270307T154700Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٨ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٢٨. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T021700Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٢٩ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٢٩. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-03-08@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270308T154800Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٢٩ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٢٩. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-imsak-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T021500Z
+DURATION:PT10M
+SUMMARY:الإمساك · ٣٠ رمضان (شمال سيناء)
+DESCRIPTION:الإمساك في العريش · محافظة شمال سي
+ ناء — رمضان ١٤٤٨، اليوم ٣٠. المصدر: الهيئ
+ ة المصرية العامة للمساحة. رمضان كريم https:/
+ /ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإمساك — رمضان كريم
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:rk-1448-northsinai-iftar-2027-03-09@ramadankarym.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270309T154900Z
+DURATION:PT10M
+SUMMARY:الإفطار · ٣٠ رمضان (شمال سيناء)
+DESCRIPTION:الإفطار (المغرب) في العريش · محافظة
+  شمال سيناء — رمضان ١٤٤٨، اليوم ٣٠. المصد
+ ر: الهيئة المصرية العامة للمساحة. رمضان ك
+ ريم https://ramadankarym.github.io/imsakiyya/northsinai/
+CATEGORIES:رمضان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:الإفطار — رمضان كريم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
