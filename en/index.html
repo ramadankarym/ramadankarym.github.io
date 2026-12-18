@@ -246,6 +246,16 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
   <link rel="stylesheet" href="../date-highlight.css?v=1" />
   <link rel="stylesheet" href="../ibtihal.css?v=8" />
 <link rel="stylesheet" href="/social-buttons.css">
+<style id="notify-card-style">
+  #rk-notify{max-width:720px;margin:18px auto 6px;padding:16px 18px;border:1px solid rgba(228,199,131,.30);border-radius:16px;
+    background:linear-gradient(180deg,rgba(228,199,131,.06),rgba(228,199,131,.015));text-align:center}
+  #rk-notify .kicker{margin:0 0 4px;font-size:12.5px;font-weight:700;color:#cfe0d3}
+  #rk-notify h2{margin:0 0 8px;font-size:19px;line-height:1.5;color:#f5deb0}
+  #rk-notify .note{margin:0 auto 10px;max-width:34rem;font-size:13.5px;line-height:1.85;color:#c3d2c7}
+  #rk-notify .note.small{font-size:12px;color:#9fb3a7;margin-top:10px}
+  #rk-notify .note b{color:#f0d796}
+  #rk-notify .share-button{margin:2px auto 0}
+  </style>
 <style id="sponsor-banner-style">
 #sponsor-banner{display:flex;align-items:center;gap:12px;max-width:720px;margin:26px auto 6px;padding:13px 16px;border:1px solid rgba(228,199,131,.34);border-radius:16px;background:linear-gradient(135deg,rgba(228,199,131,.12),rgba(228,199,131,.03));text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.28);transition:border-color .2s,background .2s}
 #sponsor-banner:hover,#sponsor-banner:focus-visible{border-color:rgba(228,199,131,.6);background:linear-gradient(135deg,rgba(228,199,131,.18),rgba(228,199,131,.05))}
@@ -460,6 +470,15 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
           </div>
         </section>
 
+        <section class="notify-card" id="rk-notify" aria-labelledby="rk-notify-title" hidden>
+          <p class="kicker">Daily reminder</p>
+          <h2 id="rk-notify-title">Remind me of imsak and iftar</h2>
+          <p class="note">Reminders for <b id="rk-notify-place">your city</b>: imsak twenty minutes before fajr, and iftar at maghrib. No account, and everything stays on your device.</p>
+          <button class="share-button" id="rk-notify-btn" type="button" aria-pressed="false">Turn on reminders</button>
+          <p class="note" id="rk-notify-state" hidden></p>
+          <p class="note small">The reminder arrives while the site is open in the background; on Android, if you add the site to your home screen, it also works when it is closed. iPhone does not support site notifications without a server — for something guaranteed, use the calendar file (.ics).</p>
+        </section>
+
         <div class="adhkar-card-wrap"><a class="adhkar-card" href="../adhkar/"><span class="ac-icon" aria-hidden="true">☾</span><span class="ac-text"><strong lang="ar" dir="rtl">أذكار الصباح والمساء</strong><span class="ac-sub" lang="ar" dir="rtl">من حصن المسلم، مكتوبة كاملة بالتشكيل</span><span class="ac-en">Morning and evening adhkar, from Hisn al-Muslim, written in full with vowel marks</span></span><span class="ac-go" aria-hidden="true">›</span></a></div>
         <div class="adhkar-card-wrap"><a class="adhkar-card" href="./qada/"><span class="ac-icon" aria-hidden="true">☑</span><span class="ac-text"><strong>Make up missed fasts</strong><span class="ac-sub">Plan the days you owe, and see the date you finish before Ramadan</span></span><span class="ac-go" aria-hidden="true">›</span></a></div>
 <div class="adhkar-card-wrap"><a class="adhkar-card" href="./khotta/"><span class="ac-icon" aria-hidden="true">✎</span><span class="ac-text"><strong>Your personal Ramadan plan</strong><span class="ac-sub">Write what you want to fix, and get a 30-day plan and a card</span></span><span class="ac-go" aria-hidden="true">›</span></a></div>
@@ -627,6 +646,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
   <script src="../rk-layout.js?v=3" defer></script>
   <script src="../prayer-times-en.js?v=1" defer></script>
   <script src="../prayer-times.js?v=5" defer></script>
+<script src="../notify.js?v=1" defer></script>
 
 <script>
 (function(){

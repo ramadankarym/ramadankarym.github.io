@@ -1,5 +1,5 @@
 // Ramadan page service worker: always-fresh assets with offline fallback.
-const CACHE = 'ramadan-site-v41';
+const CACHE = 'ramadan-site-v42';
 const CORE = [
   './', './fonts.css?v=1', './styles.css?v=10', './preview-hero.css?v=11', './desktop-fit.css?v=1',
   './desktop-pages.css?v=1', './rk-layout.css?v=1', './date-highlight.css?v=1', './social-buttons.css',
@@ -40,5 +40,17 @@ self.addEventListener('fetch', (event) => {
       }
       return Response.error();
     }))
+  );
+});
+
+// تذكير الإمساك والإفطار: الضغط على التنبيه يرجّع لصفحة الموقع.
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || './';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      for (const client of list) if ('focus' in client) return client.focus();
+      return self.clients.openWindow(new URL(url, self.location.href).href);
+    })
   );
 });
