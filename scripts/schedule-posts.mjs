@@ -77,6 +77,12 @@ const PUBLISH_NOW = String(process.env.PUBLISH_NOW ?? 'false').toLowerCase() ===
 const STORY_ONLY = String(process.env.STORY_ONLY ?? 'false').toLowerCase() === 'true';
 const WAIT_FOR_SLOT = String(process.env.WAIT_FOR_SLOT ?? 'false').toLowerCase() === 'true';
 const STORY_WAIT_MAX_S = Number(process.env.STORY_WAIT_MAX_S || 4.5 * 3600);
+const EVENT = String(process.env.GITHUB_EVENT_NAME || '').toLowerCase();
+// The readiness check belongs to the run that just queued the day and to the
+// daily cron. An ordinary push (a bookkeeping commit, a docs change, a cancel
+// note) schedules nothing, so a red X on it only teaches people to ignore the
+// mail. The story step never runs the check: it is there to publish one story.
+const SHOULD_CHECK = !STORY_ONLY && (QUEUE.ok || EVENT === 'schedule' || (EVENT === 'workflow_dispatch' && !DRY));
 
 const MIN_AHEAD_S = 11 * 60; // Meta requires > 10 minutes
 const MAX_AHEAD_S = 29 * 24 * 3600; // Meta allows up to 30 days (29 for reels)
@@ -434,6 +440,10 @@ async function checkToday(all, pageId, tz, now) {
  continue;
  }
  const ahead = epoch - now;
+ if (post.error && post.error.at) {
+ console.log(`CHECK ${label} (${kind}, ${post.when}): already reported above (BAD) — not counted twice`);
+ continue;
+ }
  if (!post.post_id) {
  if (kind === 'story' && ahead > -STORY_WINDOW_S) {
  // A story is never scheduled ahead: it is published by the run that
@@ -742,11 +752,12 @@ async function main() {
  }
 
  if (!todo.length) {
- console.log('Nothing pending. Running the readiness check.');
- await checkToday(all, pageId, tz, now);
+ console.log('Nothing pending.');
+ if (SHOULD_CHECK) await checkToday(all, pageId, tz, now);
  return;
  }
 
+ let badEntries = 0;
  for (const post of todo) {
  const label = post.id || '(no id)';
  try {
@@ -854,18 +865,23 @@ async function main() {
  }
  }
  } catch (e) {
+ // One entry that cannot be scheduled is that entry's problem: it is recorded
+ // in the file and printed here, and the rest of the queue still goes out. A
+ // bad entry used to exit 1 and turn the whole run red.
  post.error = { message: e.message, code: e.code ?? null, subcode: e.subcode ?? null, at: new Date().toISOString() };
  writeSchedule(data);
- fail(`${label}: ${e.message}${e.code ? ` (code ${e.code}${e.subcode ? '/' + e.subcode : ''})` : ''}`);
+ badEntries += 1;
+ console.log(`BAD ${label}: ${e.message}${e.code ? ` (code ${e.code}${e.subcode ? '/' + e.subcode : ''})` : ''}`);
  }
  }
+ if (badEntries) console.log(`${badEntries} entry(ies) need attention (see the BAD lines above).`);
 
  // Readiness check, after the queue and never before it: run before the loop it
  // could only report the very entries it was about to schedule as missing, so
  // every queue commit went red while doing its job. Here it verifies what this
  // run just scheduled, and on the daily cron (nothing pending) it is the whole
  // point of the run.
- await checkToday(all, pageId, tz, now);
+ if (SHOULD_CHECK) await checkToday(all, pageId, tz, now);
 }
 
 main().catch((e) => fail(e.stack || e.message));
