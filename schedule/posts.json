@@ -284,12 +284,13 @@
       "kind": "reel",
       "video": "schedule-videos/reel_1218_0845.mp4",
       "text": "الصيام مش بس جوع وعطش، تعرف يعني إيه تفرح مرتين في يوم واحد؟ النبي ﷺ قال: «وَلِلصَّائِمِ فَرْحَتَانِ يَفْرَحُهُمَا: إِذَا أَفْطَرَ فَرِحَ بِفِطْرِهِ، وَإِذَا لَقِيَ رَبَّهُ فَرِحَ بِصَوْمِهِ» — رواه مسلم ١١٥١.\nفرحة ساعة الفطار، وفرحة أكبر يوم تقابل ربك وهو راضي عنك. وباقي ٥٠ يوم على رمضان، ابعت الريل لحد تحب له الخير.\n👇\n🔗 https://ramadankarym.github.io/\n▶️ يوتيوب: https://www.youtube.com/@ramadankareem_eg\n📘 الصفحة: https://www.facebook.com/share/1EBsuiFdBc/\n👥 المجموعة: https://www.facebook.com/share/g/1ECezVvJub/\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n#رمضان_كريم #عداد_رمضان #كم_باقي\n🎵 Desert City — Kevin MacLeod · CC BY 4.0 · creativecommons.org/licenses/by/4.0",
-      "status": "draft",
-      "post_id": "3814886175325959",
+      "status": "canceled",
+      "post_id": null,
       "scheduled_for_utc": "2026-12-18T18:45:00.000Z",
       "scheduled_at": "2026-12-18T09:18:51.300Z",
       "error": null,
-      "note": "needs re-schedule: hook wording changed to تفرح مرتين; the scheduled post 3814886175325959 carries the previous hook"
+      "note": "deleted on Meta before 20:45: it carried the old hadith wording; to be re-queued with the corrected caption",
+      "canceled_at": "2026-12-18T11:24:00+02:00"
     },
     {
       "id": "2026-12-18-2120-card-b",
