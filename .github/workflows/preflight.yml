@@ -1,8 +1,11 @@
 name: Preflight — بوابة الشغل
 
 # كل تغيير بيمر من هنا قبل ما يتدمج: فحص الصفحات والستايل واللينكات،
-# وبعدين التشيك ليست والمراجعة المستقلة على الـ PR نفسه.
-# الفحص ده مطلوب في قواعد الحماية على main، يعني PR أحمر مش بيتدمج.
+# وبعدين التشيك ليست في وصف الـ PR.
+# المراجعة المستقلة مش هنا: بتيجي كـ status اسمه `review` من
+# .github/workflows/review-check.yml لما المراجع يحط كومنته.
+# الاتنين (preflight و review) مطلوبين في قواعد الحماية على main،
+# يعني PR أحمر مش بيتدمج.
 
 on:
   pull_request:
@@ -29,7 +32,7 @@ jobs:
           node-version: '22'
       - name: فحص الموقع كله
         run: node tools/preflight.mjs
-      - name: التشيك ليست والمراجعة المستقلة
+      - name: التشيك ليست
         if: github.event_name == 'pull_request'
         env:
           PR_BODY: ${{ github.event.pull_request.body }}

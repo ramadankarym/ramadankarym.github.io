@@ -19,7 +19,11 @@ permissions:
 
 jobs:
   review:
-    if: github.event.issue.pull_request
+    # الريبو عام: أي حساب على جيت هب يقدر يكومنت. التوقيع بيقبل بس من حد عنده
+    # صلاحية كتابة في الريبو (صاحب الريبو، عضو في المنظمة، أو متعاون).
+    if: >-
+      github.event.issue.pull_request &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
