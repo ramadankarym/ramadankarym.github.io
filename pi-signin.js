@@ -9,7 +9,7 @@
   const t = lang.startsWith('en')
     ? { working: 'Signing in…', failed: 'Try Pi sign-in again', out: 'Sign out of Pi' }
     : { working: 'بنجهز الدخول…', failed: 'جرّب تسجّل بباي تاني', out: 'خروج من باي' };
-  const signInLabel = btn.textContent;
+  const signInLabel = [...btn.childNodes].map(node => node.cloneNode(true));
   const key = 'rk.pi.user';
   let busy = false;
   let signedIn = false;
@@ -17,7 +17,10 @@
 
   btn.setAttribute('role', 'button');
   btn.setAttribute('aria-live', 'polite');
-  const paint = () => { btn.textContent = signedIn ? t.out : signInLabel; };
+  const paint = () => {
+    if (signedIn) btn.textContent = t.out;
+    else btn.replaceChildren(...signInLabel.map(node => node.cloneNode(true)));
+  };
   paint();
 
   const loadSdk = () => new Promise((resolve, reject) => {
