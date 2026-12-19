@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="no-js">
   <head>
+  <script>document.documentElement.className=document.documentElement.className.replace("no-js","js");</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#071b17" />
@@ -112,6 +113,19 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 .imsak-block .ib-cal-status.err{color:#f0b0a0}</style>
       <link rel="stylesheet" href="../v10.css?v=15" />
     <style>
+/* من غير جافاسكريبت: الرقم اللي مكتوب في الـHTML هو اللي يظهر.
+   مع الجافاسكريبت الكلاس بيتغير قبل أول رسم، والأرقام بترجع تترسم بمحرك العدّاد. */
+html.no-js .time-value{position:static;width:auto;height:auto;opacity:1;overflow:visible;pointer-events:auto}
+html.no-js .timer-status{display:none}
+html.no-js .time-unit:has(.seconds-value){display:none}
+html.no-js #pt-next{display:none}
+html.no-js .pt-controls{display:none}
+/* من غير جافاسكريبت: مفيش حركة ظهور، فالمحتوى يظهر من أول لحظة */
+html.no-js .eyebrow, html.no-js .headline-context, html.no-js .ramadan-word,
+html.no-js .headline-support, html.no-js .intro, html.no-js .countdown-panel,
+html.no-js .date-card, html.no-js .rv, html.no-js .fx-skyline, html.no-js .fx-moon,
+html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none !important; }
+
       /* English wordmark is Latin script and much wider than the Arabic one the v10
          desktop sizing was tuned for; keep it inside its column at wide widths. */
       @media (min-width: 900px) {
@@ -425,11 +439,11 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
             </div>
             <h2 class="countdown-heading"><span class="heading-sparkle" aria-hidden="true">✧</span> Until Ramadan begins <span class="heading-sparkle" aria-hidden="true">✧</span></h2>
             <div class="timer-grid" role="timer" aria-label="Time left until Ramadan">
-              <div class="time-unit"><span class="time-value" id="days">000</span><span class="time-label">Days</span></div>
+              <div class="time-unit"><span class="time-value" id="days">50</span><span class="time-label">Days</span></div>
               <span class="time-separator" aria-hidden="true">:</span>
-              <div class="time-unit"><span class="time-value" id="hours">00</span><span class="time-label">Hours</span></div>
+              <div class="time-unit"><span class="time-value" id="hours">06</span><span class="time-label">Hours</span></div>
               <span class="time-separator" aria-hidden="true">:</span>
-              <div class="time-unit"><span class="time-value" id="minutes">00</span><span class="time-label">Minutes</span></div>
+              <div class="time-unit"><span class="time-value" id="minutes">43</span><span class="time-label">Minutes</span></div>
               <span class="time-separator" aria-hidden="true">:</span>
               <div class="time-unit"><span class="time-value seconds-value" id="seconds">00</span><span class="time-label">Seconds</span></div>
             </div>
@@ -504,10 +518,10 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
           <h2 class="creator-title" id="prayer-title">Prayer times today</h2>
           <p class="creator-sub">Approximate times for the calculation method you choose</p>
           <div class="prayer-panel">
-            <p class="pt-where" id="pt-where"></p>
-            <p class="pt-date" id="pt-date"></p>
+            <p class="pt-where" id="pt-where">Cairo, Egypt · default city, pick yours</p>
+            <p class="pt-date" id="pt-date">Saturday, 19 December 2026 · 10 Rajab 1448 AH</p>
             <p class="pt-next" id="pt-next" aria-live="polite"></p>
-            <ul id="pt-list"></ul>
+            <ul id="pt-list"><li><span>Fajr</span><b>5:13 am</b></li><li><span>Sunrise</span><b>6:46 am</b></li><li class="next"><span>Dhuhr</span><b>11:52 am</b></li><li><span>Asr</span><b>2:40 pm</b></li><li><span>Maghrib</span><b>4:58 pm</b></li><li><span>Isha</span><b>6:22 pm</b></li></ul>
             <div class="pt-controls">
               <button type="button" id="pt-gps"><svg class="btn-ico" aria-hidden="true"><use href="#i-crosshair"/></svg><span class="pt-gps-label">Use my location</span></button>
               <select id="pt-country" aria-label="Country"></select>
