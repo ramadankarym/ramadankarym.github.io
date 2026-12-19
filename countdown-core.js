@@ -6,7 +6,7 @@
   // nothing sent to any server: the browser only reports a time zone name.
   // [Arabic place, English place, Arabic country, English country, latitude, longitude]
   var PLACES = {
-    "Africa/Cairo": ["المنصورة، الدقهلية", "Mansoura, Dakahlia", "مصر", "Egypt", 31.0409, 31.3785],
+    "Africa/Cairo": ["القاهرة", "Cairo", "مصر", "Egypt", 30.0626, 31.2497],
     "Asia/Riyadh": ["الرياض", "Riyadh", "السعودية", "Saudi Arabia", 24.7136, 46.6753],
     "Asia/Dubai": ["دبي", "Dubai", "الإمارات", "the UAE", 25.2048, 55.2708],
     "Asia/Kuwait": ["الكويت", "Kuwait City", "الكويت", "Kuwait", 29.3759, 47.9774],
@@ -51,7 +51,7 @@
     "Asia/Kuala_Lumpur": ["كوالالمبور", "Kuala Lumpur", "ماليزيا", "Malaysia", 3.139, 101.6869],
     "Asia/Singapore": ["سنغافورة", "Singapore", "سنغافورة", "Singapore", 1.3521, 103.8198]
   };
-  var FALLBACK = ['المنصورة، الدقهلية', 'Mansoura, Dakahlia', 'مصر', 'Egypt', 31.0409, 31.3785];
+  var FALLBACK = ['القاهرة', 'Cairo', 'مصر', 'Egypt', 30.0626, 31.2497];
 
   var deviceTz = '';
   try { deviceTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (error) { deviceTz = ''; }
@@ -145,10 +145,10 @@
 
   // Expected sunset of 7 Feb 2027 (first night of Ramadan 1448) where the visitor is.
   // If the time zone is unknown, or the sun does not set there that day, it falls back to
-  // Mansoura, Dakahlia: 5:34 PM Egypt time (+02:00), the value the page has always shown.
-  var MANSURA_SUNSET = new Date('2027-02-07T17:34:00+02:00');
+  // Cairo, the capital and the same default the prayer times and the imsakiyya pages use.
+  var CAIRO_SUNSET = new Date('2027-02-07T17:36:00+02:00');
   var targets = {
-    sunset: sunsetUTC(2027, 2, 7, place.lat, place.lon) || MANSURA_SUNSET,
+    sunset: sunsetUTC(2027, 2, 7, place.lat, place.lon) || CAIRO_SUNSET,
     fajr: fajrUTC(2027, 2, 8, place.lat, place.lon) || new Date('2027-02-08T05:12:00+02:00')
   };
   var which = 'sunset';

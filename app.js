@@ -1,5 +1,5 @@
 (() => {
-  // غروب الشمس المتوقع في المنصورة، الدقهلية، يوم ٧ فبراير ٢٠٢٧: ٥:٣٤ م بتوقيت مصر (UTC+02).
+  // غروب الشمس المتوقع في القاهرة، يوم ٧ فبراير ٢٠٢٧: ٥:٣٦ م بتوقيت مصر (UTC+02).
   // target dates live in countdown-core.js (shared with the daily card)
   let countdownTarget = window.RK.target;
   const TARGETS = window.RK.targets;
@@ -117,7 +117,7 @@
         : `التاريخ تقديري، ووقت الغروب محسوب لمنطقتك (${knownArea}) من المنطقة الزمنية لجهازك وقد يختلف قليلًا داخل البلد الواحد؛ والإعلان الرسمي يعتمد رؤية الهلال والجهة المختصة في بلدك.`)
       : (LANG === 'en'
         ? `The date is an estimate; sunset time is calculated for ${knownAreaEn} (we could not read your area from your device time zone) and may vary by location. The official announcement depends on moon sighting and your local authority.`
-        : `التاريخ تقديري، ووقت الغروب محسوب للمنصورة، الدقهلية، مصر (لم نتعرف على منطقتك من المنطقة الزمنية لجهازك) وقد يختلف باختلاف الموقع؛ والإعلان الرسمي يعتمد رؤية الهلال والجهة المختصة في بلدك.`);
+        : `التاريخ تقديري، ووقت الغروب محسوب للقاهرة، مصر (لم نتعرف على منطقتك من المنطقة الزمنية لجهازك) وقد يختلف باختلاف الموقع؛ والإعلان الرسمي يعتمد رؤية الهلال والجهة المختصة في بلدك.`);
   }
 
   function updateCountdown() {
