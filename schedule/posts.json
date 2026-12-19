@@ -346,6 +346,33 @@
     "at": "2026-12-18T09:19:26.654Z"
    },
    "note": "parked as draft: it has no text, and this workflow publishes Facebook page stories only. It made every live run exit 1 (run #131), which skipped the story step. The Instagram story is handled by the Instagram path, not here."
+  },
+  {
+   "id": "2026-12-19-1900-story",
+   "when": "2026-12-19T19:00",
+   "kind": "story",
+   "image": "schedule-images/Story_1219_9x16.png",
+   "text": "إيه الحاجة اللي بتدعي بيها كل يوم؟ رزق وستر، أو شفا وصحة، أو لم الشمل — اكتبها في كومنت، يمكن حد يقراها ويدعي بها معاك. وباقي ٤٩ يوم على رمضان، ابعت الستوري لحد بتحبه.\nكل يوم سؤال جديد على الصفحة، خليك معانا.\n👇\nستيكر الموقع: https://ramadankarym.github.io/\nستيكر يوتيوب: https://www.youtube.com/@ramadankareem_eg\nستيكر الصفحة: https://www.facebook.com/RamadanKarym1448\nستيكر واتساب: https://chat.whatsapp.com/BnFgo6SITL71IDhUFScol3\nستيكر تليجرام: https://t.me/ramadankarym_eg\n#رمضان_كريم #عداد_رمضان #كم_باقي",
+   "status": "pending",
+   "post_id": null
+  },
+  {
+   "id": "2026-12-19-2045-reel",
+   "when": "2026-12-19T20:45",
+   "kind": "reel",
+   "video": "schedule-videos/reel_1219_0845.mp4",
+   "text": "تعرف إن الدعاء مش محتاج واسطة؟ «وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ» — البقرة ١٨٦.\nمش قال قريب من الصالحين ولا من الأتقياء، قال قريب. يعني في أي لحظة ترفع إيدك هو سامع. وباقي ٤٩ يوم على رمضان، ابعت الريل لحد بتحبه وادعيله.\nكل يوم سؤال جديد على الصفحة، خليك معانا.\n👇\n🔗 https://ramadankarym.github.io/\n▶️ يوتيوب: https://www.youtube.com/@ramadankareem_eg\n📘 الصفحة: https://www.facebook.com/RamadanKarym1448\n👥 المجموعة: https://www.facebook.com/groups/ramadankarem1\n💬 مجتمع واتساب: https://chat.whatsapp.com/BnFgo6SITL71IDhUFScol3 · ✈️ تليجرام: https://t.me/ramadankarym_eg\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n#رمضان_كريم #عداد_رمضان #كم_باقي\n🎵 Desert City — Kevin MacLeod · CC BY 4.0 · creativecommons.org/licenses/by/4.0",
+   "status": "pending",
+   "post_id": null
+  },
+  {
+   "id": "2026-12-19-2120-card",
+   "when": "2026-12-19T21:20",
+   "kind": "photo",
+   "image": "schedule-images/Page_card_1219_49.png",
+   "text": "إيه الحاجة اللي نفسك فيها ومكسوف تقولها؟ الدعاء مش محتاج واسطة، اطلب اللي نفسك فيه وقولها بقلبك. وباقي ٤٩ يوم على رمضان، ابعت الكارت لحد بتحبه وادعيله.\nكل يوم سؤال جديد على الصفحة، خليك معانا.\n👇\n🔗 https://ramadankarym.github.io/\n▶️ يوتيوب: https://www.youtube.com/@ramadankareem_eg\n📘 الصفحة: https://www.facebook.com/RamadanKarym1448\n👥 المجموعة: https://www.facebook.com/groups/ramadankarem1\n💬 مجتمع واتساب: https://chat.whatsapp.com/BnFgo6SITL71IDhUFScol3 · ✈️ تليجرام: https://t.me/ramadankarym_eg\n🎵 تيك توك: https://tiktok.com/@ramadankarym\n#رمضان_كريم #عداد_رمضان #كم_باقي",
+   "status": "pending",
+   "post_id": null
   }
  ]
 }
