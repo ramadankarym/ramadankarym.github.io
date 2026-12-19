@@ -1,0 +1,224 @@
+#!/usr/bin/env node
+// Generates docs/repo-map.svg — the visual map of the repository that the README
+// embeds. Pure Node, no dependencies. Colours come from brand/tokens.json only.
+//
+// Run: node tools/readme-map.mjs
+// The output is committed; a change to the layout is made here, never by hand
+// editing the SVG.
+
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const tokens = JSON.parse(readFileSync(join(ROOT, 'brand/tokens.json'), 'utf8'));
+const core = tokens.colors.core;
+const counter = tokens.colors.counter;
+// tokens.json stores each colour as {hex, role}; flatten to plain values here.
+const C = {
+  night: core.night.hex,
+  nightSoft: core['night-soft'].hex,
+  cream: core.cream.hex,
+  gold: core.gold.hex,
+  goldSoft: core['gold-soft'].hex,
+  muted: core.muted.hex,
+  line: core.line.css,
+  ink: counter.ink.hex,
+  ink3: counter['ink-3'].hex,
+};
+
+const FONT = 'Tajawal, Cairo, "Segoe UI", system-ui, sans-serif';
+
+const W = 1480;
+const PAD = 36;
+const PANEL_W = 330;
+const GAP = 26;
+const PANEL_TOP = 132;
+const HEAD_H = 58;
+
+// Panels, right to left: the visitor's page first, then what feeds it, then what
+// builds it, then what runs on its own.
+const panels = [
+  {
+    title: 'الواجهة',
+    note: 'اللي الزائر بيشوفه',
+    groups: [
+      {
+        label: 'الصفحة الرئيسية',
+        items: ['index.html', 'styles.css · v10.css', 'rk-layout.css', 'app.js · v10.js', 'countdown-core.js', 'hijri.js · prayer-times.js'],
+      },
+      {
+        label: 'صفحات',
+        items: ['adhkar/', 'muallem/', 'card/', 'days/', 'imsakiyya/', 'khotta/ · qada/', 'about/ · terms/ · privacy/', 'embed/counter/'],
+      },
+      {
+        label: 'اللغات',
+        items: ['en/ · fr/ · id/ · tr/ · ur/'],
+      },
+    ],
+  },
+  {
+    title: 'المحتوى والأصول',
+    note: 'اللي بيغذّي الصفحات',
+    groups: [
+      {
+        label: 'الهوية',
+        items: ['brand/tokens.json', 'brand/assets/', 'ramadan-logo.svg', 'docs/screenshots/'],
+      },
+      {
+        label: 'الخطوط والصور',
+        items: ['fonts/ · *.woff2', 'schedule-images/', 'schedule-videos/', 'social-card.png'],
+      },
+      {
+        label: 'مكتبات',
+        items: ['vendor/hls.min.js', 'music-loop.mp3'],
+      },
+    ],
+  },
+  {
+    title: 'أدوات البناء',
+    note: 'بتولّد الصفحات والملفات',
+    groups: [
+      {
+        label: 'الإمساكية',
+        items: ['tools/imsakiyya/build.mjs', 'validate.mjs · guard.mjs', 'tools/imsakiyya/*.json'],
+      },
+      {
+        label: 'المولّدات',
+        items: ['tools/lang/build.mjs', 'tools/static/render.mjs', 'tools/templates/', 'tools/qr/ · tools/share/'],
+      },
+      {
+        label: 'البوابات',
+        items: ['tools/preflight.mjs', 'tools/pr-gate.mjs', 'brand/check.py'],
+      },
+    ],
+  },
+  {
+    title: 'الأتمتة',
+    note: 'بتشتغل لوحدها على GitHub',
+    groups: [
+      {
+        label: 'وركفلوهات',
+        items: ['preflight.yml', 'review-check.yml', 'schedule-facebook-posts.yml', 'verify-telegram-mirror.yml', 'weekly-report.yml'],
+      },
+      {
+        label: 'سكربتات',
+        items: ['scripts/schedule-posts.mjs', 'scripts/queue-post.mjs', 'scripts/mirror-confirmed-*.mjs', 'scripts/record-shares.mjs'],
+      },
+      {
+        label: 'الطابور',
+        items: ['schedule/posts.json'],
+      },
+    ],
+  },
+];
+
+const CHIP_H = 34;
+const CHIP_GAP = 7;
+const GROUP_GAP = 20;
+const GROUP_LABEL_H = 30;
+
+function panelHeight(p) {
+  let h = HEAD_H + 18;
+  for (const g of p.groups) {
+    h += GROUP_LABEL_H + g.items.length * (CHIP_H + CHIP_GAP) - CHIP_GAP + GROUP_GAP;
+  }
+  return h + 8;
+}
+
+const heights = panels.map(panelHeight);
+const maxH = Math.max(...heights);
+
+// Legend geometry: it sits under the three feeding columns, so the canvas height
+// is whichever is lower, the tallest panel or the legend, plus a margin.
+const legendW = PANEL_W * 3 + GAP * 2;
+const legendX = PAD;
+const legendY = PANEL_TOP + Math.max(heights[1], heights[2], heights[3]) + 24;
+const legendLines = [
+  'الأتمتة تشغّل السكربتات على جدول، والسكربتات تكتب في طابور النشر',
+  'أدوات البناء تولّد صفحات الموقع وملفاته من ملفات الإدخال',
+  'المحتوى والأصول تغذّي الصفحات: الصور والفيديو والخطوط والهوية',
+];
+const legendH = 34 + legendLines.length * 34;
+
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const H = Math.max(PANEL_TOP + maxH, legendY + legendH) + 52;
+
+const out = [];
+out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="mapTitle mapDesc" font-family='${FONT}'>`);
+out.push(`<title id="mapTitle">خريطة ريبو رمضان كريم</title>`);
+out.push(`<desc id="mapDesc">أربع مجموعات: الواجهة، المحتوى والأصول، أدوات البناء، والأتمتة.</desc>`);
+out.push(`<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="${C.ink}"/><stop offset="1" stop-color="${C.night}"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="${C.gold}" opacity=".75"/>
+  </marker>
+</defs>`);
+out.push(`<rect width="${W}" height="${H}" fill="url(#bg)"/>`);
+
+// Header
+out.push(`<g text-anchor="end">
+  <text x="${W - PAD}" y="62" font-size="40" font-weight="700" fill="${C.gold}">خريطة الريبو</text>
+  <text x="${W - PAD}" y="98" font-size="19" fill="${C.muted}">أربع مجموعات: الواجهة، المحتوى والأصول، أدوات البناء، والأتمتة — كل ملف في مكانه</text>
+</g>`);
+out.push(`<line x1="${PAD}" y1="112" x2="${W - PAD}" y2="112" stroke="${C.line}" stroke-width="1"/>`);
+
+// Panels: first panel on the right (RTL reading order).
+panels.forEach((p, i) => {
+  const x = W - PAD - PANEL_W - i * (PANEL_W + GAP);
+  const h = heights[i];
+  out.push(`<g>`);
+  out.push(`<rect x="${x}" y="${PANEL_TOP}" width="${PANEL_W}" height="${h}" rx="18" fill="${C.nightSoft}" stroke="${C.line}" stroke-width="1.4"/>`);
+  // header
+  out.push(`<path d="M${x} ${PANEL_TOP + 18} a18 18 0 0 1 18 -18 h${PANEL_W - 36} a18 18 0 0 1 18 18 v${HEAD_H - 18} h-${PANEL_W} z" fill="${C.gold}" opacity=".10"/>`);
+  out.push(`<text x="${x + PANEL_W - 20}" y="${PANEL_TOP + 27}" font-size="23" font-weight="700" fill="${C.gold}" text-anchor="end">${esc(p.title)}</text>`);
+  out.push(`<text x="${x + PANEL_W - 20}" y="${PANEL_TOP + 48}" font-size="14" fill="${C.muted}" text-anchor="end">${esc(p.note)}</text>`);
+  out.push(`<line x1="${x + 16}" y1="${PANEL_TOP + HEAD_H}" x2="${x + PANEL_W - 16}" y2="${PANEL_TOP + HEAD_H}" stroke="${C.line}" stroke-width="1"/>`);
+
+  let y = PANEL_TOP + HEAD_H + 16;
+  for (const g of p.groups) {
+    out.push(`<text x="${x + PANEL_W - 18}" y="${y + 20}" font-size="15" font-weight="700" fill="${C.goldSoft}" text-anchor="end" opacity=".9">${esc(g.label)}</text>`);
+    y += GROUP_LABEL_H;
+    for (const item of g.items) {
+      out.push(`<rect x="${x + 16}" y="${y}" width="${PANEL_W - 32}" height="${CHIP_H}" rx="9" fill="${C.ink3}" stroke="${C.line}" stroke-width="1"/>`);
+      out.push(`<text x="${x + PANEL_W - 30}" y="${y + 22}" font-size="15.5" fill="${C.cream}" text-anchor="end" direction="ltr" xml:space="preserve">${esc(item)}</text>`);
+      y += CHIP_H + CHIP_GAP;
+    }
+    y += GROUP_GAP - CHIP_GAP;
+  }
+  out.push(`</g>`);
+
+  // Arrow to the next panel on the left: what this panel feeds.
+  if (i < panels.length - 1) {
+    const axFrom = x - GAP + 3; // right edge of the panel on the left
+    const axTo = x - 3; // left edge of this panel: the arrow points here
+    const ay = PANEL_TOP + Math.min(h, heights[i + 1]) * 0.42;
+    out.push(`<line x1="${axFrom}" y1="${ay}" x2="${axTo}" y2="${ay}" stroke="${C.gold}" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>`);
+  }
+});
+
+out.push(`<g>
+  <rect x="${legendX}" y="${legendY}" width="${legendW}" height="${legendH}" rx="16" fill="${C.nightSoft}" stroke="${C.line}" stroke-width="1.4"/>
+  <text x="${legendX + legendW - 22}" y="${legendY + 32}" font-size="17" font-weight="700" fill="${C.gold}" text-anchor="end">إزاي تقرا الخريطة</text>
+  <text x="${legendX + legendW - 22}" y="${legendY + 58}" font-size="14" fill="${C.muted}" text-anchor="end">كل سهم معناه: المجموعة اللي على الشمال بتغذّي اللي على يمينها</text>`);
+legendLines.forEach((line, i) => {
+  const ly = legendY + 88 + i * 34;
+  out.push(`<circle cx="${legendX + legendW - 30}" cy="${ly - 5}" r="4" fill="${C.gold}" opacity=".8"/>`);
+  out.push(`<text x="${legendX + legendW - 46}" y="${ly}" font-size="15.5" fill="${C.cream}" text-anchor="end">${esc(line)}</text>`);
+});
+out.push(`</g>`);
+
+const fy = Math.max(PANEL_TOP + maxH, legendY + legendH) + 46;
+out.push(`<g text-anchor="middle">
+  <text x="${W / 2}" y="${fy}" font-size="14" fill="${C.muted}" opacity=".75">الخريطة مولّدة من سكربت في الريبو، والألوان والخطوط من ملف الهوية</text>
+</g>`);
+
+out.push('</svg>');
+
+mkdirSync(join(ROOT, 'docs'), { recursive: true });
+writeFileSync(join(ROOT, 'docs/repo-map.svg'), out.join('\n') + '\n', 'utf8');
+console.log('docs/repo-map.svg written:', W + 'x' + H);

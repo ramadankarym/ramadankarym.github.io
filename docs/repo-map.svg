@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1012" viewBox="0 0 1480 1012" role="img" aria-labelledby="mapTitle mapDesc" font-family='Tajawal, Cairo, "Segoe UI", system-ui, sans-serif'>
+<title id="mapTitle">خريطة ريبو رمضان كريم</title>
+<desc id="mapDesc">أربع مجموعات: الواجهة، المحتوى والأصول، أدوات البناء، والأتمتة.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#04120e"/><stop offset="1" stop-color="#071b17"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#e4c783" opacity=".75"/>
+  </marker>
+</defs>
+<rect width="1480" height="1012" fill="url(#bg)"/>
+<g text-anchor="end">
+  <text x="1444" y="62" font-size="40" font-weight="700" fill="#e4c783">خريطة الريبو</text>
+  <text x="1444" y="98" font-size="19" fill="#a9bdb0">أربع مجموعات: الواجهة، المحتوى والأصول، أدوات البناء، والأتمتة — كل ملف في مكانه</text>
+</g>
+<line x1="36" y1="112" x2="1444" y2="112" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<g>
+<rect x="1114" y="132" width="330" height="828" rx="18" fill="#0b241e" stroke="rgba(235, 218, 173, .18)" stroke-width="1.4"/>
+<path d="M1114 150 a18 18 0 0 1 18 -18 h294 a18 18 0 0 1 18 18 v40 h-330 z" fill="#e4c783" opacity=".10"/>
+<text x="1424" y="159" font-size="23" font-weight="700" fill="#e4c783" text-anchor="end">الواجهة</text>
+<text x="1424" y="180" font-size="14" fill="#a9bdb0" text-anchor="end">اللي الزائر بيشوفه</text>
+<line x1="1130" y1="190" x2="1428" y2="190" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1426" y="226" font-size="15" font-weight="700" fill="#f5deb0" text-anchor="end" opacity=".9">الصفحة الرئيسية</text>
+<rect x="1130" y="236" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="258" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">index.html</text>
+<rect x="1130" y="277" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="299" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">styles.css · v10.css</text>
+<rect x="1130" y="318" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="340" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">rk-layout.css</text>
+<rect x="1130" y="359" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="381" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">app.js · v10.js</text>
+<rect x="1130" y="400" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="422" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">countdown-core.js</text>
+<rect x="1130" y="441" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="463" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">hijri.js · prayer-times.js</text>
+<text x="1426" y="515" font-size="15" font-weight="700" fill="#f5deb0" text-anchor="end" opacity=".9">صفحات</text>
+<rect x="1130" y="525" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="547" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">adhkar/</text>
+<rect x="1130" y="566" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="588" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">muallem/</text>
+<rect x="1130" y="607" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="629" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">card/</text>
+<rect x="1130" y="648" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="670" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">days/</text>
+<rect x="1130" y="689" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="711" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">imsakiyya/</text>
+<rect x="1130" y="730" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="752" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">khotta/ · qada/</text>
+<rect x="1130" y="771" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="793" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">about/ · terms/ · privacy/</text>
+<rect x="1130" y="812" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="834" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">embed/counter/</text>
+<text x="1426" y="886" font-size="15" font-weight="700" fill="#f5deb0" text-anchor="end" opacity=".9">اللغات</text>
+<rect x="1130" y="896" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1414" y="918" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">en/ · fr/ · id/ · tr/ · ur/</text>
+</g>
+<line x1="1091" y1="393.65999999999997" x2="1111" y2="393.65999999999997" stroke="#e4c783" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<g>
+<rect x="758" y="132" width="330" height="623" rx="18" fill="#0b241e" stroke="rgba(235, 218, 173, .18)" stroke-width="1.4"/>
+<path d="M758 150 a18 18 0 0 1 18 -18 h294 a18 18 0 0 1 18 18 v40 h-330 z" fill="#e4c783" opacity=".10"/>
+<text x="1068" y="159" font-size="23" font-weight="700" fill="#e4c783" text-anchor="end">المحتوى والأصول</text>
+<text x="1068" y="180" font-size="14" fill="#a9bdb0" text-anchor="end">اللي بيغذّي الصفحات</text>
+<line x1="774" y1="190" x2="1072" y2="190" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1070" y="226" font-size="15" font-weight="700" fill="#f5deb0" text-anchor="end" opacity=".9">الهوية</text>
+<rect x="774" y="236" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1058" y="258" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">brand/tokens.json</text>
+<rect x="774" y="277" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1058" y="299" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">brand/assets/</text>
+<rect x="774" y="318" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1058" y="340" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">ramadan-logo.svg</text>
+<rect x="774" y="359" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1058" y="381" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">docs/screenshots/</text>
+<text x="1070" y="433" font-size="15" font-weight="700" fill="#f5deb0" text-anchor="end" opacity=".9">الخطوط والصور</text>
+<rect x="774" y="443" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1058" y="465" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">fonts/ · *.woff2</text>
+<rect x="774" y="484" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1058" y="506" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">schedule-images/</text>
+<rect x="774" y="525" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1058" y="547" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">schedule-videos/</text>
+<rect x="774" y="566" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1058" y="588" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">social-card.png</text>
+<text x="1070" y="640" font-size="15" font-weight="700" fill="#f5deb0" text-anchor="end" opacity=".9">مكتبات</text>
+<rect x="774" y="650" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1058" y="672" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">vendor/hls.min.js</text>
+<rect x="774" y="691" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="1058" y="713" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">music-loop.mp3</text>
+</g>
+<line x1="735" y1="393.65999999999997" x2="755" y2="393.65999999999997" stroke="#e4c783" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<g>
+<rect x="402" y="132" width="330" height="623" rx="18" fill="#0b241e" stroke="rgba(235, 218, 173, .18)" stroke-width="1.4"/>
+<path d="M402 150 a18 18 0 0 1 18 -18 h294 a18 18 0 0 1 18 18 v40 h-330 z" fill="#e4c783" opacity=".10"/>
+<text x="712" y="159" font-size="23" font-weight="700" fill="#e4c783" text-anchor="end">أدوات البناء</text>
+<text x="712" y="180" font-size="14" fill="#a9bdb0" text-anchor="end">بتولّد الصفحات والملفات</text>
+<line x1="418" y1="190" x2="716" y2="190" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="714" y="226" font-size="15" font-weight="700" fill="#f5deb0" text-anchor="end" opacity=".9">الإمساكية</text>
+<rect x="418" y="236" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="702" y="258" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">tools/imsakiyya/build.mjs</text>
+<rect x="418" y="277" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="702" y="299" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">validate.mjs · guard.mjs</text>
+<rect x="418" y="318" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="702" y="340" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">tools/imsakiyya/*.json</text>
+<text x="714" y="392" font-size="15" font-weight="700" fill="#f5deb0" text-anchor="end" opacity=".9">المولّدات</text>
+<rect x="418" y="402" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="702" y="424" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">tools/lang/build.mjs</text>
+<rect x="418" y="443" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="702" y="465" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">tools/static/render.mjs</text>
+<rect x="418" y="484" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="702" y="506" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">tools/templates/</text>
+<rect x="418" y="525" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="702" y="547" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">tools/qr/ · tools/share/</text>
+<text x="714" y="599" font-size="15" font-weight="700" fill="#f5deb0" text-anchor="end" opacity=".9">البوابات</text>
+<rect x="418" y="609" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="702" y="631" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">tools/preflight.mjs</text>
+<rect x="418" y="650" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="702" y="672" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">tools/pr-gate.mjs</text>
+<rect x="418" y="691" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="702" y="713" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">brand/check.py</text>
+</g>
+<line x1="379" y1="393.65999999999997" x2="399" y2="393.65999999999997" stroke="#e4c783" stroke-width="2" opacity=".55" marker-end="url(#arrow)"/>
+<g>
+<rect x="46" y="132" width="330" height="623" rx="18" fill="#0b241e" stroke="rgba(235, 218, 173, .18)" stroke-width="1.4"/>
+<path d="M46 150 a18 18 0 0 1 18 -18 h294 a18 18 0 0 1 18 18 v40 h-330 z" fill="#e4c783" opacity=".10"/>
+<text x="356" y="159" font-size="23" font-weight="700" fill="#e4c783" text-anchor="end">الأتمتة</text>
+<text x="356" y="180" font-size="14" fill="#a9bdb0" text-anchor="end">بتشتغل لوحدها على GitHub</text>
+<line x1="62" y1="190" x2="360" y2="190" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="358" y="226" font-size="15" font-weight="700" fill="#f5deb0" text-anchor="end" opacity=".9">وركفلوهات</text>
+<rect x="62" y="236" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="346" y="258" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">preflight.yml</text>
+<rect x="62" y="277" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="346" y="299" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">review-check.yml</text>
+<rect x="62" y="318" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="346" y="340" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">schedule-facebook-posts.yml</text>
+<rect x="62" y="359" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="346" y="381" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">verify-telegram-mirror.yml</text>
+<rect x="62" y="400" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="346" y="422" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">weekly-report.yml</text>
+<text x="358" y="474" font-size="15" font-weight="700" fill="#f5deb0" text-anchor="end" opacity=".9">سكربتات</text>
+<rect x="62" y="484" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="346" y="506" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">scripts/schedule-posts.mjs</text>
+<rect x="62" y="525" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="346" y="547" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">scripts/queue-post.mjs</text>
+<rect x="62" y="566" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="346" y="588" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">scripts/mirror-confirmed-*.mjs</text>
+<rect x="62" y="607" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="346" y="629" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">scripts/record-shares.mjs</text>
+<text x="358" y="681" font-size="15" font-weight="700" fill="#f5deb0" text-anchor="end" opacity=".9">الطابور</text>
+<rect x="62" y="691" width="298" height="34" rx="9" fill="#08241c" stroke="rgba(235, 218, 173, .18)" stroke-width="1"/>
+<text x="346" y="713" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">schedule/posts.json</text>
+</g>
+<g>
+  <rect x="36" y="779" width="1042" height="136" rx="16" fill="#0b241e" stroke="rgba(235, 218, 173, .18)" stroke-width="1.4"/>
+  <text x="1056" y="811" font-size="17" font-weight="700" fill="#e4c783" text-anchor="end">إزاي تقرا الخريطة</text>
+  <text x="1056" y="837" font-size="14" fill="#a9bdb0" text-anchor="end">كل سهم معناه: المجموعة اللي على الشمال بتغذّي اللي على يمينها</text>
+<circle cx="1048" cy="862" r="4" fill="#e4c783" opacity=".8"/>
+<text x="1032" y="867" font-size="15.5" fill="#fff9e9" text-anchor="end">الأتمتة تشغّل السكربتات على جدول، والسكربتات تكتب في طابور النشر</text>
+<circle cx="1048" cy="896" r="4" fill="#e4c783" opacity=".8"/>
+<text x="1032" y="901" font-size="15.5" fill="#fff9e9" text-anchor="end">أدوات البناء تولّد صفحات الموقع وملفاته من ملفات الإدخال</text>
+<circle cx="1048" cy="930" r="4" fill="#e4c783" opacity=".8"/>
+<text x="1032" y="935" font-size="15.5" fill="#fff9e9" text-anchor="end">المحتوى والأصول تغذّي الصفحات: الصور والفيديو والخطوط والهوية</text>
+</g>
+<g text-anchor="middle">
+  <text x="740" y="1006" font-size="14" fill="#a9bdb0" opacity=".75">الخريطة مولّدة من سكربت في الريبو، والألوان والخطوط من ملف الهوية</text>
+</g>
+</svg>

@@ -212,6 +212,12 @@
 | `sitemap.xml`, `robots.txt`, `validation-key.txt` | الظهور في جوجل، والتحقق من نطاق Pi |
 | `README.md`, `CREDITS.md`, `SECURITY.md` | التوثيق والتراخيص وسياسة الأمان |
 
+## 🗺 خريطة الريبو
+
+![خريطة ريبو رمضان كريم: الواجهة، المحتوى والأصول، أدوات البناء، والأتمتة](docs/repo-map.svg)
+
+الخريطة مولّدة من `tools/readme-map.mjs` (Node من غير أي حزم)، والألوان والخطوط من `brand/tokens.json`. بعد أي تغيير في بنية الريبو: `node tools/readme-map.mjs` وبعدها كوميت لـ`docs/repo-map.svg` — التعديل بيتعمل في السكربت، مش في ملف الـSVG.
+
 ## 🙏 الشكر والتراخيص
 
 الموسيقى «Desert City» تأليف Kevin MacLeod (CC BY 4.0)، والخطوط من Google Fonts (SIL OFL)، ونص المصحف من مشروع تنزيل (CC BY 3.0)، والتلاوات من أرشيف EveryAyah. التفاصيل كلها في [CREDITS.md](CREDITS.md).
