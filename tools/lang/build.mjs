@@ -78,6 +78,24 @@ const LANGS = {
       ['Sematkan di situs', 'Pasang hitung mundur ini di situs Anda dengan satu baris kode.', './embed/']
     ],
     sources: 'Sumber: Dar al-Ifta Mesir dan Al-Azhar.',
+    prayerTitle: 'Jadwal salat hari ini di Kairo',
+    prayerNames: ['Subuh', 'Syuruq', 'Zuhur', 'Asar', 'Magrib', 'Isya'],
+    prayerNote: 'Waktu dihitung dengan metode Otoritas Survei Mesir untuk Kairo. Untuk provinsi Anda, pilih dari halaman imsakiyah.',
+    prayerWhere: 'Kairo, Mesir',
+    aboutTitle: 'Tentang Ramadan Kareem',
+    about: [
+      'Ramadan Kareem adalah proyek Mesir yang gratis dan tidak mengambil akun: hitung mundur Ramadan 1448, jadwal salat harian, imsakiyah tiga puluh hari untuk 27 provinsi, kartu ucapan, pembuat video ucapan, dan zikir pagi serta petang.',
+      'Semua perhitungan berjalan di ponsel Anda. Tidak ada pendaftaran, tidak ada data pribadi yang dikirim ke server, dan tidak ada iklan. Tanggal Ramadan bersifat perkiraan sampai Dar al-Ifta Mesir mengumumkan hasil rukyat, dan halaman ini menyebut sumbernya dengan jelas.'
+    ],
+    faqTitle: 'Pertanyaan yang sering diajukan',
+    faq: [
+      ['Kapan Ramadan 2027 dimulai?', 'Diperkirakan 8 Februari 2027, yang bertepatan dengan 1 Ramadan 1448 H. Tanggal pastinya bergantung pada pengumuman resmi Dar al-Ifta Mesir setelah rukyat hilal.'],
+      ['Berapa hari lagi menuju Ramadan?', 'Angka di bagian atas halaman ini berkurang satu hari setiap magrib waktu Kairo, karena awal hari Hijriah dimulai saat matahari terbenam.'],
+      ['Apakah jadwal imsak dan iftar tersedia untuk provinsi saya?', 'Ya. Halaman imsakiyah memuat 27 provinsi di Mesir, masing-masing dengan tabel tiga puluh hari untuk imsak, fajar, dan magrib.'],
+      ['Apakah saya perlu membuat akun?', 'Tidak. Tidak ada akun, tidak ada surel, dan tidak ada data yang dikirim. Semua yang Anda lihat dihitung di perangkat Anda.'],
+      ['Apakah tanggal Hijriah di sini resmi?', 'Tidak. Tanggal Hijriah di halaman ini adalah perkiraan perhitungan, dan yang resmi adalah pengumuman Dar al-Ifta Mesir.'],
+      ['Bisakah saya menyematkan hitung mundur di situs saya?', 'Bisa, dengan satu baris HTML di halaman sematkan. Hitung mundur itu memperbarui dirinya sendiri dan tidak mengambil data pengunjung.']
+    ],
     rights: 'Hak cipta dilindungi',
     brand: 'Ramadan Kareem',
     imsak: {
@@ -192,7 +210,12 @@ const LANGS = {
 };
 
 /* ---------- القوالب ---------- */
-const CSS = (L) => `:root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17;--line:rgba(228,199,131,.30)}
+const CSS = (L, home) => `${home && L.prayerTitle ? `.pt{list-style:none;margin:12px 0 0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pt li{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.pt li:last-child{border-bottom:0}
+.pt b{color:var(--gold-soft);font-variant-numeric:tabular-nums}
+h3{margin:18px 0 4px;font-size:17px}
+` : ''}:root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17;--line:rgba(228,199,131,.30)}
 *{box-sizing:border-box}
 html{background:var(--night);-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;padding:22px 16px 44px;color:var(--cream);font-family:'Tajawal',Tahoma,system-ui,sans-serif;
@@ -260,7 +283,8 @@ ${L.htmlLang === 'ur' ? "body{font-family:'Amiri','Noto Naskh Arabic',Tahoma,san
 
 const GLOBE = '<svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg>';
 const LANGSWITCH = (cur) => {
-  const items = [['ar', 'العربية', '/'], ['en', 'English', '/en/'], ['ur', 'اردو', '/ur/'], ['id', 'Indonesia', '/id/'], ['tr', 'Türkçe', '/tr/'], ['fr', 'Français', '/fr/']];
+  // اللغات الإضافية مقفولة دلوقتي (noindex,nofollow) لحد ما الدومين يتشترى، فالاختيار عربي/إنجليزي بس.
+  const items = [['ar', 'العربية', '/'], ['en', 'English', '/en/']];
   const label = (items.find(i => i[0] === cur) || items[0])[1];
   const links = items.map(([code, name, href]) =>
     '<a role="menuitem" href="' + href + '" hreflang="' + code + '" lang="' + code + '"' + (code === cur ? ' aria-current="page"' : '') + '>' + name + '</a>').join('');
@@ -268,7 +292,7 @@ const LANGSWITCH = (cur) => {
     + GLOBE + '<span>' + label + '</span></button><span class="lang-menu" role="menu" hidden>' + links + '</span></span>';
 };
 
-const head = (L, code, canon, title, desc, up) => `<!doctype html>
+const head = (L, code, canon, title, desc, up, home) => `<!doctype html>
 <html lang="${L.htmlLang}" dir="${L.dir}">
 <head>
 <meta charset="utf-8">
@@ -276,13 +300,10 @@ const head = (L, code, canon, title, desc, up) => `<!doctype html>
 <meta name="theme-color" content="#071b17">
 <title>${title}</title>
 <meta name="description" content="${desc}">
+${code === 'ar' || code === 'en' ? '' : '<meta name="robots" content="noindex,nofollow">'}
 <link rel="canonical" href="${canon}">
 <link rel="alternate" hreflang="ar" href="${canon.replace('https://ramadankarym.github.io/' + code + '/', 'https://ramadankarym.github.io/')}">
 <link rel="alternate" hreflang="en" href="${canon.replace('https://ramadankarym.github.io/' + code + '/', 'https://ramadankarym.github.io/en/')}">
-<link rel="alternate" hreflang="ur" href="${canon.replace('https://ramadankarym.github.io/' + code + '/', 'https://ramadankarym.github.io/ur/')}">
-<link rel="alternate" hreflang="id" href="${canon.replace('https://ramadankarym.github.io/' + code + '/', 'https://ramadankarym.github.io/id/')}">
-<link rel="alternate" hreflang="tr" href="${canon.replace('https://ramadankarym.github.io/' + code + '/', 'https://ramadankarym.github.io/tr/')}">
-<link rel="alternate" hreflang="fr" href="${canon.replace('https://ramadankarym.github.io/' + code + '/', 'https://ramadankarym.github.io/fr/')}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${L.brand}">
 <meta property="og:title" content="${title}">
@@ -292,7 +313,7 @@ const head = (L, code, canon, title, desc, up) => `<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="${up}icon-logo-32.png">
 <link rel="stylesheet" href="${up}fonts.css?v=2">
-<style>${CSS(L)}</style>
+<style>${CSS(L, home)}</style>
 </head>
 <body>
 <main>
@@ -350,7 +371,20 @@ for (const [code, L] of Object.entries(LANGS)) {
   const homeCanon = base + code + '/';
   const cards = L.services.map(([t, d, href]) =>
     '<a class="card" href="' + href + '"><strong>' + t + '</strong><span>' + d + '</span></a>').join('\n    ');
-  const home = head(L, code, homeCanon, L.title, L.desc, upHome) + `
+  const ptRow = (i) => '<li><span>' + L.prayerNames[i] + '</span><b>—</b></li>';
+  const extraSections = [
+    L.prayerTitle
+      ? '<h2>' + L.prayerTitle + '</h2>\n<p class="note">' + L.prayerWhere + '</p>\n<ul class="pt" id="rk-pt">'
+        + [0, 1, 2, 3, 4, 5].map(ptRow).join('') + '</ul>\n<p class="note">' + L.prayerNote + '</p>\n'
+      : '',
+    L.aboutTitle
+      ? '<h2>' + L.aboutTitle + '</h2>\n' + L.about.map((t) => '<p>' + t + '</p>').join('\n') + '\n'
+      : '',
+    L.faqTitle
+      ? '<h2>' + L.faqTitle + '</h2>\n' + L.faq.map(([q, a]) => '<h3>' + q + '</h3>\n<p>' + a + '</p>').join('\n') + '\n'
+      : ''
+  ].join('');
+  const home = head(L, code, homeCanon, L.title, L.desc, upHome, true) + `
 <h1>${L.h1}</h1>
 <p class="lead">${L.lead}</p>
 <div class="count">
@@ -362,10 +396,10 @@ for (const [code, L] of Object.entries(LANGS)) {
 <div class="grid">
     ${cards}
 </div>
-<p class="note">${L.sources}</p>
+${extraSections}<p class="note">${L.sources}</p>
 ${foot(L, upHome)}
 <script src="${upHome}countdown-core.js?v=24"></script>
-<script src="${upHome}hijri.js?v=1"></script>
+<script src="${upHome}hijri.js?v=1"></script>${L.prayerTitle ? `<script src="${upHome}prayer-times.js?v=5"></script>\n<script>\n(function () {\n  var P = window.PrayerTimes;\n  if (!P) return;\n  var eg = P.COUNTRIES.find(function (c) { return c.c === 'EG'; });\n  var city = eg.cities[0];\n  var t = P.times(new Date(), city[3], city[1], city[2], 'egypt', false);\n  var fmt = new Intl.DateTimeFormat('id-ID', { timeZone: city[3], hour: 'numeric', minute: '2-digit', hour12: false });\n  var keys = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];\n  var items = document.querySelectorAll('#rk-pt li b');\n  keys.forEach(function (k, i) { if (t[k] && items[i]) items[i].textContent = fmt.format(t[k]); });\n})();\n</script>\n` : ''}
 <script>
 (function () {
   var DIG = ${L.digits === 'ur' ? "'۰۱۲۳۴۵۶۷۸۹'" : 'null'};
@@ -386,7 +420,7 @@ ${foot(L, upHome)}
   setInterval(paint, 30000);
 })();
 </script>`;
-  write(code + '/index.html', home);
+  write(code + '/index.html', home.replace(/\n{3,}/g, '\n\n'));
 
   /* الإمساكية */
   const imsCanon = base + code + '/imsakiyya/';
@@ -444,7 +478,7 @@ ${foot(L, up)}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ramadan 1448 — ${L.brand}</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" sizes="32x32" href="../../../icon-logo-32.png">
 <link rel="stylesheet" href="../../../fonts.css?v=2">
 <style>
