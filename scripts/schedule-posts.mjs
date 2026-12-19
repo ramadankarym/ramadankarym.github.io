@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 // Schedules Facebook Page posts through the Meta Graph API.
+// A run that reaches a story's slot holds there and publishes the story at its
+// own time (the workflow's story step); every other entry stays scheduled.
 // Reads schedule/posts.json, creates each pending post with published=false +
 // scheduled_publish_time (Meta publishes it later), then writes the returned
 // post id back into the file so a re-run never posts the same entry twice.
