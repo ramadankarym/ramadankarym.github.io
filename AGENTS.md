@@ -85,7 +85,7 @@ So: no backend, no database, no sign-up of our own, no paid service. One third-p
 
 ## Posts and captions
 
-- Every post points at the counter and one of its services, and at all four places: the site, the Facebook page, the Facebook group, TikTok `@ramadankarym`.
+- Every post points at the counter and one of its services, and at all five places: the site, the Facebook page, the Facebook group, TikTok `@ramadankarym`, and Instagram `@ramadankarym2027`.
 - Every caption ends with the arrow line 👇 then 🔗 https://ramadankarym.github.io/, then the hashtag set. Keep it short: Meta flags long captions with many tags, which is why the set went from 8 to 5 in December 2026.
 - The counter is mentioned inside a natural sentence, worded for each platform, never as a separate line at the end and never twice in one caption.
 - A caption that carries recitation puts the audio source next to the reciter's name: «المصدر: MP3Quran» or «المصدر: Quran Foundation (quran.com)».
