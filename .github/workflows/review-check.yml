@@ -19,11 +19,13 @@ permissions:
 
 jobs:
   review:
-    # الريبو عام: أي حساب على جيت هب يقدر يكومنت. التوقيع بيقبل بس من حد عنده
-    # صلاحية كتابة في الريبو (صاحب الريبو، عضو في المنظمة، أو متعاون).
+    # الريبو عام: أي حساب على جيت هب يقدر يكومنت، فالتوقيع بيقبل بس من حساب
+    # من أصحاب الريبو، بالاسم. مش بنستخدم author_association لأنه بيرجّع
+    # CONTRIBUTOR لصاحب الريبو نفسه (عضويته في المنظمة مخفية)، يعني كان هيسيب
+    # كل مراجعة حقيقية من غير status. لأي مراجع تاني: ضيف اسمه في اللستة دي.
     if: >-
       github.event.issue.pull_request &&
-      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+      contains(fromJSON('["HamadaZakaria"]'), github.event.comment.user.login)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
