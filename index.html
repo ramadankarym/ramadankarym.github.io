@@ -34,6 +34,7 @@
     <link rel="preload" href="./23-tjz.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./7-tajawal-Iurf6YBj_oCad4k1l4qkHrRpiYlJ.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./9-tajawal-Iurf6YBj_oCad4k1l5anHrRpiYlJ.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./1-cairo-SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./fonts.css?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="./icon-logo-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-logo-192.png" />
@@ -42,11 +43,11 @@
     <link rel="manifest" href="./manifest.webmanifest?v=10" />
     <link rel="apple-touch-icon" href="./apple-touch-logo.png" />
     <script>if ('serviceWorker' in navigator) { var hadController=!!navigator.serviceWorker.controller;var swRef=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadController||swRef)return;swRef=true;window.location.reload();}); window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); }); }</script>
-    <script src="./hijri.js?v=1"></script>
-    <script src="./countdown-core.js?v=25"></script>
-    <script src="./app.js?v=31" defer></script>
-    <script src="./pi-signin.js?v=6" defer></script>
-    <script src="./v10.js?v=28" type="module"></script>
+    <script src="./hijri.js?v=2" defer></script>
+    <script src="./countdown-core.js?v=26" defer></script>
+    <script src="./app.js?v=32" defer></script>
+    <script src="./pi-signin.js?v=7" defer></script>
+    <script src="./v10.js?v=29" type="module"></script>
     <script>
     (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('./'+(k==='daily'?'daily-card.js?v=24':'tool.js?v=32'));}
     function all(){load('daily');load('tool')}
@@ -282,8 +283,8 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
 </style>
 <style>.made-by a{color:#c9b070;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:8px 4px;margin:-8px -4px}.made-by a:focus-visible{outline:1px solid var(--gold);outline-offset:3px}</style>
   <link rel="stylesheet" href="./desktop-fit.css?v=1" />
-  <script src="./surprise.js?v=4" defer></script>
-  <script src="./rajab-celebration.js?v=1" defer></script>
+  <script src="./surprise.js?v=5" defer></script>
+  <script src="./rajab-celebration.js?v=2" defer></script>
   <link rel="stylesheet" href="./desktop-pages.css?v=2" />
   <link rel="stylesheet" href="./date-highlight.css?v=1" />
   <link rel="stylesheet" href="./ibtihal.css?v=8" />
@@ -790,10 +791,10 @@ if(/facebook|fb\.com|l\.messenger/.test(r)||q.has('fbclid'))x='facebook';else if
 hit(p,0,'&r='+encodeURIComponent(x==='direct'?'':(document.referrer||('https://'+x+'.com')))+(t?'&q='+encodeURIComponent('utm_campaign='+t):''));hit('src-'+x,1);if(t)hit('tag-'+t,1)}
 addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 </script>
-  <script src="./rk-layout.js?v=3" defer></script>
-  <script src="./prayer-times.js?v=5" defer></script>
-<script src="./imsak-calendar.js?v=1" defer></script>
-<script src="./notify.js?v=1" defer></script>
+  <script src="./rk-layout.js?v=4" defer></script>
+  <script src="./prayer-times.js?v=6" defer></script>
+<script src="./imsak-calendar.js?v=2" defer></script>
+<script src="./notify.js?v=2" defer></script>
 
 <script>
 (function(){
@@ -1059,7 +1060,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 })();
 </script>
   <div class="ibt-scrim" id="ibt-scrim" hidden></div>
-  <section class="ibt-sheet" id="ibt-sheet" role="dialog" aria-modal="true" aria-labelledby="ibt-title" aria-hidden="true" tabindex="-1">
+  <section class="ibt-sheet" id="ibt-sheet" role="dialog" aria-modal="true" aria-labelledby="ibt-title" aria-hidden="true" inert tabindex="-1">
     <header class="ibt-head">
       <div>
         <h2 class="ibt-h" id="ibt-title">الابتهالات</h2>
@@ -1075,8 +1076,15 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
     <ul class="ibt-list" id="ibt-list" aria-label="ابتهالات مختارة"></ul>
     <p class="ibt-credit">المصدر: إذاعة القرآن الكريم المصرية (<a href="https://misrquran.gov.eg/" target="_blank" rel="noopener noreferrer">misrquran.gov.eg</a>). الصوت بيتشغّل من عندهم مباشرة، والحقوق محفوظة لأصحابها، والموقع غير تابع للإذاعة.</p>
   </section>
-  <script src="./ibtihal.js?v=9" defer></script>
-<script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>
-<script src="./lang-switch.js?v=1" defer></script>
+  
+<script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
+<script>
+/* الابتهالات وقائمة اللغات مش محتاجين يتحمّلوا قبل أول رسم: الابتهالات ورقة مخفية،
+   وقائمة اللغات بتشتغل على ماركب موجود أصلاً. بنحمّلهم بعد ما الصفحة تبقى جاهزة. */
+(function(){var files=["./ibtihal.js?v=11","./lang-switch.js?v=2"];var sent=false;
+function load(){if(sent)return;sent=true;files.forEach(function(src){var s=document.createElement('script');s.src=src;s.defer=true;document.body.appendChild(s);});}
+function go(){(window.requestIdleCallback||function(f){setTimeout(f,150)})(load,{timeout:2500});}
+if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});})();
+</script>
 </body>
 </html>
