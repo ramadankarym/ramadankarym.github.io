@@ -1,0 +1,62 @@
+name: Review check
+
+# المراجعة المستقلة بتتسجل كومنت على الـ PR، والكومنت بييجي بعد ما الـ CI يخلص.
+# علشان الـ PR ما يفضلش أحمر مستني إعادة تشغيل بإيد حد، الـ workflow ده بيسمع
+# الكومنتات وبيحط status اسمه `review` على الكوميت نفسه:
+#   review:PASS sha=<head> by=<name>  → success
+#   review:FAIL ...                   → failure
+# كوميت جديد بيبدأ من غير status، يعني لازم مراجعة على الكوميت الجديد.
+# الـ status ده هو اللي مطلوب في قواعد main، مش كومنت بحاله.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+jobs:
+  review:
+    # الريبو عام: أي حساب على جيت هب يقدر يكومنت، فالتوقيع بيقبل بس من حساب
+    # من أصحاب الريبو، بالاسم. مش بنستخدم author_association لأنه بيرجّع
+    # CONTRIBUTOR لصاحب الريبو نفسه (عضويته في المنظمة مخفية)، يعني كان هيسيب
+    # كل مراجعة حقيقية من غير status. لأي مراجع تاني: ضيف اسمه في اللستة دي.
+    if: >-
+      github.event.issue.pull_request &&
+      contains(fromJSON('["HamadaZakaria"]'), github.event.comment.user.login)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Post the review status on the PR head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          BODY: ${{ github.event.comment.body }}
+        run: |
+          set -euo pipefail
+          verdict=$(printf '%s' "$BODY" | sed -n 's/.*review:\(PASS\|FAIL\)[[:space:]]\+sha=\([0-9a-f]\{7,40\}\).*/\1 \2/p' | head -1)
+          if [ -z "$verdict" ]; then
+            echo "الكومنت مش مراجعة، مفيش حاجة تتعمل."
+            exit 0
+          fi
+          state=$(echo "$verdict" | cut -d' ' -f1)
+          sha=$(echo "$verdict" | cut -d' ' -f2)
+          head=$(curl -sS -H "authorization: Bearer $GH_TOKEN" -H "accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/pulls/$NUMBER" | jq -r .head.sha)
+          if [ "${head#"$sha"}" != "$head" ]; then
+            if [ "$state" = "PASS" ]; then
+              target=success; desc="independent review recorded on this commit"
+            else
+              target=failure; desc="the reviewer asked for changes"
+            fi
+          else
+            target=failure; desc="the review is on an older commit; review the current head"
+          fi
+          curl -sS -o /dev/null -w "status %{http_code}\n" -X POST \
+            -H "authorization: Bearer $GH_TOKEN" -H "accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/statuses/$head" \
+            -d "{\"state\":\"$target\",\"context\":\"review\",\"description\":\"$desc\"}"
+          echo "review → $target on ${head:0:7}"
