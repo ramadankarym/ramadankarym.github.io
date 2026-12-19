@@ -63,15 +63,19 @@ const panels = [
     groups: [
       {
         label: 'الهوية',
-        items: ['brand/tokens.json', 'brand/assets/', 'ramadan-logo.svg', 'docs/screenshots/'],
+        items: ['brand/tokens.json', 'brand/assets/', 'ramadan-logo.svg'],
       },
       {
-        label: 'الخطوط والصور',
-        items: ['fonts/ · *.woff2', 'schedule-images/', 'schedule-videos/', 'social-card.png'],
+        label: 'الخطوط',
+        items: ['fonts/', '*.woff2', 'OFL-fonts.txt'],
+      },
+      {
+        label: 'الصور والوسائط',
+        items: ['schedule-images/', 'schedule-videos/', 'social-card.png', 'music-loop.mp3', 'docs/screenshots/'],
       },
       {
         label: 'مكتبات',
-        items: ['vendor/hls.min.js', 'music-loop.mp3'],
+        items: ['vendor/hls.min.js'],
       },
     ],
   },
@@ -81,7 +85,7 @@ const panels = [
     groups: [
       {
         label: 'الإمساكية',
-        items: ['tools/imsakiyya/build.mjs', 'validate.mjs · guard.mjs', 'tools/imsakiyya/*.json'],
+        items: ['tools/imsakiyya/build.mjs', 'tools/imsakiyya/validate.mjs', 'tools/imsakiyya/guard.mjs', 'tools/imsakiyya/*.json'],
       },
       {
         label: 'المولّدات',
@@ -99,7 +103,7 @@ const panels = [
     groups: [
       {
         label: 'وركفلوهات',
-        items: ['preflight.yml', 'review-check.yml', 'schedule-facebook-posts.yml', 'verify-telegram-mirror.yml', 'weekly-report.yml'],
+        items: ['.github/workflows/preflight.yml', '.github/workflows/review-check.yml', '.github/workflows/schedule-facebook-posts.yml', '.github/workflows/verify-telegram-mirror.yml', '.github/workflows/weekly-report.yml'],
       },
       {
         label: 'سكربتات',
@@ -185,7 +189,12 @@ panels.forEach((p, i) => {
     y += GROUP_LABEL_H;
     for (const item of g.items) {
       out.push(`<rect x="${x + 16}" y="${y}" width="${PANEL_W - 32}" height="${CHIP_H}" rx="9" fill="${C.ink3}" stroke="${C.line}" stroke-width="1"/>`);
-      out.push(`<text x="${x + PANEL_W - 30}" y="${y + 22}" font-size="15.5" fill="${C.cream}" text-anchor="end" direction="ltr" xml:space="preserve">${esc(item)}</text>`);
+      // Long paths shrink instead of overflowing the chip. 0.55em per character
+      // is a safe average for this stack in Latin; Arabic labels keep 15.5px.
+      const room = PANEL_W - 32 - 26;
+      let size = 15.5;
+      while (size > 11 && item.length * size * 0.55 > room) size -= 0.5;
+      out.push(`<text x="${x + PANEL_W - 30}" y="${y + 22}" font-size="${size}" fill="${C.cream}" text-anchor="end" direction="ltr" xml:space="preserve">${esc(item)}</text>`);
       y += CHIP_H + CHIP_GAP;
     }
     y += GROUP_GAP - CHIP_GAP;
