@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1156" viewBox="0 0 1480 1156" role="img" aria-labelledby="mapTitle mapDesc" font-family='Tajawal, Cairo, "Segoe UI", system-ui, sans-serif'>
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1238" viewBox="0 0 1480 1238" role="img" aria-labelledby="mapTitle mapDesc" font-family='Tajawal, Cairo, "Segoe UI", system-ui, sans-serif'>
 <title id="mapTitle">خريطة ريبو رمضان كريم</title>
 <desc id="mapDesc">أربع مجموعات: الواجهة، المحتوى والأصول، أدوات البناء، والأتمتة.</desc>
 <defs>
@@ -9,7 +9,7 @@
     <path d="M0 0 L10 5 L0 10 z" fill="#e4c783" opacity=".75"/>
   </marker>
 </defs>
-<rect width="1480" height="1156" fill="url(#bg)"/>
+<rect width="1480" height="1238" fill="url(#bg)"/>
 <g text-anchor="end">
   <text x="1444" y="62" font-size="40" font-weight="700" fill="#e4c783">خريطة الريبو</text>
   <text x="1444" y="98" font-size="19" fill="#a9bdb0">أربع مجموعات: الواجهة، المحتوى والأصول، أدوات البناء، والأتمتة — كل ملف في مكانه</text>
@@ -156,17 +156,17 @@
 <text x="346" y="713" font-size="15.5" fill="#fff9e9" text-anchor="end" direction="ltr" xml:space="preserve">schedule/posts.json</text>
 </g>
 <g>
-  <rect x="36" y="904" width="1042" height="200" rx="16" fill="#0b241e" stroke="rgba(235, 218, 173, .18)" stroke-width="1.4"/>
-  <text x="1030" y="938" font-size="17" font-weight="700" fill="#e4c783" text-anchor="end">إزاي تقرا الخريطة</text>
-  <text x="1030" y="962" font-size="14" fill="#a9bdb0" text-anchor="end">كل سهم معناه: المجموعة اللي على الشمال بتغذّي اللي على يمينها</text>
-<circle cx="1044" cy="977" r="4" fill="#e4c783" opacity=".8"/>
-<text x="1030" y="982" font-size="15.5" fill="#fff9e9" text-anchor="end">الأتمتة تشغّل السكربتات على جدول، والسكربتات تكتب في طابور النشر</text>
-<circle cx="1044" cy="1011" r="4" fill="#e4c783" opacity=".8"/>
-<text x="1030" y="1016" font-size="15.5" fill="#fff9e9" text-anchor="end">أدوات البناء تولّد صفحات الموقع وملفاته من ملفات الإدخال</text>
-<circle cx="1044" cy="1045" r="4" fill="#e4c783" opacity=".8"/>
-<text x="1030" y="1050" font-size="15.5" fill="#fff9e9" text-anchor="end">المحتوى والأصول تغذّي الصفحات: الصور والفيديو والخطوط والهوية</text>
+  <rect x="871" y="986" width="573" height="200" rx="16" fill="#0b241e" stroke="rgba(235, 218, 173, .18)" stroke-width="1.4"/>
+  <text x="1396" y="1020" font-size="17" font-weight="700" fill="#e4c783" text-anchor="end">إزاي تقرا الخريطة</text>
+  <text x="1396" y="1044" font-size="14" fill="#a9bdb0" text-anchor="end">كل سهم معناه: المجموعة اللي على الشمال بتغذّي اللي على يمينها</text>
+<circle cx="1410" cy="1059" r="4" fill="#e4c783" opacity=".8"/>
+<text x="1396" y="1064" font-size="15.5" fill="#fff9e9" text-anchor="end">الأتمتة تشغّل السكربتات على جدول، والسكربتات تكتب في طابور النشر</text>
+<circle cx="1410" cy="1093" r="4" fill="#e4c783" opacity=".8"/>
+<text x="1396" y="1098" font-size="15.5" fill="#fff9e9" text-anchor="end">أدوات البناء تولّد صفحات الموقع وملفاته من ملفات الإدخال</text>
+<circle cx="1410" cy="1127" r="4" fill="#e4c783" opacity=".8"/>
+<text x="1396" y="1132" font-size="15.5" fill="#fff9e9" text-anchor="end">المحتوى والأصول تغذّي الصفحات: الصور والفيديو والخطوط والهوية</text>
 </g>
 <g text-anchor="middle">
-  <text x="740" y="1150" font-size="14" fill="#a9bdb0" opacity=".75">الخريطة مولّدة من سكربت في الريبو، والألوان والخطوط من ملف الهوية</text>
+  <text x="740" y="1232" font-size="14" fill="#a9bdb0" opacity=".75">الخريطة مولّدة من سكربت في الريبو، والألوان والخطوط من ملف الهوية</text>
 </g>
 </svg>

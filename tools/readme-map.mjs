@@ -133,25 +133,33 @@ function panelHeight(p) {
 const heights = panels.map(panelHeight);
 const maxH = Math.max(...heights);
 
-// Legend geometry: it sits under the three feeding columns, so the canvas height
-// is whichever is lower, the tallest panel or the legend, plus a margin.
-const legendW = PANEL_W * 3 + GAP * 2;
-const legendX = PAD;
-const legendY = PANEL_TOP + Math.max(heights[1], heights[2], heights[3]) + 24;
+// Legend geometry: a box only as wide as its own text, right-aligned under the
+// panels. Text width is estimated per character (Latin runs are wider than
+// Arabic ones) and the browser-measured check keeps it honest.
+// Deliberately generous: an underestimate squeezes the text against the frame,
+// and the frame has to hold the widest line with a real margin on both sides.
+const estW = (t, size) =>
+  [...t].reduce((a, ch) => a + (/[A-Za-z0-9._/*-]/.test(ch) ? size * 0.60 : size * 0.485), 0);
+
 const legendLines = [
   'الأتمتة تشغّل السكربتات على جدول، والسكربتات تكتب في طابور النشر',
   'أدوات البناء تولّد صفحات الموقع وملفاته من ملفات الإدخال',
   'المحتوى والأصول تغذّي الصفحات: الصور والفيديو والخطوط والهوية',
 ];
+const legendSub = 'كل سهم معناه: المجموعة اللي على الشمال بتغذّي اللي على يمينها';
 const LEGEND_PAD = 26;
-const LEGEND_HEAD = 78; // title + explanation above the bullets
+const LEGEND_BULLET = 34; // bullet dot + its gap, to the right of each line
+const LEGEND_HEAD = 78;
 const LEGEND_STEP = 34;
+const legendTextW = Math.max(estW(legendSub, 14), ...legendLines.map((l) => estW(l, 15.5)));
+const legendW = Math.round(legendTextW + LEGEND_PAD * 2 + LEGEND_BULLET + 6);
+const legendX = W - PAD - legendW;
+const legendY = PANEL_TOP + maxH + 26;
 const legendH = LEGEND_HEAD + legendLines.length * LEGEND_STEP + 20;
 
+const H = Math.max(PANEL_TOP + maxH, legendY + legendH) + 52;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-const H = Math.max(PANEL_TOP + maxH, legendY + legendH) + 52;
 
 const out = [];
 out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="mapTitle mapDesc" font-family='${FONT}'>`);
@@ -216,7 +224,7 @@ panels.forEach((p, i) => {
 out.push(`<g>
   <rect x="${legendX}" y="${legendY}" width="${legendW}" height="${legendH}" rx="16" fill="${C.nightSoft}" stroke="${C.line}" stroke-width="1.4"/>
   <text x="${legendX + legendW - LEGEND_PAD - 22}" y="${legendY + 34}" font-size="17" font-weight="700" fill="${C.gold}" text-anchor="end">إزاي تقرا الخريطة</text>
-  <text x="${legendX + legendW - LEGEND_PAD - 22}" y="${legendY + 58}" font-size="14" fill="${C.muted}" text-anchor="end">كل سهم معناه: المجموعة اللي على الشمال بتغذّي اللي على يمينها</text>`);
+  <text x="${legendX + legendW - LEGEND_PAD - 22}" y="${legendY + 58}" font-size="14" fill="${C.muted}" text-anchor="end">${esc(legendSub)}</text>`);
 legendLines.forEach((line, i) => {
   const ly = legendY + LEGEND_HEAD + i * LEGEND_STEP;
   out.push(`<circle cx="${legendX + legendW - LEGEND_PAD - 8}" cy="${ly - 5}" r="4" fill="${C.gold}" opacity=".8"/>`);
