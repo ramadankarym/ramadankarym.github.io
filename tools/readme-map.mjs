@@ -141,7 +141,7 @@ const legendPoints = [
   'المحتوى والأصول تغذّي الصفحات',
 ];
 
-const H = PANEL_TOP + maxH + 40;
+const H = PANEL_TOP + maxH + 132;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -213,9 +213,22 @@ panels.forEach((p, i) => {
   }
 });
 
+// Footer: every one of our links, quiet and small, then how the map is made.
+// The URLs stay Latin-only so the bidi algorithm cannot shuffle them.
+const linkLines = [
+  'ramadankarym.github.io  •  youtube.com/@ramadankareem_eg  •  facebook.com/RamadanKarym1448',
+  'facebook.com/groups/ramadankarem1  •  chat.whatsapp.com/BnFgo6SITL71IDhUFScol3',
+  't.me/ramadankarym_eg  •  tiktok.com/@ramadankarym  •  instagram.com/ramadankarym2027',
+];
+const linksTop = PANEL_TOP + maxH + 26;
+linkLines.forEach((line, i) => {
+  out.push(`<text x="${W / 2}" y="${linksTop + i * 22}" font-size="12.5" fill="${C.muted}" opacity=".8" text-anchor="middle" direction="ltr" xml:space="preserve">${esc(line)}</text>`);
+});
+const noteY = linksTop + linkLines.length * 22 + 14;
+
 // Footer note: how the map is produced.
 out.push(`<g text-anchor="middle">
-  <text x="${W / 2}" y="${PANEL_TOP + maxH + 30}" font-size="14" fill="${C.muted}" opacity=".75">الخريطة مولّدة من سكربت في الريبو، والألوان والخطوط من ملف الهوية</text>
+  <text x="${W / 2}" y="${noteY}" font-size="13.5" fill="${C.muted}" opacity=".75">الخريطة مولّدة من سكربت في الريبو، والألوان والخطوط من ملف الهوية</text>
 </g>`);
 
 out.push('</svg>');

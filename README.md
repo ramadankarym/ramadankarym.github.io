@@ -60,6 +60,7 @@
 
 ## 📣 تابعونا
 
+- الموقع: https://ramadankarym.github.io/
 - الصفحة: https://www.facebook.com/RamadanKarym1448
 - المجموعة: https://www.facebook.com/groups/ramadankarem1
 - تيك توك: https://www.tiktok.com/@ramadankarym
@@ -216,7 +217,11 @@
 
 ![خريطة ريبو رمضان كريم: الواجهة، المحتوى والأصول، أدوات البناء، والأتمتة](docs/repo-map.svg)
 
-الخريطة مولّدة من `tools/readme-map.mjs` (Node من غير أي حزم)، والألوان والخطوط من `brand/tokens.json`. بعد أي تغيير في بنية الريبو: `node tools/readme-map.mjs` وبعدها كوميت لـ`docs/repo-map.svg` — التعديل بيتعمل في السكربت، مش في ملف الـSVG.
+الخريطة مولّدة من `tools/readme-map.mjs` (Node من غير أي حزم)، والألوان والخطوط من `brand/tokens.json`.
+
+[الموقع](https://ramadankarym.github.io/) · [يوتيوب](https://www.youtube.com/@ramadankareem_eg) · [فيسبوك](https://www.facebook.com/RamadanKarym1448) · [المجموعة](https://www.facebook.com/groups/ramadankarem1) · [واتساب](https://chat.whatsapp.com/BnFgo6SITL71IDhUFScol3) · [تليجرام](https://t.me/ramadankarym_eg) · [تيك توك](https://www.tiktok.com/@ramadankarym) · [إنستجرام](https://www.instagram.com/ramadankarym2027/)
+
+بعد أي تغيير في بنية الريبو: `node tools/readme-map.mjs` وبعدها كوميت لـ`docs/repo-map.svg` — التعديل بيتعمل في السكربت، مش في ملف الـSVG.
 
 ## 🙏 الشكر والتراخيص
 
