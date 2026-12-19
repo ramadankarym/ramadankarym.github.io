@@ -1,0 +1,74 @@
+name: Telegram channel — الكارت والعداد
+
+# Version B for the channel @ramadankarym_eg: the day's card as a picture, one pinned
+# counter message edited every day, and the imsakiyya when it is switched on.
+#
+# Version A is verify-telegram-mirror.yml (it mirrors a confirmed Facebook post as text).
+# Run one at a time: both post to the same channel. This workflow stays off until the
+# repository variable TELEGRAM_RICH_ENABLED is 'true'.
+on:
+  schedule:
+    # 16:00 Cairo. The run holds until the channel's 19:00 slot and posts then, so a late
+    # fire still lands before the slot instead of missing it: every fire of the Facebook
+    # workflow so far arrived 2h53m to 4h44m after its cron.
+    - cron: '0 16 * * *'
+      timezone: 'Africa/Cairo'
+    # 18:45 Cairo: a second chance if the first fire is lost. schedule/telegram.json
+    # records what already went out, so a second run cannot post the same card twice.
+    - cron: '45 18 * * *'
+      timezone: 'Africa/Cairo'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: print the payloads and send nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-channel
+  cancel-in-progress: false
+
+jobs:
+  channel:
+    # A dry dispatch is allowed while the switch is off, so the payloads can be checked
+    # from the Actions tab without posting anything. A live run needs the switch.
+    if: >-
+      vars.TELEGRAM_RICH_ENABLED == 'true' ||
+      (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Note when this job started
+        # The script reads this so its wait for 19:00 never runs into the 6h job ceiling.
+        run: echo "$(date +%s)" > "$RUNNER_TEMP/job-start"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '22'
+
+      - name: Post the card, the counter and the imsakiyya
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) || 'false' }}
+          JOB_START_FILE: ${{ runner.temp }}/job-start
+        run: node scripts/post-to-telegram.mjs
+
+      - name: Record what went out
+        if: always()
+        run: |
+          if [ -z "$(git status --porcelain schedule/telegram.json)" ]; then
+            echo "schedule/telegram.json unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add schedule/telegram.json
+          git commit -m "schedule: record telegram deliveries (run ${{ github.run_id }}) [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
