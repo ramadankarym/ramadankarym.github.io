@@ -65,20 +65,54 @@ function prayerBox(lang) {
   return {rows, where, date, next};
 }
 
+/* ---------- الحماية قبل أي كتابة: الرقم ميرجعش لورا وميقفزش ---------- */
+const problems = [];
+if (process.env.ALLOW_JUMP !== '1') {
+  const oldDays = unNum(cell(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), 'days'));
+  if (Number.isFinite(oldDays)) {
+    if (parts.days > oldDays) problems.push('العدد رجع لورا: ' + oldDays + ' → ' + parts.days + ' (بيقل يوم كل يوم، مبيزيدش)');
+    else if (oldDays - parts.days > 1) problems.push('العدد قفز: ' + oldDays + ' → ' + parts.days + ' (أكتر من يوم في مرة)');
+  }
+}
+if (problems.length) {
+  console.error('وقفت من غير ما أكتب حاجة:\n- ' + problems.join('\n- ') + '\nلو ده مقصود، شغّل بـ ALLOW_JUMP=1');
+  process.exit(1);
+}
+
 /* ---------- الكتابة ---------- */
 let touched = 0;
+const changed = [];
 function edit(file, fn) {
   const p = path.join(ROOT, file);
   const before = fs.readFileSync(p, 'utf8');
   const after = fn(before);
-  if (after !== before) { fs.writeFileSync(p, after); touched++; }
-  return after;
+  if (after !== before) { fs.writeFileSync(p, after); touched++; changed.push(file); }
+  return {before, after};
+}
+/* بيطلّع الرقم من الـHTML زي ما هو مكتوب (عربي أو إنجليزي) */
+function cell(html, id) {
+  const m = html.match(new RegExp('id="' + id + '">([^<]*)<'));
+  return m ? m[1] : null;
+}
+function dayCell(html) {
+  const m = html.match(/<b data-days-left>([^<]*)<\/b>/);
+  return m ? m[1] : null;
+}
+function listRows(html) {
+  const m = html.match(/<ul id="pt-list">[\s\S]*?<\/ul>/);
+  if (!m) return [];
+  return [...m[0].matchAll(/<li[^>]*><span>([^<]*)<\/span><b>([^<]*)<\/b><\/li>/g)].map((x) => x[1] + ' ' + x[2]);
+}
+function unNum(text) {
+  if (text == null) return NaN;
+  return Number(String(text).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9]/g, ''));
 }
 function must(html, re, what) { if (!re.test(html)) throw new Error('مفيش مطابقة لـ' + what); return html; }
 
+const seen = {};
 for (const [file, lang] of [['index.html', 'ar'], ['en/index.html', 'en']]) {
   const box = prayerBox(lang);
-  edit(file, (html) => {
+  const res = edit(file, (html) => {
     html = must(html, /(<span class="time-value[^"]*" id="days">)[^<]*(<\/span>)/, 'days');
     html = html.replace(/(<span class="time-value[^"]*" id="days">)[^<]*(<\/span>)/, (m, a, b) => a + num(parts.days, lang) + b);
     html = html.replace(/(<span class="time-value[^"]*" id="hours">)[^<]*(<\/span>)/, (m, a, b) => a + pad2(parts.hours, lang) + b);
@@ -89,6 +123,10 @@ for (const [file, lang] of [['index.html', 'ar'], ['en/index.html', 'en']]) {
     html = html.replace(/(<p class="pt-date" id="pt-date">)[\s\S]*?(<\/p>)/, (m, a, b) => a + box.date + b);
     return html;
   });
+  seen[lang] = {
+    before: {days: cell(res.before, 'days'), hours: cell(res.before, 'hours'), minutes: cell(res.before, 'minutes'), rows: listRows(res.before)},
+    after: {days: cell(res.after, 'days'), hours: cell(res.after, 'hours'), minutes: cell(res.after, 'minutes'), rows: listRows(res.after)},
+  };
 }
 
 const dayFiles = [];
@@ -100,15 +138,44 @@ for (const base of ['days', 'en/days']) {
     if (fs.existsSync(f)) dayFiles.push([path.relative(ROOT, f), base === 'en/days' ? 'en' : 'ar']);
   }
 }
+const newDays = parts.days;
+const dayBefore = {};
 for (const [file, lang] of dayFiles) {
-  edit(file, (html) => {
+  const res = edit(file, (html) => {
     html = must(html, /<b data-days-left>[^<]*<\/b>/, 'data-days-left in ' + file);
     html = html.replace(/(<b data-days-left>)[^<]*(<\/b>)/, (m, a, b) => a + num(parts.days, lang) + b);
     html = html.replace(/<p class="count" hidden>/, '<p class="count">');
     html = html.replace(/<p class="note" data-clock-fallback>/, '<p class="note" data-clock-fallback hidden>');
     return html;
   });
+  dayBefore[file] = dayCell(res.before);
 }
 
+
+/* ---------- التقرير ---------- */
+function line(lang, key, label) {
+  const b = seen[lang].before[key], a = seen[lang].after[key];
+  return label + ': ' + a + (b === a ? ' (زي ما هو)' : ' (كان ' + b + ')');
+}
+const report = [];
+report.push('العدّاد (عربي) — ' + line('ar', 'days', 'أيام') + ' · ' + line('ar', 'hours', 'ساعات') + ' · ' + line('ar', 'minutes', 'دقايق'));
+report.push('العدّاد (إنجليزي) — ' + line('en', 'days', 'days') + ' · ' + line('en', 'hours', 'hours') + ' · ' + line('en', 'minutes', 'minutes'));
+for (const [lang, label] of [['ar', 'المواقيت (عربي)'], ['en', 'المواقيت (إنجليزي)']]) {
+  const b = seen[lang].before.rows, a = seen[lang].after.rows;
+  if (!b.length) { report.push(label + ' — ' + a.join(' · ')); continue; }
+  const diffs = a.map((row, i) => (row !== b[i] ? row + ' (كان ' + (b[i] || '—') + ')' : null)).filter(Boolean);
+  report.push(label + ' — ' + (diffs.length ? diffs.length + ' اتغيروا: ' + diffs.join(' · ') : 'زي ما هي'));
+}
+const dayMoved = Object.entries(dayBefore).filter(([f]) => changed.includes(f)).length;
+report.push('صفحات الأيام — ' + dayFiles.length + ' صفحة، اتكتب فيهم ' + newDays + ' يوم، اتغيّر منهم ' + dayMoved);
+report.push('ملفات اتغيّرت — ' + touched);
+console.log(report.join('\n'));
+
 /* الثواني مش بتتكتب: بتتغير كل لحظة، والجافاسكريبت بيملاها أول ما الصفحة تفتح. */
-console.log(JSON.stringify({at: NOW.toISOString(), days: parts.days, hours: parts.hours, minutes: parts.minutes, dayPages: dayFiles.length, filesChanged: touched}, null, 1));
+if (process.env.RENDER_JSON === '1') {
+  console.log(JSON.stringify({at: NOW.toISOString(), days: parts.days, hours: parts.hours, minutes: parts.minutes, dayPages: dayFiles.length, filesChanged: touched, changed}, null, 1));
+}
+if (problems.length) {
+  console.error('\nمش هينفع أكمّل:\n- ' + problems.join('\n- ') + '\nلو ده مقصود، شغّل بـ ALLOW_JUMP=1');
+  process.exit(1);
+}
