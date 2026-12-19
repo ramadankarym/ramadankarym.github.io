@@ -143,7 +143,10 @@ const legendLines = [
   'أدوات البناء تولّد صفحات الموقع وملفاته من ملفات الإدخال',
   'المحتوى والأصول تغذّي الصفحات: الصور والفيديو والخطوط والهوية',
 ];
-const legendH = 34 + legendLines.length * 34;
+const LEGEND_PAD = 26;
+const LEGEND_HEAD = 78; // title + explanation above the bullets
+const LEGEND_STEP = 34;
+const legendH = LEGEND_HEAD + legendLines.length * LEGEND_STEP + 20;
 
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -169,7 +172,7 @@ out.push(`<g text-anchor="end">
   <text x="${W - PAD}" y="62" font-size="40" font-weight="700" fill="${C.gold}">خريطة الريبو</text>
   <text x="${W - PAD}" y="98" font-size="19" fill="${C.muted}">أربع مجموعات: الواجهة، المحتوى والأصول، أدوات البناء، والأتمتة — كل ملف في مكانه</text>
 </g>`);
-out.push(`<line x1="${PAD}" y1="112" x2="${W - PAD}" y2="112" stroke="${C.line}" stroke-width="1"/>`);
+out.push(`<line x1="${PAD}" y1="120" x2="${W - PAD}" y2="120" stroke="${C.line}" stroke-width="1"/>`);
 
 // Panels: first panel on the right (RTL reading order).
 panels.forEach((p, i) => {
@@ -212,12 +215,12 @@ panels.forEach((p, i) => {
 
 out.push(`<g>
   <rect x="${legendX}" y="${legendY}" width="${legendW}" height="${legendH}" rx="16" fill="${C.nightSoft}" stroke="${C.line}" stroke-width="1.4"/>
-  <text x="${legendX + legendW - 22}" y="${legendY + 32}" font-size="17" font-weight="700" fill="${C.gold}" text-anchor="end">إزاي تقرا الخريطة</text>
-  <text x="${legendX + legendW - 22}" y="${legendY + 58}" font-size="14" fill="${C.muted}" text-anchor="end">كل سهم معناه: المجموعة اللي على الشمال بتغذّي اللي على يمينها</text>`);
+  <text x="${legendX + legendW - LEGEND_PAD - 22}" y="${legendY + 34}" font-size="17" font-weight="700" fill="${C.gold}" text-anchor="end">إزاي تقرا الخريطة</text>
+  <text x="${legendX + legendW - LEGEND_PAD - 22}" y="${legendY + 58}" font-size="14" fill="${C.muted}" text-anchor="end">كل سهم معناه: المجموعة اللي على الشمال بتغذّي اللي على يمينها</text>`);
 legendLines.forEach((line, i) => {
-  const ly = legendY + 88 + i * 34;
-  out.push(`<circle cx="${legendX + legendW - 30}" cy="${ly - 5}" r="4" fill="${C.gold}" opacity=".8"/>`);
-  out.push(`<text x="${legendX + legendW - 46}" y="${ly}" font-size="15.5" fill="${C.cream}" text-anchor="end">${esc(line)}</text>`);
+  const ly = legendY + LEGEND_HEAD + i * LEGEND_STEP;
+  out.push(`<circle cx="${legendX + legendW - LEGEND_PAD - 8}" cy="${ly - 5}" r="4" fill="${C.gold}" opacity=".8"/>`);
+  out.push(`<text x="${legendX + legendW - LEGEND_PAD - 22}" y="${ly}" font-size="15.5" fill="${C.cream}" text-anchor="end">${esc(line)}</text>`);
 });
 out.push(`</g>`);
 
