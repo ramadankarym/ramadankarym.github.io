@@ -104,7 +104,12 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 .follow a { width: 100% !important; min-width: 0; }
 .follow #pi-entry { background: #d9b467; border-color: #d9b467; color: #21180b; }
 .follow #pi-entry:hover { background: #e4c783; border-color: #e4c783; }
-.imsak-block .ib-cal{display:flex;width:100%;max-width:360px;height:46px;min-height:46px;margin:10px auto 0;font-size:13.5px;font-weight:700}</style>
+.imsak-block .ib-cal{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:360px;min-height:46px;margin:12px auto 0;padding:0 16px;border:1px solid rgba(228,199,131,.42);border-radius:999px;background:rgba(228,199,131,.08);color:#f5deb0;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:background .16s ease,border-color .16s ease}
+.imsak-block .ib-cal:hover,.imsak-block .ib-cal:focus-visible{border-color:rgba(228,199,131,.72);background:rgba(228,199,131,.15)}
+.imsak-block .ib-cal[aria-busy="true"]{opacity:.65;cursor:progress}
+.imsak-block .ib-cal-note{margin:8px 0 0;color:#8fa496;font-size:11.5px;line-height:1.65}
+.imsak-block .ib-cal-status{margin:8px 0 0;color:#cfe3d6;font-size:12.5px;line-height:1.75}
+.imsak-block .ib-cal-status.err{color:#f0b0a0}</style>
       <link rel="stylesheet" href="../v10.css?v=15" />
     <style>
       /* English wordmark is Latin script and much wider than the Arabic one the v10
@@ -492,7 +497,9 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
               <p class="ib-sub">Pick your governorate to see imsak and iftar times.<br>From your governorate page you can download the full imsakiyya.</p>
               <nav class="imsak-govs" aria-label="Ramadan 1448 imsakiyya by governorate"><a href="./imsakiyya/cairo/">Cairo</a><a href="./imsakiyya/giza/">Giza</a><a href="./imsakiyya/alexandria/">Alexandria</a><a href="./imsakiyya/dakahlia/">Dakahlia</a><a href="./imsakiyya/asyut/">Asyut</a><a href="./imsakiyya/aswan/">Aswan</a></nav>
               <a class="ib-cta" href="./imsakiyya/">All governorates →</a>
-              <a class="share-button ib-cal" href="./imsakiyya/"><svg class="btn-ico" aria-hidden="true"><use href="#i-calendar-plus"/></svg><span>See your governorate&#39;s imsakiyya</span></a>
+              <button class="ib-cal" id="imsak-cal" type="button"><svg class="btn-ico" aria-hidden="true"><use href="#i-calendar-plus"/></svg><span id="imsak-cal-label">Add your governorate&#39;s imsakiyya to your calendar</span></button>
+              <p class="ib-cal-note" id="imsak-cal-note">30 days in one file &middot; opens in Apple, Google and Samsung calendars</p>
+              <p class="ib-cal-status" id="imsak-cal-status" role="status" aria-live="polite" hidden></p>
             </div>
           </div>
         </section>
@@ -687,6 +694,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
   <script src="../rk-layout.js?v=3" defer></script>
   <script src="../prayer-times-en.js?v=1" defer></script>
   <script src="../prayer-times.js?v=5" defer></script>
+<script src="../imsak-calendar.js?v=1" defer></script>
 <script src="../notify.js?v=1" defer></script>
 
 <script>
