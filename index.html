@@ -42,8 +42,8 @@
     <link rel="apple-touch-icon" href="./apple-touch-logo.png" />
     <script>if ('serviceWorker' in navigator) { var hadController=!!navigator.serviceWorker.controller;var swRef=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadController||swRef)return;swRef=true;window.location.reload();}); window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); }); }</script>
     <script src="./hijri.js?v=1"></script>
-    <script src="./countdown-core.js?v=24"></script>
-    <script src="./app.js?v=30" defer></script>
+    <script src="./countdown-core.js?v=25"></script>
+    <script src="./app.js?v=31" defer></script>
     <script src="./pi-signin.js?v=5" defer></script>
     <script src="./v10.js?v=28" type="module"></script>
     <script>
@@ -500,7 +500,7 @@ body.hc-locked{ overflow:hidden; }
             <div class="date-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M7 3v3m10-3v3M4.5 9.5h15M5.8 5h12.4A1.8 1.8 0 0 1 20 6.8v11.4a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.2V6.8A1.8 1.8 0 0 1 5.8 5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 13h2m4 0h2m-8 3h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
             </div>
-            <div class="date-copy"><span class="date-caption">الموعد المتوقع</span><button class="date-highlight" id="date-highlight" type="button" aria-label="١ رمضان ١٤٤٨ هـ، اضغط للاحتفال برمضان"><span class="dh-spark" aria-hidden="true">✦</span><strong id="ramadan-date">١ رمضان ١٤٤٨ هـ</strong><span class="dh-spark" aria-hidden="true">✦</span></button><span class="date-tap-hint">اضغط للاحتفال</span><span class="gregorian-date" id="gregorian-date">الاثنين، ٨ فبراير ٢٠٢٧</span><span class="sunset-date" id="sunset-date">غروب المنصورة، الدقهلية المتوقع: الأحد، ٧ فبراير، ٥:٣٤ م</span></div>
+            <div class="date-copy"><span class="date-caption">الموعد المتوقع</span><button class="date-highlight" id="date-highlight" type="button" aria-label="١ رمضان ١٤٤٨ هـ، اضغط للاحتفال برمضان"><span class="dh-spark" aria-hidden="true">✦</span><strong id="ramadan-date">١ رمضان ١٤٤٨ هـ</strong><span class="dh-spark" aria-hidden="true">✦</span></button><span class="date-tap-hint">اضغط للاحتفال</span><span class="gregorian-date" id="gregorian-date">الاثنين، ٨ فبراير ٢٠٢٧</span><span class="sunset-date" id="sunset-date">غروب القاهرة المتوقع: الأحد، ٧ فبراير، ٥:٣٦ م</span></div>
             <span class="date-arrow" aria-hidden="true">✦</span>
           </div>
 
@@ -763,7 +763,7 @@ body.hc-locked{ overflow:hidden; }
       <p class="made-by">جميع الحقوق محفوظة <a class="brand-link" href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener"><span class="rk-wordmark">رمضان كريم</span></a><br><a href="./card/">كارت تهنئة للعيلة والأحباب</a> &middot; <a href="./qada/">قضاء الصيام</a> &middot; <a href="./about/">من نحن</a> &middot; <a href="./terms/">شروط الاستخدام</a> &middot; <a href="./privacy/">سياسة الخصوصية</a> &middot; <a href="./ramadan-2027-egypt/">موعد رمضان ٢٠٢٧ في مصر</a> &middot; <a href="./ramadan-1448-gregorian/">رمضان ١٤٤٨ كم يوافق ميلادي</a> &middot; <a href="./embed/">ضمّن العداد في موقعك</a></p>
       <p class="disclaimer music-credit">الموسيقى: «Desert City» تأليف Kevin MacLeod (incompetech.com)، مرخّصة برخصة <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
       <p class="disclaimer music-credit radio-credit">إذاعة القرآن الكريم: بث مباشر من المصدر الرسمي لإذاعة القرآن الكريم من القاهرة (<a href="https://misrquran.gov.eg/" target="_blank" rel="noopener noreferrer">misrquran.gov.eg</a>). الحقوق محفوظة لأصحابها، والموقع غير تابع للإذاعة.</p>
-      <p class="disclaimer" id="date-note">التاريخ تقديري، ووقت الغروب محسوب لمنطقتك (المنصورة، الدقهلية، مصر) من المنطقة الزمنية لجهازك وقد يختلف قليلًا داخل البلد الواحد؛ والإعلان الرسمي يعتمد رؤية الهلال والجهة المختصة في بلدك.</p>
+      <p class="disclaimer" id="date-note">التاريخ تقديري، ووقت الغروب محسوب لمنطقتك (القاهرة، مصر) من المنطقة الزمنية لجهازك وقد يختلف قليلًا داخل البلد الواحد؛ والإعلان الرسمي يعتمد رؤية الهلال والجهة المختصة في بلدك.</p>
     </div>
   <script>
 (function(){try{var H=location.hostname;if(H!=='ramadankarym.github.io')return;var B='https://ramadankarym.goatcounter.com/count';
