@@ -1,0 +1,14 @@
+{
+  "chat_id": "@ramadankarym_eg",
+  "post_time": "19:00",
+  "countdown": {
+    "enabled": true,
+    "pinned_message_id": null,
+    "last_edit_date": null,
+    "text": "🌙 باقي {n} يوم على رمضان ١٤٤٨\n\nالعداد بيعدّ معاك ثانية بثانية، ومعاه إمساكية كل محافظة وكارت تهنئة:\n👇\n🔗 https://ramadankarym.github.io/\n#رمضان_كريم #عداد_رمضان #كم_باقي",
+    "zero_text": "🌙 رمضان كريم — النهاردة أول ليلة في رمضان ١٤٤٨\n\nكل سنة وأنت طيب، والعداد بقى للعيد:\n👇\n🔗 https://ramadankarym.github.io/\n#رمضان_كريم #عيد_الفطر",
+    "image": "social-card-v2.png",
+    "fallback_image": "social-card-v2.png"
+  },
+  "sent": {}
+}
