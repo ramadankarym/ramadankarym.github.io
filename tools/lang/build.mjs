@@ -306,8 +306,8 @@ const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" w
 const TG = 'https://t.me/ramadankarym_eg';
 const followRow = (L) => `<nav class="follow" aria-label="${L.social[5]}">
   <span class="follow-label">${L.social[5]}</span>
-  <a href="https://www.facebook.com/share/1EBsuiFdBc/" target="_blank" rel="noopener">${L.social[0]}</a>
-  <a href="https://www.facebook.com/share/g/1ECezVvJub/" target="_blank" rel="noopener">${L.social[1]}</a>
+  <a href="https://www.facebook.com/RamadanKarym1448" target="_blank" rel="noopener">${L.social[0]}</a>
+  <a href="https://www.facebook.com/groups/ramadankarem1" target="_blank" rel="noopener">${L.social[1]}</a>
   <a href="${WA}" target="_blank" rel="noopener">${L.social[2]}</a>
   <a href="${TG}" target="_blank" rel="noopener">${L.social[3]}</a>
   <a href="https://www.tiktok.com/@ramadankarym" target="_blank" rel="noopener">${L.social[4]}</a>

@@ -60,8 +60,8 @@
 
 ## 📣 تابعونا
 
-- الصفحة: https://www.facebook.com/share/1EBsuiFdBc/
-- المجموعة: https://www.facebook.com/share/g/1ECezVvJub/
+- الصفحة: https://www.facebook.com/RamadanKarym1448
+- المجموعة: https://www.facebook.com/groups/ramadankarem1
 - تيك توك: https://www.tiktok.com/@ramadankarym
 - يوتيوب: https://www.youtube.com/@ramadankareem_eg
 - إنستجرام: https://www.instagram.com/ramadankarym2027/
