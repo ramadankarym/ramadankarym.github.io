@@ -116,7 +116,7 @@ for(const g of govs){
     .replaceAll('{{TCIFTAR}}',t12(...first.maghrib))
     .replaceAll('{{TCFAST}}',fastLen(first.fajr[0]*60+first.fajr[1],first.maghrib[0]*60+first.maghrib[1]))
     .replaceAll('{{CANONICAL}}',`https://ramadankarym.github.io/imsakiyya/${g.slug}/`)
-    .replaceAll('{{H1}}',`إمساكية رمضان ١٤٤٨ في ${g.gov}`)
+    .replaceAll('{{H1}}',`إمساكية رمضان ٢٠٢٧ في ${g.gov}`)
     .replaceAll('{{WHERE}}',(g.city===g.gov?`محافظة ${g.gov}`:`${g.city} · محافظة ${g.gov}`)+' · '+ar(RAMADAN_DAYS)+' يوم')
     .replaceAll('{{CITYLINE}}',(g.city===g.gov?g.city:`${g.city} · محافظة ${g.gov}`)+' · بطريقة الهيئة المصرية للمساحة')
     .replaceAll('{{STARTNOTE}}',`دار الإفتاء لسه ما أعلنتش بداية رمضان ١٤٤٨. الجدول تحت تقدير فلكي (الاثنين ٨ فبراير ٢٠٢٧) وبيتحدث أول ما تعلن دار الإفتاء بعد رؤية الهلال. يوم ٣٠ رمضان احتياطي لو الشهر كمل ٣٠ يوم.`)
