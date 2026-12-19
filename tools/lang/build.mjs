@@ -318,7 +318,7 @@ ${code === 'ar' || code === 'en' ? '' : '<meta name="robots" content="noindex,no
 <body>
 <main>
 <div class="top">
-  <a class="brand" href="./"><img src="${up}2-logo-full-320.webp" width="46" height="46" alt=""><b>${L.brand}</b></a>
+  <a class="brand" href="./"><img src="${up}2-logo-full-320.webp" width="46" height="46" alt=""><b class="rk-wordmark">${L.brand}</b></a>
   ${LANGSWITCH(code)}
 </div>`;
 
@@ -342,7 +342,7 @@ const qrRow = (L, up) => `<div class="qr-scan">
 </div>
 `;
 const foot = (L, up) => `${followRow(L)}${qrRow(L, up)}<footer>
-  <p>${L.rights} <a href="${up}">${L.brand}</a></p>
+  <p>${L.rights} <a href="${up}"><span class="rk-wordmark">${L.brand}</span></a></p>
   <p><a href="${up}terms/">Terms</a> · <a href="${up}privacy/">Privacy</a></p>
 </footer>
 </main>
@@ -398,7 +398,7 @@ for (const [code, L] of Object.entries(LANGS)) {
 </div>
 ${extraSections}<p class="note">${L.sources}</p>
 ${foot(L, upHome)}
-<script src="${upHome}countdown-core.js?v=24"></script>
+<script src="${upHome}countdown-core.js?v=25"></script>
 <script src="${upHome}hijri.js?v=1"></script>${L.prayerTitle ? `<script src="${upHome}prayer-times.js?v=5"></script>\n<script>\n(function () {\n  var P = window.PrayerTimes;\n  if (!P) return;\n  var eg = P.COUNTRIES.find(function (c) { return c.c === 'EG'; });\n  var city = eg.cities[0];\n  var t = P.times(new Date(), city[3], city[1], city[2], 'egypt', false);\n  var fmt = new Intl.DateTimeFormat('id-ID', { timeZone: city[3], hour: 'numeric', minute: '2-digit', hour12: false });\n  var keys = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];\n  var items = document.querySelectorAll('#rk-pt li b');\n  keys.forEach(function (k, i) { if (t[k] && items[i]) items[i].textContent = fmt.format(t[k]); });\n})();\n</script>\n` : ''}
 <script>
 (function () {
@@ -502,9 +502,9 @@ border-radius:999px;color:#f0d796;font-size:12.5px;font-weight:700;text-decorati
   <p class="kicker">${L.kicker}</p>
   <p class="num"><b id="rk-days">—</b><span>${L.days}</span></p>
   <p class="hijri" id="rk-hijri"></p>
-  <a class="brand" href="https://ramadankarym.github.io/${code}/" target="_blank" rel="noopener">${L.brand}</a>
+  <a class="brand" href="https://ramadankarym.github.io/${code}/" target="_blank" rel="noopener"><span class="rk-wordmark">${L.brand}</span></a>
 </main>
-<script src="../../../countdown-core.js?v=24"></script>
+<script src="../../../countdown-core.js?v=25"></script>
 <script src="../../../hijri.js?v=1"></script>
 <script>
 (function () {
