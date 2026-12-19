@@ -41,9 +41,27 @@ export async function run({ env, data, fetcher = fetch, now = new Date(), log = 
  if (env.GITHUB_EVENT_NAME === 'workflow_dispatch' && env.MIRROR_MANUAL_LIVE !== 'true') return log('manual dry run; no send');
  const slot = env.GITHUB_EVENT_NAME === 'schedule' ? SLOTS.get(env.SLOT_CRON) : env.SLOT_MANUAL;
  if (![...SLOTS.values()].includes(slot)) return log('unknown slot; no send');
- const local = egypt(now);
- const delay = minute(local.time) - minute(slot);
- if (delay < 0 || delay > 120) return log(`outside today's ${slot} Cairo verification window; no send`);
+ // Which Cairo day does this run serve? A scheduled run can land hours late: every
+ // fire of this workflow so far arrived between 2h53m and 4h44m after its cron, and one
+ // crossed midnight. Judged against today alone, those runs looked for tomorrow's slot,
+ // found nothing and went quiet, which leaves the channel empty while looking healthy.
+ // So ask today and yesterday and take whichever sits inside the catch-up window.
+ const MAX_LATE_MIN = 360; // six hours late still posts late; silence is worse than a late post
+ const slotsFor = (offset) => {
+  const loc = egypt(new Date(now.getTime() + offset * 86400000));
+  return { day: loc.day, delay: minute(loc.time) - minute(slot) + (offset ? 1440 : 0) };
+ };
+ const today = slotsFor(0);
+ const yesterday = slotsFor(-1);
+ const target = [today, yesterday].find((x) => x.delay >= 0 && x.delay <= MAX_LATE_MIN);
+ if (!target) {
+  if (today.delay < 0) return log(`${slot} Cairo has not passed yet; no send`);
+  return log(`${slot}: ${yesterday.delay} min late, past the ${MAX_LATE_MIN} min catch-up window; no send`);
+ }
+ const local = { day: target.day };
+ // Sending twice is not a risk this widening creates: the create-only claim below is
+ // keyed on the Facebook post id, so the first run to claim a post is the only one that
+ // can send it, however many late runs follow.
  const pageId = String(data.page_id || '');
  const channel = String(env.TELEGRAM_CHAT_ID || '');
  if (!/^\d+$/.test(pageId) || !/^(?:@[\w]{5,32}|-100\d+)$/.test(channel) ||
