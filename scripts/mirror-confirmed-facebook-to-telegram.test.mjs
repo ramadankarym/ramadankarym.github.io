@@ -63,3 +63,25 @@ test('a non-verifiable story, wrong slot and a late schedule make zero API calls
  await runWith(f,{env:{...env,SLOT_CRON:'51 20 * * *'}}); await runWith(f,{now:new Date('2026-12-18T21:59:00Z')});
  assert.equal(f.calls.length,0);
 });
+
+// A late run posts late instead of refusing: every fire of this workflow so far
+// arrived between 2h53m and 4h44m after its cron, so refusing late runs meant the
+// channel stayed empty while the workflow looked healthy.
+test('a run 3h late still mirrors the post, once',async()=>{
+ const f=fixture();
+ await runWith(f,{now:new Date('2026-12-18T15:06:00Z')}); // 17:06 Cairo, 186 min after 14:00
+ await runWith(f,{now:new Date('2026-12-18T15:30:00Z')}); // a second late run of the same post
+ assert.equal(f.sends().length,1);
+});
+test('a run that crosses midnight still serves the previous day slot',async()=>{
+ const f=fixture();
+ const late={...data,posts:[{when:'2026-12-18T21:20',status:'scheduled',kind:'reel',post_id:'456'}]};
+ await runWith(f,{data:late,env:{...env,SLOT_CRON:'26 21 * * *'},now:new Date('2026-12-18T22:19:00Z')}); // 00:19 Cairo on the 19th
+ assert.equal(f.sends().length,1);
+});
+test('a run before its slot and a run past the catch-up window both stay quiet',async()=>{
+ const before=fixture(); await runWith(before,{now:new Date('2026-12-18T11:30:00Z')}); // 13:30 Cairo
+ const tooLate=fixture(); await runWith(tooLate,{now:new Date('2026-12-18T19:30:00Z')}); // 21:30 Cairo, 450 min late
+ assert.equal(before.calls.length,0);
+ assert.equal(tooLate.calls.length,0);
+});
