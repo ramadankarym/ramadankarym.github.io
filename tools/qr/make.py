@@ -88,6 +88,21 @@ def draw_svg(url, label_ar, line_text, fname):
     open(p, 'w', encoding='utf-8').write(svg)
     return p
 
+def draw_tile(url, fname, S=320):
+    """النسخة اللي الفوتر بيستخدمها: الكود لوحده على الخلفية الكريمية، من غير إطار ولا لافتة،
+       والـquiet zone بتاعة المصفوفة (٤ موديول) هي اللي بتخلي القارئ يمسكه."""
+    m, n = qr_matrix(url, S)
+    img = Image.new('RGB', (S, S), CREAM)
+    d = ImageDraw.Draw(img)
+    mod = S / n
+    for y in range(n):
+        for x in range(n):
+            if m[y][x]:
+                d.rectangle([x*mod, y*mod, (x+1)*mod - 0.4, (y+1)*mod - 0.4], fill=INK)
+    path = os.path.join(OUT, fname)
+    img.save(path, 'PNG', optimize=True)
+    return path
+
 SITE = 'https://ramadankarym.github.io/'
 
 jobs = [
@@ -102,3 +117,4 @@ for url, label, line, base in jobs:
         wp = os.path.join(OUT, base + '-' + str(w) + '.png')
         img.resize((w, w), Image.LANCZOS).save(wp, 'PNG', optimize=True); print('png', wp)
     svgp = draw_svg(url, label, line, base + '.svg'); print('svg', svgp)
+    print('tile', draw_tile(url, base + '-tile-320.png'))
