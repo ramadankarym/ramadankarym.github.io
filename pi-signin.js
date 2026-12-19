@@ -7,9 +7,11 @@
 
   const lang = (document.documentElement.lang || 'ar').toLowerCase();
   const t = lang.startsWith('en')
-    ? { working: 'Signing in…', failed: 'Try Pi sign-in again', out: 'Sign out of Pi' }
-    : { working: 'بنجهز الدخول…', failed: 'جرّب تسجّل بباي تاني', out: 'خروج من باي' };
-  const signInLabel = [...btn.childNodes].map(node => node.cloneNode(true));
+    ? { working: 'Signing in…', failed: 'Try Pi sign-in again', out: 'Sign out of Pi', signin: 'Sign in with Pi' }
+    : { working: 'بنجهز الدخول…', failed: 'جرّب تسجّل بباي تاني', out: 'خروج من باي', signin: 'سجّل الدخول بباي' };
+  // بره متصفح باي الزرار مجرد لينك لصفحتنا على Pi، فالنص الافتراضي بيقول كده.
+  // جوه متصفح باي هو بيسجّل دخول فعلًا، فساعتها بس النص بيتغيّر.
+  const signInLabel = [document.createTextNode(t.signin)];
   const key = 'rk.pi.user';
   let busy = false;
   let signedIn = false;
