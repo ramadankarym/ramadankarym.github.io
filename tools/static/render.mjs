@@ -101,7 +101,10 @@ function dayCell(html) {
 function listRows(html) {
   const m = html.match(/<ul id="pt-list">[\s\S]*?<\/ul>/);
   if (!m) return [];
-  return [...m[0].matchAll(/<li[^>]*><span>([^<]*)<\/span><b>([^<]*)<\/b><\/li>/g)].map((x) => x[1] + ' ' + x[2]);
+  // بنقارن كلاس الصلاة الجاية كمان، مش النص بس: لو المؤشر اتنقل من الظهر للمغرب
+  // النص مبيتغيّرش، فالسطر كان بيقول «زي ما هي» وهو مش زي ما هي.
+  return [...m[0].matchAll(/<li([^>]*)><span>([^<]*)<\/span><b>([^<]*)<\/b><\/li>/g)]
+    .map((x) => x[2] + ' ' + x[3] + (/class="next"/.test(x[1]) ? ' ← الجاية' : ''));
 }
 function unNum(text) {
   if (text == null) return NaN;
