@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { daysLeft, arNum, countdownText, countdownImage, fitCaption } from './post-to-telegram.mjs';
+import { daysLeft, arNum, countdownText, countdownImage, fitCaption, isOurCounter, pinnedDecision, cairoDate } from './post-to-telegram.mjs';
 
 const CAIRO = (iso) => new Date(iso).getTime();
 
@@ -47,4 +47,50 @@ test('the pinned image is the brand cover by default, the day card on request', 
   assert.equal(countdownImage({ image: 'card' }, data, '2026-12-18', 'Africa/Cairo'),
     'https://ramadankarym.github.io/schedule-images/card.png');
   assert.equal(countdownImage({ image: 'none' }, data, '2026-12-18', 'Africa/Cairo'), null);
+});
+
+// ---------------------------------------------------------------- the pinned-message guard
+
+const CD = {
+  text: '🌙 باقي {n} يوم على رمضان ١٤٤٨\n\nالعداد بيعدّ معاك ثانية بثانية\n👇\n🔗 https://ramadankarym.github.io/',
+  zero_text: '🌙 رمضان كريم — النهاردة أول ليلة في رمضان ١٤٤٨\n👇\n🔗 https://ramadankarym.github.io/',
+};
+// Message 7 as Telegram actually returned it: sent 20 Dec 2026 19:00 Cairo, a channel post
+// (no "from", the channel sits in sender_chat), photo with the counter as its caption.
+const PINNED = {
+  message_id: 7,
+  date: 1797786001,
+  caption: '🌙 باقي ٤٨ يوم على رمضان ١٤٤٨\n\nالعداد بيعدّ معاك ثانية بثانية\n👇\n🔗 https://ramadankarym.github.io/',
+};
+
+test('the pinned date is read in Cairo, not UTC', () => {
+  assert.equal(cairoDate(PINNED.date, 'Africa/Cairo'), '2026-12-20');
+});
+
+test('a pinned counter from today stops the run before it can pin a second message', () => {
+  // The state file said pinned_message_id: null when this message was already up — the
+  // case that made a second pinned post possible. The channel is what decides.
+  assert.deepEqual(pinnedDecision(PINNED, CD, '2026-12-20', 'Africa/Cairo'),
+    { adopt: 7, postedToday: true });
+});
+
+test('a pinned counter from an earlier day is adopted, then edited in place', () => {
+  assert.deepEqual(pinnedDecision(PINNED, CD, '2026-12-21', 'Africa/Cairo'),
+    { adopt: 7, postedToday: false });
+});
+
+test('the zero-day wording is ours too', () => {
+  const zero = { message_id: 9, date: PINNED.date, caption: CD.zero_text };
+  assert.equal(isOurCounter(zero, CD), true);
+  assert.deepEqual(pinnedDecision(zero, CD, '2026-12-20', 'Africa/Cairo'),
+    { adopt: 9, postedToday: true });
+});
+
+test('anything that is not our counter is left alone', () => {
+  assert.deepEqual(pinnedDecision(null, CD, '2026-12-20', 'Africa/Cairo'), { adopt: null, postedToday: false });
+  assert.deepEqual(pinnedDecision({ message_id: 3, date: PINNED.date, text: 'كلام من حد تاني' }, CD, '2026-12-20', 'Africa/Cairo'),
+    { adopt: null, postedToday: false });
+  // Our opening words but no site link: not the counter, so it must not be adopted.
+  assert.deepEqual(pinnedDecision({ message_id: 4, date: PINNED.date, text: '🌙 باقي ٤٨ يوم' }, CD, '2026-12-20', 'Africa/Cairo'),
+    { adopt: null, postedToday: false });
 });
