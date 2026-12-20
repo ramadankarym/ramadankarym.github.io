@@ -268,6 +268,37 @@ export function countdownImage(cd, data, today, tz) {
   return absoluteUrl(cd.fallback_image || 'social-card-v2.png', data);
 }
 
+// The channel decides whether today's counter is already up, not the state file.
+// schedule/telegram.json is committed by a push to a protected main, and when that push is
+// rejected the file keeps saying "nothing sent" while the message is already pinned. Reading
+// the pinned message back makes the run idempotent: a lost state write can no longer turn
+// into a second pinned counter.
+//
+// A channel post carries no "from" user — Telegram puts the channel in sender_chat — so the
+// counter is recognised by its own text: the template's opening words plus the site link.
+// Nothing else this project posts opens with those words.
+function counterHead(text) {
+  return String(text || '').split('{n}')[0].trim();
+}
+
+export function isOurCounter(msg, cd) {
+  if (!msg) return false;
+  const body = String(msg.caption || msg.text || '');
+  if (!body || !/ramadankarym\.github\.io/.test(body)) return false;
+  const heads = [counterHead(cd && cd.text), counterHead(cd && cd.zero_text)].filter(Boolean);
+  const start = body.trimStart();
+  return heads.some((h) => start.startsWith(h));
+}
+
+// What the pinned message means for this run:
+//   adopt        the message id to write into the state file (null: leave the state alone)
+//   postedToday  today's counter is already pinned, so this run sends nothing
+export function pinnedDecision(pinned, cd, today, tz) {
+  if (!isOurCounter(pinned, cd)) return { adopt: null, postedToday: false };
+  const day = pinned.date ? cairoDate(pinned.date, tz) : null;
+  return { adopt: pinned.message_id, postedToday: day === today };
+}
+
 // A job may not run past six hours, and the story step in this same job may already be
 // holding for its own slot. The workflow drops the job's start time in a file, so this
 // step never waits into the ceiling: it takes whatever is left, minus a margin for the
@@ -376,9 +407,41 @@ export async function main() {
       return sent.message_id;
     };
 
+    // Read the channel before sending anything. A dry run reads nothing: its preview
+    // stays a preview.
+    let postedToday = false;
+    if (!DRY) {
+      try {
+        const chat = await tg('getChat', { chat_id: state.chat_id });
+        const d = pinnedDecision(chat && chat.pinned_message, cd, today, tz);
+        if (d.adopt && cd.pinned_message_id !== d.adopt) {
+          console.log(`GUARD: the channel has our counter pinned as message ${d.adopt}; adopting it instead of sending a new one (the state file said ${cd.pinned_message_id ?? 'nothing'}).`);
+          cd.pinned_message_id = d.adopt;
+          // Which picture the adopted message carries is unknown, so leave image_url empty
+          // and let the edit path replace the media instead of writing today's caption over
+          // yesterday's card.
+          cd.image_url = d.postedToday ? (image || null) : null;
+          cd.has_image = !!image;
+          writeJson(STATE, state);
+        }
+        if (d.postedToday) {
+          if (cd.last_edit_date !== today) {
+            cd.last_edit_date = today;
+            writeJson(STATE, state);
+          }
+          postedToday = true;
+          console.log(`GUARD: message ${d.adopt} is already pinned for ${today}; nothing sent.`);
+        }
+      } catch (e) {
+        console.log(`WARN: could not read the channel's pinned message (${e.message}); falling back to the state file.`);
+      }
+    }
+
     if (DRY) {
       const what = cd.pinned_message_id ? `edit message ${cd.pinned_message_id}` : 'new message, then pin';
       console.log(`\n--- countdown (${what}${image ? `, photo ${image}` : ', text only'}) ---\n${caption}\n---`);
+    } else if (postedToday) {
+      // The guard found today's counter already pinned. Sending now would pin a second one.
     } else if (!cd.pinned_message_id) {
       console.log(`COUNTDOWN: sent and pinned message ${await pinNew()}`);
     } else {
