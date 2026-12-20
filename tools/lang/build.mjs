@@ -28,7 +28,7 @@ const LANGS = {
     servicesTitle: 'خدمات',
     services: [
       ['گریٹنگ کارڈ', 'اپنے نام یا گھر والوں کے نام کے ساتھ اسٹوری کارڈ بنائیں اور ڈاؤن لوڈ کریں۔', '../card/'],
-      ['ویڈیو میکر', 'رمضان کی مبارکباد کی ویڈیو بنائیں، بغیر واٹر مارک۔', '../#tool'],
+      ['ویڈیو میکر', 'رمضان کی مبارکباد کی ویڈیو بنائیں، صفحے کے ایک چھوٹے نشان کے ساتھ۔', '../#tool'],
       ['اذکار', 'صبح و شام کے اذکار، مستند کتاب سے۔', '../adhkar/'],
       ['امساکیہ', 'مصر کے ۲۷ صوبوں کے لیے سحری اور افطار کا پورا مہینہ۔', './imsakiyya/'],
       ['ویب سائٹ میں لگائیں', 'ایک سطر میں اپنی سائٹ پر یہ کاؤنٹ ڈاؤن لگائیں۔', './embed/']
@@ -72,7 +72,7 @@ const LANGS = {
     servicesTitle: 'Layanan',
     services: [
       ['Kartu ucapan', 'Buat kartu ukuran story dengan nama Anda atau nama keluarga, lalu unduh.', '../card/'],
-      ['Pembuat video', 'Buat video ucapan Ramadan, tanpa tanda air.', '../#tool'],
+      ['Pembuat video', 'Buat video ucapan Ramadan, dengan tanda kecil dari halaman.', '../#tool'],
       ['Dzikir', 'Dzikir pagi dan petang dari kitab yang sahih.', '../adhkar/'],
       ['Imsakiyah', 'Imsak dan iftar sebulan penuh untuk 27 provinsi di Mesir.', './imsakiyya/'],
       ['Sematkan di situs', 'Pasang hitung mundur ini di situs Anda dengan satu baris kode.', './embed/']
@@ -178,7 +178,7 @@ const LANGS = {
     servicesTitle: 'Services',
     services: [
       ['Carte de vœux', 'Créez une carte au format story avec votre nom ou ceux de votre famille, puis téléchargez-la.', '../card/'],
-      ['Créateur de vidéo', 'Créez une vidéo de vœux de Ramadan, sans filigrane.', '../#tool'],
+      ['Créateur de vidéo', 'Créez une vidéo de vœux de Ramadan, avec une petite marque de la page.', '../#tool'],
       ['Adhkar', 'Les invocations du matin et du soir, d’un recueil sûr.', '../adhkar/'],
       ['Imsakiyya', 'Imsak et iftar pour tout le mois, dans les 27 gouvernorats d’Égypte.', './imsakiyya/'],
       ['Intégrer à votre site', 'Placez ce compte à rebours sur votre site en une ligne.', './embed/']
