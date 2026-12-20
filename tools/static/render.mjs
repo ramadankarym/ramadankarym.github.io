@@ -21,7 +21,8 @@ function run(file, ctx) {
 /* ---------- العدّاد ---------- */
 const core = run('countdown-core.js', {window: {}, Intl, Date, Math}).window.RK;
 const days = core.daysLeft(NOW.getTime());
-const left = Math.max(0, core.target.getTime() - NOW.getTime());
+const flipAt = core.nextFlip ? core.nextFlip(NOW.getTime()) : core.target;
+const left = days > 0 ? Math.max(0, flipAt.getTime() - NOW.getTime()) : 0;
 const secs = Math.floor(left / 1000);
 const parts = {days, hours: Math.floor((secs % 86400) / 3600), minutes: Math.floor((secs % 3600) / 60)};
 
