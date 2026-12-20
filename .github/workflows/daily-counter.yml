@@ -1,0 +1,64 @@
+name: Daily counter — static rebuild
+
+# الرقم اللي في الـHTML (الأيام والساعات والدقايق ومواقيت اليوم) بيتولّد من
+# tools/static/render.mjs. الـworkflow ده بيشغّله بعد مغرب القاهرة وبيودّي الناتج
+# على main لوحده، عشان الرقم ما يفضلش متأخر يوم كامل لحد ما حد يفتح PR بإيده.
+#
+# ليه كل ساعة مش كرون واحد الساعة ٥:٠٥؟ لأن جيت هب في الريبو ده بيأخر
+# الأحداث المجدولة ساعات (اتسجلت تأخيرات من ٢س٥٣د لـ٤س٤٤د). فبنشغّل كل ساعة،
+# والخطوة بتمسك نفسها: لو مفيش فرق في الملفات ما بتعملش كوميت أصلًا.
+on:
+  schedule:
+    - cron: '5 * * * *'
+      timezone: 'Africa/Cairo'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run the rebuild and show the diff without committing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-counter
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '22'
+
+      - name: Rebuild the static counter and the prayer rows
+        run: TZ=Africa/Cairo node tools/static/render.mjs
+
+      - name: Show what changed
+        run: |
+          git --no-pager diff --stat
+          git --no-pager diff -- index.html | head -40
+
+      - name: Commit and push when something actually changed
+        if: github.event_name == 'schedule' || inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "Ramadan Kareem Site"
+          git config user.email "ramadankarym@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "مفيش أي تغيير — الرقم زي ما هو، مفيش كوميت."
+            exit 0
+          fi
+          git commit -m "daily: refresh the static counter (run ${{ github.run_id }}) [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
