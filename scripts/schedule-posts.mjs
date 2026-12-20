@@ -22,6 +22,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const FILE = 'schedule/posts.json';
+// Ids confirmed live against the Graph API, keyed by entry id. The bot's
+// id write-back into posts.json can fail (GitHub rejects its push when the
+// commit cannot satisfy the required status checks), and a story cannot be
+// verified after the fact, so this file wins over a "pending" entry: an entry
+// recorded here is never scheduled or published again.
+const STATE_FILE = 'schedule/post_ids_state.json';
 let TOKEN = (process.env.PAGE_TOKEN || '').trim();
 // PAGE_TOKEN normally holds a Page access token and is used as it is. If it
 // holds a System User token instead, it is exchanged once for the Page token
@@ -106,6 +112,41 @@ function readSchedule() {
 
 function writeSchedule(data) {
  writeFileSync(FILE, JSON.stringify(data, null, 2) + '\n');
+}
+
+// Merge the recorded ids into the schedule before anything reads it. An entry
+// that already has a recorded id keeps that id and its recorded status, so the
+// pending filter below can never pick it up a second time. Missing or broken
+// state is not fatal: the run behaves exactly as it did before.
+function applyRecordedIds(data) {
+ if (!existsSync(STATE_FILE)) {
+ console.log(`state: ${STATE_FILE} not present, using ${FILE} as-is`);
+ return;
+ }
+ let state;
+ try {
+ state = JSON.parse(readFileSync(STATE_FILE, 'utf8'));
+ } catch (e) {
+ console.log(`state: ${STATE_FILE} is not valid JSON (${e.message}) — ignoring it`);
+ return;
+ }
+ const items = (state && state.items) || {};
+ let applied = 0;
+ for (const post of data.posts || []) {
+ if (!post || !post.id || !items[post.id]) continue;
+ const rec = items[post.id];
+ if (!rec.post_id) continue;
+ if (post.post_id && post.post_id !== rec.post_id) {
+ console.log(`state ${post.id}: ${FILE} has ${post.post_id} but the recorded id is ${rec.post_id} — keeping the recorded one`);
+ }
+ post.post_id = rec.post_id;
+ if (rec.status) post.status = rec.status;
+ if (rec.published_at) post.published_at = rec.published_at;
+ if (rec.scheduled_for_utc) post.scheduled_for_utc = rec.scheduled_for_utc;
+ post.recorded_by_state = true;
+ applied += 1;
+ }
+ console.log(`state: ${applied} entr${applied === 1 ? 'y' : 'ies'} taken from ${STATE_FILE}`);
 }
 
 // Offset in ms of `tz` at the instant `date`.
@@ -582,6 +623,7 @@ async function checkYesterday(all, pageId, tz, now) {
 
 async function main() {
  const data = readSchedule();
+ applyRecordedIds(data);
  const pageId = String(data.page_id || '').trim();
  const tz = data.timezone || 'Africa/Cairo';
  if (!pageId) throw new Error('page_id is missing from ' + FILE);

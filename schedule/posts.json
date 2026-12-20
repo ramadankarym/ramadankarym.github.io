@@ -390,9 +390,12 @@
       "kind": "story",
       "image": "schedule-images/Story_1220_9x16.png",
       "text": "إيه الحاجة اللي نفسك تبدأها في رمضان وتكملها بعده؟\n\nحاجة واحدة بس، حاجة تقدر عليها. اكتبها في كومنت، يمكن حد يبدأ معاك.\n\nباقي ٤٨ يوم على رمضان. ابعت الستوري لحد تحب تبدأ معاه.\n\n👇\nستيكر الموقع: https://ramadankarym.github.io/\nستيكر يوتيوب: https://www.youtube.com/@ramadankareem_eg\nستيكر الصفحة: https://www.facebook.com/RamadanKarym1448\nستيكر واتساب: https://chat.whatsapp.com/BnFgo6SITL71IDhUFScol3\nستيكر تليجرام: https://t.me/ramadankarym_eg\nستيكر تيك توك: https://www.tiktok.com/@ramadankarym\nستيكر إنستجرام: https://www.instagram.com/ramadankarym2027/\n\n#رمضان_كريم #عداد_رمضان #كم_باقي\n🎵 Desert City — Kevin MacLeod · CC BY 4.0 · creativecommons.org/licenses/by/4.0",
-      "status": "pending",
-      "post_id": null,
-      "error": null
+      "status": "published",
+      "post_id": "1411560904222178",
+      "error": null,
+      "published_at": "2026-12-20T17:00:04Z",
+      "scheduled_for_utc": null,
+      "scheduled_at": "2026-12-20T15:06:50Z"
     },
     {
       "id": "2026-12-20-2045-reel",
@@ -400,9 +403,11 @@
       "kind": "reel",
       "video": "schedule-videos/lahza_1220.mp4",
       "text": "آخر عشر دقايق قبل المغرب.\n\nالطبق على السفرة، والشاي لسه مفيش، والوقت واقف. كل واحد في البيت ساكت، وعينه على الساعة. وبعدين الأذان يبدأ، وكل صوت في البيت يهدى، وثانية واحدة بس وكل التعب بيروح.\n\nباقي ٤٨ يوم على رمضان.\n\nفاكر آخر مرة استنيت الأذان؟ ابعت الريل لحد بتحب تقعد معاه على سفرة واحدة.\n\n👇\n🔗 https://ramadankarym.github.io/\n▶️ يوتيوب: https://www.youtube.com/@ramadankareem_eg\n📘 الصفحة: https://www.facebook.com/RamadanKarym1448\n👥 المجموعة: https://www.facebook.com/groups/ramadankarem1\n💬 مجتمع واتساب: https://chat.whatsapp.com/BnFgo6SITL71IDhUFScol3 · ✈️ تليجرام: https://t.me/ramadankarym_eg\n🎵 تيك توك: https://www.tiktok.com/@ramadankarym\n📸 إنستجرام: https://www.instagram.com/ramadankarym2027/\n\n#رمضان_كريم #عداد_رمضان #كم_باقي\n🎵 Desert City — Kevin MacLeod · CC BY 4.0 · creativecommons.org/licenses/by/4.0",
-      "status": "pending",
-      "post_id": null,
-      "error": null
+      "status": "scheduled",
+      "post_id": "1209116018137220",
+      "error": null,
+      "scheduled_for_utc": "2026-12-20T18:45:00Z",
+      "scheduled_at": "2026-12-20T15:06:50Z"
     },
     {
       "id": "2026-12-20-2120-card",
@@ -410,9 +415,11 @@
       "kind": "photo",
       "image": "schedule-images/Page_card_1220_48.png",
       "text": "إيه الحاجة اللي نفسك تسيبها قبل رمضان؟\n\nحاجة بتاخد من وقتك، وحاجة مش هتوحشك. اكتبها في كومنت، وخليها عهد عليك.\n\nباقي ٤٨ يوم على رمضان. ابعت الكارت لحد يعملها معاك.\n\n👇\n🔗 https://ramadankarym.github.io/\n▶️ يوتيوب: https://www.youtube.com/@ramadankareem_eg\n📘 الصفحة: https://www.facebook.com/RamadanKarym1448\n👥 المجموعة: https://www.facebook.com/groups/ramadankarem1\n💬 مجتمع واتساب: https://chat.whatsapp.com/BnFgo6SITL71IDhUFScol3 · ✈️ تليجرام: https://t.me/ramadankarym_eg\n🎵 تيك توك: https://www.tiktok.com/@ramadankarym\n📸 إنستجرام: https://www.instagram.com/ramadankarym2027/\n\n#رمضان_كريم #عداد_رمضان #كم_باقي\n🎵 Desert City — Kevin MacLeod · CC BY 4.0 · creativecommons.org/licenses/by/4.0",
-      "status": "pending",
-      "post_id": null,
-      "error": null
+      "status": "scheduled",
+      "post_id": "1209116678137154",
+      "error": null,
+      "scheduled_for_utc": "2026-12-20T19:20:00Z",
+      "scheduled_at": "2026-12-20T15:06:50Z"
     }
   ]
 }
