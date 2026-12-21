@@ -13,6 +13,8 @@ const TZ='Africa/Cairo';
 const START=Date.UTC(2027,1,8);   // 1 Ramadan 1448 (expected, Egypt)
 const RAMADAN_DAYS=30;   // 29 or 30: set after the sighting; the table is cut to this length
 const IMSAK_OFFSET_MIN=20;        // official ESA imsakiyya convention
+// The day the pages are rebuilt: the honest lastmod and dateModified for generated output.
+const BUILD_DATE=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 
 const govs=JSON.parse(fs.readFileSync(path.join(HERE,'governorates.json'),'utf8'));
 const checks=JSON.parse(fs.readFileSync(path.join(HERE,'checks.json'),'utf8'));
@@ -91,7 +93,7 @@ function jsonLd(o){
      'isPartOf':{'@id':'https://ramadankarym.github.io/#website'},
      'about':{'@type':'Thing','name':o.pageName},
      'primaryImageOfPage':{'@id':'https://ramadankarym.github.io/#social-card'},
-     'dateModified':'2026-12-17'},
+     'dateModified':BUILD_DATE},
     {'@type':'BreadcrumbList','itemListElement':o.crumbs.map((c,i)=>({'@type':'ListItem','position':i+1,'name':c[0],'item':c[1]}))}
   ]};
 }
@@ -117,7 +119,7 @@ for(const g of govs){
     .replaceAll('{{TCFAST}}',fastLen(first.fajr[0]*60+first.fajr[1],first.maghrib[0]*60+first.maghrib[1]))
     .replaceAll('{{CANONICAL}}',`https://ramadankarym.github.io/imsakiyya/${g.slug}/`)
     .replaceAll('{{ALT_EN}}',`https://ramadankarym.github.io/en/imsakiyya/${g.slug}/`)
-    .replaceAll('{{H1}}',`إمساكية رمضان ١٤٤٨ في ${g.gov}`)
+    .replaceAll('{{H1}}',`إمساكية رمضان ٢٠٢٧ في ${g.gov}: امتى الإمساك وامتى الإفطار؟`)
     .replaceAll('{{WHERE}}',(g.city===g.gov?`محافظة ${g.gov}`:`${g.city} · محافظة ${g.gov}`)+' · '+ar(RAMADAN_DAYS)+' يوم')
     .replaceAll('{{CITYLINE}}',(g.city===g.gov?g.city:`${g.city} · محافظة ${g.gov}`)+' · بطريقة الهيئة المصرية للمساحة')
     .replaceAll('{{STARTNOTE}}',`دار الإفتاء لسه ما أعلنتش بداية رمضان ١٤٤٨. الجدول تحت تقدير فلكي (الاثنين ٨ فبراير ٢٠٢٧) وبيتحدث أول ما تعلن دار الإفتاء بعد رؤية الهلال. يوم ٣٠ رمضان احتياطي لو الشهر كمل ٣٠ يوم.`)
@@ -148,6 +150,22 @@ const cairo=govs.find(g=>g.slug==='cairo');
 const hubRows=daysFor(cairo).map(r=>rowHtml(r,false)).join('\n');
 hub=hub.replace(/(<tbody id="rows">)[\s\S]*?(<\/tbody>)/, (m,a,b)=>a+'\n'+hubRows+'\n'+b);
 fs.writeFileSync(`${OUT}/index.html`,hub);
+
+/* ---------- sitemap: every imsakiyya URL carries the day it was last rebuilt ----------
+   The pages are generated, so their lastmod is the build date, not a hand-typed one.
+   Only the imsakiyya entries are touched: the rest of the sitemap belongs to other
+   generators. Idempotent: a second run writes the same date. */
+const SM=path.join(ROOT,'sitemap.xml');
+const todayISO=BUILD_DATE;
+let sm=fs.readFileSync(SM,'utf8');
+let stamped=0;
+sm=sm.replace(/<url>\s*<loc>([^<]+)<\/loc>\s*(?:<lastmod>[^<]*<\/lastmod>\s*)?<\/url>/g,(m,loc)=>{
+  if(!/^https:\/\/ramadankarym\.github\.io\/imsakiyya\//.test(loc)) return m;
+  stamped++;
+  return `<url>\n    <loc>${loc}</loc>\n    <lastmod>${todayISO}</lastmod>\n  </url>`;
+});
+fs.writeFileSync(SM,sm);
+console.log('sitemap: lastmod',todayISO,'on',stamped,'imsakiyya urls');
 
 fs.writeFileSync(path.join(HERE,'manifest.json'),JSON.stringify(manifest,null,1));
 console.log('pages:',manifest.length+1);
