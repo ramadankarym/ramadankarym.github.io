@@ -12,6 +12,7 @@ All fonts used by the templates live here, each with its licence file exactly as
 | Noto Naskh Arabic | Option B — clean Naskh | `fonts/NotoNaskhArabic/NotoNaskhArabic-Variable.ttf` | SIL Open Font License 1.1 — `fonts/NotoNaskhArabic/OFL.txt` | https://github.com/notofonts/arabic |
 | Rakkas | Option C — Ruqaa calligraphic | `fonts/Rakkas/Rakkas-Regular.ttf` | SIL Open Font License 1.1 — `fonts/Rakkas/OFL.txt` | https://github.com/google/fonts/tree/main/ofl/rakkas |
 | El Messiri | Episode 1 closing card headline, template headline option (weight 700) | `fonts/ElMessiri/ElMessiri-Variable.ttf` | SIL Open Font License 1.1 — `fonts/ElMessiri/OFL.txt` | https://github.com/Gue3bara/El-Messiri |
+| Plus Jakarta Sans | نص النسخة الإندونيسية (`/id/`) بالحروف اللاتينية | `fonts/plusjakartasans/plus-jakarta-sans-latin.woff2` (متغير 200–800، subset لاتيني) | SIL Open Font License 1.1 — `fonts/plusjakartasans/OFL.txt` | https://github.com/tokotype/PlusJakartaSans |
 
 ## ما تسمح به الرخصة — what OFL 1.1 allows here
 
