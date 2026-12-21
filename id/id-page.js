@@ -1,42 +1,57 @@
-/* Halaman Indonesia: hitung mundur, jadwal hari ini, dan penanda baris hari ini.
-   Semua waktu dihitung di perangkat; tidak ada yang dikirim. */
+/* Halaman Indonesia: hitung mundur sampai magrib malam 1 Ramadan di kota itu,
+   jadwal salat hari ini, dan penanda baris hari ini di imsakiyah.
+   Semua dihitung di perangkat; tidak ada yang dikirim. */
 (function () {
   'use strict';
   var S = window.RKSalat;
   if (!S) return;
   var b = document.body.dataset || {};
-  var lat = parseFloat(b.lat), lon = parseFloat(b.lon), tz = parseInt(b.tz, 10), tzName = b.tzname;
+  var lat = parseFloat(b.lat), lon = parseFloat(b.lon), tz = parseInt(b.tz, 10), tzName = b.tzname, city = b.city || '';
   if (!isFinite(lat) || !isFinite(lon) || !isFinite(tz) || !tzName) return;
 
-  var daysEl = document.getElementById('rk-days');
-  var todayEl = document.getElementById('rk-today');
-  var slots = document.querySelectorAll('[data-t]');
+  var el = function (id) { return document.getElementById(id); };
+  var daysEl = el('rk-days'), hoursEl = el('rk-hours'), minsEl = el('rk-mins'), secsEl = el('rk-secs');
+  var flipEl = el('rk-flip'), badgeEl = el('rk-tc-badge'), dayEl = el('rk-tc-day');
+  var imsakEl = el('rk-tc-imsak'), fajrEl = el('rk-tc-fajr'), maghribEl = el('rk-tc-maghrib');
   var rows = document.querySelectorAll('#rk-imsak tbody tr');
-  var fmtDate = new Intl.DateTimeFormat('id-ID', { timeZone: tzName, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  var lastKey = '';
 
-  function paint() {
+  /* sasaran: magrib malam 1 Ramadan (7 Februari 2027) di kota ini */
+  var t0 = S.times(2027, 2, 7, lat, lon, tz);
+  var target = Date.UTC(2027, 1, 7) + (t0.maghrib - tz * 60) * 60000;
+  var RAMADAN_START = Math.round(Date.UTC(2027, 1, 8) / 86400000);
+
+  var fmtDate = new Intl.DateTimeFormat('id-ID', { timeZone: tzName, weekday: 'long', day: 'numeric', month: 'long' });
+  var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+  var lastDay = '';
+
+  function set(el2, v) { if (el2) el2.textContent = v; }
+
+  function tick() {
     var now = Date.now();
+    var left = Math.max(0, target - now);
+    set(daysEl, Math.floor(left / 86400000));
+    set(hoursEl, pad(Math.floor(left % 86400000 / 3600000)));
+    set(minsEl, pad(Math.floor(left % 3600000 / 60000)));
+    set(secsEl, pad(Math.floor(left % 60000 / 1000)));
+
     var t = S.today(now, tzName);
     var key = t.y + '-' + t.m + '-' + t.d;
-
-    if (daysEl) daysEl.textContent = S.daysLeft(now, lat, lon, tz, tzName);
-    if (todayEl) todayEl.textContent = fmtDate.format(new Date(now));
-
-    if (key !== lastKey) {
-      lastKey = key;
+    if (key !== lastDay) {
+      lastDay = key;
       var times = S.times(t.y, t.m, t.d, lat, lon, tz);
-      slots.forEach(function (el) {
-        var v = times[el.getAttribute('data-t')];
-        if (v !== undefined) el.textContent = S.hhmm(v);
-      });
-      var iso = t.y + '-' + String(t.m).padStart(2, '0') + '-' + String(t.d).padStart(2, '0');
-      rows.forEach(function (tr) {
-        tr.classList.toggle('is-today', tr.getAttribute('data-date') === iso);
-      });
+      set(imsakEl, S.hhmm(times.imsak));
+      set(fajrEl, S.hhmm(times.fajr));
+      set(maghribEl, S.hhmm(times.maghrib));
+      set(dayEl, fmtDate.format(new Date(now)));
+      var idx = Math.round(Date.UTC(t.y, t.m - 1, t.d) / 86400000);
+      var n = idx - RAMADAN_START + 1;
+      set(badgeEl, n >= 1 && n <= 30 ? 'Hari ke-' + n : 'Hari ini');
+      var iso = t.y + '-' + pad(t.m) + '-' + pad(t.d);
+      rows.forEach(function (tr) { tr.classList.toggle('is-today', tr.getAttribute('data-date') === iso); });
+      if (flipEl && city) set(flipEl, 'Berganti tiap magrib di ' + city);
     }
   }
 
-  paint();
-  setInterval(paint, 30000);
+  tick();
+  setInterval(tick, 1000);
 })();

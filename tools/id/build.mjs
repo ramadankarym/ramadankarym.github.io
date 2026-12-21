@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Halaman Indonesia (Bahasa Indonesia) — fase 1.
-   Menghasilkan /id/ dan 10 halaman kota dengan hitung mundur, jadwal salat hari ini,
+   Menghasilkan /id/ dan 10 halaman kota: hitung mundur, jadwal salat hari ini,
    dan imsakiyah 30 hari Ramadan 1448 H. Semua tabel ditulis sebagai HTML statis
    (bukan hasil JavaScript), supaya mesin pencari membaca isinya.
    Satu sumber hitungan waktu: id/salat.js (metode Kemenag, ihtiyat 2 menit).
@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const S = require(path.join(ROOT, 'id/salat.js'));
 
 const SITE = 'https://ramadankarym.github.io';
-const V = '1';                       /* versi berkas bersama halaman Indonesia */
+const V = '2';                       /* versi berkas bersama halaman Indonesia */
 const LAST_MOD = '2026-12-21';
 
 /* Ramadan 1448 H: perkiraan Kemenag, menunggu sidang isbat */
@@ -62,52 +62,74 @@ const TOP = (home) => `<div class="top">
   ${LANG_MENU}
 </div>`;
 
-const FOOTER = (home) => `<footer>
+/* bingkai langit: bintang, aurora, bulan sabit, lentera */
+const SKY = (root) => `<div class="stars" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="sky-art" aria-hidden="true">
+  <img class="crescent" src="${root}brand/assets/crescent/crescent.svg" width="92" height="92" alt="">
+  <div class="lantern lantern-left"><span class="lantern-cap"></span><span class="lantern-glass"></span><span class="lantern-base"></span></div>
+  <div class="lantern lantern-right"><span class="lantern-cap"></span><span class="lantern-glass"></span><span class="lantern-base"></span></div>
+</div>`;
+
+const TIMER = `<div class="countdown-panel" aria-label="Hitung mundur Ramadan">
+  <div class="timer" role="timer" aria-live="off">
+    <div class="unit big"><span class="val" id="rk-days">—</span><span class="lbl">hari</span></div>
+    <span class="sep" aria-hidden="true">:</span>
+    <div class="unit"><span class="val" id="rk-hours">—</span><span class="lbl">jam</span></div>
+    <span class="sep" aria-hidden="true">:</span>
+    <div class="unit"><span class="val" id="rk-mins">—</span><span class="lbl">menit</span></div>
+    <span class="sep" aria-hidden="true">:</span>
+    <div class="unit"><span class="val" id="rk-secs">—</span><span class="lbl">detik</span></div>
+  </div>
+  <p class="date-line">1 Ramadan 1448 H · ${HARI[FIRST.dow]}, ${FIRST.d} ${BULAN[FIRST.m - 1]} ${FIRST.y}</p>
+  <p class="tiny" id="rk-flip">Berganti tiap magrib</p>
+</div>`;
+
+const TODAY_CARD = `<section class="today-card" id="jadwal" aria-label="Jadwal salat hari ini">
+  <div class="tc-head">
+    <span class="tc-badge" id="rk-tc-badge">Hari ini</span>
+    <span class="tc-day" id="rk-tc-day">—</span>
+  </div>
+  <div class="tc-tiles">
+    <div class="tile"><span>Imsak</span><b id="rk-tc-imsak">—</b></div>
+    <div class="tile"><span>Subuh</span><b id="rk-tc-fajr">—</b></div>
+    <div class="tile gold"><span>Magrib</span><b id="rk-tc-maghrib">—</b></div>
+  </div>
+</section>`;
+
+const ORNAMENTS = `<span class="orn orn-a" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M41 6a26 26 0 1 0 0 52 20.5 20.5 0 0 1 0-52z" fill="url(#gk)"/><path d="M47.5 20.5l1.9 4.4 4.6.5-3.5 3.2 1 4.6-4-2.4-4 2.4 1-4.6-3.5-3.2 4.6-.5z" fill="#f5deb0"/><defs><linearGradient id="gk" x1="20" y1="6" x2="40" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#f7e6bd"/><stop offset="1" stop-color="#c9a24f"/></linearGradient></defs></svg></span>
+<span class="orn orn-b" aria-hidden="true"><svg viewBox="0 0 48 64" fill="none"><path d="M24 2v7" stroke="#e4c783" stroke-width="2" stroke-linecap="round"/><path d="M13 12h22l-2.5 6H15.5z" fill="#c9a24f"/><path d="M15 18h18c2.6 6.4 3.9 12.6 3.9 18.5S35.6 48 33 50H15c-2.6-2-3.9-7.6-3.9-13.5S12.4 24.4 15 18z" fill="url(#gl)"/><path d="M17 22h14M17 27h14M17 32h14M17 37h14M17 42h14" stroke="#0b241e" stroke-opacity=".45" stroke-width="1.4"/><path d="M19 50h10l-1.5 6h-7z" fill="#c9a24f"/><path d="M24 56v5" stroke="#e4c783" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="gl" x1="13" y1="18" x2="35" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#f7e6bd" stop-opacity=".95"/><stop offset="1" stop-color="#d9b45f" stop-opacity=".55"/></linearGradient></defs></svg></span>`;
+
+const FOOTER = `<footer>
   <p>© <span class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</span> · Ramadan Kareem</p>
-  <p>Proyek gratis, tanpa akun dan tanpa iklan. <a href="/en/privacy/">Privasi</a> · <a href="/en/terms/">Ketentuan</a> · <a href="/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/" hreflang="en" lang="en">English</a></p>
+  <p>Gratis, tanpa akun dan tanpa iklan. <a href="/en/privacy/">Privasi</a> · <a href="/en/terms/">Ketentuan</a> · <a href="/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/" hreflang="en" lang="en">English</a></p>
 </footer>`;
 
-const TIMES_LIST = `<ul class="times" id="rk-times">
-  <li><span>Imsak</span><b data-t="imsak">—</b></li>
-  <li><span>Subuh</span><b data-t="fajr">—</b></li>
-  <li><span>Terbit</span><b data-t="sunrise">—</b></li>
-  <li><span>Zuhur</span><b data-t="dhuhr">—</b></li>
-  <li><span>Asar</span><b data-t="asr">—</b></li>
-  <li><span>Magrib</span><b data-t="maghrib">—</b></li>
-  <li><span>Isya</span><b data-t="isha">—</b></li>
-</ul>`;
-
 function bodyAttrs(city) {
-  return `<body data-lat="${city.lat}" data-lon="${city.lon}" data-tz="${city.tz}" data-tzname="${city.tzName}">`;
+  return `<body data-lat="${city.lat}" data-lon="${city.lon}" data-tz="${city.tz}" data-tzname="${city.tzName}" data-city="${city.name}">`;
 }
 
 /* ---------- halaman utama /id/ ---------- */
 function hubPage() {
   const title = 'Ramadan 2027 Berapa Hari Lagi? Hitung Mundur dan Jadwal Salat';
-  const desc = `Ramadan 1448 H diperkirakan mulai ${HARI[FIRST.dow]}, ${FIRST.d} ${BULAN[FIRST.m - 1]} ${FIRST.y}. Sisa hari menuju Ramadan, jadwal salat hari ini, dan imsakiyah 30 hari untuk 10 kota di Indonesia.`;
+  const desc = `Ramadan 1448 H diperkirakan mulai ${HARI[FIRST.dow]}, ${FIRST.d} ${BULAN[FIRST.m - 1]} ${FIRST.y}. Hitung mundur menuju Ramadan, jadwal salat hari ini, dan imsakiyah 30 hari untuk 10 kota di Indonesia.`;
   const alternates = `<link rel="alternate" hreflang="id-ID" href="${SITE}/id/">
 <link rel="alternate" hreflang="ar" href="${SITE}/">
 <link rel="alternate" hreflang="en" href="${SITE}/en/">
 <link rel="alternate" hreflang="x-default" href="${SITE}/">
 `;
   const faq = [
-    ['Kapan Ramadan 2027 dimulai di Indonesia?',
-      `Diperkirakan ${HARI[FIRST.dow]}, ${FIRST.d} ${BULAN[FIRST.m - 1]} ${FIRST.y} (1 Ramadan 1448 H). Tanggal resminya ditetapkan lewat sidang isbat Kementerian Agama setelah rukyatul hilal, jadi bisa bergeser satu hari.`],
-    ['Berapa hari lagi menuju Ramadan?',
-      'Angka di bagian atas halaman ini berkurang satu setiap magrib, karena hari dalam kalender Hijriah dimulai saat matahari terbenam.'],
-    ['Dari mana waktu salat di halaman ini?',
-      'Dihitung dengan metode Kementerian Agama: Subuh 20°, Isya 18°, Asar Syafi\'i, ditambah ihtiyat 2 menit. Waktu imsak 10 menit sebelum Subuh.'],
-    ['Apakah perlu akun atau aplikasi?',
-      'Tidak. Halaman ini berjalan di ponsel Anda, tidak ada pendaftaran, dan tidak ada data yang dikirim ke mana pun.'],
-    ['Kenapa waktu setiap kota berbeda?',
-      'Karena letak bujur dan lintangnya berbeda. Pilih kota Anda di daftar di bawah untuk melihat jadwal 30 hari Ramadan.']
+    ['Kapan Ramadan 2027 mulai?', `Diperkirakan ${HARI[FIRST.dow]}, ${FIRST.d} ${BULAN[FIRST.m - 1]} ${FIRST.y}, menunggu sidang isbat Kementerian Agama.`],
+    ['Kenapa angkanya berubah tiap magrib?', 'Hari Hijriah mulai saat matahari terbenam.'],
+    ['Kenapa waktu tiap kota berbeda?', 'Karena bujur dan lintangnya berbeda.'],
+    ['Perlu aplikasi atau akun?', 'Tidak. Semua dihitung di ponsel Anda.']
   ];
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
   };
-  const cityCards = CITIES.map((c) => `    <a class="city" href="./${c.slug}/"><strong>${c.name}</strong><span>${c.prov} · ${ZONA[c.tz]}</span></a>`).join('\n');
-  const faqHtml = faq.map(([q, a]) => `  <h3>${esc(q)}</h3>\n  <p>${esc(a)}</p>`).join('\n');
+  const cityCards = CITIES.map((c) => `    <a class="card" href="./${c.slug}/"><strong>${c.name}</strong><span>${c.prov} · ${ZONA[c.tz]}</span></a>`).join('\n');
+  const faqCards = faq.map(([q, a]) => `    <div class="card static"><strong>${esc(q)}</strong><p>${esc(a)}</p></div>`).join('\n');
 
   return `<!doctype html>
 <html lang="id" dir="ltr">
@@ -131,32 +153,40 @@ ${alternates}<meta property="og:type" content="website">
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
 ${bodyAttrs(CITIES[0])}
-<main>
+<div class="hero">
+${SKY('../')}
 ${TOP('./')}
-<h1>Ramadan 2027 berapa hari lagi?</h1>
-<p class="lead">Hitung mundur menuju Ramadan 1448 H, jadwal salat hari ini, dan imsakiyah sebulan penuh untuk kota Anda. Semua dihitung di ponsel Anda, tanpa akun dan tanpa mengirim data.</p>
+<div class="hero-inner">
+  <p class="eyebrow"><img class="moon-ico" src="../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">Menuju Ramadan 1448 H</p>
+  <h1>Ramadan 2027 berapa hari lagi?</h1>
+  <p class="sub">Hitung mundurnya, lalu lihat jadwal salat dan imsakiyah kotamu.</p>
+${TIMER}
+  <a class="scroll-hint" href="#jadwal">Jadwal salat hari ini ↓</a>
+</div>
+</div>
+<main class="page">
+${TODAY_CARD}
+<p class="note" style="margin-top:8px">Jakarta · ${ZONA[7]}. <a href="#kota">Pilih kotamu</a> untuk jadwal 30 hari.</p>
 
-<section class="count" aria-label="Hitung mundur Ramadan">
-  <div class="num"><b id="rk-days">—</b><span>hari lagi</span></div>
-  <p class="when">1 Ramadan 1448 H · ${HARI[FIRST.dow]}, ${FIRST.d} ${BULAN[FIRST.m - 1]} ${FIRST.y}</p>
-  <p class="tiny">Angka berganti setiap magrib di Jakarta (${ZONA[7]}).</p>
-</section>
-
-<h2>Jadwal salat hari ini di Jakarta</h2>
-<p class="today" id="rk-today">—</p>
-${TIMES_LIST}
-<p class="note">Metode Kementerian Agama: Subuh 20°, Isya 18°, Asar Syafi'i, ihtiyat 2 menit. Imsak 10 menit sebelum Subuh. Dihitung di perangkat Anda, tanpa mengirim lokasi.</p>
-
-<h2>Pilih kota Anda</h2>
-<p class="note">Imsakiyah 30 hari Ramadan 1448 H untuk 10 kota besar di Indonesia.</p>
-<div class="cities">
+<h2 id="kota">Pilih kota</h2>
+<div class="cards">
 ${cityCards}
 </div>
 
-<h2>Pertanyaan yang sering diajukan</h2>
-${faqHtml}
-<p class="note">Sumber tanggal: perkiraan 1 Ramadan 1448 H (${FIRST.d} ${BULAN[FIRST.m - 1]} ${FIRST.y}), menunggu pengumuman sidang isbat Kementerian Agama. Halaman ini bukan pengganti jadwal resmi masjid atau Kementerian Agama.</p>
-${FOOTER('./')}
+<h2>Dari mana waktunya</h2>
+<div class="cards">
+    <div class="card static"><strong>Metode Kemenag</strong><p>Subuh 20°, Isya 18°, Asar Syafi'i.</p></div>
+    <div class="card static"><strong>Ihtiyat 2 menit</strong><p>Seperti jadwal resmi Kementerian Agama.</p></div>
+    <div class="card static"><strong>Imsak 10 menit</strong><p>Sebelum Subuh, sesuai jadwal imsakiyah.</p></div>
+    <div class="card static"><strong>Tanpa akun</strong><p>Dihitung di ponsel, tanpa kirim data.</p></div>
+</div>
+
+<h2>Pertanyaan singkat</h2>
+<div class="cards">
+${faqCards}
+</div>
+<p class="note" style="margin-top:14px">Tanggal 1 Ramadan 1448 H masih perkiraan sampai sidang isbat menetapkan hasil rukyatul hilal. Halaman ini bukan pengganti jadwal resmi masjid atau Kementerian Agama.</p>
+${FOOTER}
 </main>
 <script src="salat.js?v=${V}"></script>
 <script src="id-page.js?v=${V}" defer></script>
@@ -209,38 +239,47 @@ function cityPage(city) {
 <link rel="stylesheet" href="../id.css?v=${V}">
 </head>
 ${bodyAttrs(city)}
-<main>
+<div class="hero">
+${SKY('../../')}
 ${TOP('../')}
-<h1>Jadwal salat dan imsakiyah Ramadan 2027 di ${city.name}</h1>
-<p class="lead">Imsak, Subuh, Zuhur, Asar, Magrib, dan Isya untuk 30 hari Ramadan 1448 H di ${city.name}, ${city.prov} (${ZONA[city.tz]}).</p>
-
-<section class="count" aria-label="Hitung mundur Ramadan">
-  <div class="num"><b id="rk-days">—</b><span>hari lagi</span></div>
-  <p class="when">1 Ramadan 1448 H · ${HARI[FIRST.dow]}, ${FIRST.d} ${BULAN[FIRST.m - 1]} ${FIRST.y}</p>
-  <p class="tiny">Angka berganti setiap magrib di ${city.name}.</p>
-</section>
-
-<h2>Jadwal salat hari ini di ${city.name}</h2>
-<p class="today" id="rk-today">—</p>
-${TIMES_LIST}
-
-<h2>Imsakiyah Ramadan 2027 di ${city.name}</h2>
-<div class="tablewrap">
-  <table class="imsak" id="rk-imsak">
-    <thead>
-      <tr><th scope="col">Hari</th><th scope="col">Tanggal</th><th scope="col">Imsak</th><th scope="col">Subuh</th><th scope="col">Terbit</th><th scope="col">Zuhur</th><th scope="col">Asar</th><th scope="col">Magrib</th><th scope="col">Isya</th></tr>
-    </thead>
-    <tbody>
-${rows}
-    </tbody>
-  </table>
+<div class="hero-inner">
+  <p class="eyebrow"><img class="moon-ico" src="../../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">Ramadan 2027 · ${city.name}</p>
+  <h1>Imsakiyah Ramadan 2027 di ${city.name}</h1>
+  <p class="sub">Jadwal salat, imsak, dan iftar untuk 30 hari.</p>
+${TIMER}
+  <a class="scroll-hint" href="#imsakiyah">Imsakiyah 30 hari ↓</a>
 </div>
-<p class="note">Metode Kementerian Agama: Subuh 20°, Isya 18°, Asar Syafi'i, ihtiyat 2 menit. Imsak 10 menit sebelum Subuh. Tanggal 1 Ramadan 1448 H masih perkiraan sampai sidang isbat menetapkan hasil rukyatul hilal, jadi satu hari bisa bergeser.</p>
+</div>
+<main class="page">
+${TODAY_CARD}
+<p class="note" style="margin-top:8px">${city.name} · ${city.prov} · ${ZONA[city.tz]}</p>
+
+<h2 id="imsakiyah">Imsakiyah Ramadan 2027</h2>
+<div class="stage">
+  <section class="card3d" aria-label="Imsakiyah Ramadan 2027 ${city.name}">
+${ORNAMENTS}
+    <div class="c3d-head">
+      <span class="c3d-badge">Imsakiyah 30 hari</span>
+      <span class="c3d-city">${city.name} · metode Kementerian Agama</span>
+    </div>
+    <div class="tw">
+      <table class="imsak" id="rk-imsak">
+        <thead>
+          <tr><th scope="col">Hari</th><th scope="col">Tanggal</th><th scope="col">Imsak</th><th scope="col">Subuh</th><th scope="col">Terbit</th><th scope="col">Zuhur</th><th scope="col">Asar</th><th scope="col">Magrib</th><th scope="col">Isya</th></tr>
+        </thead>
+        <tbody>
+${rows}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<p class="note" style="margin-top:12px">Ihtiyat 2 menit seperti jadwal resmi Kementerian Agama, imsak 10 menit sebelum Subuh. Tanggal 1 Ramadan 1448 H masih perkiraan sampai sidang isbat, jadi satu hari bisa bergeser.</p>
 
 <h2>Kota lain</h2>
 <nav class="chips" aria-label="Kota lain">${chips}</nav>
 <a class="back" href="../">← Kembali ke hitung mundur</a>
-${FOOTER('../')}
+${FOOTER}
 </main>
 <script src="../salat.js?v=${V}"></script>
 <script src="../id-page.js?v=${V}" defer></script>
