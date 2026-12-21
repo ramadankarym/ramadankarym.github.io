@@ -108,6 +108,19 @@ const TODAY_CARD = `<section class="today-card" id="namaz" aria-label="Врем�
 const ORNAMENTS = `<span class="orn orn-a" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M41 6a26 26 0 1 0 0 52 20.5 20.5 0 0 1 0-52z" fill="url(#gk)"/><path d="M47.5 20.5l1.9 4.4 4.6.5-3.5 3.2 1 4.6-4-2.4-4 2.4 1-4.6-3.5-3.2 4.6-.5z" fill="#f5deb0"/><defs><linearGradient id="gk" x1="20" y1="6" x2="40" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#f7e6bd"/><stop offset="1" stop-color="#c9a24f"/></linearGradient></defs></svg></span>
 <span class="orn orn-b" aria-hidden="true"><svg viewBox="0 0 48 64" fill="none"><path d="M24 2v7" stroke="#e4c783" stroke-width="2" stroke-linecap="round"/><path d="M13 12h22l-2.5 6H15.5z" fill="#c9a24f"/><path d="M15 18h18c2.6 6.4 3.9 12.6 3.9 18.5S35.6 48 33 50H15c-2.6-2-3.9-7.6-3.9-13.5S12.4 24.4 15 18z" fill="url(#gl)"/><path d="M17 22h14M17 27h14M17 32h14M17 37h14M17 42h14" stroke="#0b241e" stroke-opacity=".45" stroke-width="1.4"/><path d="M19 50h10l-1.5 6h-7z" fill="#c9a24f"/><path d="M24 56v5" stroke="#e4c783" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="gl" x1="13" y1="18" x2="35" y2="50" gradientUnits="userSpaceOnUse"><stop stop-color="#f7e6bd" stop-opacity=".95"/><stop offset="1" stop-color="#d9b45f" stop-opacity=".55"/></linearGradient></defs></svg></span>`;
 
+/* شريط السوشيال: نفس ترتيب ومقاسات ur/tr/fr — ٧ أزرار من غير Pi، وأسماء المنصات
+   بالحروف اللاتينية زي ما هي. */
+const FOLLOW = `<nav class="follow" aria-label="Мы в соцсетях">
+  <span class="follow-label">Мы в соцсетях</span>
+  <a href="https://www.facebook.com/RamadanKarym1448" target="_blank" rel="noopener">Facebook</a>
+  <a href="https://www.facebook.com/groups/ramadankarem1" target="_blank" rel="noopener">Группа</a>
+  <a href="https://chat.whatsapp.com/BnFgo6SITL71IDhUFScol3" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="https://t.me/ramadankarym_eg" target="_blank" rel="noopener">Telegram</a>
+  <a href="https://www.tiktok.com/@ramadankarym" target="_blank" rel="noopener">TikTok</a>
+  <a href="https://www.youtube.com/@ramadankareem_eg" target="_blank" rel="noopener">YouTube</a>
+  <a href="https://www.instagram.com/ramadankarym2027/" target="_blank" rel="noopener">Instagram</a>
+</nav>`;
+
 const FOOTER = `<footer>
   <p>© <span class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</span> · Ramadan Kareem</p>
   <p>Бесплатно, без аккаунта и без рекламы. <a href="/en/privacy/">Приватность</a> · <a href="/en/terms/">Условия</a> · <a href="/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></p>
@@ -201,6 +214,7 @@ ${cityCards}
 ${faqCards}
 </div>
 <p class="note" style="margin-top:14px">Дата 1 Рамадана 1448 г. х. остаётся предварительной до объявления результатов наблюдения за луной. Страница не заменяет расписание, которое публикует местный муфтият или мечеть.</p>
+${FOLLOW}
 ${FOOTER}
 </main>
 <script src="../lang-switch.js?v=2" defer></script>
@@ -295,6 +309,7 @@ ${rows}
 <h2>Другие города</h2>
 <nav class="chips" aria-label="Другие города">${chips}</nav>
 <a class="back" href="../">← Вернуться к счётчику</a>
+${FOLLOW}
 ${FOOTER}
 </main>
 <script src="../../lang-switch.js?v=2" defer></script>
