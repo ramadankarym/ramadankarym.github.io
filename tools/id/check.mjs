@@ -49,6 +49,15 @@ for (const p of pages) {
   for (const a of [`id.css?v=${V}`, `salat.js?v=${V}`, `id-page.js?v=${V}`]) {
     if (!h.includes(a)) fail(`${p}: مش بيحمّل ${a}`);
   }
+  /* menu bahasa: tombolnya harus digerakkan lang-switch.js (kalau tidak, tombolnya
+     mati seperti yang dilaporkan), dan tiga entrinya harus lengkap. */
+  if (!/lang-switch\.js\?v=\d+/.test(h)) fail(`${p}: مش بيحمّل lang-switch.js — زرار اللغة مش هيفتح`);
+  if (!/class="lang-switch"/.test(h)) fail(`${p}: مفيش زرار لغة`);
+  for (const tag of ['hreflang="id"', 'hreflang="ar"', 'hreflang="en"']) {
+    if (!new RegExp(`class="lang-menu"[\\s\\S]*${tag}`).test(h)) fail(`${p}: قائمة اللغة ناقصة ${tag}`);
+  }
+  const self = p === 'id/index.html' ? '/id/' : '/' + p.replace(/index\.html$/, '');
+  if (!h.includes(`href="${self}" hreflang="id"`)) fail(`${p}: بند Bahasa Indonesia مش بيشاور على الصفحة نفسها (${self})`);
   if (/[٠-٩]/.test(h)) fail(`${p}: فيه أرقام هندية`);
   if (/googleapis|gstatic/.test(h)) fail(`${p}: طلب خطوط من جوجل`);
 }
