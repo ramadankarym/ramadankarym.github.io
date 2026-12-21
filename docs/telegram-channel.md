@@ -28,8 +28,12 @@ then. The cron sits at 16:00 Cairo on purpose: a fire that arrives two to four h
 still lands before 19:00 and posts on time.
 
 State lives in `schedule/telegram.json`: the chat, the pinned message id, and what already
-went out. The workflow commits it back. That record is also what stops a second run from
-posting the same card twice.
+went out. The workflow records it on the **`state/telegram` branch**, not on `main`: `main`
+is protected by a ruleset that requires two status checks, and a bot push cannot satisfy them
+(GH013), so the record used to be rejected and the file on `main` stayed stale. The job
+restores the file from that branch at the start, so a run reads the latest record, and pushes
+it back at the end. That record is also what stops a second run from posting the same card
+twice.
 
 ## Setup, once
 
