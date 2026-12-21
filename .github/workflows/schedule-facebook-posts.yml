@@ -125,7 +125,9 @@ jobs:
           # Committed from a separate worktree: this run's own checkout is dirty
           # (posts.json and the state file carry the ids it just recorded), and
           # switching branches inside it would refuse to carry those changes over.
+          git worktree remove --force "$RUNNER_TEMP/state-wt" 2>/dev/null || true
           rm -rf "$RUNNER_TEMP/state-wt"
+          git worktree prune
           if git fetch --depth=1 origin refs/heads/state/post-ids 2>/dev/null; then
             git worktree add -q --detach "$RUNNER_TEMP/state-wt" FETCH_HEAD
           else
@@ -134,5 +136,13 @@ jobs:
           cp schedule/post_ids_state.json "$RUNNER_TEMP/state-wt/schedule/post_ids_state.json"
           cd "$RUNNER_TEMP/state-wt"
           git add schedule/post_ids_state.json
+          # The worktree starts from the state branch, which may already carry this
+          # exact file (a run that recorded it before this checkout was restored).
+          # `git commit` with nothing staged exits 1 and would fail the step and the
+          # run, so the "nothing new" answer is decided here, where it is true.
+          if git diff --cached --quiet; then
+            echo "nothing new to record — the state branch already has these ids."
+            exit 0
+          fi
           git commit -q -m "state: record post ids (run ${{ github.run_id }})"
           git push origin HEAD:refs/heads/state/post-ids
