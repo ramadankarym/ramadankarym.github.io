@@ -61,6 +61,23 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Restore recorded post ids
+        # A recorded id is the only thing that stops an entry from being scheduled
+        # twice, and the bot cannot commit it to main: the branch ruleset rejects
+        # the push (GH013). The ids therefore live on the unprotected state/post-ids
+        # branch, which this step merges in before anything reads the schedule.
+        # No branch and no file yet is normal on the first run: nothing to restore.
+        run: |
+          if ! git fetch --depth=1 origin refs/heads/state/post-ids 2>/dev/null; then
+            echo "state/post-ids does not exist yet — nothing to restore."
+            exit 0
+          fi
+          if ! git show FETCH_HEAD:schedule/post_ids_state.json > "$RUNNER_TEMP/post_ids_state.json" 2>/dev/null; then
+            echo "state/post-ids carries no schedule/post_ids_state.json yet — nothing to restore."
+            exit 0
+          fi
+          node scripts/merge-post-state.mjs "$RUNNER_TEMP/post_ids_state.json" schedule/post_ids_state.json
+
       - name: Schedule posts
         env:
           PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
@@ -92,16 +109,40 @@ jobs:
           WAIT_FOR_SLOT: "true"
         run: node scripts/schedule-posts.mjs
 
-      - name: Commit the recorded post ids
+      - name: Record the post ids on the state branch
+        # main is protected and the bot has no bypass, so the ids go to the
+        # unprotected state/post-ids branch, which the restore step above reads
+        # back on the next run. This step used to push to main and failed every
+        # single run with GH013, which left the ids to be recorded by hand.
         if: always()
         run: |
-          if [ -z "$(git status --porcelain schedule/posts.json)" ]; then
-            echo "schedule/posts.json unchanged."
+          if [ -z "$(git status --porcelain schedule/post_ids_state.json)" ]; then
+            echo "schedule/post_ids_state.json unchanged — no new ids to record."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add schedule/posts.json
-          git commit -m "schedule: record post ids (run ${{ github.run_id }}) [skip ci]"
-          git pull --rebase origin "${{ github.ref_name }}"
-          git push origin "HEAD:${{ github.ref_name }}"
+          # Committed from a separate worktree: this run's own checkout is dirty
+          # (posts.json and the state file carry the ids it just recorded), and
+          # switching branches inside it would refuse to carry those changes over.
+          git worktree remove --force "$RUNNER_TEMP/state-wt" 2>/dev/null || true
+          rm -rf "$RUNNER_TEMP/state-wt"
+          git worktree prune
+          if git fetch --depth=1 origin refs/heads/state/post-ids 2>/dev/null; then
+            git worktree add -q --detach "$RUNNER_TEMP/state-wt" FETCH_HEAD
+          else
+            git worktree add -q --detach "$RUNNER_TEMP/state-wt" HEAD
+          fi
+          cp schedule/post_ids_state.json "$RUNNER_TEMP/state-wt/schedule/post_ids_state.json"
+          cd "$RUNNER_TEMP/state-wt"
+          git add schedule/post_ids_state.json
+          # The worktree starts from the state branch, which may already carry this
+          # exact file (a run that recorded it before this checkout was restored).
+          # `git commit` with nothing staged exits 1 and would fail the step and the
+          # run, so the "nothing new" answer is decided here, where it is true.
+          if git diff --cached --quiet; then
+            echo "nothing new to record — the state branch already has these ids."
+            exit 0
+          fi
+          git commit -q -m "state: record post ids (run ${{ github.run_id }})"
+          git push origin HEAD:refs/heads/state/post-ids
