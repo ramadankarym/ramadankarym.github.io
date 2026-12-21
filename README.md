@@ -155,7 +155,7 @@
 
 ### 🔒 الخصوصية
 
-موقع ثابت بدون حسابات وبدون تسجيل وبدون مدفوعات. الفيديو والصور والنصوص والصوت بتتعالج على جهاز الزائر، والموقع بيستخدم عدّاد زيارات بدون كوكيز (GoatCounter)، وبيحترم إعداد «عدم التتبع» في المتصفح. الصفحة الكاملة: https://ramadankarym.github.io/privacy/
+موقع ثابت بدون حسابات وبدون تسجيل وبدون مدفوعات. الفيديو والصور والنصوص والصوت بتتعالج على جهاز الزائر، والموقع بيستخدم عدّاد زيارات بدون كوكيز (GoatCounter) وMicrosoft Clarity لخرائط الحرارة وتسجيلات جزء من الجلسات، وبيحترم إعداد «عدم التتبع» في العدّاد بتاعه. الصفحة الكاملة: https://ramadankarym.github.io/privacy/
 
 ### ♿ سهولة الوصول والحركة
 
@@ -180,7 +180,7 @@
 
 ### 📊 إحصاءات
 
-عدّاد زيارات بدون كوكيز (GoatCounter) بيقيس عدد الزيارات والصفحة والمصدر، ومفيش بروفايلات ولا إعلانات. التفاصيل في صفحة الخصوصية.
+عدّاد زيارات بدون كوكيز (GoatCounter) بيقيس عدد الزيارات والصفحة والمصدر، وMicrosoft Clarity بيعمل خرائط حرارة وتسجيلات لجزء من الجلسات (بيدخّل خانات الكتابة والقوايم وبيخفي الأرقام والإيميلات في الوضع الافتراضي)، ومفيش بروفايلات ولا إعلانات. التفاصيل في صفحة الخصوصية.
 
 ## ⭐ لو الصفحة عجبتك
 
@@ -277,7 +277,7 @@ Ramadan 1448 AH countdown plus a set of free tools, all in one static site. Ever
 
 **Search pages.** Two pages built around what people actually search for: Ramadan 2027 in Egypt (first day, moon sighting, number of days, first taraweeh, Eid, FAQ) and Ramadan 1448 in the Gregorian calendar (why Ramadan moves earlier every year, Ramadan 1449). Both cite official sources only, Dar al-Ifta and Al-Azhar, and both say the date is an astronomical estimate until the official announcement.
 
-**Terms and privacy.** Content is free to share with credit to "Ramadan Kareem" and a link to ramadankarym.github.io; no claiming it as your own, no implied sponsorship. The site has no accounts, no sign-up and no payments, uses a cookie-free visit counter (GoatCounter) and respects Do Not Track. Full pages: /terms/ and /privacy/.
+**Terms and privacy.** Content is free to share with credit to "Ramadan Kareem" and a link to ramadankarym.github.io; no claiming it as your own, no implied sponsorship. The site has no accounts, no sign-up and no payments, uses a cookie-free visit counter (GoatCounter) that respects Do Not Track, plus Microsoft Clarity for heatmaps and a sample of session recordings. Full pages: /terms/ and /privacy/.
 
 **Accessibility.** The site follows the operating system's reduced-motion setting: all animation stops, the scene stays still, and every piece of content stays visible and readable. Descriptive labels on buttons and icons, live regions for status lines, a timer role on the countdown, a keyboard-navigable calendar dialog that closes on Escape and returns focus, and visible focus rings throughout.
 
