@@ -112,16 +112,43 @@ async function main() {
     return;
   }
 
-  const res = await fetch(ENDPOINT, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json; charset=utf-8' },
-    body: JSON.stringify(payload),
-  });
-  const body = await res.text().catch(() => '');
-  console.log(`IndexNow: HTTP ${res.status}${body ? ` — ${body.slice(0, 200)}` : ''}`);
-  if (res.status !== 200 && res.status !== 202) {
-    throw new Error(`IndexNow رفض الطلب (HTTP ${res.status}). المفتاح لازم يكون متاح على ${keyLocation}`);
+  // المحرك بيتحقق من ملف المفتاح بنفسه، وبعد أول نشرة بيفضل شوية في حالة
+  // «التحقق لسه ما اكتملش» (403 SiteVerificationNotCompleted) ويرجع 200 بعدها.
+  // فقبل أي إرسال نتأكد إن الملف نفسه متاح ومطابق، ونفرّق بين عيب عندنا وعيب عندهم.
+  await checkKeyFile(keyLocation, key);
+
+  const waits = [5000, 20000, 60000, 120000];
+  let res;
+  let body = '';
+  for (let attempt = 0; ; attempt++) {
+    res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json; charset=utf-8' },
+      body: JSON.stringify(payload),
+    });
+    body = await res.text().catch(() => '');
+    console.log(`IndexNow: HTTP ${res.status}${body ? ` — ${body.slice(0, 200)}` : ''}${attempt ? ` (محاولة ${attempt + 1})` : ''}`);
+    if (res.status === 200 || res.status === 202) return;
+    const retryable = res.status === 429 || res.status >= 500 || (res.status === 403 && /SiteVerificationNotCompleted/i.test(body));
+    if (!retryable || attempt >= waits.length) break;
+    await new Promise((r) => setTimeout(r, waits[attempt]));
   }
+
+  if (res.status === 403 && /SiteVerificationNotCompleted/i.test(body)) {
+    // الملف متاح ومطابق (اتأكدنا فوق)، فالباقي عند المحرك مش عندنا. تشغيلة حمرا كل مرة
+    // بسبب حالة عندهم بتضيّع الإشارة، فبنطلع تحذير واضح من غير فشل.
+    console.log('WARN: IndexNow لسه بيثبت ملكية الموقع. ملف المفتاح متاح ومطابق — مفيش حاجة تتصلّح هنا، والمحرك بيكمّل التحقق لوحده.');
+    return;
+  }
+  throw new Error(`IndexNow رفض الطلب (HTTP ${res.status}) رغم إن المفتاح متاح على ${keyLocation}`);
+}
+
+async function checkKeyFile(keyLocation, key) {
+  const res = await fetch(keyLocation, { headers: { 'cache-control': 'no-cache' } });
+  const body = await res.text().catch(() => '');
+  if (res.status !== 200) throw new Error(`ملف المفتاح مش متاح على ${keyLocation} (HTTP ${res.status}) — الدفع أو النشر فيه مشكلة`);
+  if (String(body).trim() !== key) throw new Error(`محتوى ${keyLocation} مش مطابق للمفتاح`);
+  console.log(`IndexNow: ملف المفتاح متاح ومطابق (${keyLocation})`);
 }
 
 main().catch((e) => {
