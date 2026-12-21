@@ -149,6 +149,32 @@ function applyRecordedIds(data) {
  console.log(`state: ${applied} entr${applied === 1 ? 'y' : 'ies'} taken from ${STATE_FILE}`);
 }
 
+// Write a freshly recorded id into the state overlay too. The id write-back into
+// posts.json cannot reach main: the branch ruleset rejects the bot's push (GH013),
+// which is why this overlay exists. Carrying it to the unprotected state branch is
+// what makes a recorded id survive the runner — without it the id is lost with the
+// job and the next run schedules the same entry again.
+function recordState(post) {
+ if (!post || !post.id || !post.post_id) return;
+ let state = { items: {} };
+ if (existsSync(STATE_FILE)) {
+ try { state = JSON.parse(readFileSync(STATE_FILE, 'utf8')) || {}; } catch { state = {}; }
+ }
+ if (!state.items || typeof state.items !== 'object') state.items = {};
+ const at = new Date().toISOString();
+ state.updated_at = at;
+ state.items[post.id] = {
+ post_id: post.post_id,
+ kind: post.kind || null,
+ status: post.status || null,
+ ...(post.published_at ? { published_at: post.published_at } : {}),
+ ...(post.scheduled_for_utc ? { scheduled_for_utc: post.scheduled_for_utc } : {}),
+ ...(post.permalink ? { permalink: post.permalink } : {}),
+ recorded_at: at,
+ };
+ writeFileSync(STATE_FILE, JSON.stringify(state, null, 2) + '\n');
+}
+
 // Offset in ms of `tz` at the instant `date`.
 function tzOffsetMs(date, tz) {
  const dtf = new Intl.DateTimeFormat('en-US', {
@@ -547,7 +573,12 @@ async function checkToday(all, pageId, tz, now) {
  bad += 1;
  }
  }
- bad += await checkYesterday(all, pageId, tz, now);
+ const y = await checkYesterday(all, pageId, tz, now);
+ bad += y.bad;
+ if (y.unverified) {
+ console.log(`CHECK: ${y.unverified} entr${y.unverified === 1 ? 'y' : 'ies'} due yesterday could not be verified through the Graph API — reported, not counted as missing.`);
+ console.log(`::warning::${y.unverified} entr${y.unverified === 1 ? 'y' : 'ies'} due yesterday could not be verified (Graph API read failed). This is not proof that anything is missing.`);
+ }
  if (bad) {
  fail(`${bad} item(s) are not in a publishable or published state`);
  } else {
@@ -563,6 +594,16 @@ async function checkToday(all, pageId, tz, now) {
 async function checkYesterday(all, pageId, tz, now) {
  const yesterday = cairoDate(now - 86400, tz);
  let bad = 0;
+ let unverified = 0;
+ // A read that fails proves nothing about the entry: Meta answers some of these
+ // nodes with "(#12) singular statuses API is deprecated" on one call and with a
+ // real status on the next, with the same token. Counting that as "it did not go
+ // out" turned the whole run red and skipped the story step behind it, so a
+ // failed read is reported as UNVERIFIED and never as a miss.
+ const cannotVerify = (label, kind, when, why) => {
+ console.log(`UNVERIFIED ${label} (${kind}, ${when}): ${why} — cannot verify, not proof it is missing`);
+ unverified += 1;
+ };
  for (const post of all) {
  if (!post || !post.when) continue;
  let epoch;
@@ -588,8 +629,7 @@ async function checkYesterday(all, pageId, tz, now) {
  if (kind === 'post') {
  const state = await pagePostState(pageId, post.text, true);
  if (state.error) {
- console.log(`YESTERDAY ${label} (${kind}, ${post.when}): page read failed: ${state.error}`);
- bad += 1;
+ cannotVerify(label, kind, post.when, `page read failed: ${state.error}`);
  } else if (state.post) {
  console.log(`YESTERDAY ${label} (${kind}, ${post.when}): published ${state.post.permalink_url || state.post.id || ''}`);
  } else {
@@ -601,8 +641,7 @@ async function checkYesterday(all, pageId, tz, now) {
  const res = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=status,permalink_url&access_token=${encodeURIComponent(TOKEN)}`);
  const b = await res.json().catch(() => ({}));
  if (b.error) {
- console.log(`YESTERDAY ${label} (${kind}, ${post.when}): Meta read failed: ${b.error.message}`);
- bad += 1;
+ cannotVerify(label, kind, post.when, `Meta read failed: ${b.error.message}`);
  continue;
  }
  const st = b.status || {};
@@ -614,11 +653,10 @@ async function checkYesterday(all, pageId, tz, now) {
  bad += 1;
  }
  } catch (e) {
- console.log(`YESTERDAY ${label}: ${e.message}`);
- bad += 1;
+ cannotVerify(label, kind, post.when, e.message);
  }
  }
- return bad;
+ return { bad, unverified };
 }
 
 async function main() {
@@ -873,6 +911,7 @@ async function main() {
  }
  post.error = null;
  writeSchedule(data);
+ recordState(post);
  console.log(`${immediate ? 'NOW ' : 'OK '} ${label} -> ${result.id} (${result.kind})${immediate ? ', published immediately' : ` for ${post.scheduled_for_utc}`}`);
 
  if (result.kind === 'reel') {
