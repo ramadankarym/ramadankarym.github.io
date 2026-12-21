@@ -13,6 +13,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const require = createRequire(import.meta.url);
 const S = require(path.join(ROOT, 'id/salat.js'));
 const WITH_KEMENAG = process.argv.includes('--kemenag');
+/* نسخة الملفات المشتركة بتتقرا من المولّد نفسه: رفع النسخة (V) ما يحتاجش تعديل
+   في مكانين، والفحص ما يفشلش لمجرد إن النسخة اتغيرت. */
+const V = (fs.readFileSync(path.join(ROOT, 'tools/id/build.mjs'), 'utf8').match(/const V = '([^']+)'/) || [])[1] || '2';
 
 const CITIES = [
   ['jakarta', '1301', -6.2088, 106.8456, 7], ['surabaya', '1638', -7.2575, 112.7521, 7],
@@ -43,7 +46,7 @@ for (const p of pages) {
   if (!/rel="canonical"/.test(h)) fail(`${p}: مفيش canonical`);
   if (/noindex/i.test(h)) fail(`${p}: noindex`);
   if (!h.includes('share-wa.js')) fail(`${p}: سطر واتساب ناقص`);
-  for (const a of ['id.css?v=2', 'salat.js?v=2', 'id-page.js?v=2']) {
+  for (const a of [`id.css?v=${V}`, `salat.js?v=${V}`, `id-page.js?v=${V}`]) {
     if (!h.includes(a)) fail(`${p}: مش بيحمّل ${a}`);
   }
   if (/[٠-٩]/.test(h)) fail(`${p}: فيه أرقام هندية`);
@@ -62,12 +65,14 @@ for (const [slug] of CITIES) {
   if (rows.length && rows[rows.length - 1][1] !== '2027-03-09') fail(`${p}: آخر يوم ${rows[rows.length - 1][1]}`);
   for (const [, date, body] of rows) {
     const cells = [...body.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
-    if (cells.length !== 9) { fail(`${p} ${date}: ${cells.length} خلية بدل 9`); break; }
+    if (cells.length !== 10) { fail(`${p} ${date}: ${cells.length} خلية بدل 10`); break; }
     const times = cells.slice(2);
     if (!times.every((t) => /^\d{2}:\d{2}$/.test(t))) { fail(`${p} ${date}: وقت مش بصيغة HH:MM`); break; }
-    const [imsak, fajr, sunrise, dhuhr, asr, maghrib, isha] = times.map((t) => {
+    const [imsak, fajr, sunrise, dhuhr, asr, maghrib, isha, fast] = times.map((t) => {
       const [a, b] = t.split(':').map(Number); return a * 60 + b;
     });
+    /* ساعات الصوم: من الفجر للمغرب، مش من الإمساك */
+    if (fast !== maghrib - fajr) { fail(`${p} ${date}: ساعات الصوم ${times[7]} مش ${maghrib - fajr} دقيقة`); break; }
     if (!(imsak === fajr - 10)) { fail(`${p} ${date}: الإمساك مش ١٠ دقايق قبل الفجر`); break; }
     if (!(fajr < sunrise && sunrise < dhuhr && dhuhr < asr && asr < maghrib && maghrib < isha)) {
       fail(`${p} ${date}: ترتيب المواقيت غلط`); break;
