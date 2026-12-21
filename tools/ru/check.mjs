@@ -138,6 +138,7 @@ const mobileBlock = (css.match(/@media \(max-width: 560px\) \{[\s\S]*?\n\}/g) ||
 if (!/table\.imsak td\.f \{[^}]*grid-column: span 2/.test(mobileBlock)) {
   fail('ru.css: آخر خانة (Пост) مش واخدة عمودين على الموبايل — الصف التاني هيسيب فراغ');
 }
+if (!/\.follow a \{/.test(css)) fail('ru.css: مفيش ستايل لشريط السوشيال (.follow a) — الأزرار هتطلع لينكات عادية');
 if (!/table\.imsak td:nth-child\(1\)::after \{ content: none/.test(mobileBlock)) {
   fail('ru.css: كلمة «Ramadan» الإندونيسية لسه بتطلع بعد رقم اليوم');
 }
