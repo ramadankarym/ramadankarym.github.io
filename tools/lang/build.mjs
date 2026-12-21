@@ -347,7 +347,7 @@ const foot = (L, up) => `${followRow(L)}${qrRow(L, up)}<footer>
 </footer>
 </main>
 <script src="${up}lang-switch.js?v=1" defer></script>
-<script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>
+<script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
 </body>
 </html>`;
 
