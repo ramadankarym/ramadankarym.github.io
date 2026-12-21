@@ -60,7 +60,7 @@ const LAST = DAYS[DAYS.length - 1];
    (klik, Escape, klik di luar, scroll) persis sama di tiga bahasa.
    `selfPath` adalah alamat halaman ini sendiri, supaya entri Bahasa Indonesia
    menunjuk ke halaman yang sedang dibuka, bukan selalu ke beranda. */
-const langMenu = (selfPath) => `<span class="lang-switch"><button class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Bahasa"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg><span>Bahasa Indonesia</span></button><span class="lang-menu" role="menu" hidden><a role="menuitem" href="${selfPath}" hreflang="id" lang="id" aria-current="page">Bahasa Indonesia</a><a role="menuitem" href="/" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="/en/" hreflang="en" lang="en">English</a></span></span>`;
+const langMenu = (selfPath) => `<span class="lang-switch"><button class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Bahasa"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg><span>Bahasa Indonesia</span></button><span class="lang-menu" role="menu" hidden><a role="menuitem" href="${selfPath}" hreflang="id" lang="id" aria-current="page">Bahasa Indonesia</a><a role="menuitem" href="/" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="/en/" hreflang="en" lang="en">English</a><a role="menuitem" href="/ru/" hreflang="ru" lang="ru">Русский</a></span></span>`;
 
 const TOP = (home, selfPath) => `<div class="top">
   <a class="brand" href="${home}"><img src="${home === './' ? '../' : '../../'}2-logo-full-320.webp" width="46" height="46" alt="" decoding="async"><b class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</b></a>
@@ -197,7 +197,7 @@ ${FOOTER}
 <script src="../lang-switch.js?v=2" defer></script>
 <script src="salat.js?v=${V}"></script>
 <script src="id-page.js?v=${V}" defer></script>
-<script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>
+<script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
 </body>
 </html>
 `;
@@ -292,7 +292,7 @@ ${FOOTER}
 <script src="../../lang-switch.js?v=2" defer></script>
 <script src="../salat.js?v=${V}"></script>
 <script src="../id-page.js?v=${V}" defer></script>
-<script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>
+<script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
 </body>
 </html>
 `;

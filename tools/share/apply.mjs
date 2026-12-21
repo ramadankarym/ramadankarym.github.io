@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const TAG = '<script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>';
+const TAG = '<script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>';
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'vendor', 'parked', 'tools', 'schedule-images', 'schedule-videos', 'brand', 'fonts', 'docs', 'scripts']);
 // صفحات العداد اللي بتتحط جوه iframe: زر المشاركة مش مكانه فيها.
 const SKIP_FILES = new Set(['embed/counter/index.html', 'en/embed/counter/index.html',
