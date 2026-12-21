@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const S = require(path.join(ROOT, 'id/salat.js'));
 
 const SITE = 'https://ramadankarym.github.io';
-const V = '2';                       /* versi berkas bersama halaman Indonesia */
+const V = '3';                       /* versi berkas bersama halaman Indonesia */
 const LAST_MOD = '2026-12-21';
 
 /* Ramadan 1448 H: perkiraan Kemenag, menunggu sidang isbat */
@@ -94,6 +94,7 @@ const TODAY_CARD = `<section class="today-card" id="jadwal" aria-label="Jadwal s
     <div class="tile"><span>Imsak</span><b id="rk-tc-imsak">—</b></div>
     <div class="tile"><span>Subuh</span><b id="rk-tc-fajr">—</b></div>
     <div class="tile gold"><span>Magrib</span><b id="rk-tc-maghrib">—</b></div>
+    <div class="tile"><span>Jam puasa</span><b id="rk-tc-fast">—</b></div>
   </div>
 </section>`;
 
@@ -213,6 +214,7 @@ function cityPage(city) {
         <td data-l="Asar">${S.hhmm(t.asr)}</td>
         <td data-l="Magrib"><b>${S.hhmm(t.maghrib)}</b></td>
         <td data-l="Isya">${S.hhmm(t.isha)}</td>
+        <td class="f" data-l="Jam puasa">${S.hhmm(t.fast)}</td>
       </tr>`;
   }).join('\n');
   const chips = CITIES.filter((c) => c.slug !== city.slug)
@@ -265,7 +267,7 @@ ${ORNAMENTS}
     <div class="tw">
       <table class="imsak" id="rk-imsak">
         <thead>
-          <tr><th scope="col">Hari</th><th scope="col">Tanggal</th><th scope="col">Imsak</th><th scope="col">Subuh</th><th scope="col">Terbit</th><th scope="col">Zuhur</th><th scope="col">Asar</th><th scope="col">Magrib</th><th scope="col">Isya</th></tr>
+          <tr><th scope="col">Hari</th><th scope="col">Tanggal</th><th scope="col">Imsak</th><th scope="col">Subuh</th><th scope="col">Terbit</th><th scope="col">Zuhur</th><th scope="col">Asar</th><th scope="col">Magrib</th><th scope="col">Isya</th><th scope="col" class="f">Jam puasa</th></tr>
         </thead>
         <tbody>
 ${rows}

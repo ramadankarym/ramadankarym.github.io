@@ -13,6 +13,7 @@
   var daysEl = el('rk-days'), hoursEl = el('rk-hours'), minsEl = el('rk-mins'), secsEl = el('rk-secs');
   var flipEl = el('rk-flip'), badgeEl = el('rk-tc-badge'), dayEl = el('rk-tc-day');
   var imsakEl = el('rk-tc-imsak'), fajrEl = el('rk-tc-fajr'), maghribEl = el('rk-tc-maghrib');
+  var fastEl = el('rk-tc-fast');
   var rows = document.querySelectorAll('#rk-imsak tbody tr');
 
   /* sasaran: magrib malam 1 Ramadan (7 Februari 2027) di kota ini */
@@ -42,6 +43,7 @@
       set(imsakEl, S.hhmm(times.imsak));
       set(fajrEl, S.hhmm(times.fajr));
       set(maghribEl, S.hhmm(times.maghrib));
+      set(fastEl, S.hhmm(times.fast));
       set(dayEl, fmtDate.format(new Date(now)));
       var idx = Math.round(Date.UTC(t.y, t.m - 1, t.d) / 86400000);
       var n = idx - RAMADAN_START + 1;

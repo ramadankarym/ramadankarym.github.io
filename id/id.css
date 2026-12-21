@@ -212,7 +212,8 @@ p { margin: 0 0 10px; }
   font-weight: 800; font-size: 12px; line-height: 1.7;
 }
 .tc-day { color: var(--gold-soft); font-size: 13.5px; font-weight: 700; }
-.tc-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 11px; }
+.tc-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 11px; }
+@media (min-width: 560px) { .tc-tiles { grid-template-columns: repeat(4, 1fr); } }
 .tile { border-radius: 15px; padding: 10px 6px; text-align: center; border: 1px solid rgba(228, 199, 131, .22); background: rgba(255, 255, 255, .03); }
 .tile span { display: block; color: #8fa496; font-size: 11.5px; margin-bottom: 4px; }
 .tile b { display: block; color: #f3ead0; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -262,6 +263,7 @@ table.imsak td b { color: var(--gold-soft); }
 table.imsak tbody tr:nth-child(even) { background: rgba(228, 199, 131, .03); }
 table.imsak tbody tr.is-today { background: rgba(228, 199, 131, .16); }
 table.imsak tbody tr.is-today td { color: var(--cream); }
+table.imsak th.f, table.imsak td.f { color: var(--gold-soft); font-weight: 800; }
 
 @media (max-width: 560px) {
   .tw { border: 0; overflow: visible; margin-top: 6px; }
