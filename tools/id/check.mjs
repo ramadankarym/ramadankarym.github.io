@@ -43,7 +43,7 @@ for (const p of pages) {
   if (!/rel="canonical"/.test(h)) fail(`${p}: مفيش canonical`);
   if (/noindex/i.test(h)) fail(`${p}: noindex`);
   if (!h.includes('share-wa.js')) fail(`${p}: سطر واتساب ناقص`);
-  for (const a of ['id.css?v=1', 'salat.js?v=1', 'id-page.js?v=1']) {
+  for (const a of ['id.css?v=2', 'salat.js?v=2', 'id-page.js?v=2']) {
     if (!h.includes(a)) fail(`${p}: مش بيحمّل ${a}`);
   }
   if (/[٠-٩]/.test(h)) fail(`${p}: فيه أرقام هندية`);
