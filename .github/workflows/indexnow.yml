@@ -1,0 +1,63 @@
+name: IndexNow — بنج ومايكروسوفت
+
+# بيبلّغ محركات البحث المشاركة في IndexNow (بنج أساسًا) بالصفحات اللي اتغيّرت،
+# من غير حساب ولا تسجيل دخول. المفتاح ملف نصي في جذر الموقع: <key>.txt ومحتواه المفتاح.
+#
+# مسارين:
+#   push على main  → الصفحات اللي اتغيّرت في الكوميت نفسه.
+#   كرون يومي      → الصفحات اللي lastmod بتاعها النهاردة (اللي المولّدات أعادت بناءها).
+# والـdispatch اليدوي بيبعت كل الـsitemap لو حد طلب.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '25 3 * * *'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "ابعت كل صفحات الـsitemap مش اللي اتغيّر النهاردة بس"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '22'
+
+      - name: الصفحات اللي اتغيّرت في الدفعة دي
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            node scripts/indexnow.mjs --all
+          else
+            files=$(git diff --name-only "$BEFORE" "$AFTER" | tr '\n' ' ')
+            node scripts/indexnow.mjs --files "$files"
+          fi
+
+      - name: اللي اتبنى النهاردة (كرون)
+        if: github.event_name == 'schedule'
+        run: node scripts/indexnow.mjs --today
+
+      - name: كل الـsitemap (تشغيل يدوي)
+        if: github.event_name == 'workflow_dispatch' && inputs.all
+        run: node scripts/indexnow.mjs --all

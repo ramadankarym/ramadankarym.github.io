@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+// IndexNow: يبلّغ بنج (والمحركات اللي بتشارك في البروتوكول) بالصفحات اللي اتغيّرت.
+//
+// ليه: بنج بيدعم IndexNow من غير حساب ولا تسجيل دخول. المفتاح ملف نصي في جذر
+// الموقع اسمه هو المفتاح، ومحتواه هو المفتاح نفسه — المحرك بيقراه ليتأكد من الملكية.
+//
+// الاستخدام:
+//   node scripts/indexnow.mjs --all                 كل روابط الـsitemap
+//   node scripts/indexnow.mjs --files "a.html b/index.html"   الصفحات اللي اتغيّرت
+//   node scripts/indexnow.mjs --today               اللي lastmod بتاعها النهاردة
+//   --dry-run  يطبع الـpayload من غير ما يبعت
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = process.env.SITE_ROOT || process.cwd();
+const HOST = 'ramadankarym.github.io';
+const ORIGIN = `https://${HOST}`;
+const ENDPOINT = 'https://api.indexnow.org/indexnow';
+const KEY_FILE_RE = /^[a-zA-Z0-9-]{8,128}\.txt$/;
+// نفس مجلدات preflight اللي مش بتتفهرس
+const SKIP_DIRS = ['parked/', 'tools/', 'embed/', 'schedule-images/', 'schedule-videos/'];
+
+const args = process.argv.slice(2);
+const flag = (name) => args.includes(name);
+const valueOf = (name) => {
+  const i = args.indexOf(name);
+  return i >= 0 ? (args[i + 1] ?? '') : '';
+};
+const DRY = flag('--dry-run');
+
+function findKey() {
+  for (const f of fs.readdirSync(ROOT)) {
+    if (!KEY_FILE_RE.test(f)) continue;
+    const body = fs.readFileSync(path.join(ROOT, f), 'utf8').trim();
+    if (body === f.replace(/\.txt$/, '')) return { key: body, file: f };
+  }
+  throw new Error('مفيش ملف مفتاح IndexNow في جذر الموقع (ملف <key>.txt ومحتواه هو المفتاح)');
+}
+
+function sitemapUrls() {
+  const xml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+}
+
+function urlsForFiles(list) {
+  const out = [];
+  for (const raw of list.split(/\s+/).filter(Boolean)) {
+    const rel = raw.replace(/^\.?\//, '');
+    if (!rel.endsWith('.html')) continue;
+    if (SKIP_DIRS.some((d) => rel.startsWith(d))) continue;
+    if (rel === '404.html') continue;
+    if (rel === 'index.html') out.push(`${ORIGIN}/`);
+    else if (rel.endsWith('/index.html')) out.push(`${ORIGIN}/${rel.slice(0, -'index.html'.length)}`);
+    else out.push(`${ORIGIN}/${rel}`);
+  }
+  return out;
+}
+
+function urlsChangedToday() {
+  const xml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(new Date());
+  const out = [];
+  for (const block of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = block[1].match(/<loc>([^<]+)<\/loc>/);
+    const mod = block[1].match(/<lastmod>([^<]+)<\/lastmod>/);
+    if (loc && mod && mod[1].trim() === today) out.push(loc[1].trim());
+  }
+  return { urls: out, today };
+}
+
+function clean(list) {
+  const seen = new Set();
+  for (const u of list) {
+    if (!u.startsWith(`${ORIGIN}/`)) continue; // IndexNow بيرفض أي URL من هوست تاني
+    seen.add(u);
+  }
+  return [...seen];
+}
+
+async function main() {
+  const { key, file } = findKey();
+  const keyLocation = `${ORIGIN}/${file}`;
+
+  let urls;
+  let why;
+  if (flag('--all')) {
+    urls = sitemapUrls();
+    why = 'كل صفحات الـsitemap';
+  } else if (flag('--files')) {
+    urls = urlsForFiles(valueOf('--files'));
+    why = 'الصفحات اللي اتغيّرت في الكوميت';
+  } else {
+    const t = urlsChangedToday();
+    urls = t.urls;
+    why = `الصفحات اللي lastmod بتاعها ${t.today}`;
+  }
+
+  urls = clean(urls);
+  console.log(`IndexNow: ${why} → ${urls.length} رابط`);
+  if (!urls.length) {
+    console.log('مفيش حاجة تتبعت النهاردة — مفيش طلب.');
+    return;
+  }
+
+  const payload = { host: HOST, key, keyLocation, urlList: urls.slice(0, 10000) };
+  if (DRY) {
+    console.log('DRY RUN — الطلب اللي كان هيتبعت:');
+    console.log(JSON.stringify({ ...payload, urlList: urls.slice(0, 5).concat(urls.length > 5 ? ['…'] : []) }, null, 2));
+    return;
+  }
+
+  const res = await fetch(ENDPOINT, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json; charset=utf-8' },
+    body: JSON.stringify(payload),
+  });
+  const body = await res.text().catch(() => '');
+  console.log(`IndexNow: HTTP ${res.status}${body ? ` — ${body.slice(0, 200)}` : ''}`);
+  if (res.status !== 200 && res.status !== 202) {
+    throw new Error(`IndexNow رفض الطلب (HTTP ${res.status}). المفتاح لازم يكون متاح على ${keyLocation}`);
+  }
+}
+
+main().catch((e) => {
+  console.error(`ERROR: ${e.message}`);
+  process.exitCode = 1;
+});
