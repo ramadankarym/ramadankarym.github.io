@@ -363,7 +363,10 @@ function write(rel, html) {
   written.push(rel);
 }
 
+/* 'id' مش هنا: النسخة الإندونيسية بقت صفحة حقيقية بأوقات إندونيسيا (tools/id/build.mjs)،
+   والصفحات المترجمة القديمة بتاعتها اتشالت. */
 for (const [code, L] of Object.entries(LANGS)) {
+  if (code === 'id') continue;
   const upHome = '../';
   const up = '../../';
 
