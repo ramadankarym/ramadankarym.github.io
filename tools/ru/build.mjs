@@ -26,16 +26,16 @@ const RAMADAN = { y: 2027, m: 2, d: 8, days: 30 };
    tatarstan = Фаджр 18°, Иша 15°, Аср по Ханафи. */
 const CITIES = [
   { slug: 'moskva',            name: 'Москва',            region: 'Москва',                 lat: 55.7558, lon: 37.6173, tz: 3, tzName: 'Europe/Moscow',       zone: 'МСК',   method: 'ru' },
-  { slug: 'sankt-peterburg',   name: 'Санкт-Петербург',   region: 'Ленинградская область',  lat: 59.9343, lon: 30.3351, tz: 3, tzName: 'Europe/Moscow',       zone: 'МСК',   method: 'ru' },
+  { slug: 'sankt-peterburg',   name: 'Санкт-Петербург',   region: 'Ленинградская обл.',  lat: 59.9343, lon: 30.3351, tz: 3, tzName: 'Europe/Moscow',       zone: 'МСК',   method: 'ru' },
   { slug: 'kazan',             name: 'Казань',            region: 'Татарстан',              lat: 55.7963, lon: 49.1088, tz: 3, tzName: 'Europe/Moscow',       zone: 'МСК',   method: 'tatarstan' },
   { slug: 'naberezhnye-chelny',name: 'Набережные Челны',  region: 'Татарстан',              lat: 55.7436, lon: 52.3958, tz: 3, tzName: 'Europe/Moscow',       zone: 'МСК',   method: 'tatarstan' },
   { slug: 'ufa',               name: 'Уфа',               region: 'Башкортостан',           lat: 54.7388, lon: 55.9721, tz: 5, tzName: 'Asia/Yekaterinburg',   zone: 'МСК+2', method: 'ru' },
   { slug: 'grozny',            name: 'Грозный',           region: 'Чечня',                  lat: 43.3169, lon: 45.6981, tz: 3, tzName: 'Europe/Moscow',       zone: 'МСК',   method: 'ru' },
   { slug: 'makhachkala',       name: 'Махачкала',         region: 'Дагестан',               lat: 42.9764, lon: 47.5024, tz: 3, tzName: 'Europe/Moscow',       zone: 'МСК',   method: 'ru' },
-  { slug: 'yekaterinburg',     name: 'Екатеринбург',      region: 'Свердловская область',   lat: 56.8389, lon: 60.6057, tz: 5, tzName: 'Asia/Yekaterinburg',   zone: 'МСК+2', method: 'ru' },
-  { slug: 'nizhny-novgorod',   name: 'Нижний Новгород',   region: 'Нижегородская область',  lat: 56.3269, lon: 44.0059, tz: 3, tzName: 'Europe/Moscow',       zone: 'МСК',   method: 'ru' },
-  { slug: 'samara',            name: 'Самара',            region: 'Самарская область',      lat: 53.1959, lon: 50.1002, tz: 4, tzName: 'Europe/Samara',       zone: 'МСК+1', method: 'ru' },
-  { slug: 'rostov-na-donu',    name: 'Ростов-на-Дону',    region: 'Ростовская область',     lat: 47.2357, lon: 39.7015, tz: 3, tzName: 'Europe/Moscow',       zone: 'МСК',   method: 'ru' },
+  { slug: 'yekaterinburg',     name: 'Екатеринбург',      region: 'Свердловская обл.',   lat: 56.8389, lon: 60.6057, tz: 5, tzName: 'Asia/Yekaterinburg',   zone: 'МСК+2', method: 'ru' },
+  { slug: 'nizhny-novgorod',   name: 'Нижний Новгород',   region: 'Нижегородская обл.',  lat: 56.3269, lon: 44.0059, tz: 3, tzName: 'Europe/Moscow',       zone: 'МСК',   method: 'ru' },
+  { slug: 'samara',            name: 'Самара',            region: 'Самарская обл.',      lat: 53.1959, lon: 50.1002, tz: 4, tzName: 'Europe/Samara',       zone: 'МСК+1', method: 'ru' },
+  { slug: 'rostov-na-donu',    name: 'Ростов-на-Дону',    region: 'Ростовская обл.',     lat: 47.2357, lon: 39.7015, tz: 3, tzName: 'Europe/Moscow',       zone: 'МСК',   method: 'ru' },
   { slug: 'simferopol',        name: 'Симферополь',       region: 'Крым',                   lat: 44.9521, lon: 34.1024, tz: 3, tzName: 'Europe/Simferopol',   zone: 'МСК',   method: 'ru' }
 ];
 
@@ -88,8 +88,8 @@ const TIMER = `<div class="countdown-panel" aria-label="Счётчик до Ра
     <span class="sep" aria-hidden="true">:</span>
     <div class="unit"><span class="val" id="rk-secs">—</span><span class="lbl">секунд</span></div>
   </div>
-  <p class="date-line">1 Рамадана 1448 г. х. · ${DOW[FIRST.dow]}, ${FIRST.d} ${MON[FIRST.m - 1]} ${FIRST.y}</p>
-  <p class="tiny" id="rk-flip">Счётчик переключается на магрибе</p>
+  <p class="date-line">1 Рамадана 1448 · ${DOW3[FIRST.dow].toLowerCase()}, ${FIRST.d} ${MON[FIRST.m - 1]} ${FIRST.y}</p>
+  <p class="tiny" id="rk-flip">Переключается на магрибе</p>
 </div>`;
 
 const TODAY_CARD = `<section class="today-card" id="namaz" aria-label="Время намаза на сегодня">
@@ -110,7 +110,7 @@ const ORNAMENTS = `<span class="orn orn-a" aria-hidden="true"><svg viewBox="0 0 
 
 const FOOTER = `<footer>
   <p>© <span class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</span> · Ramadan Kareem</p>
-  <p>Бесплатно, без аккаунта и без рекламы. <a href="/en/privacy/">Конфиденциальность</a> · <a href="/en/terms/">Условия</a> · <a href="/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></p>
+  <p>Бесплатно, без аккаунта и без рекламы. <a href="/en/privacy/">Приватность</a> · <a href="/en/terms/">Условия</a> · <a href="/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></p>
 </footer>`;
 
 const METHOD_LINE = {
@@ -143,7 +143,7 @@ function hubPage() {
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
   };
-  const cityCards = CITIES.map((c) => `    <a class="card" href="./${c.slug}/"><strong>${c.name}</strong><span>${c.region}&nbsp;·&nbsp;${c.zone}</span></a>`).join('\n');
+  const cityCards = CITIES.map((c) => `    <a class="card" href="./${c.slug}/"><strong>${c.name}</strong><span>${c.region}</span></a>`).join('\n');
   const faqCards = faq.map(([q, a]) => `    <div class="card static"><strong>${esc(q)}</strong><p>${esc(a)}</p></div>`).join('\n');
 
   return `<!doctype html>
@@ -173,15 +173,15 @@ ${SKY('../')}
 ${TOP('./', '/ru/')}
 <div class="hero-inner">
   <p class="eyebrow"><img class="moon-ico" src="../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">До Рамадана 1448 г. х.</p>
-  <h1>Сколько дней осталось до Рамадана?</h1>
-  <p class="sub">Счётчик, время намаза на сегодня и расписание на весь месяц для вашего города.</p>
+  <h1>Сколько дней до Рамадана?</h1>
+  <p class="sub">Счётчик, время намаза и расписание на месяц для вашего города.</p>
 ${TIMER}
   <a class="scroll-hint" href="#namaz">Время намаза на сегодня ↓</a>
 </div>
 </div>
 <main class="page">
 ${TODAY_CARD}
-<p class="note" style="margin-top:8px">Москва · МСК. <a href="#goroda">Выберите город</a>, чтобы увидеть расписание на 30 дней.</p>
+<p class="note" style="margin-top:8px">Москва · МСК. <a href="#goroda">Расписание по городам</a>.</p>
 
 <h2 id="goroda">Выберите город</h2>
 <div class="cards">
@@ -261,14 +261,14 @@ ${TOP('../', '/ru/' + city.slug + '/')}
 <div class="hero-inner">
   <p class="eyebrow"><img class="moon-ico" src="../../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">Рамадан 2027 · ${city.name}</p>
   <h1>Расписание Рамадана 2027 в городе ${city.name}</h1>
-  <p class="sub">Время намаза на сегодня и все 30 дней месяца.</p>
+  <p class="sub">Время намаза и все 30 дней месяца.</p>
 ${TIMER}
   <a class="scroll-hint" href="#raspisanie">Расписание на 30 дней ↓</a>
 </div>
 </div>
 <main class="page">
 ${TODAY_CARD}
-<p class="city-line">${city.name} · ${city.region} · ${city.zone}</p>
+<p class="note" style="margin-top:8px">${city.name} · ${city.region} · ${city.zone}</p>
 
 <h2 id="raspisanie">Расписание на 30 дней</h2>
 <div class="stage">

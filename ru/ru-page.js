@@ -51,7 +51,7 @@
       set(badgeEl, n >= 1 && n <= 30 ? 'День ' + n : 'Сегодня');
       var iso = t.y + '-' + pad(t.m) + '-' + pad(t.d);
       rows.forEach(function (tr) { tr.classList.toggle('is-today', tr.getAttribute('data-date') === iso); });
-      if (flipEl && city) set(flipEl, 'Счётчик переключается на магрибе в городе ' + city);
+      if (flipEl && !flipEl.textContent.trim()) set(flipEl, 'Переключается на магрибе');
     }
   }
 

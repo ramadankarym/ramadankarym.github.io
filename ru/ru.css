@@ -180,14 +180,14 @@ main { max-width: 880px; margin: 0 auto; }
   text-transform: uppercase; color: #cbb98a;
 }
 h1 {
-  margin: 0 auto 6px; max-width: 24ch;
+  margin: 0 auto 6px; max-width: 22ch;
   font-family: 'Prata', Georgia, serif; font-weight: 400;
-  font-size: clamp(28px, 7.6vw, 50px); line-height: 1.16; letter-spacing: 0;
+  font-size: clamp(26px, 7.2vw, 54px); line-height: 1.12; letter-spacing: 0;
   background: linear-gradient(180deg, #fff5d8 0%, #f3d79a 45%, #d9b45f 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 6px 34px rgba(255, 190, 90, .35));
 }
-.sub { margin: 0 auto 18px; max-width: 30ch; color: #cfdcd2; font-size: 15px; }
+.sub { margin: 0 auto 18px; max-width: 329px; color: #cfdcd2; font-size: 15px; }
 
 .countdown-panel {
   margin: 0 auto; max-width: 460px; padding: 16px 14px 14px;
@@ -282,7 +282,7 @@ p { margin: 0 0 10px; }
 
 /* tabel */
 .tw { overflow-x: auto; border: 1px solid rgba(228, 199, 131, .22); border-radius: 16px; margin-top: 12px; }
-table.imsak { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+table.imsak { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
 table.imsak th { padding: 10px 8px; background: #0a241f; color: var(--gold-soft); font-weight: 800; text-align: center; white-space: nowrap; }
 table.imsak td { padding: 8px; border-top: 1px solid rgba(228, 199, 131, .14); color: #dfe9df; text-align: center; white-space: nowrap; }
 table.imsak td b { color: var(--gold-soft); }
@@ -341,8 +341,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-soft); out
 
 /* ---------- кириллица ---------- */
 .sub, .card p, .note, footer { hyphens: auto; }
-.eyebrow { letter-spacing: .16em; }
-.city-line { margin: 0 0 10px; color: #a9bdb0; font-size: 13px; }
 
 /* мобильная карточка дня: индонезийская надпись «Ramadan» после числа заменена на русскую */
 @media (max-width: 560px) {
