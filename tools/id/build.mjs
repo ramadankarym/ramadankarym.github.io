@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const S = require(path.join(ROOT, 'id/salat.js'));
 
 const SITE = 'https://ramadankarym.github.io';
-const V = '2';                       /* versi berkas bersama halaman Indonesia */
+const V = '3';                       /* versi berkas bersama halaman Indonesia */
 const LAST_MOD = '2026-12-21';
 
 /* Ramadan 1448 H: perkiraan Kemenag, menunggu sidang isbat */
@@ -55,11 +55,16 @@ const DAYS = ramadanDays();
 const FIRST = DAYS[0];
 const LAST = DAYS[DAYS.length - 1];
 
-const LANG_MENU = `<span class="lang-switch"><button class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Bahasa"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg><span>Bahasa Indonesia</span></button><span class="lang-menu" role="menu" hidden><a role="menuitem" href="/id/" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a><a role="menuitem" href="/" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="/en/" hreflang="en" lang="en">English</a></span></span>`;
+/* Menu bahasa: tombol yang membuka daftar tiga bahasa. Tombolnya digerakkan oleh
+   lang-switch.js yang sama dengan halaman Arab dan Inggris, jadi perilakunya
+   (klik, Escape, klik di luar, scroll) persis sama di tiga bahasa.
+   `selfPath` adalah alamat halaman ini sendiri, supaya entri Bahasa Indonesia
+   menunjuk ke halaman yang sedang dibuka, bukan selalu ke beranda. */
+const langMenu = (selfPath) => `<span class="lang-switch"><button class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Bahasa"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg><span>Bahasa Indonesia</span></button><span class="lang-menu" role="menu" hidden><a role="menuitem" href="${selfPath}" hreflang="id" lang="id" aria-current="page">Bahasa Indonesia</a><a role="menuitem" href="/" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="/en/" hreflang="en" lang="en">English</a></span></span>`;
 
-const TOP = (home) => `<div class="top">
+const TOP = (home, selfPath) => `<div class="top">
   <a class="brand" href="${home}"><img src="${home === './' ? '../' : '../../'}2-logo-full-320.webp" width="46" height="46" alt="" decoding="async"><b class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</b></a>
-  ${LANG_MENU}
+  ${langMenu(selfPath)}
 </div>`;
 
 /* bingkai langit: bintang, aurora, bulan sabit, lentera */
@@ -94,6 +99,7 @@ const TODAY_CARD = `<section class="today-card" id="jadwal" aria-label="Jadwal s
     <div class="tile"><span>Imsak</span><b id="rk-tc-imsak">—</b></div>
     <div class="tile"><span>Subuh</span><b id="rk-tc-fajr">—</b></div>
     <div class="tile gold"><span>Magrib</span><b id="rk-tc-maghrib">—</b></div>
+    <div class="tile"><span>Durasi puasa</span><b id="rk-tc-fast">—</b></div>
   </div>
 </section>`;
 
@@ -155,7 +161,7 @@ ${alternates}<meta property="og:type" content="website">
 ${bodyAttrs(CITIES[0])}
 <div class="hero">
 ${SKY('../')}
-${TOP('./')}
+${TOP('./', '/id/')}
 <div class="hero-inner">
   <p class="eyebrow"><img class="moon-ico" src="../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">Menuju Ramadan 1448 H</p>
   <h1>Ramadan 2027 berapa hari lagi?</h1>
@@ -188,6 +194,7 @@ ${faqCards}
 <p class="note" style="margin-top:14px">Tanggal 1 Ramadan 1448 H masih perkiraan sampai sidang isbat menetapkan hasil rukyatul hilal. Halaman ini bukan pengganti jadwal resmi masjid atau Kementerian Agama.</p>
 ${FOOTER}
 </main>
+<script src="../lang-switch.js?v=2" defer></script>
 <script src="salat.js?v=${V}"></script>
 <script src="id-page.js?v=${V}" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>
@@ -213,6 +220,7 @@ function cityPage(city) {
         <td data-l="Asar">${S.hhmm(t.asr)}</td>
         <td data-l="Magrib"><b>${S.hhmm(t.maghrib)}</b></td>
         <td data-l="Isya">${S.hhmm(t.isha)}</td>
+        <td class="f" data-l="Durasi puasa">${S.hhmm(t.fast)}</td>
       </tr>`;
   }).join('\n');
   const chips = CITIES.filter((c) => c.slug !== city.slug)
@@ -241,7 +249,7 @@ function cityPage(city) {
 ${bodyAttrs(city)}
 <div class="hero">
 ${SKY('../../')}
-${TOP('../')}
+${TOP('../', '/id/' + city.slug + '/')}
 <div class="hero-inner">
   <p class="eyebrow"><img class="moon-ico" src="../../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">Ramadan 2027 · ${city.name}</p>
   <h1>Imsakiyah Ramadan 2027 di ${city.name}</h1>
@@ -265,7 +273,7 @@ ${ORNAMENTS}
     <div class="tw">
       <table class="imsak" id="rk-imsak">
         <thead>
-          <tr><th scope="col">Hari</th><th scope="col">Tanggal</th><th scope="col">Imsak</th><th scope="col">Subuh</th><th scope="col">Terbit</th><th scope="col">Zuhur</th><th scope="col">Asar</th><th scope="col">Magrib</th><th scope="col">Isya</th></tr>
+          <tr><th scope="col">Hari</th><th scope="col">Tanggal</th><th scope="col">Imsak</th><th scope="col">Subuh</th><th scope="col">Terbit</th><th scope="col">Zuhur</th><th scope="col">Asar</th><th scope="col">Magrib</th><th scope="col">Isya</th><th scope="col" class="f">Durasi puasa</th></tr>
         </thead>
         <tbody>
 ${rows}
@@ -281,6 +289,7 @@ ${rows}
 <a class="back" href="../">← Kembali ke hitung mundur</a>
 ${FOOTER}
 </main>
+<script src="../../lang-switch.js?v=2" defer></script>
 <script src="../salat.js?v=${V}"></script>
 <script src="../id-page.js?v=${V}" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>

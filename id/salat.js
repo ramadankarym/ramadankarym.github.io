@@ -67,7 +67,11 @@
     return {
       imsak: fajr === null ? null : fajr - IMSAK_GAP,
       fajr: fajr, sunrise: sunrise, dhuhr: dhuhr,
-      asr: asrT, maghrib: maghrib, isha: isha
+      asr: asrT, maghrib: maghrib, isha: isha,
+      /* lama puasa: dari Subuh ke Magrib, sama seperti halaman Arab
+         (bukan dari imsak). Dihitung di sini supaya bangunan halaman dan
+         peramban memakai satu sumber waktu yang sama. */
+      fast: (fajr === null || maghrib === null) ? null : maghrib - fajr
     };
   }
 
