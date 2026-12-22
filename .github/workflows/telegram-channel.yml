@@ -50,12 +50,30 @@ jobs:
       - name: Restore recorded state
         # السجل بيتكتب على فرع state/telegram مش على main: main محمي بقاعدة بتطلب
         # ٢ status checks، وpush من البوت ما يقدرش يحققها (GH013). الفرع ده مش محمي.
+        #
+        # الفرق بين «الفرع لسه مش موجود» و«القراءة فشلت» مقصود:
+        #   - مش موجود = أول مرة، عادي، نكمل بالملف المكومّت.
+        #   - القراءة فشلت (شبكة، صلاحية، ملف ناقص، JSON بايظ) = عطل، والخطوة تفشل بصوت
+        #     عالي. غير كده السجل بيتمسح بصمت والتكرار بيرجع.
+        # والكتابة بتروح لملف مؤقت الأول: لو `git show` فشل، `>` كان هيفضّي
+        # schedule/telegram.json قبل ما يفشل، وخطوة التسجيل (if: always) كانت هتكومّت
+        # ملف حالة فاضي.
         run: |
-          if git fetch --depth=1 origin state/telegram 2>/dev/null; then
-            git show origin/state/telegram:schedule/telegram.json > schedule/telegram.json
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin state/telegram >/dev/null 2>&1; then
+            git fetch --depth=1 origin state/telegram
+            git show origin/state/telegram:schedule/telegram.json > "$RUNNER_TEMP/telegram-state.json"
+            node -e "const s=require(process.argv[1]); if(!s||!s.chat_id) throw new Error('state file has no chat_id')" "$RUNNER_TEMP/telegram-state.json"
+            cp "$RUNNER_TEMP/telegram-state.json" schedule/telegram.json
             echo "state restored from state/telegram"
           else
-            echo "no state/telegram branch yet: starting from the committed file"
+            rc=$?
+            if [ "$rc" -eq 2 ]; then
+              echo "no state/telegram branch yet: starting from the committed file"
+            else
+              echo "::error::could not read the state branch (git ls-remote exit $rc)"
+              exit 1
+            fi
           fi
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
