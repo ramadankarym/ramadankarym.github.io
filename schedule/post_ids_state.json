@@ -1,28 +1,57 @@
 {
- "updated_at": "2026-12-20T19:10:00+02:00",
- "note": "Post ids confirmed live against the Graph API. This file is the source of truth for ids when posts.json still says pending: the run on 2026-12-20 could not push its id write-back because GitHub rejected the bot push (GH013, required status checks).",
- "items": {
-  "2026-12-20-1900-story": {
-   "post_id": "1411560904222178",
-   "kind": "story",
-   "status": "published",
-   "published_at": "2026-12-20T17:00:04Z",
-   "permalink": "https://facebook.com/stories/102639372118229/UzpfSVNDOjE0MTE1NjA5MTA4ODg4NDQ=/?view_single=1",
-   "recorded_at": "2026-12-20T19:03:00+02:00"
-  },
-  "2026-12-20-2045-reel": {
-   "post_id": "1209116018137220",
-   "kind": "reel",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-20T18:45:00Z",
-   "recorded_at": "2026-12-20T19:03:00+02:00"
-  },
-  "2026-12-20-2120-card": {
-   "post_id": "1209116678137154",
-   "kind": "post",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-20T19:20:00Z",
-   "recorded_at": "2026-12-20T19:03:00+02:00"
+  "updated_at": "2026-12-22T17:00:07.506Z",
+  "note": "Post ids confirmed live against the Graph API. This file is the source of truth for ids when posts.json still says pending: the run on 2026-12-20 could not push its id write-back because GitHub rejected the bot push (GH013, required status checks).",
+  "items": {
+    "2026-12-20-1900-story": {
+      "post_id": "1411560904222178",
+      "kind": "story",
+      "status": "published",
+      "published_at": "2026-12-20T17:00:04Z",
+      "permalink": "https://facebook.com/stories/102639372118229/UzpfSVNDOjE0MTE1NjA5MTA4ODg4NDQ=/?view_single=1",
+      "recorded_at": "2026-12-20T19:03:00+02:00"
+    },
+    "2026-12-20-2045-reel": {
+      "post_id": "1209116018137220",
+      "kind": "reel",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-20T18:45:00Z",
+      "recorded_at": "2026-12-20T19:03:00+02:00"
+    },
+    "2026-12-20-2120-card": {
+      "post_id": "1209116678137154",
+      "kind": "post",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-20T19:20:00Z",
+      "recorded_at": "2026-12-20T19:03:00+02:00"
+    },
+    "2026-12-22-1900-post": {
+      "post_id": "1211236664591822",
+      "kind": "photo",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-22T17:00:00.000Z",
+      "recorded_at": "2026-12-22T14:40:32.308Z"
+    },
+    "2026-12-22-2045-reel": {
+      "post_id": "1253859773633797",
+      "kind": "reel",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-22T18:45:00.000Z",
+      "recorded_at": "2026-12-22T14:40:39.588Z"
+    },
+    "2026-12-22-2120-card": {
+      "post_id": "1211237697925052",
+      "kind": "photo",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-22T19:20:00.000Z",
+      "recorded_at": "2026-12-22T14:41:27.993Z"
+    },
+    "2026-12-22-1900-story": {
+      "post_id": "1819355279368485",
+      "kind": "story",
+      "status": "published",
+      "published_at": "2026-12-22T17:00:07.505Z",
+      "scheduled_for_utc": "2026-12-22T17:00:00.000Z",
+      "recorded_at": "2026-12-22T17:00:07.506Z"
+    }
   }
- }
 }
