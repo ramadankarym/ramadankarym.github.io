@@ -56,7 +56,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "static: أرقام اليوم $(TZ=Africa/Cairo date +%F)"
-          if ! git push origin HEAD:main; then
-            echo "::error::الـpush على main اترفض. لو ده GH013، لازم «GitHub Actions» يتضاف كـbypass actor في ruleset «Protect main» (Settings → Rules)."
+          if ! out=$(git push origin HEAD:main 2>&1); then
+            echo "$out"
+            if printf '%s' "$out" | grep -q 'GH013'; then
+              echo "::error::main محمي: البوش اترفض بـGH013 — ruleset «Protect main» بيطلب ٢ status checks، وGITHUB_TOKEN ما يقدرش يحققهم. الحل: «GitHub Actions» bypass actor في الـruleset (Settings → Rules)، أو PAT بصلاحية admin."
+            else
+              echo "::error::البوش على main فشل لسبب تاني — التفاصيل فوق في اللوج."
+            fi
             exit 1
           fi
+          echo "pushed: $(git rev-parse --short HEAD)"
