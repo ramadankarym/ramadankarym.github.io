@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ramadankarym.github.io/sitemap.xml
+Sitemap: https://ramadankarym.github.io/sitemap-index.xml

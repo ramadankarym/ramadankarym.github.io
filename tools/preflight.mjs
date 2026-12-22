@@ -183,6 +183,28 @@ if (!PAGES_ONLY) {
   add('sitemap', 'الـ sitemap والصفحات متطابقين', details.length === 0, details);
 }
 
+/* ---------- ٦) الـ sitemap index ---------- */
+{
+  const details = [];
+  const indexPath = path.join(ROOT, 'sitemap-index.xml');
+  const mainPath = path.join(ROOT, 'sitemaps/main.xml');
+  const indexXml = fs.existsSync(indexPath) ? read(indexPath) : '';
+  const mainXml = fs.existsSync(mainPath) ? read(mainPath) : '';
+  const wantLoc = 'https://ramadankarym.github.io/sitemaps/main.xml';
+  const idxLocs = [...indexXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (!/<sitemapindex[\s>]/.test(indexXml)) details.push('sitemap-index.xml مش موجود أو جذره مش <sitemapindex>');
+  else {
+    if (!idxLocs.includes(wantLoc)) details.push(`sitemap-index.xml مش بيشاور على ${wantLoc} (لقيت: ${idxLocs.join(', ') || 'ولا حاجة'})`);
+    const outside = idxLocs.filter((u) => !/^https:\/\/ramadankarym\.github\.io\/sitemaps\/[a-z0-9-]+\.xml$/.test(u));
+    if (outside.length) details.push(`لينك في الـindex بره /sitemaps/*.xml: ${outside.join(', ')}`);
+  }
+  if (!mainXml) details.push('sitemaps/main.xml مش موجود');
+  else if (mainXml !== read(sitemapPath)) details.push('sitemaps/main.xml مختلف عن sitemap.xml — شغّل node tools/sitemap/sync.mjs');
+  const robots = read(path.join(ROOT, 'robots.txt'));
+  if (!/^Sitemap: https:\/\/ramadankarym\.github\.io\/sitemap-index\.xml$/m.test(robots)) details.push('robots.txt مش بيشاور على sitemap-index.xml');
+  add('sitemap-index', 'الـ sitemap index بيشاور على sitemaps/main.xml ومتزامن مع sitemap.xml', details.length === 0, details);
+}
+
 /* ---------- المخرجات ---------- */
 const familyCount = new Map();
 for (const p of pages) familyCount.set(p.family, (familyCount.get(p.family) || 0) + 1);
