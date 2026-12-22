@@ -1,0 +1,51 @@
+name: delivery-gate
+
+# بوابة التسليم: أي باقة جديدة في deliveries/ لازم تعدّي الفحوصات قبل الدمج.
+# الهدف: deliveries/<اسم الباقة>/ فيها manifest.json + caption.txt + الملفات.
+
+on:
+  pull_request:
+    paths:
+      - "deliveries/**"
+      - "tools/gate.py"
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "مجلد الباقة (مثال: deliveries/2026-12-23-reel)"
+        required: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: تثبيت المتطلبات
+        run: |
+          python -m pip install --quiet numpy pillow
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: فحص الباقة
+        env:
+          TZ: Africa/Cairo
+        run: |
+          set -e
+          if [ -n "${{ github.event.inputs.package }}" ]; then
+            python3 tools/gate.py --package "${{ github.event.inputs.package }}" --log docs/ERROR-LOG.md
+          else
+            found=0
+            for d in deliveries/*/; do
+              [ -f "$d/manifest.json" ] || continue
+              found=1
+              echo "== $d"
+              python3 tools/gate.py --package "$d" --log docs/ERROR-LOG.md
+            done
+            if [ "$found" = "0" ]; then echo "مفيش باقات في deliveries/"; fi
+          fi
+
