@@ -4,6 +4,8 @@ This file is the only rulebook for this repo. `CLAUDE.md` and `.github/copilot-i
 
 If a rule blocks what you were asked to do, stop and ask. Do not work around it.
 
+Before any work, read `docs/ERROR-LOG.md`: it records the mistakes that happened and the rules that came out of them. Do not repeat a logged mistake.
+
 This file is also the single source of truth for the project's brand, voice, language and content rules, for the site, the cards, the reels, the shorts and the captions alike. The content pipelines keep working copies (`design_rules.md`, `voice_rules.md`, `copy_rules.md` in the content system); where one of them disagrees with this file, this file wins and the copy is corrected the same day.
 
 ## What this project is
