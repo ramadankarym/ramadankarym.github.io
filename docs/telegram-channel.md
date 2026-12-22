@@ -24,8 +24,9 @@ There are two ways to fill it, and only one runs at a time:
 
 `scripts/post-to-telegram.mjs` runs in its own workflow, `telegram-channel.yml`. Telegram has
 no scheduled messages, so the run that lands before 19:00 Cairo holds for the slot and posts
-then. The cron sits at 16:00 Cairo on purpose: a fire that arrives two to four hours late
-still lands before 19:00 and posts on time.
+then. The crons sit at 16:00 and 18:45 Cairo on purpose (written as `0 14` and `45 16` UTC,
+because GitHub reads cron in UTC and ignores a `timezone` key): a fire that arrives two to
+four hours late still lands before 19:00 and posts on time.
 
 State lives in `schedule/telegram.json`: the chat, the pinned message id, and what already
 went out. The workflow records it on the **`state/telegram` branch**, not on `main`: `main`
