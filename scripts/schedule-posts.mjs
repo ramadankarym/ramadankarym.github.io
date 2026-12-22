@@ -18,6 +18,7 @@
 
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { statusRefused, verdictFromPagePosts, reelCaption } from './reel-status.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -555,7 +556,17 @@ async function checkToday(all, pageId, tz, now) {
  }
  const res = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=status,permalink_url&access_token=${encodeURIComponent(TOKEN)}`);
  const b = await res.json().catch(() => ({}));
- if (b.error) { console.log(`CHECK ${label} (${kind}, ${post.when}): Meta read failed: ${b.error.message}`); bad += 1; continue; }
+ if (b.error) {
+ if (statusRefused(b) && reelCaption(post)) {
+ // Meta will not answer `status` for this id. Ask the Page's own list instead.
+ const state = await pagePostState(pageId, reelCaption(post), ahead <= 0);
+ const v = verdictFromPagePosts(state, ahead <= 0);
+ console.log(`CHECK ${label} (${kind}, ${post.when}): ${v.line} (status read refused: ${b.error.message})`);
+ if (v.ok === false) bad += 1;
+ continue;
+ }
+ console.log(`CHECK ${label} (${kind}, ${post.when}): Meta read failed: ${b.error.message}`); bad += 1; continue;
+ }
  const st = b.status || {};
  const pub = st.publishing_phase || {};
  const ok = pub.publish_status === 'scheduled' || pub.publish_status === 'published';
@@ -641,6 +652,14 @@ async function checkYesterday(all, pageId, tz, now) {
  const res = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=status,permalink_url&access_token=${encodeURIComponent(TOKEN)}`);
  const b = await res.json().catch(() => ({}));
  if (b.error) {
+ if (statusRefused(b) && reelCaption(post)) {
+ // Same refusal as in the today check: read the Page's published posts.
+ const state = await pagePostState(pageId, reelCaption(post), true);
+ const v = verdictFromPagePosts(state, true);
+ if (v.ok === false) bad += 1;
+ console.log(`YESTERDAY ${label} (${kind}, ${post.when}): ${v.line}${v.ok === null ? ` (status read refused: ${b.error.message})` : ''}`);
+ continue;
+ }
  cannotVerify(label, kind, post.when, `Meta read failed: ${b.error.message}`);
  continue;
  }
@@ -799,7 +818,11 @@ async function main() {
  if (reel) {
  const r = await fetch(`https://graph.facebook.com/${VERSION}/${post.post_id}?fields=status,permalink_url,created_time&access_token=${encodeURIComponent(TOKEN)}`);
  const b = await r.json().catch(() => ({}));
- if (b.error) line += ` | meta check failed: ${b.error.message}`;
+ if (b.error && statusRefused(b) && reelCaption(post)) {
+ const state = await pagePostState(pageId, reelCaption(post), false);
+ const v = verdictFromPagePosts(state, false);
+ line += ` | meta: ${v.line} (status read refused: ${b.error.message})`;
+ } else if (b.error) line += ` | meta check failed: ${b.error.message}`;
  else {
  const st = b.status || {};
  const pub = st.publishing_phase || {};
