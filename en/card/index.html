@@ -151,6 +151,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
       </div>
 
       <div class="field">
+        <label for="message">Your own greeting line (optional)</label>
+        <textarea id="message" rows="2" maxlength="120" placeholder="e.g. Wishing you a blessed month with the people you love"></textarea>
+        <p class="hint">One or two lines. The card sizes the type to fit.</p>
+      </div>
+
+      <div class="field">
         <label for="sender">Who is the card from? (optional)</label>
         <input id="sender" type="text" maxlength="40" placeholder="مثال: Ramadan Kareem" autocomplete="name" enterkeyhint="done">
         <p class="hint">Your name appears on the card on the «from …» line above the site name. If you type the site name itself, the site line is dropped so it is not repeated.</p>
@@ -183,12 +189,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <p class="made">All rights reserved <a href="https://www.facebook.com/RamadanKarym1448" target="_blank" rel="noopener"><span class="rk-wordmark">Ramadan Kareem</span></a><br><a href="../">The countdown</a> &middot; <a href="../terms/">Terms of use</a> &middot; <a href="../privacy/">Privacy</a></p>
 </main>
 <script type="module">
-import { BACKGROUNDS, drawBackground, drawCard, loadCardAssets } from './card-scene.js?v=8';
+import { BACKGROUNDS, drawBackground, drawCard, loadCardAssets } from './card-scene.js?v=9';
 
 const cv = document.getElementById('card');
 const ctx = cv.getContext('2d');
 const el = (id) => document.getElementById(id);
-const name1 = el('name1'), name2 = el('name2'), family = el('family'), sender = el('sender');
+const name1 = el('name1'), name2 = el('name2'), family = el('family'), sender = el('sender'), msg = el('message');
 const dl = el('download'), sh = el('share'), status = el('status'), count = el('count');
 const arNum = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
 
@@ -206,7 +212,7 @@ function names() {
 function render() {
   if (!assets) return;
   const list = names();
-  drawCard(ctx, cv.width, cv.height, { bg: state.bg, names: list, logo: assets.logo, from: sender.value, ink: state.ink || undefined });
+  drawCard(ctx, cv.width, cv.height, { bg: state.bg, names: list, logo: assets.logo, from: sender.value, message: msg ? msg.value : '', ink: state.ink || undefined });
   lastBlob = null;
   const ready = list.length > 0;
   dl.disabled = !ready;
@@ -289,7 +295,7 @@ function growFamily() {
   family.style.overflowY = family.scrollHeight > family.clientHeight + 1 ? 'auto' : 'hidden';
 }
 
-for (const input of [name1, name2, family, sender]) input.addEventListener('input', () => {
+for (const input of [name1, name2, family, sender, msg].filter(Boolean)) input.addEventListener('input', () => {
   if (input === family) growFamily();
   queue();
 });

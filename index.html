@@ -299,6 +299,7 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
   <link rel="stylesheet" href="./desktop-pages.css?v=2" />
   <link rel="stylesheet" href="./date-highlight.css?v=1" />
   <link rel="stylesheet" href="./ibtihal.css?v=9" />
+  <link rel="stylesheet" href="./card-teaser.css?v=1" />
   <link rel="stylesheet" href="./motion.css?v=1" />
   <script src="./motion.js?v=1" defer></script>
 <style id="hijri-calendar-style">
@@ -693,6 +694,25 @@ body.hc-locked{ overflow:hidden; }
             </div>
           </div>
           <p class="creator-credit" id="t-privacy">الفيديو يُصنع بالكامل على جهازك؛ لا يُرفع أي نص أو اسم أو صورة إلى الإنترنت. الموقع بيستخدم عدّاد زيارات بدون كوكيز (GoatCounter)، وأي خدمة خارجية بتشوف عنوان IP زي أي موقع.</p>
+        </section>
+
+                <section class="creator ct3-block" id="card-teaser" aria-labelledby="ct3-title">
+          <div class="ct3-sky" aria-hidden="true"></div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> <span>كارت تهنئة</span> <span class="eyebrow-line"></span></p>
+          <h2 class="creator-title ct3-rise" id="ct3-title">اكتب الاسم وشوف الكارت</h2>
+          <p class="creator-sub">اكتب أسامي اللي بتحبهم هنا وهتشوف الكارت بيتغيّر قدامك على طول — من غير ما تفتح صفحة تانية.</p>
+          <div class="ct3-panel ct3-rise">
+            <div class="ct3-stage"><div class="ct3-cwrap"><span class="ct3-halo" aria-hidden="true"></span><span class="ct3-sheen" aria-hidden="true"></span><canvas id="ct3-canvas" width="1080" height="1920" aria-label="معاينة كارت التهنئة"></canvas></div></div>
+            <div class="ct3-form">
+              <label class="ct3-label" for="ct3-input">الأسامي</label>
+              <input class="ct3-input" id="ct3-input" type="text" value="ماما، بابا" placeholder="اكتب الأسامي، مثال: ماما، بابا، أحمد" autocomplete="off" />
+              <label class="ct3-label" for="ct3-message">جملة تهنئة بكلامك (اختياري)</label>
+              <textarea class="ct3-input ct3-msg" id="ct3-message" rows="2" maxlength="120" placeholder="مثال: كل سنة وأنتم طيبين، وربنا يجمعنا على خير"></textarea>
+              <span class="ct3-hint">افصل بين الأسامي بفاصلة — لحد ١٠ أسامي، والكارت بيكبّر الخط لوحده.</span>
+              <div class="ct3-bgs" id="ct3-chips" role="group" aria-label="الخلفية"></div>
+              <a class="ct3-cta" href="./card/">كمّل على صفحة الكارت</a>
+            </div>
+          </div>
         </section>
 
                 <div class="adhkar-card-wrap"><a class="adhkar-card" href="./card/"><span class="ac-icon" aria-hidden="true">✧</span><span class="ac-text"><strong>كارت تهنئة للعيلة والأحباب</strong><span class="ac-sub">اكتب أسامي اللي بتحبهم واسمك، ونزّل الكارت مقاس الستوري</span></span><span class="ac-go" aria-hidden="true">‹</span></a></div>
@@ -1110,5 +1130,6 @@ function load(){if(sent)return;sent=true;files.forEach(function(src){var s=docum
 function go(){(window.requestIdleCallback||function(f){setTimeout(f,150)})(load,{timeout:2500});}
 if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});})();
 </script>
+  <script type="module" src="./card-teaser.js?v=4"></script>
 </body>
 </html>

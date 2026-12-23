@@ -290,6 +290,7 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
   <link rel="stylesheet" href="../desktop-pages.css?v=2" />
   <link rel="stylesheet" href="../date-highlight.css?v=1" />
   <link rel="stylesheet" href="../ibtihal.css?v=9" />
+  <link rel="stylesheet" href="../card-teaser.css?v=1" />
   <link rel="stylesheet" href="../motion.css?v=1" />
   <script src="../motion.js?v=1" defer></script>
 <link rel="stylesheet" href="/social-buttons.css?v=3">
@@ -677,6 +678,25 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
         <div class="adhkar-card-wrap"><a class="adhkar-card" href="./khotta/"><span class="ac-icon" aria-hidden="true">✎</span><span class="ac-text"><strong>Your personal Ramadan plan</strong><span class="ac-sub">Write what you want to fix, and get a 30-day plan and a card</span></span><span class="ac-go" aria-hidden="true">›</span></a></div>
                         <div class="adhkar-card-wrap"><a class="adhkar-card" href="./days/"><span class="ac-icon" aria-hidden="true">✦</span><span class="ac-text"><strong>60 Days to Ramadan</strong><span class="ac-sub">A sourced verse or hadith and one practical step each day</span></span><span class="ac-go" aria-hidden="true">›</span></a></div>
 
+                <section class="creator ct3-block" id="card-teaser" aria-labelledby="ct3-title">
+          <div class="ct3-sky" aria-hidden="true"></div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> <span>Greeting card</span> <span class="eyebrow-line"></span></p>
+          <h2 class="creator-title ct3-rise" id="ct3-title">Type a name and see the card</h2>
+          <p class="creator-sub">Type the names you love and watch the card change as you type, without opening another page.</p>
+          <div class="ct3-panel ct3-rise">
+            <div class="ct3-stage"><div class="ct3-cwrap"><span class="ct3-halo" aria-hidden="true"></span><span class="ct3-sheen" aria-hidden="true"></span><canvas id="ct3-canvas" width="1080" height="1920" aria-label="Greeting card preview"></canvas></div></div>
+            <div class="ct3-form">
+              <label class="ct3-label" for="ct3-input">Names</label>
+              <input class="ct3-input" id="ct3-input" type="text" value="Mama, Baba" placeholder="Names, e.g. Mama, Baba, Ahmed" autocomplete="off" />
+              <label class="ct3-label" for="ct3-message">Your own greeting line (optional)</label>
+              <textarea class="ct3-input ct3-msg" id="ct3-message" rows="2" maxlength="120" placeholder="e.g. Wishing you a blessed month"></textarea>
+              <span class="ct3-hint">Separate names with a comma — up to 10, and the card sizes the type itself.</span>
+              <div class="ct3-bgs" id="ct3-chips" role="group" aria-label="الخلفية"></div>
+              <a class="ct3-cta" href="./card/">Continue on the card page</a>
+            </div>
+          </div>
+        </section>
+
         <section class="sponsor-slot" id="sponsor-slot" hidden aria-label="Official sponsor for the Ramadan 1448 season">
         <span class="ss-label">Official sponsor</span>
         <!-- <a class="ss-logo" href="https://example.com" rel="noopener"><img src="../sponsor-logo.png" alt="Official sponsor logo" width="170" height="64" loading="lazy" decoding="async"></a> -->
@@ -859,5 +879,6 @@ a.addEventListener('click',function(){set('seq')});b.addEventListener('click',fu
   <script src="../ibtihal.js?v=12" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
 <script src="../lang-switch.js?v=2" defer></script>
+  <script type="module" src="../card-teaser.js?v=4"></script>
 </body>
 </html>

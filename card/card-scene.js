@@ -1654,6 +1654,31 @@ function cardInk(choice, bg) {
     };
 }
 
+// A free greeting line, shared by every surface that draws a card or a reel: the
+// visitor's own words, one weight, wrapped to the safe width and shrunk until it
+// fits the lines allowed, so it never spills out of the frame or leaves a gap.
+export function fitGreeting(ctx, text, o) {
+  const maxW = o.maxW, maxLines = o.maxLines || 2;
+  const maxSize = o.maxSize || 52, minSize = o.minSize || 26;
+  const font = o.font || FONT_AR;
+  let size = maxSize, lines = [];
+  for (; size >= minSize; size -= 2) {
+    ctx.font = `600 ${size}px ${font}`;
+    lines = wrapText(ctx, text, maxW);
+    if (lines.length <= maxLines) break;
+  }
+  if (size < minSize) size = minSize;
+  ctx.font = `600 ${size}px ${font}`;
+  lines = wrapText(ctx, text, maxW);
+  if (lines.length > maxLines) {
+    lines = lines.slice(0, maxLines);
+    let last = lines[maxLines - 1];
+    while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+    lines[maxLines - 1] = last.replace(/\s+\S*$/, '') + '…';
+  }
+  return { lines, size };
+}
+
 export function drawCard(ctx, W, H, opt) {
   const names = (opt.names || []).filter(Boolean);
   const bg = opt.bg || 'fanous';
@@ -1728,6 +1753,11 @@ export function drawCard(ctx, W, H, opt) {
   const yClosing = 1442, yDivider = 1502, ySenderLine = 1562, yCredit = 1606, yLinkLine = 1656;
   const namesBottom = yClosing - 59;
 
+  // the visitor's own greeting sits under the names, in its own reserved band
+  const message = String(opt.message || '').trim().replace(/\s+/g, ' ');
+  const msgBand = message ? 190 : 0;
+  const msgTop = namesBottom - msgBand;
+
   // ---- names: one size for the whole list, one rhythm, centred in the template's free band ----
   // The display face for the name: Amiri Bold, the site's own face, so the card sits in the
   // same visual family as the rest of the site and the reels.
@@ -1737,7 +1767,7 @@ export function drawCard(ctx, W, H, opt) {
   ctx.wordSpacing = `${opt.wordSpacing || 0}px`;
   const zone = zoneFor(bg);
   const bandTop = Math.max(zone[0] * H, 604);
-  const bandBottom = Math.min(zone[1] * H, namesBottom - 6);
+  const bandBottom = Math.min(zone[1] * H, message ? msgTop - 26 : namesBottom - 6);
   const lay = layoutNames(ctx, names, {
     W, top: bandTop, bottom: bandBottom, font: nameFont, weight: nameWeight,
     maxSize: opt.maxNameSize,
@@ -1789,6 +1819,24 @@ export function drawCard(ctx, W, H, opt) {
   }
   ctx.letterSpacing = '0px';
   ctx.wordSpacing = '0px';
+
+  if (message) {
+    const fit = fitGreeting(ctx, message, { maxW: W * 0.80, maxSize: 52, minSize: 26, maxLines: 2 });
+    const lineH = fit.size * 1.34;
+    const blockH = fit.lines.length * lineH;
+    const startY = msgTop + (msgBand - blockH) / 2 + lineH / 2 - 4;
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i < fit.lines.length; i++) {
+      ctx.save();
+      ctx.shadowColor = ink ? ink.glow : 'rgba(246,200,96,0.35)';
+      ctx.shadowBlur = 16;
+      ctx.fillStyle = ink ? ink.body : 'rgba(253,243,215,0.92)';
+      ctx.font = `600 ${fit.size}px ${FONT_AR}`;
+      ctx.fillText(fit.lines[i], W / 2, startY + i * lineH);
+      ctx.restore();
+    }
+    ctx.textBaseline = 'middle';
+  }
 
   // closing wish, then the sender slot, then the site credit and the link
   ctx.fillStyle = ink ? ink.body : 'rgba(253,243,215,0.88)';
