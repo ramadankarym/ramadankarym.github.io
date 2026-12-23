@@ -44,12 +44,12 @@ So: no backend, no database, no sign-up of our own, no paid service. Two third-p
 
 - One fixed voice: the Egyptian male voice used in the countdown, street and iftar videos. Don't swap it, don't add a second narrator, don't change it without his OK.
 - Every spoken line appears on screen as text, in sync with the words.
-- Every reel and video carries our own voiceover. A music-only or a silent video is not finished: it is not delivered, not even as a draft for his look.
+- Every reel and video carries our own voiceover. A silent video is not finished: it is not delivered, not even as a draft for his look.
 - The text handed to the voice is fully vocalised (مشكول) word by word before generation, and the finished file is transcribed and compared to that text before any edit or scheduling. A wrong word means a re-record, not "close enough".
 - The on-screen text matches the narration line by line. A card never carries a line the voice does not say, and never a line from an older script.
 - The end card is spoken as well as printed: «رمضان كريم» and «كل عام وأنتم بخير» are heard, not only shown.
-- Background music is "Desert City" (Kevin MacLeod, CC BY 4.0), quietly under the voice, with the credit line at the end of the video and in the caption. Any other track must be free-licensed and listed in `CREDITS.md` before it ships.
-- No third-party footage, song or voice in our videos. A reference reel is read for its format only; its clips, audio and words are never reused.
+- The bed under the voice is a quiet natural sound — rain, wind, water, birds — never music (his decision, 22 Dec 2026: «صوت هادي مطر طبيعة أشياء مثل ذلك»). It sits well under the voice, with the sound's source and licence in `CREDITS.md` and the credit line at the end of the video and in the caption. Any other sound must be free-licensed and listed in `CREDITS.md` before it ships.
+- No third-party footage, music, song or voice in our videos. A reference reel is read for its format only; its clips, audio and words are never reused.
 - Videos close on the logo end card with the link inside it, then the Facebook and TikTok buttons under the link.
 
 ## Reels
