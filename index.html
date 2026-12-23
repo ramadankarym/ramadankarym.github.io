@@ -289,7 +289,7 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
   <script src="./rajab-celebration.js?v=2" defer></script>
   <link rel="stylesheet" href="./desktop-pages.css?v=2" />
   <link rel="stylesheet" href="./date-highlight.css?v=1" />
-  <link rel="stylesheet" href="./ibtihal.css?v=8" />
+  <link rel="stylesheet" href="./ibtihal.css?v=9" />
 <style id="hijri-calendar-style">
 /* ===== Hijri calendar: tap the Hijri date to open the month ===== */
 .hc-note{grid-column:1 / -1;margin:22px auto;max-width:26em;text-align:center;font-size:14px;line-height:1.9;color:rgba(245,222,176,.86)}
@@ -1074,17 +1074,27 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
     <div class="ibt-now" id="ibt-now" hidden>
       <div class="ibt-now-row"><span class="ibt-now-title" id="ibt-now-title"></span><span class="ibt-now-time" id="ibt-now-time">٠:٠٠ / ٠:٠٠</span></div>
       <div class="ibt-track" id="ibt-track" role="slider" tabindex="0" aria-label="موضع التشغيل" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="ibt-fill" id="ibt-fill"></span></div>
+      <div class="ibt-mode" role="group" aria-label="طريقة التشغيل">
+        <button class="ibt-mode-btn is-on" id="ibt-mode-seq" type="button" aria-pressed="true">بالترتيب</button>
+        <button class="ibt-mode-btn" id="ibt-mode-shuf" type="button" aria-pressed="false">عشوائي</button>
+      </div>
     </div>
     <p class="ibt-error" id="ibt-error" role="status" aria-live="polite" hidden></p>
     <ul class="ibt-list" id="ibt-list" aria-label="ابتهالات مختارة"></ul>
     <p class="ibt-credit">المصدر: إذاعة القرآن الكريم المصرية (<a href="https://misrquran.gov.eg/" target="_blank" rel="noopener noreferrer">misrquran.gov.eg</a>). الصوت بيتشغّل من عندهم مباشرة، والحقوق محفوظة لأصحابها، والموقع غير تابع للإذاعة.</p>
   </section>
+<script>
+(function(){var a=document.getElementById('ibt-mode-seq'),b=document.getElementById('ibt-mode-shuf');
+if(!a||!b)return;window.__ibtMode='seq';
+function set(m){window.__ibtMode=m;var sh=m==='shuffle';a.classList.toggle('is-on',!sh);b.classList.toggle('is-on',sh);a.setAttribute('aria-pressed',String(!sh));b.setAttribute('aria-pressed',String(sh));}
+a.addEventListener('click',function(){set('seq')});b.addEventListener('click',function(){set('shuffle')});})();
+</script>
   
 <script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
 <script>
 /* الابتهالات وقائمة اللغات مش محتاجين يتحمّلوا قبل أول رسم: الابتهالات ورقة مخفية،
    وقائمة اللغات بتشتغل على ماركب موجود أصلاً. بنحمّلهم بعد ما الصفحة تبقى جاهزة. */
-(function(){var files=["./ibtihal.js?v=11","./lang-switch.js?v=2"];var sent=false;
+(function(){var files=["./ibtihal.js?v=12","./lang-switch.js?v=2"];var sent=false;
 function load(){if(sent)return;sent=true;files.forEach(function(src){var s=document.createElement('script');s.src=src;s.defer=true;document.body.appendChild(s);});}
 function go(){(window.requestIdleCallback||function(f){setTimeout(f,150)})(load,{timeout:2500});}
 if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});})();
