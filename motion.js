@@ -6,33 +6,7 @@
   if (!('IntersectionObserver' in window)) return;
   root.classList.add('mv');
 
-  /* ١) نبضة العدّاد مع كل ثانية */
-  var vals = document.querySelectorAll('.time-value');
-  for (var v = 0; v < vals.length; v++) {
-    (function (el) {
-      var obs = new MutationObserver(function () {
-        el.classList.remove('is-tick');
-        void el.offsetWidth;
-        el.classList.add('is-tick');
-      });
-      obs.observe(el, { childList: true, characterData: true, subtree: true });
-    })(vals[v]);
-  }
-
-  /* ٢) بارالاكس بسيط: الفوانيس والقمر بيتحركوا شوية مع السكرول */
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      root.style.setProperty('--mv-scroll', String(window.pageYOffset || 0));
-      ticking = false;
-    });
-  }
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* ٣) دخول متدرج: كل قسم بيدخل أجزاؤه واحدة ورا التانية */
+  /* ٢) دخول متدرج: كل قسم بيدخل أجزاؤه واحدة ورا التانية */
   var skip = { hero: 1, 'ibt-sheet': 1 };
   var io = new IntersectionObserver(function (entries) {
     for (var k = 0; k < entries.length; k++) {
@@ -50,6 +24,7 @@
     for (var c = 0; c < s.children.length; c++) {
       var el = s.children[c];
       if (el.hasAttribute('hidden') || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+      if (el.classList.contains('rv')) continue;
       kids.push(el);
       if (kids.length === 6) break;
     }

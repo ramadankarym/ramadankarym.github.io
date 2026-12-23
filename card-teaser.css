@@ -45,3 +45,4 @@
   .ct3-sky,.ct3-halo,.ct3-sheen,.ct3-cta::after{ display:none; }
   .ct3-cwrap,.ct3-cta,.ct3-motion .ct3-rise{ animation:none !important; transition:none !important; transform:none !important; opacity:1 !important; }
 }
+.ct3-msg{ min-height:64px; resize:vertical; line-height:1.6; }

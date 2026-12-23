@@ -33,21 +33,5 @@
   .mv .ib-cta::after{ display:none; }
 }
 
-/* العدّاد ينبض مع كل ثانية */
-.mv .time-value{ display:inline-block; }
-.mv .time-value.is-tick{ animation:mvTick .44s ease-out; }
-@keyframes mvTick{ 0%{transform:scale(1)} 32%{transform:scale(1.09)} 100%{transform:scale(1)} }
-
-/* بارالاكس خفيف للفوانيس والقمر (translate مستقلة عن transform عشان متتعارضش مع حركة الهيرو) */
-.mv .lantern{ translate:0 calc(var(--mv-scroll,0) * var(--mv-k,.05px)); }
-.mv .lantern-left{ --mv-k:.05px; }
-.mv .lantern-right{ --mv-k:.05px; }
-.mv .lantern-m1{ --mv-k:.1px; }
-.mv .lantern-m2{ --mv-k:.075px; }
-.mv .lantern-m3{ --mv-k:.12px; }
-.mv .hero-moon{ translate:0 calc(var(--mv-scroll,0) * .03px); }
-.mv .aurora{ translate:0 calc(var(--mv-scroll,0) * .02px); }
 @media (prefers-reduced-motion: reduce){
-  .mv .lantern, .mv .hero-moon, .mv .aurora{ translate:none !important; }
-  .mv .time-value.is-tick{ animation:none !important; }
 }

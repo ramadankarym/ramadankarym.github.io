@@ -291,6 +291,7 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
   <link rel="stylesheet" href="./date-highlight.css?v=1" />
   <link rel="stylesheet" href="./card-teaser.css?v=1" />
   <link rel="stylesheet" href="./motion.css?v=1" />
+  <link rel="stylesheet" href="./home-polish.css?v=1" />
   <script src="./motion.js?v=1" defer></script>
   <link rel="stylesheet" href="./ibtihal.css?v=8" />
 <style id="hijri-calendar-style">
@@ -623,7 +624,7 @@ body.hc-locked{ overflow:hidden; }
               </div>
               <div class="rk-field">
                 <label class="rk-label" for="rk-opener" id="t-opener">جملة افتتاحية (اختياري)</label>
-                <input class="rk-input" id="rk-opener" type="text" maxlength="50" placeholder="مثال: بسم الله نبدأ" />
+                <input class="rk-input" id="rk-opener" type="text" maxlength="120" placeholder="مثال: بسم الله نبدأ" />
               </div>
               <div class="rk-field">
                 <label class="rk-label" for="rk-line1" id="t-line1">اسم التهنئة</label>
@@ -696,6 +697,8 @@ body.hc-locked{ overflow:hidden; }
             <div class="ct3-form">
               <label class="ct3-label" for="ct3-input">الأسامي</label>
               <input class="ct3-input" id="ct3-input" type="text" value="ماما، بابا" placeholder="اكتب الأسامي، مثال: ماما، بابا، أحمد" autocomplete="off" />
+              <label class="ct3-label" for="ct3-message">جملة تهنئة بكلامك (اختياري)</label>
+              <textarea class="ct3-input ct3-msg" id="ct3-message" rows="2" maxlength="120" placeholder="مثال: كل سنة وأنتم طيبين، وربنا يجمعنا على خير"></textarea>
               <span class="ct3-hint">افصل بين الأسامي بفاصلة — لحد ١٠ أسامي، والكارت بيكبّر الخط لوحده.</span>
               <div class="ct3-bgs" id="ct3-chips" role="group" aria-label="الخلفية"></div>
               <a class="ct3-cta" href="./card/">كمّل على صفحة الكارت</a>
@@ -735,9 +738,11 @@ body.hc-locked{ overflow:hidden; }
 
                 <div class="adhkar-card-wrap"><a class="adhkar-card" href="./adhkar/"><span class="ac-icon" aria-hidden="true">☾</span><span class="ac-text"><strong>أذكار الصباح والمساء</strong><span class="ac-sub">من حصن المسلم، مكتوبة كاملة بالتشكيل</span></span><span class="ac-go" aria-hidden="true">‹</span></a></div>
 
+<div class="svc-grid">
                 <div class="adhkar-card-wrap" id="qada-card"><a class="adhkar-card" href="./qada/"><span class="ac-icon" aria-hidden="true">☑</span><span class="ac-text"><strong>قضاء الصيام</strong><span class="ac-sub">خطة تخلص أيام القضاء قبل رمضان</span></span><span class="ac-go" aria-hidden="true">‹</span></a></div>
         <div class="adhkar-card-wrap" id="khotta-card"><a class="adhkar-card" href="./khotta/"><span class="ac-icon" aria-hidden="true">✎</span><span class="ac-text"><strong>خطة رمضان الشخصية</strong><span class="ac-sub">اكتب اللي نفسك تصلحه، وخد خطة ٣٠ يوم وكارت تنزّله</span></span><span class="ac-go" aria-hidden="true">‹</span></a></div>
                         <div class="adhkar-card-wrap"><a class="adhkar-card" href="./days/"><span class="ac-icon" aria-hidden="true">✦</span><span class="ac-text"><strong>٦٠ يوم لرمضان</strong><span class="ac-sub">آية أو حديث موثّق وخطوة عملية لكل يوم</span></span><span class="ac-go" aria-hidden="true">‹</span></a></div>
+</div>
 
               <!-- بلوك الراعي الرسمي: مخفي دلوقتي. لما يبقى فيه راعي: حط شعاره جوه .ss-logo وشيل hidden. -->
       <section class="sponsor-slot" id="sponsor-slot" hidden aria-label="الراعي الرسمي لموسم رمضان ١٤٤٨">
@@ -761,13 +766,13 @@ body.hc-locked{ overflow:hidden; }
 <h2>كارت معايدة مجاني</h2>
 <p>جنب العداد تقدر تعمل كارت معايدة رمضاني بصور وألوان من اختيارك، وتنزّله فيديو من غير تسجيل ومن غير أي رسوم. الكارت بيطلع بشعار الصفحة بشكل صغير، وتقدر تبعته لأصحابك على واتساب أو فيسبوك.</p>
 <h2>أسئلة شائعة</h2>
-<div class="qa"><h3>كم باقي على رمضان دلوقتي؟</h3><p>العداد اللي فوق بيجاوب على السؤال ده بالظبط، وبيتحدث كل ثانية.</p></div>
-<div class="qa"><h3>الرقم بيقل إمتى؟</h3><p>مع غروب الشمس بتوقيت القاهرة، مرة واحدة كل يوم.</p></div>
-<div class="qa"><h3>هل ٨ فبراير ٢٠٢٧ موعد نهائي؟</h3><p>لأ، هو الموعد الفلكي المتوقع. الموعد النهائي تعلنه دار الإفتاء بعد استطلاع الهلال. لو متبصتش الرؤية، يبقى أول يوم رمضان الثلاثاء ٩ فبراير ٢٠٢٧.</p></div>
-<div class="qa"><h3>رمضان ١٤٤٨ كام يوم؟</h3><p>الشهر الهجري إما ٢٩ أو ٣٠ يومًا. التقدير الفلكي لرمضان ١٤٤٨ ٢٩ يومًا، والعدد النهائي بيتحدد بعد استطلاع هلال شوال.</p></div>
-<div class="qa"><h3>العداد بيشتغل على الموبايل؟</h3><p>أيوه، الصفحة مصممة للموبايل والكمبيوتر.</p></div>
-<div class="qa"><h3>هل أداة فيديو التهنئة مجانية؟</h3><p>نعم، مجانية بالكامل، بدون تسجيل ولا اشتراك، مع علامة صغيرة للصفحة. الفيديو يُصنع على جهازك ولا يُرفع أي نص أو صورة إلى الإنترنت.</p></div>
-<div class="qa"><h3>ما مقاسات الفيديو المتاحة؟</h3><p>ستوري ٩:١٦، وفيسبوك ٤:٥، ومربع ١:١، وعريض ١٦:٩، بالعربي أو الإنجليزي، مع اختيار حجم الخط ومعاينة حية أثناء الكتابة.</p></div>
+<details class="qa"><summary><h3>كم باقي على رمضان دلوقتي؟</h3></summary><p>العداد اللي فوق بيجاوب على السؤال ده بالظبط، وبيتحدث كل ثانية.</p></details>
+<details class="qa"><summary><h3>الرقم بيقل إمتى؟</h3></summary><p>مع غروب الشمس بتوقيت القاهرة، مرة واحدة كل يوم.</p></details>
+<details class="qa"><summary><h3>هل ٨ فبراير ٢٠٢٧ موعد نهائي؟</h3></summary><p>لأ، هو الموعد الفلكي المتوقع. الموعد النهائي تعلنه دار الإفتاء بعد استطلاع الهلال. لو متبصتش الرؤية، يبقى أول يوم رمضان الثلاثاء ٩ فبراير ٢٠٢٧.</p></details>
+<details class="qa"><summary><h3>رمضان ١٤٤٨ كام يوم؟</h3></summary><p>الشهر الهجري إما ٢٩ أو ٣٠ يومًا. التقدير الفلكي لرمضان ١٤٤٨ ٢٩ يومًا، والعدد النهائي بيتحدد بعد استطلاع هلال شوال.</p></details>
+<details class="qa"><summary><h3>العداد بيشتغل على الموبايل؟</h3></summary><p>أيوه، الصفحة مصممة للموبايل والكمبيوتر.</p></details>
+<details class="qa"><summary><h3>هل أداة فيديو التهنئة مجانية؟</h3></summary><p>نعم، مجانية بالكامل، بدون تسجيل ولا اشتراك، مع علامة صغيرة للصفحة. الفيديو يُصنع على جهازك ولا يُرفع أي نص أو صورة إلى الإنترنت.</p></details>
+<details class="qa"><summary><h3>ما مقاسات الفيديو المتاحة؟</h3></summary><p>ستوري ٩:١٦، وفيسبوك ٤:٥، ومربع ١:١، وعريض ١٦:٩، بالعربي أو الإنجليزي، مع اختيار حجم الخط ومعاينة حية أثناء الكتابة.</p></details>
 <div class="src"><strong>المصدر (المواقع الرسمية):</strong>
 <ul>
 <li>دار الإفتاء المصرية: <a href="https://www.dar-alifta.org/ar/fatwa/details/21734" rel="noopener" target="_blank">حكم الالتزام بما تصدره الدار في تحديد بداية رمضان</a></li>

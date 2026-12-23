@@ -1,14 +1,15 @@
 // قسم كارت التهنئة — الكتابة على الرئيسية مباشرةً، والكارت بيتحدّث مع كل حرف.
 // نفس محرّك /card/ بالظبط، ومفيش أي حاجة بتترفع على السيرفر.
 // طبقة الحركة كلها CSS (transform/opacity) وبتتحترم لو الزائر طالب حركة أقل.
-import { BACKGROUNDS, drawCard, drawBackground, loadCardAssets } from './card/card-scene.js?v=8';
+import { BACKGROUNDS, drawCard, drawBackground, loadCardAssets } from './card/card-scene.js?v=9';
 
 const FALLBACK = ['ماما', 'بابا'];
 const input = document.getElementById('ct3-input');
 const big = document.getElementById('ct3-canvas');
 const chips = document.getElementById('ct3-chips');
+const msgEl = document.getElementById('ct3-message');
 if (input && big && chips) {
-  const state = { bg: BACKGROUNDS[0].id, names: FALLBACK };
+  const state = { bg: BACKGROUNDS[0].id, names: FALLBACK, message: '' };
   let assets = null;
 
   const block = document.getElementById('card-teaser');
@@ -20,7 +21,7 @@ if (input && big && chips) {
     if (!assets) return;
     const names = state.names.length ? state.names : FALLBACK;
     drawCard(big.getContext('2d'), big.width, big.height, {
-      bg: state.bg, names, from: 'رمضان كريم', logo: assets.logo,
+      bg: state.bg, names, from: 'رمضان كريم', logo: assets.logo, message: state.message,
     });
   };
 
@@ -37,6 +38,11 @@ if (input && big && chips) {
 
   let timer = 0;
   let settle = 0;
+  if (msgEl) msgEl.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { state.message = msgEl.value.trim(); paint(); sweep('is-typing', 440); }, 90);
+  });
+
   input.addEventListener('input', () => {
     clearTimeout(timer);
     clearTimeout(settle);
