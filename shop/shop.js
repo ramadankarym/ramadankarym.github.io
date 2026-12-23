@@ -194,18 +194,23 @@
     return brandWidth(ctx, fit);
   }
 
-  /* ---------- اللوجو على شريط بلون خلفية الشعار: مفيش دايره زيادة ومفيش قص ---------- */
-  function logoPlate(ctx, T, x, y, w, h, size, img) {
+  /* ---------- اللوجو: قص دايري حقيقي على الصورة نفسها (cover)، من غير أي حدود ---------- */
+  function logoCircle(ctx, T, cx, cy, D, img, cut) {
+    if (!img) {
+      var R = D * 0.3;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = T.gold; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + R * 0.42, cy - R * 0.3, R * 0.92, 0, Math.PI * 2); ctx.fillStyle = cut; ctx.fill();
+      ctx.restore();
+      return;
+    }
+    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return;
+    var k = Math.max(D / iw, D / ih);
+    var dw = iw * k, dh = ih * k;
     ctx.save();
-    ctx.fillStyle = '#03171C';
-    ctx.fillRect(x, y, w, h);
-    ctx.restore();
-    var cx = x + w / 2, cy = y + h / 2;
-    if (img) { fitDraw(ctx, img, cx - size / 2, cy - size / 2, size, size); return; }
-    var R = size * 0.3;
-    ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = T.gold; ctx.fill();
-    ctx.beginPath(); ctx.arc(cx + R * 0.42, cy - R * 0.3, R * 0.92, 0, Math.PI * 2); ctx.fillStyle = '#03171C'; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, D / 2, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
     ctx.restore();
   }
 
@@ -398,7 +403,7 @@
     });
 
     // الهيدر: اللوجو، ثم لافتة المحل بمقاس الاسم نفسه، ثم المحافظة، ثم العنوان
-    logoPlate(ctx, T, cx - 88, 120, 176, 150, 128, opt.logo);
+    logoCircle(ctx, T, cx, 200, 142, opt.logo || opt.brand, T.paper);
 
     // لافتة المحل: عرضها على مقاس الاسم عشان مفيش هواء حواليه
     var cityLine = placeLine(opt, X);
@@ -487,7 +492,7 @@
     ctx.beginPath(); ctx.moveTo(x0, 142); ctx.lineTo(x1, 142); ctx.stroke();
     ctx.restore();
 
-    logoPlate(ctx, T, cx - 78, 120, 156, 156, 132, opt.logo);
+    logoCircle(ctx, T, cx, 208, 150, opt.logo || opt.brand, T.paper);
 
     brandName(ctx, opt.name || '', cx, 420, total - 30, T.ink, 208);
 
@@ -539,11 +544,11 @@
     ctx.fillRect(EDGE, blockTop, W - 2 * EDGE, 12);
 
     // لوجو يمين، الاسم على شماله
-    var bandW = 256;
-    var bandX = W - EDGE - bandW;
-    logoPlate(ctx, T, bandX, blockTop, bandW, blockH, 200, opt.logo);
+    var logoSize = 224;
+    var logoCx = W - EDGE - 84 - logoSize / 2;
+    logoCircle(ctx, T, logoCx, blockTop + blockH / 2, logoSize, opt.logo || opt.brand, T.green);
 
-    var nameRight = bandX - 64;
+    var nameRight = logoCx - logoSize / 2 - 64;
     var nameMax = nameRight - (EDGE + 470);
     var nm = (opt.name || '').trim() || ' ';
     var nSize = 196;
@@ -566,7 +571,7 @@
     ctx.strokeStyle = 'rgba(217,180,94,.5)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(EDGE + 470, blockTop + 54); ctx.lineTo(EDGE + 470, blockTop + blockH - 54); ctx.stroke();
     ctx.restore();
-    text(ctx, '١٤٤٨', yearX, blockTop + 165, { size: 132, weight: 400, family: F_BRAND, fill: '#F1E7CE', base: 'middle' });
+    text(ctx, S.lang === 'en' ? '1448' : '١٤٤٨', yearX, blockTop + 165, { size: 132, weight: 400, family: F_BRAND, fill: '#F1E7CE', base: 'middle' });
 
     // سطر العنوان
     text(ctx, X.title, x1, 436, { size: 66, weight: 700, family: F_HEAD, fill: T.ink, align: 'right', base: 'middle' });
