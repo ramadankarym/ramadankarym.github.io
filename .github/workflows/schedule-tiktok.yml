@@ -35,6 +35,7 @@ concurrency:
 jobs:
   schedule:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -47,16 +48,29 @@ jobs:
           node-version: "22"
 
       - name: Restore recorded Buffer post ids
-        # Same reason as the Facebook workflow: main is protected and the bot has
-        # no bypass, so the ids live on an unprotected state branch. A recorded id
-        # is the only thing that stops the same reel being scheduled twice.
+        # A recorded id is the only thing that stops the same reel being scheduled
+        # twice, so a failure here must never look like "no state yet": that would
+        # re-schedule today's reel and publish a duplicate. The state branch not
+        # existing is the one legitimate empty case (first run).
         run: |
           if ! git fetch --depth=1 origin refs/heads/state/tiktok 2>/dev/null; then
-            echo "state/tiktok does not exist yet — nothing to restore."
+            echo "state/tiktok does not exist yet — first run, nothing to restore."
             exit 0
           fi
-          git show FETCH_HEAD:schedule/tiktok_state.json > schedule/tiktok_state.json 2>/dev/null \
-            || echo "state/tiktok carries no schedule/tiktok_state.json yet."
+          tmp="$RUNNER_TEMP/tiktok_state.json"
+          if ! git show FETCH_HEAD:schedule/tiktok_state.json > "$tmp" 2>/dev/null; then
+            echo "::error::state/tiktok exists but schedule/tiktok_state.json could not be read. Refusing to run: without the recorded ids this run could schedule a duplicate post."
+            exit 1
+          fi
+          if [ ! -s "$tmp" ]; then
+            echo "::error::schedule/tiktok_state.json on state/tiktok is empty. Refusing to run: without the recorded ids this run could schedule a duplicate post."
+            exit 1
+          fi
+          if ! node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'))" "$tmp"; then
+            echo "::error::schedule/tiktok_state.json on state/tiktok is not valid JSON. Refusing to run."
+            exit 1
+          fi
+          cp "$tmp" schedule/tiktok_state.json
 
       - name: Schedule the TikTok post
         env:
