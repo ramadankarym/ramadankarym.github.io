@@ -93,6 +93,9 @@ So: no backend, no database, no sign-up of our own, no paid service. Two third-p
 - A caption that carries recitation puts the audio source next to the reciter's name: «المصدر: MP3Quran» or «المصدر: Quran Foundation (quran.com)».
 - Nothing is published or posted without his explicit approval. Deliver the file and the caption, show a preview, and wait for his yes.
 
+## Publishing ownership
+The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reels and the Telegram mirror, calling the Graph API and the bot API with tokens held in repo secrets. TikTok is the one exception: it is published through Buffer (free plan, one TikTok channel, OAuth connection, API key in repo secrets) because TikTok's Content Posting API publishes publicly only for audited apps and its audit rejects single-account tools. No paid tool, plan or credit may be used for publishing; every route must run on a free tier, and no platform may be reached by logging in with a password, only OAuth, API keys or repo secrets. If a provider closes its free tier, throttles, or a token/key expires, the owning workflow must fail loudly (never silently skip), the fallback is the platform's own scheduler with a manual upload, and the owner hears about it the same day.
+
 ## Repetition
 
 - No wording repeats inside 30 days. A line 85% or more similar to one already used counts as a repeat.
