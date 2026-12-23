@@ -86,12 +86,24 @@ function cairoSlotToUtcIso(dateStr, hhmm) {
   return new Date(ts).toISOString();
 }
 
-// Buffer rejects more than 5 hashtags on a TikTok post. Keep the caption but
-// drop the overflow instead of failing the whole slot.
+// Buffer rejects more than 5 hashtags on a TikTok post. Keep the caption's own
+// order but make sure the three hashtags the project actually relies on survive
+// first, then fill up to the limit in the order they appear.
+const PRIORITY_TAGS = ["#رمضان_كريم", "#عداد_رمضان", "#كم_باقي"];
+const MAX_TAGS = 5;
+
 function fitCaption(text) {
   const tags = text.match(/#[^\s#]+/g) || [];
-  if (tags.length <= 5) return { text, dropped: [] };
-  const dropped = tags.slice(5);
+  if (tags.length <= MAX_TAGS) return { text, dropped: [] };
+  const keep = [];
+  for (const tag of PRIORITY_TAGS) {
+    if (tags.includes(tag) && !keep.includes(tag)) keep.push(tag);
+  }
+  for (const tag of tags) {
+    if (keep.length >= MAX_TAGS) break;
+    if (!keep.includes(tag)) keep.push(tag);
+  }
+  const dropped = tags.filter((tag) => !keep.includes(tag));
   let out = text;
   for (const tag of dropped) out = out.replace(tag, "").replace(/[ \t]{2,}/g, " ");
   return { text: out.trim(), dropped };
