@@ -56,6 +56,8 @@ SPELLED_NUMBERS = [
 MUSIC_KINDS = {"music", "instrumental", "موسيقى", "موسيقي"}
 VOICE_KINDS = {"voice", "voiceover", "vo", "فويس", "صوت"}
 
+NOW = None
+
 EXIT_PASS = 0
 EXIT_FAIL = 1
 EXIT_USAGE = 2
@@ -333,8 +335,17 @@ def check_numbers(pkg, manifest, caption):
                     "(counter.live_read_at) حديثة"
                 )
             else:
-                age = abs((publish_at - live_at).total_seconds()) / 60
-                if age > LIVE_READ_MAX_AGE_MIN:
+                if live_at > (NOW or datetime.now(CAIRO)):
+                    ok = False
+                    details.append(
+                        f"القراءة الحية متسجلة في المستقبل ({live_at:%H:%M}) — لسه ما حصلتش. "
+                        "أعد تشغيل البوابة بعد ما تقرا العداد فعلًا"
+                    )
+                    live_at = None
+                age = abs((publish_at - live_at).total_seconds()) / 60 if live_at else 0
+                if live_at is None:
+                    pass
+                elif age > LIVE_READ_MAX_AGE_MIN:
                     ok = False
                     details.append(
                         f"القراءة الحية عمرها {int(age)} دقيقة وقت النشر — لازم أقل من "
@@ -545,6 +556,25 @@ def check_caption(pkg, manifest, caption, opts):
         if not credits.get(key):
             missing.append(label)
 
+    # الكريدت لازم يكون في نص الكابشن نفسه، مش في الـmanifest بس
+    for key, value in credits.items():
+        if not value:
+            continue
+        token = re.split(r"[\s·,،]+", str(value).strip())[0]
+        if token and token not in caption:
+            ok = False
+            details.append(f"كريدت «{token}» مش مكتوب في نص الكابشن (مكتوب في الـmanifest بس)")
+
+    # التشكيل في كلامنا ممنوع — إلا جوه نص قرآني/حديث معلن في quoted_text
+    stripped = caption
+    for q in manifest.get("quoted_text", []) or []:
+        stripped = stripped.replace(q, " ")
+    diacritics = re.findall(r"[\u064B-\u0655\u0670]", stripped)
+    if diacritics:
+        ok = False
+        uniq = "".join(sorted(set(diacritics)))
+        details.append(f"تشكيل في كلامنا: {uniq} — التشكيل للقرآن/الحديث بس، ولو جوه اقتباس حطه في quoted_text")
+
     if missing:
         ok = False
         details.append("ناقص في الكابشن: " + "، ".join(missing))
@@ -723,8 +753,13 @@ def main(argv=None):
     ap.add_argument("--min-coverage", type=int, default=0, help="أقل نسبة تغطية مقبولة في السجل")
     ap.add_argument("--fps", type=float, default=2.0, help="كام فريم في الثانية لفحص اللوجو")
     ap.add_argument("--follow-word", default="تابعونا", help="الكلمة الإلزامية في الكابشن")
+    ap.add_argument("--now", default=None,
+                    help="وقت 'دلوقتي' للاختبار (ISO) — الافتراضي ساعة الجهاز")
     ap.add_argument("--json", action="store_true", help="مخرج JSON")
     opts = ap.parse_args(argv)
+
+    global NOW
+    NOW = parse_dt(opts.now) or datetime.now(CAIRO)
 
     pkg = Path(opts.package).resolve()
     mpath = pkg / opts.manifest
@@ -759,7 +794,7 @@ def main(argv=None):
         out = {
             "verdict": verdict,
             "package": str(pkg),
-            "checked_at": datetime.now(CAIRO).isoformat(timespec="seconds"),
+            "checked_at": (NOW or datetime.now(CAIRO)).isoformat(timespec="seconds"),
             "results": [r.as_dict() for r in results],
             "errorlog": {
                 "total": (log_data or {}).get("total"),
@@ -770,7 +805,7 @@ def main(argv=None):
     else:
         log("=" * 62)
         log(f"بوابة التسليم — {pkg.name}")
-        log(f"الوقت: {datetime.now(CAIRO):%Y-%m-%d %H:%M} (القاهرة)")
+        log(f"الوقت: {(NOW or datetime.now(CAIRO)):%Y-%m-%d %H:%M} (القاهرة)")
         log("=" * 62)
         for r in results:
             mark = "PASS" if r.ok else ("FAIL" if r.fatal else "تنبيه")
