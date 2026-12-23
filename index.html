@@ -289,6 +289,9 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
   <script src="./rajab-celebration.js?v=2" defer></script>
   <link rel="stylesheet" href="./desktop-pages.css?v=2" />
   <link rel="stylesheet" href="./date-highlight.css?v=1" />
+  <link rel="stylesheet" href="./card-teaser.css?v=1" />
+  <link rel="stylesheet" href="./motion.css?v=1" />
+  <script src="./motion.js?v=1" defer></script>
   <link rel="stylesheet" href="./ibtihal.css?v=8" />
 <style id="hijri-calendar-style">
 /* ===== Hijri calendar: tap the Hijri date to open the month ===== */
@@ -684,11 +687,12 @@ body.hc-locked{ overflow:hidden; }
           <p class="creator-credit" id="t-privacy">الفيديو يُصنع بالكامل على جهازك؛ لا يُرفع أي نص أو اسم أو صورة إلى الإنترنت. الموقع بيستخدم عدّاد زيارات بدون كوكيز (GoatCounter)، وأي خدمة خارجية بتشوف عنوان IP زي أي موقع.</p>
         </section>
                 <section class="creator ct3-block" id="card-teaser" aria-labelledby="ct3-title">
+          <div class="ct3-sky" aria-hidden="true"></div>
           <p class="eyebrow"><span class="eyebrow-line"></span> <span>كارت تهنئة</span> <span class="eyebrow-line"></span></p>
-          <h2 class="creator-title" id="ct3-title">اكتب الاسم وشوف الكارت</h2>
+          <h2 class="creator-title ct3-rise" id="ct3-title">اكتب الاسم وشوف الكارت</h2>
           <p class="creator-sub">اكتب أسامي اللي بتحبهم هنا وهتشوف الكارت بيتغيّر قدامك على طول — من غير ما تفتح صفحة تانية.</p>
-          <div class="ct3-panel">
-            <div class="ct3-stage"><canvas id="ct3-canvas" width="1080" height="1920" aria-label="معاينة كارت التهنئة"></canvas></div>
+          <div class="ct3-panel ct3-rise">
+            <div class="ct3-stage"><div class="ct3-cwrap"><span class="ct3-halo" aria-hidden="true"></span><span class="ct3-sheen" aria-hidden="true"></span><canvas id="ct3-canvas" width="1080" height="1920" aria-label="معاينة كارت التهنئة"></canvas></div></div>
             <div class="ct3-form">
               <label class="ct3-label" for="ct3-input">الأسامي</label>
               <input class="ct3-input" id="ct3-input" type="text" value="ماما، بابا" placeholder="اكتب الأسامي، مثال: ماما، بابا، أحمد" autocomplete="off" />
@@ -1102,6 +1106,6 @@ function load(){if(sent)return;sent=true;files.forEach(function(src){var s=docum
 function go(){(window.requestIdleCallback||function(f){setTimeout(f,150)})(load,{timeout:2500});}
 if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});})();
 </script>
-  <script type="module" src="./card-teaser.js?v=3"></script>
+  <script type="module" src="./card-teaser.js?v=4"></script>
 </body>
 </html>

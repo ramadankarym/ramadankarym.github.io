@@ -17,3 +17,31 @@
 .ct3-chip canvas{ width:100%; height:100%; display:block; }
 .ct3-cta{ display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:0 24px; border-radius:999px; background:#e4c783; color:#071814; font-family:inherit; font-size:17px; font-weight:800; text-decoration:none; border:1px solid #e4c783; align-self:flex-start; }
 @media (max-width:820px){ .ct3-cta{ align-self:stretch; } }
+
+/* ===== طبقة الحركة — transform/opacity بس، مفيش صور ولا كانفس زيادة ===== */
+.ct3-block{ position:relative; }
+.ct3-sky{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+.ct3-sky i{ position:absolute; left:var(--x,50%); bottom:-12px; width:var(--s,4px); height:var(--s,4px); border-radius:50%; opacity:0; background:radial-gradient(circle,rgba(246,214,140,.95),rgba(246,214,140,0) 70%); animation:ct3Float var(--dur,60s) linear var(--delay,0s) infinite; }
+.ct3-block>.creator-title,.ct3-block .ct3-panel{ position:relative; z-index:1; }
+.ct3-cwrap{ position:relative; width:100%; max-width:322px; perspective:900px; transition:transform .17s ease; }
+@media (max-width:820px){ .ct3-cwrap{ max-width:290px; } }
+.ct3-cwrap.is-flip{ transform:rotateY(72deg) scale(.97); }
+.ct3-halo{ position:absolute; left:50%; top:9.9%; width:12.2%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; opacity:.42; pointer-events:none; background:radial-gradient(circle,rgba(246,200,96,.55),rgba(246,200,96,0) 68%); animation:ct3Breathe 5.6s ease-in-out infinite; }
+.ct3-sheen{ position:absolute; inset:0; border-radius:14px; overflow:hidden; pointer-events:none; }
+.ct3-sheen::after{ content:''; position:absolute; top:-20%; bottom:-20%; left:0; width:55%; opacity:0; transform:translateX(-160%) skewX(-14deg); background:linear-gradient(100deg,rgba(255,255,255,0),rgba(246,214,140,.42) 50%,rgba(255,255,255,0)); }
+.ct3-stage.is-typing .ct3-sheen::after{ animation:ct3Sweep .42s ease-out; }
+.ct3-stage.is-done .ct3-sheen::after{ animation:ct3Sweep .9s ease-in-out; }
+.ct3-cta{ position:relative; overflow:hidden; }
+.ct3-cta::after{ content:''; position:absolute; inset:0; transform:translateX(-130%) skewX(-18deg); background:linear-gradient(100deg,transparent 32%,rgba(255,255,255,.6) 50%,transparent 68%); animation:ct3CtaShine 4.8s ease-in-out 1.4s infinite; }
+.ct3-motion .ct3-rise{ opacity:0; transform:translateY(18px); }
+.ct3-motion.is-in .ct3-rise{ animation:ct3Rise .72s cubic-bezier(.2,.7,.3,1) forwards; }
+.ct3-motion.is-in .ct3-panel{ animation-delay:.12s; }
+@keyframes ct3Rise{ from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+@keyframes ct3Sweep{ 0%{opacity:0;transform:translateX(-160%) skewX(-14deg)} 25%{opacity:1} 100%{opacity:0;transform:translateX(230%) skewX(-14deg)} }
+@keyframes ct3Float{ 0%{opacity:0;transform:translateY(0) scale(.8)} 12%{opacity:.85} 80%{opacity:.5} 100%{opacity:0;transform:translateY(-150px) scale(1.1)} }
+@keyframes ct3Breathe{ 0%,100%{opacity:.3;transform:translate(-50%,-50%) scale(.94)} 50%{opacity:.62;transform:translate(-50%,-50%) scale(1.1)} }
+@keyframes ct3CtaShine{ 0%{transform:translateX(-130%) skewX(-18deg)} 45%,100%{transform:translateX(260%) skewX(-18deg)} }
+@media (prefers-reduced-motion: reduce){
+  .ct3-sky,.ct3-halo,.ct3-sheen,.ct3-cta::after{ display:none; }
+  .ct3-cwrap,.ct3-cta,.ct3-motion .ct3-rise{ animation:none !important; transition:none !important; transform:none !important; opacity:1 !important; }
+}
