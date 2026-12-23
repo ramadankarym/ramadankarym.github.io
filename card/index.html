@@ -224,6 +224,7 @@ for (const tab of document.querySelectorAll('.tab')) {
       const carried = [name1.value, name2.value].map((s) => s.trim()).filter(Boolean);
       if (carried.length) family.value = carried.join('\n');
     }
+    growFamily();
     render();
   });
 }
@@ -269,7 +270,20 @@ for (const b of BACKGROUNDS) {
   bgs.appendChild(btn);
 }
 
-for (const input of [name1, name2, family, sender]) input.addEventListener('input', queue);
+// خانة الأسماء بتكبر مع المحتوى لحد ١٠ سطور، وبعد كده بس بتـscroll.
+// ٨ سطور أقل حاجة (شكل الصفحة زي ما هو)، وكل اسم زيادة بياخد سطر لحد ١٠.
+function growFamily() {
+  const wanted = family.value.split('\n').length;
+  family.rows = Math.max(8, Math.min(10, wanted));
+  let guard = 0;
+  while (family.scrollHeight > family.clientHeight + 1 && family.rows < 10 && guard++ < 10) family.rows += 1;
+  family.style.overflowY = family.scrollHeight > family.clientHeight + 1 ? 'auto' : 'hidden';
+}
+
+for (const input of [name1, name2, family, sender]) input.addEventListener('input', () => {
+  if (input === family) growFamily();
+  queue();
+});
 
 function toBlob() {
   return new Promise((res) => cv.toBlob((b) => { lastBlob = b; res(b); }, 'image/png'));
@@ -317,6 +331,7 @@ if (q.get('names')) {
   family.value = q.get('names').split(/[,،\n]/).map((x) => x.trim()).filter(Boolean).slice(0, 10).join('\n');
   document.getElementById('tab-family').click();
 }
+growFamily();
 
 const bgCount = el('bg-count');
 if (bgCount) bgCount.textContent = '(' + arNum(BACKGROUNDS.length) + ' خلفية)';
