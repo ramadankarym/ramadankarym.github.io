@@ -9,37 +9,44 @@
   var W = 2480, H = 3508;              // A4 عند 300 نقطة/بوصة
   var AR = '٠١٢٣٤٥٦٧٨٩';
 
-  var LAY = {
-    margin: 110,
-    logoTop: 196, logoSize: 190,
-    nameBase: 474, nameSize: 96,
-    cityBase: 538, citySize: 42,
-    titleBase: 646, titleSize: 100,
-    phoneBase: 762, phoneSize: 36,
-    tableTop: 828, headH: 92, rowH: 72,
-    dayCol: 470
-  };
+  var EDGE = 56;                       // أمان الطبع: مفيش حبر قريب من حد الورقة
+  var PAD = 92;                        // مسافة جوه الإطار
 
   var THEMES = {
-    khayamiya: { paper: '#FBF3DE', ink: '#123F32', soft: '#3D6A58', gold: '#A87C2C', goldSoft: '#C9A257',
-      head: '#14503F', headInk: '#FBF3DE', zebra: '#F6ECD2', fri: '#EFE0B9', line: '#D8C6A0', frame: 'khayamiya' },
-    mashrabiya: { paper: '#FFFDF5', ink: '#0E3A2E', soft: '#41695A', gold: '#9A7526', goldSoft: '#C2A059',
-      head: '#0E3A2E', headInk: '#FFFDF5', zebra: '#F4F2E6', fri: '#E9E6CF', line: '#CFD3C1', frame: 'mashrabiya' },
-    minimal: { paper: '#FFFFFF', ink: '#1A2B26', soft: '#4E625B', gold: '#8A6A22', goldSoft: '#B99A55',
-      head: '#FFFFFF', headInk: '#1A2B26', zebra: '#FAFAF7', fri: '#F3F1E8', line: '#DCDCD4', frame: 'minimal' }
+    khayamiya: {
+      paper: '#FBF3DE', ink: '#123F32', soft: '#2E5446', mute: '#5E7A6C',
+      green: '#12463A', greenInk: '#FBF3DE',
+      gold: '#A2762A', goldSoft: '#C6A059',
+      line: '#D8C6A0', hair: '#E5D8B8',
+      zebra: '#F7EDD4', fri: '#EEDCB2', col: '#F2E1B8', iftarHead: '#8C6522'
+    },
+    sahifa: {
+      paper: '#FFFDF7', ink: '#14251F', soft: '#3A4F46', mute: '#6E7F76',
+      green: '#14251F', greenInk: '#FFFDF7',
+      gold: '#8E6A1E', goldSoft: '#C0A059',
+      line: '#BDB6A2', hair: '#DFD9C7',
+      zebra: '#FFFDF7', fri: '#F1ECDC', col: '#F7EFD9', iftarHead: '#8E6A1E'
+    },
+    asri: {
+      paper: '#FFFFFF', ink: '#0E2A22', soft: '#2F4C42', mute: '#63766D',
+      green: '#0F3B2E', greenInk: '#FFFFFF',
+      gold: '#A87B24', goldSoft: '#D9B45E',
+      line: '#D6D1C3', hair: '#E7E2D5',
+      zebra: '#FAF7EF', fri: '#E7EFE9', col: '#F3E4BE', iftarHead: '#A87B24'
+    }
   };
 
   var TXT = {
     ar: {
       title: 'إمساكية رمضان ١٤٤٨ هـ',
-      cols: ['اليوم', 'الإمساك', 'الفجر', 'الشروق', 'الظهر', 'العصر', 'الإفطار (المغرب)', 'العشاء', 'ساعات الصوم'],
+      cols: [['اليوم'], ['الإمساك'], ['الفجر'], ['الشروق'], ['الظهر'], ['العصر'], ['الإفطار', '(المغرب)'], ['العشاء'], ['ساعات', 'الصوم']],
       src: 'تقدير فلكي بطريقة الهيئة المصرية العامة للمساحة لحد ما دار الإفتاء تعلن',
       note: 'الإمساك = الفجر ناقص ٢٠ دقيقة · ساعات الصوم من الفجر للمغرب · المواقيت بتوقيت القاهرة',
       tel: 'للتواصل', gov: 'محافظة', ramadan: 'رمضان', site: 'ramadankarym.github.io'
     },
     en: {
       title: 'Ramadan 1448 Imsakiyya',
-      cols: ['Day', 'Imsak', 'Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Iftar (Maghrib)', 'Isha', 'Fasting hours'],
+      cols: [['Day'], ['Imsak'], ['Fajr'], ['Sunrise'], ['Dhuhr'], ['Asr'], ['Iftar', '(Maghrib)'], ['Isha'], ['Fasting', 'hours']],
       src: 'Astronomical estimate by the Egyptian General Authority for Survey until Dar al-Ifta announces',
       note: 'Imsak = Fajr minus 20 minutes · Fasting hours from Fajr to Maghrib · Times are Cairo time',
       tel: 'Tel', gov: 'Governorate', ramadan: 'Ramadan', site: 'ramadankarym.github.io'
@@ -50,12 +57,14 @@
   var S = {
     lang: (document.documentElement.getAttribute('lang') || 'ar').toLowerCase().indexOf('en') === 0 ? 'en' : 'ar',
     index: null, cache: {}, slug: '', data: null,
-    name: '', phone: '', logo: null, theme: 'khayamiya', busy: false
+    name: '', phone: '', logo: null, theme: 'asri', busy: false
   };
   var T = function () { return TXT[S.lang]; };
+  function rtl() { return S.lang !== 'en'; }
 
   /* ---------- أدوات رسم ---------- */
   function font(weight, size, family) { return weight + ' ' + size + 'px ' + family; }
+  var F_BRAND = 'Lalezar, Amiri, serif';
   var F_HEAD = 'Amiri, serif', F_UI = 'Tajawal, Cairo, sans-serif', F_NUM = 'Cairo, Tajawal, sans-serif';
 
   function text(ctx, str, x, y, o) {
@@ -66,9 +75,22 @@
     ctx.textAlign = o.align || 'center';
     ctx.textBaseline = o.base || 'alphabetic';
     if (o.alpha != null) ctx.globalAlpha = o.alpha;
-    if (o.max) { var s = o.size || 40; while (s > 12 && ctx.measureText(str).width > o.max) { s -= 2; ctx.font = font(o.weight || 400, s, o.family || F_UI); } }
+    if (o.max) {
+      var s = o.size || 40;
+      while (s > 12 && ctx.measureText(str).width > o.max) {
+        s -= 2;
+        ctx.font = font(o.weight || 400, s, o.family || F_UI);
+      }
+    }
     ctx.fillText(str, x, y);
     ctx.restore();
+  }
+  function widthOf(ctx, str, o) {
+    ctx.save();
+    ctx.font = font(o.weight || 400, o.size || 40, o.family || F_UI);
+    var w = ctx.measureText(str).width;
+    ctx.restore();
+    return w;
   }
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
@@ -91,148 +113,6 @@
     if (fill) { ctx.fillStyle = fill; ctx.fill(); }
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.stroke(); }
   }
-
-  /* ---------- الإطار: ٣ اتجاهات ---------- */
-  function frameKhayamiya(ctx, T) {
-    var m = LAY.margin, w = 46;
-    ctx.save();
-    // شريطين ذهبيين
-    ctx.strokeStyle = T.gold; ctx.lineWidth = 6;
-    ctx.strokeRect(m, m, W - 2 * m, H - 2 * m);
-    ctx.strokeStyle = T.goldSoft; ctx.lineWidth = 2;
-    ctx.strokeRect(m + 12, m + 12, W - 2 * m - 24, H - 2 * m - 24);
-    // شريط الخيامية: مثلثات متبادلة فوق وتحت
-    var bandY = m + 14, bandH = w;
-    for (var pass = 0; pass < 2; pass++) {
-      var y0 = pass ? H - m - 14 - bandH : bandY;
-      var up = pass === 0;
-      ctx.fillStyle = 'rgba(18,63,50,.055)';
-      ctx.fillRect(m + 14, y0, W - 2 * m - 28, bandH);
-      var unit = 92;
-      for (var x = m + 14; x < W - m - 14; x += unit) {
-        var x2 = Math.min(x + unit, W - m - 14);
-        ctx.beginPath();
-        if (up) { ctx.moveTo(x, y0 + bandH); ctx.lineTo((x + x2) / 2, y0); ctx.lineTo(x2, y0 + bandH); }
-        else { ctx.moveTo(x, y0); ctx.lineTo((x + x2) / 2, y0 + bandH); ctx.lineTo(x2, y0); }
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(168,124,44,.16)'; ctx.fill();
-        ctx.strokeStyle = 'rgba(168,124,44,.55)'; ctx.lineWidth = 1.6; ctx.stroke();
-      }
-    }
-    // شريط رأسي على الجانبين
-    for (var side = 0; side < 2; side++) {
-      var x0 = side ? W - m - 14 - w : m + 14;
-      ctx.fillStyle = 'rgba(18,63,50,.045)';
-      ctx.fillRect(x0, m + 14 + bandH, w, H - 2 * m - 28 - 2 * bandH);
-      ctx.strokeStyle = 'rgba(168,124,44,.45)'; ctx.lineWidth = 1.4;
-      ctx.strokeRect(x0, m + 14 + bandH, w, H - 2 * m - 28 - 2 * bandH);
-      for (var y = m + 14 + bandH + 46; y < H - m - 14 - bandH - 20; y += 92) {
-        eightStar(ctx, x0 + w / 2, y, 16, 'rgba(168,124,44,.14)', 'rgba(168,124,44,.45)', 1.4);
-      }
-    }
-    // نجوم في الأركان
-    [[m + 40, m + 40], [W - m - 40, m + 40], [m + 40, H - m - 40], [W - m - 40, H - m - 40]].forEach(function (p) {
-      eightStar(ctx, p[0], p[1], 30, T.paper, T.gold, 2.4);
-      eightStar(ctx, p[0], p[1], 14, T.gold, null);
-    });
-    ctx.restore();
-  }
-
-  function frameMashrabiya(ctx, T) {
-    var m = LAY.margin, band = 96;
-    ctx.save();
-    ctx.strokeStyle = T.ink; ctx.lineWidth = 5;
-    ctx.strokeRect(m, m, W - 2 * m, H - 2 * m);
-    ctx.strokeStyle = T.gold; ctx.lineWidth = 2;
-    ctx.strokeRect(m + 16, m + 16, W - 2 * m - 32, H - 2 * m - 32);
-    // شبكة مشربية داخل الهوامش بس، مش تحت الجدول
-    var strips = [
-      [m + 16, m + 16, W - 2 * m - 32, band],
-      [m + 16, H - m - 16 - band, W - 2 * m - 32, band],
-      [m + 16, m + 16 + band, band, H - 2 * m - 32 - 2 * band],
-      [W - m - 16 - band, m + 16 + band, band, H - 2 * m - 32 - 2 * band]
-    ];
-    var cell = 48;
-    strips.forEach(function (r) {
-      ctx.save();
-      ctx.beginPath(); ctx.rect(r[0], r[1], r[2], r[3]); ctx.clip();
-      ctx.strokeStyle = 'rgba(14,58,46,.18)'; ctx.lineWidth = 1.1;
-      for (var y = r[1]; y < r[1] + r[3] + cell; y += cell) { ctx.beginPath(); ctx.moveTo(r[0], y); ctx.lineTo(r[0] + r[2], y); ctx.stroke(); }
-      for (var x = r[0]; x < r[0] + r[2] + cell; x += cell) { ctx.beginPath(); ctx.moveTo(x, r[1]); ctx.lineTo(x, r[1] + r[3]); ctx.stroke(); }
-      ctx.strokeStyle = 'rgba(154,117,38,.22)';
-      for (var yy = r[1]; yy < r[1] + r[3]; yy += cell) {
-        for (var xx = r[0]; xx < r[0] + r[2]; xx += cell) {
-          ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx + cell, yy + cell);
-          ctx.moveTo(xx + cell, yy); ctx.lineTo(xx, yy + cell); ctx.stroke();
-        }
-      }
-      ctx.restore();
-    });
-    // نجوم في الأركان
-    [[m + 60, m + 60], [W - m - 60, m + 60], [m + 60, H - m - 60], [W - m - 60, H - m - 60]].forEach(function (p) {
-      eightStar(ctx, p[0], p[1], 26, T.paper, T.gold, 2);
-    });
-    ctx.restore();
-  }
-
-  function frameMinimal(ctx, T) {
-    var m = LAY.margin;
-    ctx.save();
-    ctx.strokeStyle = T.ink; ctx.lineWidth = 2.5;
-    ctx.strokeRect(m, m, W - 2 * m, H - 2 * m);
-    ctx.strokeStyle = T.gold; ctx.lineWidth = 6;
-    // خط ذهبي سميك في الأعلى فقط، كلاسيكي
-    ctx.beginPath(); ctx.moveTo(m, m + 26); ctx.lineTo(W - m, m + 26); ctx.stroke();
-    ctx.restore();
-  }
-
-  /* ---------- الهيدر ---------- */
-  function drawHeader(ctx, T, X, opt) {
-    var cx = W / 2;
-    var y = LAY.logoTop, size = LAY.logoSize;
-    if (opt.logo) {
-      var box = size + 40;
-      roundRect(ctx, cx - box / 2, y - 20, box, box, 22);
-      ctx.fillStyle = '#FFFFFF'; ctx.fill();
-      ctx.strokeStyle = T.gold; ctx.lineWidth = 3; ctx.stroke();
-      fitDraw(ctx, opt.logo, cx - size / 2, y, size, size);
-    } else {
-      // هلال ذهبي بدل اللوجو
-      var ccx = cx, ccy = y + size / 2 - 10, R = size / 2 - 8;
-      ctx.save();
-      ctx.beginPath(); ctx.arc(ccx, ccy, R, 0, Math.PI * 2); ctx.clip();
-      ctx.beginPath(); ctx.arc(ccx, ccy, R - 4, 0, Math.PI * 2);
-      ctx.fillStyle = T.gold; ctx.fill();
-      ctx.beginPath(); ctx.arc(ccx + 34, ccy - 22, R - 26, 0, Math.PI * 2);
-      ctx.fillStyle = T.paper; ctx.fill();
-      ctx.restore();
-      ctx.save();
-      ctx.strokeStyle = T.goldSoft; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(ccx, ccy, R + 6, 0, Math.PI * 2); ctx.stroke();
-      eightStar(ctx, ccx - R - 34, ccy + R - 6, 16, T.goldSoft, null);
-      eightStar(ctx, ccx + R + 34, ccy + R - 6, 16, T.goldSoft, null);
-      ctx.restore();
-    }
-
-    text(ctx, opt.name || ' ', cx, LAY.nameBase, { size: LAY.nameSize, weight: 700, family: F_HEAD, fill: T.ink, max: W - 2 * LAY.margin - 220 });
-    var cityLine = S.lang === 'en'
-      ? (opt.cityEn || opt.city) + ' · ' + opt.govEn + ' Governorate'
-      : (X.gov + ' ' + opt.gov) + ' · ' + opt.city;
-    text(ctx, cityLine, cx, LAY.cityBase, { size: LAY.citySize, weight: 500, fill: T.soft, max: W - 2 * LAY.margin - 300 });
-
-    text(ctx, X.title, cx, LAY.titleBase, { size: LAY.titleSize, weight: 700, family: F_HEAD, fill: T.ink, max: W - 2 * LAY.margin - 240 });
-    // خط ذهبي تحت العنوان
-    ctx.save();
-    ctx.strokeStyle = T.gold; ctx.lineWidth = 3;
-    var tw = Math.min(W - 2 * LAY.margin - 420, 880);
-    var ry = LAY.titleBase + 54;
-    ctx.beginPath(); ctx.moveTo(cx - tw / 2, ry); ctx.lineTo(cx + tw / 2, ry); ctx.stroke();
-    eightStar(ctx, cx, ry, 12, T.gold, null);
-    ctx.restore();
-
-    if (opt.phone) text(ctx, X.tel + ' ' + opt.phone, cx, LAY.phoneBase, { size: LAY.phoneSize, weight: 500, fill: T.soft });
-  }
-
   function fitDraw(ctx, img, x, y, w, h) {
     var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
     if (!iw || !ih) return;
@@ -241,52 +121,199 @@
     ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
   }
 
-  /* ---------- الجدول ---------- */
-  function drawTable(ctx, T, X, opt) {
-    var m = LAY.margin, x0 = m + 84, x1 = W - m - 84;
-    var total = x1 - x0;
-    var dayW = LAY.dayCol;
-    var colW = (total - dayW) / 8;
-    var top = LAY.tableTop, hh = LAY.headH, rh = LAY.rowH;
-    var days = opt.days;
+  /* ---------- رقم التواصل: مفيش رقم وهمي على الورقة ---------- */
+  function digitsOf(str) {
+    return String(str || '')
+      .replace(/[٠-٩]/g, function (d) { return String(AR.indexOf(d)); })
+      .replace(/[۰-۹]/g, function (d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); })
+      .replace(/\D/g, '');
+  }
+  function validPhone(str) {
+    var d = digitsOf(str);
+    if (d.length < 8 || d.length > 15) return '';
+    if (/^(\d)\1+$/.test(d)) return '';                    // ٤٤٤٤٤٤٤ / 11111111
+    if (/^0+$/.test(d)) return '';
+    if (/^(0123456789|123456789|12345678|1234567890)/.test(d)) return '';
+    return d;
+  }
 
-    // رأس الجدول
-    ctx.save();
-    ctx.fillStyle = T.head; ctx.fillRect(x0, top, total, hh);
-    ctx.fillStyle = T.headInk;
-    ctx.textBaseline = 'middle';
-    var cols = X.cols;
-    var xs = [x0 + dayW / 2];
-    for (var i = 0; i < 8; i++) xs.push(x0 + dayW + colW * (i + 0.5));
-    ctx.font = font(700, 34, F_UI);
-    ctx.textAlign = 'center';
-    for (var c = 0; c < 9; c++) {
-      var label = cols[c];
-      var f = 34;
-      while (f > 20 && ctx.measureText(label).width > colW - 18) { f -= 1; ctx.font = font(700, f, F_UI); }
-      ctx.fillText(label, xs[c], top + hh / 2 + 2);
-      ctx.font = font(700, 34, F_UI);
+  /* ---------- سطر المحافظة (مرة واحدة لو المدينة = المحافظة) ---------- */
+  function normAr(s) {
+    return String(s || '').replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0629/g, '\u0647').replace(/\u0649/g, '\u064A')
+      .replace(/\s+/g, '').trim();
+  }
+  function placeLine(opt, X) {
+    var gov = (opt.gov || '').trim(), city = (opt.city || '').trim();
+    var govEn = (opt.govEn || '').trim(), cityEn = (opt.cityEn || '').trim();
+    var line;
+    if (S.lang === 'en') {
+      var g = govEn || cityEn, c = cityEn || govEn;
+      line = (!c || c === g) ? (g + ' Governorate') : (c + ' \u00b7 ' + g + ' Governorate');
+    } else {
+      line = (!city || normAr(city) === normAr(gov))
+        ? (X.gov + ' ' + gov)
+        : (X.gov + ' ' + gov + ' \u00b7 ' + city);
     }
+    if (validPhone(opt.phone)) line += ' \u00b7 ' + X.tel + ' ' + opt.phone;
+    return line;
+  }
+
+  /* ---------- اسم المحل: بخط البراند Lalezar ---------- */
+  function brandFit(ctx, str, maxW, maxSize) {
+    str = (str || '').trim();
+    if (!str) return { size: 0, lines: [''] };
+    var size = maxSize || 212;
+    var w = function (t) { return widthOf(ctx, t, { weight: 400, size: size, family: F_BRAND }); };
+    while (size > 120 && w(str) > maxW) size -= 4;
+    if (w(str) <= maxW) return { size: size, lines: [str] };
+    // اسم طويل: سطرين متوازنين
+    var words = str.split(/\s+/), half = str.length / 2, acc = 0, cut = 1;
+    for (var i = 0; i < words.length - 1; i++) { acc += words[i].length + 1; if (acc >= half) { cut = i + 1; break; } }
+    var l1 = words.slice(0, cut).join(' '), l2 = words.slice(cut).join(' ');
+    while (size > 96 && (w(l1) > maxW || w(l2) > maxW)) size -= 4;
+    return { size: size, lines: [l1, l2] };
+  }
+  function brandWidth(ctx, fit) {
+    var mx = 0;
+    fit.lines.forEach(function (l) {
+      mx = Math.max(mx, widthOf(ctx, l, { weight: 400, size: fit.size, family: F_BRAND }));
+    });
+    return mx;
+  }
+  function brandName(ctx, str, cx, cy, maxW, fill, maxSize) {
+    var fit = brandFit(ctx, str, maxW, maxSize);
+    if (!fit.size) return 0;
+    if (fit.lines.length === 1) {
+      text(ctx, fit.lines[0], cx, cy, { size: fit.size, weight: 400, family: F_BRAND, fill: fill, base: 'middle' });
+    } else {
+      text(ctx, fit.lines[0], cx, cy - fit.size * 0.42, { size: fit.size, weight: 400, family: F_BRAND, fill: fill, base: 'middle' });
+      text(ctx, fit.lines[1], cx, cy + fit.size * 0.52, { size: fit.size, weight: 400, family: F_BRAND, fill: fill, base: 'middle' });
+    }
+    return brandWidth(ctx, fit);
+  }
+
+  /* ---------- اللوجو: قص دايري حقيقي على الصورة نفسها (cover)، من غير أي حدود ---------- */
+  function logoCircle(ctx, T, cx, cy, D, img, cut) {
+    if (!img) {
+      var R = D * 0.3;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = T.gold; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + R * 0.42, cy - R * 0.3, R * 0.92, 0, Math.PI * 2); ctx.fillStyle = cut; ctx.fill();
+      ctx.restore();
+      return;
+    }
+    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return;
+    var k = Math.max(D / iw, D / ih);
+    var dw = iw * k, dh = ih * k;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, D / 2, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+    ctx.restore();
+  }
+
+  /* ---------- اللوجو ---------- */
+  function logoBox(ctx, T, cx, cy, size, img, opts) {
+    opts = opts || {};
+    var r = size / 2;
+    if (opts.disc) {
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = opts.disc; ctx.fill();
+      ctx.strokeStyle = opts.ring || T.gold; ctx.lineWidth = opts.ringW || 5; ctx.stroke();
+      ctx.restore();
+    }
+    if (img) {
+      var inner = size * (opts.disc ? 0.8 : 1);
+      fitDraw(ctx, img, cx - inner / 2, cy - inner / 2, inner, inner);
+      return;
+    }
+    // مفيش لوجو مرفوع: هلال ذهبي مكانه
+    var ccx = cx, ccy = cy + size * 0.02, R = size * 0.3;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(ccx, ccy, R, 0, Math.PI * 2);
+    ctx.fillStyle = opts.moon || T.gold; ctx.fill();
+    ctx.beginPath(); ctx.arc(ccx + R * 0.42, ccy - R * 0.3, R * 0.92, 0, Math.PI * 2);
+    ctx.fillStyle = opts.moonCut || T.paper; ctx.fill();
+    ctx.restore();
+  }
+
+  /* ---------- الجدول ---------- */
+  function colBoxes(x0, x1, dayW) {
+    var total = x1 - x0, colW = (total - dayW) / 8, boxes = [], r = rtl();
+    for (var i = 0; i < 9; i++) {
+      if (i === 0) boxes.push(r ? [x0 + total - dayW, dayW] : [x0, dayW]);
+      else {
+        var j = i - 1;
+        boxes.push(r ? [x0 + total - dayW - (j + 1) * colW, colW] : [x0 + dayW + j * colW, colW]);
+      }
+    }
+    return boxes;
+  }
+
+  function drawTable(ctx, T, X, opt, cfg) {
+    var days = opt.days, n = days.length;
+    var boxes = colBoxes(cfg.x0, cfg.x1, cfg.dayW);
+    var total = cfg.x1 - cfg.x0;
+    var top = cfg.top, hh = cfg.headH, rh = cfg.rowH;
+    var bottom = top + hh + n * rh;
+    var IF = 6;                                     // عمود الإفطار
+    var r = rtl();
+
+    // خلفية عمود الإفطار: العين تلاقيه الأول
+    ctx.save();
+    ctx.fillStyle = cfg.iftarFill;
+    ctx.fillRect(boxes[IF][0], top, boxes[IF][1], bottom - top);
+    if (cfg.dayFill) { ctx.fillStyle = cfg.dayFill; ctx.fillRect(boxes[0][0], top, boxes[0][1], bottom - top); }
     ctx.restore();
 
+    // رأس الجدول
+    ctx.fillStyle = cfg.headFill;
+    ctx.fillRect(cfg.x0, top, total, hh);
+    ctx.fillStyle = cfg.iftarHeadFill;
+    ctx.fillRect(boxes[IF][0], top, boxes[IF][1], hh);
+
+    for (var i = 0; i < 9; i++) {
+      var b = boxes[i], lines = X.cols[i];
+      var fill = (i === IF) ? cfg.iftarHeadInk : cfg.headInk;
+      var lh = cfg.headSize * 1.06;
+      var y0 = top + hh / 2 - ((lines.length - 1) * lh) / 2;
+      for (var L = 0; L < lines.length; L++) {
+        var ls = cfg.headSize;
+        while (ls > 18 && widthOf(ctx, lines[L], { weight: 700, size: ls, family: F_UI }) > b[1] - 16) ls -= 1;
+        text(ctx, lines[L], b[0] + b[1] / 2, y0 + L * lh, { size: ls, weight: 700, fill: fill, base: 'middle' });
+      }
+    }
+
     // الصفوف
-    for (var r = 0; r < days.length; r++) {
-      var d = days[r];
-      var y = top + hh + r * rh;
+    for (var row = 0; row < n; row++) {
+      var d = days[row];
+      var y = top + hh + row * rh, cy = y + rh / 2;
       ctx.save();
-      ctx.fillStyle = d.friday ? T.fri : (r % 2 ? T.zebra : T.paper);
-      ctx.fillRect(x0, y, total, rh);
-      ctx.strokeStyle = T.line; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(x0, y + rh); ctx.lineTo(x1, y + rh); ctx.stroke();
+      ctx.fillStyle = d.friday ? T.fri : (cfg.zebra && row % 2 ? T.zebra : T.paper);
+      ctx.fillRect(cfg.x0, y, total, rh);
+      if (cfg.iftarFill) { ctx.fillStyle = cfg.iftarFill; ctx.fillRect(boxes[IF][0], y, boxes[IF][1], rh); }
+      if (cfg.dayFill) { ctx.fillStyle = cfg.dayFill; ctx.fillRect(boxes[0][0], y, boxes[0][1], rh); }
+      if (d.friday && cfg.fridayBar) {
+        ctx.fillStyle = T.gold;
+        var bx = r ? cfg.x1 - 10 : cfg.x0;
+        ctx.fillRect(bx, y + 2, 10, rh - 4);
+      }
+      ctx.strokeStyle = cfg.rowLine;
+      ctx.lineWidth = cfg.rowLineW;
+      ctx.beginPath(); ctx.moveTo(cfg.x0, y + rh); ctx.lineTo(cfg.x1, y + rh); ctx.stroke();
       ctx.restore();
 
-      var cy = y + rh / 2;
-      // اليوم + التاريخ
+      // اليوم والتاريخ
       var dayLabel = S.lang === 'en' ? (d.n + ' ' + X.ramadan) : (ar(d.n) + ' ' + X.ramadan);
       var dateLabel = S.lang === 'en' ? (d.wdEn + ' ' + d.dtEn) : (d.wd + ' ' + d.dt);
-      text(ctx, dayLabel, x0 + dayW / 2, cy - 6, { size: 33, weight: 700, fill: T.ink, max: dayW - 44 });
-      text(ctx, dateLabel, x0 + dayW / 2, cy + 25, { size: 22, weight: 400, fill: T.soft, max: dayW - 40 });
+      var dayInk = d.friday ? T.green : T.ink;
+      text(ctx, dayLabel, boxes[0][0] + boxes[0][1] / 2, cy - rh * 0.15, { size: cfg.daySize, weight: 700, fill: dayInk, max: boxes[0][1] - 26, base: 'middle' });
+      text(ctx, dateLabel, boxes[0][0] + boxes[0][1] / 2, cy + rh * 0.21, { size: cfg.dateSize, weight: 400, fill: d.friday ? T.soft : T.mute, max: boxes[0][1] - 20, base: 'middle' });
 
+      // المواقيت
       var vals = [
         S.lang === 'en' ? d.imsakEn : d.imsak,
         S.lang === 'en' ? d.fajrEn : d.fajr,
@@ -298,71 +325,302 @@
         S.lang === 'en' ? d.fastEn : d.fast
       ];
       for (var k = 0; k < 8; k++) {
-        var strong = (k === 0 || k === 5 || k === 7);
-        text(ctx, vals[k], xs[k + 1], cy + 12, {
-          size: strong ? 37 : 34, weight: strong ? 700 : 500, family: F_NUM,
-          fill: strong ? T.ink : T.soft
+        var col = k + 1;
+        var strong = (k === 5);
+        text(ctx, vals[k], boxes[col][0] + boxes[col][1] / 2, cy, {
+          size: strong ? cfg.iftarSize : cfg.cellSize,
+          weight: 700,
+          family: F_NUM,
+          fill: T.ink,
+          base: 'middle',
+          max: boxes[col][1] - 12
         });
       }
     }
 
-    // إطار الجدول وخطوط الأعمدة
+    // خطوط الأعمدة والإطار
     ctx.save();
-    ctx.strokeStyle = T.ink; ctx.lineWidth = 3;
-    ctx.strokeRect(x0, top, total, hh + days.length * rh);
-    ctx.strokeStyle = T.line; ctx.lineWidth = 1.2;
-    for (var v = 0; v < 8; v++) {
-      var gx = x0 + dayW + colW * v;
-      ctx.beginPath(); ctx.moveTo(gx, top); ctx.lineTo(gx, top + hh + days.length * rh); ctx.stroke();
+    ctx.strokeStyle = cfg.vLine;
+    ctx.lineWidth = cfg.vLineW;
+    for (var v = 1; v < 9; v++) {
+      var gx = boxes[v][0];
+      ctx.beginPath(); ctx.moveTo(gx, top); ctx.lineTo(gx, bottom); ctx.stroke();
     }
-    ctx.beginPath(); ctx.moveTo(x0, top + hh); ctx.lineTo(x1, top + hh); ctx.stroke();
+    // حد تقيل بين عمود اليوم وباقي الجدول
+    ctx.strokeStyle = cfg.edgeLine;
+    ctx.lineWidth = cfg.edgeLineW;
+    ctx.beginPath();
+    var sepX = r ? boxes[0][0] : boxes[0][0] + boxes[0][1];
+    ctx.moveTo(sepX, top); ctx.lineTo(sepX, bottom);
+    ctx.stroke();
+    // حد ذهبي على جنبي عمود الإفطار
+    if (cfg.iftarRule) {
+      ctx.strokeStyle = cfg.iftarRule;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(boxes[IF][0], top); ctx.lineTo(boxes[IF][0], bottom);
+      ctx.moveTo(boxes[IF][0] + boxes[IF][1], top); ctx.lineTo(boxes[IF][0] + boxes[IF][1], bottom);
+      ctx.stroke();
+    }
+    // إطار الجدول
+    ctx.strokeStyle = cfg.border;
+    ctx.lineWidth = cfg.borderW;
+    ctx.strokeRect(cfg.x0, top, total, bottom - top);
+    ctx.beginPath(); ctx.moveTo(cfg.x0, top + hh); ctx.lineTo(cfg.x1, top + hh); ctx.stroke();
     ctx.restore();
   }
 
-  /* ---------- الفوتر ---------- */
-  function drawFooter(ctx, T, X, opt) {
-    var m = LAY.margin, cx = W / 2;
-    var tableBottom = LAY.tableTop + LAY.headH + opt.days.length * LAY.rowH;
-    var y = tableBottom + 52;
-    ctx.save();
-    ctx.strokeStyle = T.gold; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(m + 120, y); ctx.lineTo(W - m - 120, y); ctx.stroke();
-    ctx.restore();
-    text(ctx, X.src, cx, y + 54, { size: 34, weight: 700, fill: T.ink, max: W - 2 * m - 200 });
-    text(ctx, X.note, cx, y + 98, { size: 26, weight: 400, fill: T.soft, max: W - 2 * m - 200 });
-    // سطر الماركة: اللوجو + اللينك، في وسط واحد
-    var by = y + 140, bw = 62;
-    ctx.save();
-    ctx.font = font(500, 26, F_UI);
-    var tw2 = ctx.measureText(X.site).width;
-    var totalW = bw + 14 + tw2;
-    var startX = cx - totalW / 2;
-    ctx.restore();
-    if (opt.brand) fitDraw(ctx, opt.brand, startX, by - 4, bw, bw);
-    text(ctx, X.site, startX + bw + 16, by + 40, { size: 26, weight: 500, fill: T.gold, align: 'left' });
+  /* ---------- التذييل ---------- */
+  function brandRow(ctx, T, opt, cx, cy, color, size) {
+    var bw = size || 54, gap = 18, fs = Math.round(bw * 0.5);
+    var tw = widthOf(ctx, T.site, { weight: 500, size: fs, family: F_UI });
+    var startX = cx - (bw + gap + tw) / 2;
+    if (opt.brand) fitDraw(ctx, opt.brand, startX, cy - bw / 2, bw, bw);
+    text(ctx, T.site, startX + bw + gap, cy, { size: fs, weight: 500, fill: color, align: 'left', base: 'middle' });
   }
+
+  /* ================= الاتجاه ١: خيامية ================= */
+  function drawKhayamiya(ctx, T, X, opt) {
+    var n = opt.days.length;
+    var x0 = EDGE + PAD, x1 = W - EDGE - PAD, total = x1 - x0, cx = W / 2;
+    ctx.fillStyle = T.paper; ctx.fillRect(0, 0, W, H);
+
+    // إطار
+    ctx.strokeStyle = T.gold; ctx.lineWidth = 6;
+    ctx.strokeRect(EDGE, EDGE, W - 2 * EDGE, H - 2 * EDGE);
+    ctx.strokeStyle = T.goldSoft; ctx.lineWidth = 2;
+    ctx.strokeRect(EDGE + 14, EDGE + 14, W - 2 * EDGE - 28, H - 2 * EDGE - 28);
+
+    // شريط خيامية فوق وتحت
+    var bandW = W - 2 * EDGE - 28;
+    khayamiyaBand(ctx, T, EDGE + 14, EDGE + 14, bandW, 60, 1);
+    khayamiyaBand(ctx, T, EDGE + 14, H - EDGE - 14 - 74, bandW, 74, -1);
+
+    // أركان
+    [[EDGE + 52, EDGE + 52], [W - EDGE - 52, EDGE + 52], [EDGE + 52, H - EDGE - 52], [W - EDGE - 52, H - EDGE - 52]].forEach(function (p) {
+      eightStar(ctx, p[0], p[1], 26, T.paper, T.gold, 2.4);
+      eightStar(ctx, p[0], p[1], 11, T.gold, null);
+    });
+
+    // الهيدر: اللوجو، ثم لافتة المحل بمقاس الاسم نفسه، ثم المحافظة، ثم العنوان
+    logoCircle(ctx, T, cx, 200, 142, opt.logo || opt.brand, T.paper);
+
+    // لافتة المحل: عرضها على مقاس الاسم عشان مفيش هواء حواليه
+    var cityLine = placeLine(opt, X);
+    var fit = brandFit(ctx, opt.name || '', total - 300, 210);
+    var nameW = brandWidth(ctx, fit);
+    var cityW = widthOf(ctx, cityLine, { size: 40, weight: 500, family: F_UI });
+    var plateW = Math.min(total, Math.max(nameW + 260, cityW + 240, total * 0.6));
+    var twoLines = fit.lines.length > 1;
+    var plateH = twoLines ? 384 : 266;
+    var pTop = 270, pBot = pTop + plateH, px0 = cx - plateW / 2;
+    ctx.fillStyle = T.green;
+    ctx.fillRect(px0, pTop, plateW, plateH);
+    ctx.strokeStyle = T.goldSoft; ctx.lineWidth = 2;
+    ctx.strokeRect(px0 + 12, pTop + 12, plateW - 24, plateH - 24);
+    brandName(ctx, opt.name || '', cx, twoLines ? pTop + plateH * 0.40 : pTop + plateH * 0.42, plateW - 150, T.greenInk, 210);
+    text(ctx, cityLine, cx, pBot - 44, { size: 40, weight: 700, fill: '#F3E7CB', max: plateW - 120, base: 'middle' });
+
+    // العنوان مع خط ذهبي على جنبه
+    var titleY = pBot + 64;
+    var tSize = 64;
+    var tW = widthOf(ctx, X.title, { weight: 700, size: tSize, family: F_HEAD });
+    var gap = 56, seg = Math.min(300, (total - tW) / 2 - gap - 40);
+    ctx.save();
+    ctx.strokeStyle = T.gold; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx - tW / 2 - gap, titleY); ctx.lineTo(cx - tW / 2 - gap - seg, titleY);
+    ctx.moveTo(cx + tW / 2 + gap, titleY); ctx.lineTo(cx + tW / 2 + gap + seg, titleY);
+    ctx.stroke();
+    ctx.restore();
+    eightStar(ctx, cx - tW / 2 - gap - seg - 14, titleY - 26, 10, T.gold, null);
+    eightStar(ctx, cx + tW / 2 + gap + seg + 14, titleY - 26, 10, T.gold, null);
+    text(ctx, X.title, cx, titleY, { size: tSize, weight: 700, family: F_HEAD, fill: T.green, base: 'middle' });
+
+    // الجدول
+    var top = titleY + 44, headH = 92;
+    var rowH = Math.floor((3160 - top - headH) / n);
+    drawTable(ctx, T, X, opt, {
+      x0: x0, x1: x1, dayW: 404, top: top, headH: headH, rowH: rowH,
+      headFill: T.green, headInk: T.greenInk, iftarHeadFill: T.iftarHead, iftarHeadInk: '#FBF3DE',
+      iftarFill: T.col, dayFill: T.zebra,
+      zebra: true, fridayBar: true, iftarRule: T.gold,
+      rowLine: T.line, rowLineW: 1.8, vLine: T.line, vLineW: 1.8,
+      edgeLine: T.green, edgeLineW: 4, border: T.green, borderW: 4,
+      headSize: 31, cellSize: 52, iftarSize: 56, daySize: 36, dateSize: 25
+    });
+
+    // التذييل
+    var ty = top + headH + n * rowH;
+    ctx.save();
+    ctx.strokeStyle = T.gold; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(x0 + 90, ty + 34); ctx.lineTo(x1 - 90, ty + 34); ctx.stroke();
+    ctx.restore();
+    text(ctx, X.src, cx, ty + 80, { size: 33, weight: 700, fill: T.ink, max: total - 40 });
+    text(ctx, X.note, cx, ty + 120, { size: 26, weight: 500, fill: T.soft, max: total - 40 });
+    brandRow(ctx, X, opt, cx, ty + 168, T.ink, 50);
+  }
+
+  function khayamiyaBand(ctx, T, x, y, w, h, dir) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(18,70,58,.06)';
+    ctx.fillRect(x, y, w, h);
+    var unit = 84;
+    for (var px = x; px < x + w - 1; px += unit) {
+      var x2 = Math.min(px + unit, x + w);
+      ctx.beginPath();
+      if (dir > 0) { ctx.moveTo(px, y + h); ctx.lineTo((px + x2) / 2, y + 4); ctx.lineTo(x2, y + h); }
+      else { ctx.moveTo(px, y); ctx.lineTo((px + x2) / 2, y + h - 4); ctx.lineTo(x2, y); }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(162,118,42,.18)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(162,118,42,.5)'; ctx.lineWidth = 1.6; ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* ================= الاتجاه ٢: صحيفة ================= */
+  function drawSahifa(ctx, T, X, opt) {
+    var n = opt.days.length;
+    var x0 = EDGE + PAD, x1 = W - EDGE - PAD, total = x1 - x0, cx = W / 2;
+    ctx.fillStyle = T.paper; ctx.fillRect(0, 0, W, H);
+
+    // الهيدر: مطبوعة صحفية
+    ctx.save();
+    ctx.strokeStyle = T.ink; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(x0, 132); ctx.lineTo(x1, 132); ctx.stroke();
+    ctx.strokeStyle = T.hair; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(x0, 142); ctx.lineTo(x1, 142); ctx.stroke();
+    ctx.restore();
+
+    logoCircle(ctx, T, cx, 208, 150, opt.logo || opt.brand, T.paper);
+
+    brandName(ctx, opt.name || '', cx, 420, total - 30, T.ink, 208);
+
+    ctx.save();
+    ctx.strokeStyle = T.ink; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(x0, 588); ctx.lineTo(x1, 588); ctx.stroke();
+    ctx.strokeStyle = T.gold; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(x0, 604); ctx.lineTo(x1, 604); ctx.stroke();
+    ctx.restore();
+
+    var cityLine = placeLine(opt, X) + ' · ' + X.title;
+    eightStar(ctx, x0 + 16, 656, 11, T.gold, null);
+    eightStar(ctx, x1 - 16, 656, 11, T.gold, null);
+    text(ctx, cityLine, cx, 656, { size: 40, weight: 500, fill: T.soft, base: 'middle', max: total - 110 });
+
+    var top = 708, headH = 88;
+    var rowH = Math.floor((3160 - top - headH) / n);
+    drawTable(ctx, T, X, opt, {
+      x0: x0, x1: x1, dayW: 388, top: top, headH: headH, rowH: rowH,
+      headFill: '#F5F0E1', headInk: T.ink, iftarHeadFill: T.col, iftarHeadInk: T.ink,
+      iftarFill: T.col, dayFill: null,
+      zebra: false, fridayBar: true, iftarRule: T.gold,
+      rowLine: T.line, rowLineW: 1.8, vLine: T.line, vLineW: 1.8,
+      edgeLine: T.ink, edgeLineW: 4, border: T.ink, borderW: 4,
+      headSize: 30, cellSize: 50, iftarSize: 54, daySize: 35, dateSize: 25
+    });
+
+    var ty = top + headH + n * rowH;
+    ctx.save();
+    ctx.strokeStyle = T.ink; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(x0, ty + 36); ctx.lineTo(x1, ty + 36); ctx.stroke();
+    ctx.restore();
+    text(ctx, X.src, cx, ty + 84, { size: 30, weight: 700, fill: T.ink, max: total - 60 });
+    text(ctx, X.note, cx, ty + 122, { size: 25, weight: 500, fill: T.soft, max: total - 60 });
+    brandRow(ctx, X, opt, cx, ty + 178, T.ink, 48);
+  }
+
+  /* ================= الاتجاه ٣: عصري ================= */
+  function drawAsri(ctx, T, X, opt) {
+    var n = opt.days.length;
+    var x0 = EDGE + PAD, x1 = W - EDGE - PAD, total = x1 - x0, cx = W / 2;
+    ctx.fillStyle = T.paper; ctx.fillRect(0, 0, W, H);
+
+    // بلوك علوي
+    var blockTop = EDGE, blockH = 330;
+    ctx.fillStyle = T.green;
+    ctx.fillRect(EDGE, blockTop, W - 2 * EDGE, blockH);
+    ctx.fillStyle = T.gold;
+    ctx.fillRect(EDGE, blockTop, W - 2 * EDGE, 12);
+
+    // لوجو يمين، الاسم على شماله
+    var logoSize = 224;
+    var logoCx = W - EDGE - 84 - logoSize / 2;
+    logoCircle(ctx, T, logoCx, blockTop + blockH / 2, logoSize, opt.logo || opt.brand, T.green);
+
+    var nameRight = logoCx - logoSize / 2 - 64;
+    var nameMax = nameRight - (EDGE + 470);
+    var nm = (opt.name || '').trim() || ' ';
+    var nSize = 196;
+    while (nSize > 96 && widthOf(ctx, nm, { weight: 400, size: nSize, family: F_BRAND }) > nameMax) nSize -= 4;
+    ctx.save();
+    ctx.font = font(400, nSize, F_BRAND);
+    ctx.fillStyle = T.greenInk;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.direction = rtl() ? 'rtl' : 'ltr';
+    ctx.fillText(nm, nameRight, blockTop + 140);
+    ctx.restore();
+
+    var cityLine = placeLine(opt, X);
+    text(ctx, cityLine, nameRight, blockTop + 262, { size: 44, weight: 500, fill: T.goldSoft, align: 'right', base: 'middle', max: nameMax });
+
+    // سنة هجرية على شمال البلوك
+    var yearX = EDGE + 240;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(217,180,94,.5)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(EDGE + 470, blockTop + 54); ctx.lineTo(EDGE + 470, blockTop + blockH - 54); ctx.stroke();
+    ctx.restore();
+    text(ctx, S.lang === 'en' ? '1448' : '١٤٤٨', yearX, blockTop + 165, { size: 132, weight: 400, family: F_BRAND, fill: '#F1E7CE', base: 'middle' });
+
+    // سطر العنوان
+    text(ctx, X.title, x1, 436, { size: 66, weight: 700, family: F_HEAD, fill: T.ink, align: 'right', base: 'middle' });
+    ctx.save();
+    ctx.strokeStyle = T.gold; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(x0, 486); ctx.lineTo(x1, 486); ctx.stroke();
+    ctx.restore();
+
+    var top = 532, headH = 100;
+    var rowH = Math.floor((3160 - top - headH) / n);
+    drawTable(ctx, T, X, opt, {
+      x0: x0, x1: x1, dayW: 408, top: top, headH: headH, rowH: rowH,
+      headFill: T.green, headInk: T.greenInk, iftarHeadFill: T.iftarHead, iftarHeadInk: T.ink,
+      iftarFill: T.col, dayFill: T.zebra,
+      zebra: true, fridayBar: true, iftarRule: T.green,
+      rowLine: T.line, rowLineW: 1.8, vLine: T.line, vLineW: 1.8,
+      edgeLine: T.green, edgeLineW: 4, border: T.green, borderW: 4,
+      headSize: 31, cellSize: 51, iftarSize: 55, daySize: 36, dateSize: 25
+    });
+
+    // تذييل: بلوك أخضر
+    var ty = top + headH + n * rowH;
+    var fTop = ty + 40, fBot = H - EDGE;
+    ctx.fillStyle = T.green;
+    ctx.fillRect(EDGE, fTop, W - 2 * EDGE, fBot - fTop);
+    ctx.fillStyle = T.gold;
+    ctx.fillRect(EDGE, fTop, W - 2 * EDGE, 10);
+    text(ctx, X.src, cx, fTop + 72, { size: 31, weight: 700, fill: T.greenInk, max: W - 2 * EDGE - 160 });
+    text(ctx, X.note, cx, fTop + 118, { size: 25, weight: 500, fill: '#E8DFC6', max: W - 2 * EDGE - 160 });
+    brandRow(ctx, X, opt, cx, fTop + 186, '#F1E7CE', 50);
+  }
+
+  function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[+d]; }); }
 
   /* ---------- الرسم الكامل ---------- */
   function drawSheet(ctx, scale, opt) {
-    var T = THEMES[opt.theme] || THEMES.khayamiya;
+    var T = THEMES[opt.theme] || THEMES.asri;
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
     ctx.scale(scale, scale);
-    ctx.direction = 'rtl';
+    ctx.direction = rtl() ? 'rtl' : 'ltr';
     ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = T.paper; ctx.fillRect(0, 0, W, H);
-    if (T.frame === 'khayamiya') frameKhayamiya(ctx, T);
-    else if (T.frame === 'mashrabiya') frameMashrabiya(ctx, T);
-    else frameMinimal(ctx, T);
     var X = TXT[S.lang];
-    drawHeader(ctx, T, X, opt);
-    drawTable(ctx, T, X, opt);
-    drawFooter(ctx, T, X, opt);
+    if (opt.theme === 'khayamiya') drawKhayamiya(ctx, T, X, opt);
+    else if (opt.theme === 'sahifa') drawSahifa(ctx, T, X, opt);
+    else drawAsri(ctx, T, X, opt);
     ctx.restore();
   }
-
-  function ar(n) { return String(n).replace(/\d/g, function (d) { return AR[+d]; }); }
 
   /* ---------- الموارد ---------- */
   var assets = { brand: null };
@@ -376,7 +634,8 @@
   }
   function ensureFonts() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    var need = ['400 40px Amiri', '700 40px Amiri', '400 40px Tajawal', '500 40px Tajawal', '700 40px Tajawal'];
+    var need = ['400 40px Amiri', '700 40px Amiri', '400 40px Tajawal', '500 40px Tajawal', '700 40px Tajawal',
+      '400 40px Lalezar', '500 40px Cairo', '700 40px Cairo'];
     return Promise.all(need.map(function (f) { return document.fonts.load(f, 'ابجدهوز ١٢٣٤').catch(function () {}); }))
       .then(function () { return document.fonts.ready; }).catch(function () {});
   }
