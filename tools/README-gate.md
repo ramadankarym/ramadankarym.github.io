@@ -142,6 +142,22 @@ python3 tools/gate.py --package tests/fail_logo
 5. **تكرار نفس الريل في يومين:** مش متغطي (محتاج فهرس بصمات).
 6. **الموقع:** البوابة على الباقة بس، مش على الصفحة.
 
+## بعد ما البوابة تعدّي: إزاي الباقة توصل للطابور فعلًا
+
+البوابة بتقول «الباقة تعدّي»، بس مش هي اللي بتنشر. الطريق للطابور فيه ٤ حقائق اتأكدت من الوركفلو والكود (٢٣ ديسمبر ٢٠٢٦):
+
+1. **الملفات لازم تكون على `main`.** الوركفلو بيعمل checkout لـ`main`، و`schedule-posts.mjs` بيقرا `schedule/posts.json` من الشجرة. الميديا كذلك: `absoluteVideoUrl()` بيبني اللينك من `site_base_url`، يعني ميتا بتنزّل الفيديو من `https://ramadankarym.github.io/schedule-videos/...` — وملف على فرع تاني مش هيتقرا ولا هيتخدم.
+2. **كوميت `posts.json` لوحده مش بيشغّل الوركفلو.** الـtrigger بتاع `push` مقيّد بمسارين بس: `.github/workflows/schedule-facebook-posts.yml` و`scripts/schedule-posts.mjs`. كوميت على `posts.json` + الميديا **مش** بيدخل في الفلتر.
+3. **اللي بيشغّله فعلًا: `workflow_dispatch`.** (الكرون موجود بس بيتأخر ساعات — كل تشغيلاته المسجلة وصلت متأخرة.)
+   ```bash
+   gh workflow run schedule-facebook-posts.yml --ref main -f dry_run=false
+   ```
+4. **الكوميت لازم يبقى بالشكل ده** وإلا الـrun يفضل dry:
+   - الرسالة تبدأ بـ`queue:`.
+   - الملفات **بس** في `schedule/posts.json` و`schedule-images/` و`schedule-videos/`. أي ملف تاني → الـrun يفضل dry.
+
+**الترتيب الصح:** كوميت الطابور → استنى Pages ينشر → اتأكد إن كل فيديو/صورة **٢٠٠** على الموقع (ميتا مش هتلاقي الفيديو غير كده) → بعدها dispatch.
+
 ## ملفات
 
 - `tools/gate.py` — الأمر
