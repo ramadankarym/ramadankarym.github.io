@@ -707,6 +707,171 @@ def check_voicesign(pkg, manifest):
                   fix="وكيل النطق يوقّع على النص والسرعة (pace_ok) قبل التسليم")
 
 
+
+
+# ---------------------------------------------------------------- تزامن الصوت مع الصورة
+
+def detect_cuts(media_path, fps=5.0, threshold=1.5):
+    """بيرجع أوقات قطع الكروت (لحظات تغيّر الصورة) — بفروق الفريمات."""
+    import numpy as np
+    from PIL import Image
+    tmp = tempfile.mkdtemp(prefix="gate_sync_")
+    try:
+        code, out, err = run([
+            "ffmpeg", "-v", "error", "-y", "-i", str(media_path),
+            "-vf", f"fps={fps},scale=160:-1", str(Path(tmp) / "s%04d.png"),
+        ])
+        if code != 0:
+            raise RuntimeError(f"ffmpeg فشل في استخراج فريمات المزامنة: {err.strip()[:200]}")
+        files = sorted(Path(tmp).glob("s*.png"))
+        frames = [np.asarray(Image.open(f).convert("L")).astype(np.float32) for f in files]
+        diffs = []
+        for i in range(1, len(frames)):
+            diffs.append(float(np.abs(frames[i] - frames[i - 1]).mean()))
+        if not diffs:
+            return [], 0.0
+        arr = np.array(diffs, dtype=np.float32)
+        med = float(np.median(arr))
+        thr = max(threshold, med + 2.0)
+        cuts = []
+        for i, d in enumerate(diffs):
+            if d <= thr:
+                continue
+            t = (i + 1) / fps
+            a = max(0, i - int(0.2 * fps))
+            b = min(len(frames) - 1, i + int(0.6 * fps))
+            if b > a and float(np.abs(frames[b] - frames[a]).mean()) < 3.0:
+                continue
+            if not cuts or t - cuts[-1] > 0.5:
+                cuts.append(round(t, 2))
+        return cuts, round(med, 2)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def speech_segments(media_path, noise="-35dB", min_sil=0.25):
+    """بيرجع فترات الكلام [start, end] — عكس السكوت."""
+    code, out, err = run([
+        "ffmpeg", "-hide_banner", "-i", str(media_path),
+        "-af", f"silencedetect=noise={noise}:d={min_sil}", "-f", "null", "-",
+    ])
+    starts, ends = [], []
+    for line in err.splitlines():
+        if "silence_start:" in line:
+            try:
+                starts.append(float(line.split("silence_start:")[1].split()[0]))
+            except Exception:
+                pass
+        elif "silence_end:" in line:
+            try:
+                ends.append(float(line.split("silence_end:")[1].split()[0]))
+            except Exception:
+                pass
+    code, dout, derr = run(["ffprobe", "-v", "error", "-select_streams", "a:0",
+                            "-show_entries", "stream=duration", "-of", "csv=p=0", str(media_path)])
+    try:
+        dur = float(dout.strip().splitlines()[0])
+    except Exception:
+        dur = 0.0
+    sil = []
+    for i, st in enumerate(starts):
+        en = ends[i] if i < len(ends) else dur
+        sil.append((st, en))
+    segs, cursor = [], 0.0
+    for st, en in sil:
+        if st - cursor > 0.12:
+            segs.append((round(cursor, 2), round(st, 2)))
+        cursor = en
+    if dur - cursor > 0.12:
+        segs.append((round(cursor, 2), round(dur, 2)))
+    return segs, dur
+
+
+def check_sync(pkg, manifest, opts):
+    """الصوت مزامن مع الصورة: كل جملة جوّه كارت واحد، وتبدأ قريب من بداية الكارت.
+
+    محتاج `voice.lines` في الـmanifest: [{text, start, end}] بتوقيتات الجمل من خطة المشاهد.
+    """
+    details = []
+    videos = [f for f in manifest.get("files", []) if f.get("kind") == "video"]
+    if not videos:
+        return Result("sync", "تزامن الصوت مع الصورة", True,
+                      ["مفيش فيديو — الفحص مش منطبق"], fatal=False)
+
+    media = (pkg / videos[0]["path"]).resolve()
+    if not media.exists():
+        return Result("sync", "تزامن الصوت مع الصورة", False, [f"الملف مش موجود: {media}"])
+
+    cuts, med_diff = detect_cuts(media)
+    code, dout, derr = run(["ffprobe", "-v", "error", "-select_streams", "a:0",
+                            "-show_entries", "stream=duration", "-of", "csv=p=0", str(media)])
+    try:
+        dur = float(dout.strip().splitlines()[0])
+    except Exception:
+        dur = 0.0
+    bounds = [0.0] + cuts + [round(dur, 2)]
+    cards = list(zip(bounds[:-1], bounds[1:]))
+    details.append(f"الكروت: {to_int_ar(len(cards))}" + (
+        " (قطع عند: " + "، ".join(to_int_ar(c) for c in cuts) + " ث)" if cuts else " — مفيش قطع"))
+
+    lines = (manifest.get("voice") or {}).get("lines") or []
+    if not lines:
+        details.append("مفيش voice.lines (توقيتات الجمل) — مينفعش أحكم على التزامن، "
+                       "بس القطع اتقاست والمقارنة جاهزة لما التوقيتات تتسجل")
+        return Result("sync", "تزامن الصوت مع الصورة", True, details, fatal=False)
+
+    tol = opts.sync_cross_tolerance
+    bad, leads = [], []
+    for i, ln in enumerate(lines, 1):
+        try:
+            st = float(ln["start"]); en = float(ln["end"])
+        except Exception:
+            bad.append((i, None, None, 0.0))
+            continue
+        host = None
+        for (cs, ce) in cards:
+            if st >= cs - 0.15 and en <= ce + 0.15:
+                host = (cs, ce)
+                break
+        if host is None:
+            best, over = None, 0.0
+            for (cs, ce) in cards:
+                ov = min(en, ce) - max(st, cs)
+                if best is None or ov > best[0]:
+                    best = (ov, cs, ce)
+            if best:
+                over = max(0.0, en - best[2], best[1] - st)
+            bad.append((i, st, en, round(over, 2)))
+        else:
+            leads.append(round(st - host[0], 2))
+
+    if bad:
+        for i, st, en, over in bad[:6]:
+            if st is None:
+                details.append(f"جملة {to_int_ar(i)}: توقيت ناقص")
+            else:
+                details.append(
+                    f"جملة {to_int_ar(i)} ({to_int_ar(st)}–{to_int_ar(en)} ث) بتعدّي على قطع كارت "
+                    f"بـ{to_int_ar(over)} ث"
+                )
+        worst = max((b[3] for b in bad), default=0)
+        if worst <= tol:
+            details.append(f"التعدّي في حدود السماحية ({to_int_ar(tol)} ث)")
+            bad = []
+    else:
+        details.append("كل جملة جوّه كارت واحد ✓")
+
+    if leads:
+        details.append("تأخير بداية الجملة عن بداية الكارت: "
+                       + "، ".join(to_int_ar(l) + " ث" for l in leads))
+        if max(leads) > opts.sync_max_lead:
+            details.append(f"أطول تأخير {to_int_ar(max(leads))} ث أكبر من الحد {to_int_ar(opts.sync_max_lead)} ث")
+
+    ok = not bad and (not leads or max(leads) <= opts.sync_max_lead)
+    return Result("sync", "تزامن الصوت مع الصورة", ok, details,
+                  fix="أعد توقيت الكروت على جمل الكلام: كل جملة تبدأ بعد بداية الكارت مباشرة وتخلص قبله")
+
+
 # ---------------------------------------------------------------- تغطية سجل الأخطاء
 
 def parse_error_log(path):
@@ -978,6 +1143,8 @@ def main(argv=None):
                     help="ملف مرجع السرعة (JSON) — الافتراضي pace_reference.json جنب الباقة أو البوابة")
     ap.add_argument("--pace-noise", default="-35dB", help="حد السكوت في قياس السرعة")
     ap.add_argument("--pace-min-sil", type=float, default=0.35, help="أقل مدة تتcount كوقفة (ث)")
+    ap.add_argument("--sync-max-lead", type=float, default=1.2, help="أقصى تأخير مسموح بين بداية الكارت وبداية الجملة (ث)")
+    ap.add_argument("--sync-cross-tolerance", type=float, default=0.35, help="سماحية تعدّي الجملة على قطع الكارت (ث)")
     ap.add_argument("--now", default=None,
                     help="وقت 'دلوقتي' للاختبار (ISO) — الافتراضي ساعة الجهاز")
     ap.add_argument("--json", action="store_true", help="مخرج JSON")
@@ -1008,6 +1175,7 @@ def main(argv=None):
         check_audio(pkg, manifest, opts),
         check_caption(pkg, manifest, caption, opts),
         check_pace(pkg, manifest, opts),
+        check_sync(pkg, manifest, opts),
         check_signoff(pkg, manifest, caption),
         check_voicesign(pkg, manifest),
     ]
