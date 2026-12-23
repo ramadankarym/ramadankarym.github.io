@@ -12,7 +12,7 @@ This file is also the single source of truth for the project's brand, voice, lan
 
 A static site: no build step, no server, no framework, no npm. GitHub Pages serves `main` at https://ramadankarym.github.io/ (Arabic) and `/en/`, with a Pi Browser copy at https://ramadankarym2985.pinet.com. Everything runs in the visitor's browser and nothing is uploaded anywhere.
 
-So: no backend, no database, no sign-up of our own, no paid service. Two third-party scripts are allowed: the Pi SDK, and only when a visitor taps the Pi sign-in button, and Microsoft Clarity's tag, which loads from `/clarity.js` for heatmaps and session recordings only after the visitor agrees in the on-page bar, and never when Do Not Track or Global Privacy Control is on (see Privacy). A change that needs anything else is the wrong change.
+So: no backend, no database, no sign-up of our own, no paid service. Three third-party scripts are allowed: the Pi SDK, and only when a visitor taps the Pi sign-in button; Microsoft Clarity's tag, which loads from `/clarity.js` for heatmaps and session recordings only after the visitor agrees in the on-page bar, and never when Do Not Track or Global Privacy Control is on (see Privacy); and Google Analytics (`gtag.js`, `G-QSDY2V3R1E`), which counts visits and shows which pages are read most, and whose cookies the Privacy page describes. A change that needs anything else is the wrong change.
 
 ## Brand
 
@@ -113,7 +113,7 @@ The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reel
 
 ## Privacy
 
-- No accounts of our own, no sign-up forms, no payments, no uploads. No cookie beyond the cookie-free GoatCounter counter and Microsoft Clarity's own analytics cookies (`_clck`, `_clsk`, and Microsoft's `MUID`), which are set only after the visitor agrees; Clarity masks input fields and drop-downs in every mode, its default masking mode hides numbers and email addresses, and `/privacy/` says so. Pi sign-in is the one exception and it is optional: it works inside Pi Browser only, Pi hands the site the visitor's Pi username and an app-local uid, and the site keeps them on the visitor's device. No access token is stored, no server of ours is involved, and signing in unlocks nothing. Video, audio, names and location stay on the visitor's device.
+- No accounts of our own, no sign-up forms, no payments, no uploads. No cookie beyond the cookie-free GoatCounter counter, Google Analytics' own cookies (`_ga`, `_ga_G-QSDY2V3R1E`), which a visitor can block in browser settings, and Microsoft Clarity's own analytics cookies (`_clck`, `_clsk`, and Microsoft's `MUID`), which are set only after the visitor agrees; Clarity masks input fields and drop-downs in every mode, its default masking mode hides numbers and email addresses, and `/privacy/` says so. Pi sign-in is the one exception and it is optional: it works inside Pi Browser only, Pi hands the site the visitor's Pi username and an app-local uid, and the site keeps them on the visitor's device. No access token is stored, no server of ours is involved, and signing in unlocks nothing. Video, audio, names and location stay on the visitor's device.
 
 ## The repo and the site
 
