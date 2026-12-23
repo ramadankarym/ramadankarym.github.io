@@ -26,7 +26,12 @@ if (block && input && big && chips) {
   const paint = () => {
     if (!mod || !assets || !state.bg) return;
     const names = state.names.length ? state.names : FALLBACK;
-    mod.drawCard(big.getContext('2d'), big.width, big.height, {
+    const ctx = big.getContext('2d');
+    // الرسم دايمًا بإحداثيات ١٠٨٠×١٩٢٠، والـcanvas بيتصغّر على قدر الشاشة
+    const k = big.width / 1080;
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    ctx.clearRect(0, 0, 1080, 1920);
+    mod.drawCard(ctx, 1080, 1920, {
       bg: state.bg, names, from: 'رمضان كريم', logo: assets.logo, message: state.message,
     });
   };
