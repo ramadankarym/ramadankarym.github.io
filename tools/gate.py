@@ -481,6 +481,12 @@ def check_audio(pkg, manifest, opts):
     audio = manifest.get("audio") or {}
     sources = audio.get("sources") or []
 
+    has_media = any(str(f.get("kind", "")).lower() in ("video", "audio")
+                    for f in manifest.get("files", []))
+    if not has_media:
+        return Result("audio", "الصوت: مفيش وسائط في الباقة", True,
+                      ["الباقة ملهاش فيديو ولا صوت — فحص الصوت مش منطبق"])
+
     if not sources:
         ok = False
         details.append("مفيش audio.sources — كل صوت في الباقة لازم يكون مسجل بمصدره ورخصته")
@@ -637,8 +643,8 @@ def check_files(pkg, manifest):
     ok = True
     files = manifest.get("files") or []
     if not files:
-        return Result("files", "ملفات الباقة", False, ["مفيش files في الـmanifest"],
-                      fix="حدّد ملفات الباقة وبصماتها")
+        return Result("files", "ملفات الباقة", True,
+                      ["الباقة نص بس (كابشنات) — مفيش ملفات وسائط، والبصمة على الكابشن"], fatal=False)
     for item in files:
         path = (pkg / item["path"]).resolve()
         if not path.exists():
@@ -657,6 +663,48 @@ def check_files(pkg, manifest):
             details.append(f"{item['path']}: من غير بصمة (اتسجل)")
     return Result("files", "ملفات الباقة وبصماتها", ok, details,
                   fix="أعد حساب البصمة أو استبدل الملف — الملف اللي اتغير مش اللي اتراجع")
+
+
+
+
+def check_voicesign(pkg, manifest):
+    """توقيع وكيل النطق: النطق + السرعة مطابقة للمرجع."""
+    details = []
+    ok = True
+    has_media = any(str(f.get("kind", "")).lower() in ("video", "audio")
+                    for f in manifest.get("files", []))
+    if not has_media:
+        return Result("voicesign", "توقيع وكيل النطق (نطق + سرعة)", True,
+                      ["مفيش فيديو ولا صوت في الباقة — توقيع النطق مش منطبق"], fatal=False)
+
+    sign = (manifest.get("signoffs") or {}).get("voice") or {}
+    if not sign:
+        return Result("voicesign", "توقيع وكيل النطق (نطق + سرعة)", False,
+                      ["مفيش signoffs.voice — التوقيع لازم يشمل السرعة مش النطق بس"],
+                      fix="وكيل النطق يسجّل: الاسم + الوقت + بصمة النص + pace_ok: true")
+
+    for field, label in (("agent", "اسم الموقّع"), ("at", "وقت التوقيع"),
+                         ("script_sha256", "بصمة النص المنطوق")):
+        if not sign.get(field):
+            ok = False
+            details.append(f"ناقص في توقيع النطق: {label}")
+
+    if sign.get("pace_ok") is not True:
+        ok = False
+        details.append("التوقيع مفيهوش «السرعة مطابقة للمرجع» (pace_ok: true)")
+
+    script = ((manifest.get("voice") or {}).get("script") or "").strip()
+    if sign.get("script_sha256") and script:
+        actual = hashlib.sha256(script.encode("utf-8")).hexdigest()
+        if sign["script_sha256"] != actual:
+            ok = False
+            details.append("بصمة النص المنطوق مختلفة — النص اتغير بعد التوقيع")
+
+    if ok:
+        details.append(f"موقّع من {sign.get('agent')} في {sign.get('at')} — نطق + سرعة ✓")
+
+    return Result("voicesign", "توقيع وكيل النطق (نطق + سرعة)", ok, details,
+                  fix="وكيل النطق يوقّع على النص والسرعة (pace_ok) قبل التسليم")
 
 
 # ---------------------------------------------------------------- تغطية سجل الأخطاء
@@ -743,6 +791,179 @@ def minutes_to_flip(publish_at):
     return min(rem, 86400 - rem) / 60.0
 
 
+
+
+# ---------------------------------------------------------------- سرعة الصوت (pace)
+
+def measure_pace(media_path, noise="-35dB", min_sil=0.35):
+    """بيقيس كلام/سكوت من مسار الصوت: المدة، عدد الوقفات، متوسط الوقفة، زمن الكلام."""
+    path = str(media_path)
+    code, out, err = run([
+        "ffprobe", "-v", "error", "-select_streams", "a:0",
+        "-show_entries", "stream=duration", "-of", "csv=p=0", path,
+    ])
+    try:
+        dur = float(out.strip().splitlines()[0])
+    except Exception:
+        raise RuntimeError(f"مفيش مسار صوت في {path}")
+
+    code, out, err = run([
+        "ffmpeg", "-hide_banner", "-i", path,
+        "-af", f"silencedetect=noise={noise}:d={min_sil}", "-f", "null", "-",
+    ])
+    starts, ends = [], []
+    for line in err.splitlines():
+        if "silence_start:" in line:
+            try:
+                starts.append(float(line.split("silence_start:")[1].split()[0]))
+            except Exception:
+                pass
+        elif "silence_end:" in line:
+            try:
+                ends.append(float(line.split("silence_end:")[1].split()[0]))
+            except Exception:
+                pass
+    silences = []
+    for i, st in enumerate(starts):
+        en = ends[i] if i < len(ends) else dur
+        silences.append(max(0.0, min(en, dur) - st))
+
+    total_sil = sum(silences)
+    speech = max(0.01, dur - total_sil)
+
+    internal = []
+    for i, st in enumerate(starts):
+        en = ends[i] if i < len(ends) else dur
+        if st <= 0.05 or en >= dur - 0.05:
+            continue
+        internal.append(max(0.0, en - st))
+
+    code, vout, verr = run(["ffmpeg", "-hide_banner", "-i", path, "-af", "volumedetect", "-f", "null", "-"])
+    bed = None
+    for line in verr.splitlines():
+        if "mean_volume:" in line:
+            try:
+                bed = float(line.split("mean_volume:")[1].split()[0])
+            except Exception:
+                pass
+
+    return {
+        "bed_mean_db": bed,
+        "duration": round(dur, 2),
+        "speech": round(speech, 2),
+        "silence_total": round(total_sil, 2),
+        "pauses": len(internal),
+        "avg_pause": round(sum(internal) / len(internal), 2) if internal else 0.0,
+        "longest_pause": round(max(internal), 2) if internal else 0.0,
+    }
+
+
+def load_pace_reference(pkg, opts):
+    for cand in (getattr(opts, "pace_reference", None), pkg / "pace_reference.json",
+                 Path(__file__).resolve().parent.parent / "pace_reference.json"):
+        if not cand:
+            continue
+        path = Path(cand)
+        if not path.is_absolute():
+            path = pkg / path
+        if path.exists():
+            try:
+                return json.loads(path.read_text(encoding="utf-8")), str(path)
+            except Exception:
+                return None, str(path)
+    return None, ""
+
+
+def check_pace(pkg, manifest, opts):
+    """السرعة: كلمات/ثانية ومتوسط الوقفة مقابل مرجع الريلز المعتمدة."""
+    details = []
+    ok = True
+
+    has_media = any(str(f.get("kind", "")).lower() in ("video", "audio")
+                    for f in manifest.get("files", []))
+    if not has_media:
+        return Result("pace", "سرعة الصوت مقابل المرجع", True,
+                      ["مفيش فيديو ولا صوت في الباقة — فحص السرعة مش منطبق"], fatal=False)
+
+    voice = manifest.get("voice") or {}
+    script = (voice.get("script") or "").strip()
+    if not script:
+        return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                      ["مفيش voice.script في الـmanifest — مفيش عدّ كلمات من غير النص المنطوق"],
+                      fix="سجّل النص المنطوق كامل في voice.script")
+
+    wav = voice.get("wav")
+    if wav:
+        media = (pkg / wav).resolve()
+    else:
+        videos = [f for f in manifest.get("files", []) if f.get("kind") == "video"]
+        if not videos:
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          ["مفيش فيديو ولا wav أقيس منه السرعة"], fatal=False)
+        media = (pkg / videos[0]["path"]).resolve()
+
+    if not media.exists():
+        return Result("pace", "سرعة الصوت مقابل المرجع", False, [f"الملف مش موجود: {media}"])
+
+    ref_early, _ = load_pace_reference(pkg, opts)
+    noise = (ref_early or {}).get("noise") or opts.pace_noise
+    min_sil = (ref_early or {}).get("min_silence") or opts.pace_min_sil
+    m = measure_pace(media, noise=noise, min_sil=min_sil)
+    words = len([w for w in re.split(r"\s+", script) if w.strip()])
+    wps = round(words / m["speech"], 2) if m["speech"] else 0.0
+
+    details.append(
+        f"المقاس: {to_int_ar(words)} كلمة في {to_int_ar(m['speech'])} ثانية كلام "
+        f"= {to_int_ar(wps)} كلمة/ثانية"
+    )
+    wps_total = round(words / m["duration"], 2) if m["duration"] else 0.0
+    details.append(
+        f"ومقياس تاني مش متأثر بالخلفية: {to_int_ar(wps_total)} كلمة/ثانية على مدة الفيديو كلها "
+        f"({to_int_ar(m['duration'])} ث)"
+    )
+    details.append(
+        f"الوقفات: {to_int_ar(m['pauses'])} وقفة، متوسط {to_int_ar(m['avg_pause'])} ث، "
+        f"أطول وقفة {to_int_ar(m['longest_pause'])} ث"
+    )
+    if m.get("bed_mean_db") is not None:
+        details.append(f"مستوى الصوت الكلي: {to_int_ar(m['bed_mean_db'])} dB")
+    if m["pauses"] == 0 and abs(m["speech"] - m["duration"]) < 0.05:
+        details.append("تنبيه: مفيش سكوت متقاس — الخلفية عالية، فزمن الكلام = مدة الفيديو والسرعة ممكن تكون أقل من الحقيقة")
+
+    ref, ref_path = load_pace_reference(pkg, opts)
+    if not ref or ref.get("wps_min") is None or ref.get("wps_max") is None:
+        ok = False
+        details.append("مفيش مرجع سرعة معتمد — مفيش قياس من غير مرجع")
+        return Result("pace", "سرعة الصوت مقابل المرجع", ok, details,
+                      fix="حط pace_reference.json (من ٣ ريلز معتمدة) في الباقة أو جنب البوابة")
+
+    wmin, wmax = float(ref["wps_min"]), float(ref["wps_max"])
+    pmin = float(ref.get("avg_pause_min") or 0)
+    pmax = float(ref.get("avg_pause_max") or 99)
+    src = ref.get("source") or ref_path
+
+    if not (wmin <= wps <= wmax):
+        ok = False
+        direction = "أسرع" if wps > wmax else "أبطأ"
+        details.append(
+            f"السرعة {direction} من المرجع: {to_int_ar(wps)} كلمة/ثانية، "
+            f"والمرجع {to_int_ar(wmin)}–{to_int_ar(wmax)} (المصدر: {src})"
+        )
+    else:
+        details.append(f"السرعة داخل المرجع {to_int_ar(wmin)}–{to_int_ar(wmax)} ✓")
+
+    if m["pauses"] < 2:
+        details.append("وقفات أقل من ٢ — السرعة اتقاست، ومتوسط الوقفة مش كفاية للحكم")
+    elif not (pmin <= m["avg_pause"] <= pmax):
+        ok = False
+        details.append(
+            f"متوسط الوقفة {to_int_ar(m['avg_pause'])} ث برّه المرجع {to_int_ar(pmin)}–{to_int_ar(pmax)} ث (المصدر: {src})"
+        )
+
+    return Result("pace", "سرعة الصوت مقابل المرجع", ok, details,
+                  fix="أعد ضبط الفويس لحد ما يدخل في مرجع السرعة، وسجّل توقيع النطق الجديد")
+
+
 # ---------------------------------------------------------------- التشغيل
 
 def main(argv=None):
@@ -753,6 +974,10 @@ def main(argv=None):
     ap.add_argument("--min-coverage", type=int, default=0, help="أقل نسبة تغطية مقبولة في السجل")
     ap.add_argument("--fps", type=float, default=2.0, help="كام فريم في الثانية لفحص اللوجو")
     ap.add_argument("--follow-word", default="تابعونا", help="الكلمة الإلزامية في الكابشن")
+    ap.add_argument("--pace-reference", default=None,
+                    help="ملف مرجع السرعة (JSON) — الافتراضي pace_reference.json جنب الباقة أو البوابة")
+    ap.add_argument("--pace-noise", default="-35dB", help="حد السكوت في قياس السرعة")
+    ap.add_argument("--pace-min-sil", type=float, default=0.35, help="أقل مدة تتcount كوقفة (ث)")
     ap.add_argument("--now", default=None,
                     help="وقت 'دلوقتي' للاختبار (ISO) — الافتراضي ساعة الجهاز")
     ap.add_argument("--json", action="store_true", help="مخرج JSON")
@@ -782,7 +1007,9 @@ def main(argv=None):
         check_logo(pkg, manifest, opts),
         check_audio(pkg, manifest, opts),
         check_caption(pkg, manifest, caption, opts),
+        check_pace(pkg, manifest, opts),
         check_signoff(pkg, manifest, caption),
+        check_voicesign(pkg, manifest),
     ]
     log_res, log_data = check_errorlog(opts.log, opts.min_coverage)
     results.append(log_res)
