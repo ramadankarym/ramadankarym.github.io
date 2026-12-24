@@ -5,15 +5,16 @@ name: Schedule TikTok reel (Buffer)
 # unaudited clients on SELF_ONLY (private) and rejects single-account tools at
 # audit. See scripts/post-to-buffer-tiktok.mjs for the reasoning and sources.
 #
-# FIRST VERSION: manual dispatch only. No cron, no push trigger, nothing on a
-# timer until this has been run by hand once and the post has been checked on
-# TikTok. Add the cron line back (17:45 UTC = 19:45 Cairo, ~2h before the 22:00
-# slot) only after that.
+# Daily cron at 17:45 UTC (19:45 Cairo), about 2h before the 22:00 slot. The
+# hand-run went through on 24 Dec 2026 and the 23 Dec post was verified live on
+# TikTok, so the timer is on. workflow_dispatch stays for a manual re-run.
 #
 # Nothing here posts live: the script schedules a Buffer post for 22:00 Cairo
 # and Buffer publishes it. A run that finds the day's post already scheduled
 # does nothing.
 on:
+  schedule:
+    - cron: "45 17 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
