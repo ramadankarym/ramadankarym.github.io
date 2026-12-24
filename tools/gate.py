@@ -365,6 +365,110 @@ def check_numbers(pkg, manifest, caption):
                   fix="اكتب الرقم بالأرقام العربية الهندية وخليه مطابق للعداد في لحظة النشر")
 
 
+# ---------------------------------------------------------------- حروف ممنوعة (فارسي/أوردو)
+
+# حروف بتتكتب في الفارسي والأوردو وبتشبه العربي — بتبان في بوست عربي عام ومحدش بيلقطها بالعين.
+FORBIDDEN_CHARS = {
+    "\u06BE": ("ھ", "HEH DOACHASHMEE", "ه"),
+    "\u06C1": ("ہ", "HEH GOAL", "ه"),
+    "\u06A9": ("ک", "KEHEH", "ك"),
+    "\u06CC": ("ی", "FARSI YEH", "ي"),
+    "\u06D2": ("ے", "YEH BARREE", "ي"),
+}
+CHARSET_SKIP_KEYS = {"path", "sha256", "url", "href", "src", "file", "license_url", "id"}
+
+
+def _walk_texts(node, label, out):
+    """كل النصوص في الـmanifest بمسمّاها، عشان الفحص يغطي أي حقل مش الكابشن بس."""
+    if isinstance(node, str):
+        out.append((label or "manifest", node))
+        return
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if str(k).lower() in CHARSET_SKIP_KEYS:
+                continue
+            _walk_texts(v, f"{label}.{k}" if label else str(k), out)
+        return
+    if isinstance(node, list):
+        for i, v in enumerate(node):
+            _walk_texts(v, f"{label}[{i}]", out)
+
+
+def check_charset(pkg, manifest, caption):
+    """٧) مفيش حروف فارسي/أوردو في أي نص عربي — ھ ہ ک ی ے."""
+    texts = [("الكابشن", caption)]
+    _walk_texts(manifest, "manifest", texts)
+    hits, scanned = [], 0
+    for label, text in texts:
+        if not text or not re.search(r"[\u0600-\u06FF]", text):
+            continue
+        scanned += 1
+        for idx, ch in enumerate(text):
+            info = FORBIDDEN_CHARS.get(ch)
+            if not info:
+                continue
+            glyph, name, right = info
+            around = text[max(0, idx - 14):idx + 14].replace("\n", " ").strip()
+            hits.append(
+                f"{label}: «{around}» — فيه {glyph} (U+{ord(ch):04X} {name}) بدل «{right}»"
+            )
+    hits = list(dict.fromkeys(hits))
+    if not hits:
+        return Result("charset", "حروف عربية سليمة (مفيش فارسي/أوردو)", True,
+                      [f"اتفحص {to_int_ar(scanned)} نص عربي — مفيش حروف فارسي/أوردو ✓"])
+    details = hits[:8]
+    if len(hits) > 8:
+        details.append(f"و{to_int_ar(len(hits) - 8)} موضع تاني بنفس المشكلة")
+    return Result("charset", "حروف عربية سليمة (مفيش فارسي/أوردو)", False, details,
+                  fix="بدّل الحرف بالفارسي اللي بيشبهه: ھ/ہ ← ه، ک ← ك، ی/ے ← ي")
+
+
+def check_refnums(pkg, manifest, caption):
+    """٨) أرقام الإسناد المنطوقة في الفويس: عربي-هندي، ومتسجلة في المصادر."""
+    voice = manifest.get("voice") or {}
+    script = (voice.get("script") or "").strip()
+    if not script:
+        return Result("refnums", "أرقام الإسناد المنطوقة", True,
+                      ["مفيش voice.script — الفحص مش منطبق"], fatal=False)
+
+    details = []
+    ok = True
+
+    ascii_hits = re.findall(r"[0-9]+", script)
+    if ascii_hits:
+        ok = False
+        details.append("أرقام إنجليزي في النص المنطوق: " + "، ".join(sorted(set(ascii_hits))[:6]))
+
+    spoken_raw = list(dict.fromkeys(re.findall(r"[٠-٩]+", script)))
+    spoken = [to_int_ar(n) for n in spoken_raw]
+    if not spoken_raw:
+        details.append("مفيش أرقام إسناد في النص المنطوق")
+        return Result("refnums", "أرقام الإسناد المنطوقة", ok, details,
+                      fix="لو الفويس بيذكر إسناد برقم، اكتبه عربي-هندي")
+
+    declared = set()
+    sources = manifest.get("sources") or []
+    for item in sources:
+        if not isinstance(item, dict):
+            continue
+        for key in ("ref", "num", "number", "refnum", "hadith_number"):
+            value = item.get(key)
+            if value is not None and str(value).strip():
+                declared.add(to_int_ar(str(value).strip()))
+
+    undeclared = [raw for raw, norm in zip(spoken_raw, spoken) if norm not in declared]
+    if not declared:
+        details.append("مفيش sources في الـmanifest — مش قادر أطابق الأرقام المنطوقة بمصدرها")
+    elif undeclared:
+        details.append("أرقام منطوقة مش مسجلة في sources: " + "، ".join(undeclared[:6]))
+
+    if not undeclared and declared:
+        details.append("كل رقم منطوق متسجل في المصادر ✓")
+
+    return Result("refnums", "أرقام الإسناد المنطوقة", ok, details,
+                  fix="اكتب أرقام الإسناد عربي-هندي وسجّل كل رقم في sources")
+
+
 def check_dates(pkg, manifest, caption):
     """٢) الشهور: هجري الأول وميلادي بين قوسين."""
     details = []
@@ -1170,6 +1274,7 @@ def main(argv=None):
     results = [
         check_files(pkg, manifest),
         check_numbers(pkg, manifest, caption),
+        check_charset(pkg, manifest, caption),
         check_dates(pkg, manifest, caption),
         check_logo(pkg, manifest, opts),
         check_audio(pkg, manifest, opts),
@@ -1178,6 +1283,7 @@ def main(argv=None):
         check_sync(pkg, manifest, opts),
         check_signoff(pkg, manifest, caption),
         check_voicesign(pkg, manifest),
+        check_refnums(pkg, manifest, caption),
     ]
     log_res, log_data = check_errorlog(opts.log, opts.min_coverage)
     results.append(log_res)
