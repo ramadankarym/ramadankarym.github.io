@@ -135,6 +135,25 @@ case("باقة فيها صورة واللوجو المرجعي ناقص = FAIL (
 case("باقة من غير وسائط = فحص اللوجو مش منطبق", True, _logo_na_without_media)
 
 
+# ---- الإعلان بيمشي في كل الفحوصات (check_numbers) ----
+
+_NUM_CAP = "باقي ٤٥ يوم على رمضان\nكلمة واحدة ترجعك\n"
+_NUM_BASE = {"counter": {"days": 45, "publish_at": "2026-12-24T19:00:00+02:00"}, "voice": {}}
+
+
+def _spelled_blocked(voice):
+    manifest = dict(_NUM_BASE)
+    manifest["voice"] = voice
+    r = gate.check_numbers(Path("."), manifest, _NUM_CAP)
+    return any("أرقام مكتوبة بالحروف" in d for d in r.details)
+
+
+case("«واحدة» معلنة بسبب = مش مخالفة", False,
+     lambda: _spelled_blocked({"allowed_numbers": [{"number": 1, "reason": "كلمة عدد في جملة عادية — مراجَعة"}]}))
+case("«واحدة» من غير إعلان = مخالفة", True, lambda: _spelled_blocked({}))
+case("«واحدة» معلنة من غير سبب = مخالفة", True, lambda: _spelled_blocked({"allowed_numbers": [1]}))
+
+
 # ---- كشف القطع (بندان ٤٣ و٤٥) وفحص الوقفة (بند ٤٩) ----
 
 import shutil

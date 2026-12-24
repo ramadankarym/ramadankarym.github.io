@@ -298,8 +298,23 @@ def check_numbers(pkg, manifest, caption):
 
     spelled = [w for w in SPELLED_NUMBERS if re.search(rf"(?<![\u0621-\u064A]){re.escape(w)}(?![\u0621-\u064A])", text_no_url)]
     if spelled:
-        ok = False
-        details.append("أرقام مكتوبة بالحروف: " + "، ".join(sorted(set(spelled))[:6]))
+        # كلمة عدد معلنة في voice.allowed_numbers بسبب مكتوب مش مخالفة — الإعلان بيمشي في كل الفحوصات
+        allowed_nums, no_reason = _allowed_numbers(manifest)
+        blocked, declared = [], []
+        for word in sorted(set(spelled)):
+            value = _num_value(_norm_ar(word))
+            if value is not None and value in allowed_nums:
+                declared.append(word)
+            else:
+                blocked.append(word)
+        if blocked:
+            ok = False
+            details.append("أرقام مكتوبة بالحروف: " + "، ".join(blocked[:6]))
+        if declared:
+            details.append("أرقام بالحروف معلنة بمراجعة (voice.allowed_numbers): " + "، ".join(declared[:6]))
+        if no_reason:
+            ok = False
+            details.append("إعلان من غير سبب مكتوب: " + "، ".join(to_int_ar(str(n)) for n in no_reason[:6]))
 
     # العدّاد: مطابقة الرقم المتوقع للحظة النشر
     counter = manifest.get("counter", {}) or {}
