@@ -1,0 +1,11 @@
+{
+  "note": "إعدادات بوابة التسليم — القوائم هنا مش في الكود. الحروف الممنوعة حروف فارسي/أوردو بتشبه العربي وبتعدّي بالعين.",
+  "forbidden_chars": [
+    { "char": "ھ", "code": "U+06BE", "name": "HEH DOACHASHMEE", "replace_with": "ه" },
+    { "char": "ہ", "code": "U+06C1", "name": "HEH GOAL", "replace_with": "ه" },
+    { "char": "ک", "code": "U+06A9", "name": "KEHEH", "replace_with": "ك" },
+    { "char": "ی", "code": "U+06CC", "name": "FARSI YEH", "replace_with": "ي" },
+    { "char": "ے", "code": "U+06D2", "name": "YEH BARREE", "replace_with": "ي" }
+  ],
+  "isnad_words": ["رواه", "البخاري", "مسلم", "الترمذي", "أبو داود", "النسائي", "ابن ماجه", "آية", "سورة", "حديث", "رقم"]
+}
