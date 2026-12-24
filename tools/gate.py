@@ -1055,7 +1055,7 @@ def check_voicesign(pkg, manifest):
 
 # ---------------------------------------------------------------- تزامن الصوت مع الصورة
 
-def detect_cuts(media_path, fps=5.0, threshold=1.5):
+def detect_cuts(media_path, fps=10.0, threshold=1.5):
     """بيرجع أوقات قطع الكروت (لحظات تغيّر الصورة) — بفروق الفريمات."""
     import numpy as np
     from PIL import Image
@@ -1063,12 +1063,12 @@ def detect_cuts(media_path, fps=5.0, threshold=1.5):
     try:
         code, out, err = run([
             "ffmpeg", "-v", "error", "-y", "-i", str(media_path),
-            "-vf", f"fps={fps},scale=160:-1", str(Path(tmp) / "s%04d.png"),
+            "-vf", f"fps={fps},scale=320:-1", str(Path(tmp) / "s%04d.png"),
         ])
         if code != 0:
             raise RuntimeError(f"ffmpeg فشل في استخراج فريمات المزامنة: {err.strip()[:200]}")
         files = sorted(Path(tmp).glob("s*.png"))
-        frames = [np.asarray(Image.open(f).convert("L")).astype(np.float32) for f in files]
+        frames = [np.asarray(Image.open(f).convert("RGB")).astype(np.float32) for f in files]
         diffs = []
         for i in range(1, len(frames)):
             diffs.append(float(np.abs(frames[i] - frames[i - 1]).mean()))
@@ -1081,10 +1081,14 @@ def detect_cuts(media_path, fps=5.0, threshold=1.5):
         for i, d in enumerate(diffs):
             if d <= thr:
                 continue
+            near = [diffs[j] for j in range(max(0, i - 2), min(len(diffs), i + 3)) if j != i]
+            local = float(np.median(near)) if near else 0.0
+            if d < 3.0 * max(local, 0.35):
+                continue
             t = (i + 1) / fps
-            a = max(0, i - int(0.2 * fps))
-            b = min(len(frames) - 1, i + int(0.6 * fps))
-            if b > a and float(np.abs(frames[b] - frames[a]).mean()) < 3.0:
+            a = max(0, i - 1)
+            b = min(len(frames) - 1, i + max(2, int(0.3 * fps)))
+            if b > a and float(np.abs(frames[b] - frames[a]).mean()) < 0.5 * d:
                 continue
             if not cuts or t - cuts[-1] > 0.5:
                 cuts.append(round(t, 2))
@@ -1473,9 +1477,8 @@ def check_pace(pkg, manifest, opts):
     if m["pauses"] < 2:
         details.append("وقفات أقل من ٢ — السرعة اتقاست، ومتوسط الوقفة مش كفاية للحكم")
     elif not (pmin <= m["avg_pause"] <= pmax):
-        ok = False
         details.append(
-            f"متوسط الوقفة {to_int_ar(m['avg_pause'])} ث برّه المرجع {to_int_ar(pmin)}–{to_int_ar(pmax)} ث (المصدر: {src})"
+            f"متوسط الوقفة {to_int_ar(m['avg_pause'])} ث برّه المرجع {to_int_ar(pmin)}–{to_int_ar(pmax)} ث (المصدر: {src}) — تحذير مش رفض"
         )
 
     return Result("pace", "سرعة الصوت مقابل المرجع", ok, details,

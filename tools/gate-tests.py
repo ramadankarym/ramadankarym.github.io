@@ -31,10 +31,20 @@ BASE = {
 }
 
 CASES = []
+SKIPPED = []
 
 
 def case(name, expected_ok, fn):
-    CASES.append((name, expected_ok, fn))
+    CASES.append((name, expected_ok, fn, "bool", False))
+
+
+def value_case(name, expected, fn, media=False):
+    CASES.append((name, expected, fn, "value", media))
+
+
+def needs_media(name, fn):
+    """حالة محتاجة ffmpeg + numpy + PIL — بتتخطى بسببها لو مش موجودين."""
+
 
 
 def with_voice(**voice):
@@ -125,6 +135,97 @@ case("باقة فيها صورة واللوجو المرجعي ناقص = FAIL (
 case("باقة من غير وسائط = فحص اللوجو مش منطبق", True, _logo_na_without_media)
 
 
+# ---- كشف القطع (بندان ٤٣ و٤٥) وفحص الوقفة (بند ٤٩) ----
+
+import shutil
+import subprocess
+import tempfile
+
+MEDIA_READY = True
+MEDIA_REASON = ""
+try:
+    import numpy  # noqa: F401
+    from PIL import Image, ImageDraw  # noqa: F401
+    if not shutil.which("ffmpeg"):
+        MEDIA_READY, MEDIA_REASON = False, "ffmpeg مش موجود"
+except Exception as exc:  # noqa: BLE001
+    MEDIA_READY, MEDIA_REASON = False, f"numpy/PIL مش موجودين ({exc})"
+
+# أزواج ألوان بنفس الإضاءة الرمادية وبفرق RGB كبير — الرمادي القديم مش بيشوفها
+_CUT_PAIRS = [
+    ((130, 220, 170), (170, 220, 70)),
+    ((100, 180, 170), (230, 140, 40)),
+    ((200, 90, 200), (90, 200, 120)),
+    ((240, 140, 90), (90, 160, 240)),
+    ((160, 120, 220), (220, 190, 90)),
+    ((120, 200, 200), (230, 130, 130)),
+    ((210, 210, 90), (90, 210, 170)),
+]
+_CUT_VIDEO = None
+
+
+def cuts_video():
+    """فيديو ٧ كروت، كل كارت ١.٦ ث، وفي كارت ٣ فلاش فريم واحد."""
+    global _CUT_VIDEO
+    if _CUT_VIDEO:
+        return _CUT_VIDEO
+    from PIL import Image, ImageDraw
+    w, h = 360, 640
+    tmp = Path(tempfile.mkdtemp(prefix="gate_cuts_"))
+    idx = 0
+    for s in range(7):
+        a, b = _CUT_PAIRS[s]
+        img = Image.new("RGB", (w, h), (10, 31, 24))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([40, 180, w - 40, 460], radius=18, outline=(228, 199, 131), width=2)
+        for line in range(6):
+            y = 220 + line * 36
+            d.rectangle([60, y, 60 + 120 + ((s * 31 + line * 17) % 110), y + 18],
+                        fill=(a if line % 2 == 0 else b))
+        for f in range(16):
+            frame = img
+            if s == 3 and f == 8:  # فلاش فريم واحد
+                frame = Image.new("RGB", (w, h), (250, 250, 250))
+            frame.save(tmp / f"f{idx:05d}.png")
+            idx += 1
+    out = tmp / "cuts.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-framerate", "10",
+         "-i", str(tmp / "f%05d.png"), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", str(out)],
+        check=True)
+    _CUT_VIDEO = str(out)
+    return _CUT_VIDEO
+
+
+value_case("كشف القطع: ٧ كروت = ٦ قطع (بند ٤٣)", 6,
+           lambda: len(gate.detect_cuts(cuts_video())[0]), media=True)
+value_case("كشف القطع: الفلاش مش قطع (بند ٤٥)", [],
+           lambda: [c for c in gate.detect_cuts(cuts_video())[0] if 5.45 <= c <= 5.75], media=True)
+
+
+def _pace_with(avg_pause, wps_words=45, speech=30.0):
+    """بيحقن قياس السرعة عشان نختبر حكم الوقفة من غير فيديو حقيقي."""
+    pkg = Path(tempfile.mkdtemp(prefix="gate_pace_"))
+    (pkg / "x.mp4").write_bytes(b"0")
+    original = gate.measure_pace
+    gate.measure_pace = lambda *a, **k: {
+        "speech": speech, "duration": speech + 4, "pauses": 4,
+        "avg_pause": avg_pause, "longest_pause": max(avg_pause, 0.6), "bed_mean_db": -40.0,
+    }
+    try:
+        manifest = {
+            "files": [{"kind": "video", "path": "x.mp4"}],
+            "voice": {"script": " ".join(["كلمة"] * wps_words)},
+        }
+        return gate.check_pace(pkg, manifest, Opts())
+    finally:
+        gate.measure_pace = original
+
+
+case("وقفة ٠.٤٤ برّه المرجع = تحذير مش رفض (بند ٤٩)", True, lambda: _pace_with(0.44).ok)
+case("سرعة ١.٩ أسرع من المرجع = FAIL", False, lambda: _pace_with(0.8, wps_words=57, speech=30.0).ok)
+
+
 # ---- فك الأرقام المكتوبة بالحروف ----
 
 def _spelled():
@@ -143,14 +244,24 @@ case("فك «ستة آلاف تلتمية تسعة وتمانين» = ٦٣٨٩",
 
 def main():
     failed = 0
-    for name, expected, fn in CASES:
+    for name, expected, fn, kind, media in CASES:
+        if media and not MEDIA_READY:
+            print(f"• {name} — اتخطت: {MEDIA_REASON}")
+            SKIPPED.append(name)
+            continue
         try:
             result = fn()
-            ok = result.ok if hasattr(result, "ok") else bool(result)
         except Exception as exc:  # noqa: BLE001
             print(f"✗ {name} — استثناء: {exc}")
             failed += 1
             continue
+        if kind == "value":
+            ok = (result == expected)
+            print(f"{'✓' if ok else '✗'} {name} — النتيجة {result} (المتوقع {expected})")
+            if not ok:
+                failed += 1
+            continue
+        ok = result.ok if hasattr(result, "ok") else bool(result)
         mark = "✓" if ok == expected else "✗"
         print(f"{mark} {name} — {'PASS' if ok else 'FAIL'} (المتوقع {'PASS' if expected else 'FAIL'})")
         if ok != expected:
