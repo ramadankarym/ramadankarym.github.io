@@ -1451,12 +1451,21 @@ def check_pace(pkg, manifest, opts):
     pmax = float(ref.get("avg_pause_max") or 99)
     src = ref.get("source") or ref_path
 
-    if not (wmin <= wps <= wmax):
+    slow_is_warn = bool(ref.get("slow_is_warn"))
+    if wps > wmax:
         ok = False
-        direction = "أسرع" if wps > wmax else "أبطأ"
         details.append(
-            f"السرعة {direction} من المرجع: {to_int_ar(wps)} كلمة/ثانية، "
+            f"السرعة أسرع من المرجع: {to_int_ar(wps)} كلمة/ثانية، "
             f"والمرجع {to_int_ar(wmin)}–{to_int_ar(wmax)} (المصدر: {src})"
+        )
+    elif wps < wmin:
+        # البطء تحذير مش رفض — المرجع بيقول كده صراحة (slow_is_warn)
+        if not slow_is_warn:
+            ok = False
+        details.append(
+            f"السرعة أبطأ من المرجع: {to_int_ar(wps)} كلمة/ثانية، "
+            f"والمرجع {to_int_ar(wmin)}–{to_int_ar(wmax)} (المصدر: {src})"
+            + (" — تحذير مش رفض" if slow_is_warn else "")
         )
     else:
         details.append(f"السرعة داخل المرجع {to_int_ar(wmin)}–{to_int_ar(wmax)} ✓")
