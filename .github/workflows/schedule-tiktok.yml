@@ -113,4 +113,17 @@ jobs:
             exit 0
           fi
           git commit -q -m "state: tiktok post ids $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q origin HEAD:refs/heads/state/tiktok
+          # The post is already scheduled in Buffer at this point. If its id never
+          # reaches the state branch, a later run today cannot tell it exists and
+          # would schedule the same reel twice — a public duplicate we cannot pull
+          # back. So the push is retried, and a total failure is loud on purpose.
+          attempt=1
+          while ! git push -q origin HEAD:refs/heads/state/tiktok; do
+            if [ "$attempt" -ge 3 ]; then
+              echo "::error::البوست اتعمل بس الحالة ما اتسجلتش على state/tiktok بعد ٣ محاولات. الـpost id موجود في schedule/tiktok_state.json في الـrun ده. أي تشغيل تاني النهاردة مش هيعرف إن البوست موجود وممكن يكرره — اوقف التشغيل التاني لحد ما الـid يتسجّل بإيد."
+              exit 1
+            fi
+            echo "دفع الحالة فشل (محاولة $attempt من ٣) — إعادة المحاولة بعد ١٠ ثوانٍ."
+            attempt=$((attempt + 1))
+            sleep 10
+          done
