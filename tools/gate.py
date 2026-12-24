@@ -1438,7 +1438,8 @@ def check_pace(pkg, manifest, opts):
     min_sil = (ref_early or {}).get("min_silence") or opts.pace_min_sil
     m = measure_pace(media, noise=noise, min_sil=min_sil)
     words = len([w for w in re.split(r"\s+", script) if w.strip()])
-    wps = round(words / m["speech"], 2) if m["speech"] else 0.0
+    wps_raw = (words / m["speech"]) if m["speech"] else 0.0   # المقارنة على الرقم قبل التقريب
+    wps = round(wps_raw, 2)
 
     details.append(
         f"المقاس: {to_int_ar(words)} كلمة في {to_int_ar(m['speech'])} ثانية كلام "
@@ -1471,13 +1472,14 @@ def check_pace(pkg, manifest, opts):
     src = ref.get("source") or ref_path
 
     slow_is_warn = bool(ref.get("slow_is_warn"))
-    if wps > wmax:
+    # النطاق نصف مفتوح: [wps_min, wps_max) — السقف نفسه مرفوض (١.٩٢ رقم رفضه حمادة بنفسه)
+    if wps_raw >= wmax:
         ok = False
         details.append(
             f"السرعة أسرع من المرجع: {to_int_ar(wps)} كلمة/ثانية، "
             f"والمرجع {to_int_ar(wmin)}–{to_int_ar(wmax)} (المصدر: {src})"
         )
-    elif wps < wmin:
+    elif wps_raw < wmin:
         # البطء تحذير مش رفض — المرجع بيقول كده صراحة (slow_is_warn)
         if not slow_is_warn:
             ok = False
