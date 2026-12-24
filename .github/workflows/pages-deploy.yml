@@ -1,0 +1,77 @@
+name: Pages — رندر ثم نشر
+
+# النشر في الريبو ده كان legacy: Pages بيبني من فرع main عند كل push، عشان كده أي
+# تحديث للأرقام كان لازم يبقى كوميت على main — وmain محمي بـruleset بيطلب ٢ status
+# checks، فالبوت ما يقدرش يكتب عليه (GH013).
+#
+# الشغلانة دي بتنقل النشر لـ«GitHub Actions»: بترندر أرقام اليوم، بتفحص، وبترفع
+# الموقع كـartifact وتنشره. مفيش كوميت على main خالص، فمفيش GH013 ومفيش bypass
+# ومفيش تعديل صلاحيات.
+#
+# خطوات التحويل (مرة واحدة، وبالترتيب ده):
+#   ١) دمج الـPR ده الأول.
+#   ٢) Settings → Pages → Build and deployment → Source: «GitHub Actions».
+#   ٣) Repo variable: PAGES_DEPLOY_ACTIONS = true.
+# قبل الخطوة (٣) الـbuild بيفضل بيشتغل (رندر + فحص) والنشر legacy بيفضل شغال زي ما هو.
+on:
+  push:
+    branches: [main]
+  schedule:
+    # ٦ الصبح بتوقيت القاهرة: أرقام اليوم تتحدّث من نفس مصدر العدّاد (countdown-core.js).
+    # الجدولة بتتأخر ساعات في GitHub، وده مش مشكل: الرقم بيتحسب من الوقت الحقيقي.
+    - cron: '0 6 * * *'
+      timezone: 'Africa/Cairo'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '22'
+
+      - name: Render today's numbers into the HTML
+        env:
+          TZ: Africa/Cairo
+        run: node tools/static/render.mjs
+
+      - name: Preflight before publishing anything
+        run: node tools/preflight.mjs
+
+      - name: Stage the site
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          tar -cf - --exclude=./.git --exclude=./.github --exclude=./_site . | tar -xf - -C _site
+          echo "staged: $(find _site -name '*.html' | wc -l) HTML pages"
+
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    # مقفول بمفتاح لحد ما مصدر Pages يتحوّل لـActions (خطوة ٢ في الشرح فوق).
+    if: vars.PAGES_DEPLOY_ACTIONS == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
