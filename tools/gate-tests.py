@@ -135,6 +135,24 @@ case("باقة فيها صورة واللوجو المرجعي ناقص = FAIL (
 case("باقة من غير وسائط = فحص اللوجو مش منطبق", True, _logo_na_without_media)
 
 
+# ---- عدّ الكابشنات المعلنة (بند ٥٦) ----
+
+def _captions_counts():
+    pkg = Path(tempfile.mkdtemp(prefix="gate_caps2_"))
+    (pkg / "caption.txt").write_text(_CAP_GOOD, encoding="utf-8")
+    manifest = {"caption_file": "caption.txt", "caption_files": ["caption.txt"] * 4,
+                "counter": {"days": 44, "publish_at": "2026-12-24T19:00:00+02:00"},
+                "credits": {"clips": "كروت المشروع", "audio": "صوت مطر: Pixabay (DRAGON-STUDIO)",
+                            "fonts": "خطوط: Tajawal"}}
+    return gate.check_captions_all(pkg, manifest, CaptionOpts()).details
+
+
+value_case("اللوج بيقول المعلن واللي اتفحص", True,
+           lambda: any("كابشنات معلنة: ٥" in d and "ملفات مختلفة اتفحصت: ١" in d for d in _captions_counts()))
+value_case("بيقول إن فيه كابشنات مكررة", True,
+           lambda: any("بيشاور على نفس الملف أو مكرر" in d for d in _captions_counts()))
+
+
 # ---- اللوجو المرجعي مثبّت ببصمة (بند ٥٧) ----
 
 def _logo_wrong_template():
@@ -149,6 +167,184 @@ def _logo_wrong_template():
 case("اللوجو المرجعي ببصمة مختلفة = FAIL", False, lambda: _logo_wrong_template().ok)
 value_case("رسالة الفشل بتقول إن المرجع اتغيّر", True,
            lambda: any("بصمته مختلفة عن المعتمدة" in d for d in _logo_wrong_template().details))
+
+
+# ---- تغطية التوقيع لكل ملف ----
+
+def _coverage(manifest):
+    return gate.check_coverage(Path("."), manifest)
+
+
+_SHA = {"reel": "a" * 64, "card": "b" * 64, "story": "c" * 64, "voice": "d" * 64}
+
+
+def _files4():
+    return [{"kind": "video", "path": "reel.mp4", "sha256": _SHA["reel"]},
+            {"kind": "image", "path": "card.png", "sha256": _SHA["card"]},
+            {"kind": "image", "path": "story.png", "sha256": _SHA["story"]},
+            {"kind": "audio", "path": "voice.wav", "sha256": _SHA["voice"]}]
+
+
+case("٤ ملفات وتوقيع بيغطي ٣ = FAIL", False, lambda: _coverage({
+    "files": _files4(),
+    "signoffs": {"proofreader": {"agent": "x", "at": "2026-12-24T10:00:00+02:00",
+                                 "caption_sha256": _SHA["card"]},
+                 "voice": {"agent": "y", "at": "2026-12-24T10:00:00+02:00",
+                           "script_sha256": _SHA["story"]}},
+}).ok)
+
+value_case("رسالة الفشل بتقول اسم الملف الناقص", True, lambda: any(
+    "reel.mp4" in d and "مش موجودة في أي بلوك توقيع" in d
+    for d in _coverage({"files": _files4(),
+                        "signoffs": {"proofreader": {"caption_sha256": _SHA["card"]}}}).details))
+
+case("كل الملفات مغطّاة = PASS", True, lambda: _coverage({
+    "files": _files4(),
+    "signoffs": {"proofreader": {"caption_sha256": _SHA["card"]},
+                 "voice": {"script_sha256": _SHA["reel"]},
+                 "visuals": {"hashes": [_SHA["story"], _SHA["voice"]]}},
+}).ok)
+
+case("ملف من غير بصمة = FAIL", False, lambda: _coverage({
+    "files": [{"kind": "video", "path": "reel.mp4"}],
+    "signoffs": {"voice": {"script_sha256": _SHA["reel"]}},
+}).ok)
+
+
+# ---- الـrunner: عدد الفحوصات وأسماؤهم (بند ٥١-تكرار) ----
+
+import contextlib
+import io
+import json as _json
+
+EXPECTED_CODES = ["files", "coverage", "numbers", "dates", "captions", "charset", "logo", "audio",
+                  "pace", "sync", "signoff", "voicesign", "refnums", "errorlog"]
+
+
+def _runner_codes():
+    pkg = Path(tempfile.mkdtemp(prefix="gate_run_"))
+    (pkg / "caption.txt").write_text(_CAP_GOOD, encoding="utf-8")
+    manifest = {
+        "caption_file": "caption.txt",
+        "counter": {"days": 44, "publish_at": "2026-12-24T19:00:00+02:00"},
+        "credits": {"clips": "كروت المشروع", "audio": "صوت مطر: Pixabay (DRAGON-STUDIO)",
+                    "fonts": "خطوط: Tajawal"},
+        "files": [],
+    }
+    (pkg / "manifest.json").write_text(_json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        gate.main(["--package", str(pkg), "--json",
+                   "--log", str(HERE.parent / "docs" / "ERROR-LOG.md")])
+    data = _json.loads(buf.getvalue())
+    return [r["code"] for r in data["results"]]
+
+
+value_case("الـrunner بينده ١٤ فحص بأسمائهم", EXPECTED_CODES, _runner_codes)
+value_case("عدد الفحوصات ١٤", 14, lambda: len(_runner_codes()))
+
+
+# ---- السرعة على الصوت النضيف (بند ٥٣) ----
+
+def _pace_without_wav():
+    pkg = Path(tempfile.mkdtemp(prefix="gate_pace_nowav_"))
+    (pkg / "reel.mp4").write_bytes(b"0")
+    manifest = {"files": [{"kind": "video", "path": "reel.mp4"}],
+                "voice": {"script": " ".join(["كلمة"] * 45)}}
+    return gate.check_pace(pkg, manifest, Opts())
+
+
+case("مفيش voice.wav = FAIL (مش يقيس على الريل)", False, lambda: _pace_without_wav().ok)
+value_case("رسالة الفشل بتقول voice.wav", True,
+           lambda: any("voice.wav" in d for d in _pace_without_wav().details))
+
+
+# ---- كل الكابشنات بتتفحص (بند ٥١) ----
+
+_CAP_GOOD = ("١٥ رجب ١٤٤٨ (٢٤ ديسمبر ٢٠٢٦)\n"
+             "باقي ٤٤ يوم على رمضان\n"
+             "تابعونا على الصفحة\n"
+             "#رمضان\n"
+             "https://ramadankarym.github.io/\n"
+             "كروت المشروع · صوت مطر: Pixabay (DRAGON-STUDIO) · خطوط: Tajawal\n")
+_CAP_NO_CREDIT = _CAP_GOOD.replace("كروت المشروع · صوت مطر: Pixabay (DRAGON-STUDIO) · خطوط: Tajawal\n", "")
+
+
+def _captions_pkg(files):
+    pkg = Path(tempfile.mkdtemp(prefix="gate_caps_"))
+    for name, text in files:
+        (pkg / name).write_text(text, encoding="utf-8")
+    manifest = {
+        "caption_file": files[0][0],
+        "caption_files": [n for n, _t in files],
+        "counter": {"days": 44, "publish_at": "2026-12-24T19:00:00+02:00"},
+        "credits": {"clips": "كروت المشروع", "audio": "صوت مطر: Pixabay (DRAGON-STUDIO)",
+                    "fonts": "خطوط: Tajawal"},
+    }
+    return gate.check_captions_all(pkg, manifest, CaptionOpts())
+
+
+case("٣ كابشنات كلهم تمام = PASS", True, lambda: _captions_pkg(
+    [("cap_main.txt", _CAP_GOOD), ("cap_ig.txt", _CAP_GOOD), ("cap_tiktok.txt", _CAP_GOOD)]).ok)
+
+case("٣ كابشنات وواحد ناقصه الكريدت = FAIL (بند ٥١)", False, lambda: _captions_pkg(
+    [("cap_main.txt", _CAP_GOOD), ("cap_ig.txt", _CAP_GOOD), ("cap_tiktok.txt", _CAP_NO_CREDIT)]).ok)
+
+value_case("الفشل بيقول اسم الملف الناقص", True, lambda: any(
+    d.startswith("cap_tiktok.txt:") for d in _captions_pkg(
+        [("cap_main.txt", _CAP_GOOD), ("cap_ig.txt", _CAP_GOOD),
+         ("cap_tiktok.txt", _CAP_NO_CREDIT)]).details))
+
+value_case("الملفين التانيين عدّوا", True, lambda: [
+    d for d in _captions_pkg(
+        [("cap_main.txt", _CAP_GOOD), ("cap_ig.txt", _CAP_GOOD),
+         ("cap_tiktok.txt", _CAP_NO_CREDIT)]).details
+    if d in ("cap_main.txt: تمام ✓", "cap_ig.txt: تمام ✓")] == ["cap_main.txt: تمام ✓", "cap_ig.txt: تمام ✓"])
+
+
+# ---- عدّ الكلمات وقاعدة القياس (بند ٥٠) ----
+
+WORD_REF = ("قال رسول الله ﷺ: من صام رمضان إيمانًا واحتسابًا غفر له. "
+            "كلمة واحدة ترجعك، ٤٥ يوم على رمضان و مش هتنسى في ٢٠٢٧")
+WORD_REF_COUNT = 23
+
+value_case("عدّ الكلمات: النص المرجعي = العدد المعلن (بند ٥٠)", WORD_REF_COUNT,
+           lambda: gate.count_words(WORD_REF))
+
+value_case("عدّ الكلمات: «ﷺ» كلمة واحدة", 2, lambda: gate.count_words("قال ﷺ"))
+value_case("عدّ الكلمات: الواو المنفصلة كلمة", 3, lambda: gate.count_words("رمضان و مش"))
+value_case("عدّ الكلمات: الترقيم الملتصق جزء من الكلمة", 2, lambda: gate.count_words("رمضان، ٢٠٢٧"))
+
+
+def _voice_fixture():
+    """فويس ٦ مقاطع (٠.٧ ث) وفواصل ٠.١٥ ث وخلفية عالية — العتبة الثابتة مش بتشوف الفواصل."""
+    import numpy as np
+    import wave
+    rate, burst, gap, n = 16000, 0.7, 0.15, 6
+    total = burst * n + gap * (n - 1) + 0.2
+    t = np.arange(int(total * rate)) / rate
+    sig = np.random.RandomState(5).normal(0, 0.04, t.size).astype(np.float32)
+    for i in range(n):
+        a = int((i * (burst + gap)) * rate)
+        b = a + int(burst * rate)
+        sig[a:b] += 0.35 * np.sin(2 * np.pi * 1000 * t[a:b])
+    pcm = (np.clip(sig, -1, 1) * 32767).astype(np.int16)
+    out = Path(tempfile.mkdtemp(prefix="gate_voice_")) / "voice.wav"
+    with wave.open(str(out), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(pcm.tobytes())
+    return str(out)
+
+
+def _speech_measured():
+    return round(gate.measure_pace(_voice_fixture())["speech"], 1)
+
+
+value_case("زمن النطق: فواصل ٠.١٥ ث بتتقاس (٤.٢ ث مش ٥.٢)", 4.1, _speech_measured, media=True)
+value_case("زمن النطق: ٥ فواصل داخلية", 5,
+           lambda: gate.measure_pace(_voice_fixture())["pauses"], media=True)
 
 
 # ---- الإعلان بيمشي في كل الفحوصات (check_numbers) ----
@@ -241,7 +437,7 @@ value_case("كشف القطع: الفلاش مش قطع (بند ٤٥)", [],
 def _pace_with(avg_pause, wps_words=45, speech=30.0):
     """بيحقن قياس السرعة عشان نختبر حكم الوقفة من غير فيديو حقيقي."""
     pkg = Path(tempfile.mkdtemp(prefix="gate_pace_"))
-    (pkg / "x.mp4").write_bytes(b"0")
+    (pkg / "voice.wav").write_bytes(b"0")
     original = gate.measure_pace
     gate.measure_pace = lambda *a, **k: {
         "speech": speech, "duration": speech + 4, "pauses": 4,
@@ -250,7 +446,7 @@ def _pace_with(avg_pause, wps_words=45, speech=30.0):
     try:
         manifest = {
             "files": [{"kind": "video", "path": "x.mp4"}],
-            "voice": {"script": " ".join(["كلمة"] * wps_words)},
+            "voice": {"wav": "voice.wav", "script": " ".join(["كلمة"] * wps_words)},
         }
         return gate.check_pace(pkg, manifest, Opts())
     finally:
@@ -258,6 +454,7 @@ def _pace_with(avg_pause, wps_words=45, speech=30.0):
 
 
 case("وقفة ٠.٤٤ برّه المرجع = تحذير مش رفض (بند ٤٩)", True, lambda: _pace_with(0.44).ok)
+
 case("pace = ١.٩٢ بالظبط = FAIL (السقف مرفوض)", False,
      lambda: _pace_with(0.8, wps_words=48, speech=25.0).ok)
 case("pace = ١.٩١٩ = PASS (تحت السقف)", True,
