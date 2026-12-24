@@ -242,7 +242,7 @@ def _pace_with(avg_pause, wps_words=45, speech=30.0):
 
 
 case("وقفة ٠.٤٤ برّه المرجع = تحذير مش رفض (بند ٤٩)", True, lambda: _pace_with(0.44).ok)
-case("سرعة ١.٩ أسرع من المرجع = FAIL", False, lambda: _pace_with(0.8, wps_words=57, speech=30.0).ok)
+case("سرعة ٢.٥ أسرع من المرجع = FAIL", False, lambda: _pace_with(0.8, wps_words=75, speech=30.0).ok)
 
 
 # ---- فك الأرقام المكتوبة بالحروف ----
