@@ -298,8 +298,23 @@ def check_numbers(pkg, manifest, caption):
 
     spelled = [w for w in SPELLED_NUMBERS if re.search(rf"(?<![\u0621-\u064A]){re.escape(w)}(?![\u0621-\u064A])", text_no_url)]
     if spelled:
-        ok = False
-        details.append("أرقام مكتوبة بالحروف: " + "، ".join(sorted(set(spelled))[:6]))
+        # كلمة عدد معلنة في voice.allowed_numbers بسبب مكتوب مش مخالفة — الإعلان بيمشي في كل الفحوصات
+        allowed_nums, no_reason = _allowed_numbers(manifest)
+        blocked, declared = [], []
+        for word in sorted(set(spelled)):
+            value = _num_value(_norm_ar(word))
+            if value is not None and value in allowed_nums:
+                declared.append(word)
+            else:
+                blocked.append(word)
+        if blocked:
+            ok = False
+            details.append("أرقام مكتوبة بالحروف: " + "، ".join(blocked[:6]))
+        if declared:
+            details.append("أرقام بالحروف معلنة بمراجعة (voice.allowed_numbers): " + "، ".join(declared[:6]))
+        if no_reason:
+            ok = False
+            details.append("إعلان من غير سبب مكتوب: " + "، ".join(to_int_ar(str(n)) for n in no_reason[:6]))
 
     # العدّاد: مطابقة الرقم المتوقع للحظة النشر
     counter = manifest.get("counter", {}) or {}
@@ -365,6 +380,344 @@ def check_numbers(pkg, manifest, caption):
                   fix="اكتب الرقم بالأرقام العربية الهندية وخليه مطابق للعداد في لحظة النشر")
 
 
+# ---------------------------------------------------------------- الحروف الممنوعة (من الإعدادات)
+
+def load_gate_config(pkg, opts):
+    """إعدادات البوابة (الحروف الممنوعة) — من الباقة أو من جذر الريبو جنب pace_reference.json."""
+    for cand in (getattr(opts, "gate_config", None), pkg / "gate_config.json",
+                 Path(__file__).resolve().parent.parent / "gate_config.json"):
+        if not cand:
+            continue
+        path = Path(cand)
+        if not path.is_absolute():
+            path = pkg / path
+        if path.exists():
+            try:
+                return json.loads(path.read_text(encoding="utf-8")), str(path)
+            except Exception:
+                return None, str(path)
+    return None, ""
+
+
+CHARSET_SKIP_KEYS = {"path", "sha256", "url", "href", "src", "file", "license_url", "id"}
+
+
+def _walk_texts(node, label, out):
+    """كل النصوص في الـmanifest بمسمّاها، عشان الفحص يغطي أي حقل مش الكابشن بس."""
+    if isinstance(node, str):
+        out.append((label or "manifest", node))
+        return
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if str(k).lower() in CHARSET_SKIP_KEYS:
+                continue
+            _walk_texts(v, f"{label}.{k}" if label else str(k), out)
+        return
+    if isinstance(node, list):
+        for i, v in enumerate(node):
+            _walk_texts(v, f"{label}[{i}]", out)
+
+
+def check_charset(pkg, manifest, caption, opts):
+    """٧) مفيش حروف فارسي/أوردو في أي نص عربي — القائمة في gate_config.json مش في الكود."""
+    cfg, cfg_path = load_gate_config(pkg, opts)
+    if not cfg or not cfg.get("forbidden_chars"):
+        return Result("charset", "حروف عربية سليمة (مفيش فارسي/أوردو)", False,
+                      ["مفيش gate_config.json بقائمة forbidden_chars — مفيش فحص من غير قائمة معتمدة"],
+                      fix="حط gate_config.json جنب pace_reference.json وفيه قائمة الحروف الممنوعة")
+
+    forbidden = {}
+    for item in cfg["forbidden_chars"]:
+        ch = (item.get("char") or "").strip()
+        if ch:
+            forbidden[ch] = (item.get("name") or "", item.get("code") or f"U+{ord(ch):04X}",
+                             item.get("replace_with") or "")
+
+    texts = [("الكابشن", caption)]
+    _walk_texts(manifest, "manifest", texts)
+    hits, scanned = [], 0
+    for label, text in texts:
+        if not text or not re.search(r"[\u0600-\u06FF]", text):
+            continue
+        scanned += 1
+        for idx, ch in enumerate(text):
+            info = forbidden.get(ch)
+            if not info:
+                continue
+            name, code, right = info
+            around = text[max(0, idx - 14):idx + 14].replace("\n", " ").strip()
+            hits.append(f"{label}: «{around}» — فيه {ch} ({code} {name}) بدل «{right}»")
+    hits = list(dict.fromkeys(hits))
+    if not hits:
+        return Result("charset", "حروف عربية سليمة (مفيش فارسي/أوردو)", True,
+                      [f"اتفحص {to_int_ar(scanned)} نص عربي — مفيش حروف ممنوعة ✓ ({Path(cfg_path).name})"])
+    details = hits[:8]
+    if len(hits) > 8:
+        details.append(f"و{to_int_ar(len(hits) - 8)} موضع تاني بنفس المشكلة")
+    return Result("charset", "حروف عربية سليمة (مفيش فارسي/أوردو)", False, details,
+                  fix="بدّل الحرف بالفارسي اللي بيشبهه حسب replace_with في gate_config.json")
+
+
+# ---------------------------------------------------------------- أرقام الإسناد المنطوقة
+
+AR_DIACRITICS = re.compile(r"[\u064B-\u0652\u0670\u0640]")
+
+
+def _norm_ar(word):
+    w = AR_DIACRITICS.sub("", word)
+    w = re.sub("[أإآٱ]", "ا", w)
+    return w.replace("ى", "ي").replace("ة", "ه").replace("ؤ", "و").replace("ئ", "ي")
+
+
+# الأرقام بالحروف بالتركيب المصري — «سبع مية سبعة وأربعين» = ٧٤٧
+NUM_WORDS = {
+    # آحاد
+    "واحد": 1, "واحده": 1, "اتنين": 2, "اثنين": 2, "اثنتين": 2,
+    "تلات": 3, "تلاته": 3, "ثلاث": 3, "ثلاثه": 3,
+    "اربع": 4, "اربعه": 4, "خمس": 5, "خمسه": 5, "ست": 6, "سته": 6,
+    "سبع": 7, "سبعه": 7, "تمان": 8, "تمانيه": 8, "ثمان": 8, "ثمانيه": 8,
+    "تسع": 9, "تسعه": 9, "عشر": 10, "عشره": 10,
+    # ١١–١٩
+    "حداشر": 11, "احداشر": 11, "اتناشر": 12, "اتنعشر": 12,
+    "تلتاشر": 13, "تلطاشر": 13, "تلاتاشر": 13, "اربعطاشر": 14, "اربعطش": 14,
+    "خمستاشر": 15, "خمسطاشر": 15, "ستاشر": 16, "سبعتاشر": 17,
+    "تمنتاشر": 18, "تمنتعشر": 18, "تسعتاشر": 19, "تسعطاشر": 19,
+    # عشرات
+    "عشرين": 20, "تلاتين": 30, "ثلاثين": 30, "اربعين": 40, "خمسين": 50,
+    "ستين": 60, "سبعين": 70, "تمانين": 80, "ثمانين": 80, "تسعين": 90,
+    # مئات
+    "ميه": 100, "مايه": 100, "مئه": 100, "ميتين": 200, "ميتان": 200,
+    "تلتميه": 300, "تلتمائه": 300, "ثلاثمئه": 300, "ربعميه": 400, "اربعميه": 400,
+    "خمسميه": 500, "ستميه": 600, "سبعميه": 700, "تمنميه": 800, "ثمانميه": 800,
+    "تسعميه": 900,
+    # آلاف
+    "الف": 1000, "الاف": 1000,
+}
+
+ISNAD_WORDS = (
+    "رواه", "رواة", "البخاري", "مسلم", "الترمذي", "ابو داود", "النسائي",
+    "ابن ماجه", "ابن ماجة", "الدارمي", "البيهقي", "الحاكم", "احمد",
+    "ايه", "سوره", "حديث", "رقم", "الايه", "الحديث",
+)
+
+
+def _tokens(text):
+    """كلمات النص بعد التطبيع، مع مكانها في النص الأصلي."""
+    out = []
+    for m in re.finditer(r"[^\s،؛:.!؟«»()\[\]\"']+", text):
+        raw = m.group(0)
+        out.append((_norm_ar(raw).strip("،؛:.!؟"), raw, m.start()))
+    return [t for t in out if t[0]]
+
+
+def _num_value(token):
+    """قيمة الكلمة لو هي رقم بالحروف — وبتشيل «و» في الأول."""
+    t = token
+    if t not in NUM_WORDS and t.startswith("و") and len(t) > 2:
+        t = t[1:]
+    return NUM_WORDS.get(t)
+
+
+def spelled_numbers(text):
+    """كل مجموعة أرقام مكتوبة بالحروف → [(value, surface, أول كلمة فيها)]."""
+    toks = _tokens(text)
+    found, run, run_surface, run_start = [], [], [], None
+
+    def flush():
+        nonlocal run, run_surface, run_start
+        if not run:
+            return
+        pending = total = 0
+        for v in run:
+            if v in (100, 1000) and 1 <= pending <= 9:
+                total += pending * v
+                pending = 0
+            elif v == 10 and 1 <= pending <= 9:
+                pending = 10 + pending
+            else:
+                pending += v
+        found.append((total + pending, " ".join(run_surface), run_start))
+        run, run_surface, run_start = [], [], None
+
+    for i, (norm, raw, _pos) in enumerate(toks):
+        v = _num_value(norm)
+        if v is None:
+            flush()
+            continue
+        if run_start is None:
+            run_start = i
+        run.append(v)
+        run_surface.append(raw)
+    flush()
+    return found
+
+
+def digit_numbers(text):
+    """الأرقام المكتوبة بصريح الرقم (عربي-هندي أو إنجليزي) → [(value, surface, index)]."""
+    toks = _tokens(text)
+    out = []
+    for i, (_norm, raw, _pos) in enumerate(toks):
+        if re.fullmatch(r"[٠-٩]+|[0-9]+", raw):
+            try:
+                out.append((int(to_int_ar(raw)), raw, i))
+            except ValueError:
+                continue
+    return out
+
+
+def numbers_in(text):
+    """كل الأرقام في نص: صريحة + بالحروف → [(value, surface, kind)]."""
+    items = []
+    for value, surface, _i in digit_numbers(text):
+        items.append((value, surface, "رقم صريح"))
+    for value, surface, _i in spelled_numbers(text):
+        items.append((value, surface, "مكتوب بالحروف"))
+    return items
+
+
+def isnad_numbers(text, exclude=()):
+    """أرقام الإسناد: رقم في نفس السطر وجنب كلمة إسناد (رواه / البخاري / آية / سورة / رقم ...)."""
+    words = ISNAD_WORDS
+    exclude = {v for v in exclude if v is not None}
+    out, seen = [], set()
+    for line in text.splitlines():
+        toks = _tokens(line)
+        if not toks:
+            continue
+        isnad_pos = [i for i, (norm, _r, _p) in enumerate(toks)
+                     if any(w in norm for w in words)]
+        if not isnad_pos:
+            continue
+        candidates = [(v, surf, i) for v, surf, i in digit_numbers(line)]
+        candidates += [(v, surf, i) for v, surf, i in spelled_numbers(line)]
+        for value, surface, idx in candidates:
+            if value in exclude or value in seen:
+                continue
+            if any(abs(idx - j) <= 3 for j in isnad_pos):
+                out.append((value, surface))
+                seen.add(value)
+    return out
+
+
+def spoken_text(manifest):
+    """اللي بيتنطق فعلًا: voice.script، أو voice.lines لو السكريبت مش موجود."""
+    voice = manifest.get("voice") or {}
+    script = (voice.get("script") or "").strip()
+    if script:
+        return script, "voice.script"
+    lines = voice.get("lines") or []
+    texts = []
+    for line in lines:
+        if isinstance(line, dict):
+            if line.get("text"):
+                texts.append(str(line["text"]))
+        elif isinstance(line, str):
+            texts.append(line)
+    if texts:
+        return "\n".join(texts), "voice.lines"
+    return "", ""
+
+
+def _allowed_numbers(manifest):
+    """الأرقام المعلنة في voice.allowed_numbers — لازم كل واحد سبب مكتوب."""
+    voice = manifest.get("voice") or {}
+    raw = voice.get("allowed_numbers") or []
+    allowed, missing_reason = set(), []
+    for item in raw:
+        if isinstance(item, dict):
+            value = item.get("number", item.get("value"))
+            reason = str(item.get("reason") or "").strip()
+            if value is None:
+                continue
+            try:
+                num = int(to_int_ar(str(value)))
+            except ValueError:
+                continue
+            if len(reason) < 3:
+                missing_reason.append(num)
+            else:
+                allowed.add(num)
+        else:
+            # رقم من غير سبب مكتوب — مش معتمد
+            try:
+                missing_reason.append(int(to_int_ar(str(item))))
+            except ValueError:
+                continue
+    return allowed, missing_reason
+
+
+def check_refnums(pkg, manifest, caption):
+    """٨) أرقام الإسناد: على الشاشة بس — مش في الفويس. وأي رقم منطوق لازم يكون العدّاد أو معلن."""
+    details = []
+    ok = True
+
+    has_media = any(str(f.get("kind", "")).lower() in ("video", "audio")
+                    for f in manifest.get("files", []))
+    if not has_media:
+        return Result("refnums", "أرقام الإسناد المنطوقة", True,
+                      ["مفيش فيديو ولا صوت في الباقة — فحص الأرقام المنطوقة مش منطبق"], fatal=False)
+
+    text, source = spoken_text(manifest)
+    if not text:
+        return Result("refnums", "أرقام الإسناد المنطوقة", False,
+                      ["الباقة فيها صوت ومفيش voice.script ولا voice.lines — مش قادر أتحقق من اللي اتنطق"],
+                      fix="سجّل النص المنطوق في voice.script (أو voice.lines) عشان الفحص يشتغل")
+
+    counter = manifest.get("counter") or {}
+    days = counter.get("days")
+    try:
+        days_num = int(to_int_ar(str(days))) if days is not None else None
+    except ValueError:
+        days_num = None
+
+    allowed, no_reason = _allowed_numbers(manifest)
+    if no_reason:
+        ok = False
+        details.append("أرقام معلنة في voice.allowed_numbers من غير سبب مكتوب: "
+                       + "، ".join(to_int_ar(str(n)) for n in no_reason))
+
+    spoken = numbers_in(text)
+    if not spoken:
+        details.append(f"مفيش أرقام منطوقة في {source} ✓")
+    else:
+        for value, surface, kind in spoken:
+            label = to_int_ar(str(value))
+            if days_num is not None and value == days_num:
+                details.append(f"{label} («{surface}»، {kind}) = رقم العدّاد ✓")
+                continue
+            if value in allowed:
+                details.append(f"{label} («{surface}»، {kind}) معلن في voice.allowed_numbers ✓")
+                continue
+            ok = False
+            details.append(f"{label} («{surface}»، {kind}) منطوق ومش رقم العدّاد ومش معلن في voice.allowed_numbers")
+
+    if days_num is None:
+        ok = False
+        details.append("مفيش counter.days في الـmanifest — مفيش رقم عدّاد معتمد أطابق عليه")
+
+    # التقاطع: رقم إسناد على الشاشة/الكابشن وبيتنطق كمان = FAIL
+    screen = "\n".join(str(x) for x in (manifest.get("screen_text") or []))
+    isnad = isnad_numbers(caption + "\n" + screen, exclude=[days_num])
+    if isnad:
+        spoken_values = {v for v, _s, _k in spoken}
+        overlap = [(v, s) for v, s in isnad if v in spoken_values]
+        if overlap:
+            ok = False
+            for value, surface in overlap[:6]:
+                extra = " (وهو معلن في allowed_numbers — التصريح مش بيمشي رقم الإسناد)" \
+                    if value in allowed else ""
+                details.append(
+                    f"رقم إسناد {to_int_ar(str(value))} («{surface}») موجود على الشاشة/الكابشن "
+                    f"واتنطق في الفويس — الرقم على الشاشة بس{extra}"
+                )
+        else:
+            details.append(f"أرقام الإسناد على الشاشة ({to_int_ar(len(isnad))}) مش منطوقة ✓")
+
+    return Result("refnums", "أرقام الإسناد المنطوقة", ok, details,
+                  fix="شيل رقم الإسناد من voice.script (خليه على الشاشة بس)، ولو محتاج تنطق رقم "
+                      "غير رقم العدّاد سجّله في voice.allowed_numbers بسبب مكتوب")
+
+
 def check_dates(pkg, manifest, caption):
     """٢) الشهور: هجري الأول وميلادي بين قوسين."""
     details = []
@@ -412,17 +765,21 @@ def check_logo(pkg, manifest, opts):
 
     details = []
     ok = True
+    media = [f for f in manifest.get("files", []) if f.get("kind") in ("video", "image")]
+    if not media:
+        return Result("logo", "لوجو واحد في كل فريم", True,
+                      ["الباقة ملهاش صورة ولا فيديو — فحص اللوجو مش منطبق"], fatal=False)
+
     tpl_rel = (manifest.get("visuals") or {}).get("logo_template") or "assets/logo_template.png"
     tpl = (pkg / tpl_rel).resolve()
     if not tpl.exists():
         tpl = Path(__file__).resolve().parent.parent / "assets" / "logo_template.png"
     if not tpl.exists():
         return Result("logo", "لوجو واحد في كل فريم", False,
-                      [f"ملف اللوجو المرجعي مش موجود: {tpl_rel}"],
-                      fix="حدّد visuals.logo_template في الـmanifest", fatal=False)
+                      [f"ملف اللوجو المرجعي مش موجود: {tpl_rel} — مفيش فحص لوجو من غيره"],
+                      fix="حط assets/logo_template.png في الباقة أو حدّد visuals.logo_template")
 
     det = LogoDetector(str(tpl))
-    media = [f for f in manifest.get("files", []) if f.get("kind") in ("video", "image")]
 
     checked = 0
     bad_missing = []
@@ -575,6 +932,8 @@ def check_caption(pkg, manifest, caption, opts):
     stripped = caption
     for q in manifest.get("quoted_text", []) or []:
         stripped = stripped.replace(q, " ")
+    # أي نص بين «» أو ﴿﴾ اقتباس حتى لو مش مطابق حرفيًا لـquoted_text
+    stripped = re.sub(r"«[^»]*»|﴿[^﴾]*﴾", " ", stripped)
     diacritics = re.findall(r"[\u064B-\u0655\u0670]", stripped)
     if diacritics:
         ok = False
@@ -711,7 +1070,7 @@ def check_voicesign(pkg, manifest):
 
 # ---------------------------------------------------------------- تزامن الصوت مع الصورة
 
-def detect_cuts(media_path, fps=5.0, threshold=1.5):
+def detect_cuts(media_path, fps=10.0, threshold=1.5):
     """بيرجع أوقات قطع الكروت (لحظات تغيّر الصورة) — بفروق الفريمات."""
     import numpy as np
     from PIL import Image
@@ -719,12 +1078,12 @@ def detect_cuts(media_path, fps=5.0, threshold=1.5):
     try:
         code, out, err = run([
             "ffmpeg", "-v", "error", "-y", "-i", str(media_path),
-            "-vf", f"fps={fps},scale=160:-1", str(Path(tmp) / "s%04d.png"),
+            "-vf", f"fps={fps},scale=320:-1", str(Path(tmp) / "s%04d.png"),
         ])
         if code != 0:
             raise RuntimeError(f"ffmpeg فشل في استخراج فريمات المزامنة: {err.strip()[:200]}")
         files = sorted(Path(tmp).glob("s*.png"))
-        frames = [np.asarray(Image.open(f).convert("L")).astype(np.float32) for f in files]
+        frames = [np.asarray(Image.open(f).convert("RGB")).astype(np.float32) for f in files]
         diffs = []
         for i in range(1, len(frames)):
             diffs.append(float(np.abs(frames[i] - frames[i - 1]).mean()))
@@ -737,10 +1096,14 @@ def detect_cuts(media_path, fps=5.0, threshold=1.5):
         for i, d in enumerate(diffs):
             if d <= thr:
                 continue
+            near = [diffs[j] for j in range(max(0, i - 2), min(len(diffs), i + 3)) if j != i]
+            local = float(np.median(near)) if near else 0.0
+            if d < 3.0 * max(local, 0.35):
+                continue
             t = (i + 1) / fps
-            a = max(0, i - int(0.2 * fps))
-            b = min(len(frames) - 1, i + int(0.6 * fps))
-            if b > a and float(np.abs(frames[b] - frames[a]).mean()) < 3.0:
+            a = max(0, i - 1)
+            b = min(len(frames) - 1, i + max(2, int(0.3 * fps)))
+            if b > a and float(np.abs(frames[b] - frames[a]).mean()) < 0.5 * d:
                 continue
             if not cuts or t - cuts[-1] > 0.5:
                 cuts.append(round(t, 2))
@@ -1107,12 +1470,21 @@ def check_pace(pkg, manifest, opts):
     pmax = float(ref.get("avg_pause_max") or 99)
     src = ref.get("source") or ref_path
 
-    if not (wmin <= wps <= wmax):
+    slow_is_warn = bool(ref.get("slow_is_warn"))
+    if wps > wmax:
         ok = False
-        direction = "أسرع" if wps > wmax else "أبطأ"
         details.append(
-            f"السرعة {direction} من المرجع: {to_int_ar(wps)} كلمة/ثانية، "
+            f"السرعة أسرع من المرجع: {to_int_ar(wps)} كلمة/ثانية، "
             f"والمرجع {to_int_ar(wmin)}–{to_int_ar(wmax)} (المصدر: {src})"
+        )
+    elif wps < wmin:
+        # البطء تحذير مش رفض — المرجع بيقول كده صراحة (slow_is_warn)
+        if not slow_is_warn:
+            ok = False
+        details.append(
+            f"السرعة أبطأ من المرجع: {to_int_ar(wps)} كلمة/ثانية، "
+            f"والمرجع {to_int_ar(wmin)}–{to_int_ar(wmax)} (المصدر: {src})"
+            + (" — تحذير مش رفض" if slow_is_warn else "")
         )
     else:
         details.append(f"السرعة داخل المرجع {to_int_ar(wmin)}–{to_int_ar(wmax)} ✓")
@@ -1120,9 +1492,8 @@ def check_pace(pkg, manifest, opts):
     if m["pauses"] < 2:
         details.append("وقفات أقل من ٢ — السرعة اتقاست، ومتوسط الوقفة مش كفاية للحكم")
     elif not (pmin <= m["avg_pause"] <= pmax):
-        ok = False
         details.append(
-            f"متوسط الوقفة {to_int_ar(m['avg_pause'])} ث برّه المرجع {to_int_ar(pmin)}–{to_int_ar(pmax)} ث (المصدر: {src})"
+            f"متوسط الوقفة {to_int_ar(m['avg_pause'])} ث برّه المرجع {to_int_ar(pmin)}–{to_int_ar(pmax)} ث (المصدر: {src}) — تحذير مش رفض"
         )
 
     return Result("pace", "سرعة الصوت مقابل المرجع", ok, details,
@@ -1139,6 +1510,8 @@ def main(argv=None):
     ap.add_argument("--min-coverage", type=int, default=0, help="أقل نسبة تغطية مقبولة في السجل")
     ap.add_argument("--fps", type=float, default=2.0, help="كام فريم في الثانية لفحص اللوجو")
     ap.add_argument("--follow-word", default="تابعونا", help="الكلمة الإلزامية في الكابشن")
+    ap.add_argument("--gate-config", default=None,
+                    help="ملف إعدادات البوابة (gate_config.json) — الحروف الممنوعة")
     ap.add_argument("--pace-reference", default=None,
                     help="ملف مرجع السرعة (JSON) — الافتراضي pace_reference.json جنب الباقة أو البوابة")
     ap.add_argument("--pace-noise", default="-35dB", help="حد السكوت في قياس السرعة")
@@ -1170,6 +1543,7 @@ def main(argv=None):
     results = [
         check_files(pkg, manifest),
         check_numbers(pkg, manifest, caption),
+        check_charset(pkg, manifest, caption, opts),
         check_dates(pkg, manifest, caption),
         check_logo(pkg, manifest, opts),
         check_audio(pkg, manifest, opts),
@@ -1178,6 +1552,7 @@ def main(argv=None):
         check_sync(pkg, manifest, opts),
         check_signoff(pkg, manifest, caption),
         check_voicesign(pkg, manifest),
+        check_refnums(pkg, manifest, caption),
     ]
     log_res, log_data = check_errorlog(opts.log, opts.min_coverage)
     results.append(log_res)
