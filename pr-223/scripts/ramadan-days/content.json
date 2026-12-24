@@ -1,0 +1,717 @@
+{
+  "axes": [
+    [
+      "العلم وتصحيح الفهم",
+      "Knowledge and correcting understanding"
+    ],
+    [
+      "العقيدة",
+      "Creed"
+    ],
+    [
+      "العبادة وإقامتها",
+      "Worship and establishing it"
+    ],
+    [
+      "الأخلاق الفردية: صدق وأمانة وحياء",
+      "Personal character: truthfulness, trust, modesty"
+    ],
+    [
+      "الأسرة وبر الوالدين وصلة الرحم",
+      "Family, parents and kin"
+    ],
+    [
+      "إصلاح ذات البين والصلح بين الناس",
+      "Reconciliation and peace between people"
+    ],
+    [
+      "الأمر بالمعروف بأدبه",
+      "Enjoining good, with good manners"
+    ],
+    [
+      "المال: الحلال والصدقة",
+      "Money: the lawful, and charity"
+    ],
+    [
+      "الوقت والعمل والإتقان",
+      "Time, work and doing it well"
+    ],
+    [
+      "الرحمة والعدل مع الضعيف والجار",
+      "Mercy and justice toward the weak and the neighbour"
+    ]
+  ],
+  "days": [
+    {
+      "day": 1,
+      "axis": 1,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19038/%D8%A8%D9%8A%D8%A7%D9%86-%D9%81%D8%B6%D9%84-%D8%A7%D9%84%D8%B9%D9%84%D9%85-%D9%88%D8%B4%D9%85%D9%88%D9%84%D9%8A%D8%AA%D9%87-%D9%84%D9%84%D8%B9%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AF%D9%86%D9%8A%D9%88%D9%8A%D8%A9",
+      "source_title": "بيان فضل العلم وشموليته للعلوم الدينية والدنيوية",
+      "action_ar": "اقرا تفسير آية واحدة من مصدر موثوق، واكتب سؤالًا عن اللي لسه مش واضح لك.",
+      "action_en": "Read a trusted explanation of one verse and write down one question you still have.",
+      "surah": 58,
+      "verse": 11
+    },
+    {
+      "day": 2,
+      "axis": 1,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17809/%D9%81%D8%B6%D9%84-%D8%A7%D9%84%D8%B9%D9%84%D9%85-%D9%88%D9%85%D9%83%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D8%B9%D9%84%D9%85%D8%A7%D8%A1-%D9%81%D9%8A-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85",
+      "source_title": "فضل العلم ومكانة العلماء في الإسلام",
+      "action_ar": "اختار مسألة واحدة بتتكرر عليك في يومك، واسأل عنها عالمًا أو اقرأ فيها عشر دقايق النهاردة.",
+      "action_en": "Pick one question that keeps coming up in your day, and ask a scholar about it or read for ten minutes today.",
+      "text": "مَنْ يُرِدِ اللهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ",
+      "collection": "BM"
+    },
+    {
+      "day": 3,
+      "axis": 1,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/18145/%D8%AA%D8%B1%D8%BA%D9%8A%D8%A8-%D8%A7%D9%84%D9%88%D8%B1%D8%AB%D8%A9-%D9%81%D9%8A-%D9%86%D8%B4%D8%B1-%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D9%85%D9%8A%D8%AA-%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D9%85%D9%86-%D9%83%D8%AA%D9%85%D9%87",
+      "source_title": "ترغيب الورثة في نشر علم الميت والتحذير من كتمه",
+      "action_ar": "شارك حد مهارة واحدة بتعرفها وعايز يتعلمها.",
+      "action_en": "Teach someone one skill they want to learn.",
+      "text": "إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أوْ عِلْمٍ يُنْتَفَعُ بِهِ، أوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ",
+      "collection": "M"
+    },
+    {
+      "day": 4,
+      "axis": 1,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19670/%D8%A8%D9%8A%D8%A7%D9%86-%D9%85%D8%B9%D9%86%D9%89-%D8%AD%D8%AF%D9%8A%D8%AB-%C2%AB%D9%85%D9%8E%D9%86-%D8%AF%D8%B9%D8%A7-%D8%A5%D9%84%D9%89-%D9%87%D8%AF%D9%89-%D9%83%D8%A7%D9%86-%D9%84%D9%87-%D9%85%D9%86-%D8%A7%D9%84%D8%A3%D8%AC%D8%B1-%D9%85%D8%AB%D9%84-%D8%A3%D8%AC%D9%88%D8%B1-%D9%85%D9%86-%D8%AA%D8%A8%D8%B9%D9%87%C2%BB",
+      "source_title": "بيان معنى حديث: «مَن دعا إلى هدى كان له من الأجر مثل أجور من تبعه»",
+      "action_ar": "ابعت لحد واحد فايدة واحدة اتعلمتها، واذكر مصدرها.",
+      "action_en": "Send one person a single useful thing you learned, and name its source.",
+      "text": "مَنْ دَعَا إِلَى هُدًى، كَانَ لَهُ مِنَ الْأَجْرِ مِثْلُ أُجُورِ مَنْ تَبِعَهُ، لَا يَنْقُصُ ذَلِكَ مِنْ أُجُورِهِمْ شَيْئًا",
+      "collection": "M"
+    },
+    {
+      "day": 5,
+      "axis": 1,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17514/%D8%A7%D9%84%D8%AD%D8%AB-%D8%B9%D9%84%D9%89-%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D9%83%D8%A8%D8%A7%D8%B1-%D9%88%D9%85%D8%AD%D9%88-%D8%A3%D9%85%D9%8A%D8%AA%D9%87%D9%85",
+      "source_title": "الحث على تعليم الكبار ومحو أميتهم",
+      "action_ar": "اختار معلومة واحدة حابب تتعلمها، وابدأ تقرا عنها النهارده.",
+      "action_en": "Pick one thing you want to learn and start reading about it today.",
+      "surah": 20,
+      "verse": 114
+    },
+    {
+      "day": 6,
+      "axis": 1,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19811/%D8%A7%D9%84%D8%AD%D8%AB-%D8%B9%D9%84%D9%89-%D8%B7%D9%84%D8%A8-%D8%A7%D9%84%D8%B9%D9%84%D9%85-%D9%88%D8%A8%D9%8A%D8%A7%D9%86-%D8%A3%D9%87%D9%85%D9%8A%D8%AA%D9%87-%D9%88%D9%85%D9%83%D8%A7%D9%86%D8%AA%D9%87-%D9%81%D9%8A-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85",
+      "source_title": "الحث على طلب العلم وبيان أهميته ومكانته في الإسلام",
+      "action_ar": "اسمع أول عشر دقايق من درس في موضوع محتاج تفهمه النهارده.",
+      "action_en": "Listen to the first ten minutes of a lesson on a topic you want to understand.",
+      "surah": 39,
+      "verse": 9
+    },
+    {
+      "day": 7,
+      "axis": 2,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19810/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AD%D9%82%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85-%D9%88%D8%A7%D9%84%D8%A5%D9%8A%D9%85%D8%A7%D9%86-%D9%88%D8%A7%D9%84%D9%81%D8%B1%D9%82-%D8%A8%D9%8A%D9%86%D9%87%D9%85%D8%A7",
+      "source_title": "بيان حقيقة الإسلام والإيمان والفرق بينهما",
+      "action_ar": "اقرا شرح دار الإفتاء لأركان الإيمان من اللينك اللي فوق.",
+      "action_en": "Read Dar al-Ifta’s explanation of the articles of faith at the link above.",
+      "surah": 4,
+      "verse": 136
+    },
+    {
+      "day": 8,
+      "axis": 2,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17927/%D8%A8%D9%8A%D8%A7%D9%86-%D9%81%D8%B6%D9%84-%D9%85%D8%AD%D8%A8%D8%A9-%D8%A7%D9%84%D9%86%D8%A8%D9%8A-%D8%B9%D9%84%D9%8A%D9%87-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D9%88%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85",
+      "source_title": "بيان فضل محبة النبي عليه الصلاة والسلام",
+      "action_ar": "اقرا صفحة من سيرة النبي النهارده.",
+      "action_en": "Read a page from the life of the Prophet today.",
+      "text": "فَوَالَّذِي نَفْسِي بِيَدِهِ لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى أَكُونَ أَحَبَّ إِلَيْهِ مِنْ وَالِدِهِ وَوَلَدِهِ",
+      "collection": "B"
+    },
+    {
+      "day": 9,
+      "axis": 2,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/11603/%D8%A7%D9%84%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%85%D9%86-%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86-%D8%AD%D8%AA%D9%89-%D9%8A%D9%83%D9%88%D9%86-%D9%85%D8%A4%D9%85%D9%86%D9%8B%D8%A7",
+      "source_title": "المطلوب من الإنسان حتى يكون مؤمنًا",
+      "action_ar": "خصص دقيقتين تتدبر في معنى الآية: العبادة لله وحده.",
+      "action_en": "Take two minutes to reflect on the verse: worship is for God alone.",
+      "surah": 19,
+      "verse": 65
+    },
+    {
+      "day": 10,
+      "axis": 2,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17315/%D9%85%D9%81%D9%87%D9%88%D9%85-%D8%A7%D9%84%D8%B9%D8%AF%D8%AF-%D9%81%D9%8A-%D8%AD%D8%AF%D9%8A%D8%AB-%C2%AB%D8%A5%D9%86-%D9%84%D9%84%D9%87-%D8%AA%D8%B3%D8%B9%D8%A9-%D9%88%D8%AA%D8%B3%D8%B9%D9%8A%D9%86-%D8%A7%D8%B3%D9%85%D9%8B%D8%A7%C2%BB",
+      "source_title": "مفهوم العدد في حديث «إن لله تسعة وتسعين اسمًا»",
+      "action_ar": "اختار اسمًا من أسماء الله وادعي ربنا بيه النهارده.",
+      "action_en": "Choose one of God’s names and call on Him by it in a supplication today.",
+      "text": "إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا مَنْ أَحْصَاهَا دَخَلَ الجَنَّةَ",
+      "collection": "BM"
+    },
+    {
+      "day": 11,
+      "axis": 2,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/18007/%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D8%B9%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%AA%D8%B4%D8%AF%D8%AF",
+      "source_title": "تحذير الشريعة الإسلامية من التشدد",
+      "action_ar": "اختار موقفًا من سيرة النبي ظهر فيه رحمته بالناس واقرا عنه.",
+      "action_en": "Read about one moment in the Prophet’s life when he showed mercy to others.",
+      "surah": 21,
+      "verse": 107
+    },
+    {
+      "day": 12,
+      "axis": 2,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17809/%D9%81%D8%B6%D9%84-%D8%A7%D9%84%D8%B9%D9%84%D9%85-%D9%88%D9%85%D9%83%D8%A7%D9%86%D8%A9-%D8%A7%D9%84%D8%B9%D9%84%D9%85%D8%A7%D8%A1-%D9%81%D9%8A-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85",
+      "source_title": "فضل العلم ومكانة العلماء في الإسلام",
+      "action_ar": "اقرا معنى الشهادة من شرح موثوق النهارده.",
+      "action_en": "Read a trusted explanation of the testimony of faith today.",
+      "surah": 3,
+      "verse": 18
+    },
+    {
+      "day": 13,
+      "axis": 3,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/15469/%D8%AD%D8%AF%D9%8A%D8%AB-%D9%85%D9%86-%D9%84%D9%85-%D8%AA%D9%86%D9%87%D9%87-%D8%B5%D9%84%D8%A7%D8%AA%D9%87-%D8%B9%D9%86-%D8%A7%D9%84%D9%81%D8%AD%D8%B4%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D9%85%D9%86%D9%83%D8%B1-%D9%81%D9%84%D8%A7-%D8%B5%D9%84%D8%A7%D8%A9-%D9%84%D9%87",
+      "source_title": "حديث من لم تنهه صلاته عن الفحشاء والمنكر فلا صلاة له",
+      "action_ar": "رتّب ميعاد مشوار واحد النهارده بحيث تسيب وقت للصلاة.",
+      "action_en": "Plan one errand today so you leave time to pray.",
+      "surah": 29,
+      "verse": 45
+    },
+    {
+      "day": 14,
+      "axis": 3,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17478/%D8%A8%D9%8A%D8%A7%D9%86-%D8%A7%D9%84%D8%B3%D9%86%D9%86-%D8%A7%D9%84%D8%B1%D9%88%D8%A7%D8%AA%D8%A8-%D9%88%D8%A7%D9%84%D8%AA%D8%B1%D8%BA%D9%8A%D8%A8-%D9%81%D9%8A%D9%87%D8%A7",
+      "source_title": "بيان السنن الرواتب والترغيب فيها",
+      "action_ar": "صلّي سنة الظهر البَعدية النهارده.",
+      "action_en": "Pray the regular voluntary prayer after Dhuhr today.",
+      "text": "مَنْ صَلَّى اثْنَتَيْ عَشْرَةَ رَكْعَةً فِي يَوْمٍ وَلَيْلَةٍ بُنِيَ لَهُ بِهِنَّ بَيْتٌ فِي الجَنَّةِ",
+      "collection": "M"
+    },
+    {
+      "day": 15,
+      "axis": 3,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19629/%D8%A8%D9%8A%D8%A7%D9%86-%D9%85%D8%B9%D9%86%D9%89-%D8%AD%D8%AF%D9%8A%D8%AB-%C2%AB%D8%A3%D8%AD%D8%A8-%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%85-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%84%D9%87-%D8%B5%D9%8A%D8%A7%D9%85-%D8%AF%D8%A7%D9%88%D8%AF%C2%BB",
+      "source_title": "بيان معنى حديث: «أحب الصيام إلى الله صيام داود»",
+      "action_ar": "لو تقدر تصوم نافلة، حدد يوم مناسب لصيامها الأسبوع ده.",
+      "action_en": "If you can fast voluntarily, pick a suitable day for it this week.",
+      "text": "إِنَّ أَحَبَّ الصِّيَامِ إِلَى اللهِ، صِيَامُ دَاوُدَ، وَأَحَبَّ الصَّلَاةِ إِلَى اللهِ، صَلَاةُ دَاوُدَ عَلَيْهِ السَّلَام، كَانَ يَنَامُ نِصْفَ اللَّيْلِ، وَيَقُومُ ثُلُثَهُ، وَيَنَامُ سُدُسَهُ، وَكَانَ يَصُومُ يَوْمًا، وَيُفْطِرُ يَوْمًا",
+      "collection": "BM"
+    },
+    {
+      "day": 16,
+      "axis": 3,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/20510/%D9%85%D8%B9%D9%86%D9%89-%D8%AD%D8%AF%D9%8A%D8%AB-%C2%AB%D9%85%D9%86-%D8%AA%D8%B1%D9%83-%D8%B5%D9%84%D8%A7%D8%A9-%D8%A7%D9%84%D8%B9%D8%B5%D8%B1-%D9%81%D9%82%D8%AF-%D8%AD%D8%A8%D8%B7-%D8%B9%D9%85%D9%84%D9%87%C2%BB-%D9%88%D9%85%D8%B9%D9%86%D9%89-%D8%A5%D8%AD%D8%A8%D8%A7%D8%B7-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%81%D9%8A%D9%87",
+      "source_title": "معنى حديث: «من ترك صلاة العصر فقد حبط عمله» ومعنى إحباط العمل فيه",
+      "action_ar": "حط منبه لصلاة العصر النهاردة، وصلّيها في وقتها.",
+      "action_en": "Set an alarm for Asr today and pray it on time.",
+      "text": "مَنْ تَرَكَ صَلَاةَ العَصْرِ فَقَدْ حَبِطَ عَمَلُهُ",
+      "collection": "B"
+    },
+    {
+      "day": 17,
+      "axis": 3,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/18007/%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D8%B9%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%AA%D8%B4%D8%AF%D8%AF",
+      "source_title": "تحذير الشريعة الإسلامية من التشدد",
+      "action_ar": "لو عندك مشقة في عبادة، اكتب سؤال محدد عنها واسأله لدار الإفتاء.",
+      "action_en": "If an act of worship is difficult for you, write down a specific question and ask Dar al-Ifta.",
+      "text": "إِنَّ الدِّينَ يُسْرٌ، وَلَنْ يُشَادَّ الدِّينَ أَحَدٌ إِلَّا غَلَبَهُ، فَسَدِّدُوا وَقَارِبُوا، وَأَبْشِرُوا، وَاسْتَعِينُوا بِالْغَدْوَةِ وَالرَّوْحَةِ وَشَيْءٍ مِنَ الدُّلْجَةِ",
+      "collection": "B"
+    },
+    {
+      "day": 18,
+      "axis": 3,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/20071/%D9%85%D8%B9%D9%86%D9%89-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A7%D9%84%D9%82%D8%AF%D8%B3%D9%8A-%C2%AB%D8%A5%D9%84%D8%A7-%D8%A7%D9%84%D8%B5%D9%88%D9%85-%D9%81%D8%A5%D9%86%D9%87-%D9%84%D9%8A%C2%BB",
+      "source_title": "معنى الحديث القدسي: «إلا الصوم فإنه لي»",
+      "action_ar": "لو صايم النهارده، خليك مركز على نيتك ومش محتاج تتكلم عن صيامك.",
+      "action_en": "If you’re fasting today, keep your intention in mind; there’s no need to announce your fast.",
+      "text": "كُلُّ عَمَلِ ابْنِ آدَمَ لَهُ إِلَّا الصَّوْمَ، فَإِنَّهُ لِي وَأَنَا أَجْزِي بِهِ، وَلَخُلُوفُ فَمِ الصَّائِمِ أَطْيَبُ عِنْدَ اللَّهِ مِنْ رِيحِ المِسْكِ",
+      "collection": "BM"
+    },
+    {
+      "day": 19,
+      "axis": 4,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19158/%D9%85%D8%A7-%D9%88%D8%B1%D8%AF-%D9%81%D9%8A-%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D9%85%D9%86-%D8%A7%D9%84%D8%AD%D8%AB-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%88%D9%81%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D8%B9%D9%87%D9%88%D8%AF-%D9%88%D8%AD%D9%81%D8%B8-%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%86%D8%A7%D8%AA",
+      "source_title": "ما ورد في نصوص الشرع من الحث على الوفاء بالعهود وحفظ الأمانات",
+      "action_ar": "وفّي بوعد صغير وعدت بيه حد النهارده، حتى لو كان ميعاد.",
+      "action_en": "Keep one small promise you made today, even if it is only a time you agreed on.",
+      "surah": 23,
+      "verse": 8
+    },
+    {
+      "day": 20,
+      "axis": 4,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19047/%D8%A7%D9%84%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D9%83%D8%B0%D8%A8-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%B2%D8%A7%D8%AD",
+      "source_title": "التحذير من الكذب في المزاح",
+      "action_ar": "لو قابلت طفل من العيلة النهارده، اسأله بلطف عن حاجة بيحبها.",
+      "action_en": "If you see a child in your family today, ask them kindly about something they like.",
+      "excerpt": true,
+      "text": "أَبَا عُمَيْرٍ مَا فَعَلَ النُّغَيْرُ",
+      "collection": "BM"
+    },
+    {
+      "day": 21,
+      "axis": 4,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19158/%D9%85%D8%A7-%D9%88%D8%B1%D8%AF-%D9%81%D9%8A-%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D9%85%D9%86-%D8%A7%D9%84%D8%AD%D8%AB-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%88%D9%81%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D8%B9%D9%87%D9%88%D8%AF-%D9%88%D8%AD%D9%81%D8%B8-%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%86%D8%A7%D8%AA",
+      "source_title": "ما ورد في نصوص الشرع من الحث على الوفاء بالعهود وحفظ الأمانات",
+      "action_ar": "رجّع حاجة مستعارة أو أمانة موجودة عندك.",
+      "action_en": "Return something you borrowed or were asked to look after.",
+      "surah": 4,
+      "verse": 58
+    },
+    {
+      "day": 22,
+      "axis": 4,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/24453/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AD%D8%B1%D9%85%D8%A9-%D8%AA%D8%B9%D9%85%D8%AF-%D9%86%D8%B4%D8%B1-%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%83%D8%A7%D8%B0%D8%A8%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B6%D9%84%D9%84%D8%A9",
+      "source_title": "بيان حرمة تعمد نشر الأخبار الكاذبة والمعلومات المضللة",
+      "action_ar": "لو قلت معلومة غلط قبل كده، صحّحها بهدوء للشخص اللي سمعها منك.",
+      "action_en": "If you passed along incorrect information, correct it calmly with the person who heard it from you.",
+      "text": "إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ، وَإِنَّ الرَّجُلَ لَيَصْدُقُ حَتَّى يَكُونَ صِدِّيقًا، وَإِنَّ الْكَذِبَ يَهْدِي إِلَى الْفُجُورِ، وَإِنَّ الْفُجُورَ يَهْدِي إِلَى النَّارِ، وَإِنَّ الرَّجُلَ لَيَكْذِبُ حَتَّى يُكْتَبَ عِنْدَ اللهِ كَذَّابًا",
+      "collection": "B"
+    },
+    {
+      "day": 23,
+      "axis": 4,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17479/%D8%A7%D9%84%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D8%BA%D8%AF%D8%B1-%D9%88%D9%86%D9%82%D8%B6-%D8%A7%D9%84%D8%B9%D9%87%D8%AF",
+      "source_title": "التحذير من الغدر ونقض العهد",
+      "action_ar": "في خلاف بسيط النهارده، اتكلم عن اللي حصل من غير ما تجرح الشخص.",
+      "action_en": "In a minor disagreement today, stick to what happened instead of attacking the person.",
+      "text": "أَرْبَعُ خِلَالٍ مَنْ كُنَّ فِيهِ كَانَ مُنَافِقًا خَالِصًا: مَنْ إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا عَاهَدَ غَدَرَ، وَإِذَا خَاصَمَ فَجَرَ، وَمَنْ كَانَتْ فِيهِ خَصْلَةٌ مِنْهُنَّ كَانَتْ فِيهِ خَصْلَةٌ مِنَ النِّفَاقِ حَتَّى يَدَعَهَا",
+      "collection": "BM"
+    },
+    {
+      "day": 24,
+      "axis": 4,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/18063/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%87%D8%B1%D8%A9-%D8%A8%D8%A7%D9%84%D8%B0%D9%86%D9%88%D8%A8-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B5%D9%8A-%D9%88%D8%A8%D9%8A%D8%A7%D9%86-%D8%AE%D8%B7%D9%88%D8%B1%D8%A9-%D8%B0%D9%84%D9%83",
+      "source_title": "حكم المجاهرة بالذنوب والمعاصي وبيان خطورة ذلك",
+      "action_ar": "لو كنت هتحكي عن غلطة قديمة على سبيل التفاخر، سيب الحكاية.",
+      "action_en": "If you were about to boast about a past mistake, leave that story out.",
+      "excerpt": true,
+      "text": "كُلُّ أُمَّتِي مُعَافًى إِلَّا الْمُجَاهِرِينَ",
+      "collection": "BM"
+    },
+    {
+      "day": 25,
+      "axis": 5,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17872/%D8%A7%D9%87%D8%AA%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%81-%D8%A8%D8%A8%D8%B1-%D8%A7%D9%84%D9%88%D8%A7%D9%84%D8%AF%D9%8A%D9%86-%D9%81%D9%8A-%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9-%D9%88%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D9%85%D9%85%D8%A7%D8%AA",
+      "source_title": "اهتمام الشرع الشريف ببر الوالدين في الحياة وبعد الممات",
+      "action_ar": "لو أحد والديك عايش، اتصل بيه النهارده واسمعه من غير استعجال.",
+      "action_en": "If one of your parents is alive, call them today and listen without rushing.",
+      "surah": 17,
+      "verse": 23
+    },
+    {
+      "day": 26,
+      "axis": 5,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17797/%D8%A7%D9%84%D8%AD%D8%AB-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%AF%D8%B9%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%BA%D9%81%D8%A7%D8%B1-%D9%84%D9%84%D9%88%D8%A7%D9%84%D8%AF%D9%8A%D9%86-%D8%A8%D8%B9%D8%AF-%D9%85%D9%88%D8%AA%D9%87%D9%85%D8%A7",
+      "source_title": "الحث على الدعاء والاستغفار للوالدين بعد موتهما",
+      "action_ar": "ادعي لوالديك النهارده بالرحمة.",
+      "action_en": "Pray for mercy for your parents today.",
+      "surah": 17,
+      "verse": 24
+    },
+    {
+      "day": 27,
+      "axis": 5,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17375/%D8%A7%D9%84%D8%AD%D8%AB-%D8%B9%D9%84%D9%89-%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D9%82%D8%A7%D8%B1%D8%A8-%D9%88%D8%A7%D9%84%D8%A3%D8%B5%D8%AF%D9%82%D8%A7%D8%A1-%D9%88%D8%B5%D9%84%D8%AA%D9%87%D9%85",
+      "source_title": "الحث على زيارة الأقارب والأصدقاء وصلتهم",
+      "action_ar": "زور قريب أو صديق ما شفتهوش من مدة، ولو عشر دقايق.",
+      "action_en": "Visit a relative or friend you have not seen in a while, even for ten minutes.",
+      "text": "إنَّ رَجُلًا زَارَ أَخًا لَهُ فِي قَرْيَةٍ أُخْرَى، فَأَرْصَدَ اللهُ لَهُ عَلَى مَدْرَجَتِهِ مَلَكًا، فَلَمَّا أَتَى عَلَيْهِ قَالَ: أَيْنَ تُرِيدُ؟ قَالَ: أُرِيدُ أَخًا لِي فِي هَذِهِ الْقَرْيَةِ، قَالَ: هَلْ لَكَ عَلَيْهِ مِنْ نِعْمَةٍ تَرُبُّهَا؟ قَالَ: لَا، غَيْرَ أَنِّي أَحْبَبْتُهُ فِي اللهِ عَزَّ وَجَلَّ، قَالَ: فَإِنِّي رَسُولُ اللهِ إِلَيْكَ، بِأَنَّ اللهَ قَدْ أَحَبَّكَ كَمَا أَحْبَبْتَهُ فِيهِ",
+      "collection": "M"
+    },
+    {
+      "day": 28,
+      "axis": 5,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/18547/%D8%AD%D8%AB-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%81-%D8%B9%D9%84%D9%89-%D8%AD%D8%B3%D9%86-%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D9%85%D9%84%D8%A9-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D8%B2%D9%88%D8%AC%D9%8A%D9%86",
+      "source_title": "حث الشرع الشريف على حسن المعاملة بين الزوجين",
+      "action_ar": "اعمل حاجة صغيرة لأهل بيتك النهاردة من غير ما يطلبوا.",
+      "action_en": "Do one small thing for your household today before anyone asks.",
+      "excerpt": true,
+      "text": "إِنَّ اللهَ كَتَبَ الْإِحْسَانَ عَلَى كُلِّ شَيءٍ",
+      "collection": "M"
+    },
+    {
+      "day": 29,
+      "axis": 5,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17527/%D9%88%D8%A7%D8%AC%D8%A8-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D8%A9-%D8%AA%D8%AC%D8%A7%D9%87-%D8%A3%D9%88%D9%84%D8%A7%D8%AF%D9%87%D8%A7-%D9%81%D9%8A-%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9",
+      "source_title": "واجب الأسرة تجاه أولادها في الرعاية والتربية",
+      "action_ar": "اقعد مع ولدك أو أخوك الصغير ربع ساعة، واسأله عن يومه.",
+      "action_en": "Sit with your child or younger sibling for a quarter of an hour and ask about their day.",
+      "excerpt": true,
+      "text": "كُلُّكُمْ رَاعٍ وَمَسْئُولٌ عَنْ رَعِيَّتِهِ؛ فَالإِمَامُ رَاعٍ وَهُوَ مَسْئُولٌ عَنْ رَعِيَّتِهِ، وَالرَّجُلُ فِي أَهْلِهِ رَاعٍ وَهُوَ مَسْئُولٌ عَنْ رَعِيَّتِهِ، وَالمَرْأَةُ فِي بَيْتِ زَوْجِهَا رَاعِيَةٌ وَهِيَ مَسْئُولَةٌ عَنْ رَعِيَّتِهَا",
+      "collection": "BM"
+    },
+    {
+      "day": 30,
+      "axis": 5,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19083/%D8%AD%D9%83%D9%85-%D9%85%D9%86%D8%B9-%D8%A7%D9%84%D8%B2%D9%88%D8%AC-%D8%B2%D9%88%D8%AC%D8%AA%D9%87-%D9%85%D9%86-%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%A3%D9%87%D9%84%D9%87%D8%A7-%D9%88%D8%B6%D9%88%D8%A7%D8%A8%D8%B7-%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9",
+      "source_title": "حكم منع الزوج زوجته من زيارة أهلها وضوابط تنظيم الزيارة",
+      "action_ar": "اشكر زوجك أو زوجتك على حاجة بسيطة بيعملها.",
+      "action_en": "Thank your spouse for one small thing they do.",
+      "surah": 30,
+      "verse": 21
+    },
+    {
+      "day": 31,
+      "axis": 6,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/20173/%D8%A8%D9%8A%D8%A7%D9%86-%D9%81%D8%B6%D9%84-%D8%A7%D9%84%D8%B9%D9%81%D9%88-%D8%B9%D9%86-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%A1-%D9%88%D9%85%D8%B3%D8%A7%D9%85%D8%AD%D8%AA%D9%87-%D8%B9%D9%86%D8%AF-%D8%A7%D9%84%D9%82%D8%AF%D8%B1%D8%A9",
+      "source_title": "بيان فضل العفو عن المسيء ومسامحته عند القدرة",
+      "action_ar": "اختار زعل بسيط تقدر تعدّيه من غير ما تتنازل عن حق أو أمان.",
+      "action_en": "Let go of one small grievance you can put behind you without giving up your rights or safety.",
+      "surah": 42,
+      "verse": 40
+    },
+    {
+      "day": 32,
+      "axis": 6,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/20173/%D8%A8%D9%8A%D8%A7%D9%86-%D9%81%D8%B6%D9%84-%D8%A7%D9%84%D8%B9%D9%81%D9%88-%D8%B9%D9%86-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%A1-%D9%88%D9%85%D8%B3%D8%A7%D9%85%D8%AD%D8%AA%D9%87-%D8%B9%D9%86%D8%AF-%D8%A7%D9%84%D9%82%D8%AF%D8%B1%D8%A9",
+      "source_title": "بيان فضل العفو عن المسيء ومسامحته عند القدرة",
+      "action_ar": "لو غلطت في حق حد، اعتذر له بكلمة واضحة من غير تبرير.",
+      "action_en": "If you wronged someone, give them a clear apology without making excuses.",
+      "text": "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ، وَمَا زَادَ اللهُ عَبْدًا بِعَفْوٍ إِلَّا عِزًّا، وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلَّا رَفَعَهُ اللهُ",
+      "collection": "M"
+    },
+    {
+      "day": 33,
+      "axis": 6,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/20201/%D8%A3%D9%82%D9%84-%D9%85%D8%A7-%D9%8A%D8%AA%D8%AD%D9%82%D9%82-%D8%A8%D9%87-%D9%82%D8%B7%D8%B9-%D8%A7%D9%84%D8%AE%D8%B5%D8%A7%D9%85-%D9%88%D8%A7%D9%84%D8%AE%D8%B1%D9%88%D8%AC-%D9%85%D9%86-%D8%A7%D9%84%D9%87%D8%AC%D8%B1%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D9%86%D9%87%D9%8A-%D8%B9%D9%86%D9%87",
+      "source_title": "أقل ما يتحقق به قطع الخصام والخروج من الهجران المنهي عنه",
+      "action_ar": "ابدأ بالسلام على حد بينكم خلاف بسيط لو التواصل آمن.",
+      "action_en": "Be the first to greet someone you have a minor disagreement with, if it is safe to contact them.",
+      "text": "لَا تَدْخُلُونَ الْجَنَّةَ حَتَّى تُؤْمِنُوا، وَلَا تُؤْمِنُوا حَتَّى تَحَابُّوا، أَوَلَا أَدُلُّكُمْ عَلَى شَيْءٍ إِذَا فَعَلْتُمُوهُ تَحَابَبْتُمْ؟ أَفْشُوا السَّلَامَ بَيْنَكُمْ",
+      "collection": "M"
+    },
+    {
+      "day": 34,
+      "axis": 6,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19987/%D9%85%D8%A7-%D9%88%D8%B1%D8%AF-%D9%81%D9%8A-%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D9%85%D9%86-%D8%A7%D9%84%D8%AD%D8%AB-%D8%B9%D9%84%D9%89-%D8%A5%D8%AD%D8%B3%D8%A7%D9%86-%D8%A7%D9%84%D8%B8%D9%86-%D8%A8%D8%A7%D9%84%D8%A2%D8%AE%D8%B1%D9%8A%D9%86",
+      "source_title": "ما ورد في نصوص الشرع من الحث على إحسان الظن بالآخرين",
+      "action_ar": "لو الكلام في قعدة راح لعيب حد مش موجود، غيّر موضوع الكلام.",
+      "action_en": "If the conversation turns to the faults of someone who isn’t there, change the subject.",
+      "surah": 49,
+      "verse": 12
+    },
+    {
+      "day": 35,
+      "axis": 6,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19104/%D8%AD%D8%AB-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D9%86%D8%A7%D8%B3-%D9%88%D8%A8%D9%8A%D8%A7%D9%86-%D9%81%D8%B6%D9%84%D9%87",
+      "source_title": "حث الإسلام على التعاون بين الناس وبيان فضله",
+      "action_ar": "اعرض مساعدة بسيطة على حد بينك وبينه فتور، لو التواصل مناسب.",
+      "action_en": "Offer one small help to someone you’ve grown distant from, if it is appropriate to contact them.",
+      "text": "الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ بَعْضًا",
+      "collection": "BM"
+    },
+    {
+      "day": 36,
+      "axis": 6,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/18735/%D8%A7%D9%84%D8%AA%D9%88%D9%81%D9%8A%D9%82-%D8%A8%D9%8A%D9%86-%D9%85%D8%A7-%D9%88%D8%B1%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%85%D8%AD%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%AD%D9%82%D9%88%D9%82-%D9%88%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9-%D8%B9%D9%84%D9%8A%D9%87%D8%A7",
+      "source_title": "التوفيق بين ما ورد في الشرع من المسامحة في الحقوق والمحافظة عليها",
+      "action_ar": "لو سخنت في نقاش، اقف لحظة قبل ما ترد.",
+      "action_en": "If a conversation gets heated, pause before you reply.",
+      "surah": 3,
+      "verse": 134
+    },
+    {
+      "day": 37,
+      "axis": 7,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17404/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%A3%D9%85%D8%B1-%D8%A8%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D9%88%D9%81-%D9%88%D8%A7%D9%84%D9%86%D9%87%D9%8A-%D8%B9%D9%86-%D8%A7%D9%84%D9%85%D9%86%D9%83%D8%B1-%D9%88%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%D9%87-%D9%88%D9%85%D8%B1%D8%A7%D8%AA%D8%A8%D9%87",
+      "source_title": "حكم الأمر بالمعروف والنهي عن المنكر وضوابطه ومراتبه",
+      "action_ar": "قبل ما تنصح في مسألة دينية، راجع مصدر موثوق عشان تتأكد من المعلومة.",
+      "action_en": "Before advising someone on a religious matter, verify the information with a trusted source.",
+      "surah": 12,
+      "verse": 108
+    },
+    {
+      "day": 38,
+      "axis": 7,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/24250/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D9%86%D8%B5%D9%8A%D8%AD%D8%A9-%D9%88%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%D9%87%D8%A7",
+      "source_title": "شروط النصيحة وضوابطها",
+      "action_ar": "لو حد طلب رأيك في حاجة، قوله له بينك وبينه وبأسلوب هادي.",
+      "action_en": "If someone asks for your advice, give it calmly and in private.",
+      "excerpt": true,
+      "text": "الدِّينُ النَّصِيحَةُ",
+      "collection": "M"
+    },
+    {
+      "day": 39,
+      "axis": 7,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/18342/%D8%AD%D9%83%D9%85-%D9%86%D8%B4%D8%B1-%D8%A7%D9%84%D8%A3%D9%81%D8%B9%D8%A7%D9%84-%D8%A7%D9%84%D9%81%D8%A7%D8%B6%D8%AD%D8%A9-%D9%88%D8%A5%D8%B4%D8%A7%D8%B9%D8%AA%D9%87%D8%A7-%D8%A8%D8%AF%D8%B9%D9%88%D9%89-%D8%A5%D9%86%D9%83%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D9%86%D9%83%D8%B1",
+      "source_title": "حكم نشر الأفعال الفاضحة وإشاعتها بدعوى إنكار المنكر",
+      "action_ar": "لو وصلك منشور بيفضح شخص، متعيدش نشره.",
+      "action_en": "If you receive a post exposing someone’s private faults, don’t share it.",
+      "excerpt": true,
+      "text": "مَنْ سَتَرَ مُسْلِمًا سَتَرَهُ اللَّهُ فِي الدُّنْيَا وَالآخِرَةِ، وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ",
+      "collection": "M"
+    },
+    {
+      "day": 40,
+      "axis": 7,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19517/%D8%AA%D9%88%D8%AC%D9%8A%D9%87-%D9%85%D8%A7-%D9%88%D8%B1%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-%D8%A7%D9%84%D9%86%D8%A8%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D8%B4%D8%B1%D9%8A%D9%81%D8%A9-%D9%85%D9%86-%D8%B0%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D8%A7%D9%84-%D9%88%D8%A8%D9%8A%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D9%85%D9%86%D9%87-%D9%88%D8%A7%D9%84%D9%85%D8%B0%D9%85%D9%88%D9%85",
+      "source_title": "توجيه ما ورد في السنة النبوية الشريفة من ذم الجدال وبيان المحمود منه والمذموم",
+      "action_ar": "لو رديت على تعليق مختلف معاك، خليك في الفكرة وسيب التجريح.",
+      "action_en": "If you reply to a comment you disagree with, address the idea without attacking the person.",
+      "surah": 16,
+      "verse": 125
+    },
+    {
+      "day": 41,
+      "axis": 7,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/24250/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D9%86%D8%B5%D9%8A%D8%AD%D8%A9-%D9%88%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%D9%87%D8%A7",
+      "source_title": "شروط النصيحة وضوابطها",
+      "action_ar": "قبل ما تكتب نصيحة، اسأل نفسك: أنا عايز أساعد ولا أكسب الجدال؟",
+      "action_en": "Before writing advice, ask yourself whether you want to help or win the argument.",
+      "excerpt": true,
+      "text": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
+      "collection": "BM"
+    },
+    {
+      "day": 42,
+      "axis": 7,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17957/%D8%B1%D9%81%D9%82-%D8%A7%D9%84%D9%86%D8%A8%D9%8A-%D8%B9%D9%84%D9%8A%D9%87-%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85-%D8%A8%D8%A3%D8%B5%D8%AD%D8%A7%D8%A8%D9%87",
+      "source_title": "رفق النبي عليه السلام بأصحابه",
+      "action_ar": "لو حد غلط قدامك، اشرح له الصح بصوت هادي من غير ما تعلّي صوتك.",
+      "action_en": "If someone makes a mistake in front of you, explain the correction without raising your voice.",
+      "surah": 3,
+      "verse": 159
+    },
+    {
+      "day": 43,
+      "axis": 8,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/18431/%D8%AD%D8%AB-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%A5%D9%86%D9%81%D8%A7%D9%82-%D9%88%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9-%D8%A7%D9%84%D9%81%D9%82%D8%B1%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%83%D9%8A%D9%86",
+      "source_title": "حث الشرع على الإنفاق ومساعدة الفقراء والمساكين",
+      "action_ar": "تصدق النهاردة بحاجة صغيرة في السر.",
+      "action_en": "Give something small in secret today.",
+      "surah": 2,
+      "verse": 271
+    },
+    {
+      "day": 44,
+      "axis": 8,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/15540/%D8%AA%D8%AE%D8%B1%D9%8A%D8%AC-%D8%AD%D8%AF%D9%8A%D8%AB-%D9%85%D8%A7-%D9%86%D9%82%D8%B5-%D9%85%D8%A7%D9%84-%D9%85%D9%86-%D8%B5%D8%AF%D9%82%D8%A9",
+      "source_title": "تخريج حديث ما نقص مال من صدقة",
+      "action_ar": "حط حاجة صالحة للاستعمال جنب الباب عشان تتبرع بيها.",
+      "action_en": "Set aside one useful item you can give away.",
+      "excerpt": true,
+      "text": "ثَلاَثَةٌ أُقْسِمُ عَلَيْهِنَّ، وَأُحَدِّثُكُمْ حَدِيثًا فَاحْفَظُوهُ: مَا نَقَصَ مَالُ عَبْدٍ مِنْ صَدَقَةٍ",
+      "collection": "T"
+    },
+    {
+      "day": 45,
+      "axis": 8,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17266/%D8%A7%D9%84%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D9%81%D8%A7%D8%B9-%D8%A8%D8%A7%D9%84%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D8%AF%D9%88%D9%86-%D9%88%D8%AC%D9%87-%D8%AD%D9%82",
+      "source_title": "التحذير من الانتفاع بالمال العام دون وجه حق",
+      "action_ar": "راجع معاملة واحدة في شغلك فيها شبهة، واسأل عنها.",
+      "action_en": "Look again at one transaction in your work that is doubtful, and ask about it.",
+      "surah": 4,
+      "verse": 29
+    },
+    {
+      "day": 46,
+      "axis": 8,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17596/%D8%B6%D8%B1%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85-%D8%A8%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%83%D8%A7%D8%B1-%D9%88%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%A5%D8%A8%D9%84%D8%A7%D8%BA-%D8%B9%D9%86-%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D9%84%D9%81%D9%8A%D9%86",
+      "source_title": "ضرورة الالتزام بالأسعار والتحذير من الاحتكار وحكم الإبلاغ عن المخالفين",
+      "action_ar": "في سلعة عليها ضغط، اشتري النهارده على قد احتياجك.",
+      "action_en": "If a product is in short supply, buy only what you need today.",
+      "excerpt": true,
+      "text": "لاَ يَحْتَكِرُ إِلاَّ خَاطِئٌ",
+      "collection": "M"
+    },
+    {
+      "day": 47,
+      "axis": 8,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/15211/%D8%AD%D9%83%D9%85-%D8%BA%D8%B3%D9%8A%D9%84-%D8%A7%D9%84%D8%A3%D9%85%D9%88%D8%A7%D9%84",
+      "source_title": "حكم غسيل الأموال",
+      "action_ar": "رجّع حق واحد أخدته بالغلط، ولو صغير.",
+      "action_en": "Return something you took by mistake, even if it is small.",
+      "excerpt": true,
+      "text": "فَإِنَّ دِمَاءَكُمْ، وَأَمْوَالَكُمْ، وَأَعْرَاضَكُمْ، بَيْنَكُمْ حَرَامٌ، كَحُرْمَةِ يَوْمِكُمْ هَذَا، فِي شَهْرِكُمْ هَذَا، فِي بَلَدِكُمْ هَذَا، لِيُبَلِّغِ الشَّاهِدُ الغَائِبَ، فَإِنَّ الشَّاهِدَ عَسَى أَنْ يُبَلِّغَ مَنْ هُوَ أَوْعَى لَهُ مِنْهُ",
+      "collection": "BM"
+    },
+    {
+      "day": 48,
+      "axis": 8,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17873/%D9%81%D8%B6%D9%84-%D8%A5%D8%B7%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%B7%D8%B9%D8%A7%D9%85-%D9%84%D9%84%D9%86%D8%A7%D8%B3-%D8%AC%D9%85%D9%8A%D8%B9%D9%8B%D8%A7",
+      "source_title": "فضل إطعام الطعام للناس جميعًا",
+      "action_ar": "شارك وجبة مع شخص محتاج النهارده.",
+      "action_en": "Share a meal with someone who needs one today.",
+      "surah": 89,
+      "verse": 18
+    },
+    {
+      "day": 49,
+      "axis": 9,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19255/%D9%85%D8%A7-%D9%88%D8%B1%D8%AF-%D9%81%D9%8A-%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D9%85%D9%86-%D8%A7%D9%84%D8%AD%D8%AB-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D9%8A-%D9%81%D9%8A-%D8%B7%D9%84%D8%A8-%D8%A7%D9%84%D8%B1%D8%B2%D9%82",
+      "source_title": "ما ورد في نصوص الشرع من الحث على العمل والسعي في طلب الرزق",
+      "action_ar": "احجز أول عشر دقايق فاضية بالنهار لمهمة واحدة مأجلها.",
+      "action_en": "Set aside your first free ten minutes of daylight for one task you have been putting off.",
+      "surah": 78,
+      "verse": 11
+    },
+    {
+      "day": 50,
+      "axis": 9,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17839/%D8%B6%D8%A7%D8%A8%D8%B7-%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%82%D8%A9-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81-%D9%88%D8%B5%D8%A7%D8%AD%D8%A8-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%85%D9%86-%D8%A7%D9%84%D9%86%D8%A7%D8%AD%D9%8A%D8%A9-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9%D9%8A%D8%A9",
+      "source_title": "ضابط العلاقة بين الموظف وصاحب العمل من الناحية الشرعية",
+      "action_ar": "راجع اتفاق شغل واحد، ونفّذ بندًا مستحق عليك.",
+      "action_en": "Review one work agreement and follow through on a commitment that is due.",
+      "surah": 5,
+      "verse": 1
+    },
+    {
+      "day": 51,
+      "axis": 9,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/22388/%D8%AD%D9%83%D9%85-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D9%85%D9%88%D8%B8%D9%81-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D8%A9-%D8%A8%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D9%84%D8%AD%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D8%A9",
+      "source_title": "حكم استخدام الموظف المعلومات الخاصة بالشركة في المصلحة الخاصة",
+      "action_ar": "لو هتتأخر على ميعاد، بلّغ اللي مستنيك قبل الميعاد.",
+      "action_en": "If you’ll be late, tell the person waiting for you before the agreed time.",
+      "text": "آيَةُ الْمُنَافِقِ ثَلَاثٌ: إِذَا حَدَّثَ كَذَبَ، وَإِذَا وَعَدَ أَخْلَفَ، وَإِذَا اؤْتُمِنَ خَانَ",
+      "collection": "BM"
+    },
+    {
+      "day": 52,
+      "axis": 9,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/18087/%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D8%AA%D8%B7%D9%88%D8%B9%D9%8A-%D9%88%D9%81%D8%B6%D9%84%D9%87",
+      "source_title": "العمل التطوعي وفضله",
+      "action_ar": "ازرع بذرة في أصيص، أو اعتنِ بنبتة مزروعة عندك.",
+      "action_en": "Plant a seed in a pot, or look after a plant you already have.",
+      "text": "مَا مِنْ مُسْلِمٍ يَغْرِسُ غَرْسًا، أَوْ يَزْرَعُ زَرْعًا، فَيَأْكُلُ مِنْهُ طَيْرٌ أَوْ إِنْسَانٌ أَوْ بَهِيمَةٌ، إِلَّا كَانَ لَهُ بِهِ صَدَقَةٌ",
+      "collection": "BM"
+    },
+    {
+      "day": 53,
+      "axis": 9,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19255/%D9%85%D8%A7-%D9%88%D8%B1%D8%AF-%D9%81%D9%8A-%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D9%85%D9%86-%D8%A7%D9%84%D8%AD%D8%AB-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D9%8A-%D9%81%D9%8A-%D8%B7%D9%84%D8%A8-%D8%A7%D9%84%D8%B1%D8%B2%D9%82",
+      "source_title": "ما ورد في نصوص الشرع من الحث على العمل والسعي في طلب الرزق",
+      "action_ar": "اعمل حاجة بيدك النهاردة، ولو إصلاح بسيط في البيت.",
+      "action_en": "Do one thing with your hands today, even a small repair at home.",
+      "text": "مَا أَكَلَ أَحَدٌ طَعَامًا قَطُّ خَيْرًا مِنْ أَنْ يَأْكُلَ مِنْ عَمَلِ يَدِهِ، وَإِنَّ نَبِيَّ اللهِ دَاوُدَ عَلَيْهِ السَّلاَمُ كَانَ يَأْكُلُ مِنْ عَمَلِ يَدِهِ",
+      "collection": "B"
+    },
+    {
+      "day": 54,
+      "axis": 9,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/19255/%D9%85%D8%A7-%D9%88%D8%B1%D8%AF-%D9%81%D9%8A-%D9%86%D8%B5%D9%88%D8%B5-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D9%85%D9%86-%D8%A7%D9%84%D8%AD%D8%AB-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D9%8A-%D9%81%D9%8A-%D8%B7%D9%84%D8%A8-%D8%A7%D9%84%D8%B1%D8%B2%D9%82",
+      "source_title": "ما ورد في نصوص الشرع من الحث على العمل والسعي في طلب الرزق",
+      "action_ar": "احفظ وقت الصلاة النهارده في جدول الشغل بدل ما تسيبه لآخر لحظة.",
+      "action_en": "Block out time to pray in your work schedule instead of leaving it to the last minute.",
+      "surah": 62,
+      "verse": 10
+    },
+    {
+      "day": 55,
+      "axis": 10,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17534/%D8%A7%D9%84%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D8%AE%D8%B1%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%87%D8%B2%D8%A7%D8%A1-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%B1%D8%B6%D9%89",
+      "source_title": "التحذير من السخرية والاستهزاء من المرضى",
+      "action_ar": "لو كتبت تعليق ساخر على شكل حد، احذفه بدل ما تبعته.",
+      "action_en": "If you draft a comment mocking how someone looks, delete it instead of sending it.",
+      "surah": 49,
+      "verse": 11
+    },
+    {
+      "day": 56,
+      "axis": 10,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/18194/%D8%AD%D8%AB-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B9%D8%AF%D9%84-%D9%88%D8%A7%D9%84%D8%A5%D9%86%D8%B5%D8%A7%D9%81-%D8%A8%D8%BA%D8%B6-%D8%A7%D9%84%D9%86%D8%B8%D8%B1-%D8%B9%D9%86-%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5",
+      "source_title": "حث الشرع على العدل والإنصاف بغض النظر عن الأشخاص",
+      "action_ar": "لو سمعت حد بيحمّل شخص غايب غلط مش غلطه، وضّح اللي تعرفه بهدوء.",
+      "action_en": "If someone wrongly blames an absent person, calmly explain what you know.",
+      "text": "المُسْلِمُ أَخُو المُسْلِمِ لَا يَظْلِمُهُ وَلَا يُسْلِمُهُ، وَمَنْ كَانَ فِي حَاجَةِ أَخِيهِ كَانَ اللَّهُ فِي حَاجَتِهِ، وَمَنْ فَرَّجَ عَنْ مُسْلِمٍ كُرْبَةً، فَرَّجَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرُبَاتِ يَوْمِ القِيَامَةِ، وَمَنْ سَتَرَ مُسْلِمًا سَتَرَهُ اللَّهُ يَوْمَ القِيَامَةِ",
+      "collection": "BM"
+    },
+    {
+      "day": 57,
+      "axis": 10,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/18786/%D8%A8%D9%8A%D8%A7%D9%86-%D9%81%D8%B6%D9%84-%D8%AA%D8%B9%D9%87%D8%AF-%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%B6-%D8%A8%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D9%8A%D8%A9-%D9%88%D8%AB%D9%88%D8%A7%D8%A8-%D8%B0%D9%84%D9%83",
+      "source_title": "بيان فضل تعهد المريض بالرعاية والعناية وثواب ذلك",
+      "action_ar": "زور مريض أو اتصل بيه النهاردة.",
+      "action_en": "Visit a sick person or call them today.",
+      "text": "ابْغُونِي ضُعَفَاءَكُمْ، فَإِنَّكُمْ إِنَّمَا تُرْزَقُونَ وَتُنْصَرُونَ بِضُعَفَائِكُمْ",
+      "collection": "AT"
+    },
+    {
+      "day": 58,
+      "axis": 10,
+      "kind": "hadith",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/18136/%D8%AA%D8%B1%D8%BA%D9%8A%D8%A8-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D9%81%D9%8A-%D9%83%D9%81%D8%A7%D9%84%D8%A9-%D9%85%D8%AC%D9%87%D9%88%D9%84%D9%8A-%D8%A7%D9%84%D9%86%D8%B3%D8%A8-%D9%88%D8%AB%D9%88%D8%A7%D8%A8-%D8%B0%D9%84%D9%83",
+      "source_title": "ترغيب الشرع في كفالة مجهولي النسب وثواب ذلك",
+      "action_ar": "لو عندك كتاب أطفال بحالة كويسة، اسأل جهة موثوقة لرعاية الأيتام إذا كانت محتاجاه.",
+      "action_en": "If you have a children’s book in good condition, ask a trusted orphan-care organization if they can use it.",
+      "excerpt": true,
+      "text": "كَافِلُ الْيَتِيمِ لَهُ أَوْ لِغَيْرِهِ أَنَا وَهُوَ كَهَاتَيْنِ فِي الْجَنَّةِ",
+      "collection": "M"
+    },
+    {
+      "day": 59,
+      "axis": 10,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/14485/%D8%A8%D9%8A%D8%A7%D9%86-%D8%AD%D8%B1%D9%85%D8%A9-%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%AC%D9%8A%D8%B1%D8%A7%D9%86",
+      "source_title": "بيان حرمة الاعتداء على الجيران",
+      "action_ar": "اسأل جار كبير في السن لو محتاج مساعدة في مشوار النهارده.",
+      "action_en": "Ask an older neighbour if they need help with an errand today.",
+      "surah": 4,
+      "verse": 36
+    },
+    {
+      "day": 60,
+      "axis": 10,
+      "kind": "ayah",
+      "source_url": "https://www.dar-alifta.org/ar/fatwa/details/17736/%D8%AD%D8%B1%D9%85%D8%A9-%D8%A7%D9%84%D8%AA%D9%86%D9%85%D8%B1-%D8%B4%D8%B1%D8%B9%D9%8B%D8%A7-%D9%88%D8%AE%D8%B7%D9%88%D8%B1%D8%AA%D9%87-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D9%91%D9%8B%D8%A7",
+      "source_title": "حرمة التنمر شرعًا وخطورته اجتماعيًّا",
+      "action_ar": "اعتذر لو أذيت حد بكلمة، ولو من غير قصد.",
+      "action_en": "Apologise if you hurt someone with a word, even unintentionally.",
+      "surah": 33,
+      "verse": 58
+    }
+  ]
+}

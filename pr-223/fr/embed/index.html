@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b17">
+<title>Intégrez le compte à rebours du Ramadan à votre site | Ramadan Kareem</title>
+<meta name="description" content="Une ligne de HTML place le compte à rebours du Ramadan 1448 sur votre site. Il se met à jour seul et ne collecte rien.">
+<meta name="robots" content="noindex,nofollow" />
+<link rel="canonical" href="https://ramadankarym.github.io/fr/embed/">
+<link rel="alternate" hreflang="ar" href="https://ramadankarym.github.io/embed/">
+<link rel="alternate" hreflang="en" href="https://ramadankarym.github.io/en/embed/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ramadan Kareem">
+<meta property="og:title" content="Intégrez le compte à rebours du Ramadan à votre site | Ramadan Kareem">
+<meta property="og:description" content="Une ligne de HTML place le compte à rebours du Ramadan 1448 sur votre site. Il se met à jour seul et ne collecte rien.">
+<meta property="og:url" content="https://ramadankarym.github.io/fr/embed/">
+<meta property="og:image" content="https://ramadankarym.github.io/social-card-v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icon-logo-32.png">
+<link rel="stylesheet" href="../../fonts.css?v=2">
+<style>:root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17;--line:rgba(228,199,131,.30)}
+*{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;padding:22px 16px 44px;color:var(--cream);font-family:'Tajawal',Tahoma,system-ui,sans-serif;
+background:radial-gradient(ellipse at 50% 4%,rgba(32,81,62,.34),transparent 38rem),linear-gradient(160deg,#081b17 0%,#0a211b 58%,#071814 100%)}
+main{max-width:860px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold-soft)}
+.brand img{width:46px;height:46px;border-radius:50%}
+.brand b{font-size:16px}
+.lang-switch{position:relative;display:inline-flex}
+.lang-switch .globe{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;margin-inline-end:6px}
+.lang-menu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:90;display:flex;flex-direction:column;min-width:160px;padding:6px;border:1px solid rgba(228,199,131,.45);border-radius:14px;background:#0a241f;box-shadow:0 16px 36px rgba(0,0,0,.6)}
+.lang-menu[hidden]{display:none}
+.lang-menu a{padding:9px 12px;border-radius:9px;color:#e9dfc2;font-size:14px;text-decoration:none;text-align:start}
+.lang-menu a:hover,.lang-menu a:focus-visible{background:rgba(228,199,131,.14);outline:none}
+.lang-menu a[aria-current]{color:#f5deb0;font-weight:800;background:rgba(228,199,131,.1)}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs a{padding:5px 10px;border:1px solid rgba(228,199,131,.32);border-radius:999px;color:#e8d9b2;font-size:12px;text-decoration:none}
+.langs a[aria-current]{background:rgba(228,199,131,.16);border-color:rgba(228,199,131,.7);color:#f5deb0}
+h1{margin:8px 0 10px;font-family:'Amiri',serif;font-size:30px;line-height:1.4;color:var(--gold-soft);text-align:center}
+.lead{margin:0 auto 18px;max-width:38rem;text-align:center;color:#c3d2c7;font-size:15px;line-height:1.9}
+.count{margin:0 auto 20px;max-width:460px;padding:18px;border:1px solid var(--line);border-radius:20px;text-align:center;
+background:linear-gradient(180deg,rgba(228,199,131,.07),rgba(228,199,131,.015))}
+.count .num{display:flex;align-items:baseline;justify-content:center;gap:8px}
+.count b{font-family:'Amiri',serif;font-size:62px;color:var(--gold);font-weight:700}
+.count span{font-size:16px;font-weight:700;color:var(--gold-soft)}
+.count .hijri{margin:4px 0 0;font-size:13.5px;color:#b9cbc0}
+h2{font-size:18px;color:var(--gold-soft);margin:26px 0 10px;text-align:center}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{display:block;padding:14px 16px;border:1px solid rgba(228,199,131,.30);border-radius:14px;text-decoration:none;
+background:rgba(228,199,131,.05)}
+.card:hover,.card:focus-visible{background:rgba(228,199,131,.12);border-color:rgba(228,199,131,.6)}
+.card strong{display:block;color:#f5deb0;font-size:15px;margin-bottom:4px}
+.card span{color:#b9cbc0;font-size:13px;line-height:1.7}
+.govgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.govgrid a{display:block;padding:10px 12px;border:1px solid rgba(228,199,131,.28);border-radius:12px;text-decoration:none;color:#e8d9b2;font-size:13.5px;background:rgba(228,199,131,.04)}
+.govgrid a:hover,.govgrid a:focus-visible{background:rgba(228,199,131,.12)}
+.govgrid a span{display:block;color:#9fb3a7;font-size:12px;margin-top:2px}
+.note{color:#b9cbc0;font-size:13.5px;line-height:1.9;text-align:center;max-width:38rem;margin:10px auto}
+.cta{display:inline-flex;align-items:center;justify-content:center;margin:8px auto 0;padding:10px 18px;border:1px solid rgba(228,199,131,.5);
+border-radius:999px;color:#f0d796;text-decoration:none;font-weight:700;font-size:14px;background:rgba(228,199,131,.09)}
+.preview{border:1px solid var(--line);border-radius:18px;padding:10px;background:rgba(255,255,255,.02);max-width:520px;margin:0 auto}
+.preview iframe{display:block;width:100%;height:330px;border:0;border-radius:12px}
+.code{position:relative;margin:0 auto;max-width:720px;border:1px solid var(--line);border-radius:14px;background:#061713;overflow:auto}
+.code pre{margin:0;padding:16px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:#dfe9df;white-space:pre-wrap;word-break:break-word}
+.codebar{display:flex;justify-content:flex-end;padding:8px 8px 0}
+.copy{padding:6px 12px;border:1px solid rgba(228,199,131,.45);border-radius:999px;background:rgba(7,27,23,.9);color:#f0d796;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+ol.steps{margin:10px auto 0;max-width:720px;color:#d7e3d9;font-size:14px;line-height:1.95;padding-inline-start:22px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid rgba(228,199,131,.16);color:#9fb3a7;font-size:13px;text-align:center;line-height:1.9}
+footer a{color:#f0d796;text-decoration:none}
+.follow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:26px 0 0}
+.follow-label{grid-column:1/-1;text-align:center;color:#a9bdb0;font-size:13px;margin-bottom:2px}
+.follow{align-items:stretch}
+.follow a{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:42px;height:100%;padding:8px 10px;border:1px solid rgba(228,199,131,.45);border-radius:999px;background:rgba(228,199,131,.07);color:#e4c783;font-size:13.5px;font-weight:700;text-decoration:none;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.follow a:hover,.follow a:focus-visible{background:rgba(228,199,131,.15);border-color:rgba(228,199,131,.8)}
+.follow a:focus-visible{outline:2px solid #f5deb0;outline-offset:3px}
+@media (min-width:761px){.follow{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;max-width:860px;margin-inline:auto}}
+.qr-scan{display:flex;flex-direction:column;align-items:center;gap:10px;margin:24px 0 0;text-align:center}
+.qr-scan img{width:112px;height:112px;border-radius:12px;display:block}
+.qr-scan p{margin:0;line-height:1.9;text-align:center}
+.qr-scan strong{display:block;color:#f5deb0;font-size:14.5px;font-weight:800;line-height:1.9}
+.qr-scan span{display:block;color:#a9bdb0;font-size:12.5px;line-height:1.9}
+@media(max-width:420px){.qr-scan img{width:96px;height:96px}}
+</style>
+<script src="/previews/pr-223/clarity.js?v=1" defer></script>
+</head>
+<body>
+<main>
+<div class="top">
+  <a class="brand" href="./"><img src="../../2-logo-full-320.webp" width="46" height="46" alt=""><b class="rk-wordmark">Ramadan Kareem</b></a>
+  <span class="lang-switch"><button class="creator-link lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg><span>العربية</span></button><span class="lang-menu" role="menu" hidden><a role="menuitem" href="/previews/pr-223/" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="/previews/pr-223/en/" hreflang="en" lang="en">English</a></span></span>
+</div>
+<h1>Intégrez le compte à rebours à votre site</h1>
+<p class="lead">Une ligne, et le compte à rebours du Ramadan 1448 apparaît sur votre site, dans le même vert et or.</p>
+<h2>Aperçu</h2>
+<div class="preview"><iframe src="./counter/" title="Ramadan 1448" loading="lazy"></iframe></div>
+<h2>Le code</h2>
+<div class="code"><div class="codebar"><button class="copy" id="copy" type="button">Copier</button></div><pre id="snippet">&lt;iframe src="https://ramadankarym.github.io/fr/embed/counter/" width="100%" height="330" style="border:0;border-radius:16px;max-width:460px" title="Ramadan 1448" loading="lazy"&gt;&lt;/iframe&gt;</pre></div>
+<ol class="steps"><li>Copiez cette ligne et placez-la là où le compte à rebours doit apparaître.</li><li>Gardez une hauteur de 330 px et une largeur de 100 %.</li><li>Le compte à rebours renvoie vers notre site ; ne retirez pas ce lien.</li></ol>
+<nav class="follow" aria-label="Suivez-nous">
+  <span class="follow-label">Suivez-nous</span>
+  <a href="https://www.facebook.com/RamadanKarym1448" target="_blank" rel="noopener">Page Facebook</a>
+  <a href="https://www.facebook.com/groups/ramadankarem1" target="_blank" rel="noopener">Groupe Facebook</a>
+  <a href="https://chat.whatsapp.com/BnFgo6SITL71IDhUFScol3" target="_blank" rel="noopener">Communauté WhatsApp</a>
+  <a href="https://t.me/ramadankarym_eg" target="_blank" rel="noopener">Chaîne Telegram</a>
+  <a href="https://www.tiktok.com/@ramadankarym" target="_blank" rel="noopener">TikTok</a>
+  <a href="https://www.youtube.com/@ramadankareem_eg" target="_blank" rel="noopener">YouTube</a>
+  <a class="follow-instagram" href="https://www.instagram.com/ramadankarym2027/" target="_blank" rel="noopener">Instagram</a>
+</nav>
+<div class="qr-scan">
+  <img src="../../brand/qr-site-320.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+  <p><strong>Scannez le code</strong><span>Ouvrez Ramadan Kareem sur votre téléphone</span></p>
+</div>
+<footer>
+  <p>Tous droits réservés <a href="../../"><span class="rk-wordmark">Ramadan Kareem</span></a></p>
+  <p><a href="../../terms/">Terms</a> · <a href="../../privacy/">Privacy</a></p>
+</footer>
+</main>
+<script src="../../lang-switch.js?v=1" defer></script>
+<script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
+</body>
+</html>
+<script>
+(function () {
+  var b = document.getElementById('copy'), pre = document.getElementById('snippet');
+  if (!b || !pre) return;
+  b.addEventListener('click', function () {
+    var t = pre.textContent;
+    function done() { b.textContent = "Copié"; setTimeout(function () { b.textContent = "Copier"; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
+    else {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); done(); } catch (e) {}
+    }
+  });
+})();
+</script>

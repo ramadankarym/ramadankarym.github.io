@@ -1,0 +1,22 @@
+/* Ramadan Kareem - desktop/tablet layout (>= 900px only): one centered column like the phone, at desktop scale.
+   Phones and anything under 900px are untouched.
+   Revert = delete this file and the link line in index.html / en/index.html. */
+@media (min-width: 900px) {
+  .hero {
+    max-width: none;
+    grid-template-columns: minmax(0, clamp(520px, 46vw, 640px));
+    justify-content: center;
+    grid-template-areas:
+      "moon" "eyebrow" "title" "support" "intro"
+      "panel" "actions" "date" "ambience" "status" "today";
+    column-gap: 0;
+    align-content: start;
+    padding: clamp(20px, 3vh, 36px) 24px 90px;
+  }
+  .hero > .fx-moon { width: clamp(96px, 8vw, 118px); }
+  .hero > .intro { display: none; }
+  .hero > .countdown-panel { align-self: start; margin-top: 18px; padding: 20px 28px 16px; }
+  .dg-set { font-size: clamp(40px, 3.8vw, 56px); }
+  .hero > .hero-actions { max-width: none; margin-top: 12px !important; }
+  .hero > .date-card { margin-top: 10px; }
+}

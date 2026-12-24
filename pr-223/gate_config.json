@@ -1,0 +1,65 @@
+{
+  "note": "إعدادات بوابة التسليم — القوائم هنا مش في الكود. الحروف الممنوعة حروف فارسي/أوردو بتشبه العربي وبتعدّي بالعين.",
+  "forbidden_chars": [
+    {
+      "char": "ھ",
+      "code": "U+06BE",
+      "name": "HEH DOACHASHMEE",
+      "replace_with": "ه"
+    },
+    {
+      "char": "ہ",
+      "code": "U+06C1",
+      "name": "HEH GOAL",
+      "replace_with": "ه"
+    },
+    {
+      "char": "ک",
+      "code": "U+06A9",
+      "name": "KEHEH",
+      "replace_with": "ك"
+    },
+    {
+      "char": "ی",
+      "code": "U+06CC",
+      "name": "FARSI YEH",
+      "replace_with": "ي"
+    },
+    {
+      "char": "ے",
+      "code": "U+06D2",
+      "name": "YEH BARREE",
+      "replace_with": "ي"
+    },
+    {
+      "char": "ۃ",
+      "code": "U+06C3",
+      "name": "TEH MARBUTA GOAL",
+      "replace_with": "ة"
+    },
+    {
+      "char": "ۓ",
+      "code": "U+06D3",
+      "name": "YEH BARREE WITH HAMZA ABOVE",
+      "replace_with": "ئ"
+    }
+  ],
+  "isnad_words": [
+    "رواه",
+    "البخاري",
+    "مسلم",
+    "الترمذي",
+    "أبو داود",
+    "النسائي",
+    "ابن ماجه",
+    "آية",
+    "سورة",
+    "حديث",
+    "رقم"
+  ],
+  "logo_template": {
+    "path": "assets/logo_template.png",
+    "sha256": "73b316f620c63a02340725205808096eadc6b945f1b4d231859ec546363f6c61",
+    "note": "اللوجو المرجعي — مرجع ثابت مش محتوى الباقة. لو اتغيّر، الفحص بيفشل لحد ما البصمة هنا تتحدّث بمراجعة (بند ٥٧)."
+  }
+}

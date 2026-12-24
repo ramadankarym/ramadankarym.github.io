@@ -1,0 +1,17 @@
+/* قواعد CSS بتاعة زرار الموسيقى — كانت في بلوك «tidy button deck» في index.html و en/index.html.
+   ملاحظة: بعد ما اتشال الزرار، قاعدة .qr-cell بقت grid-column:1/-1 (الزرار لوحده في النص)،
+   و .qr-cell .quran-radio بقت height:44px. لو رجّعت الموسيقى ارجع القاعدتين دول زي ما كانوا. */
+
+/* كان في الأول: */
+.ambience-controls .qr-cell{grid-column:1/2;grid-row:1;display:flex;flex-direction:column;gap:5px;min-width:0;}
+.ambience-controls #music-toggle{grid-column:2/3;grid-row:1;}
+.qr-cell .quran-radio{width:100%;}
+
+/* وكمان (قبل ما نشيله خالص، الزرار كان بياخد ارتفاع ٤٠px من قاعدة الديك): */
+.ambience-controls .ambience-button{
+  width:100%;min-width:0;height:40px;min-height:40px;margin:0;padding:0 9px;font-size:12px;
+  justify-content:center;white-space:nowrap;
+}
+
+/* سطر الحالة اللي كان تحت الزرار: */
+.ambience-status { min-height: 15px; margin: 4px 0 0; color: #9caf9f; font-size: 10px; }

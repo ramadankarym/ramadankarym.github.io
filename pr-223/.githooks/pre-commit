@@ -1,0 +1,17 @@
+#!/bin/sh
+# الإمساكية ما بتتكوميتش قبل ما تعدّي الحارس.
+changed=$(git diff --cached --name-only -- 'imsakiyya/*' 'tools/imsakiyya/*')
+[ -z "$changed" ] && exit 0
+node tools/imsakiyya/build.mjs >/dev/null || { echo "build.mjs فشل"; exit 1; }
+node tools/imsakiyya/validate.mjs >/dev/null || { echo "validate.mjs فشل"; exit 1; }
+node tools/imsakiyya/guard.mjs || { echo "الحارس رفض الكوميت"; exit 1; }
+git diff --exit-code -- imsakiyya >/dev/null || {
+  echo "الملفات المبنية مش مطابقة للتمبلت. شغّل node tools/imsakiyya/build.mjs وضيف الناتج في نفس الكوميت."; exit 1; }
+
+# كل صفحة HTML لازم يكون فيها سطر زر واتساب (share-wa.js).
+if git diff --cached --name-only --diff-filter=ACM -- '*.html' | grep -q .; then
+  node tools/share/apply.mjs --check >/dev/null 2>&1 || {
+    echo "فيه صفحة HTML ناقصة سطر share-wa.js. شغّل: node tools/share/apply.mjs"
+    exit 1
+  }
+fi
