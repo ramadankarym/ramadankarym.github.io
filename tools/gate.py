@@ -1514,11 +1514,15 @@ def _speech_threshold(db):
     return floor, floor + FLOOR_DB, floor + FLOOR_DB
 
 
-def measure_pace(media_path, noise="-35dB", min_sil=0.35):
+def measure_pace(media_path, noise="-35dB", min_sil=0.35, exclude=None):
     """زمن النطق الفعلي: فريمات ٢٠ مللي وعتبة نسبية وتجميع الفجوات.
 
     العتبة الثابتة (−٣٥ dB / ٠.٣٥ ث) كانت بتفوّت فواصل قصيرة (نقط مطر مثلًا)،
     فالسكوت كان بيتحسب واحد وزمن الكلام بيطلع مساوي للمدة تقريبًا.
+
+    exclude=(start, end) بالثواني: مدى متلو (آية/حديث) بيتشال من البسط والمقام
+    مع بعض، عشان التلاوة البطيئة ما تسحبش سرعة الكلام العادي. المدى ده مش سكوت،
+    فبيتعامل كلام في حساب الوقفات — ما يتخلقش وقفة على حدوده (بند ٦٤).
     """
     import numpy as np
     path = str(media_path)
@@ -1559,23 +1563,43 @@ def measure_pace(media_path, noise="-35dB", min_sil=0.35):
         i = j
 
     frame_s = FRAME_MS / 1000.0
-    speech = float(voiced.sum()) * frame_s
+    speech_total = float(voiced.sum()) * frame_s
     total = float(n) * frame_s
 
+    # المدى المتلو: بيتشال من زمن الكلام ومن المدة مع بعض
+    span_mask = np.zeros(n, dtype=bool)
+    span_time = 0.0
+    if exclude:
+        try:
+            ex_start, ex_end = float(exclude[0]), float(exclude[1])
+        except (TypeError, ValueError, IndexError):
+            ex_start = ex_end = None
+        if ex_start is not None and ex_end is not None and ex_end > ex_start:
+            i0 = max(0, int(round(ex_start / frame_s)))
+            i1 = min(n, int(round(ex_end / frame_s)))
+            if i1 > i0:
+                span_mask[i0:i1] = True
+                span_time = float(i1 - i0) * frame_s
+    span_speech = float((voiced & span_mask).sum()) * frame_s
+    speech = max(0.0, speech_total - span_speech)
+    duration = max(0.0, total - span_time)
+
+    # الوقفات بتتحسب على خط زمني المدى المتلو فيه متعامل كلام، مش سكوت
+    gaps_mask = voiced | span_mask
     internal = []
     i = 0
     while i < n:
-        if voiced[i]:
+        if gaps_mask[i]:
             i += 1
             continue
         j = i
-        while j < n and not voiced[j]:
+        while j < n and not gaps_mask[j]:
             j += 1
         if i > 0 and j < n:
             internal.append((j - i) * frame_s)
         i = j
 
-    ratio = speech / total if total else 0.0
+    ratio = speech / duration if duration else 0.0
     warning = None
     if ratio >= 0.97:
         warning = ("الخلفية عالية أو مفيش فواصل — نسبة الكلام "
@@ -1588,9 +1612,12 @@ def measure_pace(media_path, noise="-35dB", min_sil=0.35):
         "bed_mean_db": round(float(db.mean()), 1),
         "floor_db": round(floor, 1),
         "threshold_db": round(thr, 1),
-        "duration": round(dur, 2),
+        "duration": round(duration, 2),
+        "duration_total": round(total, 2),
         "speech": round(max(0.01, speech), 2),
-        "silence_total": round(max(0.0, total - speech), 2),
+        "speech_total": round(speech_total, 2),
+        "quote_span": round(span_time, 2),
+        "silence_total": round(max(0.0, duration - speech), 2),
         "speech_ratio": round(ratio, 3),
         "pauses": len(internal),
         "avg_pause": round(sum(internal) / len(internal), 2) if internal else 0.0,
@@ -1659,8 +1686,51 @@ def check_pace(pkg, manifest, opts):
     ref_early, _ = load_pace_reference(pkg, opts)
     noise = (ref_early or {}).get("noise") or opts.pace_noise
     min_sil = (ref_early or {}).get("min_silence") or opts.pace_min_sil
-    m = measure_pace(media, noise=noise, min_sil=min_sil)
-    words = count_words(script)
+
+    # المدى المتلو (آية/حديث): بيتشال من السرعة ومن عدّ الكلمات مع بعض.
+    # لو خدنا وقته بس وسيبنا كلماته، الرقم بيطلع أعلى من الحقيقة (بند ٦٤).
+    exclude = None
+    quote_words = 0
+    quote = voice.get("quote_span")
+    if quote is not None:
+        if not isinstance(quote, dict) or quote.get("start") is None or quote.get("end") is None:
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          ["voice.quote_span لازم يكون {start, end} بالثواني"],
+                          fix="سجّل المدى المتلو في voice.quote_span: {start, end, text}")
+        try:
+            q_start, q_end = float(quote["start"]), float(quote["end"])
+        except (TypeError, ValueError):
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          ["voice.quote_span فيه قيمة مش رقم: start/end لازم ثواني"],
+                          fix="اكتب start وend أرقام بالثواني")
+        if not (0 <= q_start < q_end):
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          [f"voice.quote_span غير منطقي: {q_start} إلى {q_end}"],
+                          fix="start لازم يكون أصغر من end وبداية من صفر")
+        q_text = (quote.get("text") or "").strip()
+        if not q_text:
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          ["voice.quote_span من غير text — كلمات المدى المتلو مش هتتشال من العد، "
+                           "فالسرعة تطلع أعلى من الحقيقة"],
+                          fix="حط نص المدى المتلو في voice.quote_span.text")
+        if q_text not in script:
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          ["voice.quote_span.text مش موجود في voice.script — النص مش مطابق"],
+                          fix="طابق نص quote_span مع اللي في voice.script بالحرف")
+        exclude = (q_start, q_end)
+        quote_words = count_words(q_text)
+
+    m = measure_pace(media, noise=noise, min_sil=min_sil, exclude=exclude)
+    if exclude and m.get("duration_total") and q_end > m["duration_total"] + 0.05:
+        return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                      [f"voice.quote_span بيخلص عند {q_end} ث والـwav طوله {m['duration_total']} ث"],
+                      fix="صحّح نهاية quote_span حسب الصوت النضيف")
+
+    words = count_words(script) - quote_words
+    if words <= 0:
+        return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                      ["مفيش كلام عادي بعد استثناء المدى المتلو — مفيش سرعة تتقاس"],
+                      fix="تأكد إن quote_span بيغطي المدى المتلو بس")
     wps_raw = (words / m["speech"]) if m["speech"] else 0.0   # المقارنة على الرقم قبل التقريب
     wps = round(wps_raw, 2)
 
@@ -1668,10 +1738,17 @@ def check_pace(pkg, manifest, opts):
         f"المقاس: {to_int_ar(words)} كلمة في {to_int_ar(m['speech'])} ثانية كلام "
         f"= {to_int_ar(wps)} كلمة/ثانية"
     )
-    wps_total = round(words / m["duration"], 2) if m["duration"] else 0.0
+    if exclude:
+        details.append(
+            f"استثناء التلاوة: {to_int_ar(round(m['quote_span'], 2))} ث متشالة من {to_int_ar(m['duration_total'])} ث "
+            f"({to_int_ar(quote_words)} كلمة) — السرعة على الكلام العادي بس"
+        )
+    total_dur = m.get("duration_total") or m["duration"]
+    words_total = count_words(script)
+    wps_total = round(words_total / total_dur, 2) if total_dur else 0.0
     details.append(
-        f"تشخيصي (مش بيدخل الحكم): {to_int_ar(wps_total)} كلمة/ثانية على المدة كلها "
-        f"({to_int_ar(m['duration'])} ث)"
+        f"على المدة كلها: {to_int_ar(wps_total)} كلمة/ثانية "
+        f"({to_int_ar(total_dur)} ث)"
     )
     details.append(
         f"زمن النطق المقاس: {to_int_ar(m['speech'])} ث من {to_int_ar(m['duration'])} ث "
@@ -1719,6 +1796,16 @@ def check_pace(pkg, manifest, opts):
         )
     else:
         details.append(f"السرعة داخل المرجع {to_int_ar(wmin)}–{to_int_ar(wmax)} ✓")
+
+    # سقف سرعة الريل كله: السرعة على الكلام العادي لوحدها مش كفاية، لأن مدى متلو
+    # طويل بيرفع رقم الكلام العادي وبيقصر الريل في نفس الوقت.
+    total_min = float(ref.get("wps_total_min") or 0)
+    if total_min and wps_total < total_min:
+        ok = False
+        details.append(
+            f"سرعة الريل كله {to_int_ar(wps_total)} كلمة/ثانية أقل من المرجع "
+            f"{to_int_ar(total_min)} على المدة الكاملة (المصدر: {src})"
+        )
 
     # نسبة الكلام: السرعة بتتقاس على زمن النطق، فمن غير الفحص ده ريل كلامه سريع
     # وسكوته كتير هيعدي — والسكوت هو اللي بيبطّأ الريل في الإحساس (بند ٦٤).
