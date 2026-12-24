@@ -242,6 +242,12 @@ def _pace_with(avg_pause, wps_words=45, speech=30.0):
 
 
 case("وقفة ٠.٤٤ برّه المرجع = تحذير مش رفض (بند ٤٩)", True, lambda: _pace_with(0.44).ok)
+case("pace = ١.٩٢ بالظبط = FAIL (السقف مرفوض)", False,
+     lambda: _pace_with(0.8, wps_words=48, speech=25.0).ok)
+case("pace = ١.٩١٩ = PASS (تحت السقف)", True,
+     lambda: _pace_with(0.8, wps_words=1919, speech=1000.0).ok)
+case("pace = ١.٦٢ بالظبط = PASS (الحد الأدنى داخل النطاق)", True,
+     lambda: _pace_with(0.8, wps_words=162, speech=100.0).ok)
 case("سرعة ٢.٥ أسرع من المرجع = FAIL", False, lambda: _pace_with(0.8, wps_words=75, speech=30.0).ok)
 
 
