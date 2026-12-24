@@ -64,6 +64,30 @@ if (block && input && big && chips) {
     timer = setTimeout(() => { state.message = msgEl.value.trim(); paint(); sweep('is-typing', 440); }, 90);
   });
 
+  // تنزيل الكارت من غير ما الزائر يسيب الصفحة — نسخة كاملة ١٠٨٠×١٩٢٠
+  const dlBtn = document.getElementById('ct3-download');
+  const download = () => {
+    if (!mod || !assets || !state.bg) return;
+    const names = state.names.length ? state.names : FALLBACK;
+    const out = document.createElement('canvas');
+    out.width = 1080; out.height = 1920;
+    mod.drawCard(out.getContext('2d'), 1080, 1920, {
+      bg: state.bg, names, from: 'رمضان كريم', logo: assets.logo, message: state.message,
+    });
+    const label = dlBtn.textContent;
+    out.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'ramadan-kareem-card.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      dlBtn.textContent = 'اتنزّل ✓';
+      setTimeout(() => { dlBtn.textContent = label; }, 1800);
+    }, 'image/png');
+  };
+  if (dlBtn) dlBtn.addEventListener('click', download);
+
   const start = () => {
     if (started) return;
     started = true;
