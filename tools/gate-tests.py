@@ -434,14 +434,16 @@ value_case("كشف القطع: الفلاش مش قطع (بند ٤٥)", [],
            lambda: [c for c in gate.detect_cuts(cuts_video())[0] if 5.45 <= c <= 5.75], media=True)
 
 
-def _pace_with(avg_pause, wps_words=45, speech=30.0):
+def _pace_with(avg_pause, wps_words=45, speech=30.0, ratio=None):
     """بيحقن قياس السرعة عشان نختبر حكم الوقفة من غير فيديو حقيقي."""
     pkg = Path(tempfile.mkdtemp(prefix="gate_pace_"))
     (pkg / "voice.wav").write_bytes(b"0")
     original = gate.measure_pace
+    duration = speech + 4
     gate.measure_pace = lambda *a, **k: {
-        "speech": speech, "duration": speech + 4, "pauses": 4,
+        "speech": speech, "duration": duration, "pauses": 4,
         "avg_pause": avg_pause, "longest_pause": max(avg_pause, 0.6), "bed_mean_db": -40.0,
+        "speech_ratio": ratio if ratio is not None else speech / duration,
     }
     try:
         manifest = {
@@ -453,15 +455,23 @@ def _pace_with(avg_pause, wps_words=45, speech=30.0):
         gate.measure_pace = original
 
 
-case("وقفة ٠.٤٤ برّه المرجع = تحذير مش رفض (بند ٤٩)", True, lambda: _pace_with(0.44).ok)
+case("وقفة ٠.٤٤ برّه المرجع = تحذير مش رفض (بند ٤٩)", True,
+     lambda: _pace_with(0.44, wps_words=60, speech=25.0).ok)
 
-case("pace = ١.٩٢ بالظبط = FAIL (السقف مرفوض)", False,
-     lambda: _pace_with(0.8, wps_words=48, speech=25.0).ok)
-case("pace = ١.٩١٩ = PASS (تحت السقف)", True,
-     lambda: _pace_with(0.8, wps_words=1919, speech=1000.0).ok)
-case("pace = ١.٦٢ بالظبط = PASS (الحد الأدنى داخل النطاق)", True,
-     lambda: _pace_with(0.8, wps_words=162, speech=100.0).ok)
-case("سرعة ٢.٥ أسرع من المرجع = FAIL", False, lambda: _pace_with(0.8, wps_words=75, speech=30.0).ok)
+case("pace = ٢.٧٥ بالظبط = FAIL (السقف مرفوض)", False,
+     lambda: _pace_with(0.25, wps_words=275, speech=100.0).ok)
+case("pace = ٢.٧٤ = PASS (تحت السقف)", True,
+     lambda: _pace_with(0.25, wps_words=274, speech=100.0).ok)
+case("pace = ٢.٣٠ بالظبط = PASS (الحد الأدنى داخل النطاق)", True,
+     lambda: _pace_with(0.25, wps_words=230, speech=100.0).ok)
+case("pace = ٢.٢٩ = FAIL (أبطأ من المرجع، والبطء بقى رفض)", False,
+     lambda: _pace_with(0.25, wps_words=229, speech=100.0).ok)
+case("سرعة ٢.٥ = PASS (وسط النطاق الجديد)", True,
+     lambda: _pace_with(0.25, wps_words=250, speech=100.0).ok)
+case("كلام سريع وسكوت كتير (نسبة كلام ٠.٧٠) = FAIL (بند ٦٤)", False,
+     lambda: _pace_with(0.25, wps_words=60, speech=25.0, ratio=0.70).ok)
+case("نسبة كلام ٠.٨٥ = PASS", True,
+     lambda: _pace_with(0.25, wps_words=60, speech=25.0, ratio=0.85).ok)
 
 
 # ---- فك الأرقام المكتوبة بالحروف ----
