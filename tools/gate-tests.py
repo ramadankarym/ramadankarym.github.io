@@ -434,23 +434,30 @@ value_case("كشف القطع: الفلاش مش قطع (بند ٤٥)", [],
            lambda: [c for c in gate.detect_cuts(cuts_video())[0] if 5.45 <= c <= 5.75], media=True)
 
 
-def _pace_with(avg_pause, wps_words=45, speech=30.0, ratio=None, quote=None, total_dur=None):
+def _pace_with(avg_pause, wps_words=45, speech=30.0, ratio=None, quote=None, total_dur=None,
+               quoted_text=None, alignment=None):
     """بيحقن قياس السرعة عشان نختبر حكم الوقفة من غير فيديو حقيقي."""
     pkg = Path(tempfile.mkdtemp(prefix="gate_pace_"))
     (pkg / "voice.wav").write_bytes(b"0")
     original = gate.measure_pace
-    duration = total_dur if total_dur is not None else speech + 4
+    # الافتراضي: نسبة كلام ٠.٨٥، فالمدة تطلع من زمن النطق (عشان الرقم على المدة يبقى واقعي)
+    eff_ratio = ratio if ratio is not None else 0.85
+    duration = total_dur if total_dur is not None else (speech / eff_ratio if eff_ratio else speech)
     gate.measure_pace = lambda *a, **k: {
         "speech": speech, "duration": speech + 4, "duration_total": duration,
         "pauses": 4, "avg_pause": avg_pause, "longest_pause": max(avg_pause, 0.6),
         "bed_mean_db": -40.0, "quote_span": 0.0,
-        "speech_ratio": ratio if ratio is not None else speech / (speech + 4),
+        "speech_ratio": ratio if ratio is not None else speech / duration,
     }
     try:
         voice = {"wav": "voice.wav", "script": " ".join(["كلمة"] * wps_words)}
         if quote is not None:
             voice["quote_span"] = quote
+        if alignment is not None:
+            voice["voice_alignment"] = alignment
         manifest = {"files": [{"kind": "video", "path": "x.mp4"}], "voice": voice}
+        if quoted_text is not None:
+            manifest["quoted_text"] = quoted_text
         return gate.check_pace(pkg, manifest, Opts())
     finally:
         gate.measure_pace = original
@@ -461,8 +468,8 @@ case("وقفة ٠.٤٤ برّه المرجع = تحذير مش رفض (بند ٤
 
 case("pace = ٣.٠ بالظبط = FAIL (السقف مرفوض)", False,
      lambda: _pace_with(0.25, wps_words=300, speech=100.0).ok)
-case("pace = ٢.٩٩ = PASS (تحت السقف)", True,
-     lambda: _pace_with(0.25, wps_words=299, speech=100.0).ok)
+case("pace = ٢.٥٨ = PASS (تحت سقف السرعة وسقف المدة)", True,
+     lambda: _pace_with(0.25, wps_words=258, speech=100.0).ok)
 case("pace = ٢.٣٠ بالظبط = PASS (الحد الأدنى داخل النطاق)", True,
      lambda: _pace_with(0.25, wps_words=230, speech=100.0).ok)
 case("pace = ٢.٢٩ = FAIL (أبطأ من المرجع، والبطء بقى رفض)", False,
@@ -479,7 +486,36 @@ case("سرعة كلام عادي ٢.٥ والريل كله ١.٢٥ = FAIL (سق�
      lambda: _pace_with(0.25, wps_words=250, speech=100.0, total_dur=200.0).ok)
 case("ريل فيه quote_span صحيح = PASS", True,
      lambda: _pace_with(0.25, wps_words=250, speech=100.0,
+                        quote={"start": 10, "end": 14, "text": "كلمة كلمة"},
+                        quoted_text=["كلمة كلمة"]).ok)
+case("quote_span نصه في السكريبت بس مش في quoted_text = FAIL", False,
+     lambda: _pace_with(0.25, wps_words=250, speech=100.0,
                         quote={"start": 10, "end": 14, "text": "كلمة كلمة"}).ok)
+case("quote_span مطابق لـvoice_alignment = PASS", True,
+     lambda: _pace_with(0.25, wps_words=250, speech=100.0,
+                        quote={"start": 10, "end": 14, "text": "كلمة كلمة"},
+                        quoted_text=["كلمة كلمة"],
+                        alignment=[{"text": "كلمة", "start": 10.0, "end": 11.0},
+                                   {"text": "كلمة", "start": 12.0, "end": 13.5},
+                                   {"text": "تاني", "start": 14.2, "end": 15.0}]).ok)
+case("quote_span مش مطابق لكلمات voice_alignment = FAIL", False,
+     lambda: _pace_with(0.25, wps_words=250, speech=100.0,
+                        quote={"start": 10, "end": 14, "text": "كلمة كلمة"},
+                        quoted_text=["كلمة كلمة"],
+                        alignment=[{"text": "كلمة", "start": 10.0, "end": 11.0},
+                                   {"text": "تلاتة", "start": 12.0, "end": 13.5}]).ok)
+case("ريل ٢٥ ديسمبر المستهدف: ٥٠ كلمة/٢٥ ث، آية ٦ كلمات في ٥ ث = PASS", True,
+     lambda: _pace_with(0.25, wps_words=50, speech=17.6, total_dur=25.0, ratio=0.80,
+                        quote={"start": 8.0, "end": 13.0,
+                               "text": "كلمة كلمة كلمة كلمة كلمة كلمة"},
+                        quoted_text=["كلمة كلمة كلمة كلمة كلمة كلمة"]).ok)
+case("تلاوة ١٢ كلمة على ١٠ ث والريل ١.٧٦ = FAIL (سقف المدة الكاملة)", False,
+     lambda: _pace_with(0.25, wps_words=50, speech=14.5, total_dur=28.4, ratio=0.85,
+                        quote={"start": 6.0, "end": 16.0,
+                               "text": " ".join(["كلمة"] * 12)},
+                        quoted_text=[" ".join(["كلمة"] * 12)]).ok)
+case("ريل من غير تلاوة على ٢.٦٠ على المدة الكاملة = FAIL (فوق السقف)", False,
+     lambda: _pace_with(0.25, wps_words=65, speech=25.0, total_dur=25.0).ok)
 case("quote_span من غير text = FAIL (كلمات التلاوة مش هتتشال من العد)", False,
      lambda: _pace_with(0.25, wps_words=250, speech=100.0,
                         quote={"start": 10, "end": 14}).ok)
