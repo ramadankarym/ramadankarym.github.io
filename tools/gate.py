@@ -972,6 +972,88 @@ def check_caption(pkg, manifest, caption, opts):
                   fix="زوّد الناقص في الكابشن قبل التسليم")
 
 
+def declared_caption_names(manifest):
+    """كل الكابشنات المعلنة في الـmanifest بالترتيب، من غير دمج المكرر."""
+    names = [manifest.get("caption_file") or "caption.txt"]
+    for key, value in manifest.items():
+        if "caption" not in str(key).lower() or key == "caption_file":
+            continue
+        if isinstance(value, str):
+            names.append(value)
+        elif isinstance(value, list):
+            for item in value:
+                if isinstance(item, str):
+                    names.append(item)
+                elif isinstance(item, dict):
+                    for k in ("path", "file", "caption_file", "name"):
+                        if item.get(k):
+                            names.append(str(item[k]))
+                            break
+    return names
+
+
+def caption_texts(pkg, manifest):
+    """كل كابشنات الباقة: caption_file + caption_files + أي حقل بيعدّد كابشنات."""
+    names = declared_caption_names(manifest)
+    out, seen = [], set()
+    for name in names:
+        if name in seen:
+            continue
+        seen.add(name)
+        path = pkg / name
+        out.append((name, path.read_text(encoding="utf-8") if path.exists() else None))
+    return out
+
+
+def _all_captions(code, title, fn, pkg, manifest, opts, fix):
+    """بيلف على كل كابشن في الباقة ويجمع نتيجة الفحص — اسم الملف في كل سطر."""
+    caps = caption_texts(pkg, manifest)
+    if not caps:
+        return Result(code, title, False, ["مفيش أي كابشن في الباقة"],
+                      fix="حدّد caption_file أو caption_files في الـmanifest")
+    declared = declared_caption_names(manifest)
+    details, ok = [f"كابشنات معلنة: {num_to_ar(len(declared))} · ملفات مختلفة اتفحصت: {num_to_ar(len(caps))}"], True
+    if len(declared) > len(caps):
+        details.append(
+            f"تنبيه: {num_to_ar(len(declared) - len(caps))} كابشن معلن بيشاور على نفس الملف "
+            "أو مكرر — اتفحص مرة واحدة لكل ملف"
+        )
+    for name, text in caps:
+        if text is None:
+            ok = False
+            details.append(f"{name}: مذكور في الـmanifest ومش موجود في الباقة")
+            continue
+        try:
+            r = fn(pkg, manifest, text, opts)
+        except TypeError:
+            r = fn(pkg, manifest, text)
+        if not r.ok:
+            ok = False
+            for d in r.details[:8]:
+                details.append(f"{name}: {d}")
+        else:
+            details.append(f"{name}: تمام ✓")
+    return Result(code, title, ok, details, fix=fix)
+
+
+def check_numbers_all(pkg, manifest, opts):
+    """كل كابشن بيتفحص للأرقام والعدّاد — مش الأول بس."""
+    return _all_captions("numbers", "الأرقام والعدّاد", check_numbers, pkg, manifest, opts,
+                         "اكتب الرقم بالأرقام العربية الهندية وخليه مطابق للعداد في لحظة النشر")
+
+
+def check_dates_all(pkg, manifest, opts):
+    """كل كابشن بيتفحص للتاريخ — هجري الأول وميلادي بين قوسين."""
+    return _all_captions("dates", "التواريخ", check_dates, pkg, manifest, opts,
+                         "هجري الأول وميلادي بين قوسين في كل كابشن")
+
+
+def check_captions_all(pkg, manifest, opts):
+    """كل كابشن في الباقة بيتفحص للينكات والهاشتاجات والكريدت والتشكيل."""
+    return _all_captions("captions", "كابشنات الباقة (كل ملف)", check_caption, pkg, manifest, opts,
+                         "صلّح كل كابشن على حدة — الكريدت واللينكات والهاشتاجات في كل ملف")
+
+
 def check_signoff(pkg, manifest, caption):
     """٦) توقيع وكيل التدقيق اللغوي/النطق قبل التسليم، على نفس نسخة النص."""
     details = []
@@ -1004,6 +1086,71 @@ def check_signoff(pkg, manifest, caption):
 
     return Result("signoff", "توقيع التدقيق اللغوي/النطق", ok, details,
                   fix="وكيل التدقيق يوقّع على نفس نسخة النص (بالبصمة) قبل التسليم")
+
+
+def _signoff_hashes(manifest):
+    """كل بصمة (sha256/hash) مذكورة في أي بلوك توقيع."""
+    out = set()
+
+    def walk(node):
+        if isinstance(node, str):
+            value = node.strip().lower()
+            if len(value) >= 16 and re.fullmatch(r"[0-9a-f]+", value):
+                out.add(value)
+            return
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if isinstance(value, str) and ("sha256" in str(key).lower() or "hash" in str(key).lower()):
+                    if len(value.strip()) >= 16:
+                        out.add(value.strip().lower())
+                else:
+                    walk(value)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    walk(manifest.get("signoffs") or {})
+    return out
+
+
+SIGNOFF_OWNER = {
+    "video": "وكيل النطق (signoffs.voice.script_sha256 أو بصمة الفيديو)",
+    "audio": "وكيل النطق (signoffs.voice)",
+    "image": "وكيل التدقيق اللغوي (signoffs.proofreader.caption_sha256 أو بصمة الصورة)",
+}
+
+
+def check_coverage(pkg, manifest):
+    """كل ملف في files[] لازم تلاقي بصمته في بلوك توقيع — ملف من غير تغطية = FAIL."""
+    files = manifest.get("files") or []
+    if not files:
+        return Result("coverage", "تغطية التوقيع لكل ملف", True,
+                      ["الباقة نص بس — مفيش ملفات وسائط تحتاج تغطية توقيع"], fatal=False)
+
+    signed = _signoff_hashes(manifest)
+    if not signed:
+        return Result("coverage", "تغطية التوقيع لكل ملف", False,
+                      ["مفيش أي بلوك توقيع فيه بصمة — مفيش ملف مغطّى"],
+                      fix="كل ملف لازم يوقّعه المسؤول عنه بالبصمة قبل التسليم")
+
+    details, ok = [], True
+    for item in files:
+        name = item.get("path", "?")
+        kind = str(item.get("kind", "")).lower()
+        want = (item.get("sha256") or "").strip().lower()
+        if not want:
+            ok = False
+            details.append(f"{name}: من غير بصمة sha256 — مفيش توقيع يتطابق معاه")
+            continue
+        if want in signed:
+            details.append(f"{name}: مغطّى بتوقيع ✓")
+        else:
+            ok = False
+            owner = SIGNOFF_OWNER.get(kind, "المسؤول عن الملف")
+            details.append(f"{name}: البصمة مش موجودة في أي بلوك توقيع — المفروض يوقّعه {owner}")
+
+    return Result("coverage", "تغطية التوقيع لكل ملف", ok, details,
+                  fix="وقّع كل ملف بالبصمة بتاعته في بلوك signoffs المناسب — الملف اللي مش موقّع مش مغطّى")
 
 
 def check_files(pkg, manifest):
@@ -1333,9 +1480,49 @@ def minutes_to_flip(publish_at):
 
 # ---------------------------------------------------------------- سرعة الصوت (pace)
 
+FRAME_MS = 20          # فريم القياس
+GAP_MERGE = 0.12       # أي فجوة أقصر من كده بتتجمع جوه الكلام
+FLOOR_DB = 15          # عتبة النطق = أرضية الخلفية + ١٥ dB
+
+
+def _pcm_16k(media_path):
+    """بيفك الصوت لـPCM أحادي ١٦ كيلو — القياس على العينات مش على نص ffmpeg."""
+    import numpy as np
+    tmp = tempfile.mkdtemp(prefix="gate_pcm_")
+    raw = Path(tmp) / "a.raw"
+    try:
+        code, _out, err = run([
+            "ffmpeg", "-v", "error", "-y", "-i", str(media_path),
+            "-ac", "1", "-ar", "16000", "-f", "s16le", str(raw),
+        ])
+        if code != 0 or not raw.exists():
+            raise RuntimeError(f"ffmpeg فشل في فك الصوت: {err.strip()[:200]}")
+        data = np.fromfile(raw, dtype=np.int16).astype(np.float32) / 32768.0
+        return data, 16000
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _speech_threshold(db):
+    """عتبة النطق: أرضية الخلفية + ١٥ dB — عتبة واحدة، مفيش فرع تاني.
+
+    كان فيه فرع «أو منتصف المجموعتين» وطلع على نفس الملف ١.٨٨ و٢.٠٠ (فرق ١٠٪)
+    — الاختيار بين اتنين كان هو الحكم. اتشال (بند ٥٣).
+    """
+    import numpy as np
+    floor = float(np.percentile(db, 10))
+    return floor, floor + FLOOR_DB, floor + FLOOR_DB
+
+
 def measure_pace(media_path, noise="-35dB", min_sil=0.35):
-    """بيقيس كلام/سكوت من مسار الصوت: المدة، عدد الوقفات، متوسط الوقفة، زمن الكلام."""
+    """زمن النطق الفعلي: فريمات ٢٠ مللي وعتبة نسبية وتجميع الفجوات.
+
+    العتبة الثابتة (−٣٥ dB / ٠.٣٥ ث) كانت بتفوّت فواصل قصيرة (نقط مطر مثلًا)،
+    فالسكوت كان بيتحسب واحد وزمن الكلام بيطلع مساوي للمدة تقريبًا.
+    """
+    import numpy as np
     path = str(media_path)
+
     code, out, err = run([
         "ffprobe", "-v", "error", "-select_streams", "a:0",
         "-show_entries", "stream=duration", "-of", "csv=p=0", path,
@@ -1345,54 +1532,70 @@ def measure_pace(media_path, noise="-35dB", min_sil=0.35):
     except Exception:
         raise RuntimeError(f"مفيش مسار صوت في {path}")
 
-    code, out, err = run([
-        "ffmpeg", "-hide_banner", "-i", path,
-        "-af", f"silencedetect=noise={noise}:d={min_sil}", "-f", "null", "-",
-    ])
-    starts, ends = [], []
-    for line in err.splitlines():
-        if "silence_start:" in line:
-            try:
-                starts.append(float(line.split("silence_start:")[1].split()[0]))
-            except Exception:
-                pass
-        elif "silence_end:" in line:
-            try:
-                ends.append(float(line.split("silence_end:")[1].split()[0]))
-            except Exception:
-                pass
-    silences = []
-    for i, st in enumerate(starts):
-        en = ends[i] if i < len(ends) else dur
-        silences.append(max(0.0, min(en, dur) - st))
+    data, rate = _pcm_16k(path)
+    step = int(rate * FRAME_MS / 1000)
+    if len(data) < step:
+        raise RuntimeError(f"الصوت أقصر من فريم قياس واحد: {path}")
+    n = len(data) // step
+    frames = data[:n * step].reshape(n, step)
+    rms = np.sqrt((frames ** 2).mean(axis=1))
+    db = 20.0 * np.log10(rms + 1e-9)
 
-    total_sil = sum(silences)
-    speech = max(0.01, dur - total_sil)
+    floor, thr, by_floor = _speech_threshold(db)
+    voiced = db > thr
+
+    # تجميع الفجوات القصيرة جوه الكلام (أقل من ١٢٠ مللي)
+    merge_frames = max(1, int(GAP_MERGE * 1000 / FRAME_MS))
+    i = 0
+    while i < n:
+        if voiced[i]:
+            i += 1
+            continue
+        j = i
+        while j < n and not voiced[j]:
+            j += 1
+        if i > 0 and j < n and (j - i) < merge_frames:
+            voiced[i:j] = True
+        i = j
+
+    frame_s = FRAME_MS / 1000.0
+    speech = float(voiced.sum()) * frame_s
+    total = float(n) * frame_s
 
     internal = []
-    for i, st in enumerate(starts):
-        en = ends[i] if i < len(ends) else dur
-        if st <= 0.05 or en >= dur - 0.05:
+    i = 0
+    while i < n:
+        if voiced[i]:
+            i += 1
             continue
-        internal.append(max(0.0, en - st))
+        j = i
+        while j < n and not voiced[j]:
+            j += 1
+        if i > 0 and j < n:
+            internal.append((j - i) * frame_s)
+        i = j
 
-    code, vout, verr = run(["ffmpeg", "-hide_banner", "-i", path, "-af", "volumedetect", "-f", "null", "-"])
-    bed = None
-    for line in verr.splitlines():
-        if "mean_volume:" in line:
-            try:
-                bed = float(line.split("mean_volume:")[1].split()[0])
-            except Exception:
-                pass
+    ratio = speech / total if total else 0.0
+    warning = None
+    if ratio >= 0.97:
+        warning = ("الخلفية عالية أو مفيش فواصل — نسبة الكلام "
+                   f"{round(ratio * 100)}٪ من المدة، فمتوسط الوقفة مش مقاس. "
+                   "السرعة محسوبة على زمن النطق المقاس، والوقفات مش بتتحكم في الحكم.")
+    elif not internal:
+        warning = "مفيش فجوة كلام واحدة ≥ ١٢٠ مللي — متوسط الوقفة مش مقاس"
 
     return {
-        "bed_mean_db": bed,
+        "bed_mean_db": round(float(db.mean()), 1),
+        "floor_db": round(floor, 1),
+        "threshold_db": round(thr, 1),
         "duration": round(dur, 2),
-        "speech": round(speech, 2),
-        "silence_total": round(total_sil, 2),
+        "speech": round(max(0.01, speech), 2),
+        "silence_total": round(max(0.0, total - speech), 2),
+        "speech_ratio": round(ratio, 3),
         "pauses": len(internal),
         "avg_pause": round(sum(internal) / len(internal), 2) if internal else 0.0,
         "longest_pause": round(max(internal), 2) if internal else 0.0,
+        "warning": warning,
     }
 
 
@@ -1410,6 +1613,15 @@ def load_pace_reference(pkg, opts):
             except Exception:
                 return None, str(path)
     return None, ""
+
+
+def count_words(text):
+    """عدّ الكلمات: الكلمة = أي تسلسل غير مسافة (re.split(r"\s+")).
+
+    التشكيل جزء من الكلمة · «مش» و«في» والواو المنفصلة والأرقام كلمات ·
+    الترقيم الملتصق جزء من الكلمة · «ﷺ» كلمة واحدة رغم إنها بتتنطق أربع.
+    """
+    return len([w for w in re.split(r"\s+", text) if w.strip()])
 
 
 def check_pace(pkg, manifest, opts):
@@ -1430,24 +1642,25 @@ def check_pace(pkg, manifest, opts):
                       ["مفيش voice.script في الـmanifest — مفيش عدّ كلمات من غير النص المنطوق"],
                       fix="سجّل النص المنطوق كامل في voice.script")
 
+    # السرعة بتتقاس على الصوت النضيف (voice.wav) بس — مش على الريل.
+    # الميكس بيخلط المطر بالكلام فكشف الكلام بيتلخبط والرقم بيتحرك ١٠٪ (بند ٥٣).
     wav = voice.get("wav")
-    if wav:
-        media = (pkg / wav).resolve()
-    else:
-        videos = [f for f in manifest.get("files", []) if f.get("kind") == "video"]
-        if not videos:
-            return Result("pace", "سرعة الصوت مقابل المرجع", False,
-                          ["مفيش فيديو ولا wav أقيس منه السرعة"], fatal=False)
-        media = (pkg / videos[0]["path"]).resolve()
-
+    if not wav:
+        return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                      ["مفيش voice.wav في الـmanifest — السرعة بتتقاس على الصوت النضيف "
+                       "(السكريبت كامل: بودي + ختام) مش على الريل"],
+                      fix="المولّد يطلّع wav نضيف واحد بالسكريبت كامل ويسجّله في voice.wav")
+    media = (pkg / wav).resolve()
     if not media.exists():
-        return Result("pace", "سرعة الصوت مقابل المرجع", False, [f"الملف مش موجود: {media}"])
+        return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                      [f"voice.wav مذكور في الـmanifest ومش موجود: {wav}"],
+                      fix="حط ملف الصوت النضيف في الباقة أو صحّح voice.wav")
 
     ref_early, _ = load_pace_reference(pkg, opts)
     noise = (ref_early or {}).get("noise") or opts.pace_noise
     min_sil = (ref_early or {}).get("min_silence") or opts.pace_min_sil
     m = measure_pace(media, noise=noise, min_sil=min_sil)
-    words = len([w for w in re.split(r"\s+", script) if w.strip()])
+    words = count_words(script)
     wps_raw = (words / m["speech"]) if m["speech"] else 0.0   # المقارنة على الرقم قبل التقريب
     wps = round(wps_raw, 2)
 
@@ -1457,9 +1670,15 @@ def check_pace(pkg, manifest, opts):
     )
     wps_total = round(words / m["duration"], 2) if m["duration"] else 0.0
     details.append(
-        f"ومقياس تاني مش متأثر بالخلفية: {to_int_ar(wps_total)} كلمة/ثانية على مدة الفيديو كلها "
+        f"تشخيصي (مش بيدخل الحكم): {to_int_ar(wps_total)} كلمة/ثانية على المدة كلها "
         f"({to_int_ar(m['duration'])} ث)"
     )
+    details.append(
+        f"زمن النطق المقاس: {to_int_ar(m['speech'])} ث من {to_int_ar(m['duration'])} ث "
+        f"(أرضية الخلفية {to_int_ar(m.get('floor_db'))} dB، عتبة النطق {to_int_ar(m.get('threshold_db'))} dB)"
+    )
+    if m.get("warning"):
+        details.append(f"تحذير قياس: {m['warning']}")
     details.append(
         f"الوقفات: {to_int_ar(m['pauses'])} وقفة، متوسط {to_int_ar(m['avg_pause'])} ث، "
         f"أطول وقفة {to_int_ar(m['longest_pause'])} ث"
@@ -1482,7 +1701,7 @@ def check_pace(pkg, manifest, opts):
     src = ref.get("source") or ref_path
 
     slow_is_warn = bool(ref.get("slow_is_warn"))
-    # النطاق نصف مفتوح: [wps_min, wps_max) — السقف نفسه مرفوض (١.٩٢ رقم رفضه حمادة بنفسه)
+    # النطاق نصف مفتوح: [wps_min, wps_max) — السقف نفسه مرفوض
     if wps_raw >= wmax:
         ok = False
         details.append(
@@ -1552,19 +1771,23 @@ def main(argv=None):
         return EXIT_USAGE
     caption = cpath.read_text(encoding="utf-8")
 
+    caps = caption_texts(pkg, manifest)
+    all_caption_text = "\n".join(t for _n, t in caps if t)
+
     results = [
         check_files(pkg, manifest),
-        check_numbers(pkg, manifest, caption),
-        check_charset(pkg, manifest, caption, opts),
-        check_dates(pkg, manifest, caption),
+        check_coverage(pkg, manifest),
+        check_numbers_all(pkg, manifest, opts),
+        check_dates_all(pkg, manifest, opts),
+        check_captions_all(pkg, manifest, opts),
+        check_charset(pkg, manifest, all_caption_text, opts),
         check_logo(pkg, manifest, opts),
         check_audio(pkg, manifest, opts),
-        check_caption(pkg, manifest, caption, opts),
         check_pace(pkg, manifest, opts),
         check_sync(pkg, manifest, opts),
         check_signoff(pkg, manifest, caption),
         check_voicesign(pkg, manifest),
-        check_refnums(pkg, manifest, caption),
+        check_refnums(pkg, manifest, all_caption_text),
     ]
     log_res, log_data = check_errorlog(opts.log, opts.min_coverage)
     results.append(log_res)
