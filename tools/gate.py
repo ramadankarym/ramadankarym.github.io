@@ -779,6 +779,16 @@ def check_logo(pkg, manifest, opts):
                       [f"ملف اللوجو المرجعي مش موجود: {tpl_rel} — مفيش فحص لوجو من غيره"],
                       fix="حط assets/logo_template.png في الباقة أو حدّد visuals.logo_template")
 
+    cfg, _cfg_path = load_gate_config(pkg, opts)
+    pinned = ((cfg or {}).get("logo_template") or {}).get("sha256")
+    if pinned:
+        got = sha256_file(tpl)
+        if got != pinned.strip().lower():
+            return Result("logo", "لوجو واحد في كل فريم", False,
+                          [f"اللوجو المرجعي ({tpl_rel}) بصمته مختلفة عن المعتمدة في gate_config.json — "
+                           f"المعتمد {pinned[:12]}… والموجود {got[:12]}…"],
+                          fix="رجّع اللوجو المرجعي المعتمد، أو حدّث البصمة في gate_config.json بمراجعة")
+
     det = LogoDetector(str(tpl))
 
     checked = 0
