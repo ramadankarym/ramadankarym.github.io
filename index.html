@@ -299,7 +299,7 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
   <link rel="stylesheet" href="./desktop-pages.css?v=2" />
   <link rel="stylesheet" href="./date-highlight.css?v=1" />
   <link rel="stylesheet" href="./ibtihal.css?v=9" />
-  <link rel="stylesheet" href="./card-teaser.css?v=1" />
+  <link rel="stylesheet" href="./card-teaser.css?v=2" />
   <link rel="stylesheet" href="./motion.css?v=1" />
   <script src="./motion.js?v=1" defer></script>
 <style id="hijri-calendar-style">
@@ -710,12 +710,11 @@ body.hc-locked{ overflow:hidden; }
               <textarea class="ct3-input ct3-msg" id="ct3-message" rows="2" maxlength="120" placeholder="مثال: كل سنة وأنتم طيبين، وربنا يجمعنا على خير"></textarea>
               <span class="ct3-hint">افصل بين الأسامي بفاصلة — لحد ١٠ أسامي، والكارت بيكبّر الخط لوحده.</span>
               <div class="ct3-bgs" id="ct3-chips" role="group" aria-label="الخلفية"></div>
-              <a class="ct3-cta" href="./card/">كمّل على صفحة الكارت</a>
+              <button class="ct3-cta" id="ct3-download" type="button">نزّل الكارت</button>
             </div>
           </div>
         </section>
 
-                <div class="adhkar-card-wrap"><a class="adhkar-card" href="./card/"><span class="ac-icon" aria-hidden="true">✧</span><span class="ac-text"><strong>كارت تهنئة للعيلة والأحباب</strong><span class="ac-sub">اكتب أسامي اللي بتحبهم واسمك، ونزّل الكارت مقاس الستوري</span></span><span class="ac-go" aria-hidden="true">‹</span></a></div>
 
                 <section class="daily-card-section" id="daily-card" aria-labelledby="daily-card-title">
           <h2 class="creator-title" id="daily-card-title">بطاقة اليوم</h2>
@@ -1130,6 +1129,6 @@ function load(){if(sent)return;sent=true;files.forEach(function(src){var s=docum
 function go(){(window.requestIdleCallback||function(f){setTimeout(f,150)})(load,{timeout:2500});}
 if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});})();
 </script>
-  <script type="module" src="./card-teaser.js?v=4"></script>
+  <script type="module" src="./card-teaser.js?v=5"></script>
 </body>
 </html>
