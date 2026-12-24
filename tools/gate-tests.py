@@ -135,6 +135,22 @@ case("باقة فيها صورة واللوجو المرجعي ناقص = FAIL (
 case("باقة من غير وسائط = فحص اللوجو مش منطبق", True, _logo_na_without_media)
 
 
+# ---- اللوجو المرجعي مثبّت ببصمة (بند ٥٧) ----
+
+def _logo_wrong_template():
+    pkg = Path(tempfile.mkdtemp(prefix="gate_logo_"))
+    (pkg / "assets").mkdir()
+    (pkg / "assets" / "logo_template.png").write_bytes(b"not the approved logo")
+    manifest = {"files": [{"kind": "image", "path": "card.png"}],
+                "visuals": {"logo_template": "assets/logo_template.png"}}
+    return gate.check_logo(pkg, manifest, Opts())
+
+
+case("اللوجو المرجعي ببصمة مختلفة = FAIL", False, lambda: _logo_wrong_template().ok)
+value_case("رسالة الفشل بتقول إن المرجع اتغيّر", True,
+           lambda: any("بصمته مختلفة عن المعتمدة" in d for d in _logo_wrong_template().details))
+
+
 # ---- الإعلان بيمشي في كل الفحوصات (check_numbers) ----
 
 _NUM_CAP = "باقي ٤٥ يوم على رمضان\nكلمة واحدة ترجعك\n"
