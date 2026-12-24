@@ -750,17 +750,21 @@ def check_logo(pkg, manifest, opts):
 
     details = []
     ok = True
+    media = [f for f in manifest.get("files", []) if f.get("kind") in ("video", "image")]
+    if not media:
+        return Result("logo", "لوجو واحد في كل فريم", True,
+                      ["الباقة ملهاش صورة ولا فيديو — فحص اللوجو مش منطبق"], fatal=False)
+
     tpl_rel = (manifest.get("visuals") or {}).get("logo_template") or "assets/logo_template.png"
     tpl = (pkg / tpl_rel).resolve()
     if not tpl.exists():
         tpl = Path(__file__).resolve().parent.parent / "assets" / "logo_template.png"
     if not tpl.exists():
         return Result("logo", "لوجو واحد في كل فريم", False,
-                      [f"ملف اللوجو المرجعي مش موجود: {tpl_rel}"],
-                      fix="حدّد visuals.logo_template في الـmanifest", fatal=False)
+                      [f"ملف اللوجو المرجعي مش موجود: {tpl_rel} — مفيش فحص لوجو من غيره"],
+                      fix="حط assets/logo_template.png في الباقة أو حدّد visuals.logo_template")
 
     det = LogoDetector(str(tpl))
-    media = [f for f in manifest.get("files", []) if f.get("kind") in ("video", "image")]
 
     checked = 0
     bad_missing = []
@@ -913,6 +917,8 @@ def check_caption(pkg, manifest, caption, opts):
     stripped = caption
     for q in manifest.get("quoted_text", []) or []:
         stripped = stripped.replace(q, " ")
+    # أي نص بين «» أو ﴿﴾ اقتباس حتى لو مش مطابق حرفيًا لـquoted_text
+    stripped = re.sub(r"«[^»]*»|﴿[^﴾]*﴾", " ", stripped)
     diacritics = re.findall(r"[\u064B-\u0655\u0670]", stripped)
     if diacritics:
         ok = False

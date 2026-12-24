@@ -83,6 +83,48 @@ case("حرف ک في النص المنطوق = FAIL", False, lambda: gate.check_
     Path("."), {"voice": {"script": "کتاب"}}, "كتاب", Opts()))
 
 
+# ---- التشكيل جوه الاقتباس (بند ٤٤) ----
+
+class CaptionOpts:
+    follow_word = "تابعونا"
+    pace_reference = None
+    gate_config = None
+
+
+def _tashkeel_reported(manifest, caption):
+    r = gate.check_caption(Path("."), manifest, caption, CaptionOpts())
+    return any("تشكيل في كلامنا" in d for d in r.details)
+
+
+# الاقتباس مش مطابق حرفيًا لـquoted_text (كسرة زيادة) — لازم يتعرف إنه اقتباس
+case("تشكيل جوه «» مش مطابق لـquoted_text = مش بيتحسب تشكيل", False, lambda: _tashkeel_reported(
+    {"quoted_text": ["الِاثْنَيْنِ"]},
+    "قال ﷺ: «الاثْنَيْنِ»\nتابعونا #رمضان\nhttps://ramadankarym.github.io/\n"
+    "كروت المشروع · صوت مطر: Pixabay (DRAGON-STUDIO) · خطوط: Tajawal"))
+
+# ونفس الكلام من غير أقواس = تشكيل في كلامنا
+case("تشكيل بره الاقتباس = بيتحسب", True, lambda: _tashkeel_reported(
+    {"quoted_text": []},
+    "قال ﷺ الاثْنَيْنِ\nتابعونا #رمضان\nhttps://ramadankarym.github.io/\n"
+    "كروت المشروع · صوت مطر: Pixabay (DRAGON-STUDIO) · خطوط: Tajawal"))
+
+
+# ---- اللوجو: مش بيتخطى في صمت ----
+
+def _logo_fails_without_template():
+    r = gate.check_logo(Path("."), {"files": [{"kind": "image", "path": "x.jpg"}]}, Opts())
+    return r.ok is False and r.fatal is True
+
+
+def _logo_na_without_media():
+    r = gate.check_logo(Path("."), {"files": []}, Opts())
+    return r.ok is True and r.fatal is False
+
+
+case("باقة فيها صورة واللوجو المرجعي ناقص = FAIL (مش تحذير)", True, _logo_fails_without_template)
+case("باقة من غير وسائط = فحص اللوجو مش منطبق", True, _logo_na_without_media)
+
+
 # ---- فك الأرقام المكتوبة بالحروف ----
 
 def _spelled():
