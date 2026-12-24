@@ -9,12 +9,18 @@ name: Schedule TikTok reel (Buffer)
 # hand-run went through on 24 Dec 2026 and the 23 Dec post was verified live on
 # TikTok, so the timer is on. workflow_dispatch stays for a manual re-run.
 #
+# A second fire at 19:15 UTC (21:15 Cairo) catches a day whose package was
+# approved after the first fire: it turns a lost slot into a late one. It costs
+# nothing and cannot double-post — the state file records the day's post id on
+# the first successful run, and the later run reads that state and stops.
+#
 # Nothing here posts live: the script schedules a Buffer post for 22:00 Cairo
 # and Buffer publishes it. A run that finds the day's post already scheduled
 # does nothing.
 on:
   schedule:
-    - cron: "45 17 * * *"
+    - cron: "45 17 * * *"   # 19:45 Cairo — first attempt
+    - cron: "15 19 * * *"   # 21:15 Cairo — retry if the package landed late
   workflow_dispatch:
     inputs:
       dry_run:
