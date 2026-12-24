@@ -1720,6 +1720,23 @@ def check_pace(pkg, manifest, opts):
     else:
         details.append(f"السرعة داخل المرجع {to_int_ar(wmin)}–{to_int_ar(wmax)} ✓")
 
+    # نسبة الكلام: السرعة بتتقاس على زمن النطق، فمن غير الفحص ده ريل كلامه سريع
+    # وسكوته كتير هيعدي — والسكوت هو اللي بيبطّأ الريل في الإحساس (بند ٦٤).
+    ratio_min = float(ref.get("speech_ratio_min") or 0)
+    ratio = m.get("speech_ratio")
+    if ratio_min and ratio is not None:
+        if ratio < ratio_min:
+            ok = False
+            details.append(
+                f"نسبة الكلام {to_int_ar(round(ratio * 100))}٪ أقل من المرجع "
+                f"{to_int_ar(round(ratio_min * 100))}٪ — السكوت بياكل السرعة (المصدر: {src})"
+            )
+        else:
+            details.append(
+                f"نسبة الكلام {to_int_ar(round(ratio * 100))}٪ ≥ "
+                f"{to_int_ar(round(ratio_min * 100))}٪ ✓"
+            )
+
     if m["pauses"] < 2:
         details.append("وقفات أقل من ٢ — السرعة اتقاست، ومتوسط الوقفة مش كفاية للحكم")
     elif not (pmin <= m["avg_pause"] <= pmax):
