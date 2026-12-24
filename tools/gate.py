@@ -1717,6 +1717,29 @@ def check_pace(pkg, manifest, opts):
             return Result("pace", "سرعة الصوت مقابل المرجع", False,
                           ["voice.quote_span.text مش موجود في voice.script — النص مش مطابق"],
                           fix="طابق نص quote_span مع اللي في voice.script بالحرف")
+        # لازم يكون مقتبس معلن كمان — عشان أي مقطع بطيء ما يتعلنش «تلاوة» ويتشال
+        def _norm(s):
+            return " ".join(str(s).split())
+        quoted = [_norm(x) for x in (manifest.get("quoted_text") or []) if str(x).strip()]
+        if _norm(q_text) not in quoted:
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          ["voice.quote_span.text مش موجود في quoted_text — المدى المتلو لازم يكون مقتبس معلن"],
+                          fix="حط نفس النص في quoted_text في المانيفست")
+        # لو فيه محاذاة كلمات، حدود المدى لازم تقع على حدود كلمات
+        align = voice.get("voice_alignment")
+        if align:
+            try:
+                inside = [str(w.get("text", "")) for w in align
+                          if float(w.get("start", -1)) >= q_start - 0.05
+                          and float(w.get("end", 1e9)) <= q_end + 0.05]
+            except (TypeError, ValueError):
+                return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                              ["voice.voice_alignment فيه عنصر مش صحيح — كل عنصر لازم يكون {text, start, end}"],
+                              fix="صحّح عناصر voice_alignment")
+            if _norm(" ".join(inside)) != _norm(q_text):
+                return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                              ["voice.quote_span مش مطابق لكلمات voice_alignment جوه المدى"],
+                              fix="ظبط start/end على حدود الكلمات اللي في voice_alignment")
         exclude = (q_start, q_end)
         quote_words = count_words(q_text)
 
@@ -1800,11 +1823,18 @@ def check_pace(pkg, manifest, opts):
     # سقف سرعة الريل كله: السرعة على الكلام العادي لوحدها مش كفاية، لأن مدى متلو
     # طويل بيرفع رقم الكلام العادي وبيقصر الريل في نفس الوقت.
     total_min = float(ref.get("wps_total_min") or 0)
+    total_max = float(ref.get("wps_total_max") or 99)
     if total_min and wps_total < total_min:
         ok = False
         details.append(
             f"سرعة الريل كله {to_int_ar(wps_total)} كلمة/ثانية أقل من المرجع "
             f"{to_int_ar(total_min)} على المدة الكاملة (المصدر: {src})"
+        )
+    elif total_max < 99 and wps_total >= total_max:
+        ok = False
+        details.append(
+            f"سرعة الريل كله {to_int_ar(wps_total)} كلمة/ثانية فوق المرجع "
+            f"{to_int_ar(total_max)} على المدة الكاملة (المصدر: {src})"
         )
 
     # نسبة الكلام: السرعة بتتقاس على زمن النطق، فمن غير الفحص ده ريل كلامه سريع
