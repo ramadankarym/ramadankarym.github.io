@@ -435,7 +435,7 @@ value_case("كشف القطع: الفلاش مش قطع (بند ٤٥)", [],
 
 
 def _pace_with(avg_pause, wps_words=45, speech=30.0, ratio=None, quote=None, total_dur=None,
-               quoted_text=None, alignment=None):
+               quoted_text=None, alignment=None, alignment_file=None):
     """بيحقن قياس السرعة عشان نختبر حكم الوقفة من غير فيديو حقيقي."""
     pkg = Path(tempfile.mkdtemp(prefix="gate_pace_"))
     (pkg / "voice.wav").write_bytes(b"0")
@@ -444,7 +444,7 @@ def _pace_with(avg_pause, wps_words=45, speech=30.0, ratio=None, quote=None, tot
     eff_ratio = ratio if ratio is not None else 0.85
     duration = total_dur if total_dur is not None else (speech / eff_ratio if eff_ratio else speech)
     gate.measure_pace = lambda *a, **k: {
-        "speech": speech, "duration": speech + 4, "duration_total": duration,
+        "speech": speech, "speech_total": speech, "duration": speech + 4, "duration_total": duration,
         "pauses": 4, "avg_pause": avg_pause, "longest_pause": max(avg_pause, 0.6),
         "bed_mean_db": -40.0, "quote_span": 0.0,
         "speech_ratio": ratio if ratio is not None else speech / duration,
@@ -455,6 +455,12 @@ def _pace_with(avg_pause, wps_words=45, speech=30.0, ratio=None, quote=None, tot
             voice["quote_span"] = quote
         if alignment is not None:
             voice["voice_alignment"] = alignment
+        if isinstance(alignment_file, str):
+            voice["alignment_file"] = alignment_file      # معلن من غير ملف
+        elif alignment_file is not None:
+            (pkg / "voice_alignment.json").write_text(
+                __import__("json").dumps(alignment_file, ensure_ascii=False), encoding="utf-8")
+            voice["alignment_file"] = "voice_alignment.json"
         manifest = {"files": [{"kind": "video", "path": "x.mp4"}], "voice": voice}
         if quoted_text is not None:
             manifest["quoted_text"] = quoted_text
@@ -498,6 +504,22 @@ case("quote_span مطابق لـvoice_alignment = PASS", True,
                         alignment=[{"text": "كلمة", "start": 10.0, "end": 11.0},
                                    {"text": "كلمة", "start": 12.0, "end": 13.5},
                                    {"text": "تاني", "start": 14.2, "end": 15.0}]).ok)
+case("quote_span مطابق لملف المحاذاة بالشكل الحقيقي (alignment_file) = PASS", True,
+     lambda: _pace_with(0.25, wps_words=250, speech=100.0,
+                        quote={"start": 10, "end": 14, "text": "كلمة كلمة"},
+                        quoted_text=["كلمة كلمة"],
+                        alignment_file={"words": [{"text": "كلمة", "start": 10.0, "end": 11.0},
+                                                  {"text": "كلمة", "start": 12.0, "end": 13.5}]}).ok)
+case("quote_span مش مطابق لملف المحاذاة = FAIL", False,
+     lambda: _pace_with(0.25, wps_words=250, speech=100.0,
+                        quote={"start": 10, "end": 14, "text": "كلمة كلمة"},
+                        quoted_text=["كلمة كلمة"],
+                        alignment_file={"words": [{"text": "كلمة", "start": 10.0, "end": 11.0},
+                                                  {"text": "تلاتة", "start": 12.0, "end": 13.5}]}).ok)
+case("alignment_file مذكور ومش موجود = FAIL", False,
+     lambda: _pace_with(0.25, wps_words=250, speech=100.0,
+                        quote={"start": 10, "end": 14, "text": "كلمة كلمة"},
+                        quoted_text=["كلمة كلمة"], alignment_file="voice_alignment.json").ok)
 case("quote_span مش مطابق لكلمات voice_alignment = FAIL", False,
      lambda: _pace_with(0.25, wps_words=250, speech=100.0,
                         quote={"start": 10, "end": 14, "text": "كلمة كلمة"},
@@ -516,6 +538,15 @@ case("تلاوة ١٢ كلمة على ١٠ ث والريل ١.٧٦ = FAIL (سق�
                         quoted_text=[" ".join(["كلمة"] * 12)]).ok)
 case("ريل من غير تلاوة على ٢.٦٠ على المدة الكاملة = FAIL (فوق السقف)", False,
      lambda: _pace_with(0.25, wps_words=65, speech=25.0, total_dur=25.0).ok)
+case("سكوت أقل من حد القياس (زمن نطق ٠.٠١ ث) = FAIL", False,
+     lambda: _pace_with(0.25, wps_words=50, speech=0.01).ok)
+
+
+def _collapse_msg():
+    return any("القياس مش صالح" in d for d in _pace_with(0.25, wps_words=50, speech=0.01).details)
+
+
+case("رسالة انهيار القياس بتقول السبب (حد السكوت)", True, _collapse_msg)
 case("quote_span من غير text = FAIL (كلمات التلاوة مش هتتشال من العد)", False,
      lambda: _pace_with(0.25, wps_words=250, speech=100.0,
                         quote={"start": 10, "end": 14}).ok)
