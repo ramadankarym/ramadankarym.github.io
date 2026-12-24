@@ -434,22 +434,23 @@ value_case("كشف القطع: الفلاش مش قطع (بند ٤٥)", [],
            lambda: [c for c in gate.detect_cuts(cuts_video())[0] if 5.45 <= c <= 5.75], media=True)
 
 
-def _pace_with(avg_pause, wps_words=45, speech=30.0, ratio=None):
+def _pace_with(avg_pause, wps_words=45, speech=30.0, ratio=None, quote=None, total_dur=None):
     """بيحقن قياس السرعة عشان نختبر حكم الوقفة من غير فيديو حقيقي."""
     pkg = Path(tempfile.mkdtemp(prefix="gate_pace_"))
     (pkg / "voice.wav").write_bytes(b"0")
     original = gate.measure_pace
-    duration = speech + 4
+    duration = total_dur if total_dur is not None else speech + 4
     gate.measure_pace = lambda *a, **k: {
-        "speech": speech, "duration": duration, "pauses": 4,
-        "avg_pause": avg_pause, "longest_pause": max(avg_pause, 0.6), "bed_mean_db": -40.0,
-        "speech_ratio": ratio if ratio is not None else speech / duration,
+        "speech": speech, "duration": speech + 4, "duration_total": duration,
+        "pauses": 4, "avg_pause": avg_pause, "longest_pause": max(avg_pause, 0.6),
+        "bed_mean_db": -40.0, "quote_span": 0.0,
+        "speech_ratio": ratio if ratio is not None else speech / (speech + 4),
     }
     try:
-        manifest = {
-            "files": [{"kind": "video", "path": "x.mp4"}],
-            "voice": {"wav": "voice.wav", "script": " ".join(["كلمة"] * wps_words)},
-        }
+        voice = {"wav": "voice.wav", "script": " ".join(["كلمة"] * wps_words)}
+        if quote is not None:
+            voice["quote_span"] = quote
+        manifest = {"files": [{"kind": "video", "path": "x.mp4"}], "voice": voice}
         return gate.check_pace(pkg, manifest, Opts())
     finally:
         gate.measure_pace = original
@@ -458,20 +459,72 @@ def _pace_with(avg_pause, wps_words=45, speech=30.0, ratio=None):
 case("وقفة ٠.٤٤ برّه المرجع = تحذير مش رفض (بند ٤٩)", True,
      lambda: _pace_with(0.44, wps_words=60, speech=25.0).ok)
 
-case("pace = ٢.٧٥ بالظبط = FAIL (السقف مرفوض)", False,
-     lambda: _pace_with(0.25, wps_words=275, speech=100.0).ok)
-case("pace = ٢.٧٤ = PASS (تحت السقف)", True,
-     lambda: _pace_with(0.25, wps_words=274, speech=100.0).ok)
+case("pace = ٣.٠ بالظبط = FAIL (السقف مرفوض)", False,
+     lambda: _pace_with(0.25, wps_words=300, speech=100.0).ok)
+case("pace = ٢.٩٩ = PASS (تحت السقف)", True,
+     lambda: _pace_with(0.25, wps_words=299, speech=100.0).ok)
 case("pace = ٢.٣٠ بالظبط = PASS (الحد الأدنى داخل النطاق)", True,
      lambda: _pace_with(0.25, wps_words=230, speech=100.0).ok)
 case("pace = ٢.٢٩ = FAIL (أبطأ من المرجع، والبطء بقى رفض)", False,
      lambda: _pace_with(0.25, wps_words=229, speech=100.0).ok)
-case("سرعة ٢.٥ = PASS (وسط النطاق الجديد)", True,
+case("سرعة ٢.٥ = PASS (وسط النطاق)", True,
      lambda: _pace_with(0.25, wps_words=250, speech=100.0).ok)
 case("كلام سريع وسكوت كتير (نسبة كلام ٠.٧٠) = FAIL (بند ٦٤)", False,
      lambda: _pace_with(0.25, wps_words=60, speech=25.0, ratio=0.70).ok)
 case("نسبة كلام ٠.٨٥ = PASS", True,
      lambda: _pace_with(0.25, wps_words=60, speech=25.0, ratio=0.85).ok)
+case("سكوت الجسم ٢٠٪ (نسبة ٠.٧٦٨ على الـwav) = FAIL", False,
+     lambda: _pace_with(0.25, wps_words=50, speech=19.2, ratio=0.768).ok)
+case("سرعة كلام عادي ٢.٥ والريل كله ١.٢٥ = FAIL (سقف المدة الكاملة)", False,
+     lambda: _pace_with(0.25, wps_words=250, speech=100.0, total_dur=200.0).ok)
+case("ريل فيه quote_span صحيح = PASS", True,
+     lambda: _pace_with(0.25, wps_words=250, speech=100.0,
+                        quote={"start": 10, "end": 14, "text": "كلمة كلمة"}).ok)
+case("quote_span من غير text = FAIL (كلمات التلاوة مش هتتشال من العد)", False,
+     lambda: _pace_with(0.25, wps_words=250, speech=100.0,
+                        quote={"start": 10, "end": 14}).ok)
+case("quote_span نصه مش مطابق للسكريبت = FAIL", False,
+     lambda: _pace_with(0.25, wps_words=250, speech=100.0,
+                        quote={"start": 10, "end": 14, "text": "نص تاني خالص"}).ok)
+case("quote_span بيخلص بعد نهاية الـwav = FAIL", False,
+     lambda: _pace_with(0.25, wps_words=250, speech=100.0,
+                        quote={"start": 10, "end": 999, "text": "كلمة كلمة"}).ok)
+
+
+# ---- استثناء التلاوة من قياس السرعة (بند ٦٤) ----
+
+def _synthetic_voice():
+    import numpy as np
+    sr = 16000
+    x = np.zeros(int(20.0 * sr), dtype=np.float32)
+
+    def burst(t0, t1):
+        i0, i1 = int(t0 * sr), int(t1 * sr)
+        t = np.arange(i1 - i0) / sr
+        x[i0:i1] = 0.3 * np.sin(2 * np.pi * 220 * t)
+
+    burst(0, 2.5); burst(3.5, 6.0)     # كلام عادي: ٥ ث
+    burst(10, 14)                       # المدى المتلو: ٤ ث
+    burst(16, 18)                       # كلام عادي: ٢ ث
+    return x
+
+
+def _quote_math():
+    orig_pcm, orig_run = gate._pcm_16k, gate.run
+    gate._pcm_16k = lambda p: (_synthetic_voice(), 16000)
+    gate.run = lambda *a, **k: (0, "20.0\n", "")
+    try:
+        plain = gate.measure_pace("x.wav")
+        cut = gate.measure_pace("x.wav", exclude=(10, 16))
+    finally:
+        gate._pcm_16k, gate.run = orig_pcm, orig_run
+    return (round(plain["speech_ratio"], 2), round(cut["speech_ratio"], 2),
+            round(plain["speech"], 1), round(cut["speech"], 1),
+            plain["pauses"], cut["pauses"])
+
+
+value_case("استثناء التلاوة: بيتشال من البسط والمقام والسكوت الداخلي مش بيتحسب (بند ٦٤)",
+           (0.55, 0.5, 11.0, 7.0, 3, 2), _quote_math, media=True)
 
 
 # ---- فك الأرقام المكتوبة بالحروف ----
