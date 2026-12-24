@@ -1725,29 +1725,56 @@ def check_pace(pkg, manifest, opts):
             return Result("pace", "سرعة الصوت مقابل المرجع", False,
                           ["voice.quote_span.text مش موجود في quoted_text — المدى المتلو لازم يكون مقتبس معلن"],
                           fix="حط نفس النص في quoted_text في المانيفست")
-        # لو فيه محاذاة كلمات، حدود المدى لازم تقع على حدود كلمات
+        # لو فيه محاذاة كلمات، حدود المدى لازم تقع على حدود كلمات.
+        # المانيفست الحقيقي بيطلع المسار في alignment_file، وبنقبل الشكلين.
         align = voice.get("voice_alignment")
+        align_file = voice.get("alignment_file") or manifest.get("alignment_file")
+        if align is None and align_file:
+            apath = (pkg / str(align_file)).resolve()
+            if not apath.exists():
+                return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                              [f"alignment_file مذكور في المانيفست ومش موجود: {align_file}"],
+                              fix="حط ملف المحاذاة في الباقة أو صحّح alignment_file")
+            try:
+                align = json.loads(apath.read_text(encoding="utf-8"))
+            except Exception:
+                return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                              [f"alignment_file مش JSON صالح: {align_file}"],
+                              fix="صحّح ملف المحاذاة")
+            if isinstance(align, dict):
+                align = align.get("words") or align.get("alignment") or align.get("items") or []
         if align:
             try:
                 inside = [str(w.get("text", "")) for w in align
                           if float(w.get("start", -1)) >= q_start - 0.05
                           and float(w.get("end", 1e9)) <= q_end + 0.05]
-            except (TypeError, ValueError):
+            except (TypeError, ValueError, AttributeError):
                 return Result("pace", "سرعة الصوت مقابل المرجع", False,
-                              ["voice.voice_alignment فيه عنصر مش صحيح — كل عنصر لازم يكون {text, start, end}"],
-                              fix="صحّح عناصر voice_alignment")
+                              ["ملف المحاذاة فيه عنصر مش صحيح — كل عنصر لازم يكون {text, start, end}"],
+                              fix="صحّح عناصر المحاذاة")
             if _norm(" ".join(inside)) != _norm(q_text):
                 return Result("pace", "سرعة الصوت مقابل المرجع", False,
-                              ["voice.quote_span مش مطابق لكلمات voice_alignment جوه المدى"],
-                              fix="ظبط start/end على حدود الكلمات اللي في voice_alignment")
+                              ["voice.quote_span مش مطابق لكلمات المحاذاة جوه المدى"],
+                              fix="ظبط start/end على حدود الكلمات اللي في ملف المحاذاة")
         exclude = (q_start, q_end)
         quote_words = count_words(q_text)
 
     m = measure_pace(media, noise=noise, min_sil=min_sil, exclude=exclude)
-    if exclude and m.get("duration_total") and q_end > m["duration_total"] + 0.05:
+    if m.get("duration_total") and exclude and q_end > m["duration_total"] + 0.05:
         return Result("pace", "سرعة الصوت مقابل المرجع", False,
                       [f"voice.quote_span بيخلص عند {q_end} ث والـwav طوله {m['duration_total']} ث"],
                       fix="صحّح نهاية quote_span حسب الصوت النضيف")
+
+    # القياس بيرتكز على المئين العاشر كأرضية. لو السكوت قليل جدًا، الأرضية بتطلع
+    # من الكلام نفسه والعتبة فوقه، فزمن النطق بيتقاس ٠.٠١ ث والسرعة تطلع رقم فاضي.
+    speech_total = m.get("speech_total")
+    if speech_total is None:
+        speech_total = m.get("speech", 0)
+    if speech_total < 1.0 or (m.get("speech_ratio") or 0) < 0.05:
+        return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                      ["القياس مش صالح: زمن النطق المقاس قرّب من صفر — السكوت في الملف أقل من الحد "
+                       "اللي القياس بيشتغل عنده (حوالي ١٥٪ من مدة الـwav)"],
+                      fix="سيب سكوت ≥ ١٥٪ في الـwav (فواصل الكلام + موسيقى الختام) قبل ما تعيد القياس")
 
     words = count_words(script) - quote_words
     if words <= 0:
