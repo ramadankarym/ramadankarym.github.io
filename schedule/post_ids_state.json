@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T17:29:41.745Z",
+  "updated_at": "2026-12-20T19:10:00+02:00",
   "note": "Post ids confirmed live against the Graph API. This file is the source of truth for ids when posts.json still says pending: the run on 2026-12-20 could not push its id write-back because GitHub rejected the bot push (GH013, required status checks).",
   "items": {
     "2026-12-20-1900-story": {
