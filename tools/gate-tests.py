@@ -523,6 +523,72 @@ case("ريل فيه quote_span صحيح = PASS", True,
 case("quote_span نصه في السكريبت بس مش في quoted_text = FAIL", False,
      lambda: _pace_with(0.25, wps_words=250, speech=100.0,
                         quote={"start": 10, "end": 14, "text": "كلمة كلمة"}).ok)
+
+
+# ---- كارت الآية الساكت: اختبار مباشر على measure_pace (من غير monkeypatch) ----
+# الهيلبر _pace_with بيفبرك القياس، فمنطق الكارت جوّه measure_pace نفسه مش بيتغطى بيه.
+# الحالتين دول بيقيسوا دالة القياس الحقيقية على wav حقيقي.
+
+def _verse_card_fixture(card_seconds=5.0):
+    """wav: ٦ مقاطع كلام (٠.٧ ث) بفواصل ٠.١٥ ث، وبعد المقطع التالت سكوت ٥ ث (كارت آية)."""
+    import numpy as np
+    import wave
+    rate, burst, gap, n = 16000, 0.7, 0.15, 6
+    total = 0.1 + burst * n + gap * (n - 1) + card_seconds + 0.2
+    t = np.arange(int(total * rate)) / rate
+    sig = np.random.RandomState(11).normal(0, 0.04, t.size).astype(np.float32)
+    pos = 0.1
+    card_start = card_end = None
+    for i in range(n):
+        a = int(pos * rate)
+        b = a + int(burst * rate)
+        sig[a:b] += 0.35 * np.sin(2 * np.pi * 1000 * t[a:b])
+        pos += burst + gap
+        if i == 2:
+            card_start = pos
+            pos += card_seconds
+            card_end = pos
+    pcm = (np.clip(sig, -1, 1) * 32767).astype(np.int16)
+    out = Path(tempfile.mkdtemp(prefix="gate_verse_card_")) / "voice.wav"
+    with wave.open(str(out), "wb") as f:
+        f.setnchannels(1)
+        f.setsampwidth(2)
+        f.setframerate(rate)
+        f.writeframes(pcm.tobytes())
+    return str(out), card_start, card_end
+
+
+def _verse_card_measured():
+    """مع verse_card_span: المدة بتنزل بقدر الكارت، الكارت مش بيتقري أطول وقفة، ونسبة الكلام بتعلى."""
+    path, cs, ce = _verse_card_fixture()
+    plain = gate.measure_pace(path)
+    card = gate.measure_pace(path, card=(cs, ce))
+    return {
+        "duration_drop": round(plain["duration"] - card["duration"], 1),
+        "speech_same": round(abs(plain["speech"] - card["speech"]), 2),
+        "ratio_rises": card["speech_ratio"] > plain["speech_ratio"],
+        "plain_longest_ge_5": plain["longest_pause"] >= 5.0,
+        "card_longest_lt_half": card["longest_pause"] < 0.5,
+    }
+
+
+def _verse_card_baseline():
+    """من غير verse_card_span: السكوت ٥ ث بيتقري أطول وقفة، والمدة كاملة — الحالة المرجعية."""
+    path, _cs, _ce = _verse_card_fixture()
+    plain = gate.measure_pace(path)
+    return {
+        "longest_between_5_and_6": 5.0 <= plain["longest_pause"] <= 6.0,
+        "pauses_ge_1": plain["pauses"] >= 1,
+    }
+
+
+value_case("كارت آية ساكت: بيتشال من المدة، ومش بيتقري أطول وقفة، ونسبة الكلام بتعلى",
+           {"duration_drop": 5.0, "speech_same": 0.0, "ratio_rises": True,
+            "plain_longest_ge_5": True, "card_longest_lt_half": True},
+           _verse_card_measured, media=True)
+value_case("كارت آية ساكت: الحالة المرجعية — من غير الحقل السكوت بيتقري أطول وقفة",
+           {"longest_between_5_and_6": True, "pauses_ge_1": True},
+           _verse_card_baseline, media=True)
 case("quote_span مطابق لـvoice_alignment = PASS", True,
      lambda: _pace_with(0.25, wps_words=250, speech=100.0,
                         quote={"start": 10, "end": 14, "text": "كلمة كلمة"},
