@@ -28,6 +28,7 @@ from pathlib import Path
 # ---------------------------------------------------------------- ثوابت المشروع
 
 CAIRO = timezone(timedelta(hours=2))          # EET — القاهرة
+VERSE_CARD_MAX_SHARE = 0.35                     # أقصى نسبة لكارت الآية من مدة الـwav (مراجعة #228)
 COUNTER_TARGET = datetime(2027, 2, 7, 17, 0, tzinfo=CAIRO)  # لحظة صفر العدّاد (غروب ٧ فبراير)
 COUNTER_FLIP_WARN_MIN = 90                    # قرب لحظة القلب: محتاج قراءة حية حديثة
 LIVE_READ_MAX_AGE_MIN = 60
@@ -1636,6 +1637,7 @@ def measure_pace(media_path, noise="-35dB", min_sil=0.35, exclude=None, card=Non
         "speech_total": round(speech_total, 2),
         "quote_span": round(span_time, 2),
         "verse_card": round(card_time, 2),
+        "card_db": (round(float(db[card_mask].mean()), 1) if card_mask.any() else None),
         "silence_total": round(max(0.0, duration - speech), 2),
         "speech_ratio": round(ratio, 3),
         "pauses": len(internal),
@@ -1812,16 +1814,36 @@ def check_pace(pkg, manifest, opts):
                               fix="شيل النص من voice.script لو مش منطوق، أو سجّل quote_span لو منطوق")
 
     m = measure_pace(media, noise=noise, min_sil=min_sil, exclude=exclude, card=card)
-    if card and m.get("duration_total"):
-        raw_total = float(m["duration_total"]) + float(m.get("verse_card") or 0.0)
-        if c_end > raw_total + 0.05:
+    # duration_total في القياس بيطلع **ناقص الكارت**، والمقارنة لازم تكون مع مدة الـwav
+    # الكاملة. قبل كده كان quote_span بيتقارن بالمدة الناقصة، فباقة فيها كارت ساكت
+    # وتلاوة مع بعض كانت بتترفض وهي سليمة (مراجعة #228).
+    wav_total = m.get("duration_total")
+    if card and wav_total:
+        wav_total = float(wav_total) + float(m.get("verse_card") or 0.0)
+        if c_end > wav_total + 0.05:
             return Result("pace", "سرعة الصوت مقابل المرجع", False,
-                          [f"voice.verse_card_span بيخلص عند {c_end} ث والـwav طوله {raw_total} ث"],
+                          [f"voice.verse_card_span بيخلص عند {c_end} ث والـwav طوله {wav_total} ث"],
                           fix="صحّح نهاية verse_card_span حسب الصوت النضيف")
-    if m.get("duration_total") and exclude and q_end > m["duration_total"] + 0.05:
+    if wav_total and exclude and q_end > wav_total + 0.05:
         return Result("pace", "سرعة الصوت مقابل المرجع", False,
-                      [f"voice.quote_span بيخلص عند {q_end} ث والـwav طوله {m['duration_total']} ث"],
+                      [f"voice.quote_span بيخلص عند {q_end} ث والـwav طوله {wav_total} ث"],
                       fix="صحّح نهاية quote_span حسب الصوت النضيف")
+
+    # الكارت لازم يكون ساكت فعلًا، مش إعلان في المانيفست: قبل كده أي سكوت حقيقي
+    # (٩ ث) كان يعدّي لو اتعمل عليه إعلان كارت، ونسبة الكلام تتلغي (مراجعة #228).
+    if card and m.get("card_db") is not None and m.get("threshold_db") is not None:
+        if m["card_db"] > m["threshold_db"]:
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          [f"مقطع كارت الآية مش ساكت: متوسط {m['card_db']} dB وعتبة الكلام {m['threshold_db']} dB — "
+                           "الإعلان في المانيفست مش كفاية، لازم الصوت جوّه المقطع يبقى سكوت فعلًا"],
+                          fix="سجّل verse_card_span على مقطع ساكت فعلًا، أو شيل الكلام/الموسيقى منه")
+    if card and m.get("verse_card") and wav_total:
+        share = float(m["verse_card"]) / float(wav_total)
+        if share > VERSE_CARD_MAX_SHARE:
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          [f"كارت الآية {to_int_ar(round(share * 100))}٪ من مدة الـwav — السقف "
+                           f"{to_int_ar(round(VERSE_CARD_MAX_SHARE * 100))}٪، وأكتر من كده سكوت كبير بيعدّي على إنه كارت"],
+                          fix="قصّر مقطع الكارت أو اعمله على جزء من السكوت بس")
 
     # القياس بيرتكز على المئين العاشر كأرضية. لو السكوت قليل جدًا، الأرضية بتطلع
     # من الكلام نفسه والعتبة فوقه، فزمن النطق بيتقاس ٠.٠١ ث والسرعة تطلع رقم فاضي.

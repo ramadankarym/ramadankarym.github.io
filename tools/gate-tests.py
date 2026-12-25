@@ -589,6 +589,66 @@ value_case("كارت آية ساكت: بيتشال من المدة، ومش بي
 value_case("كارت آية ساكت: الحالة المرجعية — من غير الحقل السكوت بيتقري أطول وقفة",
            {"longest_between_5_and_6": True, "pauses_ge_1": True},
            _verse_card_baseline, media=True)
+
+
+# ---- كارت + تلاوة مع بعض، والكارت لازم يكون ساكت فعلًا (مراجعة #228) ----
+
+def _card_quote_fixture(card_seconds=2.0, loud_card=False, bursts=28):
+    """wav واقعي: كلام كتير + كارت في النص + تلاوة في آخر الواو (بتخلص بعد المدة ناقص الكارت)."""
+    import numpy as np
+    import wave
+    rate, burst, gap = 16000, 0.7, 0.15
+    total = 0.1 + burst * bursts + gap * (bursts - 1) + card_seconds + 0.2
+    t = np.arange(int(total * rate)) / rate
+    sig = np.random.RandomState(7).normal(0, 0.04, t.size).astype(np.float32)
+    pos, card_start, card_end = 0.1, None, None
+    spans = []
+    for i in range(bursts):
+        a = int(pos * rate)
+        b = a + int(burst * rate)
+        sig[a:b] += 0.35 * np.sin(2 * np.pi * 1000 * t[a:b])
+        spans.append((pos, pos + burst))
+        pos += burst + gap
+        if i == bursts // 2:
+            card_start = pos
+            if loud_card:
+                ca, cb = int(pos * rate), int((pos + card_seconds) * rate)
+                sig[ca:cb] += 0.35 * np.sin(2 * np.pi * 900 * t[ca:cb])
+            pos += card_seconds
+            card_end = pos
+    pcm = (np.clip(sig, -1, 1) * 32767).astype(np.int16)
+    out = Path(tempfile.mkdtemp(prefix="gate_card_quote_")) / "voice.wav"
+    with wave.open(str(out), "wb") as f:
+        f.setnchannels(1); f.setsampwidth(2); f.setframerate(rate)
+        f.writeframes(pcm.tobytes())
+    return str(out), card_start, card_end, spans[-2][0], spans[-1][1]
+
+
+def _card_quote_pace(card_seconds=2.0, loud_card=False, bursts=28):
+    path, cs, ce, qs, qe = _card_quote_fixture(card_seconds, loud_card, bursts)
+    pkg = Path(path).parent
+    script = " ".join(["يوم"] * 48) + " كلمة كلمة"
+    manifest = {
+        "files": [{"kind": "audio", "path": "voice.wav"}],
+        "voice": {"wav": "voice.wav", "script": script,
+                  "quote_span": {"start": round(qs, 2), "end": round(qe, 2), "text": "كلمة كلمة"},
+                  "verse_card_span": {"start": round(cs, 2), "end": round(ce, 2)}},
+        "quoted_text": ["كلمة كلمة"],
+    }
+    return gate.check_pace(pkg, manifest, Opts())
+
+
+case("كارت ساكت + تلاوة مع بعض = PASS (كان بيترفض قبل الإصلاح)", True,
+     lambda: _card_quote_pace().ok)
+
+case("كارت على صوت مش ساكت = FAIL (الإعلان مش كفاية)", False,
+     lambda: _card_quote_pace(loud_card=True).ok)
+
+case("كارت أكبر من ٣٥٪ من مدة الـwav = FAIL", False,
+     lambda: _card_quote_pace(card_seconds=16.0).ok)
+
+value_case("رسالة سقف الكارت بتقول النسبة والسقف", True, lambda: any(
+    "السقف" in d and "wav" in d for d in _card_quote_pace(card_seconds=16.0).details))
 case("quote_span مطابق لـvoice_alignment = PASS", True,
      lambda: _pace_with(0.25, wps_words=250, speech=100.0,
                         quote={"start": 10, "end": 14, "text": "كلمة كلمة"},
