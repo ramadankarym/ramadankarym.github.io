@@ -58,6 +58,9 @@ jobs:
           tar -cf - --exclude=./.git --exclude=./.github --exclude=./_site . | tar -xf - -C _site
           echo "staged: $(find _site -name '*.html' | wc -l) HTML pages"
 
+      - name: فحص اللي بيتنشر فعلًا (robots + الخرايط من _site)
+        run: node tools/sitemap/check-published.mjs --dir _site
+
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
