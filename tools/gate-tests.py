@@ -435,7 +435,7 @@ value_case("كشف القطع: الفلاش مش قطع (بند ٤٥)", [],
 
 
 def _pace_with(avg_pause, wps_words=45, speech=30.0, ratio=None, quote=None, total_dur=None,
-               quoted_text=None, alignment=None, alignment_file=None):
+               quoted_text=None, alignment=None, alignment_file=None, card=None):
     """بيحقن قياس السرعة عشان نختبر حكم الوقفة من غير فيديو حقيقي."""
     pkg = Path(tempfile.mkdtemp(prefix="gate_pace_"))
     (pkg / "voice.wav").write_bytes(b"0")
@@ -443,16 +443,24 @@ def _pace_with(avg_pause, wps_words=45, speech=30.0, ratio=None, quote=None, tot
     # الافتراضي: نسبة كلام ٠.٨٥، فالمدة تطلع من زمن النطق (عشان الرقم على المدة يبقى واقعي)
     eff_ratio = ratio if ratio is not None else 0.85
     duration = total_dur if total_dur is not None else (speech / eff_ratio if eff_ratio else speech)
+    try:
+        card_time = float(card["end"] - card["start"]) if card else 0.0
+    except (KeyError, TypeError, ValueError):
+        card_time = 0.0
+    played = max(0.01, duration - card_time)     # المدة اللي بيتقاس عليها بعد شيل الكارت
     gate.measure_pace = lambda *a, **k: {
-        "speech": speech, "speech_total": speech, "duration": speech + 4, "duration_total": duration,
+        "speech": speech, "speech_total": speech, "duration": speech + 4,
+        "duration_total": played,
         "pauses": 4, "avg_pause": avg_pause, "longest_pause": max(avg_pause, 0.6),
-        "bed_mean_db": -40.0, "quote_span": 0.0,
-        "speech_ratio": ratio if ratio is not None else speech / duration,
+        "bed_mean_db": -40.0, "quote_span": 0.0, "verse_card": card_time,
+        "speech_ratio": ratio if ratio is not None else speech / played,
     }
     try:
         voice = {"wav": "voice.wav", "script": " ".join(["كلمة"] * wps_words)}
         if quote is not None:
             voice["quote_span"] = quote
+        if card is not None:
+            voice["verse_card_span"] = card
         if alignment is not None:
             voice["voice_alignment"] = alignment
         if isinstance(alignment_file, str):
@@ -488,6 +496,24 @@ case("نسبة كلام ٠.٨٥ = PASS", True,
      lambda: _pace_with(0.25, wps_words=60, speech=25.0, ratio=0.85).ok)
 case("سكوت الجسم ٢٠٪ (نسبة ٠.٧٦٨ على الـwav) = FAIL", False,
      lambda: _pace_with(0.25, wps_words=50, speech=19.2, ratio=0.768).ok)
+case("كارت آية ساكت ٥ ث من غير verse_card_span = FAIL (سكوت زيادة)", False,
+     lambda: _pace_with(0.25, wps_words=40, speech=16.0, total_dur=25.0).ok)
+case("نفس الريل مع verse_card_span = PASS (بند ٦٥)", True,
+     lambda: _pace_with(0.25, wps_words=40, speech=16.0, total_dur=25.0,
+                        card={"start": 3.0, "end": 8.0}).ok)
+case("verse_card_span من غير end = FAIL", False,
+     lambda: _pace_with(0.25, wps_words=40, speech=16.0, total_dur=25.0,
+                        card={"start": 3.0}).ok)
+case("verse_card_span نهايته بعد الـwav = FAIL", False,
+     lambda: _pace_with(0.25, wps_words=40, speech=16.0, total_dur=25.0,
+                        card={"start": 20.0, "end": 40.0}).ok)
+case("نص مقتبس في السكريبت من غير quote_span = FAIL (نص على الشاشة بيكدب على الرقم)", False,
+     lambda: _pace_with(0.25, wps_words=250, speech=100.0,
+                        quoted_text=["كلمة كلمة"]).ok)
+case("نفس النص مع quote_span معلن = مسموح", True,
+     lambda: _pace_with(0.25, wps_words=250, speech=100.0,
+                        quote={"start": 10, "end": 14, "text": "كلمة كلمة"},
+                        quoted_text=["كلمة كلمة"]).ok)
 case("سرعة كلام عادي ٢.٥ والريل كله ١.٢٥ = FAIL (سقف المدة الكاملة)", False,
      lambda: _pace_with(0.25, wps_words=250, speech=100.0, total_dur=200.0).ok)
 case("ريل فيه quote_span صحيح = PASS", True,
