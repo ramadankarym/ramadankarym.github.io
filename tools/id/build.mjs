@@ -65,6 +65,17 @@ const LAST = DAYS[DAYS.length - 1];
 /* المدن اللي بتظهر للناس: الموقوفة مش منها. */
 const LIVE = CITIES.filter((c) => !c.hold);
 
+const GA = `<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QSDY2V3R1E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-QSDY2V3R1E');
+</script>`;
+
+
 const langMenu = (selfPath) => `<span class="lang-switch"><button class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Bahasa"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg><span>Bahasa Indonesia</span></button><span class="lang-menu" role="menu" hidden><a role="menuitem" href="${selfPath}" hreflang="id" lang="id" aria-current="page">Bahasa Indonesia</a><a role="menuitem" href="/" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="/en/" hreflang="en" lang="en">English</a><a role="menuitem" href="/ru/" hreflang="ru" lang="ru">Русский</a></span></span>`;
 
 const TOP = (home, selfPath) => `<div class="top">
@@ -146,6 +157,7 @@ function hubPage() {
 <html lang="id" dir="ltr">
 <head>
 <meta charset="utf-8">
+${GA}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b17">
 <title>${esc(title)}</title>
@@ -235,6 +247,7 @@ function cityPage(city) {
 <html lang="id" dir="ltr">
 <head>
 <meta charset="utf-8">
+${GA}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b17">
 <title>${esc(title)}</title>
