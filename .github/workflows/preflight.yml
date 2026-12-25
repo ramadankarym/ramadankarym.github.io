@@ -32,6 +32,8 @@ jobs:
           node-version: '22'
       - name: فحص الموقع كله
         run: node tools/preflight.mjs
+      - name: اختبارات فحص اللي بيتنشر
+        run: node tools/sitemap/check-published-tests.mjs
       - name: التشيك ليست
         if: github.event_name == 'pull_request'
         env:
