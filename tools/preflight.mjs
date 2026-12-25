@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { validatePublished } from './sitemap/check-published.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'vendor']);
@@ -206,6 +207,12 @@ if (!PAGES_ONLY) {
   const strays = fs.readdirSync(ROOT).filter((f) => /^sitemap.*\.xml$/i.test(f) && !['sitemap.xml', 'sitemap-index.xml'].includes(f));
   if (strays.length) details.push(`ملفات sitemap زايدة في الجذر: ${strays.join(', ')} — شيلها، جوجل بيلاقيها ويدوّر عليها`);
   add('sitemap-index', 'الـ sitemap index بيشاور على sitemaps/main.xml ومتزامن مع sitemap.xml', details.length === 0, details);
+}
+
+/* ---------- ٧) robots.txt لازم يوصل لملف حقيقي (بند ٦٧) ---------- */
+if (!PAGES_ONLY) {
+  const errs = validatePublished(ROOT);
+  add('robots-sitemap', 'robots.txt بيشاور على خرايط موجودة وكل رابط في الخرايط ليه صفحة', errs.length === 0, errs.slice(0, 10));
 }
 
 /* ---------- المخرجات ---------- */
