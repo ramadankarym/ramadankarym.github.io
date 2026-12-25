@@ -536,8 +536,12 @@ case("تلاوة ١٢ كلمة على ١٠ ث والريل ١.٧٦ = FAIL (سق�
                         quote={"start": 6.0, "end": 16.0,
                                "text": " ".join(["كلمة"] * 12)},
                         quoted_text=[" ".join(["كلمة"] * 12)]).ok)
-case("ريل من غير تلاوة على ٢.٦٠ على المدة الكاملة = FAIL (فوق السقف)", False,
-     lambda: _pace_with(0.25, wps_words=65, speech=25.0, total_dur=25.0).ok)
+case("ريل من غير تلاوة على ٣.٠٠ على المدة الكاملة = FAIL (فوق السقف)", False,
+     lambda: _pace_with(0.25, wps_words=75, speech=25.0, total_dur=25.0).ok)
+case("الهدف الجديد: ٤٤ كلمة منطوقة في ١٧ ث، والريل ١٩ ث = PASS (قرار ٢٥ ديسمبر)", True,
+     lambda: _pace_with(0.25, wps_words=44, speech=17.0, total_dur=19.0).ok)
+case("نفس الصوت على ١٨ ث كامل = PASS (٢٫٤٤ على المدة)", True,
+     lambda: _pace_with(0.25, wps_words=44, speech=17.0, total_dur=18.0).ok)
 case("سكوت أقل من حد القياس (زمن نطق ٠.٠١ ث) = FAIL", False,
      lambda: _pace_with(0.25, wps_words=50, speech=0.01).ok)
 
