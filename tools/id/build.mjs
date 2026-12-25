@@ -24,7 +24,9 @@ const RAMADAN = { y: 2027, m: 2, d: 8, days: 30 };
 const CITIES = [
   { slug: 'jakarta',    name: 'Jakarta',    prov: 'DKI Jakarta',        lat: -6.2088, lon: 106.8456, tz: 7, tzName: 'Asia/Jakarta',    kemenag: '1301' },
   { slug: 'surabaya',   name: 'Surabaya',   prov: 'Jawa Timur',         lat: -7.2575, lon: 112.7521, tz: 7, tzName: 'Asia/Jakarta',    kemenag: '1638' },
-  { slug: 'bandung',    name: 'Bandung',    prov: 'Jawa Barat',         lat: -6.9175, lon: 107.6191, tz: 7, tzName: 'Asia/Jakarta',    kemenag: '1219' },
+  /* موقوفة: مغربنا بيطلع ٦ دقايق بدري عن صف Kemenag لباندونج (KOTA BANDUNG / SIHAT).
+     الصفحة بتفضل موجودة للمعاينة بس — مش في القايمة، مش في الـsitemap، وعليها noindex. */
+  { slug: 'bandung',    name: 'Bandung',    prov: 'Jawa Barat',         lat: -6.9175, lon: 107.6191, tz: 7, tzName: 'Asia/Jakarta',    kemenag: '1219', hold: true },
   { slug: 'medan',      name: 'Medan',      prov: 'Sumatera Utara',     lat: 3.5952,  lon: 98.6722,  tz: 7, tzName: 'Asia/Jakarta',    kemenag: '0228' },
   { slug: 'semarang',   name: 'Semarang',   prov: 'Jawa Tengah',        lat: -6.9932, lon: 110.4203, tz: 7, tzName: 'Asia/Jakarta',    kemenag: '1433' },
   { slug: 'makassar',   name: 'Makassar',   prov: 'Sulawesi Selatan',   lat: -5.1477, lon: 119.4327, tz: 8, tzName: 'Asia/Makassar',   kemenag: '2622' },
@@ -60,6 +62,9 @@ const LAST = DAYS[DAYS.length - 1];
    (klik, Escape, klik di luar, scroll) persis sama di tiga bahasa.
    `selfPath` adalah alamat halaman ini sendiri, supaya entri Bahasa Indonesia
    menunjuk ke halaman yang sedang dibuka, bukan selalu ke beranda. */
+/* المدن اللي بتظهر للناس: الموقوفة مش منها. */
+const LIVE = CITIES.filter((c) => !c.hold);
+
 const langMenu = (selfPath) => `<span class="lang-switch"><button class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Bahasa"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg><span>Bahasa Indonesia</span></button><span class="lang-menu" role="menu" hidden><a role="menuitem" href="${selfPath}" hreflang="id" lang="id" aria-current="page">Bahasa Indonesia</a><a role="menuitem" href="/" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="/en/" hreflang="en" lang="en">English</a><a role="menuitem" href="/ru/" hreflang="ru" lang="ru">Русский</a></span></span>`;
 
 const TOP = (home, selfPath) => `<div class="top">
@@ -118,7 +123,7 @@ function bodyAttrs(city) {
 /* ---------- halaman utama /id/ ---------- */
 function hubPage() {
   const title = 'Ramadan 2027 Berapa Hari Lagi? Hitung Mundur dan Jadwal Salat';
-  const desc = `Ramadan 1448 H diperkirakan mulai ${HARI[FIRST.dow]}, ${FIRST.d} ${BULAN[FIRST.m - 1]} ${FIRST.y}. Hitung mundur menuju Ramadan, jadwal salat hari ini, dan imsakiyah 30 hari untuk 10 kota di Indonesia.`;
+  const desc = `Ramadan 1448 H diperkirakan mulai ${HARI[FIRST.dow]}, ${FIRST.d} ${BULAN[FIRST.m - 1]} ${FIRST.y}. Hitung mundur menuju Ramadan, jadwal salat hari ini, dan imsakiyah 30 hari untuk ${LIVE.length} kota di Indonesia.`;
   const alternates = `<link rel="alternate" hreflang="id-ID" href="${SITE}/id/">
 <link rel="alternate" hreflang="ar" href="${SITE}/">
 <link rel="alternate" hreflang="en" href="${SITE}/en/">
@@ -134,7 +139,7 @@ function hubPage() {
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
   };
-  const cityCards = CITIES.map((c) => `    <a class="card" href="./${c.slug}/"><strong>${c.name}</strong><span>${c.prov} · ${ZONA[c.tz]}</span></a>`).join('\n');
+  const cityCards = LIVE.map((c) => `    <a class="card" href="./${c.slug}/"><strong>${c.name}</strong><span>${c.prov} · ${ZONA[c.tz]}</span></a>`).join('\n');
   const faqCards = faq.map(([q, a]) => `    <div class="card static"><strong>${esc(q)}</strong><p>${esc(a)}</p></div>`).join('\n');
 
   return `<!doctype html>
@@ -223,7 +228,7 @@ function cityPage(city) {
         <td class="f" data-l="Durasi puasa">${S.hhmm(t.fast)}</td>
       </tr>`;
   }).join('\n');
-  const chips = CITIES.filter((c) => c.slug !== city.slug)
+  const chips = LIVE.filter((c) => c.slug !== city.slug)
     .map((c) => `<a href="../${c.slug}/">${c.name}</a>`).join('');
 
   return `<!doctype html>
@@ -235,6 +240,11 @@ function cityPage(city) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}/id/${city.slug}/">
+${city.hold ? '<meta name="robots" content="noindex, follow">' : ''}
+<link rel="alternate" hreflang="id-ID" href="${SITE}/id/${city.slug}/">
+<link rel="alternate" hreflang="ar" href="${SITE}/">
+<link rel="alternate" hreflang="en" href="${SITE}/en/">
+<link rel="alternate" hreflang="x-default" href="${SITE}/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ramadan Kareem">
 <meta property="og:locale" content="id_ID">
@@ -259,11 +269,15 @@ ${TIMER}
 </div>
 </div>
 <main class="page">
-${TODAY_CARD}
+${city.hold ? `<div class="card static" style="margin-top:18px;border-color:#8a6d2f">
+  <strong>Jadwal ${city.name} belum diterbitkan</strong>
+  <p>Jadwal salat dan imsakiyah ${city.name} masih ditinjau ulang. Jadwal sementara yang kami hitung berbeda sekitar 6 menit dari jadwal resmi Kementerian Agama (SIHAT, KOTA BANDUNG) untuk Magrib, dan selisih itu terlalu besar untuk dipakai. Halaman ini tidak menampilkan jam sampai jadwalnya cocok dengan jadwal resmi.</p>
+  <p>Untuk sementara pakai jadwal resmi Kementerian Agama, atau pilih kota lain di bawah.</p>
+</div>` : `${TODAY_CARD}
 <p class="note" style="margin-top:8px">${city.name} · ${city.prov} · ${ZONA[city.tz]}</p>
 
-<h2 id="imsakiyah">Imsakiyah Ramadan 2027</h2>
-<div class="stage">
+<h2 id="imsakiyah">Imsakiyah Ramadan 2027</h2>`}
+${city.hold ? '' : `<div class="stage">
   <section class="card3d" aria-label="Imsakiyah Ramadan 2027 ${city.name}">
 ${ORNAMENTS}
     <div class="c3d-head">
@@ -282,7 +296,7 @@ ${rows}
     </div>
   </section>
 </div>
-<p class="note" style="margin-top:12px">Ihtiyat 2 menit seperti jadwal resmi Kementerian Agama, imsak 10 menit sebelum Subuh. Tanggal 1 Ramadan 1448 H masih perkiraan sampai sidang isbat, jadi satu hari bisa bergeser.</p>
+<p class="note" style="margin-top:12px">Ihtiyat 2 menit seperti jadwal resmi Kementerian Agama, imsak 10 menit sebelum Subuh. Tanggal 1 Ramadan 1448 H masih perkiraan sampai sidang isbat, jadi satu hari bisa bergeser.</p>`}
 
 <h2>Kota lain</h2>
 <nav class="chips" aria-label="Kota lain">${chips}</nav>
@@ -313,7 +327,7 @@ for (const c of CITIES) write(`id/${c.slug}/index.html`, cityPage(c));
 /* ---------- sitemap: ganti blok /id/ ---------- */
 const smPath = path.join(ROOT, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8');
-const urls = ['/id/', ...CITIES.map((c) => `/id/${c.slug}/`)];
+const urls = ['/id/', ...LIVE.map((c) => `/id/${c.slug}/`)];
 sm = sm.replace(/\n  <url>\n    <loc>https:\/\/ramadankarym\.github\.io\/id\/[\s\S]*?<\/url>/g, '');
 const block = urls.map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${LAST_MOD}</lastmod>\n  </url>`).join('\n');
 if (!sm.includes('</urlset>')) throw new Error('sitemap.xml tidak lengkap');

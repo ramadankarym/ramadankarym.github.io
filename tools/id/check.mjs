@@ -30,6 +30,10 @@ const CITIES = [
    (باندونج جنوب جاكرتا بـ٠.٧° وشرقها بـ٠.٧°). الفرق المسموح هناك موثّق هنا. */
 const KNOWN_REF_GAP = { bandung: { gap: 6, why: 'صف باندونج في المرجع نفسه مش متسق مع صف جاكرتا' } };
 
+/* مدن موقوفة: الصفحة موجودة بس مش منشورة — لا قايمة ولا sitemap، وعليها noindex. */
+const HELD = new Set(['bandung']);
+const LIVE = CITIES.filter(([slug]) => !HELD.has(slug));
+
 const fails = [];
 const ok = [];
 const fail = (m) => fails.push(m);
@@ -44,8 +48,15 @@ for (const p of pages) {
   const h = read(p);
   if (!/<html lang="id" dir="ltr">/.test(h)) fail(`${p}: lang/dir`);
   if (!/rel="canonical"/.test(h)) fail(`${p}: مفيش canonical`);
-  if (/noindex/i.test(h)) fail(`${p}: noindex`);
+  const slugOf = p === 'id/index.html' ? null : p.split('/')[1];
+  const held = slugOf && HELD.has(slugOf);
+  if (held && !/name="robots" content="noindex/.test(h)) fail(`${p}: صفحة موقوفة من غير noindex`);
+  if (!held && /noindex/i.test(h)) fail(`${p}: noindex`);
   if (!h.includes('share-wa.js')) fail(`${p}: سطر واتساب ناقص`);
+  if (held) {
+    if (/id="rk-imsak"/.test(h)) fail(`${p}: صفحة موقوفة وفيها جدول مواقيت`);
+    if (/Ihtiyat 2 menit/.test(h)) fail(`${p}: صفحة موقوفة وفيها سطر المواقيت`);
+  }
   for (const a of [`id.css?v=${V}`, `salat.js?v=${V}`, `id-page.js?v=${V}`]) {
     if (!h.includes(a)) fail(`${p}: مش بيحمّل ${a}`);
   }
@@ -58,6 +69,9 @@ for (const p of pages) {
   }
   const self = p === 'id/index.html' ? '/id/' : '/' + p.replace(/index\.html$/, '');
   if (!h.includes(`href="${self}" hreflang="id"`)) fail(`${p}: بند Bahasa Indonesia مش بيشاور على الصفحة نفسها (${self})`);
+  for (const alt of ['id-ID', 'ar', 'en', 'x-default']) {
+    if (!new RegExp(`<link rel="alternate" hreflang="${alt}"`).test(h)) fail(`${p}: ناقص alternate hreflang=${alt}`);
+  }
   if (/[٠-٩]/.test(h)) fail(`${p}: فيه أرقام هندية`);
   if (/googleapis|gstatic/.test(h)) fail(`${p}: طلب خطوط من جوجل`);
 }
@@ -67,6 +81,7 @@ const DAYS = 30;
 for (const [slug] of CITIES) {
   const p = `id/${slug}/index.html`;
   if (!fs.existsSync(path.join(ROOT, p))) continue;
+  if (HELD.has(slug)) continue;   /* الموقوفة مش عليها جداول أصلاً — بيتأكد فوق */
   const h = read(p);
   const rows = [...h.matchAll(/<tr data-date="(\d{4}-\d{2}-\d{2})">([\s\S]*?)<\/tr>/g)];
   if (rows.length !== DAYS) fail(`${p}: ${rows.length} يوم بدل ${DAYS}`);
@@ -100,8 +115,11 @@ for (const p of ['index.html', 'en/index.html']) {
 
 /* ---------- sitemap ---------- */
 const sm = read('sitemap.xml');
-for (const u of ['/id/', ...CITIES.map(([s]) => `/id/${s}/`)]) {
+for (const u of ['/id/', ...LIVE.map(([s]) => `/id/${s}/`)]) {
   if (!sm.includes(`<loc>https://ramadankarym.github.io${u}</loc>`)) fail(`sitemap: ناقص ${u}`);
+}
+for (const [slug] of CITIES.filter(([s]) => HELD.has(s))) {
+  if (sm.includes(`/id/${slug}/`)) fail(`sitemap: صفحة موقوفة ${slug} لسه في الخريطة`);
 }
 
 /* ---------- مقارنة Kemenag (اختياري، محتاج إنترنت) ---------- */
