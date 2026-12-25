@@ -153,6 +153,59 @@ value_case("بيقول إن فيه كابشنات مكررة", True,
            lambda: any("بيشاور على نفس الملف أو مكرر" in d for d in _captions_counts()))
 
 
+# ---- كابشنات معلنة كـdict + نوع الكابشن (بند ٥٦ / ٦٢ / ٦٣) ----
+
+_CAP_KINDS = ["instagram", "tiktok", "youtube", "facebook", "x", "telegram", "story", "whatsapp"]
+
+
+def _cap_dict_pkg(missing=None, wa_without_hashtag=False, as_list=False, bad_shape=False,
+                  wa_name="cap_whatsapp.txt"):
+    """باقة فيها ٩ كابشنات معلنة؛ شكل الإعلان هو اللي بيتغيّر في كل حالة."""
+    pkg = Path(tempfile.mkdtemp(prefix="gate_capsdict_"))
+    files = {"cap_main.txt": _CAP_GOOD}
+    for kind in _CAP_KINDS:
+        text = _CAP_GOOD
+        if kind == "whatsapp" and wa_without_hashtag:
+            text = _CAP_GOOD.replace("#رمضان\n", "")
+        files[wa_name if kind == "whatsapp" else f"cap_{kind}.txt"] = text
+    for name, text in files.items():
+        if name == missing:
+            continue
+        (pkg / name).write_text(text, encoding="utf-8")
+    if bad_shape:
+        decl = 7
+    elif as_list:
+        decl = [wa_name if kind == "whatsapp" else f"cap_{kind}.txt" for kind in _CAP_KINDS]
+    else:
+        decl = {kind: (wa_name if kind == "whatsapp" else f"cap_{kind}.txt") for kind in _CAP_KINDS}
+    manifest = {
+        "caption_file": "cap_main.txt",
+        "caption_files": decl,
+        "counter": {"days": 44, "publish_at": "2026-12-24T19:00:00+02:00"},
+        "credits": {"clips": "كروت المشروع", "audio": "صوت مطر: Pixabay (DRAGON-STUDIO)",
+                    "fonts": "خطوط: Tajawal"},
+    }
+    return gate.check_captions_all(pkg, manifest, CaptionOpts())
+
+
+case("caption_files كـdict بتسعة كابشن = التسعة كلهم اتفحصوا (بند ٦٢)", True,
+     lambda: _cap_dict_pkg().ok)
+
+value_case("العدّاد بيقول ٩ معلنة و٩ اتفحصت", True, lambda: any(
+    "كابشنات معلنة: ٩" in d and "ملفات مختلفة اتفحصت: ٩" in d for d in _cap_dict_pkg().details))
+
+case("dict معلن فيه ملف مش موجود = FAIL", False, lambda: _cap_dict_pkg(missing="cap_tiktok.txt").ok)
+
+case("كابشن واتساب من غير هاشتاج = PASS (بند ٦٣)", True,
+     lambda: _cap_dict_pkg(wa_without_hashtag=True).ok)
+
+case("نفس النص من غير هاشتاج في كابشن عادي = FAIL (الهاشتاج مطلوب)", False,
+     lambda: _cap_dict_pkg(wa_without_hashtag=True, as_list=True, wa_name="cap_plain.txt").ok)
+
+case("إعلان كابشن شكله مش مفهوم = FAIL مش تنبيه (بند ٥٦)", False,
+     lambda: _cap_dict_pkg(bad_shape=True).ok)
+
+
 # ---- اللوجو المرجعي مثبّت ببصمة (بند ٥٧) ----
 
 def _logo_wrong_template():
