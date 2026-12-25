@@ -1010,10 +1010,19 @@ def caption_kind(kind, name=None):
 
 
 def caption_kind_rules(pkg, opts, kind):
-    """قواعد نوع الكابشن من gate_config.json — نوع مش معرّف = القواعد الافتراضية."""
+    """قواعد نوع الكابشن من gate_config.json بتاع الريبو — مش من الباقة.
+
+    الباقة عمرها ما تحدد قواعد الفحص: لو قواعد الأنواع اتقريت من `pkg/gate_config.json`
+    أي باقة تقدر تلغي شرط الهاشتاج بإعلان حر، وده باب خلفي (مراجعة #231). نوع مش
+    معرّف = القواعد الافتراضية.
+    """
     if not kind:
         return {}
-    cfg, _path = load_gate_config(pkg, opts)
+    path = Path(__file__).resolve().parent.parent / "gate_config.json"
+    try:
+        cfg = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
     table = (cfg or {}).get("caption_kinds") or {}
     rules = table.get(kind) or {}
     return rules if isinstance(rules, dict) else {}

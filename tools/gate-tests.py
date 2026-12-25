@@ -222,6 +222,22 @@ case("check_caption بنوع instagram من غير هاشتاج = FAIL (القا
      lambda: _wa_kind_direct("instagram"))
 
 
+def _pkg_config_backdoor():
+    """باقة بتحط gate_config.json بيقول إن instagram من غير هاشتاج — لازم يتجاهله."""
+    pkg = Path(tempfile.mkdtemp(prefix="gate_cfg_"))
+    (pkg / "caption.txt").write_text(_CAP_GOOD.replace("#رمضان\n", ""), encoding="utf-8")
+    (pkg / "gate_config.json").write_text(
+        '{"caption_kinds": {"instagram": {"hashtag": false}}}', encoding="utf-8")
+    manifest = {"caption_file": "caption.txt", "caption_files": {"instagram": "caption.txt"},
+                "credits": {"clips": "كروت المشروع", "audio": "صوت مطر: Pixabay (DRAGON-STUDIO)",
+                            "fonts": "خطوط: Tajawal"}}
+    return gate.check_captions_all(pkg, manifest, CaptionOpts()).ok
+
+
+case("الباقة بتحاول تلغي الهاشتاج بـgate_config.json جوه الباقة = FAIL (باب خلفي)", False,
+     _pkg_config_backdoor)
+
+
 # ---- اللوجو المرجعي مثبّت ببصمة (بند ٥٧) ----
 
 def _logo_wrong_template():
