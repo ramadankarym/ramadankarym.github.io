@@ -263,9 +263,9 @@ ${TOP('../', '/id/' + city.slug + '/')}
 <div class="hero-inner">
   <p class="eyebrow"><img class="moon-ico" src="../../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">Ramadan 2027 · ${city.name}</p>
   <h1>Imsakiyah Ramadan 2027 di ${city.name}</h1>
-  <p class="sub">Jadwal salat, imsak, dan iftar untuk 30 hari.</p>
+${city.hold ? '<p class="sub">Jadwal salat dan imsakiyah kota ini belum diterbitkan.</p>' : `<p class="sub">Jadwal salat, imsak, dan iftar untuk 30 hari.</p>
 ${TIMER}
-  <a class="scroll-hint" href="#imsakiyah">Imsakiyah 30 hari ↓</a>
+  <a class="scroll-hint" href="#imsakiyah">Imsakiyah 30 hari ↓</a>`}
 </div>
 </div>
 <main class="page">
