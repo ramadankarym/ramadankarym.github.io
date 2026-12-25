@@ -910,15 +910,25 @@ def check_audio(pkg, manifest, opts):
 
 
 def check_caption(pkg, manifest, caption, opts):
-    """٥) الكابشن: التاريخ، اللينك، الهاشتاجات، «تابعونا»، الكريدت."""
+    """٥) الكابشن: التاريخ، اللينك، الهاشتاجات، «تابعونا»، الكريدت.
+
+    نوع الكابشن (kind) بيحدد القواعد: كابشن قناة الواتساب من غير هاشتاجات
+    بالتصميم، فطلبها منه إيجابية غلط كل يوم. القواعد في gate_config.json
+    تحت caption_kinds، والافتراضي إن الهاشتاج مطلوب.
+    """
     details = []
     ok = True
     missing = []
+    kind = caption_kind(getattr(opts, "caption_kind", None), getattr(opts, "caption_name", None))
+    rules = caption_kind_rules(pkg, opts, kind)
 
     if not re.search(r"https?://\S+", caption):
         missing.append("لينك")
-    if not re.search(r"#[\w\u0600-\u06FF_]+", caption):
-        missing.append("هاشتاج")
+    if rules.get("hashtag", True):
+        if not re.search(r"#[\w\u0600-\u06FF_]+", caption):
+            missing.append("هاشتاج")
+    else:
+        details.append(f"كابشن {kind}: الهاشتاج مش مطلوب بالتصميم ✓")
     if opts.follow_word not in caption:
         missing.append(f"«{opts.follow_word}»")
     if not re.search(r"تابعونا|تابعنا", caption) and opts.follow_word not in caption:
@@ -972,61 +982,146 @@ def check_caption(pkg, manifest, caption, opts):
                   fix="زوّد الناقص في الكابشن قبل التسليم")
 
 
-def declared_caption_names(manifest):
-    """كل الكابشنات المعلنة في الـmanifest بالترتيب، من غير دمج المكرر."""
-    names = [manifest.get("caption_file") or "caption.txt"]
+CAPTION_KIND_HINTS = {
+    "wa": "whatsapp",
+    "wa_channel": "whatsapp",
+    "whatsapp": "whatsapp",
+    "whatsapp_channel": "whatsapp",
+}
+
+
+def _kind_tokens(raw):
+    """كلمات النوع من مفتاح أو اسم ملف — عشان «wa» ما تتطابقش جوه كلمة تانية."""
+    return [t for t in re.split(r"[^a-z0-9]+", str(raw).lower()) if t]
+
+
+def caption_kind(kind, name=None):
+    """النوع الموحّد للكابشن: من مفتاح الـdict الأول، وبعدين من اسم الملف."""
+    for raw in (kind, name):
+        if not raw:
+            continue
+        for token in _kind_tokens(raw) + _kind_tokens(Path(str(raw)).stem):
+            if token in CAPTION_KIND_HINTS:
+                return CAPTION_KIND_HINTS[token]
+    return None
+
+
+def caption_kind_rules(pkg, opts, kind):
+    """قواعد نوع الكابشن من gate_config.json — نوع مش معرّف = القواعد الافتراضية."""
+    if not kind:
+        return {}
+    cfg, _path = load_gate_config(pkg, opts)
+    table = (cfg or {}).get("caption_kinds") or {}
+    rules = table.get(kind) or {}
+    return rules if isinstance(rules, dict) else {}
+
+
+def _caption_entry_name(item):
+    """اسم ملف الكابشن من إعلان: نص، أو dict فيه path/file/caption_file/name."""
+    if isinstance(item, str):
+        return item.strip() or None
+    if isinstance(item, dict):
+        for k in ("path", "file", "caption_file", "name"):
+            if item.get(k):
+                return str(item[k]).strip() or None
+    return None
+
+
+def _caption_entry_kind(item, fallback=None):
+    if isinstance(item, dict):
+        for k in ("kind", "platform", "channel"):
+            if item.get(k):
+                return str(item[k])
+    return fallback
+
+
+def declared_caption_entries(manifest):
+    """[(اسم الملف, النوع أو None)] + الإعلانات اللي مش مفهومة.
+
+    بيقرا caption_file وcaption_files بكل أشكاله: نص، لستة، أو dict
+    (المفاتيح هي أنواع الكابشن: instagram / tiktok / whatsapp …)، وأي حقل
+    اسمه فيه «caption» وبيعدّد ملفات. أي إعلان شكله مش مفهوم بيرجع في
+    unparsed عشان الفحص يفشل بدل ما يتخطاه في صمت — ده كان أصل بند ٥٦:
+    الـdict كان بيتخطى، فالبوابة كانت بتفحص كابشن واحد من تسعة وتقول تمام.
+    """
+    entries = [(manifest.get("caption_file") or "caption.txt", None)]
+    unparsed = []
     for key, value in manifest.items():
         if "caption" not in str(key).lower() or key == "caption_file":
             continue
         if isinstance(value, str):
-            names.append(value)
+            entries.append((value, None))
+        elif isinstance(value, dict):
+            for kind, item in value.items():
+                name = _caption_entry_name(item)
+                if name:
+                    entries.append((name, _caption_entry_kind(item, str(kind))))
+                else:
+                    unparsed.append(f"{key}.{kind}")
         elif isinstance(value, list):
-            for item in value:
-                if isinstance(item, str):
-                    names.append(item)
-                elif isinstance(item, dict):
-                    for k in ("path", "file", "caption_file", "name"):
-                        if item.get(k):
-                            names.append(str(item[k]))
-                            break
-    return names
+            for idx, item in enumerate(value):
+                name = _caption_entry_name(item)
+                if name:
+                    entries.append((name, _caption_entry_kind(item)))
+                else:
+                    unparsed.append(f"{key}[{idx}]")
+        else:
+            unparsed.append(str(key))
+    return entries, unparsed
+
+
+def declared_caption_names(manifest):
+    """كل الكابشنات المعلنة في الـmanifest بالترتيب، من غير دمج المكرر."""
+    return [name for name, _kind in declared_caption_entries(manifest)[0]]
 
 
 def caption_texts(pkg, manifest):
-    """كل كابشنات الباقة: caption_file + caption_files + أي حقل بيعدّد كابشنات."""
-    names = declared_caption_names(manifest)
+    """كل كابشنات الباقة: [(اسم الملف, النص أو None, النوع)]."""
+    entries, _unparsed = declared_caption_entries(manifest)
     out, seen = [], set()
-    for name in names:
+    for name, kind in entries:
         if name in seen:
             continue
         seen.add(name)
         path = pkg / name
-        out.append((name, path.read_text(encoding="utf-8") if path.exists() else None))
+        out.append((name, path.read_text(encoding="utf-8") if path.exists() else None, kind))
     return out
 
 
 def _all_captions(code, title, fn, pkg, manifest, opts, fix):
     """بيلف على كل كابشن في الباقة ويجمع نتيجة الفحص — اسم الملف في كل سطر."""
+    entries, unparsed = declared_caption_entries(manifest)
+    declared = [name for name, _kind in entries]
     caps = caption_texts(pkg, manifest)
     if not caps:
         return Result(code, title, False, ["مفيش أي كابشن في الباقة"],
                       fix="حدّد caption_file أو caption_files في الـmanifest")
-    declared = declared_caption_names(manifest)
-    details, ok = [f"كابشنات معلنة: {num_to_ar(len(declared))} · ملفات مختلفة اتفحصت: {num_to_ar(len(caps))}"], True
+    details = [f"كابشنات معلنة: {num_to_ar(len(declared))} · ملفات مختلفة اتفحصت: {num_to_ar(len(caps))}"]
+    ok = True
+    if unparsed:
+        ok = False
+        details.append("إعلان كابشن مش مفهوم: " + "، ".join(unparsed[:6]) +
+                       " — مش نص ولا لستة ولا dict، فمش مضمون إنه اتفحص")
     if len(declared) > len(caps):
         details.append(
             f"تنبيه: {num_to_ar(len(declared) - len(caps))} كابشن معلن بيشاور على نفس الملف "
             "أو مكرر — اتفحص مرة واحدة لكل ملف"
         )
-    for name, text in caps:
+    for name, text, kind in caps:
         if text is None:
             ok = False
             details.append(f"{name}: مذكور في الـmanifest ومش موجود في الباقة")
             continue
+        prev_kind = getattr(opts, "caption_kind", None)
+        prev_name = getattr(opts, "caption_name", None)
+        opts.caption_kind, opts.caption_name = kind, name
         try:
-            r = fn(pkg, manifest, text, opts)
-        except TypeError:
-            r = fn(pkg, manifest, text)
+            try:
+                r = fn(pkg, manifest, text, opts)
+            except TypeError:
+                r = fn(pkg, manifest, text)
+        finally:
+            opts.caption_kind, opts.caption_name = prev_kind, prev_name
         if not r.ok:
             ok = False
             for d in r.details[:8]:
@@ -1933,7 +2028,7 @@ def main(argv=None):
     caption = cpath.read_text(encoding="utf-8")
 
     caps = caption_texts(pkg, manifest)
-    all_caption_text = "\n".join(t for _n, t in caps if t)
+    all_caption_text = "\n".join(t for _n, t, _k in caps if t)
 
     results = [
         check_files(pkg, manifest),
