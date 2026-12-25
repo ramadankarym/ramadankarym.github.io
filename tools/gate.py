@@ -383,20 +383,17 @@ def check_numbers(pkg, manifest, caption):
 # ---------------------------------------------------------------- الحروف الممنوعة (من الإعدادات)
 
 def load_gate_config(pkg, opts):
-    """إعدادات البوابة (الحروف الممنوعة) — من الباقة أو من جذر الريبو جنب pace_reference.json."""
-    for cand in (getattr(opts, "gate_config", None), pkg / "gate_config.json",
-                 Path(__file__).resolve().parent.parent / "gate_config.json"):
-        if not cand:
-            continue
-        path = Path(cand)
-        if not path.is_absolute():
-            path = pkg / path
-        if path.exists():
-            try:
-                return json.loads(path.read_text(encoding="utf-8")), str(path)
-            except Exception:
-                return None, str(path)
-    return None, ""
+    """إعدادات البوابة من gate_config.json بتاع الريبو بس.
+
+    الباقة مش بتحدد قواعد الفحص. قبل كده كانت `pkg/gate_config.json` بتتقرا قبل
+    نسخة الريبو، فأي باقة تقدر تعلن قائمة حروف ممنوعة مختلفة أو **بصمة لوجو
+    مختلفة وتعدّي** — وده بيلغي فحص اللوجو نفسه (مراجعة #231).
+    """
+    path = Path(__file__).resolve().parent.parent / "gate_config.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8")), str(path)
+    except Exception:
+        return None, str(path)
 
 
 CHARSET_SKIP_KEYS = {"path", "sha256", "url", "href", "src", "file", "license_url", "id"}
@@ -987,6 +984,19 @@ CAPTION_KIND_HINTS = {
     "wa_channel": "whatsapp",
     "whatsapp": "whatsapp",
     "whatsapp_channel": "whatsapp",
+    "ig": "instagram",
+    "igcard": "instagram",
+    "igreel": "instagram",
+    "insta": "instagram",
+    "instagram": "instagram",
+    "tt": "tiktok",
+    "tiktok": "tiktok",
+    "yt": "youtube",
+    "youtube": "youtube",
+    "fb": "facebook",
+    "facebook": "facebook",
+    "tg": "telegram",
+    "telegram": "telegram",
 }
 
 
@@ -1124,6 +1134,18 @@ def _all_captions(code, title, fn, pkg, manifest, opts, fix):
             ok = False
             details.append(f"{name}: مذكور في الـmanifest ومش موجود في الباقة")
             continue
+        # النوع المعلن لازم يطابق اسم الملف: من غير كده باقة تعلن {"whatsapp": "cap_ig.txt"}
+        # وتعفي كابشن إنستجرام من الهاشتاج (مراجعة #231).
+        name_kind = caption_kind(None, name)
+        declared_kind = caption_kind(kind) if kind else None
+        if declared_kind and name_kind and declared_kind != name_kind:
+            ok = False
+            details.append(
+                f"{name}: النوع المعلن ({kind}) مخالف لاسم الملف ({name_kind}) — "
+                "اسم الملف هو اللي بيحدد النوع، والإعلان المخالف بيترفض"
+            )
+            continue
+        kind = declared_kind or name_kind
         prev_kind = getattr(opts, "caption_kind", None)
         prev_name = getattr(opts, "caption_name", None)
         opts.caption_kind, opts.caption_name = kind, name

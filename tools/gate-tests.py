@@ -238,6 +238,69 @@ case("الباقة بتحاول تلغي الهاشتاج بـgate_config.json �
      _pkg_config_backdoor)
 
 
+# ---- الباقة مش بتحدد قواعد الفحص: لا حروف ممنوعة ولا بصمة لوجو ولا نوع كابشن ----
+
+def _pkg_charset_backdoor():
+    """باقة بتحط قائمة حروف ممنوعة فاضية عشان تعدّي بحرف فارسي."""
+    pkg = Path(tempfile.mkdtemp(prefix="gate_cfg_charset_"))
+    (pkg / "gate_config.json").write_text('{"forbidden_chars": []}', encoding="utf-8")
+    return gate.check_charset(pkg, {}, "كلمة فيها ھ", Opts()).ok
+
+
+case("الباقة بتعلن قائمة حروف ممنوعة فاضية = FAIL (القائمة من الريبو)", False,
+     _pkg_charset_backdoor)
+
+
+def _pkg_logo_backdoor():
+    """باقة بتحط لوجو مختلف + بصمته في إعداداتها — لازم تتقارن ببصمة الريبو."""
+    import hashlib
+    pkg = Path(tempfile.mkdtemp(prefix="gate_cfg_logo_"))
+    (pkg / "assets").mkdir()
+    fake = b"fake-logo-bytes"
+    (pkg / "assets" / "logo_template.png").write_bytes(fake)
+    (pkg / "gate_config.json").write_text(
+        '{"logo_template": {"path": "assets/logo_template.png", "sha256": "%s"}}'
+        % hashlib.sha256(fake).hexdigest(), encoding="utf-8")
+    manifest = {"files": [{"kind": "image", "path": "card.png"}],
+                "visuals": {"logo_template": "assets/logo_template.png"}}
+    r = gate.check_logo(pkg, manifest, Opts())
+    return r.ok is False and any("بصمته مختلفة" in d for d in r.details)
+
+
+case("الباقة بتحط بصمة لوجو مختلفة = FAIL (البصمة المعتمدة من الريبو)", True,
+     _pkg_logo_backdoor)
+
+
+def _kind_name_conflict():
+    """باقة بتعلن كابشن إنستجرام كنوع whatsapp عشان تعفيه من الهاشتاج."""
+    pkg = Path(tempfile.mkdtemp(prefix="gate_kind_conflict_"))
+    (pkg / "cap_ig.txt").write_text(_CAP_GOOD, encoding="utf-8")
+    (pkg / "cap_main.txt").write_text(_CAP_GOOD, encoding="utf-8")
+    manifest = {"caption_file": "cap_main.txt", "caption_files": {"whatsapp": "cap_ig.txt"},
+                "counter": {"days": 44, "publish_at": "2026-12-24T19:00:00+02:00"},
+                "credits": {"clips": "كروت المشروع", "audio": "صوت مطر: Pixabay (DRAGON-STUDIO)",
+                            "fonts": "خطوط: Tajawal"}}
+    return gate.check_captions_all(pkg, manifest, CaptionOpts()).ok
+
+
+case("نوع معلن مخالف لاسم الملف = FAIL (اسم الملف هو الحكم)", False, _kind_name_conflict)
+
+
+def _kind_name_agree():
+    """نفس الملف بنوع مطابق لاسمه = يعدّي عادي."""
+    pkg = Path(tempfile.mkdtemp(prefix="gate_kind_ok_"))
+    (pkg / "cap_wa_channel.txt").write_text(_CAP_GOOD, encoding="utf-8")
+    manifest = {"caption_file": "cap_wa_channel.txt",
+                "caption_files": {"whatsapp": "cap_wa_channel.txt"},
+                "counter": {"days": 44, "publish_at": "2026-12-24T19:00:00+02:00"},
+                "credits": {"clips": "كروت المشروع", "audio": "صوت مطر: Pixabay (DRAGON-STUDIO)",
+                            "fonts": "خطوط: Tajawal"}}
+    return gate.check_captions_all(pkg, manifest, CaptionOpts()).ok
+
+
+case("نوع معلن مطابق لاسم الملف = PASS (الباقة السليمة لسه بتعدّي)", True, _kind_name_agree)
+
+
 # ---- اللوجو المرجعي مثبّت ببصمة (بند ٥٧) ----
 
 def _logo_wrong_template():
