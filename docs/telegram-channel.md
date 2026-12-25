@@ -10,7 +10,16 @@ There are two ways to fill it, and only one runs at a time:
 | File | `verify-telegram-mirror.yml` + `scripts/mirror-confirmed-facebook-to-telegram.mjs` | `telegram-channel.yml` + `scripts/post-to-telegram.mjs` |
 | What it posts | the caption of a Facebook post that Meta confirms is published, plus its Facebook link, as text | the day's card as a picture, one pinned counter message, and the imsakiyya |
 | When | +6 min after each Facebook slot (14:00, 19:00, 20:45, 21:20) | 19:00 Cairo |
-| Switch | `TELEGRAM_MIRROR_ENABLED = true` | `TELEGRAM_RICH_ENABLED = true` |
+| Switch | `schedule/telegram_mirror.json` → `"enabled": true` | `TELEGRAM_RICH_ENABLED = true` |
+
+## Where the Facebook ids come from
+
+Version A needs the Facebook post id of the entry it is about to mirror. `schedule/posts.json`
+on `main` still says `pending` with no id, because the workflow's write-back is rejected by the
+branch ruleset (GH013). The ids are on the `state/post-ids` branch, written by the Facebook
+workflow, and `verify-telegram-mirror.yml` restores that file before the mirror runs. Meta is
+still asked to confirm the post before anything is sent, so a stale id can stop a send but
+never cause one.
 
 ## What version B posts
 
