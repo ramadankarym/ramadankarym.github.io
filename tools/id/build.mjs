@@ -222,8 +222,12 @@ ${FOOTER}
 
 /* ---------- halaman kota ---------- */
 function cityPage(city) {
-  const title = `Jadwal Salat dan Imsakiyah Ramadan 2027 di ${city.name}`;
-  const desc = `Jadwal imsak, Subuh, Zuhur, Asar, Magrib, dan Isya selama Ramadan 1448 H di ${city.name}, ${FIRST.d} ${BULAN[FIRST.m - 1]} sampai ${LAST.d} ${BULAN[LAST.m - 1]} ${LAST.y}. Dihitung dengan metode Kementerian Agama.`;
+  const title = city.hold
+    ? `Jadwal Salat ${city.name} Belum Diterbitkan: Ramadan 2027`
+    : `Jadwal Salat dan Imsakiyah Ramadan 2027 di ${city.name}`;
+  const desc = city.hold
+    ? `Jadwal salat dan imsakiyah ${city.name} untuk Ramadan 1448 H belum diterbitkan. Jadwal sementara yang kami hitung berbeda sekitar 6 menit dari jadwal resmi Kementerian Agama (SIHAT) untuk Magrib, dan selisih itu terlalu besar untuk dipakai. Untuk sementara pakai jadwal resmi Kementerian Agama atau pilih kota lain.`
+    : `Jadwal imsak, Subuh, Zuhur, Asar, Magrib, dan Isya selama Ramadan 1448 H di ${city.name}, ${FIRST.d} ${BULAN[FIRST.m - 1]} sampai ${LAST.d} ${BULAN[LAST.m - 1]} ${LAST.y}. Dihitung dengan metode Kementerian Agama.`;
   const rows = DAYS.map((day) => {
     const t = S.times(day.y, day.m, day.d, city.lat, city.lon, city.tz);
     const iso = `${day.y}-${String(day.m).padStart(2, '0')}-${String(day.d).padStart(2, '0')}`;
@@ -275,7 +279,7 @@ ${SKY('../../')}
 ${TOP('../', '/id/' + city.slug + '/')}
 <div class="hero-inner">
   <p class="eyebrow"><img class="moon-ico" src="../../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">Ramadan 2027 · ${city.name}</p>
-  <h1>Imsakiyah Ramadan 2027 di ${city.name}</h1>
+  <h1>${city.hold ? `Jadwal Salat ${city.name} Belum Diterbitkan` : `Imsakiyah Ramadan 2027 di ${city.name}`}</h1>
 ${city.hold ? '<p class="sub">Jadwal salat dan imsakiyah kota ini belum diterbitkan.</p>' : `<p class="sub">Jadwal salat, imsak, dan iftar untuk 30 hari.</p>
 ${TIMER}
   <a class="scroll-hint" href="#imsakiyah">Imsakiyah 30 hari ↓</a>`}
