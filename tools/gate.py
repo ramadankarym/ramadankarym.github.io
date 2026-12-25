@@ -996,11 +996,14 @@ def _kind_tokens(raw):
 
 
 def caption_kind(kind, name=None):
-    """النوع الموحّد للكابشن: من مفتاح الـdict الأول، وبعدين من اسم الملف."""
-    for raw in (kind, name):
-        if not raw:
-            continue
-        for token in _kind_tokens(raw) + _kind_tokens(Path(str(raw)).stem):
+    """النوع الموحّد للكابشن: المعلن في الـmanifest الأول، واسم الملف بديل بس."""
+    if kind:
+        for token in _kind_tokens(kind) + _kind_tokens(Path(str(kind)).stem):
+            if token in CAPTION_KIND_HINTS:
+                return CAPTION_KIND_HINTS[token]
+        return str(kind).strip().lower()
+    if name:
+        for token in _kind_tokens(name) + _kind_tokens(Path(str(name)).stem):
             if token in CAPTION_KIND_HINTS:
                 return CAPTION_KIND_HINTS[token]
     return None

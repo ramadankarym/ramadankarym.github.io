@@ -206,6 +206,22 @@ case("إعلان كابشن شكله مش مفهوم = FAIL مش تنبيه (ب�
      lambda: _cap_dict_pkg(bad_shape=True).ok)
 
 
+def _wa_kind_direct(kind):
+    """نداء مباشر على check_caption بنوع معلن — من غير ما نعدّي على عدّاد الملفات."""
+    opts = CaptionOpts()
+    opts.caption_kind = kind
+    opts.caption_name = "cap_wa_channel.txt"
+    manifest = {"credits": {"clips": "كروت المشروع", "audio": "صوت مطر: Pixabay (DRAGON-STUDIO)",
+                            "fonts": "خطوط: Tajawal"}}
+    return gate.check_caption(Path("."), manifest, _CAP_GOOD.replace("#رمضان\n", ""), opts).ok
+
+
+case("check_caption بنوع whatsapp من غير هاشتاج = PASS (بند ٦٣)", True,
+     lambda: _wa_kind_direct("whatsapp"))
+case("check_caption بنوع instagram من غير هاشتاج = FAIL (القاعدة الافتراضية)", False,
+     lambda: _wa_kind_direct("instagram"))
+
+
 # ---- اللوجو المرجعي مثبّت ببصمة (بند ٥٧) ----
 
 def _logo_wrong_template():
