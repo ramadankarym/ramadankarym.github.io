@@ -461,7 +461,6 @@ const CREDIT = {
   en: 'Music: "Desert City" by Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.',
 };
 
-window.__rkProbe = probeMp4Aac;
 const canvas = $('rk-canvas');
 const state = {
   lang: (document.documentElement.lang || 'ar').toLowerCase().startsWith('en') ? 'en' : 'ar',
@@ -483,6 +482,11 @@ function loadMuxer() {
   return muxerPromise;
 }
 
+// ملاحظة مهمة: الدالة دي بتقيس قدرة WebCodecs بس — هل المتصفح يقدر
+// يطلّع AAC بنفسه. مش بتقيس قدرة المتصفح على التسجيل أصلًا: Safari/iOS
+// بيسجّل MP4 بصوت AAC من MediaRecorder مباشرة من غير WebCodecs خالص،
+// ومسار التسجيل بيتفرّع على iosish قبل ما يسأل الدالة دي. عشان كده
+// رجوعها بـ{audio:false} على جهاز مش معناه إن الفيديو هيطلع من غير صوت.
 async function probeMp4Aac() {
   const caps = { video: null, audio: false };
   if (typeof VideoEncoder === 'undefined' || typeof AudioEncoder === 'undefined') return caps;
@@ -550,30 +554,6 @@ async function startAacMp4(opts) {
       return new Blob([muxer.target.buffer], { type: 'video/mp4' });
     },
   };
-}
-
-// سطر تشخيص مؤقت: بيقول للمستخدم (ولحمادة) بالمكشوف إيه اللي المتصفح
-// بيدعمه قبل ما يضغط «إنشاء الفيديو». بيتشال قبل الدمج.
-async function renderCaps() {
-  let box = document.getElementById('rk-caps');
-  if (!box) {
-    box = document.createElement('p');
-    box.id = 'rk-caps';
-    box.style.cssText = 'margin:10px 0 0;text-align:center;font-size:15px;font-weight:800;color:#ffd98a;line-height:1.7;padding:8px 12px;border:1px solid rgba(228,199,131,.35);border-radius:12px;background:rgba(228,199,131,.08)';
-    $('rk-make').insertAdjacentElement('afterend', box);
-  }
-  const caps = await probeMp4Aac();
-  const ar = state.lang !== 'en';
-  const yes = ar ? 'متاح ✅' : 'available ✅';
-  const no = ar ? 'غير متاح ❌' : 'not available ❌';
-  const tail = caps.video && caps.audio
-    ? (ar ? '— الفيديو هيطلع MP4 بصوت AAC' : '— the video will be MP4 with AAC audio')
-    : (ar ? '— الفيديو هيطلع MP4 من غير صوت' : '— the video will be MP4 without sound');
-  box.innerHTML = '<span dir="ltr" style="display:block">H.264 — ' + (caps.video ? yes : no) + '</span>'
-    + '<span dir="ltr" style="display:block">AAC — ' + (caps.audio ? yes : no) + '</span>'
-    + '<span style="display:block">' + tail + '</span>';
-  box.dataset.h264 = caps.video ? '1' : '0';
-  box.dataset.aac = caps.audio ? '1' : '0';
 }
 
 function ensureFont() {
@@ -1117,7 +1097,6 @@ function init() {
   $('rk-line1').value = s().line1Default;
   $('rk-line2').value = s().line2Default;
   renderControls();
-  renderCaps();
   $('rk-opener').addEventListener('input', startPreview);
   $('rk-closing').addEventListener('input', startPreview);
   $('rk-line1').addEventListener('input', startPreview);
