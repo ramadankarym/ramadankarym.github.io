@@ -569,7 +569,9 @@ async function renderCaps() {
   const tail = caps.video && caps.audio
     ? (ar ? '— الفيديو هيطلع MP4 بصوت AAC' : '— the video will be MP4 with AAC audio')
     : (ar ? '— الفيديو هيطلع MP4 من غير صوت' : '— the video will be MP4 without sound');
-  box.textContent = 'H.264: ' + (caps.video ? yes : no) + '  ·  AAC: ' + (caps.audio ? yes : no) + ' ' + tail;
+  box.innerHTML = '<span dir="ltr" style="display:block">H.264 — ' + (caps.video ? yes : no) + '</span>'
+    + '<span dir="ltr" style="display:block">AAC — ' + (caps.audio ? yes : no) + '</span>'
+    + '<span style="display:block">' + tail + '</span>';
   box.dataset.h264 = caps.video ? '1' : '0';
   box.dataset.aac = caps.audio ? '1' : '0';
 }
