@@ -67,6 +67,8 @@ const STR = {
     shareVideo: 'مشاركة الفيديو',
     shareMsg: 'عملت فيديو تهنئة رمضانية 🌙 اعمل تهنئتك باسمك من هنا:',
     videoShared: 'تمت المشاركة',
+    attachHint: 'الفيديو اتنزّل على جهازك — افتح واتساب وارفقه من المعرض.',
+    shareFailed: 'مشاركة الملف مش متاحة في المتصفح ده — نزّلنا الفيديو، ارفقه من المعرض.',
     privacy: 'الفيديو يُصنع بالكامل على جهازك؛ لا يُرفع أي نص أو اسم أو صورة إلى الإنترنت. الموقع بيستخدم عدّاد زيارات بدون كوكيز (GoatCounter)، وأي خدمة خارجية بتشوف عنوان IP زي أي موقع.',
     sound: 'الصوت',
     music: 'موسيقى خلفية',
@@ -124,6 +126,8 @@ const STR = {
     shareVideo: 'Share the video',
     shareMsg: 'I made a Ramadan greeting video 🌙 Make yours here:',
     videoShared: 'Shared',
+    attachHint: 'The video was saved to your device. Open WhatsApp and attach it from your gallery.',
+    shareFailed: 'This browser cannot share the file. We saved the video, so attach it from your gallery.',
     privacy: 'The video renders entirely on your device; no text, name or photo is uploaded anywhere. The site uses one visit counter without cookies (GoatCounter); like any website, those services can see your IP address.',
     sound: 'Sound',
     music: 'Background music',
@@ -892,28 +896,38 @@ function siteUrl() {
 function setupShare() {
   const box = $('rk-share');
   if (!box) return;
-  const url = siteUrl() + (siteUrl().includes('?') ? '&' : '?') + 's=share';
-  const msg = `${s().shareMsg} ${url}`;
-  if (state.lang === 'en') { $('rk-share-wa').textContent = 'WhatsApp'; $('rk-share-fb').textContent = 'Facebook'; $('rk-share-tg').textContent = 'Telegram'; }
-  $('rk-share-wa').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
-  $('rk-share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-  $('rk-share-tg').href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(s().shareMsg)}`;
   const shareVideoBtn = $('rk-share-video');
   let file = null;
   try {
-    file = new File([state.video.blob], `ramadan-kareem.${state.video.ext}`, { type: state.video.blob.type });
+    const type = state.video.blob.type || (state.video.ext === 'mp4' ? 'video/mp4' : 'video/webm');
+    file = new File([state.video.blob], `ramadan-kareem.${state.video.ext}`, { type });
   } catch { file = null; }
-  const canShareFiles = file && navigator.canShare && navigator.canShare({ files: [file] });
-  shareVideoBtn.hidden = !canShareFiles;
-  if (canShareFiles) {
-    shareVideoBtn.onclick = async () => {
+  const canShareFiles = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+
+  // الفيديو نفسه هو اللي بيتبعت — مش لينك الموقع. على الموبايل بيفتح شيت
+  // المشاركة بنفس الملف، وواتساب بيتختار منها. لو المتصفح مش بيعرف يشارك
+  // ملفات، بننزّل الفيديو وبنقول له سطر واحد يرفقه — ممنوع نبعت لينك مكانه.
+  const shareFile = async () => {
+    if (!state.video) return;
+    if (canShareFiles) {
       try {
         await navigator.share({ files: [file], title: document.title, text: s().shareMsg });
+        $('rk-share-status').textContent = s().videoShared;
+        return;
       } catch (error) {
-        if (!error || error.name !== 'AbortError') $('rk-share-status').textContent = '';
+        if (error && error.name === 'AbortError') return;
       }
-    };
-  }
+      $('rk-share-status').textContent = s().shareFailed;
+      download();
+      return;
+    }
+    download();
+    $('rk-share-status').textContent = s().attachHint;
+  };
+
+  shareVideoBtn.hidden = false;
+  shareVideoBtn.onclick = shareFile;
+  $('rk-share-status').textContent = '';
   box.hidden = false;
 }
 function hideResult() {
@@ -1068,7 +1082,8 @@ function renderControls() {
   $('rk-voice-hint').textContent = t.voiceHint;
   applySizeLang();
   setVoiceUi(audio.rec ? 'recording' : audio.voice ? 'ready' : 'idle');
-  $('t-share').textContent = t.share;
+  const shareLabel = $('t-share');
+  if (shareLabel) shareLabel.textContent = t.share;
   $('t-share-video').textContent = t.shareVideo;
   $('t-download').textContent = t.download;
   $('t-again').textContent = t.again;
