@@ -31,27 +31,18 @@ const arDate = (d) => {
   return `${arDigits(day)}/${arDigits(m)}`;
 };
 
-/* ---------- ١) سجل الأخطاء — قسم «أخطاؤنا» في AGENTS.md ---------- */
-const MONTHS = { 'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'مايو': 5, 'يونيو': 6, 'يوليو': 7, 'أغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12 };
-const unAr = (s) => String(s).replace(/[٠-٩]/g, (d) => String(AR.indexOf(d)));
-const agentsPath = path.join(ROOT, 'AGENTS.md');
-const agentsRaw = fs.existsSync(agentsPath) ? fs.readFileSync(agentsPath, 'utf8') : '';
-const mistakesSection = agentsRaw.split(/^## /m).find((b) => b.startsWith('أخطاؤنا')) || '';
+/* ---------- ١) سجل الأخطاء ---------- */
+const incidentsRaw = fs.existsSync(path.join(ROOT, 'INCIDENTS.md')) ? fs.readFileSync(path.join(ROOT, 'INCIDENTS.md'), 'utf8') : '';
+const blocks = incidentsRaw.split(/^## /m).slice(1);
 const incidents = [];
-for (const line of mistakesSection.split('\n')) {
-  const m = line.match(/^- ([0-9٠-٩]{1,2}) (\S+) ([0-9٠-٩]{4})\s+—\s+(.+)$/);
+for (const b of blocks) {
+  const head = b.split('\n')[0];
+  const m = head.match(/^(\d{4}-\d{2}-\d{2})\s*—\s*(.+)$/);
   if (!m) continue;
-  const mo = MONTHS[m[2]];
-  if (!mo) continue;
-  const day = unAr(m[1]).padStart(2, '0');
-  const isoDate = `${unAr(m[3])}-${String(mo).padStart(2, '0')}-${day}`;
-  const when = new Date(`${isoDate}T12:00:00Z`);
+  const when = new Date(`${m[1]}T12:00:00Z`);
   if (when < since) continue;
-  const body = m[4].trim();
-  const cut = body.indexOf('القاعدة:');
-  const what = (cut > -1 ? body.slice(0, cut) : body).trim().replace(/،\s*$/, '');
-  const rule = cut > -1 ? body.slice(cut + 'القاعدة:'.length).trim() : '';
-  incidents.push({ date: isoDate, what, rule });
+  const field = (name) => (b.match(new RegExp(`\\*\\*${name}:\\*\\*\\s*(.+)`)) || [])[1]?.trim() || '—';
+  incidents.push({ date: m[1], title: m[2].trim(), reached: field('اللي وصل'), truth: field('الحقيقة'), cause: field('السبب'), changed: field('اللي اتغير') });
 }
 
 /* ---------- ٢) اللي دخل main ---------- */
@@ -87,8 +78,11 @@ if (!incidents.length) {
   lines.push(`## أخطاء وصلت (${arDigits(incidents.length)})`);
   lines.push('');
   for (const i of incidents) {
-    lines.push(`### ${arDate(new Date(i.date))} — ${i.what}`);
-    if (i.rule) lines.push(`- **القاعدة:** ${i.rule}`);
+    lines.push(`### ${arDate(new Date(i.date))} — ${i.title}`);
+    lines.push(`- **اللي وصل:** ${i.reached}`);
+    lines.push(`- **الحقيقة:** ${i.truth}`);
+    lines.push(`- **السبب:** ${i.cause}`);
+    lines.push(`- **اللي اتغير:** ${i.changed}`);
     lines.push('');
   }
 }
@@ -103,7 +97,7 @@ if (!failed.length) lines.push('مفيش.');
 for (const f of failed.slice(0, 20)) lines.push(`- ${f.at} · ${f.name} على \`${f.branch}\` — ${f.url}`);
 lines.push('');
 lines.push('---');
-lines.push('الملف ده بيتولد من قسم «أخطاؤنا» في `AGENTS.md` و`git log` وGitHub Actions: `node tools/weekly-report.mjs`.');
+lines.push('الملف ده بيتولد من `INCIDENTS.md` و`git log` وGitHub Actions: `node tools/weekly-report.mjs`.');
 
 const report = lines.join('\n');
 if (OUT) { fs.writeFileSync(OUT, report); console.log(`اتكتب: ${OUT}`); }
