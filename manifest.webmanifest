@@ -4,9 +4,11 @@
   "description": "عداد تنازلي لبداية رمضان ١٤٤٨ هـ وأداة مجانية لإنشاء فيديو تهنئة رمضانية باسمك.",
   "lang": "ar",
   "dir": "rtl",
+  "id": "/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "prefer_related_applications": false,
   "background_color": "#071b17",
   "theme_color": "#071b17",
   "icons": [

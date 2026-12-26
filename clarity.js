@@ -10,6 +10,10 @@
    التفاصيل: /privacy/ */
 (function () {
   'use strict';
+  // جوه التطبيق المثبّت مفيش تحليلات خالص: لا Clarity ولا شريط موافقة.
+  var app = false;
+  try { app = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch (e) {}
+  if (app) return;
   var KEY = 'rk-clarity-consent', PROJECT = 'zwny0iad8d', loaded = false;
 
   function loadClarity() {
