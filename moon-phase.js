@@ -58,12 +58,13 @@
           '<stop offset="38%" stop-color="#ffc266" stop-opacity=".10"/>' +
           '<stop offset="100%" stop-color="#ffb347" stop-opacity="0"/>' +
         '</radialGradient>' +
-        '<linearGradient id="rkMoonBody" x1="18%" y1="4%" x2="70%" y2="98%">' +
+        '<radialGradient id="rkMoonBody" cx="36%" cy="30%" r="82%">' +
           '<stop offset="0%" stop-color="#fffdf4"/>' +
-          '<stop offset="22%" stop-color="#ffeec0"/>' +
-          '<stop offset="52%" stop-color="#f6d189"/>' +
-          '<stop offset="100%" stop-color="#c99b3f"/>' +
-        '</linearGradient>' +
+          '<stop offset="30%" stop-color="#fff0c8"/>' +
+          '<stop offset="62%" stop-color="#f6d189"/>' +
+          '<stop offset="88%" stop-color="#d8a94f"/>' +
+          '<stop offset="100%" stop-color="#b98c33"/>' +
+        '</radialGradient>' +
         '<mask id="rkMoonMask">' +
           '<circle cx="60" cy="60" r="50" fill="#fff"/>' +
           '<circle cx="' + (C + shift).toFixed(2) + '" cy="60" r="50" fill="#000"/>' +
