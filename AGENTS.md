@@ -1,18 +1,18 @@
 # AGENTS.md: rules for anyone working on «رمضان كريم»
 
-This file is the only rulebook for this repo. `CLAUDE.md` and `.github/copilot-instructions.md` are stubs that send you here. Change a rule here, never in the stubs.
+This file is the only rulebook for this repo. \`CLAUDE.md\` and \`.github/copilot-instructions.md\` are stubs that send you here. Change a rule here, never in the stubs.
 
 If a rule blocks what you were asked to do, stop and ask. Do not work around it.
 
-Before any work, read `docs/ERROR-LOG.md`: it records the mistakes that happened and the rules that came out of them. Do not repeat a logged mistake.
+Before any work, read \`docs/ERROR-LOG.md\`: it records the mistakes that happened and the rules that came out of them. Do not repeat a logged mistake.
 
-This file is also the single source of truth for the project's brand, voice, language and content rules, for the site, the cards, the reels, the shorts and the captions alike. The content pipelines keep working copies (`design_rules.md`, `voice_rules.md`, `copy_rules.md` in the content system); where one of them disagrees with this file, this file wins and the copy is corrected the same day.
+This file is also the single source of truth for the project's brand, voice, language and content rules, for the site, the cards, the reels, the shorts and the captions alike. The content pipelines keep working copies (\`design_rules.md\`, \`voice_rules.md\`, \`copy_rules.md\` in the content system); where one of them disagrees with this file, this file wins and the copy is corrected the same day.
 
 ## What this project is
 
-A static site: no build step, no server, no framework, no npm. GitHub Pages serves `main` at https://ramadankarym.github.io/ (Arabic) and `/en/`, with a Pi Browser copy at https://ramadankarym2985.pinet.com. Everything runs in the visitor's browser and nothing is uploaded anywhere.
+A static site: no build step, no server, no framework, no npm. GitHub Pages serves \`main\` at https://ramadankarym.github.io/ (Arabic) and \`/en/\`, with a Pi Browser copy at https://ramadankarym2985.pinet.com. Everything runs in the visitor's browser and nothing is uploaded anywhere.
 
-So: no backend, no database, no sign-up of our own, no paid service. Three third-party scripts are allowed: the Pi SDK, and only when a visitor taps the Pi sign-in button; Microsoft Clarity's tag, which loads from `/clarity.js` for heatmaps and session recordings only after the visitor agrees in the on-page bar, and never when Do Not Track or Global Privacy Control is on (see Privacy); and Google Analytics (`gtag.js`, `G-QSDY2V3R1E`), which counts visits and shows which pages are read most, and whose cookies the Privacy page describes. A change that needs anything else is the wrong change.
+So: no backend, no database, no sign-up of our own, no paid service. Three third-party scripts are allowed: the Pi SDK, and only when a visitor taps the Pi sign-in button; Microsoft Clarity's tag, which loads from \`/clarity.js\` for heatmaps and session recordings only after the visitor agrees in the on-page bar, and never when Do Not Track or Global Privacy Control is on (see Privacy); and Google Analytics (\`gtag.js\`, \`G-QSDY2V3R1E\`), which counts visits and shows which pages are read most, and whose cookies the Privacy page describes. A change that needs anything else is the wrong change.
 
 ## Brand
 
@@ -24,11 +24,17 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 
 ## Look
 
-- Green night background, gold foreground. The site's own tokens: `--night:#071b17`, `--gold:#e4c783`, `--gold-soft:#f5deb0`, `--cream:#fff9e9`. Gold carries the numbers, the word رمضان, the crescent, lanterns, the frame and the progress bar; the background stays green. No all-green version, no second accent colour.
+- Green night background, gold foreground. The site's own tokens: \`--night:#071b17\`, \`--gold:#e4c783\`, \`--gold-soft:#f5deb0\`, \`--cream:#fff9e9\`. Gold carries the numbers, the word رمضان, the crescent, lanterns, the frame and the progress bar; the background stays green. No all-green version, no second accent colour.
 - Arabic-Indic digits only (٠١٢٣٤٥٦٧٨٩), equal-width boxes, zero drawn as a clear gold dot. Never Western digits in the counter.
-- Fonts are self-hosted (Amiri, Cairo, Tajawal, Amiri Quran, Aref Ruqaa, Reem Kufi; OFL). No Google Fonts request, no new font without adding it to `CREDITS.md`.
+- Fonts are self-hosted (Amiri, Cairo, Tajawal, Amiri Quran, Aref Ruqaa, Reem Kufi; OFL). No Google Fonts request, no new font without adding it to \`CREDITS.md\`.
 - Check every change at phone and laptop width: text inside the frame with side margins, no overlap, no clipped logo, no empty hole in the layout.
 - Reduced motion: every animation stops when the OS asks, and all content stays readable. New motion obeys this too.
+
+## Covers — one generator (mk_cover_band.py)
+
+- غلاف يوتيوب: الكادر الدهبي والباند اللي في النص، ١٢٨٠×٧٢٠، من نفس المولّد اللي عمل الـ١٧.
+- غلاف الريل والتيك توك: نفس التصميم بمقاس ١٠٨٠×١٩٢٠.
+- أي غلاف جديد لازم يطلع من المولّد ده، وممنوع تصميم جديد أو تعديل على غلاف معتمد.
 
 ## Language
 
@@ -48,7 +54,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - The text handed to the voice is fully vocalised (مشكول) word by word before generation, and the finished file is transcribed and compared to that text before any edit or scheduling. A wrong word means a re-record, not "close enough".
 - The on-screen text matches the narration line by line. A card never carries a line the voice does not say, and never a line from an older script.
 - The end card is spoken as well as printed: «رمضان كريم» and «كل عام وأنتم بخير» are heard, not only shown.
-- The bed under the voice is a quiet natural sound — rain, wind, water, birds — never music (his decision, 22 Dec 2026: «صوت هادي مطر طبيعة أشياء مثل ذلك»). It sits well under the voice, with the sound's source and licence in `CREDITS.md` and the credit line at the end of the video and in the caption. Any other sound must be free-licensed and listed in `CREDITS.md` before it ships.
+- The bed under the voice is a quiet natural sound — rain, wind, water, birds — never music (his decision, 22 Dec 2026: «صوت هادي مطر طبيعة أشياء مثل ذلك»). It sits well under the voice, with the sound's source and licence in \`CREDITS.md\` and the credit line at the end of the video and in the caption. Any other sound must be free-licensed and listed in \`CREDITS.md\` before it ships.
 - No third-party footage, music, song or voice in our videos. A reference reel is read for its format only; its clips, audio and words are never reused.
 - Videos close on the logo end card with the link inside it, then the Facebook and TikTok buttons under the link.
 
@@ -74,7 +80,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 ## Religion and facts
 
 - Official sources only: دار الإفتاء المصرية (Dar al-Ifta) and الأزهر الشريف (Al-Azhar). No news sites, no blogs, no fatwa of our own, no claim we can't source.
-- Prayer times follow the Egyptian General Authority of Survey (الهيئة المصرية العامة للمساحة) printed imsakiyya exactly: their reference, their table, cell by cell. `node tools/imsakiyya/check.mjs` compares the built table against their published rows; a governorate that reads `differs` is a bug to fix, not a rounding style. His rule, 18 Dec 2026. (Measured: rounding to the nearest minute matches 24 of the 25 published governorates; truncating to the minute drops it to 19, so the computation keeps rounding.)
+- Prayer times follow the Egyptian General Authority of Survey (الهيئة المصرية العامة للمساحة) printed imsakiyya exactly: their reference, their table, cell by cell. \`node tools/imsakiyya/check.mjs\` compares the built table against their published rows; a governorate that reads \`differs\` is a bug to fix, not a rounding style. His rule, 18 Dec 2026. (Measured: rounding to the nearest minute matches 24 of the 25 published governorates; truncating to the minute drops it to 19, so the computation keeps rounding.)
 - Moon-dependent dates are announced, not predicted. Until Dar al-Ifta announces, the date is "تقديري" and the source is named. Never present an unconfirmed start day as fact; ask the audience instead.
 - No folk etymology or weak narration dressed as fact. A hadith or a dua goes out only with a source and grade we can defend.
 - Quran text is Tanzil Uthmani, stored unaltered with its notice. Never retype, edit or reorder it.
@@ -87,7 +93,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 
 ## Posts and captions
 
-- Every post points at the counter and one of its services, and at all five places: the site, the Facebook page, the Facebook group, TikTok `@ramadankarym`, and Instagram `@ramadankarym2027`.
+- Every post points at the counter and one of its services, and at all five places: the site, the Facebook page, the Facebook group, TikTok \`@ramadankarym\`, and Instagram \`@ramadankarym2027\`.
 - Every caption ends with the arrow line 👇 then 🔗 https://ramadankarym.github.io/, then the hashtag set. Keep it short: Meta flags long captions with many tags, which is why the set went from 8 to 5 in December 2026.
 - The counter is mentioned inside a natural sentence, worded for each platform, never as a separate line at the end and never twice in one caption.
 - A caption that carries recitation puts the audio source next to the reciter's name: «المصدر: MP3Quran» or «المصدر: Quran Foundation (quran.com)».
@@ -113,27 +119,37 @@ The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reel
 
 ## Privacy
 
-- No accounts of our own, no sign-up forms, no payments, no uploads. No cookie beyond the cookie-free GoatCounter counter, Google Analytics' own cookies (`_ga`, `_ga_G-QSDY2V3R1E`), which a visitor can block in browser settings, and Microsoft Clarity's own analytics cookies (`_clck`, `_clsk`, and Microsoft's `MUID`), which are set only after the visitor agrees; Clarity masks input fields and drop-downs in every mode, its default masking mode hides numbers and email addresses, and `/privacy/` says so. Pi sign-in is the one exception and it is optional: it works inside Pi Browser only, Pi hands the site the visitor's Pi username and an app-local uid, and the site keeps them on the visitor's device. No access token is stored, no server of ours is involved, and signing in unlocks nothing. Video, audio, names and location stay on the visitor's device.
+- No accounts of our own, no sign-up forms, no payments, no uploads. No cookie beyond the cookie-free GoatCounter counter, Google Analytics' own cookies (\`_ga\`, \`_ga_G-QSDY2V3R1E\`), which a visitor can block in browser settings, and Microsoft Clarity's own analytics cookies (\`_clck\`, \`_clsk\`, and Microsoft's \`MUID\`), which are set only after the visitor agrees; Clarity masks input fields and drop-downs in every mode, its default masking mode hides numbers and email addresses, and \`/privacy/\` says so. Pi sign-in is the one exception and it is optional: it works inside Pi Browser only, Pi hands the site the visitor's Pi username and an app-local uid, and the site keeps them on the visitor's device. No access token is stored, no server of ours is involved, and signing in unlocks nothing. Video, audio, names and location stay on the visitor's device.
 
 ## The repo and the site
 
 - The live site and this repo stay in sync. Nothing is changed live without landing here.
-- The imsakiyya has a guard: `node tools/imsakiyya/guard.mjs`. It fails if the hub and the governorate pages stop sharing one template and one logic file, if «ساعات الصوم» leaves its cell under «الظهر», if the fasting value stops being Maghrib minus Fajr, or if more than one time is highlighted. It runs on every commit that touches `imsakiyya/` (`.githooks/pre-commit`) and in CI on every push and pull request. Never commit `imsakiyya/` pages without running the build first.
-- `main` is protected by a ruleset: no force pushes and no deletions. Direct commits are still allowed, so the web editor and the automated commits keep working.
-- Arabic and English stay in step: a new page or feature ships in Arabic and gets its `/en/` counterpart.
-- `CREDITS.md` is updated with every asset added.
-- The QR code is generated, never hand-drawn: `python3 tools/qr/make.py` writes `brand/qr-site-*.png` and `.svg`, and every generated file is decoded with a different library than the one that drew it before it is used. **A custom domain means every printed code is wrong**: change `SITE` in `tools/qr/make.py`, regenerate, and replace `brand/qr-site-*` in the same commit.
-- Every page carries the WhatsApp share line: `<script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>` before `</body>`. A new page gets it with `node tools/share/apply.mjs`; the pre-commit hook runs `--check` and refuses a page without it. The two iframe counter pages under `/embed/counter/` are the only exceptions. Every page also gets a line in `sitemap.xml` (the embed counter itself stays `noindex`).
+- The imsakiyya has a guard: \`node tools/imsakiyya/guard.mjs\`. It fails if the hub and the governorate pages stop sharing one template and one logic file, if «ساعات الصوم» leaves its cell under «الظهر», if the fasting value stops being Maghrib minus Fajr, or if more than one time is highlighted. It runs on every commit that touches \`imsakiyya/\` (\`.githooks/pre-commit\`) and in CI on every push and pull request. Never commit \`imsakiyya/\` pages without running the build first.
+- \`main\` is protected by a ruleset: no force pushes and no deletions. Direct commits are still allowed, so the web editor and the automated commits keep working.
+- Arabic and English stay in step: a new page or feature ships in Arabic and gets its \`/en/\` counterpart.
+- \`CREDITS.md\` is updated with every asset added.
+- The QR code is generated, never hand-drawn: \`python3 tools/qr/make.py\` writes \`brand/qr-site-*.png\` and \`.svg\`, and every generated file is decoded with a different library than the one that drew it before it is used. **A custom domain means every printed code is wrong**: change \`SITE\` in \`tools/qr/make.py\`, regenerate, and replace \`brand/qr-site-*\` in the same commit.
+- Every page carries the WhatsApp share line: \` \` before \` \`. A new page gets it with \`node tools/share/apply.mjs\`; the pre-commit hook runs \`--check\` and refuses a page without it. The two iframe counter pages under \`/embed/counter/\` are the only exceptions. Every page also gets a line in \`sitemap.xml\` (the embed counter itself stays \`noindex\`).
 - Don't delete a page the site links to or Google has indexed; redirect instead.
 
 ## Definition of done
 
-Every change passes one command before anyone hears «خلصت»: `node tools/preflight.mjs`. It scans every page in the site, not the front page alone: shared files must reach every page of their family with the same version, every internal link must resolve, every indexable page must be in `sitemap.xml` and every sitemap URL must resolve, and the imsakiyya guard and the WhatsApp line run with it. Red means not done. The same command runs in CI on every pull request (`.github/workflows/preflight.yml`), and nothing is merged while it is red: the `preflight` check is required on `main`.
+Every change passes one command before anyone hears «خلصت»: \`node tools/preflight.mjs\`. It scans every page in the site, not the front page alone: shared files must reach every page of their family with the same version, every internal link must resolve, every indexable page must be in \`sitemap.xml\` and every sitemap URL must resolve, and the imsakiyya guard and the WhatsApp line run with it. Red means not done. The same command runs in CI on every pull request (\`.github/workflows/preflight.yml\`), and nothing is merged while it is red: the \`preflight\` check is required on \`main\`.
 
-- **Every page family, not the front page.** A change to a shared stylesheet, header, footer or script is applied to every page that carries it: the home page, `/en/`, the imsakiyya hub and all its governorate pages, `days/`, the language copies, and the standalone pages. Name the families you touched and the ones you left, and say why. A change verified on `index.html` alone is not verified: on 19 Dec 2026 the gold and type change went live while every imsakiyya page kept the old look.
+- **Every page family, not the front page.** A change to a shared stylesheet, header, footer or script is applied to every page that carries it: the home page, \`/en/\`, the imsakiyya hub and all its governorate pages, \`days/\`, the language copies, and the standalone pages. Name the families you touched and the ones you left, and say why. A change verified on \`index.html\` alone is not verified: on 19 Dec 2026 the gold and type change went live while every imsakiyya page kept the old look.
 - **"Live" means the live URL, checked.** After a merge, open the real page and confirm the browser actually got the new file (the version on the page, a 200 from that exact file), then look at the rendered page at phone and laptop width. A finished deploy is not the check.
 - **Numbers are read, not eyeballed.** Any number taken from a page (the counter, a fasting time, a count of days) is read from the page text or the DOM and converted by code. Never read Arabic-Indic digits off a screenshot: on 19 Dec 2026 a healthy page was reported broken because its digits were misread by eye.
-- **Independent review.** Whoever did the work does not sign it off. A second agent runs `node tools/preflight.mjs` itself, looks at the evidence, and comments on the PR with `<!-- review:PASS sha=<head sha> by=<its name> -->`. `.github/workflows/review-check.yml` turns that comment into a `review` status on that exact commit, and `review` is required on `main`; a new commit starts with no status, so it needs its own review. `tools/pr-gate.mjs` holds the checklist in `.github/pull_request_template.md` and `preflight` is required too. What the status proves is that a review was recorded on that commit, not who wrote it: every commit and comment here goes through one GitHub account, so «the reviewer is someone other than the author» is a team rule the marker records, not something the code can prove.
+- **Independent review.** Whoever did the work does not sign it off. A second agent runs \`node tools/preflight.mjs\` itself, looks at the evidence, and comments on the PR with \` \`. \`.github/workflows/review-check.yml\` turns that comment into a \`review\` status on that exact commit, and \`review\` is required on \`main\`; a new commit starts with no status, so it needs its own review. \`tools/pr-gate.mjs\` holds the checklist in \`.github/pull_request_template.md\` and \`preflight\` is required too. What the status proves is that a review was recorded on that commit, not who wrote it: every commit and comment here goes through one GitHub account, so «the reviewer is someone other than the author» is a team rule the marker records, not something the code can prove.
 - **Anything that reaches him, not only code.** Before a message to him says «خلصت» or «نزل لايف», a second agent checks the claim against the source itself (the live page, the file, the deployed commit), and the message carries the evidence. For repo work that check is the review comment on the PR; for a card, a video, a caption or a report it is a second agent looking at the thing before it is sent. The one who reports is not the one who confirms.
 - **Evidence, or it did not happen.** A screenshot of the real page, a link that opens the thing itself, or the preflight output. «اتأكدت» without evidence is not a check.
-- **Errors are logged the same night.** Every mistake that reaches him goes into `INCIDENTS.md`: what he was told, what was true, the cause, and the rule or check that changed. `node tools/weekly-report.mjs` builds the weekly report from it every Friday at 21:00 Cairo.
+- **Errors are logged the same night.** Every mistake that reaches him goes into \`INCIDENTS.md\`: what he was told, what was true, the cause, and the rule or check that changed. \`node tools/weekly-report.mjs\` builds the weekly report from it every Friday at 21:00 Cairo.
+
+## أخطاؤنا
+
+سجل أخطائنا إحنا، الأحدث الأول. كل سطر: اللي حصل، ليه حصل، والقاعدة اللي طلعت منه.
+
+- ٢٦ ديسمبر ٢٠٢٦ — غلاف شورت اليوم اتعمل بتصميم غير المعتمد، لأنه مفيش مولّد واحد ولا قاعدة تصميم مكتوبة كانت متّبعة. القاعدة: أي غلاف من `mk_cover_band.py` وبس.
+- ٢٦ ديسمبر ٢٠٢٦ — كوميت الجدولة اتكتب `queue(` بدل `queue:`، والكود بيختبر `startsWith('queue:')`، فالتشغيل قعد dry والجدولة ما حصلتش. القاعدة: بعد أي كوميت جدولة أتأكد من الـpost id في فرع الحالة.
+- ٢٣ ديسمبر ٢٠٢٦ — سكربت بافر بياخد كابشن الريل من `text` بدل كابشن تيك توك، من أول يوم اشتغل. القاعدة: كابشن كل منصة من ملفها.
+- ١٩ ديسمبر ٢٠٢٦ — إنستجرام مخرجش خالص، لأن نشره كان معتمد على تشغيل حي مش على جدولة. القاعدة: كل سلوت مجدول أو ليه جارد، ومفيش سلوت معتمد على حد يفتكر.
+- ١٣ ديسمبر ٢٠٢٦ — رقم حديث طلع معكوس (٣٢٠٦ بدل ٦٠٢٣) في شورت منشور. القاعدة: كل رقم إسناد يتشاف على الشاشة قبل النشر، ومفيش نشر من غير مراجعة وتدقيق.
