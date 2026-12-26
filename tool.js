@@ -552,6 +552,28 @@ async function startAacMp4(opts) {
   };
 }
 
+// سطر تشخيص مؤقت: بيقول للمستخدم (ولحمادة) بالمكشوف إيه اللي المتصفح
+// بيدعمه قبل ما يضغط «إنشاء الفيديو». بيتشال قبل الدمج.
+async function renderCaps() {
+  let box = document.getElementById('rk-caps');
+  if (!box) {
+    box = document.createElement('p');
+    box.id = 'rk-caps';
+    box.style.cssText = 'margin:10px 0 0;text-align:center;font-size:15px;font-weight:800;color:#ffd98a;line-height:1.7;padding:8px 12px;border:1px solid rgba(228,199,131,.35);border-radius:12px;background:rgba(228,199,131,.08)';
+    $('rk-make').insertAdjacentElement('afterend', box);
+  }
+  const caps = await probeMp4Aac();
+  const ar = state.lang !== 'en';
+  const yes = ar ? 'متاح ✅' : 'available ✅';
+  const no = ar ? 'غير متاح ❌' : 'not available ❌';
+  const tail = caps.video && caps.audio
+    ? (ar ? '— الفيديو هيطلع MP4 بصوت AAC' : '— the video will be MP4 with AAC audio')
+    : (ar ? '— الفيديو هيطلع MP4 من غير صوت' : '— the video will be MP4 without sound');
+  box.textContent = 'H.264: ' + (caps.video ? yes : no) + '  ·  AAC: ' + (caps.audio ? yes : no) + ' ' + tail;
+  box.dataset.h264 = caps.video ? '1' : '0';
+  box.dataset.aac = caps.audio ? '1' : '0';
+}
+
 function ensureFont() {
   if (!fontReady) {
     fontReady = Promise.all([
@@ -1093,6 +1115,7 @@ function init() {
   $('rk-line1').value = s().line1Default;
   $('rk-line2').value = s().line2Default;
   renderControls();
+  renderCaps();
   $('rk-opener').addEventListener('input', startPreview);
   $('rk-closing').addEventListener('input', startPreview);
   $('rk-line1').addEventListener('input', startPreview);
