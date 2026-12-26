@@ -5,32 +5,33 @@ name: Schedule TikTok reel (Buffer)
 # unaudited clients on SELF_ONLY (private) and rejects single-account tools at
 # audit. See scripts/post-to-buffer-tiktok.mjs for the reasoning and sources.
 #
-# Daily cron at 17:45 UTC (19:45 Cairo), about 2h before the 22:00 slot. The
-# hand-run went through on 24 Dec 2026 and the 23 Dec post was verified live on
-# TikTok, so the timer is on. workflow_dispatch stays for a manual re-run.
-#
-# A second fire at 19:15 UTC (21:15 Cairo) catches a day whose package was
-# approved after the first fire: it turns a lost slot into a late one. It costs
-# nothing and cannot double-post — the state file records the day's post id on
-# the first successful run, and the later run reads that state and stops.
+# Triggered by the queue commit (push to schedule/posts.json) or by hand with an
+# explicit post id. No cron: the timer in this repo lands hours late, and a run
+# that starts after midnight Cairo would compute the wrong day.
 #
 # Nothing here posts live: the script schedules a Buffer post for 22:00 Cairo
 # and Buffer publishes it. A run that finds the day's post already scheduled
 # does nothing.
 on:
-  schedule:
-    - cron: "45 17 * * *"   # 19:45 Cairo — first attempt
-    - cron: "15 19 * * *"   # 21:15 Cairo — retry if the package landed late
+  # الكوميت بتاع الطابور هو الحدث الموثوق — مش التايمر.
+  # GitHub في الريبو ده بيأخر الـschedule ساعات (٣ ليالي ورا بعض وصل بعد نص
+  # الليل)، والسكريبت كان بيحسب «today» من ساعة التشغيل فيدور على مدخل يوم
+  # غلط. push على posts.json بيوصل في ثانية، وبوش ٢٥ ديسمبر ٧:٢٢ م نزّل
+  # الريل والكارت صح.
+  push:
+    branches: [main]
+    paths:
+      - schedule/posts.json
   workflow_dispatch:
     inputs:
+      only:
+        description: "Post id to schedule, e.g. 2026-12-26-2045-reel (required)"
+        type: string
+        required: true
       dry_run:
         description: "Dry run (print the payload, schedule nothing)"
         type: boolean
         default: true
-      only:
-        description: "Optional: schedule only this post id"
-        type: string
-        required: false
 
 permissions:
   contents: write
@@ -79,14 +80,52 @@ jobs:
           fi
           cp "$tmp" schedule/tiktok_state.json
 
+      - name: Pick the reel ids from the queue commit
+        # على push: الـids اللي اتضافت في الكوميت ده بالظبط. مفيش حساب تاريخ
+        # خالص — عشان كده run بعد نص الليل مش بيدوّر على يوم غلط.
+        id: pick
+        if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          base="${{ github.event.before }}"
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then base="HEAD^"; fi
+          # إعادة كتابة الملف بتخلّي كل المدخلات تبان «مضافة»، فالفلتر الزمني
+          # هو اللي بيمنع جدولة ريلات قديمة: بنسيب اللي ميعاده آخر ٣٦ ساعة بس.
+          ids=$(git diff --unified=0 "$base" HEAD -- schedule/posts.json \
+                | grep -E '^\+' | grep -oE '"id": *"[^"]+"' | sed -E 's/.*"([^"]+)"$/\1/' \
+                | grep -E -- '-reel$' | sort -u \
+                | node -e '
+                    const ids = require("fs").readFileSync(0, "utf8").split(/\s+/).filter(Boolean);
+                    const cutoff = Date.now() - 36 * 3600 * 1000;
+                    const keep = ids.filter((id) => {
+                      const t = Date.parse(id.slice(0, 10) + "T22:00:00+02:00");
+                      return !Number.isNaN(t) && t > cutoff;
+                    });
+                    process.stdout.write(keep.join(" "));
+                  ')
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          echo "reel ids in this commit: ${ids:-none}"
+
       - name: Schedule the TikTok post
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           TIKTOK_CHANNEL_ID: ${{ vars.TIKTOK_CHANNEL_ID }}
           DRY_RUN: ${{ inputs.dry_run }}
-          ONLY_ID: ${{ inputs.only }}
+          EVENT_NAME: ${{ github.event_name }}
+          PUSH_IDS: ${{ steps.pick.outputs.ids }}
+          INPUT_ID: ${{ inputs.only }}
           POST_TIME: "22:00"
-        run: node scripts/post-to-buffer-tiktok.mjs
+        run: |
+          set -euo pipefail
+          if [ "${EVENT_NAME}" = "push" ]; then ids="${PUSH_IDS:-}"; else ids="${INPUT_ID:-}"; fi
+          if [ -z "${ids}" ]; then
+            echo "مفيش ريل في الكوميت ده — مفيش حاجة تتعمل."
+            exit 0
+          fi
+          for id in $ids; do
+            echo "--- $id"
+            ONLY_ID="$id" node scripts/post-to-buffer-tiktok.mjs
+          done
 
       - name: Record the post id on the state branch
         if: always()

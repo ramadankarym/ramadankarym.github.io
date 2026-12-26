@@ -26,6 +26,7 @@ const KEY = process.env.BUFFER_API_KEY || "";
 const CHANNEL = process.env.TIKTOK_CHANNEL_ID || "";
 const DRY = /^(1|true|yes)$/i.test(process.env.DRY_RUN || "");
 const ONLY = (process.env.ONLY_ID || "").trim();
+const EVENT = (process.env.EVENT_NAME || "").trim();
 const POST_TIME = process.env.POST_TIME || "22:00";
 const THUMB_OFFSET_MS = Number(process.env.THUMB_OFFSET_MS || 0);
 const TZ_NAME = process.env.TZ_NAME || "Africa/Cairo";
@@ -144,6 +145,12 @@ const CREATE_POST = `mutation CreatePost($input: CreatePostInput!) {
 async function main() {
   const raw = JSON.parse(await readFile(POSTS_PATH, "utf8"));
   const posts = Array.isArray(raw) ? raw : raw.posts || [];
+  // التايمر مش موثوق في الريبو ده (بيوصل متأخر ساعات)، فلو الـrun جه من
+  // schedule من غير id صريح بنخرج نجاح مش فشل — مفيش حاجة نعملها.
+  if (!ONLY && EVENT === "schedule") {
+    console.log("no ONLY_ID in a schedule run — the queue commit (push) is the trigger. Nothing to do.");
+    return;
+  }
   const today = new Date().toLocaleDateString("en-CA", { timeZone: TZ_NAME }); // YYYY-MM-DD
   const wanted = ONLY || `${today}-2045-reel`;
 
