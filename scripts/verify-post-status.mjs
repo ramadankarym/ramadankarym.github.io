@@ -24,20 +24,21 @@
  *              permalink and the Page post id
  *   scheduled  the slot is still ahead
  *   failed     the slot has passed and it is not among the published posts
- *   missing    the id was deleted (the direct GET says so) — kept under check
  *
  * Stories cannot be read this way: a story is not a Page post, and the
  * `stories` edge returns empty fields with this token. A story is therefore
  * left exactly as it is, with a line in the log — never written down as failed
- * or missing on evidence we do not have.
+ * on evidence we do not have.
  *
- * A transient failure — a 5xx, a timeout, a network blip, a rate limit, or an
- * answer we cannot read as a definite yes or no — writes nothing at all and is
- * retried on the next run, because the scheduler treats anything but `pending`
- * as no longer schedulable: one blip recorded as `missing` would quietly close
- * the retry path for that post. The run still fails (exit 3) so the blip is
- * visible; only a definite answer closes an entry (exit 2 when a post did not
- * publish).
+ * Nothing is written unless the answer is definite. A transient failure — a
+ * 5xx, a timeout, a network blip, a rate limit, or an answer we cannot read as
+ * a definite yes or no — leaves every entry exactly as it was and is retried
+ * on the next run, because the scheduler treats anything but `pending` as no
+ * longer schedulable: one blip recorded as a verdict would quietly close the
+ * retry path for that post. An empty feed is treated the same way, since it
+ * usually means PAGE_ID is wrong rather than that nothing was published. Both
+ * exit 3 with nothing written; only a definite answer closes an entry
+ * (exit 2 when a post did not publish).
  *
  * Instagram entries are skipped: they are media ids that need the Instagram
  * token, not the Page token.
@@ -150,7 +151,7 @@ if (feedResult.kind === 'auth') {
 if (feedResult.kind !== 'ok') {
   // No list, no verdicts: leave every entry exactly as it is.
   console.error(`::error::could not read the Page's published posts — ${feedResult.failure} (nothing written, retried next run)`);
-  process.exit(feedResult.kind === 'missing' ? 3 : 3);
+  process.exit(3);
 }
 
 const published = (feed.body.data || []).map((p) => ({
@@ -159,15 +160,35 @@ const published = (feed.body.data || []).map((p) => ({
   permalink: p.permalink_url || null,
 }));
 
+/* An empty feed is not a verdict. Either the Page has never published
+ * anything, or PAGE_ID is the wrong Page — and treating that as "nothing
+ * published" would mark every past-due entry failed, which reads as "the posts
+ * did not go out". Refuse to write anything and say so. */
+if (!published.length) {
+  console.error(`::error::the published_posts feed for PAGE_ID ${PAGE_ID} came back empty — nothing written. Check PAGE_ID before trusting any status.`);
+  process.exit(3);
+}
+
 const isoFromGraph = (t) => {
   if (!t) return null;
   const d = new Date(t);
   return Number.isNaN(d.getTime()) ? null : d.toISOString();
 };
 
+/* The permalink carries the id for reels and videos, where the Page post id
+ * does not. Match it exactly — a path segment equal to the id, or fbid=<id> —
+ * never as a substring, so one id can never match another post's link. */
+function permalinkHasId(url, id) {
+  if (!url) return false;
+  let u;
+  try { u = new URL(url); } catch { return false; }
+  if (u.searchParams.get('fbid') === id) return true;
+  return u.pathname.split('/').filter(Boolean).includes(id);
+}
+
 function matchPublished(postId) {
   const id = String(postId);
-  return published.find((p) => p.id === id || p.id.endsWith(`_${id}`) || (p.permalink && p.permalink.includes(id))) || null;
+  return published.find((p) => p.id === id || p.id.endsWith(`_${id}`) || permalinkHasId(p.permalink, id)) || null;
 }
 
 let changed = 0;
