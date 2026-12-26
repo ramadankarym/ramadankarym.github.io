@@ -213,18 +213,19 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
     #rk-result .rk-share-buttons > * { margin: 0; min-height: 44px; width: 100%; padding-inline: 8px; justify-content: center; text-align: center; line-height: 1.2; box-sizing: border-box; }
     #rk-result .rk-share-buttons > #rk-share-video { grid-column: 1 / -1; min-height: 46px; }
     #rk-result .rk-share-buttons > #rk-share-video[hidden] { display: none; }
-  </style><style id="logo-full-style">.brand-mark{width:46px!important;height:46px!important;border:0!important;border-radius:0!important;overflow:visible!important;background:none!important}.brand-mark img{display:block;width:100%;height:100%;border-radius:0!important;object-fit:contain}.footer-logo{display:block;width:130px;height:130px;margin:18px auto 0;border-radius:0!important;box-shadow:none!important;background:none!important;object-fit:contain}</style>
+  </style><style id="logo-full-style">.brand-mark{width:46px!important;height:46px!important;border:0!important;border-radius:0!important;overflow:visible!important;background:none!important}.brand-mark img{display:block;width:100%;height:100%;border-radius:0!important;object-fit:contain}.footer-logo{display:block;width:160px;height:160px;margin:18px auto 0;border-radius:0!important;box-shadow:none!important;background:none!important;object-fit:contain}</style>
 <style id="logo-sheen">
 /* المقاسات: ٤٦ (الهيدر) و٣٢ (الأيقونة) بيفضلوا الملف الأصلي — المعالجة مش بتضيف تفاصيل تحت ٩٦.
    المعالجة (إضاءة حافة + ظل + لمعة معدن) من ٩٦ وفوق: الفوتر ١٣٠، الأيقونات ١٩٢/٥١٢/١٨٠، لوجو ٦٤٠.
    الألوان دي توكنز في brand/tokens.json (قسم colors.logo) — مفيش قيمة مكتوبة هنا. */
-:root{--logo-size:130px;--logo-drop:rgba(0,0,0,.42);--logo-sheen:#fff8e1;--logo-sheen-hot:#fffceb}
+:root{--logo-size:160px;--logo-drop:rgba(0,0,0,.42);--logo-sheen:#fff8e1;--logo-sheen-hot:#fffceb}
 .footer-logo-wrap{position:relative;display:block;width:var(--logo-size);height:var(--logo-size);margin:18px auto 0}
 .footer-logo-wrap .footer-logo{margin:0!important;width:var(--logo-size);height:var(--logo-size);filter:drop-shadow(0 6px 14px var(--logo-drop))}
 .footer-logo-sheen{position:absolute;inset:0;pointer-events:none;overflow:hidden;mix-blend-mode:overlay;-webkit-mask:url("./2-logo-full-320.webp") center/100% 100% no-repeat;mask:url("./2-logo-full-320.webp") center/100% 100% no-repeat}
 .footer-logo-sheen::before{content:"";position:absolute;top:-12%;bottom:-12%;left:0;width:34%;background:linear-gradient(100deg,color-mix(in srgb,var(--logo-sheen) 0%,transparent) 0%,color-mix(in srgb,var(--logo-sheen) 55%,transparent) 32%,var(--logo-sheen-hot) 50%,color-mix(in srgb,var(--logo-sheen) 55%,transparent) 68%,color-mix(in srgb,var(--logo-sheen) 0%,transparent) 100%);transform:translateX(-100%);animation:logoSheen 5.6s ease-in-out .8s infinite}
 @keyframes logoSheen{0%{transform:translateX(-100%)}25%{transform:translateX(295%)}100%{transform:translateX(295%)}}
 @media (prefers-reduced-motion:reduce){.footer-logo-sheen::before{animation:none;opacity:0}}
+@media (min-width:900px){:root{--logo-size:130px}}
 </style>
 <style id="hdr-fix">
 .topbar .brand-text{display:inline-flex;flex-direction:column;gap:1px;line-height:1.25;white-space:nowrap}
@@ -822,7 +823,7 @@ body.hc-locked{ overflow:hidden; }
         <a id="pi-entry" href="https://ramadankarym2985.pinet.com"><span>صفحتنا على <bdi dir="ltr">Pi</bdi></span></a>
       </nav>
       <div class="footer-logo-wrap">
-        <img class="footer-logo" src="./2-logo-full-320.webp" srcset="./2-logo-full-320.webp 1x, ./3-logo-full-640.webp 2x" width="130" height="130" alt="شعار رمضان كريم" loading="lazy" decoding="async">
+        <img class="footer-logo" src="./2-logo-full-320.webp" srcset="./2-logo-full-320.webp 1x, ./3-logo-full-640.webp 2x" width="160" height="160" alt="شعار رمضان كريم" loading="lazy" decoding="async">
         <span class="footer-logo-sheen" aria-hidden="true"></span>
       </div>
       <div class="qr-scan">
