@@ -26,6 +26,7 @@ const KEY = process.env.BUFFER_API_KEY || "";
 const CHANNEL = process.env.TIKTOK_CHANNEL_ID || "";
 const DRY = /^(1|true|yes)$/i.test(process.env.DRY_RUN || "");
 const ONLY = (process.env.ONLY_ID || "").trim();
+const EVENT = (process.env.EVENT_NAME || "").trim();
 const POST_TIME = process.env.POST_TIME || "22:00";
 const THUMB_OFFSET_MS = Number(process.env.THUMB_OFFSET_MS || 0);
 const TZ_NAME = process.env.TZ_NAME || "Africa/Cairo";
@@ -144,6 +145,12 @@ const CREATE_POST = `mutation CreatePost($input: CreatePostInput!) {
 async function main() {
   const raw = JSON.parse(await readFile(POSTS_PATH, "utf8"));
   const posts = Array.isArray(raw) ? raw : raw.posts || [];
+  // التايمر مش موثوق في الريبو ده (بيوصل متأخر ساعات)، فلو الـrun جه من
+  // schedule من غير id صريح بنخرج نجاح مش فشل — مفيش حاجة نعملها.
+  if (!ONLY && EVENT === "schedule") {
+    console.log("no ONLY_ID in a schedule run — the queue commit (push) is the trigger. Nothing to do.");
+    return;
+  }
   const today = new Date().toLocaleDateString("en-CA", { timeZone: TZ_NAME }); // YYYY-MM-DD
   const wanted = ONLY || `${today}-2045-reel`;
 
@@ -165,6 +172,16 @@ async function main() {
 
   const dateStr = wanted.slice(0, 10);
   const dueAt = cairoSlotToUtcIso(dateStr, POST_TIME);
+
+  // كوميت طابور مكتوب من الأول بيسيب مدخلات قديمة جوه نافذة الـ٣٦ ساعة.
+  // الفلتر الزمني في الـworkflow بيمنع الأقدم من كده، وده بيمنع الأحدث اللي
+  // ميعاده عدّى: جدولة بوست في Buffer بوقت فات = نشر فوري.
+  const MAX_LATE_MS = Number(process.env.MAX_LATE_MIN || 30) * 60 * 1000;
+  const lateMs = Date.now() - new Date(dueAt).getTime();
+  if (lateMs > MAX_LATE_MS) {
+    console.log(`skip ${wanted}: its ${POST_TIME} slot passed ${Math.round(lateMs / 60000)} min ago (limit ${Math.round(MAX_LATE_MS / 60000)} min) — not scheduling a post into the past.`);
+    return;
+  }
 
   if (DRY) {
     console.log(JSON.stringify({ dry_run: true, entry: wanted, video: entry.video, dueAt, caption: text.slice(0, 120), thumb: THUMB_OFFSET_MS }, null, 2));
