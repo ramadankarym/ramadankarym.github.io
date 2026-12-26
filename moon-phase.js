@@ -99,9 +99,9 @@
     var p = phase();
     if (!p) return true; // يوم ملتبس: الهلال الثابت زي ما هو
     var k = litFraction(p.d, p.n);
-    var phase = (2 * Math.PI * (p.d - 1)) / p.n;
+    var ph = (2 * Math.PI * (p.d - 1)) / p.n; // مش phase: الاسم ده لدالة الطور فوق
     ensureMotion();
-    var svg = build(phase, k, p.d <= p.n / 2);
+    var svg = build(ph, k, p.d <= p.n / 2);
     svg.setAttribute('data-hijri-day', String(p.d));
     svg.setAttribute('data-hijri-month-length', String(p.n));
     svg.setAttribute('data-illumination', k.toFixed(3));
