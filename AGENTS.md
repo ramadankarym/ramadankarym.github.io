@@ -57,6 +57,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - The bed under the voice is a quiet natural sound — rain, wind, water, birds — never music (his decision, 22 Dec 2026: «صوت هادي مطر طبيعة أشياء مثل ذلك»). It sits well under the voice, with the sound's source and licence in `CREDITS.md` and the credit line at the end of the video and in the caption. Any other sound must be free-licensed and listed in `CREDITS.md` before it ships.
 - No third-party footage, music, song or voice in our videos. A reference reel is read for its format only; its clips, audio and words are never reused.
 - Videos close on the logo end card with the link inside it, then the Facebook and TikTok buttons under the link.
+- **No audio without a written licence.** No video carries recitation or any third-party audio unless that source's licence is written down and allows reuse inside a published video. If it is not written, the audio is our own voice. Credit is not permission.
 
 ## Reels
 
@@ -148,6 +149,7 @@ Every change passes one command before anyone hears «خلصت»: `node tools/pr
 
 سجل أخطائنا إحنا، الأحدث الأول. ده اللي أي وكيل بيقراه قبل ما يشتغل، والتفصيل الكامل لكل واقعة في `INCIDENTS.md`.
 
+- ١٤ ديسمبر ٢٠٢٦ — ريل «آيات الصيام — البقرة ١٨٣» اتنشر بتلاوة عبد الباسط عبد الصمد من مصدر من غير ترخيص مكتوب، وجاله Content ID claim على يوتيوب (بيحجب روسيا وبيلاروسيا بس). القاعدة: مفيش تلاوة ولا صوت خارجي في أي فيديو إلا بترخيص مكتوب، وغير كده صوتنا إحنا. حمادة قرر يسيب الفيديو زي ما هو.
 - ٢٦ ديسمبر ٢٠٢٦ — غلاف شورت اليوم اتعمل بتصميم غير المعتمد، لأنه مفيش مولّد واحد ولا قاعدة تصميم مكتوبة كانت متّبعة. القاعدة: أي غلاف من `tools/covers/mk_cover_band.py` وبس.
 - ٢٦ ديسمبر ٢٠٢٦ — كوميت الجدولة اتكتب `queue(` بدل `queue:`، والكود بيختبر `startsWith('queue:')`، فالتشغيل قعد dry والجدولة ما حصلتش. القاعدة: بعد أي كوميت جدولة أتأكد من الـpost id في فرع الحالة.
 - ٢٣ ديسمبر ٢٠٢٦ — سكربت بافر بياخد كابشن الريل من `text` بدل كابشن تيك توك، من أول يوم اشتغل. القاعدة: كابشن كل منصة من ملفها.
