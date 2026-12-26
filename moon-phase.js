@@ -52,18 +52,26 @@
     svg.setAttribute('focusable', 'false');
     svg.innerHTML =
       '<defs>' +
-        '<radialGradient id="rkMoonLit" cx="38%" cy="34%" r="72%">' +
-          '<stop offset="0%" stop-color="#fff4d2"/>' +
-          '<stop offset="55%" stop-color="#f2cb6d"/>' +
-          '<stop offset="100%" stop-color="#c79a3e"/>' +
+        '<radialGradient id="rkMoonBloom" cx="50%" cy="50%" r="50%">' +
+          '<stop offset="0%" stop-color="#ffd27a" stop-opacity=".30"/>' +
+          '<stop offset="38%" stop-color="#ffc266" stop-opacity=".10"/>' +
+          '<stop offset="100%" stop-color="#ffb347" stop-opacity="0"/>' +
         '</radialGradient>' +
+        '<linearGradient id="rkMoonBody" x1="18%" y1="4%" x2="70%" y2="98%">' +
+          '<stop offset="0%" stop-color="#fffdf4"/>' +
+          '<stop offset="22%" stop-color="#ffeec0"/>' +
+          '<stop offset="52%" stop-color="#f6d189"/>' +
+          '<stop offset="100%" stop-color="#c99b3f"/>' +
+        '</linearGradient>' +
         '<mask id="rkMoonMask">' +
-          '<circle cx="60" cy="60" r="52" fill="#fff"/>' +
-          '<circle cx="' + (C + shift).toFixed(2) + '" cy="60" r="52" fill="#000"/>' +
+          '<circle cx="60" cy="60" r="50" fill="#fff"/>' +
+          '<circle cx="' + (C + shift).toFixed(2) + '" cy="60" r="50" fill="#000"/>' +
         '</mask>' +
       '</defs>' +
-      '<circle cx="60" cy="60" r="52" fill="url(#rkMoonLit)" mask="url(#rkMoonMask)"/>' +
-      '<circle cx="60" cy="60" r="52" fill="none" stroke="rgba(242,203,109,.30)" stroke-width="1"/>';
+      '<circle cx="60" cy="60" r="60" fill="url(#rkMoonBloom)"/>' +
+      '<g transform="rotate(-16 60 60)">' +
+        '<circle cx="60" cy="60" r="50" fill="url(#rkMoonBody)" mask="url(#rkMoonMask)"/>' +
+      '</g>';
     return svg;
   }
 
