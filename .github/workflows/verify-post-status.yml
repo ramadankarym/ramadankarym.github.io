@@ -1,10 +1,10 @@
 name: Verify Facebook posts published
 
 # Read-back only. After each slot this asks Graph for the real status of the
-# day's posts and writes it to the state branch: published, with the actual
-# publish time and the permalink; scheduled, if the slot is still ahead;
-# failed, if the slot passed and the post is not published; missing, if Graph
-# no longer knows the id.
+# day's posts and writes it to the state branch: published, with the slot, the
+# permalink and the moment it was confirmed; scheduled, if the slot is still
+# ahead; failed, if the slot passed and the post is not published; missing, if
+# Graph no longer knows the id.
 #
 # It cannot publish, schedule, edit or delete: GET requests only, so it can
 # never double-post. It uses the PAGE_TOKEN secret the scheduling workflow
@@ -50,20 +50,20 @@ jobs:
           node-version: "22"
 
       - name: Restore the recorded post ids
-        # The state file lives on the unprotected state/post-ids branch: main is
-        # protected and the bot cannot push to it. Without the restore this run
-        # would look at an empty file and report nothing.
+        # The ids live on the unprotected state/post-ids branch (main is
+        # protected and the bot cannot push to it). Merged in with the same
+        # script the scheduling workflow uses, so this run checks the ids that
+        # were actually recorded, not whatever the checkout happens to carry.
         run: |
           if ! git fetch --depth=1 origin refs/heads/state/post-ids 2>/dev/null; then
-            echo "state/post-ids does not exist yet — nothing recorded to check."
+            echo "state/post-ids does not exist yet — nothing to restore."
             exit 0
           fi
-          tmp="$RUNNER_TEMP/post_ids_state.json"
-          if ! git show FETCH_HEAD:schedule/post_ids_state.json > "$tmp" 2>/dev/null; then
-            echo "::error::state/post-ids exists but schedule/post_ids_state.json could not be read."
-            exit 1
+          if ! git show FETCH_HEAD:schedule/post_ids_state.json > "$RUNNER_TEMP/post_ids_state.json" 2>/dev/null; then
+            echo "state/post-ids carries no schedule/post_ids_state.json yet — nothing to restore."
+            exit 0
           fi
-          cp "$tmp" schedule/post_ids_state.json
+          node scripts/merge-post-state.mjs "$RUNNER_TEMP/post_ids_state.json" schedule/post_ids_state.json
 
       - name: Read back the day's posts
         env:
@@ -71,15 +71,19 @@ jobs:
           ONLY_DAY: ${{ inputs.day }}
         run: node scripts/verify-post-status.mjs
 
-      - name: Write the result back to the state branch
+      - name: Record the answer on the state branch
+        # Same worktree push as the scheduling workflow: this run's own checkout
+        # is dirty (the state file carries what it just wrote), and switching
+        # branches inside it would refuse to carry those changes over.
         if: always()
         run: |
           if [ -z "$(git status --porcelain schedule/post_ids_state.json)" ]; then
-            echo "schedule/post_ids_state.json unchanged — nothing to record."
+            echo "schedule/post_ids_state.json unchanged — nothing new to record."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git worktree remove --force "$RUNNER_TEMP/state-wt" 2>/dev/null || true
           rm -rf "$RUNNER_TEMP/state-wt"
           git worktree prune
           if git fetch --depth=1 origin refs/heads/state/post-ids 2>/dev/null; then
@@ -87,13 +91,12 @@ jobs:
           else
             git worktree add -q --detach "$RUNNER_TEMP/state-wt" HEAD
           fi
-          mkdir -p "$RUNNER_TEMP/state-wt/schedule"
           cp schedule/post_ids_state.json "$RUNNER_TEMP/state-wt/schedule/post_ids_state.json"
           cd "$RUNNER_TEMP/state-wt"
           git add schedule/post_ids_state.json
           if git diff --cached --quiet; then
-            echo "state branch already carries this status."
+            echo "nothing new to record — the state branch already has this answer."
             exit 0
           fi
-          git commit -q -m "state: verify post status $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -q -m "state: verify post status (run ${{ github.run_id }})"
           git push origin HEAD:refs/heads/state/post-ids
