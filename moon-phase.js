@@ -38,8 +38,8 @@
 
   function litFraction(d, n) {
     var k = (1 - Math.cos((2 * Math.PI * (d - 1)) / n)) / 2;
-    // حد أدنى ١٠٪: هلال أول الشهر الحقيقي أرفع من إنه يبان على ١١٨ بكسل.
-    return Math.min(1, Math.max(0.1, k));
+    // النسبة الحقيقية، بحد أدنى ١٨٪: هلال أول يوم حقيقته ٠–٣٪ وبيبقى قرص مطفي على ١١٨ بكسل.
+    return Math.min(1, Math.max(0.18, k));
   }
 
   function build(phase, k, waxing) {
