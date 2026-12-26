@@ -31,9 +31,9 @@ const C = {
 const FONT_QURAN = '"Noto Naskh Arabic", "Amiri Quran", "Amiri", serif';
 const FONT_FACE =
   "@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:200 900;" +
-  "font-display:block;src:url(/fonts/NotoNaskhArabic/NotoNaskhArabic-Variable.ttf) format('truetype')}";
+  "font-display:block;src:url(../fonts/NotoNaskhArabic/NotoNaskhArabic-Variable.ttf) format('truetype')}";
 const FONT_UI = 'Tajawal, Tahoma, sans-serif';
-const LOGO_URL = '/3-logo-full-640.webp';
+const LOGO_URL = '../3-logo-full-640.webp';
 const SITE = 'ramadankarym.github.io';
 
 /* ---------- أشكال ---------- */
