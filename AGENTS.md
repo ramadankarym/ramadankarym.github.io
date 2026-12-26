@@ -63,6 +63,16 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - The end card holds at least 1.9 seconds after the last word.
 - No fade from zero at a scene start: the pipeline cuts, so a fade flashes an empty frame. A small y or scale nudge is allowed.
 
+## Covers
+
+- Every cover is 1280×720: a rounded gold frame with diamond corners, and the whole content sits inside a vertical 9:16 band (360×640) in the middle of the frame.
+- Inside the band, top to bottom: the logo, the hook on two lines, a gold divider, the ayah or hadith with full diacritics from the source, the source line, «X يوم على رمضان ٢٠٢٧», and the link.
+- The same file cropped to the band and scaled to 1080×1920 is the vertical Short frame. The band is exactly 9:16, so that crop is exact and the frame is not drawn twice.
+- The number is not the design; the hook and the quoted text carry it. A counter-only cover is a defect.
+- Every cover's text comes from that video's own description, never from `content.json`: the two do not match, and a day's hadith on another video's cover makes the cover lie about both.
+- A video with no ayah or hadith carries the hook, the counter and the link, with no quote or source block.
+- Owner's wording (26 Dec 2026): «قاعدة الغلاف (يوتيوب وكل منصة): الغلاف ١٢٨٠×٧٢٠ فيه كادر دهبي مدوّر بزوايا معينات، والمحتوى كله جوه باند عمودي ٩:١٦ في نص الكادر (٣٦٠×٦٤٠). الباند من فوق لتحت: اللوجو، الهوك سطرين، خط فاصل دهبي، نص الآية أو الحديث بالتشكيل من المصدر، سطر المصدر، «X يوم على رمضان ٢٠٢٧»، واللينك. نفس الملف لما يتقص الباند على ١٠٨٠×١٩٢٠ يطلع فريم عمودي صح للشورت. الرقم مش أساس التصميم؛ الأساس الهوك والنص. نص كل غلاف يتأخد من وصف الفيديو نفسه، مش من content.json.»
+
 ## Cards
 
 - A card that quotes a hadith carries the full wording with its source and grade; dropping a word changes the hadith.
