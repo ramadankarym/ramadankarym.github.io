@@ -4,8 +4,8 @@
 //   phase = 2π(d−1)/N   ·   k = (1 − cos phase)/2   ·   N طول الشهر (٢٩ أو ٣٠)
 // الحد الفاصل (terminator) بيتـرسم كقوس بيضاوي نص قطره الأفقي |cos phase|·R —
 // ده الشكل الحقيقي مش قرص مسطّح ولا هلال مرسوم.
-// النور على اليمين وهو متزايد وعلى الشمال وهو ناقص — زي ما القمر بيبان لمشاهد
-// في مصر بعد الغروب.
+// اتجاه النور مثبّت على اتجاه اللوجو (الشمال) طول الشهر — قرار صاحب الموقع،
+// مش الفلك. النسبة نفسها (k) هي الحقيقية بتاعة اليوم الهجري، اللي بيتغيّر هو الجانب بس.
 // لو اليوم الهجري مش معروف (مفيش شهر مطابق، أو اليوم برّه ١..N) سايبين الهلال
 // الثابت اللي في الصفحة زي ما هو — مش بنرسم طور غلط.
 (function () {
@@ -42,14 +42,16 @@
     return Math.min(1, Math.max(0.18, k));
   }
 
-  function build(k, waxing) {
+  function build(k) {
     var R = 50;
     // نص القطر الأفقي للحد الفاصل. لازم يتقاس من نفس النسبة المرسومة k
     // (a/R = |1−2k|): لو اتقاس من الطور الخام، اليوم اللي النسبة بتتقصّ فيه
     // بيرسم قوس على الليمب بالظبط والنور بيختفي خالص.
     var a = Math.abs(1 - 2 * k) * R;
-    var limbSweep = waxing ? 1 : 0;                       // الليمب المنوّر: يمين ولا شمال
-    var backSweep = waxing ? (k < 0.5 ? 0 : 1) : (k < 0.5 ? 1 : 0);
+    // الليمب المنوّر دايمًا الشمال (زي اللوجو). القوس الراجع لازم ينحى نفس
+    // ناحية الليمب في الهلال، والعكس في الأحدب.
+    var limbSweep = 0;
+    var backSweep = k < 0.5 ? 1 : 0;
     var litPath = 'M 60 10 A 50 50 0 0 ' + limbSweep + ' 60 110 A ' + a.toFixed(2) + ' 50 0 0 ' + backSweep + ' 60 10 Z';
 
     var svg = document.createElementNS(NS, 'svg');
@@ -119,7 +121,7 @@
     if (!p) return true; // يوم ملتبس: الهلال الثابت زي ما هو
     var k = litFraction(p.d, p.n);
     ensureMotion();
-    var svg = build(k, p.d <= p.n / 2);
+    var svg = build(k);
     svg.setAttribute('data-hijri-day', String(p.d));
     svg.setAttribute('data-hijri-month-length', String(p.n));
     svg.setAttribute('data-illumination', k.toFixed(3));
