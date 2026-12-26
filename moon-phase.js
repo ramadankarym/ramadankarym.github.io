@@ -77,7 +77,7 @@
 
   function apply() {
     // القمر الظاهر في الهيرو هو img اللي v10.js بيركّبه جوه .fx-moon.
-    var img = document.querySelector('.fx-moon img') || document.querySelector('img.hero-moon');
+    var img = document.querySelector('.fx-moon img');
     if (!img || !img.parentNode) return false;
     var p = phase();
     if (!p) return true; // يوم ملتبس: الهلال الثابت زي ما هو
@@ -99,7 +99,7 @@
     var tries = 0;
     var timer = setInterval(function () {
       tries += 1;
-      if (apply() || tries > 40) clearInterval(timer);
+      if (apply() || tries > 60) clearInterval(timer);
     }, 100);
   }
 
