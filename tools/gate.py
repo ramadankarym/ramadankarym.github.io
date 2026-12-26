@@ -28,6 +28,7 @@ from pathlib import Path
 # ---------------------------------------------------------------- ثوابت المشروع
 
 CAIRO = timezone(timedelta(hours=2))          # EET — القاهرة
+VERSE_CARD_MAX_SHARE = 0.35                     # أقصى نسبة لكارت الآية من مدة الـwav (مراجعة #228)
 COUNTER_TARGET = datetime(2027, 2, 7, 17, 0, tzinfo=CAIRO)  # لحظة صفر العدّاد (غروب ٧ فبراير)
 COUNTER_FLIP_WARN_MIN = 90                    # قرب لحظة القلب: محتاج قراءة حية حديثة
 LIVE_READ_MAX_AGE_MIN = 60
@@ -1514,7 +1515,7 @@ def _speech_threshold(db):
     return floor, floor + FLOOR_DB, floor + FLOOR_DB
 
 
-def measure_pace(media_path, noise="-35dB", min_sil=0.35, exclude=None):
+def measure_pace(media_path, noise="-35dB", min_sil=0.35, exclude=None, card=None):
     """زمن النطق الفعلي: فريمات ٢٠ مللي وعتبة نسبية وتجميع الفجوات.
 
     العتبة الثابتة (−٣٥ dB / ٠.٣٥ ث) كانت بتفوّت فواصل قصيرة (نقط مطر مثلًا)،
@@ -1523,6 +1524,10 @@ def measure_pace(media_path, noise="-35dB", min_sil=0.35, exclude=None):
     exclude=(start, end) بالثواني: مدى متلو (آية/حديث) بيتشال من البسط والمقام
     مع بعض، عشان التلاوة البطيئة ما تسحبش سرعة الكلام العادي. المدى ده مش سكوت،
     فبيتعامل كلام في حساب الوقفات — ما يتخلقش وقفة على حدوده (بند ٦٤).
+
+    card=(start, end) بالثواني: كارت آية ساكت (آية على الشاشة والصوت مينطقهاش).
+    بيتشال من المدة بس — فنسبة الكلام وwps_total بيتقاسوا على وقت التشغيل الفعلي —
+    ومش بيتحسب وقفة، لأنه مقطع مقصود مش سكوت زيادة (بند ٦٥).
     """
     import numpy as np
     path = str(media_path)
@@ -1580,12 +1585,26 @@ def measure_pace(media_path, noise="-35dB", min_sil=0.35, exclude=None):
             if i1 > i0:
                 span_mask[i0:i1] = True
                 span_time = float(i1 - i0) * frame_s
+    # كارت الآية الساكت: مقطع مقصود من غير كلام
+    card_mask = np.zeros(n, dtype=bool)
+    card_time = 0.0
+    if card:
+        try:
+            c_start, c_end = float(card[0]), float(card[1])
+        except (TypeError, ValueError, IndexError):
+            c_start = c_end = None
+        if c_start is not None and c_end is not None and c_end > c_start:
+            i0 = max(0, int(round(c_start / frame_s)))
+            i1 = min(n, int(round(c_end / frame_s)))
+            if i1 > i0:
+                card_mask[i0:i1] = True
+                card_time = float(i1 - i0) * frame_s
     span_speech = float((voiced & span_mask).sum()) * frame_s
     speech = max(0.0, speech_total - span_speech)
-    duration = max(0.0, total - span_time)
+    duration = max(0.0, total - span_time - card_time)
 
     # الوقفات بتتحسب على خط زمني المدى المتلو فيه متعامل كلام، مش سكوت
-    gaps_mask = voiced | span_mask
+    gaps_mask = voiced | span_mask | card_mask
     internal = []
     i = 0
     while i < n:
@@ -1613,10 +1632,12 @@ def measure_pace(media_path, noise="-35dB", min_sil=0.35, exclude=None):
         "floor_db": round(floor, 1),
         "threshold_db": round(thr, 1),
         "duration": round(duration, 2),
-        "duration_total": round(total, 2),
+        "duration_total": round(max(0.0, total - card_time), 2),
         "speech": round(max(0.01, speech), 2),
         "speech_total": round(speech_total, 2),
         "quote_span": round(span_time, 2),
+        "verse_card": round(card_time, 2),
+        "card_db": (round(float(db[card_mask].mean()), 1) if card_mask.any() else None),
         "silence_total": round(max(0.0, duration - speech), 2),
         "speech_ratio": round(ratio, 3),
         "pauses": len(internal),
@@ -1759,11 +1780,70 @@ def check_pace(pkg, manifest, opts):
         exclude = (q_start, q_end)
         quote_words = count_words(q_text)
 
-    m = measure_pace(media, noise=noise, min_sil=min_sil, exclude=exclude)
-    if m.get("duration_total") and exclude and q_end > m["duration_total"] + 0.05:
+    # كارت الآية الساكت: آية كاملة ورقمها على الشاشة والصوت مينطقهمش
+    # (قرار صاحب المشروع ٢٤ ديسمبر). المقطع مقصود، فمش سكوت زيادة (بند ٦٥).
+    card = None
+    card_span = voice.get("verse_card_span")
+    if card_span is not None:
+        if not isinstance(card_span, dict) or card_span.get("start") is None or card_span.get("end") is None:
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          ["voice.verse_card_span لازم يكون {start, end} بالثواني"],
+                          fix="سجّل مقطع كارت الآية الساكت في voice.verse_card_span")
+        try:
+            c_start, c_end = float(card_span["start"]), float(card_span["end"])
+        except (TypeError, ValueError):
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          ["voice.verse_card_span فيه قيمة مش رقم: start/end لازم ثواني"],
+                          fix="اكتب start وend أرقام بالثواني")
+        if not (0 <= c_start < c_end):
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          [f"voice.verse_card_span غير منطقي: {c_start} إلى {c_end}"],
+                          fix="start لازم يكون أصغر من end وبداية من صفر")
+        card = (c_start, c_end)
+
+    # نص على الشاشة بس (مفيش quote_span) ممنوع يكون في السكريبت: كلماته بتتحسب
+    # في البسط من غير زمن، فالرقم يطلع أعلى من الحقيقة (بند ٦٦).
+    if quote is None:
+        script_norm = " ".join(script.split())
+        for q in (manifest.get("quoted_text") or []):
+            qs = " ".join(str(q).split())
+            if qs and qs in script_norm:
+                return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                              ["نص مقتبس موجود في voice.script ومفيش quote_span — "
+                               f"«{qs[:40]}…» نص على الشاشة مش منطوق، وكلماته بتكبّر رقم السرعة"],
+                              fix="شيل النص من voice.script لو مش منطوق، أو سجّل quote_span لو منطوق")
+
+    m = measure_pace(media, noise=noise, min_sil=min_sil, exclude=exclude, card=card)
+    # duration_total في القياس بيطلع **ناقص الكارت**، والمقارنة لازم تكون مع مدة الـwav
+    # الكاملة. قبل كده كان quote_span بيتقارن بالمدة الناقصة، فباقة فيها كارت ساكت
+    # وتلاوة مع بعض كانت بتترفض وهي سليمة (مراجعة #228).
+    wav_total = m.get("duration_total")
+    if card and wav_total:
+        wav_total = float(wav_total) + float(m.get("verse_card") or 0.0)
+        if c_end > wav_total + 0.05:
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          [f"voice.verse_card_span بيخلص عند {c_end} ث والـwav طوله {wav_total} ث"],
+                          fix="صحّح نهاية verse_card_span حسب الصوت النضيف")
+    if wav_total and exclude and q_end > wav_total + 0.05:
         return Result("pace", "سرعة الصوت مقابل المرجع", False,
-                      [f"voice.quote_span بيخلص عند {q_end} ث والـwav طوله {m['duration_total']} ث"],
+                      [f"voice.quote_span بيخلص عند {q_end} ث والـwav طوله {wav_total} ث"],
                       fix="صحّح نهاية quote_span حسب الصوت النضيف")
+
+    # الكارت لازم يكون ساكت فعلًا، مش إعلان في المانيفست: قبل كده أي سكوت حقيقي
+    # (٩ ث) كان يعدّي لو اتعمل عليه إعلان كارت، ونسبة الكلام تتلغي (مراجعة #228).
+    if card and m.get("card_db") is not None and m.get("threshold_db") is not None:
+        if m["card_db"] > m["threshold_db"]:
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          [f"مقطع كارت الآية مش ساكت: متوسط {m['card_db']} dB وعتبة الكلام {m['threshold_db']} dB — "
+                           "الإعلان في المانيفست مش كفاية، لازم الصوت جوّه المقطع يبقى سكوت فعلًا"],
+                          fix="سجّل verse_card_span على مقطع ساكت فعلًا، أو شيل الكلام/الموسيقى منه")
+    if card and m.get("verse_card") and wav_total:
+        share = float(m["verse_card"]) / float(wav_total)
+        if share > VERSE_CARD_MAX_SHARE:
+            return Result("pace", "سرعة الصوت مقابل المرجع", False,
+                          [f"كارت الآية {to_int_ar(round(share * 100))}٪ من مدة الـwav — السقف "
+                           f"{to_int_ar(round(VERSE_CARD_MAX_SHARE * 100))}٪، وأكتر من كده سكوت كبير بيعدّي على إنه كارت"],
+                          fix="قصّر مقطع الكارت أو اعمله على جزء من السكوت بس")
 
     # القياس بيرتكز على المئين العاشر كأرضية. لو السكوت قليل جدًا، الأرضية بتطلع
     # من الكلام نفسه والعتبة فوقه، فزمن النطق بيتقاس ٠.٠١ ث والسرعة تطلع رقم فاضي.
@@ -1788,6 +1868,10 @@ def check_pace(pkg, manifest, opts):
         f"المقاس: {to_int_ar(words)} كلمة في {to_int_ar(m['speech'])} ثانية كلام "
         f"= {to_int_ar(wps)} كلمة/ثانية"
     )
+    if card and m.get("verse_card"):
+        details.append(
+            f"كارت الآية الساكت: {to_int_ar(round(m['verse_card'], 2))} ث متشالة من المدة — مقطع مقصود مش سكوت"
+        )
     if exclude:
         details.append(
             f"استثناء التلاوة: {to_int_ar(round(m['quote_span'], 2))} ث متشالة من {to_int_ar(m['duration_total'])} ث "
