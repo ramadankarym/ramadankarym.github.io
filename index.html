@@ -2,19 +2,24 @@
 <html lang="ar" dir="rtl" class="no-js">
   <head>
   <script>document.documentElement.className=document.documentElement.className.replace("no-js","js");</script>
+  <script>window.__rkApp=(function(){try{return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}catch(e){return false}})();</script>
     <meta charset="utf-8" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QSDY2V3R1E"></script>
+    <!-- Google tag (gtag.js) — مش بيتحمّل جوه التطبيق المثبّت -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-QSDY2V3R1E');
+      if (!window.__rkApp) {
+        var gtagScript = document.createElement('script');
+        gtagScript.async = true;
+        gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-QSDY2V3R1E';
+        document.head.appendChild(gtagScript);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', 'G-QSDY2V3R1E');
+      }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#071b17" />
-    <meta name="description" content="عداد تنازلي لرمضان ١٤٤٨ (٢٠٢٧) بيتحدث لحظيًا، مع موعد أول يوم رمضان فلكيًا وموعد استطلاع الهلال، وكارت معايدة مجاني." />
+    <meta name="description" content="كم باقي على رمضان ٢٠٢٧؟ عدّاد بيتحدّث لحظيًا، والتاريخ الفلكي المتوقع لـ١ رمضان ٨ فبراير ٢٠٢٧، وإمساكية كل المدن، وكارت تهنئة مجاني من غير تسجيل." />
     <meta name="keywords" content="عداد رمضان ١٤٤٨, موعد رمضان ٢٠٢٧, بداية شهر رمضان, كم بقي على رمضان, التاريخ الهجري, رمضان ١٤٤٨ هجري, فيديو تهنئة رمضان, تصميم تهنئة رمضانية" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ar_AR" />
@@ -24,19 +29,19 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="google-site-verification" content="DA3HvGoCH22x-t41KAZPqqeJ3Hcv1a7VLDf6SY8VQQ4" />
     <meta property="og:site_name" content="رمضان كريم" />
-    <meta property="og:title" content="كم باقي على رمضان ١٤٤٨؟ عداد رمضان ٢٠٢٧ التنازلي" />
-    <meta property="og:description" content="عداد تنازلي لرمضان ١٤٤٨ (٢٠٢٧) بيتحدث لحظيًا، مع موعد أول يوم رمضان فلكيًا وموعد استطلاع الهلال، وكارت معايدة مجاني." />
+    <meta property="og:title" content="كم باقي على رمضان ٢٠٢٧؟ عدّاد و١ رمضان بالميلادي | رمضان كريم" />
+    <meta property="og:description" content="كم باقي على رمضان ٢٠٢٧؟ عدّاد بيتحدّث لحظيًا، والتاريخ الفلكي المتوقع لـ١ رمضان ٨ فبراير ٢٠٢٧، وإمساكية كل المدن، وكارت تهنئة مجاني من غير تسجيل." />
     <meta property="og:image" content="https://ramadankarym.github.io/social-card-v2.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="رمضان كريم: عداد رمضان ١٤٤٨ هـ وأداة فيديو التهنئة" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="كم باقي على رمضان ١٤٤٨؟ عداد رمضان ٢٠٢٧ التنازلي" />
-    <meta name="twitter:description" content="عداد تنازلي لرمضان ١٤٤٨ (٢٠٢٧) بيتحدث لحظيًا، مع موعد أول يوم رمضان فلكيًا وموعد استطلاع الهلال، وكارت معايدة مجاني." />
+    <meta name="twitter:title" content="كم باقي على رمضان ٢٠٢٧؟ عدّاد و١ رمضان بالميلادي | رمضان كريم" />
+    <meta name="twitter:description" content="كم باقي على رمضان ٢٠٢٧؟ عدّاد بيتحدّث لحظيًا، والتاريخ الفلكي المتوقع لـ١ رمضان ٨ فبراير ٢٠٢٧، وإمساكية كل المدن، وكارت تهنئة مجاني من غير تسجيل." />
     <meta name="twitter:image" content="https://ramadankarym.github.io/social-card-v2.png" />
     <meta name="twitter:image:alt" content="رمضان كريم: عداد رمضان ١٤٤٨ هـ وأداة فيديو التهنئة" />
-    <title>كم باقي على رمضان ١٤٤٨؟ عداد رمضان ٢٠٢٧ التنازلي</title>
+    <title>كم باقي على رمضان ٢٠٢٧؟ عدّاد و١ رمضان بالميلادي | رمضان كريم</title>
     <link rel="canonical" href="https://ramadankarym.github.io/" />
     <link rel="alternate" hreflang="ar" href="https://ramadankarym.github.io/" />
     <link rel="alternate" hreflang="en" href="https://ramadankarym.github.io/en/" />
@@ -54,7 +59,8 @@
     <link rel="manifest" href="./manifest.webmanifest?v=10" />
     <link rel="apple-touch-icon" href="./apple-touch-logo.png" />
     <script>if ('serviceWorker' in navigator) { var hadController=!!navigator.serviceWorker.controller;var swRef=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadController||swRef)return;swRef=true;window.location.reload();}); window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); }); }</script>
-    <script src="./hijri.js?v=2" defer></script>
+    <script src="./hijri.js?v=2"></script>
+  <script src="./moon-phase.js?v=14" defer></script>
     <script src="./countdown-core.js?v=26" defer></script>
     <script src="./app.js?v=32" defer></script>
     <script src="./pi-signin.js?v=7" defer></script>
@@ -264,6 +270,8 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
 .ambience-controls .ambience-button svg,
 .ambience-controls .motion-button svg{flex:0 0 16px;}
 .hero-actions #share-button{grid-column:1/-1;grid-row:1;height:46px;min-height:46px;font-size:13.5px;font-weight:700;}
+.hero-actions #rk-install{grid-column:1/-1;grid-row:2;height:46px;min-height:46px;font-size:13.5px;font-weight:700;}
+.hero-actions #rk-install[hidden]{display:none;}
 .hero-actions #calendar-button{grid-column:1/2;grid-row:2;}
 .hero-actions #surprise-btn{grid-column:2/3;grid-row:2;}
 .ambience-controls .qr-cell{grid-column:1/-1;grid-row:1;display:flex;flex-direction:column;gap:5px;min-width:0;}
@@ -538,6 +546,10 @@ body.hc-locked{ overflow:hidden; }
           <button class="share-button" id="share-button" type="button">
             <svg class="btn-ico" aria-hidden="true"><use href="#i-share"/></svg>
             <span id="share-label">شارك العدّ التنازلي</span>
+          </button>
+          <button class="share-button" id="rk-install" type="button" hidden>
+            <svg class="btn-ico" aria-hidden="true"><use href="#i-download"/></svg>
+            <span id="rk-install-label">ثبّت التطبيق</span>
           </button>
           </div>
           <div class="ambience-controls" aria-label="إعدادات الأجواء الرمضانية">
@@ -814,7 +826,7 @@ body.hc-locked{ overflow:hidden; }
       <p class="disclaimer" id="date-note">التاريخ تقديري، ووقت الغروب محسوب لمنطقتك (القاهرة، مصر) من المنطقة الزمنية لجهازك وقد يختلف قليلًا داخل البلد الواحد؛ والإعلان الرسمي يعتمد رؤية الهلال والجهة المختصة في بلدك.</p>
     </div>
   <script>
-(function(){try{var H=location.hostname;if(H!=='ramadankarym.github.io')return;var B='https://ramadankarym.goatcounter.com/count';
+(function(){try{if(window.__rkApp)return;var H=location.hostname;if(H!=='ramadankarym.github.io')return;var B='https://ramadankarym.goatcounter.com/count';
 function hit(p,ev,x){try{var u=B+'?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(p)+(ev?'&e=true':'')+(x||'')+'&rnd='+Math.random().toString(36).slice(2,8);var i=new Image();i.referrerPolicy='no-referrer';i.src=u}catch(e){}}
 function path(){var p=location.pathname||'/';p=p.replace(/\/index\.html$/,'/');if(p.charAt(0)!=='/')p='/'+p;return p||'/'}
 function go(){if(navigator.doNotTrack==='1')return;var rs=document.getElementById('rk-result');if(rs&&window.MutationObserver)new MutationObserver(function(){if(!rs.hidden)hit('made',1)}).observe(rs,{attributes:true,attributeFilter:['hidden']});
@@ -1129,6 +1141,7 @@ function load(){if(sent)return;sent=true;files.forEach(function(src){var s=docum
 function go(){(window.requestIdleCallback||function(f){setTimeout(f,150)})(load,{timeout:2500});}
 if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});})();
 </script>
+  <script src="./install.js?v=1" defer></script>
   <script type="module" src="./card-teaser.js?v=5"></script>
 </body>
 </html>

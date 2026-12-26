@@ -7,6 +7,12 @@ name: Telegram channel — الكارت والعداد
 # Run one at a time: both post to the same channel. This workflow stays off until the
 # repository variable TELEGRAM_RICH_ENABLED is 'true'.
 on:
+  # الكوميت بتاع الطابور بيفتح الـrun فورًا. الـcron في الريبو ده بيوصل متأخر
+  # ساعات، والـrun بيستنى السلوت بنفسه (waitFor) فمش محتاج التايمر يبقى دقيق.
+  push:
+    branches: [main]
+    paths:
+      - schedule/posts.json
   schedule:
     # 14:00 UTC = 16:00 Cairo. GitHub reads cron in UTC and has no timezone option, so the
     # UTC value is what runs and the Cairo time is only this comment. The run holds until
@@ -19,6 +25,10 @@ on:
     - cron: '45 16 * * *'
   workflow_dispatch:
     inputs:
+      only:
+        description: "Card post id for this run, e.g. 2026-12-26-2120-card (empty = today's card)"
+        type: string
+        required: false
       dry_run:
         description: "Dry run: print the payloads and send nothing"
         type: boolean
@@ -85,6 +95,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) || 'false' }}
+          TELEGRAM_ONLY_ID: ${{ inputs.only }}
           JOB_START_FILE: ${{ runner.temp }}/job-start
         run: node scripts/post-to-telegram.mjs
 

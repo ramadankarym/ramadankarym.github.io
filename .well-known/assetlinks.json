@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.ramadankarym.twa",
+      "sha256_cert_fingerprints": ["FA:DD:48:36:04:EE:17:E2:61:D1:89:EF:40:81:2D:FD:B9:76:79:34:C4:3A:19:E7:EC:62:2B:23:F6:6F:F6:6E"]
+    }
+  }
+]

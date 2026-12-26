@@ -27,6 +27,8 @@ const STATE = 'schedule/telegram.json';
 const TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
 const ENV_DRY = String(process.env.DRY_RUN ?? 'true').toLowerCase() !== 'false';
 const ONLY = (process.env.TELEGRAM_ONLY || '').trim();
+// معرّف كارت صريح (من كوميت الطابور) بدل ما نستنتج «النهاردة» من الساعة.
+const ONLY_ID = (process.env.TELEGRAM_ONLY_ID || '').trim();
 const MAX_WAIT_S = Number(process.env.TELEGRAM_MAX_WAIT_S || 5 * 3600);
 const MAX_LATE_S = Number(process.env.TELEGRAM_MAX_LATE_S || 5 * 3600);
 const EVENT = String(process.env.GITHUB_EVENT_NAME || '').toLowerCase();
@@ -255,7 +257,11 @@ export function countdownText(cd, now) {
 // the day's own card when the queue has one for today, the brand cover otherwise.
 // "image" in schedule/telegram.json: "card" = today's card, "none" = plain text, or a
 // repo path / https URL.
-export function countdownImage(cd, data, today, tz) {
+export function countdownImage(cd, data, today, tz, onlyId) {
+  if (onlyId) {
+    const pick = (data.posts || []).find((p) => p.id === onlyId);
+    if (pick && pick.image) return absoluteUrl(pick.image, data);
+  }
   const want = String(cd.image ?? 'social-card-v2.png').trim();
   if (!want || want === 'none') return null;
   if (want !== 'card') return absoluteUrl(want, data);
@@ -384,7 +390,7 @@ export async function main() {
     if (flip && Math.abs(sendNow * 1000 - flip.getTime()) < 5 * 60 * 1000) {
       console.log('WARN: this is within five minutes of Cairo maghrib — AGENTS.md says check the number on the live page.');
     }
-    const image = countdownImage(cd, data, today, tz);
+    const image = countdownImage(cd, data, today, tz, ONLY_ID);
     const caption = fitCaption(text);
 
     const pinNew = async () => {

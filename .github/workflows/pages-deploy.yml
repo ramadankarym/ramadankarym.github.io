@@ -55,14 +55,20 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          tar -cf - --exclude=./.git --exclude=./.github --exclude=./_site . | tar -xf - -C _site
-          echo "staged: $(find _site -name '*.html' | wc -l) HTML pages"
+          # ‏.githooks مش محتاجينها على الموقع؛ .well-known لازم تفضل (assetlinks للتطبيق).
+          tar -cf - --exclude=./.git --exclude=./.github --exclude=./.githooks --exclude=./_site . | tar -xf - -C _site
+          test -f _site/.well-known/assetlinks.json
+          echo "staged: $(find _site -name '*.html' | wc -l) HTML pages · dot-paths: $(find _site -path '*/.*' -type f | wc -l)"
 
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
+      # ‏include-hidden-files لازم تبقى true: الأكشن بترمي أي حاجة بتبدأ بنقطة
+      # (‏--exclude=.[^/]*) افتراضيًا، فالـ .well-known/assetlinks.json كانت بتتجمّع
+      # في _site وبعدين تختفي من الـartifact — وده اللي كان بيرجّع 404 على الموقع.
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: _site
+          include-hidden-files: true
 
   deploy:
     needs: build
@@ -75,3 +81,21 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+      # الفحص الحقيقي: الملف لازم يرجع 200 من الموقع نفسه، مش يبان في الريبو بس.
+      - name: Verify the live dot-path
+        run: |
+          set -euo pipefail
+          url="https://ramadankarym.github.io/.well-known/assetlinks.json"
+          for i in $(seq 1 8); do
+            code=$(curl -s -o /tmp/al.json -w '%{http_code}' --max-time 15 "$url" || true)
+            if [ "$code" = "200" ]; then
+              echo "live 200: $url"
+              cat /tmp/al.json
+              exit 0
+            fi
+            echo "attempt $i -> $code"
+            sleep 15
+          done
+          echo "الملف مش بيترفع على الموقع (آخر كود: ${code:-none})"
+          exit 1
