@@ -82,6 +82,7 @@ const STR = {
     voiceDenied: 'لم يُسمح باستخدام المايك. فعّل الإذن من إعدادات المتصفح.',
     voiceUnsupported: 'متصفحك لا يدعم التسجيل الصوتي.',
     unsupported: 'متصفحك لا يدعم إنشاء الفيديو داخل الصفحة. جرّب أحدث نسخة من كروم أو سفاري.',
+    noSound: 'الفيديو اتنزّل من غير صوت: المتصفح ده مش بيدعم ترميز AAC اللي واتساب وفيسبوك بيقبلوه. عايز الصوت؟ افتح الصفحة على كروم (ويندوز أو أندرويد) أو سفاري.',
     line1Default: 'رمضان كريم',
     line2Default: 'كل عام وأنتم بخير',
     namePrefix: 'من ',
@@ -138,6 +139,7 @@ const STR = {
     voiceDenied: 'Microphone access was not allowed. Enable it in your browser settings.',
     voiceUnsupported: 'Your browser does not support audio recording.',
     unsupported: 'Your browser does not support in-page video creation. Try the latest Chrome or Safari.',
+    noSound: 'The video was saved without sound: this browser cannot encode AAC, which WhatsApp and Facebook accept. For sound, open this page in Chrome (Windows or Android) or Safari.',
     line1Default: 'Ramadan Kareem',
     line2Default: 'Wishing you a blessed month',
     namePrefix: 'From ',
@@ -459,6 +461,7 @@ const CREDIT = {
   en: 'Music: "Desert City" by Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.',
 };
 
+window.__rkProbe = probeMp4Aac;
 const canvas = $('rk-canvas');
 const state = {
   lang: (document.documentElement.lang || 'ar').toLowerCase().startsWith('en') ? 'en' : 'ar',
@@ -487,6 +490,87 @@ function pickMime() {
 }
 
 let fontReady = null;
+// ---- H.264 + AAC in MP4 through WebCodecs -------------------------------
+// WhatsApp documents only H.264 + AAC in MP4, with the moov box first:
+// https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/video-messages
+// Chrome's MediaRecorder writes Opus inside MP4, so a recorded MP4 plays but is
+// not the file WhatsApp documents. Safari records MP4 with AAC itself, and
+// Chrome/Edge on Windows, macOS and Android can encode AAC through WebCodecs.
+let muxerPromise = null;
+function loadMuxer() {
+  if (!muxerPromise) muxerPromise = import('./vendor/mp4-muxer.min.mjs');
+  return muxerPromise;
+}
+
+async function probeMp4Aac() {
+  const caps = { video: null, audio: false };
+  if (typeof VideoEncoder === 'undefined' || typeof AudioEncoder === 'undefined') return caps;
+  for (const codec of ['avc1.42E028', 'avc1.42E01E', 'avc1.4D4028', 'avc1.4D401F', 'avc1.640028']) {
+    try {
+      const r = await VideoEncoder.isConfigSupported({ codec, width: 1080, height: 1920, bitrate: 8000000, framerate: 30 });
+      if (r && r.supported) { caps.video = codec; break; }
+    } catch { /* try the next profile */ }
+  }
+  try {
+    const r = await AudioEncoder.isConfigSupported({ codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, bitrate: 128000 });
+    caps.audio = !!(r && r.supported);
+  } catch { caps.audio = false; }
+  return caps;
+}
+
+async function startAacMp4(opts) {
+  const { Muxer, ArrayBufferTarget } = await loadMuxer();
+  const muxer = new Muxer({
+    target: new ArrayBufferTarget(),
+    video: { codec: 'avc', width: opts.width, height: opts.height },
+    ...(opts.audioTrack ? { audio: { codec: 'aac', numberOfChannels: 2, sampleRate: 48000 } } : {}),
+    fastStart: 'in-memory',
+    firstTimestampBehavior: 'offset',
+  });
+  let failed = null;
+  const onError = (e) => { failed = e; };
+  const vEnc = new VideoEncoder({ output: (chunk, meta) => muxer.addVideoChunk(chunk, meta), error: onError });
+  vEnc.configure({ codec: opts.codec, width: opts.width, height: opts.height, bitrate: opts.videoBitrate, framerate: 30, avc: { format: 'avc' } });
+  let aEnc = null;
+  let aPump = null;
+  if (opts.audioTrack) {
+    aEnc = new AudioEncoder({ output: (chunk, meta) => muxer.addAudioChunk(chunk, meta), error: onError });
+    aEnc.configure({ codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, bitrate: 128000 });
+    const proc = new MediaStreamTrackProcessor({ track: opts.audioTrack });
+    const reader = proc.readable.getReader();
+    aPump = (async () => {
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        try { if (aEnc.state === 'configured') aEnc.encode(value); } finally { value.close(); }
+      }
+    })().catch(() => {});
+  }
+  let frames = 0;
+  return {
+    addFrame(cv, t) {
+      if (failed || vEnc.state !== 'configured' || vEnc.encodeQueueSize > 8) return;
+      let frame = null;
+      try {
+        frame = new VideoFrame(cv, { timestamp: Math.round(t * 1e6), duration: 33333 });
+        vEnc.encode(frame, { keyFrame: frames % 60 === 0 });
+        frames += 1;
+      } catch { /* skip this frame rather than break the recording */ }
+      finally { if (frame) frame.close(); }
+    },
+    async stop() {
+      if (aPump) { try { await Promise.race([aPump, new Promise((r) => setTimeout(r, 1500))]); } catch { /* timed out */ } }
+      try { await vEnc.flush(); } catch { /* reported through failed */ }
+      if (aEnc) { try { await aEnc.flush(); } catch { /* reported through failed */ } }
+      try { vEnc.close(); } catch { /* already closed */ }
+      if (aEnc) { try { aEnc.close(); } catch { /* already closed */ } }
+      if (failed) throw failed;
+      muxer.finalize();
+      return new Blob([muxer.target.buffer], { type: 'video/mp4' });
+    },
+  };
+}
+
 function ensureFont() {
   if (!fontReady) {
     fontReady = Promise.all([
@@ -666,12 +750,28 @@ async function generate() {
   const stream = canvas.captureStream(30);
   let sound = null;
   try { sound = await buildSoundtrack(state.duration); } catch { sound = null; }
-  if (sound) stream.addTrack(sound.track);
-  const rec = new MediaRecorder(stream, { mimeType: picked.mime, videoBitsPerSecond: /iphone|ipad|ipod/i.test(navigator.userAgent || '') ? 4000000 : 8000000 });
-  const chunks = [];
-  rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
-  const done = new Promise((resolve) => { rec.onstop = resolve; });
-  rec.start(250);
+  const ua = navigator.userAgent || '';
+  const iosish = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  const caps = await probeMp4Aac();
+  let webcodecs = null;
+  // Safari يطلع MP4 بصوت AAC بنفسه، فمنلمسش مساره. كروم/إيدج بيسجّلوا Opus
+  // جوّه MP4 (واتساب ما بيقبلوش)، فبنستخدم WebCodecs لما AAC متاح.
+  if (!iosish && caps.video && caps.audio && typeof MediaStreamTrackProcessor !== 'undefined') {
+    try {
+      webcodecs = await startAacMp4({ width: f.width, height: f.height, codec: caps.video, videoBitrate: 8000000, audioTrack: sound ? sound.track : null });
+    } catch { webcodecs = null; }
+  }
+  // لو AAC مش متاح وملفنا هيطلع MP4، منضيفش مسار صوت خالص: الوثيقة بتسمح
+  // بـ«no audio stream»، وده أصدق من ملف بيدّعي إن فيه صوت واتساب بيرفضه.
+  const mp4Silent = !webcodecs && !iosish && picked.ext === 'mp4';
+  if (!webcodecs) {
+    if (sound && !mp4Silent) stream.addTrack(sound.track);
+    var rec = new MediaRecorder(stream, { mimeType: picked.mime, videoBitsPerSecond: iosish ? 4000000 : 8000000 });
+    var chunks = [];
+    var done = new Promise((resolve) => { rec.onstop = resolve; });
+    rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.start(250);
+  }
   const t0 = performance.now();
   const text = sceneText();
   await new Promise((resolve) => {
@@ -679,6 +779,7 @@ async function generate() {
       const t = (now - t0) / 1000;
       drawScene(ctx, state.template, canvas.width, canvas.height, t, text);
       stampLogo(ctx, canvas.width, canvas.height);
+      if (webcodecs) webcodecs.addFrame(canvas, t);
       const p = Math.min(100, Math.round((t / state.duration) * 100));
       setProgress(p);
       $('rk-make-label').textContent = s().making(s().arNum(p));
@@ -686,15 +787,22 @@ async function generate() {
     };
     requestAnimationFrame(tick);
   });
-  rec.stop();
-  await done;
+  let blob = null;
+  let ext = picked.ext;
+  if (webcodecs) {
+    blob = await webcodecs.stop();
+    ext = 'mp4';
+  } else {
+    rec.stop();
+    await done;
+    blob = new Blob(chunks, { type: picked.mime.split(';')[0] });
+  }
   try { if (wakeLock) wakeLock.release(); } catch { /* already released */ }
   if (hint) hint.remove();
   stream.getTracks().forEach((tr) => tr.stop());
   if (sound) sound.stop();
-  const blob = new Blob(chunks, { type: picked.mime.split(';')[0] });
   state.video = {
-    url: URL.createObjectURL(blob), blob, ext: picked.ext,
+    url: URL.createObjectURL(blob), blob, ext, noSound: mp4Silent && !!sound,
     sizeMB: (blob.size / (1024 * 1024)).toFixed(1),
     width: f.width, height: f.height, secs: state.duration,
   };
@@ -713,6 +821,15 @@ function showResult() {
   $('rk-video').muted = false;
   $('rk-video').src = v.url;
   $('rk-meta').textContent = s().meta(v);
+  let note = document.getElementById('rk-sound-note');
+  if (!note) {
+    note = document.createElement('p');
+    note.id = 'rk-sound-note';
+    note.style.cssText = 'margin:6px 0 0;font-size:13px;font-weight:600;color:#ffd98a;opacity:.95';
+    $('rk-meta').insertAdjacentElement('afterend', note);
+  }
+  note.hidden = !v.noSound;
+  if (v.noSound) note.textContent = s().noSound;
   $('rk-result').hidden = false;
   setupShare();
   $('rk-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
