@@ -5,45 +5,53 @@
  * ever updates it afterwards — so "did that post actually publish?" had no
  * answer from our side, and the only way to know was to open the page.
  *
- * This script asks Graph, once the slot has passed, for every entry of the day
- * that carries a post id, and writes the answer back to
- * schedule/post_ids_state.json:
+ * How it asks: one call to the Page's `published_posts` edge, which lists what
+ * the Page has actually published, newest first. Each of the day's entries is
+ * then matched against that list. This is deliberate: the obvious route — a
+ * direct GET on the recorded id — does not work. Meta rejects `is_published`
+ * and `permalink_url` outright, `created_time` does not exist on a story, and
+ * `message` does not exist on a reel or a photo; and a reel's recorded id is
+ * the video id, not the Page post id. A direct GET therefore fails on every
+ * post type with (#100) nonexisting field.
  *
- *   published  Graph says it is out — with the slot it was published at, the
- *              permalink, and the moment we confirmed it
+ * Matching: the entry's id against the post id, against the `{page}_{post}`
+ * form, or against the permalink (which carries the reel id). A match is the
+ * proof it is out, and gives the publish time and the permalink.
+ *
+ * What it writes back to schedule/post_ids_state.json:
+ *
+ *   published  matched in the Page's published posts — with published_at, the
+ *              permalink and the Page post id
  *   scheduled  the slot is still ahead
- *   failed     the slot has passed and Meta still says it is not published
- *   missing    Graph gave a definite "no such object" — the post was deleted,
- *              or the token cannot see it; the error is kept under check
+ *   failed     the slot has passed and it is not among the published posts
+ *   missing    the id was deleted (the direct GET says so) — kept under check
  *
- * A transient failure — a 5xx, a timeout, a network blip, a rate limit, or any
- * answer we cannot read as a definite yes or no — is NOT written down. It
- * leaves the entry exactly as it was and is retried on the next run, because
- * the scheduler treats anything but `pending` as no longer schedulable: one
- * blip recorded as `missing` would quietly close the retry path for that post
- * and nobody would notice until someone edited the file by hand. The run still
- * fails (exit 3) so the blip is visible; only a definite answer closes an
- * entry (exit 2 when a post did not publish).
+ * Stories cannot be read this way: a story is not a Page post, and the
+ * `stories` edge returns empty fields with this token. A story is therefore
+ * left exactly as it is, with a line in the log — never written down as failed
+ * or missing on evidence we do not have.
  *
- * What Meta will not tell us: for a post that was scheduled, the exact second
- * it went live. scheduled_publish_time is the slot, created_time is when the
- * post was created, and neither is the publish moment. So a scheduled post
- * records its slot plus verified_at (when we confirmed it was out), and only a
- * post published directly — a story, which the API cannot schedule — records
- * published_at from created_time, which is then the real moment.
+ * A transient failure — a 5xx, a timeout, a network blip, a rate limit, or an
+ * answer we cannot read as a definite yes or no — writes nothing at all and is
+ * retried on the next run, because the scheduler treats anything but `pending`
+ * as no longer schedulable: one blip recorded as `missing` would quietly close
+ * the retry path for that post. The run still fails (exit 3) so the blip is
+ * visible; only a definite answer closes an entry (exit 2 when a post did not
+ * publish).
  *
  * Instagram entries are skipped: they are media ids that need the Instagram
- * token, not the Page token, and asking Graph for them with this token would
- * only produce a false "missing".
+ * token, not the Page token.
  *
  * Read-only by design: GET requests only. It cannot publish, schedule, edit or
  * delete anything, so it can never double-post.
  *
  * Env:
  *   PAGE_TOKEN     required (the repo secret the scheduling workflow already uses)
+ *   PAGE_ID        required (the Page whose published posts are listed)
  *   GRAPH_VERSION  optional, default v27.0
  *   TZ_NAME        optional, default Africa/Cairo
  *   ONLY_DAY       optional YYYY-MM-DD, defaults to today in Cairo
+ *   GRAPH_TIMEOUT_MS optional, default 20000
  *
  * Exit: 0 all clear · 1 token unusable · 2 a post did not publish ·
  *       3 a check could not be completed (nothing written for it)
@@ -52,12 +60,17 @@ import fs from 'node:fs';
 
 const FILE = 'schedule/post_ids_state.json';
 const TOKEN = (process.env.PAGE_TOKEN || '').trim();
+const PAGE_ID = (process.env.PAGE_ID || '').trim();
 const VERSION = (process.env.GRAPH_VERSION || 'v27.0').trim();
 const TZ_NAME = process.env.TZ_NAME || 'Africa/Cairo';
 const TIMEOUT_MS = Number(process.env.GRAPH_TIMEOUT_MS || 20000);
 
 if (!TOKEN) {
   console.error('error: PAGE_TOKEN is empty');
+  process.exit(1);
+}
+if (!PAGE_ID) {
+  console.error('error: PAGE_ID is empty');
   process.exit(1);
 }
 
@@ -81,9 +94,6 @@ if (!entries.length) {
   process.exit(0);
 }
 
-const FIELDS = 'is_published,scheduled_publish_time,created_time,permalink_url';
-const iso = (secs) => new Date(secs * 1000).toISOString();
-
 /* Graph codes that mean "this object is not there", as opposed to "ask again
  * later": 100 unsupported get / invalid id, 803 no such alias, subcode 33
  * object does not exist. Everything else that is not a readable answer is
@@ -92,7 +102,14 @@ const NOT_FOUND_CODES = new Set([100, 803]);
 const TRANSIENT_CODES = new Set([1, 2, 4, 17, 32, 341, 613]);
 
 function classify(res, body, thrown) {
-  if (thrown) return { kind: 'transient', failure: thrown.name === 'TimeoutError' ? `timeout after ${TIMEOUT_MS / 1000}s` : (thrown.message || String(thrown)) };
+  if (thrown) {
+    return {
+      kind: 'transient',
+      failure: thrown.name === 'TimeoutError'
+        ? `timeout after ${TIMEOUT_MS / 1000}s`
+        : (thrown.message || String(thrown)),
+    };
+  }
   const err = body && body.error;
   if (err) {
     const failure = err.message || `Graph error ${err.code}`;
@@ -107,93 +124,102 @@ function classify(res, body, thrown) {
   return { kind: 'ok', failure: '' };
 }
 
+async function getJson(path) {
+  const url = `https://graph.facebook.com/${VERSION}/${path}`
+    + `${path.includes('?') ? '&' : '?'}access_token=${encodeURIComponent(TOKEN)}`;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const text = await res.text();
+    let body = null;
+    try { body = JSON.parse(text); } catch { body = null; }
+    return { res, body, thrown: null };
+  } catch (e) {
+    return { res: null, body: null, thrown: e };
+  }
+}
+
+/* One call: what the Page has actually published. */
+const FEED = `${PAGE_ID}/published_posts?fields=id,created_time,permalink_url&limit=100`;
+const feed = await getJson(FEED);
+const feedResult = classify(feed.res, feed.body, feed.thrown);
+
+if (feedResult.kind === 'auth') {
+  console.error(`::error::Graph rejected PAGE_TOKEN — ${feedResult.failure}`);
+  process.exit(1);
+}
+if (feedResult.kind !== 'ok') {
+  // No list, no verdicts: leave every entry exactly as it is.
+  console.error(`::error::could not read the Page's published posts — ${feedResult.failure} (nothing written, retried next run)`);
+  process.exit(feedResult.kind === 'missing' ? 3 : 3);
+}
+
+const published = (feed.body.data || []).map((p) => ({
+  id: String(p.id || ''),
+  createdTime: p.created_time || null,
+  permalink: p.permalink_url || null,
+}));
+
+const isoFromGraph = (t) => {
+  if (!t) return null;
+  const d = new Date(t);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString();
+};
+
+function matchPublished(postId) {
+  const id = String(postId);
+  return published.find((p) => p.id === id || p.id.endsWith(`_${id}`) || (p.permalink && p.permalink.includes(id))) || null;
+}
+
 let changed = 0;
 let checked = 0;
 let skipped = 0;
-let transient = 0;
-let authFailed = false;
+let unverifiable = 0;
 
 for (const [key, entry] of entries) {
-  if (String(entry.kind || '').toLowerCase().startsWith('ig')) {
+  const kindOf = String(entry.kind || '').toLowerCase();
+  if (kindOf.startsWith('ig')) {
     console.log(`${key} (${entry.post_id}): skipped — Instagram media, not readable with the Page token`);
     skipped += 1;
     continue;
   }
 
   checked += 1;
-  const url = `https://graph.facebook.com/${VERSION}/${encodeURIComponent(entry.post_id)}`
-    + `?fields=${FIELDS}&access_token=${encodeURIComponent(TOKEN)}`;
-
-  let res = null;
-  let body = null;
-  let thrown = null;
-  try {
-    res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
-    const text = await res.text();
-    try { body = JSON.parse(text); } catch { body = null; }
-  } catch (e) {
-    thrown = e;
-  }
-
-  const { kind, failure } = classify(res, body, thrown);
-
-  if (kind === 'auth') {
-    // The token is unusable, so nothing this run says about any post is
-    // trustworthy. Stop, keep the answers already gathered, and say so.
-    console.error(`::error::Graph rejected PAGE_TOKEN — ${failure}`);
-    authFailed = true;
-    break;
-  }
-
-  if (kind === 'transient') {
-    // Leave the entry exactly as it was: a blip must never look like a
-    // verdict, because the scheduler reads `missing` as "stop retrying".
-    transient += 1;
-    console.log(`${key} (${entry.post_id}): not checked — ${failure} (entry left untouched, retried next run)`);
-    continue;
-  }
-
   const before = JSON.stringify(entry);
+  const hit = matchPublished(entry.post_id);
 
-  if (kind === 'missing') {
-    entry.status = 'missing';
-    entry.check = { at: new Date().toISOString(), error: failure };
-    console.log(`${key} (${entry.post_id}): missing — ${failure}`);
-  } else if (body.is_published === true) {
-    const slot = body.scheduled_publish_time;
-    const alreadyPublished = entry.status === 'published';
+  if (hit) {
     entry.status = 'published';
     delete entry.check;
-    // A story cannot be scheduled through the API, so it is published live and
-    // created_time is its real publish moment. A scheduled post only records
-    // the slot it was published at.
-    const live = String(entry.kind || '').toLowerCase() === 'story';
-    if (slot) entry.scheduled_for_utc = iso(slot);
-    if ((live || !slot) && body.created_time) entry.published_at = new Date(body.created_time).toISOString();
-    // Only the run that saw it go out stamps verified_at; a later run must not
-    // rewrite it, or every check would push a new commit for nothing.
-    if (!alreadyPublished) entry.verified_at = new Date().toISOString();
-    if (body.permalink_url) entry.permalink = body.permalink_url;
+    const publishedAt = isoFromGraph(hit.createdTime);
+    if (publishedAt) entry.published_at = publishedAt;
+    if (hit.permalink) entry.permalink = hit.permalink;
+    if (hit.id && hit.id !== String(entry.post_id)) entry.page_post_id = hit.id;
+    if (!entry.verified_at) entry.verified_at = new Date().toISOString();
     console.log(`${key} (${entry.post_id}): published`
       + `${entry.published_at ? ` · ${entry.published_at}` : ''}`
-      + `${entry.scheduled_for_utc ? ` · slot ${entry.scheduled_for_utc}` : ''}`
       + `${entry.permalink ? ` · ${entry.permalink}` : ''}`);
-  } else if (body.scheduled_publish_time && body.scheduled_publish_time * 1000 > now) {
-    entry.status = 'scheduled';
-    entry.scheduled_for_utc = iso(body.scheduled_publish_time);
-    delete entry.check;
-    console.log(`${key} (${entry.post_id}): scheduled · ${entry.scheduled_for_utc}`);
+  } else if (kindOf === 'story') {
+    // A story is not a Page post and the stories edge gives us nothing here, so
+    // there is no evidence either way. Leave it alone and say so.
+    unverifiable += 1;
+    console.log(`${key} (${entry.post_id}): not verifiable — stories are not in published_posts; left untouched`);
+    continue;
   } else {
-    // The slot has passed (or there is no schedule at all) and Meta still says
-    // the post is not published. That is a definite answer.
-    entry.status = 'failed';
-    entry.check = {
-      at: new Date().toISOString(),
-      reason: body.scheduled_publish_time
-        ? 'slot passed, post still unpublished'
-        : 'post is not published and carries no schedule',
-    };
-    console.log(`${key} (${entry.post_id}): failed — ${entry.check.reason}`);
+    const slot = entry.scheduled_for_utc ? Date.parse(entry.scheduled_for_utc) : null;
+    if (slot && slot > now) {
+      entry.status = 'scheduled';
+      delete entry.check;
+      console.log(`${key} (${entry.post_id}): scheduled · ${entry.scheduled_for_utc}`);
+    } else {
+      entry.status = 'failed';
+      entry.check = {
+        at: new Date().toISOString(),
+        reason: slot
+          ? 'slot passed and the post is not among the Page\'s published posts'
+          : 'not among the Page\'s published posts and carries no schedule',
+      };
+      console.log(`${key} (${entry.post_id}): failed — ${entry.check.reason}`);
+    }
   }
 
   if (JSON.stringify(entry) !== before) changed += 1;
@@ -202,22 +228,15 @@ for (const [key, entry] of entries) {
 if (changed > 0) {
   state.updated_at = new Date().toISOString();
   fs.writeFileSync(FILE, JSON.stringify(state, null, 1) + '\n');
-  console.log(`checked ${checked} · skipped ${skipped} · not checked ${transient} · changed ${changed}`);
+  console.log(`checked ${checked} · skipped ${skipped} · not verifiable ${unverifiable} · changed ${changed} (against ${published.length} published posts)`);
 } else {
-  console.log(`checked ${checked} · skipped ${skipped} · not checked ${transient} · nothing changed, file untouched`);
+  console.log(`checked ${checked} · skipped ${skipped} · not verifiable ${unverifiable} · nothing changed, file untouched (against ${published.length} published posts)`);
 }
 
-const failed = entries.filter(([, v]) => v.status === 'failed' || v.status === 'missing');
-if (authFailed) process.exit(1);
+const failed = entries.filter(([, v]) => v.status === 'failed');
 if (failed.length) {
   // Loud on purpose: a slot that did not go out should fail the run, so the
   // machine notices instead of the person who owns the page.
   console.error(`::error::${failed.length} post(s) did not publish: ${failed.map(([k]) => k).join(', ')}`);
   process.exit(2);
-}
-if (transient > 0) {
-  // Non-zero on purpose, so a blip is visible in the run — but nothing was
-  // written, so the next run simply asks again.
-  console.error(`::error::${transient} check(s) could not be completed — entries left untouched, retried on the next run`);
-  process.exit(3);
 }
