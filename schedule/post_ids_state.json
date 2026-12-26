@@ -1,161 +1,161 @@
 {
- "updated_at": "2026-12-26T19:20:48.000Z",
- "note": "Post ids confirmed live against the Graph API. This file is the source of truth for ids when posts.json still says pending: the run on 2026-12-20 could not push its id write-back because GitHub rejected the bot push (GH013, required status checks).",
- "items": {
-  "2026-12-20-1900-story": {
-   "post_id": "1411560904222178",
-   "kind": "story",
-   "status": "published",
-   "published_at": "2026-12-20T17:00:04Z",
-   "permalink": "https://facebook.com/stories/102639372118229/UzpfSVNDOjE0MTE1NjA5MTA4ODg4NDQ=/?view_single=1",
-   "recorded_at": "2026-12-20T19:03:00+02:00"
-  },
-  "2026-12-20-2045-reel": {
-   "post_id": "1209116018137220",
-   "kind": "reel",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-20T18:45:00Z",
-   "recorded_at": "2026-12-20T19:03:00+02:00"
-  },
-  "2026-12-20-2120-card": {
-   "post_id": "1209116678137154",
-   "kind": "post",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-20T19:20:00Z",
-   "recorded_at": "2026-12-20T19:03:00+02:00"
-  },
-  "2026-12-22-1900-post": {
-   "post_id": "1211236664591822",
-   "kind": "photo",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-22T17:00:00.000Z",
-   "recorded_at": "2026-12-22T14:40:32.308Z"
-  },
-  "2026-12-22-2045-reel": {
-   "post_id": "1253859773633797",
-   "kind": "reel",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-22T18:45:00.000Z",
-   "recorded_at": "2026-12-22T14:40:39.588Z"
-  },
-  "2026-12-22-2120-card": {
-   "post_id": "1211237697925052",
-   "kind": "photo",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-22T19:20:00.000Z",
-   "recorded_at": "2026-12-22T14:41:27.993Z"
-  },
-  "2026-12-22-1900-story": {
-   "post_id": "1819355279368485",
-   "kind": "story",
-   "status": "published",
-   "published_at": "2026-12-22T17:00:07.505Z",
-   "scheduled_for_utc": "2026-12-22T17:00:00.000Z",
-   "recorded_at": "2026-12-22T17:00:07.506Z"
-  },
-  "2026-12-23-2120-card": {
-   "post_id": "1212166894498799",
-   "kind": "photo",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-23T19:20:00.000Z",
-   "recorded_at": "2026-12-23T12:56:59.285Z"
-  },
-  "2026-12-23-1900-story": {
-   "post_id": "1892194438445094",
-   "kind": "story",
-   "status": "published",
-   "published_at": "2026-12-23T17:00:07.644Z",
-   "scheduled_for_utc": "2026-12-23T17:00:00.000Z",
-   "recorded_at": "2026-12-23T17:00:07.646Z"
-  },
-  "2026-12-23-2045-reel": {
-   "post_id": "28556443517387297",
-   "kind": "reel",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-23T18:45:00.000Z",
-   "recorded_at": "2026-12-23T17:00:41.690Z"
-  },
-  "2026-12-24-2045-reel": {
-   "post_id": "1221400590449465",
-   "kind": "reel",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-24T18:45:00.000Z",
-   "recorded_at": "2026-12-24T15:53:05.938Z"
-  },
-  "2026-12-24-2120-card": {
-   "post_id": "1213405477708274",
-   "kind": "photo",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-24T19:20:00.000Z",
-   "recorded_at": "2026-12-24T15:53:54.672Z"
-  },
-  "2026-12-24-1900-story": {
-   "post_id": "1184004427515079",
-   "kind": "story",
-   "status": "published",
-   "published_at": "2026-12-24T17:00:05.451Z",
-   "scheduled_for_utc": "2026-12-24T17:00:00.000Z",
-   "recorded_at": "2026-12-24T17:00:05.452Z"
-  },
-  "2026-12-25-1900-story": {
-   "post_id": "1029328379737444",
-   "kind": "story",
-   "status": "published",
-   "published_at": "2026-12-25T17:27:57.798Z",
-   "scheduled_for_utc": "2026-12-25T17:00:00.000Z",
-   "recorded_at": "2026-12-25T17:27:57.799Z"
-  },
-  "2026-12-25-2045-reel": {
-   "post_id": "1698673618561650",
-   "kind": "reel",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-25T18:45:00.000Z",
-   "recorded_at": "2026-12-25T17:28:52.820Z"
-  },
-  "2026-12-25-2120-card": {
-   "post_id": "1214754830906672",
-   "kind": "photo",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-25T19:20:00.000Z",
-   "recorded_at": "2026-12-25T17:29:41.745Z"
-  },
-  "2026-12-26-2045-reel": {
-   "post_id": "1203692328980982",
-   "kind": "reel",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-26T18:45:00.000Z",
-   "recorded_at": "2026-12-26T12:19:40.276Z"
-  },
-  "2026-12-26-2120-card": {
-   "post_id": "1215635527485269",
-   "kind": "photo",
-   "status": "scheduled",
-   "scheduled_for_utc": "2026-12-26T19:20:00.000Z",
-   "recorded_at": "2026-12-26T12:20:13.230Z"
-  },
-  "2026-12-26-1900-story": {
-   "post_id": "1124287167237480",
-   "kind": "story",
-   "status": "published",
-   "published_at": "2026-12-26T17:00:37.510Z",
-   "scheduled_for_utc": "2026-12-26T17:00:00.000Z",
-   "recorded_at": "2026-12-26T17:00:37.511Z"
-  },
-  "2026-12-26-2045-igreel": {
-   "post_id": "17997028916862664",
-   "kind": "igreel",
-   "status": "published",
-   "permalink": "https://www.instagram.com/reel/DhaWq4gOxQS/",
-   "published_at": "2026-12-26T18:33:39.000Z",
-   "recorded_at": "2026-12-26T18:34:01.000Z"
-  },
-  "2026-12-26-2215-igcard": {
-   "post_id": "18015843752776364",
-   "kind": "igcard",
-   "status": "published",
-   "permalink": "https://www.instagram.com/p/DhaWq1FGNMq/",
-   "published_at": "2026-12-26T19:20:27.000Z",
-   "recorded_at": "2026-12-26T19:20:48.000Z"
+  "updated_at": "2026-12-20T19:10:00+02:00",
+  "note": "Post ids confirmed live against the Graph API. This file is the source of truth for ids when posts.json still says pending: the run on 2026-12-20 could not push its id write-back because GitHub rejected the bot push (GH013, required status checks).",
+  "items": {
+    "2026-12-20-1900-story": {
+      "post_id": "1411560904222178",
+      "kind": "story",
+      "status": "published",
+      "published_at": "2026-12-20T17:00:04Z",
+      "permalink": "https://facebook.com/stories/102639372118229/UzpfSVNDOjE0MTE1NjA5MTA4ODg4NDQ=/?view_single=1",
+      "recorded_at": "2026-12-20T19:03:00+02:00"
+    },
+    "2026-12-20-2045-reel": {
+      "post_id": "1209116018137220",
+      "kind": "reel",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-20T18:45:00Z",
+      "recorded_at": "2026-12-20T19:03:00+02:00"
+    },
+    "2026-12-20-2120-card": {
+      "post_id": "1209116678137154",
+      "kind": "post",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-20T19:20:00Z",
+      "recorded_at": "2026-12-20T19:03:00+02:00"
+    },
+    "2026-12-22-1900-post": {
+      "post_id": "1211236664591822",
+      "kind": "photo",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-22T17:00:00.000Z",
+      "recorded_at": "2026-12-22T14:40:32.308Z"
+    },
+    "2026-12-22-2045-reel": {
+      "post_id": "1253859773633797",
+      "kind": "reel",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-22T18:45:00.000Z",
+      "recorded_at": "2026-12-22T14:40:39.588Z"
+    },
+    "2026-12-22-2120-card": {
+      "post_id": "1211237697925052",
+      "kind": "photo",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-22T19:20:00.000Z",
+      "recorded_at": "2026-12-22T14:41:27.993Z"
+    },
+    "2026-12-22-1900-story": {
+      "post_id": "1819355279368485",
+      "kind": "story",
+      "status": "published",
+      "published_at": "2026-12-22T17:00:07.505Z",
+      "scheduled_for_utc": "2026-12-22T17:00:00.000Z",
+      "recorded_at": "2026-12-22T17:00:07.506Z"
+    },
+    "2026-12-23-2120-card": {
+      "post_id": "1212166894498799",
+      "kind": "photo",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-23T19:20:00.000Z",
+      "recorded_at": "2026-12-23T12:56:59.285Z"
+    },
+    "2026-12-23-1900-story": {
+      "post_id": "1892194438445094",
+      "kind": "story",
+      "status": "published",
+      "published_at": "2026-12-23T17:00:07.644Z",
+      "scheduled_for_utc": "2026-12-23T17:00:00.000Z",
+      "recorded_at": "2026-12-23T17:00:07.646Z"
+    },
+    "2026-12-23-2045-reel": {
+      "post_id": "28556443517387297",
+      "kind": "reel",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-23T18:45:00.000Z",
+      "recorded_at": "2026-12-23T17:00:41.690Z"
+    },
+    "2026-12-24-2045-reel": {
+      "post_id": "1221400590449465",
+      "kind": "reel",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-24T18:45:00.000Z",
+      "recorded_at": "2026-12-24T15:53:05.938Z"
+    },
+    "2026-12-24-2120-card": {
+      "post_id": "1213405477708274",
+      "kind": "photo",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-24T19:20:00.000Z",
+      "recorded_at": "2026-12-24T15:53:54.672Z"
+    },
+    "2026-12-24-1900-story": {
+      "post_id": "1184004427515079",
+      "kind": "story",
+      "status": "published",
+      "published_at": "2026-12-24T17:00:05.451Z",
+      "scheduled_for_utc": "2026-12-24T17:00:00.000Z",
+      "recorded_at": "2026-12-24T17:00:05.452Z"
+    },
+    "2026-12-25-1900-story": {
+      "post_id": "1029328379737444",
+      "kind": "story",
+      "status": "published",
+      "published_at": "2026-12-25T17:27:57.798Z",
+      "scheduled_for_utc": "2026-12-25T17:00:00.000Z",
+      "recorded_at": "2026-12-25T17:27:57.799Z"
+    },
+    "2026-12-25-2045-reel": {
+      "post_id": "1698673618561650",
+      "kind": "reel",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-25T18:45:00.000Z",
+      "recorded_at": "2026-12-25T17:28:52.820Z"
+    },
+    "2026-12-25-2120-card": {
+      "post_id": "1214754830906672",
+      "kind": "photo",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-25T19:20:00.000Z",
+      "recorded_at": "2026-12-25T17:29:41.745Z"
+    },
+    "2026-12-26-2045-reel": {
+      "post_id": "1203692328980982",
+      "kind": "reel",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-26T18:45:00.000Z",
+      "recorded_at": "2026-12-26T12:19:40.276Z"
+    },
+    "2026-12-26-2120-card": {
+      "post_id": "1215635527485269",
+      "kind": "photo",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-26T19:20:00.000Z",
+      "recorded_at": "2026-12-26T12:20:13.230Z"
+    },
+    "2026-12-26-1900-story": {
+      "post_id": "1124287167237480",
+      "kind": "story",
+      "status": "published",
+      "published_at": "2026-12-26T17:00:37.510Z",
+      "scheduled_for_utc": "2026-12-26T17:00:00.000Z",
+      "recorded_at": "2026-12-26T17:00:37.511Z"
+    },
+    "2026-12-26-2045-igreel": {
+      "post_id": "17997028916862664",
+      "kind": "igreel",
+      "status": "published",
+      "permalink": "https://www.instagram.com/reel/DhaWq4gOxQS/",
+      "published_at": "2026-12-26T18:33:39.000Z",
+      "recorded_at": "2026-12-26T18:34:01.000Z"
+    },
+    "2026-12-26-2215-igcard": {
+      "post_id": "18015843752776364",
+      "kind": "igcard",
+      "status": "published",
+      "permalink": "https://www.instagram.com/p/DhaWq1FGNMq/",
+      "published_at": "2026-12-26T19:20:27.000Z",
+      "recorded_at": "2026-12-26T19:20:48.000Z"
+    }
   }
- }
 }
