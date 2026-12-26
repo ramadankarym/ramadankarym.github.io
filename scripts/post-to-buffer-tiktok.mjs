@@ -148,7 +148,15 @@ async function main() {
   const wanted = ONLY || `${today}-2045-reel`;
 
   const entry = posts.find((p) => p.id === wanted);
-  if (!entry) fail(`no entry ${wanted} in ${POSTS_PATH}`);
+  if (!entry) {
+    // A scheduled run (no ONLY_ID) on a day whose package has not landed yet is
+    // not an error: there is simply nothing to schedule yet. Exit 0 with a clear
+    // line so the day shows as a skip instead of a red run. An explicit ONLY_ID
+    // that is missing is a real mistake and still fails loudly.
+    if (ONLY) fail(`no entry ${wanted} in ${POSTS_PATH}`);
+    console.log(`no entry ${wanted} in ${POSTS_PATH} — nothing to schedule for ${today}, skipping.`);
+    return;
+  }
   if (entry.kind !== "reel") fail(`${wanted} is a ${entry.kind}, not a reel`);
   if (!entry.video) fail(`${wanted} has no video path`);
   await stat(entry.video);
