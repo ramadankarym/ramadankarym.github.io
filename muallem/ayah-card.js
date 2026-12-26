@@ -22,7 +22,16 @@ const C = {
   muted: '#a9bdb0',
 };
 
-const FONT_QURAN = '"Amiri Quran", "Amiri", serif';
+/* الخط: Noto Naskh Arabic للكارت.
+   خط الصفحة 'Amiri Quran' بيرسم الآية صح عند مقاس المصحف (~٢٢px)، لكن في Chromium
+   علامات التشكيل العثمانية بتفك عن حروفها فوق ~٣٦px (اتأكدنا من ده بنفس النص:
+   ٢٤px سليم، ٧٠px مكسور — في الـDOM وعلى الكانفس، ومع Amiri العادي كمان).
+   الكارت محتاج خط كبير، فبنستخدم Noto Naskh Arabic: نفس النص العثماني، رسم صح
+   على أي مقاس، والملف موجود في الريبو أصلًا (fonts/NotoNaskhArabic، رخصة OFL). */
+const FONT_QURAN = '"Noto Naskh Arabic", "Amiri Quran", "Amiri", serif';
+const FONT_FACE =
+  "@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:200 900;" +
+  "font-display:block;src:url(/fonts/NotoNaskhArabic/NotoNaskhArabic-Variable.ttf) format('truetype')}";
 const FONT_UI = 'Tajawal, Tahoma, sans-serif';
 const LOGO_URL = '/3-logo-full-640.webp';
 const SITE = 'ramadankarym.github.io';
@@ -134,13 +143,17 @@ function paintFrame(ctx) {
 
 /* ---------- النص ---------- */
 
-/** يلفّ الآية على سطور بحيث تفضل داخل المساحة، ويصغّر الخط لو احتاج. */
+/**
+ * يلفّ الآية على سطور ويختار أكبر مقاس يدخل في المساحة.
+ * المقاس بيبدأ كبير (١٥٠) وينزل، فالآية القصيرة تاخد خط كبير والبلوك يتوسّط رأسيًا
+ * بدل ما تسيب نص الكارت فاضي.
+ */
 function layoutAyah(ctx, text, maxW, maxH) {
   const words = text.split(/\s+/).filter(Boolean);
-  let size = 70;
-  for (; size >= 32; size -= 2) {
+  let best = null;
+  for (let size = 150; size >= 40; size -= 2) {
     ctx.font = `400 ${size}px ${FONT_QURAN}`;
-    const lineH = Math.round(size * 1.95);
+    const lineH = Math.round(size * 1.85);
     const lines = [];
     let line = '';
     for (const w of words) {
@@ -152,54 +165,99 @@ function layoutAyah(ctx, text, maxW, maxH) {
       }
     }
     if (line) lines.push(line);
-    if (lines.length * lineH <= maxH) return {size, lineH, lines};
+    best = {size, lineH, lines};
+    if (lines.length * lineH <= maxH) return best;
   }
-  ctx.font = `400 32px ${FONT_QURAN}`;
-  const lineH = Math.round(32 * 1.95);
-  return {size: 32, lineH, lines: [text]};
+  return best;
+}
+
+function ornament(ctx, cy, w) {
+  ctx.save();
+  ctx.strokeStyle = C.gold;
+  ctx.globalAlpha = 0.34;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - w / 2, cy);
+  ctx.lineTo(W / 2 - 26, cy);
+  ctx.moveTo(W / 2 + 26, cy);
+  ctx.lineTo(W / 2 + w / 2, cy);
+  ctx.stroke();
+  diamond(ctx, W / 2, cy, 5.5, C.gold, 0.5);
+  diamond(ctx, W / 2 - 18, cy, 2.6, C.gold, 0.35);
+  diamond(ctx, W / 2 + 18, cy, 2.6, C.gold, 0.35);
+  ctx.restore();
 }
 
 function paintAyah(ctx, text) {
-  const maxW = W - 250;
-  const maxH = 640;
-  const {size, lineH, lines} = layoutAyah(ctx, text, maxW, maxH);
+  const maxW = W - 320;
+  const areaTop = 280;
+  const areaBottom = H - 392;
+  const maxH = areaBottom - areaTop;
 
-  const totalH = lines.length * lineH;
-  const blockTop = Math.round(H * 0.5 - totalH / 2);
-  const plateX = 92;
-  const plateW = W - plateX * 2;
-  const plateY = blockTop - 52;
-  const plateH = totalH + 104;
+  const {size, lineH, lines} = layoutAyah(ctx, text, maxW, maxH);
+  ctx.font = `400 ${size}px ${FONT_QURAN}`;
+
+  // بنقيس علبة الحبر الحقيقية لكل سطر (مش علبة السطر) عشان اللوحة والتوسيط
+  // يتبعوا النص نفسه — الآية القصيرة ما تسيبش صندوق فاضي حواليها.
+  let widest = 0;
+  const metrics = lines.map((line) => {
+    const m = ctx.measureText(line);
+    widest = Math.max(widest, m.width);
+    return {
+      line,
+      asc: m.actualBoundingBoxAscent || size * 0.9,
+      desc: m.actualBoundingBoxDescent || size * 0.35,
+    };
+  });
+
+  const firstY = 0;
+  const inkTop = firstY - metrics[0].asc;
+  const inkBottom = firstY + (metrics.length - 1) * lineH + metrics[metrics.length - 1].desc;
+  const inkH = inkBottom - inkTop;
+
+  // توسيط رأسي على الحبر داخل المساحة بين العنوان والفوتر
+  const shift = Math.round(areaTop + (maxH - inkH) / 2 - inkTop);
+  const top = inkTop + shift;
+  const bottom = inkBottom + shift;
+
+  const padX = Math.round(Math.max(44, size * 0.6));
+  const padY = 46;
+  const plateW = Math.min(W - 168, Math.round(widest + padX * 2));
+  const plateX = Math.round((W - plateW) / 2);
+  const plateY = Math.round(top - padY);
+  const plateH = Math.round(bottom - top + padY * 2);
 
   ctx.save();
   ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(plateX, plateY, plateW, plateH, 34);
+  if (ctx.roundRect) ctx.roundRect(plateX, plateY, plateW, plateH, 30);
   else ctx.rect(plateX, plateY, plateW, plateH);
-  ctx.fillStyle = 'rgba(4,14,10,0.52)';
+  ctx.fillStyle = 'rgba(4,14,10,0.42)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(228,199,131,0.20)';
+  ctx.strokeStyle = 'rgba(228,199,131,0.22)';
   ctx.lineWidth = 1.4;
   ctx.stroke();
   ctx.restore();
 
-  let y = blockTop + lineH * 0.36;
+  // فاصلين خفيفين فوق اللوحة وتحتها، بيملوا الفراغ في الآيات القصيرة
+  const ornW = Math.min(plateW - 120, 420);
+  if (plateY - 40 > areaTop - 10) ornament(ctx, plateY - 36, ornW);
+  if (plateY + plateH + 40 < areaBottom + 10) ornament(ctx, plateY + plateH + 36, ornW);
 
   ctx.save();
   ctx.direction = 'rtl';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = `400 ${size}px ${FONT_QURAN}`;
-  ctx.fillStyle = '#eef4ec';
-  ctx.shadowColor = 'rgba(0,0,0,0.45)';
-  ctx.shadowBlur = 12;
-  ctx.shadowOffsetY = 4;
-  for (const line of lines) {
-    ctx.fillText(line, W / 2, y);
-    y += lineH;
-  }
+  ctx.fillStyle = C.goldSoft;
+  ctx.shadowColor = 'rgba(0,0,0,0.5)';
+  ctx.shadowBlur = 10;
+  ctx.shadowOffsetY = 3;
+  metrics.forEach((m, i) => {
+    ctx.fillText(m.line, W / 2, shift + i * lineH);
+  });
   ctx.restore();
 
-  return {size, lines: lines.length, top: blockTop};
+  return {size, lines: lines.length, top: Math.round(top)};
 }
 
 /* ---------- رأس الكارت وذيله ---------- */
@@ -248,12 +306,20 @@ function paintFoot(ctx, logo) {
 
   ctx.font = `500 22px ${FONT_UI}`;
   ctx.fillStyle = 'rgba(169,189,176,0.78)';
-  ctx.direction = 'ltr';
   ctx.fillText('النص العثماني: مشروع تنزيل — tanzil.net', W / 2, H - 84);
   ctx.restore();
 }
 
 /* ---------- الرسم الكامل ---------- */
+
+let faceInjected = false;
+function ensureFontFace() {
+  if (faceInjected) return;
+  const st = document.createElement('style');
+  st.textContent = FONT_FACE;
+  document.head.appendChild(st);
+  faceInjected = true;
+}
 
 export async function renderCard({surahName, ayahNo, text}) {
   const cv = document.createElement('canvas');
@@ -274,12 +340,14 @@ export async function renderCard({surahName, ayahNo, text}) {
       img.src = LOGO_URL;
     });
   }
+  // الخط بيتحمّل قبل أي رسم، وإلا الكانفس بيرسم بحرف بديل وعلامات التشكيل تفك
+  ensureFontFace();
   try {
-    await document.fonts.load(`400 82px ${FONT_QURAN}`, text);
+    await document.fonts.load(`400 150px ${FONT_QURAN}`, text);
     await document.fonts.load(`700 46px ${FONT_UI}`, 'رمضان كريم');
     await document.fonts.ready;
   } catch {
-    /* الخطوط البديلة مقبولة */
+    /* لو التحميل فشل بنكمل بالخط البديل */
   }
 
   paintBackground(ctx);
