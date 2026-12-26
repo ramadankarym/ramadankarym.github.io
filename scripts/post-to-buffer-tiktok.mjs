@@ -173,6 +173,16 @@ async function main() {
   const dateStr = wanted.slice(0, 10);
   const dueAt = cairoSlotToUtcIso(dateStr, POST_TIME);
 
+  // كوميت طابور مكتوب من الأول بيسيب مدخلات قديمة جوه نافذة الـ٣٦ ساعة.
+  // الفلتر الزمني في الـworkflow بيمنع الأقدم من كده، وده بيمنع الأحدث اللي
+  // ميعاده عدّى: جدولة بوست في Buffer بوقت فات = نشر فوري.
+  const MAX_LATE_MS = Number(process.env.MAX_LATE_MIN || 30) * 60 * 1000;
+  const lateMs = Date.now() - new Date(dueAt).getTime();
+  if (lateMs > MAX_LATE_MS) {
+    console.log(`skip ${wanted}: its ${POST_TIME} slot passed ${Math.round(lateMs / 60000)} min ago (limit ${Math.round(MAX_LATE_MS / 60000)} min) — not scheduling a post into the past.`);
+    return;
+  }
+
   if (DRY) {
     console.log(JSON.stringify({ dry_run: true, entry: wanted, video: entry.video, dueAt, caption: text.slice(0, 120), thumb: THUMB_OFFSET_MS }, null, 2));
     return;
