@@ -1,11 +1,13 @@
-// هلال الهيرو بيتغيّر مع طور القمر الحقيقي.
+// قمر الهيرو بيعرض الطور الحقيقي، ذهبي، وبيتحرك بهدوء.
 // الطور بيتحسب من يوم الشهر الهجري اللي جاي من hijri.js بتاعنا (نفس الملف اللي
 // بيغذّي التقويم والعداد) — مفيش صورة ثابتة ومفيش API خارجي.
-// k = نسبة الجزء المنوّر = (1 - cos(2π(d-1)/N)) / 2، وN طول الشهر (٢٩ أو ٣٠).
-// يوم ١ = هلال رفيع (بنحطّ حد أدنى ٥٪ عشان ما يختفيش)، ونص الشهر = بدر، وآخر
-// الشهر = هلال تاني من الناحية التانية.
-// لو اليوم الهجري مش معروف (hijri.js مالوش شهر مطابق، أو اليوم خارج ١..N)
-// سايبين الهلال الثابت اللي في الصفحة زي ما هو — مش بنرسم طور غلط.
+//   phase = 2π(d−1)/N   ·   k = (1 − cos phase)/2   ·   N طول الشهر (٢٩ أو ٣٠)
+// الحد الفاصل (terminator) بيتـرسم كقوس بيضاوي نص قطره الأفقي |cos phase|·R —
+// ده الشكل الحقيقي مش قرص مسطّح ولا هلال مرسوم.
+// النور على اليمين وهو متزايد وعلى الشمال وهو ناقص — زي ما القمر بيبان لمشاهد
+// في مصر بعد الغروب.
+// لو اليوم الهجري مش معروف (مفيش شهر مطابق، أو اليوم برّه ١..N) سايبين الهلال
+// الثابت اللي في الصفحة زي ما هو — مش بنرسم طور غلط.
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
@@ -39,14 +41,15 @@
     return Math.min(1, Math.max(0.05, k));
   }
 
-  function build(k, waxing) {
-    var R = 52;
-    var C = 60;
-    // الاتجاه على نفس اتجاه هلال البراند اللي كان في الصفحة: النور على الشمال
-    // وهو متزايد، وينقلب على اليمين بعد البدر.
-    var shift = 2 * R * k * (waxing ? 1 : -1);
+  function build(phase, k, waxing) {
+    var R = 50;
+    // نص القطر الأفقي للحد الفاصل: بيرسم القوس الحقيقي بين الجزء المنوّر والداكن.
+    var a = Math.abs(Math.cos(phase)) * R;
+    var limbSweep = waxing ? 1 : 0;                       // الليمب المنوّر: يمين ولا شمال
+    var backSweep = waxing ? (k < 0.5 ? 0 : 1) : (k < 0.5 ? 1 : 0);
+    var litPath = 'M 60 10 A 50 50 0 0 ' + limbSweep + ' 60 110 A ' + a.toFixed(2) + ' 50 0 0 ' + backSweep + ' 60 10 Z';
+
     var svg = document.createElementNS(NS, 'svg');
-    // مش بنستخدم كلاس hero-moon: v10.css بيخفيه بـdisplay:none !important.
     svg.setAttribute('class', 'rk-moon-phase');
     svg.setAttribute('viewBox', '0 0 120 120');
     svg.setAttribute('width', '120');
@@ -55,45 +58,38 @@
     svg.setAttribute('focusable', 'false');
     svg.innerHTML =
       '<defs>' +
+        '<radialGradient id="rkMoonGold" cx="36%" cy="30%" r="80%">' +
+          '<stop offset="0%" stop-color="#ffeec2"/>' +
+          '<stop offset="30%" stop-color="#f4cf74"/>' +
+          '<stop offset="66%" stop-color="#dcaa4c"/>' +
+          '<stop offset="100%" stop-color="#a87b2b"/>' +
+        '</radialGradient>' +
+        '<radialGradient id="rkMoonShade" cx="36%" cy="30%" r="80%">' +
+          '<stop offset="0%" stop-color="#6d4c16"/>' +
+          '<stop offset="70%" stop-color="#3b2809"/>' +
+          '<stop offset="100%" stop-color="#231605"/>' +
+        '</radialGradient>' +
         '<radialGradient id="rkMoonBloom" cx="50%" cy="50%" r="50%">' +
           '<stop offset="0%" stop-color="#ffd27a" stop-opacity=".30"/>' +
-          '<stop offset="38%" stop-color="#ffc266" stop-opacity=".10"/>' +
+          '<stop offset="40%" stop-color="#ffc266" stop-opacity=".11"/>' +
           '<stop offset="100%" stop-color="#ffb347" stop-opacity="0"/>' +
         '</radialGradient>' +
-        '<radialGradient id="rkMoonBody" cx="36%" cy="30%" r="82%">' +
-          '<stop offset="0%" stop-color="#fffdf4"/>' +
-          '<stop offset="30%" stop-color="#fff0c8"/>' +
-          '<stop offset="62%" stop-color="#f6d189"/>' +
-          '<stop offset="88%" stop-color="#d8a94f"/>' +
-          '<stop offset="100%" stop-color="#b98c33"/>' +
-        '</radialGradient>' +
-        '<mask id="rkMoonMask">' +
-          '<circle cx="60" cy="60" r="50" fill="#fff"/>' +
-          '<circle cx="' + (C + shift).toFixed(2) + '" cy="60" r="50" fill="#000"/>' +
-        '</mask>' +
+        '<clipPath id="rkMoonDisc"><circle cx="60" cy="60" r="50"/></clipPath>' +
       '</defs>' +
-      '<circle class="rk-moon-bloom" cx="60" cy="60" r="60" fill="url(#rkMoonBloom)"/>' +
-      '<g class="rk-moon-limb" transform="rotate(-16 60 60)">' +
-        '<circle cx="60" cy="60" r="50" fill="url(#rkMoonBody)" mask="url(#rkMoonMask)"/>' +
+      '<circle class="rk-moon-bloom" cx="60" cy="60" r="62" fill="url(#rkMoonBloom)"/>' +
+      '<g class="rk-moon-limb" transform="rotate(-12 60 60)">' +
+        '<circle cx="60" cy="60" r="50" fill="url(#rkMoonShade)"/>' +
+        '<g clip-path="url(#rkMoonDisc)">' +
+          '<path d="' + litPath + '" fill="url(#rkMoonGold)"/>' +
+          '<g fill="#7a5316" opacity=".16">' +
+            '<ellipse cx="44" cy="38" rx="13" ry="9"/>' +
+            '<ellipse cx="73" cy="64" rx="11" ry="7"/>' +
+            '<ellipse cx="52" cy="80" rx="9" ry="6"/>' +
+          '</g>' +
+          '<circle cx="60" cy="60" r="49.5" fill="none" stroke="rgba(255,225,160,.16)" stroke-width="1"/>' +
+        '</g>' +
       '</g>';
     return svg;
-  }
-
-
-  // حركة خفيفة: الهالة بتتنفّس، والحد المنوّر بيميل درجتين ونص على ٤٦ ثانية.
-  // الطور نفسه ما بيتغيّرش — الحركة على الشكل مش على الحساب. ومع
-  // prefers-reduced-motion بنوقف الاتنين ونرجع للصورة الثابتة.
-  function ensureMotion() {
-    if (document.getElementById('rk-moon-motion')) return;
-    var st = document.createElement('style');
-    st.id = 'rk-moon-motion';
-    st.textContent =
-      '@keyframes rkMoonBreathe{0%,100%{opacity:.55}50%{opacity:.95}}' +
-      '@keyframes rkMoonDrift{0%,100%{transform:rotate(-17.6deg)}50%{transform:rotate(-14.4deg)}}' +
-      '.rk-moon-bloom{animation:rkMoonBreathe 9s ease-in-out infinite}' +
-      '.rk-moon-limb{transform-origin:60px 60px;animation:rkMoonDrift 46s ease-in-out infinite}' +
-      '@media (prefers-reduced-motion: reduce){.rk-moon-bloom,.rk-moon-limb{animation:none !important}}';
-    document.head.appendChild(st);
   }
 
   function apply() {
@@ -103,8 +99,9 @@
     var p = phase();
     if (!p) return true; // يوم ملتبس: الهلال الثابت زي ما هو
     var k = litFraction(p.d, p.n);
+    var phase = (2 * Math.PI * (p.d - 1)) / p.n;
     ensureMotion();
-    var svg = build(k, p.d <= p.n / 2);
+    var svg = build(phase, k, p.d <= p.n / 2);
     svg.setAttribute('data-hijri-day', String(p.d));
     svg.setAttribute('data-hijri-month-length', String(p.n));
     svg.setAttribute('data-illumination', k.toFixed(3));
