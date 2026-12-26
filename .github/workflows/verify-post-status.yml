@@ -1,0 +1,99 @@
+name: Verify Facebook posts published
+
+# Read-back only. After each slot this asks Graph for the real status of the
+# day's posts and writes it to the state branch: published, with the actual
+# publish time and the permalink; scheduled, if the slot is still ahead;
+# failed, if the slot passed and the post is not published; missing, if Graph
+# no longer knows the id.
+#
+# It cannot publish, schedule, edit or delete: GET requests only, so it can
+# never double-post. It uses the PAGE_TOKEN secret the scheduling workflow
+# already has — no new secret, no paid service.
+#
+# Two fires a day, both after a slot has passed:
+#   17:40 UTC = 19:40 Cairo — the 19:00 story
+#   19:45 UTC = 21:45 Cairo — the 20:45 reel and the 21:20 card
+# GitHub scheduled events land late in this repo, so a late fire is still
+# useful (it checks whatever is due by then) and workflow_dispatch covers the
+# rest.
+on:
+  schedule:
+    - cron: "40 17 * * *"
+    - cron: "45 19 * * *"
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Optional: the day to check, YYYY-MM-DD (Cairo). Default: today."
+        type: string
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify-post-status
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+
+      - name: Restore the recorded post ids
+        # The state file lives on the unprotected state/post-ids branch: main is
+        # protected and the bot cannot push to it. Without the restore this run
+        # would look at an empty file and report nothing.
+        run: |
+          if ! git fetch --depth=1 origin refs/heads/state/post-ids 2>/dev/null; then
+            echo "state/post-ids does not exist yet — nothing recorded to check."
+            exit 0
+          fi
+          tmp="$RUNNER_TEMP/post_ids_state.json"
+          if ! git show FETCH_HEAD:schedule/post_ids_state.json > "$tmp" 2>/dev/null; then
+            echo "::error::state/post-ids exists but schedule/post_ids_state.json could not be read."
+            exit 1
+          fi
+          cp "$tmp" schedule/post_ids_state.json
+
+      - name: Read back the day's posts
+        env:
+          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
+          ONLY_DAY: ${{ inputs.day }}
+        run: node scripts/verify-post-status.mjs
+
+      - name: Write the result back to the state branch
+        if: always()
+        run: |
+          if [ -z "$(git status --porcelain schedule/post_ids_state.json)" ]; then
+            echo "schedule/post_ids_state.json unchanged — nothing to record."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf "$RUNNER_TEMP/state-wt"
+          git worktree prune
+          if git fetch --depth=1 origin refs/heads/state/post-ids 2>/dev/null; then
+            git worktree add -q --detach "$RUNNER_TEMP/state-wt" FETCH_HEAD
+          else
+            git worktree add -q --detach "$RUNNER_TEMP/state-wt" HEAD
+          fi
+          mkdir -p "$RUNNER_TEMP/state-wt/schedule"
+          cp schedule/post_ids_state.json "$RUNNER_TEMP/state-wt/schedule/post_ids_state.json"
+          cd "$RUNNER_TEMP/state-wt"
+          git add schedule/post_ids_state.json
+          if git diff --cached --quiet; then
+            echo "state branch already carries this status."
+            exit 0
+          fi
+          git commit -q -m "state: verify post status $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin HEAD:refs/heads/state/post-ids
