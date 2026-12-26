@@ -1,0 +1,108 @@
+name: Verify Facebook posts published
+
+# Read-back only. After each slot this asks the Page what it actually published
+# and writes the answer to the state branch: published, with the publish time
+# and the permalink; scheduled, if the slot is still ahead; failed, if the slot
+# passed and the post is not among the published posts.
+#
+# It reads the Page's `published_posts` edge, not the recorded id: a direct GET
+# on a recorded id fails on every post type — Meta rejects is_published and
+# permalink_url, created_time does not exist on a story, message does not exist
+# on a reel or photo, and a reel's recorded id is the video id, not the Page
+# post id.
+#
+# It cannot publish, schedule, edit or delete: GET requests only, so it can
+# never double-post. It uses the PAGE_TOKEN secret the scheduling workflow
+# already has — no new secret, no paid service.
+#
+# Two fires a day, both after a slot has passed:
+#   17:40 UTC = 19:40 Cairo — the 19:00 story
+#   19:45 UTC = 21:45 Cairo — the 20:45 reel and the 21:20 card
+# GitHub scheduled events land late in this repo, so a late fire is still
+# useful (it checks whatever is due by then) and workflow_dispatch covers the
+# rest.
+on:
+  schedule:
+    - cron: "40 17 * * *"
+    - cron: "45 19 * * *"
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Optional: the day to check, YYYY-MM-DD (Cairo). Default: today."
+        type: string
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify-post-status
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+
+      - name: Restore the recorded post ids
+        # The ids live on the unprotected state/post-ids branch (main is
+        # protected and the bot cannot push to it). Merged in with the same
+        # script the scheduling workflow uses, so this run checks the ids that
+        # were actually recorded, not whatever the checkout happens to carry.
+        run: |
+          if ! git fetch --depth=1 origin refs/heads/state/post-ids 2>/dev/null; then
+            echo "state/post-ids does not exist yet — nothing to restore."
+            exit 0
+          fi
+          if ! git show FETCH_HEAD:schedule/post_ids_state.json > "$RUNNER_TEMP/post_ids_state.json" 2>/dev/null; then
+            echo "state/post-ids carries no schedule/post_ids_state.json yet — nothing to restore."
+            exit 0
+          fi
+          node scripts/merge-post-state.mjs "$RUNNER_TEMP/post_ids_state.json" schedule/post_ids_state.json
+
+      - name: Read back the day's posts
+        env:
+          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
+          PAGE_ID: "1466390256827471"
+          ONLY_DAY: ${{ inputs.day }}
+        run: node scripts/verify-post-status.mjs
+
+      - name: Record the answer on the state branch
+        # Same worktree push as the scheduling workflow: this run's own checkout
+        # is dirty (the state file carries what it just wrote), and switching
+        # branches inside it would refuse to carry those changes over.
+        if: always()
+        run: |
+          if [ -z "$(git status --porcelain schedule/post_ids_state.json)" ]; then
+            echo "schedule/post_ids_state.json unchanged — nothing new to record."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git worktree remove --force "$RUNNER_TEMP/state-wt" 2>/dev/null || true
+          rm -rf "$RUNNER_TEMP/state-wt"
+          git worktree prune
+          if git fetch --depth=1 origin refs/heads/state/post-ids 2>/dev/null; then
+            git worktree add -q --detach "$RUNNER_TEMP/state-wt" FETCH_HEAD
+          else
+            git worktree add -q --detach "$RUNNER_TEMP/state-wt" HEAD
+          fi
+          cp schedule/post_ids_state.json "$RUNNER_TEMP/state-wt/schedule/post_ids_state.json"
+          cd "$RUNNER_TEMP/state-wt"
+          git add schedule/post_ids_state.json
+          if git diff --cached --quiet; then
+            echo "nothing new to record — the state branch already has this answer."
+            exit 0
+          fi
+          git commit -q -m "state: verify post status (run ${{ github.run_id }})"
+          git push origin HEAD:refs/heads/state/post-ids
