@@ -27,9 +27,12 @@ permissions:
 
 jobs:
   verify-and-mirror:
+    # The on/off switch is schedule/telegram_mirror.json, not a repository variable: the
+    # automation cannot set variables, so the switch has to be a reviewed line in a PR.
+    # The script reads the file and stays silent unless it says enabled: true.
     if: >-
-      github.ref == 'refs/heads/main' && vars.TELEGRAM_MIRROR_ENABLED == 'true' &&
-      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run))
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     continue-on-error: true
@@ -40,6 +43,21 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22'
+
+      - name: Restore the Facebook post ids
+        # posts.json on main still says pending with no id, because the bot's write-back
+        # is rejected by the branch ruleset. The ids are on state/post-ids, written by the
+        # Facebook workflow. Without this the mirror finds no eligible post and goes quiet.
+        run: |
+          if git ls-remote --exit-code --heads origin state/post-ids >/dev/null 2>&1; then
+            git fetch --depth=1 origin state/post-ids
+            git show origin/state/post-ids:schedule/post_ids_state.json > "$RUNNER_TEMP/post-ids.json"
+            node -e "const s=require(process.argv[1]); if(!s||!s.items) throw new Error('post ids file has no items')" "$RUNNER_TEMP/post-ids.json"
+            cp "$RUNNER_TEMP/post-ids.json" schedule/post_ids_state.json
+            echo "post ids restored from state/post-ids"
+          else
+            echo "no state/post-ids branch yet: the mirror can only use ids already in posts.json"
+          fi
       - name: Confirm published Facebook post and mirror once
         env:
           PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
