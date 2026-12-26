@@ -2,10 +2,25 @@ name: Weekly error report
 
 # كل جمعة ٩ مساءً بتوقيت القاهرة: تقرير بالأخطاء اللي وصلت، وسببها، وإيه اللي اتغير.
 # بيفتح issue في الريبو (أرشيف)، والنص نفسه جاهز يتبعت لحمادة زي ما هو.
-
+#
+# التشخيص (٢٥ ديسمبر): الـworkflow اتعمل ١٩ ديسمبر (السبت)، وأول جمعة بعدها
+# هي ٢٥ ديسمبر — يعني أول ميعاد ليه أصلاً هو النهاردة ٩ م. مفيش أي run قبله
+# وده متوقع. الـcron نفسه صح: `0 21 * * 5` + `timezone: Africa/Cairo` =
+# ٩ م القاهرة، وGitHub بيدعم `timezone` في الـschedule (IANA).
+#
+# اللي اتغيّر هنا حاجتين بس، ومش تغيير في الـcron:
+# 1) خطوة فتح الـissue كانت `curl ... > /dev/null` من غير `-f` — أي رد مش 2xx
+#    كان بيعدّي والـrun يفضل أخضر. دلوقتي بتفشل وبتطبع الرد.
+# 2) حارس يومي: لو مفيش تقرير في آخر ٨ أيام، الـrun بيفشل — عشان لو الـschedule
+#    اتأخر أو ما وصلش (زي ما بيحصل مع workflows تانية في الريبو) يبان في Actions
+#    بدل ما يمرّ في صمت.
 on:
   schedule:
+    # الجمعة ٩ م القاهرة
     - cron: '0 21 * * 5'
+      timezone: 'Africa/Cairo'
+    # حارس يومي ٩:٣٠ م القاهرة — بيتأكد إن تقرير الجمعة اللي فات اتعمل
+    - cron: '30 21 * * *'
       timezone: 'Africa/Cairo'
   workflow_dispatch:
 
@@ -16,6 +31,7 @@ permissions:
 
 jobs:
   weekly:
+    if: github.event_name != 'schedule' || github.event.schedule == '0 21 * * 5'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -36,13 +52,46 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
+          set -euo pipefail
           title="تقرير أخطاء الأسبوع — $(TZ=Africa/Cairo date +%d/%m/%Y)"
           body=$(jq -Rs . < "$RUNNER_TEMP/report.md")
-          curl -sS -X POST \
+          # -f: أي رد مش 2xx يفشل الخطوة بدل ما يعدي في صمت
+          resp=$(curl -sS -f -X POST \
             -H "authorization: Bearer $GH_TOKEN" \
             -H "accept: application/vnd.github+json" \
             -H "user-agent: weekly-report" \
             "https://api.github.com/repos/$REPO/issues" \
-            -d "{\"title\":\"$title\",\"body\":$body}" > /dev/null
+            -d "{\"title\":\"$title\",\"body\":$body}") || { echo "::error::فتح الـissue فشل (رد مش 2xx)"; exit 1; }
+          num=$(printf '%s' "$resp" | jq -r '.number // empty')
+          if [ -z "$num" ]; then
+            echo "::error::الـissue ما اتعملش — الرد: $resp"
+            exit 1
+          fi
+          echo "opened issue #$num"
+          echo "### فتح issue رقم #$num" >> "$GITHUB_STEP_SUMMARY"
       - name: Show it in the run log
         run: cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+  guard:
+    if: github.event_name == 'schedule' && github.event.schedule == '30 21 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Did last Friday's report actually open?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          since=$(date -u -d '8 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(curl -sS -f \
+            -H "authorization: Bearer $GH_TOKEN" \
+            -H "accept: application/vnd.github+json" \
+            -H "user-agent: weekly-report-guard" \
+            "https://api.github.com/repos/$REPO/issues?state=all&since=$since&per_page=100" \
+            | jq '[.[] | select(.pull_request == null) | select(.title | startswith("تقرير أخطاء الأسبوع"))] | length')
+          if [ "$n" -eq 0 ]; then
+            echo "::error::مفيش تقرير أخطاء في آخر ٨ أيام — تقرير الجمعة ما اتعملش."
+            exit 1
+          fi
+          echo "ok: $n report issue(s) in the last 8 days"
