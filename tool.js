@@ -4,34 +4,77 @@ import { FORMATS as BASE_FORMATS, drawScene } from './scenes.js?v=25';
 // 4:5 is the Facebook/Instagram feed size: it is not center-cropped like 9:16.
 const FORMATS = [{ id: 'portrait', width: 1080, height: 1350 }, ...BASE_FORMATS];
 
-// Page logo stamped on every preview frame and every recorded video: small, slightly translucent, top-left, inside social safe areas.
+// التوقيع على كل فريم (معاينة وفيديو): اللوجو الكامل زي ما هو مرسوم —
+// من غير أي قص ولا دايرة ولا إطار — وفوقه/تحته سطر «رمضان كريم» ولينك الموقع،
+// كتلة واحدة في النص تحت بمسافات متساوية، ومش بتغطّي الكلام.
 const LOGO = new Image();
 LOGO.decoding = 'async';
-LOGO.src = new URL('./logo-256.webp', import.meta.url).href;
-function stampLogo(ctx, W, H) {
-  if (!LOGO.complete || !LOGO.naturalWidth) return;
+LOGO.src = new URL('./3-logo-full-640.webp', import.meta.url).href;
+const SITE = 'ramadankarym.github.io';
+
+// مقاس واحد للكتلة كلها، مشتق من أقصر ضلع، عشان تبان زي بعضها في كل المقاسات.
+// مكانها في الركن اليمين تحت: المسحراتي واقف في نص الكادر، فأي توقيع في النص
+// تحت بيلزق في إيده/طبله. الركن اليمين فاضي في كل المقاسات.
+function signatureLayout(W, H) {
   const m = Math.min(W, H);
-  const d = Math.round(m * 0.085);
-  const tall = H / W > 1.6; // 9:16 story: keep clear of the app header
-  const x = Math.round(tall ? W * 0.05 : m * 0.045);
-  const y = Math.round(tall ? H * 0.075 : m * 0.045);
+  const logo = Math.round(m * 0.082);
+  const l1 = Math.round(m * 0.032);
+  const l2 = Math.round(m * 0.026);
+  const gap = Math.round(m * 0.024);
+  const bottom = Math.round(m * 0.055);
+  const top = H - bottom - (logo + gap + l1 + gap + l2);
+  const right = W - Math.round(m * 0.05);
+  return { m, logo, l1, l2, gap, top, right };
+}
+
+function stampLogo(ctx, W, H, t, secs) {
+  const L = signatureLayout(W, H);
+  // ستارة ناعمة تحت التوقيع: بتفصل اللوجو والكلام عن المشهد من غير صندوق،
+  // زي الستارة اللي وراء نص التهنئة بالظبط.
+  const fadeTop = L.top - Math.round(L.m * 0.075);
+  const plate = ctx.createLinearGradient(0, fadeTop, 0, H);
+  plate.addColorStop(0, 'rgba(3, 10, 8, 0)');
+  plate.addColorStop(0.45, 'rgba(3, 10, 8, 0.42)');
+  plate.addColorStop(1, 'rgba(3, 10, 8, 0.80)');
   ctx.save();
-  ctx.globalAlpha = 0.74;
-  ctx.beginPath();
-  ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2);
-  ctx.closePath();
-  ctx.clip();
-  ctx.drawImage(LOGO, x, y, d, d);
+  ctx.fillStyle = plate;
+  ctx.fillRect(0, fadeTop, W, H - fadeTop);
   ctx.restore();
+  if (LOGO.complete && LOGO.naturalWidth) {
+    ctx.save();
+    ctx.globalAlpha = 0.94;
+    ctx.drawImage(LOGO, L.right - L.logo, L.top, L.logo, L.logo);
+    ctx.restore();
+  }
+  stampLink(ctx, W, H, t, secs, L);
+}
+
+// سطر «رمضان كريم» واللينك بيظهروا في آخر ثانيتين من الفيديو.
+function stampLink(ctx, W, H, t, secs, L) {
+  const total = secs || 8;
+  const show = total > 3 ? total - Math.min(2, total * 0.25) : total * 0.5;
+  if (!(t >= show)) return;
+  const fade = Math.min(1, (t - show) / 0.45);
+  const cx = L.right;
+  const y1 = L.top + L.logo + L.gap;
+  const y2 = y1 + L.l1 + L.gap;
   ctx.save();
-  ctx.globalAlpha = 0.55;
-  ctx.strokeStyle = '#e4c783';
-  ctx.lineWidth = Math.max(1, d * 0.025);
-  ctx.beginPath();
-  ctx.arc(x + d / 2, y + d / 2, d / 2 - ctx.lineWidth / 2, 0, Math.PI * 2);
-  ctx.stroke();
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'top';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+  ctx.shadowBlur = Math.round(L.m * 0.012);
+  ctx.fillStyle = '#f3ddaa';
+  ctx.globalAlpha = 0.95 * fade;
+  ctx.font = '700 ' + L.l1 + 'px Cairo, system-ui, sans-serif';
+  ctx.fillText('رمضان كريم', cx, y1);
+  ctx.globalAlpha = 0.85 * fade;
+  ctx.font = '600 ' + L.l2 + 'px ui-monospace, monospace';
+  ctx.direction = 'ltr';
+  ctx.fillText(SITE, cx, y2);
   ctx.restore();
 }
+
+
 
 const STR = {
   ar: {
@@ -669,7 +712,7 @@ function drawPin(t) {
   const ctx = mc.getContext('2d');
   if (!ctx) return;
   drawScene(ctx, state.template, w, h, t, sceneText());
-  stampLogo(ctx, w, h);
+  stampLogo(ctx, w, h, t, state.duration);
 }
 function startPreview() {
   cancelAnimationFrame(previewRaf);
@@ -683,14 +726,14 @@ function startPreview() {
   const start = performance.now();
   let n = 0;
   const tick = (now) => {
-    const t = ((now - start) / 1000) % 20;
+    const t = ((now - start) / 1000) % Math.max(3, state.duration);
     n++;
     if (pin.show) {
       // The pinned bar is on screen and the big preview is not: draw the small canvas only (~20 fps).
       if (n % 3 === 0 && !document.hidden) drawPin(t);
     } else {
       drawScene(ctx, state.template, canvas.width, canvas.height, t, sceneText());
-      stampLogo(ctx, canvas.width, canvas.height);
+      stampLogo(ctx, canvas.width, canvas.height, t, state.duration);
     }
     previewRaf = requestAnimationFrame(tick);
   };
@@ -835,7 +878,7 @@ async function generate() {
       const tick = (now) => {
         const t = (now - t0) / 1000;
         drawScene(ctx, state.template, canvas.width, canvas.height, t, text);
-        stampLogo(ctx, canvas.width, canvas.height);
+        stampLogo(ctx, canvas.width, canvas.height, t, state.duration);
         if (webcodecs) webcodecs.addFrame(canvas, t);
         const p = Math.min(100, Math.round((t / state.duration) * 100));
         setProgress(p);
@@ -909,13 +952,20 @@ function setupShare() {
   // ملفات، بننزّل الفيديو وبنقول له سطر واحد يرفقه — ممنوع نبعت لينك مكانه.
   const shareFile = async () => {
     if (!state.video) return;
+    // اللينك لازم يمشي مع الفيديو كنص حي (كابشن في واتساب/تليجرام)، مش بس
+    // مكتوب جوّه الفيديو. بعض المتصفحات بترفض files+text مع بعض، فبنجرّب
+    // التلاتة، وبعدها الملف لوحده، وبعدها نص بس — بترتيب.
+    const shareText = `${s().shareMsg} ${siteUrl()}`;
     if (canShareFiles) {
-      try {
-        await navigator.share({ files: [file], title: document.title, text: s().shareMsg });
-        $('rk-share-status').textContent = s().videoShared;
-        return;
-      } catch (error) {
-        if (error && error.name === 'AbortError') return;
+      const tries = [{ files: [file], title: document.title, text: shareText }, { files: [file], title: document.title }];
+      for (const payload of tries) {
+        try {
+          await navigator.share(payload);
+          $('rk-share-status').textContent = s().videoShared;
+          return;
+        } catch (error) {
+          if (error && error.name === 'AbortError') return;
+        }
       }
       $('rk-share-status').textContent = s().shareFailed;
       download();
@@ -930,6 +980,7 @@ function setupShare() {
   $('rk-share-status').textContent = '';
   box.hidden = false;
 }
+
 function hideResult() {
   $('rk-result').hidden = true;
   if (state.video) { URL.revokeObjectURL(state.video.url); state.video = null; }
