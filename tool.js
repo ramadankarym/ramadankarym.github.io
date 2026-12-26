@@ -60,7 +60,7 @@ const STR = {
     making: (p) => `جارٍ الإنشاء ${p}٪`,
     download: 'تحميل الفيديو',
     again: 'إنشاء نسخة جديدة',
-    meta: (v) => `${v.ext.toUpperCase()} · ${v.width}×${v.height} · ${v.secs} ثوانٍ · ${v.sizeMB} م.ب`,
+    meta: (v) => `${v.ext.toUpperCase()} · ${v.width}×${v.height} · ${v.secs} ثوانٍ · ${v.sizeMB} م.ب` + (v.ext === 'mp4' ? '' : ' — المتصفح ده مش بيسجّل MP4. لو هترفعه على فيسبوك أو إنستجرام، حوّله لـMP4 أو اعمل الفيديو من سفاري على آيفون.'),
     photo: 'صورتك في التهنئة (اختياري)',
     photoClear: 'إزالة الصورة',
     share: 'شارك التهنئة',
@@ -116,7 +116,7 @@ const STR = {
     making: (p) => `Creating ${p}%`,
     download: 'Download the video',
     again: 'Start over',
-    meta: (v) => `${v.ext.toUpperCase()} · ${v.width}×${v.height} · ${v.secs}s · ${v.sizeMB} MB`,
+    meta: (v) => `${v.ext.toUpperCase()} · ${v.width}×${v.height} · ${v.secs}s · ${v.sizeMB} MB` + (v.ext === 'mp4' ? '' : ' — this browser cannot record MP4. Convert it before uploading to Facebook or Instagram, or make it in Safari on iPhone.'),
     photo: 'Your photo in the greeting (optional)',
     photoClear: 'Remove the photo',
     share: 'Share the greeting',
@@ -468,6 +468,11 @@ const state = {
 
 function pickMime() {
   const candidates = [
+    // H.264 Baseline في MP4: كروم بيسجّله فعلًا (recMime = avc1.42001f)،
+    // وبيدعم الصوت اللي في الـstream (بيطلع opus جوّه MP4).
+    // ملاحظة: 'avc1.42E01E,mp4a.40.2' بيرمي NotSupportedError في كروم —
+    // لازم الـmime يبقى فيديو بس وسايب الصوت يتسجّل من الـstream.
+    { mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4' },
     { mime: 'video/mp4;codecs=avc1.640028,mp4a.40.2', ext: 'mp4' },
     { mime: 'video/mp4;codecs=avc1,mp4a.40.2', ext: 'mp4' },
     { mime: 'video/webm;codecs=vp9', ext: 'webm' },
