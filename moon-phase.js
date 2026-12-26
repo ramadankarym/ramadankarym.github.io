@@ -92,6 +92,22 @@
     return svg;
   }
 
+  // حركة خفيفة: الهالة بتتنفّس، والحد المنوّر بيميل درجة ونص على ٥٢ ثانية.
+  // الطور نفسه ما بيتغيّرش — الحركة على الشكل مش على الحساب. ومع
+  // prefers-reduced-motion بنوقف الاتنين ونرجع للصورة الثابتة.
+  function ensureMotion() {
+    if (document.getElementById('rk-moon-motion')) return;
+    var st = document.createElement('style');
+    st.id = 'rk-moon-motion';
+    st.textContent =
+      '@keyframes rkMoonBreathe{0%,100%{opacity:.55}50%{opacity:.95}}' +
+      '@keyframes rkMoonDrift{0%,100%{transform:rotate(-13.2deg)}50%{transform:rotate(-10.8deg)}}' +
+      '.rk-moon-bloom{animation:rkMoonBreathe 9s ease-in-out infinite}' +
+      '.rk-moon-limb{transform-origin:60px 60px;animation:rkMoonDrift 52s ease-in-out infinite}' +
+      '@media (prefers-reduced-motion: reduce){.rk-moon-bloom,.rk-moon-limb{animation:none !important}}';
+    document.head.appendChild(st);
+  }
+
   function apply() {
     // القمر الظاهر في الهيرو هو img اللي v10.js بيركّبه جوه .fx-moon.
     var img = document.querySelector('.fx-moon img');
