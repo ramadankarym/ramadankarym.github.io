@@ -76,18 +76,33 @@
   }
 
   function apply() {
-    var img = document.querySelector('img.hero-moon');
-    if (!img || !img.parentNode) return;
+    // القمر الظاهر في الهيرو هو img اللي v10.js بيركّبه جوه .fx-moon.
+    var img = document.querySelector('.fx-moon img') || document.querySelector('img.hero-moon');
+    if (!img || !img.parentNode) return false;
     var p = phase();
-    if (!p) return; // يوم ملتبس: الهلال الثابت زي ما هو
+    if (!p) return true; // يوم ملتبس: الهلال الثابت زي ما هو
     var k = litFraction(p.d, p.n);
     var svg = build(k, p.d <= p.n / 2);
     svg.setAttribute('data-hijri-day', String(p.d));
     svg.setAttribute('data-hijri-month-length', String(p.n));
     svg.setAttribute('data-illumination', k.toFixed(3));
+    svg.style.width = '100%';
+    svg.style.height = '100%';
+    svg.style.display = 'block';
     img.parentNode.replaceChild(svg, img);
+    return true;
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
-  else apply();
+  // v10.js بيركّب القمر بعدنا بشوية، فبنستنى لحد ما يظهر (بحد أقصى ٤ ثواني).
+  function start() {
+    if (apply()) return;
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries += 1;
+      if (apply() || tries > 40) clearInterval(timer);
+    }, 100);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
