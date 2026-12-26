@@ -1,10 +1,15 @@
 name: Verify Facebook posts published
 
-# Read-back only. After each slot this asks Graph for the real status of the
-# day's posts and writes it to the state branch: published, with the slot, the
-# permalink and the moment it was confirmed; scheduled, if the slot is still
-# ahead; failed, if the slot passed and the post is not published; missing, if
-# Graph no longer knows the id.
+# Read-back only. After each slot this asks the Page what it actually published
+# and writes the answer to the state branch: published, with the publish time
+# and the permalink; scheduled, if the slot is still ahead; failed, if the slot
+# passed and the post is not among the published posts.
+#
+# It reads the Page's `published_posts` edge, not the recorded id: a direct GET
+# on a recorded id fails on every post type — Meta rejects is_published and
+# permalink_url, created_time does not exist on a story, message does not exist
+# on a reel or photo, and a reel's recorded id is the video id, not the Page
+# post id.
 #
 # It cannot publish, schedule, edit or delete: GET requests only, so it can
 # never double-post. It uses the PAGE_TOKEN secret the scheduling workflow
@@ -68,6 +73,7 @@ jobs:
       - name: Read back the day's posts
         env:
           PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
+          PAGE_ID: "1466390256827471"
           ONLY_DAY: ${{ inputs.day }}
         run: node scripts/verify-post-status.mjs
 
