@@ -208,6 +208,26 @@ if (!PAGES_ONLY) {
   add('sitemap-index', 'الـ sitemap index بيشاور على sitemaps/main.xml ومتزامن مع sitemap.xml', details.length === 0, details);
 }
 
+/* ---------- ٧) كابشن كل ريل في الطابور ---------- */
+{
+  const details = [];
+  const qPath = path.join(ROOT, 'schedule/posts.json');
+  if (!fs.existsSync(qPath)) details.push('schedule/posts.json مش موجود');
+  else {
+    let q = null;
+    try { q = JSON.parse(read(qPath)); } catch (e) { details.push('schedule/posts.json مش JSON سليم: ' + e.message); }
+    if (q) {
+      const posts = Array.isArray(q) ? q : (q.posts || []);
+      const noCaption = posts
+        .filter((e) => e && e.kind === 'reel')
+        .filter((e) => !String(e.text || '').trim() && !String(e.description || '').trim())
+        .map((e) => e.id || '(بدون id)');
+      if (noCaption.length) details.push(`ريل من غير كابشن في text ولا description: ${noCaption.slice(0, 10).join(', ')}`);
+    }
+  }
+  add('reel-caption', 'كل ريل في الطابور عنده كابشن (text أو description)', details.length === 0, details);
+}
+
 /* ---------- المخرجات ---------- */
 const familyCount = new Map();
 for (const p of pages) familyCount.set(p.family, (familyCount.get(p.family) || 0) + 1);

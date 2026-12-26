@@ -159,7 +159,9 @@ async function main() {
     return;
   }
 
-  const { text, dropped } = fitCaption(entry.text || "");
+  // الكاتب مش ثابت: ٢٤ ديسمبر كتب الكابشن في text، و٢٥ ديسمبر كتبه في description.
+  // الاتنين مقبولين — نقرا text الأول وبعدين description.
+  const { text, dropped } = fitCaption(entry.text || entry.description || "");
   if (dropped.length) console.log(`dropped ${dropped.length} hashtag(s) over Buffer's 5 limit: ${dropped.join(" ")}`);
   if (!text) fail(`${wanted} has no caption text`);
 
