@@ -896,14 +896,7 @@ function siteUrl() {
 function setupShare() {
   const box = $('rk-share');
   if (!box) return;
-  const url = siteUrl() + (siteUrl().includes('?') ? '&' : '?') + 's=share';
-  const msg = `${s().shareMsg} ${url}`;
-  if (state.lang === 'en') { $('rk-share-wa').textContent = 'WhatsApp'; $('rk-share-fb').textContent = 'Facebook'; $('rk-share-tg').textContent = 'Telegram'; }
-  $('rk-share-wa').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
-  $('rk-share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-  $('rk-share-tg').href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(s().shareMsg)}`;
   const shareVideoBtn = $('rk-share-video');
-  const waBtn = $('rk-share-wa');
   let file = null;
   try {
     const type = state.video.blob.type || (state.video.ext === 'mp4' ? 'video/mp4' : 'video/webm');
@@ -934,15 +927,6 @@ function setupShare() {
 
   shareVideoBtn.hidden = false;
   shareVideoBtn.onclick = shareFile;
-  if (waBtn) {
-    waBtn.removeAttribute('href');
-    waBtn.removeAttribute('target');
-    waBtn.removeAttribute('rel');
-    waBtn.setAttribute('role', 'button');
-    waBtn.setAttribute('tabindex', '0');
-    waBtn.onclick = (e) => { e.preventDefault(); shareFile(); };
-    waBtn.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shareFile(); } };
-  }
   $('rk-share-status').textContent = '';
   box.hidden = false;
 }
@@ -1098,7 +1082,8 @@ function renderControls() {
   $('rk-voice-hint').textContent = t.voiceHint;
   applySizeLang();
   setVoiceUi(audio.rec ? 'recording' : audio.voice ? 'ready' : 'idle');
-  $('t-share').textContent = t.share;
+  const shareLabel = $('t-share');
+  if (shareLabel) shareLabel.textContent = t.share;
   $('t-share-video').textContent = t.shareVideo;
   $('t-download').textContent = t.download;
   $('t-again').textContent = t.again;
