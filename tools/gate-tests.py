@@ -153,6 +153,91 @@ value_case("بيقول إن فيه كابشنات مكررة", True,
            lambda: any("بيشاور على نفس الملف أو مكرر" in d for d in _captions_counts()))
 
 
+# ---- كابشنات معلنة كـdict + نوع الكابشن (بند ٥٦ / ٦٢ / ٦٣) ----
+
+_CAP_KINDS = ["instagram", "tiktok", "youtube", "facebook", "x", "telegram", "story", "whatsapp"]
+
+
+def _cap_dict_pkg(missing=None, wa_without_hashtag=False, as_list=False, bad_shape=False,
+                  wa_name="cap_whatsapp.txt"):
+    """باقة فيها ٩ كابشنات معلنة؛ شكل الإعلان هو اللي بيتغيّر في كل حالة."""
+    pkg = Path(tempfile.mkdtemp(prefix="gate_capsdict_"))
+    files = {"cap_main.txt": _CAP_GOOD}
+    for kind in _CAP_KINDS:
+        text = _CAP_GOOD
+        if kind == "whatsapp" and wa_without_hashtag:
+            text = _CAP_GOOD.replace("#رمضان\n", "")
+        files[wa_name if kind == "whatsapp" else f"cap_{kind}.txt"] = text
+    for name, text in files.items():
+        if name == missing:
+            continue
+        (pkg / name).write_text(text, encoding="utf-8")
+    if bad_shape:
+        decl = 7
+    elif as_list:
+        decl = [wa_name if kind == "whatsapp" else f"cap_{kind}.txt" for kind in _CAP_KINDS]
+    else:
+        decl = {kind: (wa_name if kind == "whatsapp" else f"cap_{kind}.txt") for kind in _CAP_KINDS}
+    manifest = {
+        "caption_file": "cap_main.txt",
+        "caption_files": decl,
+        "counter": {"days": 44, "publish_at": "2026-12-24T19:00:00+02:00"},
+        "credits": {"clips": "كروت المشروع", "audio": "صوت مطر: Pixabay (DRAGON-STUDIO)",
+                    "fonts": "خطوط: Tajawal"},
+    }
+    return gate.check_captions_all(pkg, manifest, CaptionOpts())
+
+
+case("caption_files كـdict بتسعة كابشن = التسعة كلهم اتفحصوا (بند ٦٢)", True,
+     lambda: _cap_dict_pkg().ok)
+
+value_case("العدّاد بيقول ٩ معلنة و٩ اتفحصت", True, lambda: any(
+    "كابشنات معلنة: ٩" in d and "ملفات مختلفة اتفحصت: ٩" in d for d in _cap_dict_pkg().details))
+
+case("dict معلن فيه ملف مش موجود = FAIL", False, lambda: _cap_dict_pkg(missing="cap_tiktok.txt").ok)
+
+case("كابشن واتساب من غير هاشتاج = PASS (بند ٦٣)", True,
+     lambda: _cap_dict_pkg(wa_without_hashtag=True).ok)
+
+case("نفس النص من غير هاشتاج في كابشن عادي = FAIL (الهاشتاج مطلوب)", False,
+     lambda: _cap_dict_pkg(wa_without_hashtag=True, as_list=True, wa_name="cap_plain.txt").ok)
+
+case("إعلان كابشن شكله مش مفهوم = FAIL مش تنبيه (بند ٥٦)", False,
+     lambda: _cap_dict_pkg(bad_shape=True).ok)
+
+
+def _wa_kind_direct(kind):
+    """نداء مباشر على check_caption بنوع معلن — من غير ما نعدّي على عدّاد الملفات."""
+    opts = CaptionOpts()
+    opts.caption_kind = kind
+    opts.caption_name = "cap_wa_channel.txt"
+    manifest = {"credits": {"clips": "كروت المشروع", "audio": "صوت مطر: Pixabay (DRAGON-STUDIO)",
+                            "fonts": "خطوط: Tajawal"}}
+    return gate.check_caption(Path("."), manifest, _CAP_GOOD.replace("#رمضان\n", ""), opts).ok
+
+
+case("check_caption بنوع whatsapp من غير هاشتاج = PASS (بند ٦٣)", True,
+     lambda: _wa_kind_direct("whatsapp"))
+case("check_caption بنوع instagram من غير هاشتاج = FAIL (القاعدة الافتراضية)", False,
+     lambda: _wa_kind_direct("instagram"))
+
+
+def _pkg_config_backdoor():
+    """باقة بتحط gate_config.json بيقول إن instagram من غير هاشتاج — لازم يتجاهله."""
+    pkg = Path(tempfile.mkdtemp(prefix="gate_cfg_"))
+    (pkg / "caption.txt").write_text(_CAP_GOOD.replace("#رمضان\n", ""), encoding="utf-8")
+    (pkg / "gate_config.json").write_text(
+        '{"caption_kinds": {"instagram": {"hashtag": false}}}', encoding="utf-8")
+    manifest = {"caption_file": "caption.txt", "caption_files": {"instagram": "caption.txt"},
+                "credits": {"clips": "كروت المشروع", "audio": "صوت مطر: Pixabay (DRAGON-STUDIO)",
+                            "fonts": "خطوط: Tajawal"}}
+    return gate.check_captions_all(pkg, manifest, CaptionOpts()).ok
+
+
+case("الباقة بتحاول تلغي الهاشتاج بـgate_config.json جوه الباقة = FAIL (باب خلفي)", False,
+     _pkg_config_backdoor)
+
+
 # ---- اللوجو المرجعي مثبّت ببصمة (بند ٥٧) ----
 
 def _logo_wrong_template():
