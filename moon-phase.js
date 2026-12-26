@@ -44,7 +44,8 @@
     var C = 60;
     var shift = 2 * R * k * (waxing ? -1 : 1); // متزايد: النور على اليمين
     var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('class', 'hero-moon');
+    // مش بنستخدم كلاس hero-moon: v10.css بيخفيه بـdisplay:none !important.
+    svg.setAttribute('class', 'rk-moon-phase');
     svg.setAttribute('viewBox', '0 0 120 120');
     svg.setAttribute('width', '120');
     svg.setAttribute('height', '120');
