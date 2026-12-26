@@ -850,9 +850,19 @@ def check_audio(pkg, manifest, opts):
 
     has_media = any(str(f.get("kind", "")).lower() in ("video", "audio")
                     for f in manifest.get("files", []))
+    no_audio = audio.get("no_audio") is True
+    reason = str(audio.get("reason") or "").strip()
+    if no_audio and has_media:
+        return Result("audio", "الصوت: مفيش وسائط في الباقة", False,
+                      ["no_audio = true في باقة فيها فيديو أو صوت — الاستثناء للباقات اللي مفيهاش وسائط بس"],
+                      fix="شيل no_audio وسجّل مصادر الصوت الحقيقية")
     if not has_media:
+        if len(reason) < 3:
+            return Result("audio", "الصوت: مفيش وسائط في الباقة", False,
+                          ["الباقة ملهاش فيديو ولا صوت، ومفيش audio.reason مكتوب"],
+                          fix="اكتب audio.reason: نوع الباقة اللي مفيهاش صوت، مثال «بوست صورة ثابتة — مفيش فيديو»")
         return Result("audio", "الصوت: مفيش وسائط في الباقة", True,
-                      ["الباقة ملهاش فيديو ولا صوت — فحص الصوت مش منطبق"])
+                      ["الباقة ملهاش فيديو ولا صوت — فحص الصوت مش منطبق. السبب: " + reason])
 
     if not sources:
         ok = False
