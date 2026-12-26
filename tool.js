@@ -807,29 +807,45 @@ async function generate() {
   }
   const t0 = performance.now();
   const text = sceneText();
-  await new Promise((resolve) => {
-    const tick = (now) => {
-      const t = (now - t0) / 1000;
-      drawScene(ctx, state.template, canvas.width, canvas.height, t, text);
-      stampLogo(ctx, canvas.width, canvas.height);
-      if (webcodecs) webcodecs.addFrame(canvas, t);
-      const p = Math.min(100, Math.round((t / state.duration) * 100));
-      setProgress(p);
-      $('rk-make-label').textContent = s().making(s().arNum(p));
-      if (t < state.duration) requestAnimationFrame(tick); else resolve();
-    };
-    requestAnimationFrame(tick);
-  });
+  const bail = (message) => {
+    state.recording = false;
+    try { if (wakeLock) wakeLock.release(); } catch { /* already released */ }
+    if (hint) hint.remove();
+    makeBtn.disabled = false;
+    $('rk-make-label').textContent = s().make;
+    setProgress(null);
+    stream.getTracks().forEach((tr) => tr.stop());
+    if (sound) sound.stop();
+    startPreview();
+    $('rk-unsupported').hidden = false;
+    $('rk-unsupported').textContent = message || s().unsupported;
+  };
   let blob = null;
   let ext = picked.ext;
-  if (webcodecs) {
-    blob = await webcodecs.stop();
-    ext = 'mp4';
-  } else {
-    rec.stop();
-    await done;
-    blob = new Blob(chunks, { type: picked.mime.split(';')[0] });
-  }
+  try {
+    await new Promise((resolve) => {
+      const tick = (now) => {
+        const t = (now - t0) / 1000;
+        drawScene(ctx, state.template, canvas.width, canvas.height, t, text);
+        stampLogo(ctx, canvas.width, canvas.height);
+        if (webcodecs) webcodecs.addFrame(canvas, t);
+        const p = Math.min(100, Math.round((t / state.duration) * 100));
+        setProgress(p);
+        $('rk-make-label').textContent = s().making(s().arNum(p));
+        if (t < state.duration) requestAnimationFrame(tick); else resolve();
+      };
+      requestAnimationFrame(tick);
+    });
+    if (webcodecs) {
+      blob = await webcodecs.stop();
+      ext = 'mp4';
+    } else {
+      rec.stop();
+      await done;
+      blob = new Blob(chunks, { type: picked.mime.split(';')[0] });
+    }
+  } catch { blob = null; }
+  if (!blob || !blob.size) { bail(); return; }
   state.video = {
     url: URL.createObjectURL(blob), blob, ext, noSound: mp4Silent && !!sound,
     sizeMB: (blob.size / (1024 * 1024)).toFixed(1),
