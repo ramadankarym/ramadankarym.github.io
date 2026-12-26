@@ -42,10 +42,12 @@
     return Math.min(1, Math.max(0.18, k));
   }
 
-  function build(phase, k, waxing) {
+  function build(k, waxing) {
     var R = 50;
-    // نص القطر الأفقي للحد الفاصل: بيرسم القوس الحقيقي بين الجزء المنوّر والداكن.
-    var a = Math.abs(Math.cos(phase)) * R;
+    // نص القطر الأفقي للحد الفاصل. لازم يتقاس من نفس النسبة المرسومة k
+    // (a/R = |1−2k|): لو اتقاس من الطور الخام، اليوم اللي النسبة بتتقصّ فيه
+    // بيرسم قوس على الليمب بالظبط والنور بيختفي خالص.
+    var a = Math.abs(1 - 2 * k) * R;
     var limbSweep = waxing ? 1 : 0;                       // الليمب المنوّر: يمين ولا شمال
     var backSweep = waxing ? (k < 0.5 ? 0 : 1) : (k < 0.5 ? 1 : 0);
     var litPath = 'M 60 10 A 50 50 0 0 ' + limbSweep + ' 60 110 A ' + a.toFixed(2) + ' 50 0 0 ' + backSweep + ' 60 10 Z';
@@ -116,12 +118,12 @@
     var p = phase();
     if (!p) return true; // يوم ملتبس: الهلال الثابت زي ما هو
     var k = litFraction(p.d, p.n);
-    var ph = (2 * Math.PI * (p.d - 1)) / p.n; // مش phase: الاسم ده لدالة الطور فوق
     ensureMotion();
-    var svg = build(ph, k, p.d <= p.n / 2);
+    var svg = build(k, p.d <= p.n / 2);
     svg.setAttribute('data-hijri-day', String(p.d));
     svg.setAttribute('data-hijri-month-length', String(p.n));
     svg.setAttribute('data-illumination', k.toFixed(3));
+    svg.setAttribute('data-illumination-real', ((1 - Math.cos((2 * Math.PI * (p.d - 1)) / p.n)) / 2).toFixed(3));
     svg.style.width = '100%';
     svg.style.height = '100%';
     svg.style.display = 'block';
