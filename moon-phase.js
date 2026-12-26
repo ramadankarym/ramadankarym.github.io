@@ -42,7 +42,9 @@
   function build(k, waxing) {
     var R = 52;
     var C = 60;
-    var shift = 2 * R * k * (waxing ? -1 : 1); // متزايد: النور على اليمين
+    // الاتجاه على نفس اتجاه هلال البراند اللي كان في الصفحة: النور على الشمال
+    // وهو متزايد، وينقلب على اليمين بعد البدر.
+    var shift = 2 * R * k * (waxing ? 1 : -1);
     var svg = document.createElementNS(NS, 'svg');
     // مش بنستخدم كلاس hero-moon: v10.css بيخفيه بـdisplay:none !important.
     svg.setAttribute('class', 'rk-moon-phase');
@@ -70,11 +72,28 @@
           '<circle cx="' + (C + shift).toFixed(2) + '" cy="60" r="50" fill="#000"/>' +
         '</mask>' +
       '</defs>' +
-      '<circle cx="60" cy="60" r="60" fill="url(#rkMoonBloom)"/>' +
-      '<g transform="rotate(-16 60 60)">' +
+      '<circle class="rk-moon-bloom" cx="60" cy="60" r="60" fill="url(#rkMoonBloom)"/>' +
+      '<g class="rk-moon-limb" transform="rotate(-16 60 60)">' +
         '<circle cx="60" cy="60" r="50" fill="url(#rkMoonBody)" mask="url(#rkMoonMask)"/>' +
       '</g>';
     return svg;
+  }
+
+
+  // حركة خفيفة: الهالة بتتنفّس، والحد المنوّر بيميل درجتين ونص على ٤٦ ثانية.
+  // الطور نفسه ما بيتغيّرش — الحركة على الشكل مش على الحساب. ومع
+  // prefers-reduced-motion بنوقف الاتنين ونرجع للصورة الثابتة.
+  function ensureMotion() {
+    if (document.getElementById('rk-moon-motion')) return;
+    var st = document.createElement('style');
+    st.id = 'rk-moon-motion';
+    st.textContent =
+      '@keyframes rkMoonBreathe{0%,100%{opacity:.55}50%{opacity:.95}}' +
+      '@keyframes rkMoonDrift{0%,100%{transform:rotate(-17.6deg)}50%{transform:rotate(-14.4deg)}}' +
+      '.rk-moon-bloom{animation:rkMoonBreathe 9s ease-in-out infinite}' +
+      '.rk-moon-limb{transform-origin:60px 60px;animation:rkMoonDrift 46s ease-in-out infinite}' +
+      '@media (prefers-reduced-motion: reduce){.rk-moon-bloom,.rk-moon-limb{animation:none !important}}';
+    document.head.appendChild(st);
   }
 
   function apply() {
@@ -84,6 +103,7 @@
     var p = phase();
     if (!p) return true; // يوم ملتبس: الهلال الثابت زي ما هو
     var k = litFraction(p.d, p.n);
+    ensureMotion();
     var svg = build(k, p.d <= p.n / 2);
     svg.setAttribute('data-hijri-day', String(p.d));
     svg.setAttribute('data-hijri-month-length', String(p.n));
