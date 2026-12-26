@@ -60,7 +60,7 @@
     <script src="./pi-signin.js?v=7" defer></script>
     <script src="./v10.js?v=29" type="module"></script>
     <script>
-    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('./'+(k==='daily'?'daily-card.js?v=24':'tool.js?v=33'));}
+    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('./'+(k==='daily'?'daily-card.js?v=24':'tool.js?v=34'));}
     function all(){load('daily');load('tool')}
     var ia=0,pend=[];function touch(){if(ia)return;ia=1;['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){removeEventListener(t,touch)});pend.forEach(load)}
     ['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){addEventListener(t,touch,{passive:true})});
