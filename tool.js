@@ -469,25 +469,6 @@ const state = {
   sizes: { opener: 1, line1: 1, line2: 1, closing: 1, name: 1 }, sizeMode: 'auto',
 };
 
-function pickMime() {
-  const candidates = [
-    { mime: 'video/mp4;codecs=avc1.640028,mp4a.40.2', ext: 'mp4' },
-    { mime: 'video/mp4;codecs=avc1,mp4a.40.2', ext: 'mp4' },
-    { mime: 'video/webm;codecs=vp9', ext: 'webm' },
-    { mime: 'video/webm;codecs=vp8', ext: 'webm' },
-    { mime: 'video/webm', ext: 'webm' },
-  ];
-  if (typeof MediaRecorder === 'undefined') return { mime: '', ext: '' };
-  // Plain 'video/mp4' is VP9-in-MP4 on Chrome, which iMessage and Facebook reject. Only trust it on Safari (H.264).
-  const ua = navigator.userAgent || '';
-  const isIOS = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  if (isIOS) { candidates.length = 0; candidates.push({ mime: 'video/mp4', ext: 'mp4' }, { mime: 'video/webm', ext: 'webm' }); }
-  if (/safari/i.test(ua) && !/chrome|chromium|android|edg|fxios/i.test(ua)) candidates.splice(2, 0, { mime: 'video/mp4', ext: 'mp4' });
-  for (const c of candidates) {
-    try { if (MediaRecorder.isTypeSupported(c.mime)) return c; } catch { /* keep looking */ }
-  }
-  return { mime: '', ext: '' };
-}
 
 let fontReady = null;
 // ---- H.264 + AAC in MP4 through WebCodecs -------------------------------
@@ -715,8 +696,7 @@ function setProgress(p) {
 
 async function generate() {
   if (state.recording) return;
-  const picked = pickMime();
-  if (!picked.mime) {
+  if (typeof MediaRecorder === 'undefined' && typeof VideoEncoder === 'undefined') {
     $('rk-unsupported').hidden = false;
     $('rk-unsupported').textContent = s().unsupported;
     return;
@@ -754,22 +734,75 @@ async function generate() {
   const iosish = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
   const caps = await probeMp4Aac();
   let webcodecs = null;
-  // Safari يطلع MP4 بصوت AAC بنفسه، فمنلمسش مساره. كروم/إيدج بيسجّلوا Opus
-  // جوّه MP4 (واتساب ما بيقبلوش)، فبنستخدم WebCodecs لما AAC متاح.
+  // Safari بيطلع MP4 بصوت AAC بنفسه. كروم/إيدج بيسجّلوا Opus جوّه MP4 وواتساب
+  // ما بيقبلوش، فبنستخدم WebCodecs لما AAC متاح.
   if (!iosish && caps.video && caps.audio && typeof MediaStreamTrackProcessor !== 'undefined') {
     try {
       webcodecs = await startAacMp4({ width: f.width, height: f.height, codec: caps.video, videoBitrate: 8000000, audioTrack: sound ? sound.track : null });
     } catch { webcodecs = null; }
   }
-  // لو AAC مش متاح وملفنا هيطلع MP4، منضيفش مسار صوت خالص: الوثيقة بتسمح
-  // بـ«no audio stream»، وده أصدق من ملف بيدّعي إن فيه صوت واتساب بيرفضه.
-  const mp4Silent = !webcodecs && !iosish && picked.ext === 'mp4';
+  const bits = iosish ? 4000000 : 8000000;
+  // isTypeSupported بيكدب: بيرجّع true لـmime والمسجّل نفسه بيرمي NotSupportedError.
+  // فبنبني المسجّل فعلًا ونجرّب اللي بعده لو رمى.
+  const builds = (c) => {
+    const tracks = [...stream.getVideoTracks()];
+    if (c.audio && sound) tracks.push(sound.track);
+    return new MediaRecorder(new MediaStream(tracks), { mimeType: c.mime, videoBitsPerSecond: bits });
+  };
+  const firstThatBuilds = (list) => {
+    for (const c of list) {
+      try { if (!MediaRecorder.isTypeSupported(c.mime)) continue; } catch { continue; }
+      try { return { rec: builds(c), mime: c.mime, ext: c.ext }; } catch { /* lied: next */ }
+    }
+    return null;
+  };
+  let pickedRec = null;
+  let mp4Silent = false;
   if (!webcodecs) {
-    if (sound && !mp4Silent) stream.addTrack(sound.track);
-    var rec = new MediaRecorder(stream, { mimeType: picked.mime, videoBitsPerSecond: iosish ? 4000000 : 8000000 });
-    var chunks = [];
-    var done = new Promise((resolve) => { rec.onstop = resolve; });
+    if (iosish) {
+      pickedRec = firstThatBuilds([
+        { mime: 'video/mp4', ext: 'mp4', audio: true },
+        { mime: 'video/mp4;codecs=avc1', ext: 'mp4', audio: true },
+        { mime: 'video/webm', ext: 'webm', audio: true },
+      ]);
+    }
+    if (!pickedRec) {
+      // MP4 من غير مسار صوت: H.264 بس، وده اللي واتساب بيسمح بيه.
+      pickedRec = firstThatBuilds([
+        { mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4', audio: false },
+        { mime: 'video/mp4;codecs=avc1', ext: 'mp4', audio: false },
+      ]);
+      if (pickedRec) mp4Silent = !!sound;
+    }
+    if (!pickedRec) {
+      pickedRec = firstThatBuilds([
+        { mime: 'video/webm;codecs=vp9', ext: 'webm', audio: true },
+        { mime: 'video/webm;codecs=vp8', ext: 'webm', audio: true },
+        { mime: 'video/webm', ext: 'webm', audio: true },
+      ]);
+    }
+  }
+  if (!webcodecs && !pickedRec) {
+    state.recording = false;
+    try { if (wakeLock) wakeLock.release(); } catch { /* already released */ }
+    if (hint) hint.remove();
+    makeBtn.disabled = false;
+    $('rk-make-label').textContent = s().make;
+    setProgress(null);
+    stream.getTracks().forEach((tr) => tr.stop());
+    if (sound) sound.stop();
+    startPreview();
+    $('rk-unsupported').hidden = false;
+    $('rk-unsupported').textContent = s().unsupported;
+    return;
+  }
+  const rec = pickedRec ? pickedRec.rec : null;
+  const picked = pickedRec ? { mime: pickedRec.mime, ext: pickedRec.ext } : { mime: 'video/mp4', ext: 'mp4' };
+  const chunks = [];
+  let done = null;
+  if (rec) {
     rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    done = new Promise((resolve) => { rec.onstop = resolve; });
     rec.start(250);
   }
   const t0 = performance.now();
@@ -797,10 +830,6 @@ async function generate() {
     await done;
     blob = new Blob(chunks, { type: picked.mime.split(';')[0] });
   }
-  try { if (wakeLock) wakeLock.release(); } catch { /* already released */ }
-  if (hint) hint.remove();
-  stream.getTracks().forEach((tr) => tr.stop());
-  if (sound) sound.stop();
   state.video = {
     url: URL.createObjectURL(blob), blob, ext, noSound: mp4Silent && !!sound,
     sizeMB: (blob.size / (1024 * 1024)).toFixed(1),
