@@ -79,6 +79,7 @@ function runGuard(id, title, cmd, args) {
 if (!PAGES_ONLY) {
   runGuard('share-wa', 'سطر زر واتساب في كل صفحة', process.execPath, ['tools/share/apply.mjs', '--check']);
   runGuard('imsakiyya-guard', 'حارس الإمساكية', process.execPath, ['tools/imsakiyya/guard.mjs']);
+  runGuard('sitemap-lastmod', 'lastmod كل لينك = تاريخ آخر كوميت للملف', process.execPath, ['tools/sitemap/lastmod.mjs', '--check']);
   runGuard('ru-pages', 'فحص صفحات روسيا', process.execPath, ['tools/ru/check.mjs']);
 }
 
