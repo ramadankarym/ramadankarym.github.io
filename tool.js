@@ -720,10 +720,24 @@ function setProgress(p) {
 function videoSupport() {
   if (typeof MediaRecorder === 'undefined' && typeof VideoEncoder === 'undefined') return 'none';
   if (typeof HTMLCanvasElement === 'undefined' || !HTMLCanvasElement.prototype.captureStream) return 'stream';
-  if (typeof MediaRecorder === 'undefined') return 'codec';
-  const mimes = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
-  for (const m of mimes) { try { if (MediaRecorder.isTypeSupported(m)) return 'ok'; } catch { /* next */ } }
-  return 'codec';
+  // ملاحظة: مش بنقرر من isTypeSupported هنا. في متصفحات قديمة بترجّع false لكل الصيغ
+  // وبعدين تسجّل بصيغة افتراضية شغالة، فالقرار الحقيقي في firstThatBuilds.
+  return 'ok';
+}
+
+// تسجيل من غير ما نعلن صيغة: بعض المتصفحات بترفض التصريح وبعدين تسجّل بصيغة افتراضية.
+function defaultRecorder(tracks) {
+  try {
+    const rec = new MediaRecorder(new MediaStream(tracks));
+    const mime = rec.mimeType || '';
+    const base = mime.split(';')[0].trim().toLowerCase();
+    if (!base) return null;
+    let ext = 'webm';
+    if (base.indexOf('mp4') >= 0) ext = 'mp4';
+    else if (base.indexOf('matroska') >= 0) ext = 'mkv';
+    else if (base.indexOf('3gpp') >= 0) ext = '3gp';
+    return { rec, mime, ext };
+  } catch { return null; }
 }
 
 function cardFileName() {
@@ -854,10 +868,19 @@ async function generate() {
     }
     if (!pickedRec) {
       pickedRec = firstThatBuilds([
-        { mime: 'video/webm;codecs=vp9', ext: 'webm', audio: true },
         { mime: 'video/webm;codecs=vp8', ext: 'webm', audio: true },
+        { mime: 'video/webm;codecs=vp9', ext: 'webm', audio: true },
+        { mime: 'video/webm;codecs=h264', ext: 'webm', audio: true },
+        { mime: 'video/x-matroska;codecs=avc1', ext: 'mkv', audio: true },
+        { mime: 'video/3gpp', ext: '3gp', audio: true },
         { mime: 'video/webm', ext: 'webm', audio: true },
       ]);
+    }
+    if (!pickedRec) {
+      // آخر محاولة: من غير mimeType خالص، ونقرا الصيغة اللي المتصفح اختارها.
+      const tracks = [...stream.getVideoTracks()];
+      if (sound) tracks.push(sound.track);
+      pickedRec = defaultRecorder(tracks);
     }
   }
   if (!webcodecs && !pickedRec) {
