@@ -104,11 +104,13 @@ jobs:
           # بتاعته — من غيره كوميت واحد بيحط الموسم كله على Buffer مرة واحدة.
           # كوميت على posts.json من غير ريل (كارت أو ستوري بس) مش خطأ: مفيش
           # حاجة نجدولها. grep بيرجع ١ لما مفيش تطابق، وpipefail بيحوّله لفشل،
-          # فبنقول || true على السلسلة كلها بعد ما ضمنّا إن git diff نجح فوق.
-          ids=$(printf '%s\n' "$diff_out" \
+          # فبنقول || true على سلسلة الـgrep بس. الـnode لوحده من غير || true:
+          # لو وقع، الـrun لازم يطلع أحمر — run أخضر من غير جدول ولا بوست أسوأ
+          # من run أحمر.
+          matches=$(printf '%s\n' "$diff_out" \
                 | grep -E '^\+' | grep -oE '"id": *"[^"]+"' | sed -E 's/.*"([^"]+)"$/\1/' \
-                | grep -E -- '-reel$' | sort -u \
-                | node -e '
+                | grep -E -- '-reel$' | sort -u || true)
+          ids=$(printf '%s\n' "$matches" | node -e '
                     const ids = require("fs").readFileSync(0, "utf8").split(/\s+/).filter(Boolean);
                     const now = Date.now();
                     const back = now - Number(process.env.WINDOW_BACK_H || 36) * 3600 * 1000;
@@ -118,7 +120,7 @@ jobs:
                       return !Number.isNaN(t) && t > back && t < fwd;
                     });
                     process.stdout.write(keep.join(" "));
-                  ' || true)
+                  ')
           echo "ids=$ids" >> "$GITHUB_OUTPUT"
           echo "reel ids in this commit: ${ids:-none}"
 
