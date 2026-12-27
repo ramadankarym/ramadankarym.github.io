@@ -131,23 +131,34 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 .adhkar-card .ac-go { flex: none; color: #e4c783; font-size: 20px; unicode-bidi: bidi-override; direction: ltr; }
 .adhkar-card:focus-visible { outline: 2px solid #f5deb0; outline-offset: 3px; }
 .muallem-wrap { display: flex; justify-content: center; margin: 0 16px 26px; }
-.muallem-card { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; max-width: 560px; padding: 18px 18px 16px; border: 1px solid rgba(228, 199, 131, .55); border-radius: 20px; color: inherit; text-decoration: none; overflow: hidden; background: radial-gradient(130% 150% at 50% -30%, rgba(228, 199, 131, .2), rgba(228, 199, 131, .03) 62%), linear-gradient(160deg, rgba(13, 45, 36, .95), rgba(7, 24, 20, .97)); box-shadow: 0 18px 38px rgba(0, 0, 0, .4), inset 0 0 0 1px rgba(228, 199, 131, .09); }
-.muallem-card::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(228, 199, 131, .22); border-radius: 15px; pointer-events: none; }
-.muallem-card .mc-seal { position: relative; flex: none; width: 58px; height: 58px; display: grid; place-items: center; color: #f0d796; }
-.muallem-card .mc-seal .mc-star { position: absolute; inset: 0; width: 100%; height: 100%; }
-.muallem-card .mc-seal .mc-book { position: relative; width: 25px; height: 25px; color: #f5deb0; }
-.muallem-card .mc-body { position: relative; flex: 1; min-width: 0; text-align: right; }
-.muallem-card .mc-tag { display: inline-block; margin-bottom: 5px; padding: 2px 9px; border-radius: 999px; background: linear-gradient(135deg, #f0d796, #d9b45f); color: #241a05; font-size: 11px; font-weight: 800; }
-.muallem-card h2 { margin: 0; font-family: "Amiri", serif; font-size: 23px; line-height: 1.35; color: #f5deb0; }
-.muallem-card .mc-sub { display: block; margin-top: 3px; color: #b9cabd; font-size: 13.5px; line-height: 1.7; }
-.muallem-card .mc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
-.muallem-card .mc-chips span { padding: 3px 9px; border: 1px solid rgba(228, 199, 131, .3); border-radius: 999px; color: #e4c783; font-size: 12px; font-weight: 700; }
-.muallem-card .mc-go { position: relative; flex: none; color: #e4c783; font-size: 22px; unicode-bidi: bidi-override; direction: ltr; }
-.muallem-card:hover { border-color: rgba(228, 199, 131, .8); }
+@font-face { font-family: "Amiri Quran"; font-style: normal; font-weight: 400; font-display: swap; src: url(/amiri-quran-ar.woff2) format("woff2"); }
+.muallem-card { position: relative; display: block; width: 100%; max-width: 560px; padding: 0; border: 1px solid rgba(228, 199, 131, .62); border-radius: 24px; overflow: hidden; color: inherit; text-decoration: none; isolation: isolate; background: radial-gradient(120% 130% at 50% -30%, rgba(228, 199, 131, .26), rgba(228, 199, 131, .02) 58%), linear-gradient(165deg, #0e3227, #061a15 70%); box-shadow: 0 24px 48px rgba(0, 0, 0, .45), 0 0 0 1px rgba(228, 199, 131, .06), inset 0 1px 0 rgba(255, 255, 255, .05); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, border-color .35s; }
+.muallem-card:hover { transform: translateY(-3px); border-color: rgba(240, 215, 150, .9); box-shadow: 0 30px 60px rgba(0, 0, 0, .55), 0 0 28px rgba(228, 199, 131, .18); }
+.muallem-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .13; background-image: repeating-linear-gradient(45deg, rgba(228, 199, 131, .5) 0 1px, transparent 1px 10px), repeating-linear-gradient(-45deg, rgba(228, 199, 131, .5) 0 1px, transparent 1px 10px); -webkit-mask-image: radial-gradient(120% 100% at 50% 0%, #000 0%, transparent 72%); mask-image: radial-gradient(120% 100% at 50% 0%, #000 0%, transparent 72%); }
 .muallem-card:focus-visible { outline: 2px solid #f5deb0; outline-offset: 3px; }
-@media (max-width: 420px) {
- .muallem-card { padding: 16px 14px 14px; gap: 11px; } .muallem-card .mc-seal { width: 50px; height: 50px; } .muallem-card h2 { font-size: 21px; } 
-}
+.mc-frame { position: absolute; inset: 7px; border: 1px solid rgba(228, 199, 131, .3); border-radius: 18px; pointer-events: none; }
+.mc-frame::before, .mc-frame::after { content: "\2726"; position: absolute; color: rgba(240, 215, 150, .85); font-size: 9px; line-height: 1; }
+.mc-frame::before { top: -5px; inset-inline-start: 20px; }
+.mc-frame::after { bottom: -5px; inset-inline-end: 20px; }
+.mc-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255, 240, 200, .15) 50%, transparent 60%); background-size: 280% 100%; animation: mcShine 7s ease-in-out infinite; }
+@keyframes mcShine { 0%, 55% { background-position: 180% 0; } 80%, 100% { background-position: -60% 0; } }
+.mc-in { position: relative; display: block; padding: 18px 18px 0; }
+.mc-head { display: flex; align-items: center; gap: 13px; }
+.mc-seal { position: relative; flex: none; width: 56px; height: 56px; display: grid; place-items: center; color: #f0d796; }
+.mc-seal::before { content: ""; position: absolute; inset: 7px; border-radius: 13px; transform: rotate(45deg); background: linear-gradient(135deg, rgba(240, 215, 150, .18), rgba(217, 180, 95, .04)); border: 1px solid rgba(228, 199, 131, .45); }
+.mc-star { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .8; }
+.mc-book { position: relative; width: 23px; height: 23px; color: #f5deb0; }
+.mc-body { flex: 1; min-width: 0; text-align: right; }
+.mc-tag { display: inline-block; margin-bottom: 4px; padding: 2px 10px; border-radius: 999px; background: linear-gradient(135deg, #f0d796, #d9b45f); color: #241a05; font-size: 11px; font-weight: 800; }
+.muallem-card h2 { margin: 0; font-family: "Amiri", serif; font-size: 26px; line-height: 1.3; font-weight: 700; background: linear-gradient(180deg, #fff3d0, #e8c987 68%, #cfae6b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mc-sub { display: block; margin: 9px 2px 0; color: #b9cabd; font-size: 13px; line-height: 1.6; text-align: right; }
+.mc-ayah { display: block; margin: 12px 2px 0; padding-top: 11px; text-align: center; border-top: 1px solid rgba(228, 199, 131, .16); }
+.mc-line { display: block; font-family: "Amiri Quran", "Amiri", serif; font-size: 16.5px; line-height: 1.95; color: #f3e2b6; }
+.mc-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 11px; }
+.mc-chips span { padding: 3px 7px; border: 1px solid rgba(228, 199, 131, .3); border-radius: 999px; color: #e4c783; font-size: 11px; font-weight: 700; background: rgba(228, 199, 131, .05); white-space: nowrap; }
+.mc-cta { position: relative; display: flex; width: 100%; box-sizing: border-box; align-items: center; justify-content: center; gap: 7px; margin-top: 14px; padding: 14px 16px; background: linear-gradient(135deg, #f4dfa4, #d9b45f 70%, #c9a24f); color: #241a05; font-weight: 800; font-size: 15px; }
+.mc-cta i { font-style: normal; unicode-bidi: bidi-override; direction: ltr; font-size: 17px; line-height: 1; }
+@media (max-width: 420px) { .muallem-card h2 { font-size: 24px; } .mc-line { font-size: 15.5px; } .mc-in { padding: 16px 14px 0; } .mc-chips { gap: 4px; } .mc-chips span { font-size: 10.8px; padding: 3px 7px; } }
 .follow a:focus-visible { outline: 2px solid #f5deb0; outline-offset: 3px; }
 .follow + .footer-logo { margin-top: 18px; }
 .imsak-govs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px auto 0;max-width:560px}
@@ -756,14 +767,18 @@ body.hc-locked{ overflow:hidden; }
         </section>
         <section class="muallem-wrap" id="muallem" aria-labelledby="muallem-title">
           <a class="muallem-card" href="./muallem/">
-            <span class="mc-seal" aria-hidden="true"><svg class="mc-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6"><path d="M12.00 0.60 L13.95 7.29 L20.06 3.94 L16.71 10.05 L23.40 12.00 L16.71 13.95 L20.06 20.06 L13.95 16.71 L12.00 23.40 L10.05 16.71 L3.94 20.06 L7.29 13.95 L0.60 12.00 L7.29 10.05 L3.94 3.94 L10.05 7.29 Z"/></svg><svg class="mc-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.4C10.4 6.1 8.5 5.6 6.1 5.6v11.7c2.4 0 4.3.5 5.9 1.7 1.6-1.2 3.5-1.7 5.9-1.7V5.6c-2.4 0-4.3.5-5.9 1.8Z"/><path d="M12 7.4v11.6"/></svg></span>
-            <span class="mc-body">
-              <span class="mc-tag">جديد</span>
-              <h2 id="muallem-title">المصحف</h2>
-              <span class="mc-sub">معلم · مجود · مرتل، بأصوات قرّاء مصريين.</span>
-              <span class="mc-chips"><span>١١٤ سورة</span><span>كرّر الآية</span><span>بدون تحميل</span></span>
-            </span>
-            <span class="mc-go" aria-hidden="true">‹</span>
+            <span class="mc-shine" aria-hidden="true"></span>
+            <span class="mc-frame" aria-hidden="true"></span>
+            <div class="mc-in">
+              <div class="mc-head">
+                <span class="mc-seal" aria-hidden="true"><svg class="mc-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6"><path d="M12.00 0.60 L13.95 7.29 L20.06 3.94 L16.71 10.05 L23.40 12.00 L16.71 13.95 L20.06 20.06 L13.95 16.71 L12.00 23.40 L10.05 16.71 L3.94 20.06 L7.29 13.95 L0.60 12.00 L7.29 10.05 L3.94 3.94 L10.05 7.29 Z"/></svg><svg class="mc-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.4C10.4 6.1 8.5 5.6 6.1 5.6v11.7c2.4 0 4.3.5 5.9 1.7 1.6-1.2 3.5-1.7 5.9-1.7V5.6c-2.4 0-4.3.5-5.9 1.8Z"/><path d="M12 7.4v11.6"/></svg></span>
+                <div class="mc-body"><span class="mc-tag">جديد</span><h2 id="muallem-title">المصحف</h2></div>
+              </div>
+              <span class="mc-sub">معلم · مجود · مرتل، بأصوات عظماء تلاوة القرآن.</span>
+              <span class="mc-ayah" aria-hidden="true"><span class="mc-line">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span></span>
+              <span class="mc-chips"><span>١١٤ سورة</span><span>بدون تحميل</span><span>بدون تسجيل</span><span>بدون إعلانات</span></span>
+            </div>
+            <span class="mc-cta">افتح المصحف <i aria-hidden="true">‹</i></span>
           </a>
         </section>
 
