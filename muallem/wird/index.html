@@ -58,6 +58,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold-so
 .hint{margin:10px 2px 0;color:#9db2a5;font-size:13px;line-height:1.8;text-align:center}
 .total{margin:12px 0 0;text-align:center;color:var(--gold-soft);font-size:16px;font-weight:700}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 14px}
+.stats[data-cols="4"]{grid-template-columns:repeat(4,1fr)}
 .stat{border:1px solid rgba(228,199,131,.2);border-radius:14px;background:rgba(4,18,14,.4);padding:12px 6px;text-align:center}
 .stat b{display:block;font-family:'Cairo','Tajawal',sans-serif;font-size:26px;color:var(--gold-soft);line-height:1.3}
 .stat span{display:block;margin-top:2px;color:#9db2a5;font-size:12.5px}
@@ -79,6 +80,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold-so
 .switch input{width:22px;height:22px;accent-color:#d9b45f}
 .foot{margin-top:26px;padding-top:16px;border-top:1px solid rgba(228,199,131,.16);text-align:center;color:#8fa496;font-size:13px;line-height:2}
 .foot a{margin:0 6px;white-space:nowrap}
+@media (max-width:520px){.stats[data-cols="4"]{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:360px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(6,1fr)}}
 </style>
 </head>
@@ -110,11 +112,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold-so
 
   <section class="panel" aria-labelledby="h2s">
     <h2 id="h2s">٢. الختمة</h2>
-    <div class="stats">
-      <div class="stat"><b id="stLeft">٠</b><span>صفحة فاضلة</span></div>
-      <div class="stat"><b id="stDays">٠</b><span>يوم فاضل</span></div>
-      <div class="stat"><b id="stNeed">٠</b><span>صفحة في اليوم</span></div>
-    </div>
+    <div class="stats" id="stats"></div>
     <div class="bar" role="img" aria-label="تقدم الختمة"><i id="barFill"></i></div>
     <p class="pace" id="paceLine"></p>
     <div class="grid" id="grid" aria-hidden="true"></div>
@@ -159,9 +157,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold-so
     plus: document.getElementById('plus'),
     unitHint: document.getElementById('unitHint'),
     totalLine: document.getElementById('totalLine'),
-    stLeft: document.getElementById('stLeft'),
-    stDays: document.getElementById('stDays'),
-    stNeed: document.getElementById('stNeed'),
+    stats: document.getElementById('stats'),
     barFill: document.getElementById('barFill'),
     paceLine: document.getElementById('paceLine'),
     grid: document.getElementById('grid'),
@@ -234,9 +230,31 @@ input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold-so
     el.unitHint.textContent = hint;
     el.totalLine.textContent = 'وردك: ' + ar(plan.perDay) + ' صفحة في اليوم';
 
-    el.stLeft.textContent = ar(plan.remaining);
-    el.stDays.textContent = ar(win.daysLeft);
-    el.stNeed.textContent = ar(plan.neededPerDay);
+    // الأرقام بأسماء واضحة: أيام رمضان نفسه مش أيام باقية على رمضان
+    var cells = [];
+    if (win.kind === 'before') {
+      cells.push([ar(win.daysUntilStart), 'يوم على رمضان']);
+      cells.push([ar(win.days), 'يوم في رمضان']);
+    } else if (win.kind === 'inside') {
+      cells.push([ar(win.daysLeft), 'يوم فاضل في رمضان']);
+    } else {
+      cells.push([ar(win.daysLeft), 'يوم فاضل']);
+    }
+    cells.push([ar(plan.remaining), 'صفحة فاضلة']);
+    cells.push([ar(plan.neededPerDay), 'صفحة في اليوم']);
+    el.stats.innerHTML = '';
+    cells.forEach(function (c) {
+      var d = document.createElement('div');
+      d.className = 'stat';
+      var b = document.createElement('b');
+      b.textContent = c[0];
+      var sp = document.createElement('span');
+      sp.textContent = c[1];
+      d.appendChild(b);
+      d.appendChild(sp);
+      el.stats.appendChild(d);
+    });
+    el.stats.setAttribute('data-cols', String(cells.length));
     el.barFill.style.width = Math.max(0, Math.min(100, plan.percent)) + '%';
 
     var pace;
