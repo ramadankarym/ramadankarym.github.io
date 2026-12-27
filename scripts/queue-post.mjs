@@ -148,6 +148,10 @@ async function main() {
     if (imagePath) entry.image = imagePath;
   }
   if (publishNow) entry.publish_now = true;
+  // The channel sends only entries marked `telegram`; a card without it is dropped in
+  // silence (five days went by that way). Every card the queue builds carries the flag,
+  // so the warning in post-to-telegram.mjs stays a safety net, not the cure.
+  if (kind === 'photo' && /-card/.test(id)) entry.telegram = true;
   posts.push(entry);
 
   const next = JSON.stringify({ ...data, posts }, null, 1) + '\n';

@@ -266,7 +266,7 @@ export function countdownImage(cd, data, today, tz, onlyId) {
   if (!want || want === 'none') return null;
   if (want !== 'card') return absoluteUrl(want, data);
   const todays = (data.posts || [])
-    .filter((p) => wantsTelegram(p) && !isCanceled(p) && entryKind(p) === 'photo' && p.image)
+    .filter((p) => wantsTelegram(p) && !isCanceled(p) && String(p.kind || '').toLowerCase() === 'photo' && p.image)
     .filter((p) => {
       try { return cairoDate(localToEpochSeconds(p.when, tz), tz) === today; } catch { return false; }
     });
@@ -501,19 +501,21 @@ export async function main() {
   // date, so a failed run never pushes yesterday's card.
   const posts = (data.posts || []).filter(wantsTelegram);
   let bad = 0;
-  // A day whose card carries no `telegram: true` sends nothing — and until now it said
-  // nothing either: the filter emptied the list, the loop never ran, and the channel went
-  // five days without a card while every run reported success. Say it out loud.
-  if (!posts.length) {
-    const dueToday = (data.posts || []).filter((p) => {
-      try {
-        return entryKind(p) === 'photo' && cairoDate(localToEpochSeconds(p.when, tz), tz) === today;
-      } catch { return false; }
-    });
-    if (dueToday.length) {
-      console.log(`WARN: ${dueToday.length} card(s) due today carry no "telegram": true in schedule/posts.json — nothing will be sent to the channel. Add the flag to the entry.`);
-      if (SHOULD_CHECK) bad += 1;
-    }
+  // A card that carries no `telegram: true` is dropped without a word — that is how five
+  // days went by with no card on the channel while every run reported success. Checked on
+  // the entries themselves, not on the filtered list, so it keeps speaking once any other
+  // post is flagged. `kind === 'photo'` is the card; a story also carries an image and
+  // entryKind() would count it as one.
+  const isCard = (p) => String((p && p.kind) || '').toLowerCase() === 'photo';
+  const dueOn = (p) => {
+    try { return cairoDate(localToEpochSeconds(p.when, tz), tz) === today; } catch { return false; }
+  };
+  const unflaggedCards = (data.posts || []).filter(
+    (p) => isCard(p) && !wantsTelegram(p) && !isCanceled(p) && dueOn(p) && !(state.sent && state.sent[p.id]),
+  );
+  if (unflaggedCards.length) {
+    console.log(`WARN: ${unflaggedCards.length} card(s) due today carry no "telegram": true in schedule/posts.json (${unflaggedCards.map((p) => p.id || '(no id)').join(', ')}) — nothing will be sent to the channel. Add the flag to the entry.`);
+    if (SHOULD_CHECK) bad += 1;
   }
   for (const post of posts) {
     if (!ONLY || ONLY === 'posts') {
