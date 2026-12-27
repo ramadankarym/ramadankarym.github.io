@@ -278,6 +278,15 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
 }
 .hero-actions{margin-top:10px!important;}
 .ambience-controls{margin-top:8px!important;}
+.ambience-controls{grid-template-columns:minmax(0,1fr)!important;}
+.ambience-controls .ibt-cell,.adhan-cell{grid-column:1/-1!important;grid-row:auto!important;}
+.adhan-cell{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.adhan-button .adhan-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:#d9b45a}
+.adhan-button .adhan-icon svg{width:24px;height:24px}
+.adhan-button.is-on{border-color:rgba(212,175,55,.95)!important;box-shadow:0 0 0 1px rgba(212,175,55,.22),0 0 14px rgba(212,175,55,.16) inset}
+.adhan-note{grid-column:1/-1;margin:2px 2px 0;color:#a9bdb0;font-size:11.5px;line-height:1.6;text-align:center}
+.adhan-note[hidden]{display:none}
+.ambience-controls .ambience-button:focus-visible{outline:2px solid #f5deb0;outline-offset:3px}
 .hero-actions .share-button,
 .hero-actions .motion-button,
 .ambience-controls .ambience-button,
@@ -594,6 +603,14 @@ body.hc-locked{ overflow:hidden; }
                 <span>ابتهالات الإذاعة</span>
               </button>
             </div>
+            <div class="adhan-cell">
+              <button class="ambience-button adhan-button" id="adhan-btn" type="button" aria-pressed="false" aria-label="تفعيل الإذاعة في وقت الصلاة">
+                <span class="adhan-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V11.4a8 8 0 0 1 16 0V19"/><path d="M2.6 19h18.8"/><path d="M12 3.2V1.6"/><path d="M8.6 19a3.4 3.4 0 0 1 6.8 0"/></svg></span>
+                <span id="adhan-label">الإذاعة في وقت الصلاة</span>
+              </button>
+            </div>
+            <p class="adhan-note" id="adhan-note">الإذاعة بتفتح لوحدها في وقت الصلاة بصوت واطي — والصفحة لازم تفضل مفتوحة، ومش مضمون إنها بتكون بتبث الأذان في نفس اللحظة، وبتقف لوحدها بعد ٨ دقايق.</p>
+            <p class="adhan-note adhan-when" id="adhan-when" hidden></p>
             <p class="ambience-caption"><a class="qr-source" href="https://misrquran.gov.eg/" target="_blank" rel="noopener noreferrer" aria-label="المصدر الرسمي: إذاعة القرآن الكريم من القاهرة">
                 <span>المصدر الرسمي</span>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -806,6 +823,14 @@ body.hc-locked{ overflow:hidden; }
 <h2>كم باقي على رمضان؟</h2>
 <p>في الصفحة دي عدّاد تنازلي لشهر رمضان ١٤٤٨ هجريًا، الموافق فبراير ٢٠٢٧ ميلاديًا (2027). الرقم اللي فوق بيتحدث تلقائيًا، وبيقل يوم واحد كل يوم مع غروب الشمس بتوقيت القاهرة.</p>
 <h2>إزاي بيتم حساب العداد؟</h2>
+<h3>شغّله على موبايل قديم</h3>
+<p>الموقع مش محتاج تطبيق ولا حساب. جرّبه على أي موبايل مركون بالخطوات دي:</p>
+<ol>
+<li>افتح المتصفح اللي على الجهاز (Chrome على أندرويد، Safari على آيفون) واكتب عنوان الموقع.</li>
+<li>استنى الصفحة تحمّل، وبعدين دوس على «افتح المصحف» لو عايز تسمع تلاوة.</li>
+<li>لو عايز تنبيه قبل الإمساك وبعد الإفطار، اختار مدينتك من قسم مواقيت الصلاة الأول، وبعدين دوس «شغّل التنبيهات» ووافق على إذن التنبيهات من المتصفح.</li>
+</ol>
+<p>لو العدّاد بيدق يبقى موبايلك شغّال. لو الأرقام ظاهرة ومش بتتحرك، المتصفح قديم أوي — حدّثه أو جرّب متصفح تاني.</p>
 <p>العداد بيحسب الوقت الباقي لحد غروب شمس آخر يوم في شعبان، أول ليلة رمضان، الموافق الأحد ٧ فبراير ٢٠٢٧. الفرق بين الوقت الحالي واللحظة دي بيتقسم على ٢٤ ساعة، والناتج هو عدد الأيام الكاملة الباقية.</p>
 <p>معنى ده إن الرقم بيقل مرة واحدة في اليوم، مع الغروب. لو فتحت الصفحة قبل الغروب وبعده في نفس اليوم، هتلاقي رقمين مختلفين، وده طبيعي مش خطأ.</p>
 <h2>موعد رمضان ٢٠٢٧ فلكيًا</h2>
@@ -869,6 +894,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 </script>
   <script src="./rk-layout.js?v=4" defer></script>
   <script src="./prayer-times.js?v=6" defer></script>
+<script src="./prayer-radio.js?v=1" defer></script>
 <script src="./imsak-calendar.js?v=2" defer></script>
 <script src="./notify.js?v=2" defer></script>
 
