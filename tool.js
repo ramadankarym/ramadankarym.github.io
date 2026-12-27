@@ -83,7 +83,13 @@ const STR = {
     voiceReady: (n) => `تم التسجيل (${n} ث)`,
     voiceDenied: 'لم يُسمح باستخدام المايك. فعّل الإذن من إعدادات المتصفح.',
     voiceUnsupported: 'متصفحك لا يدعم التسجيل الصوتي.',
-    unsupported: 'متصفحك لا يدعم إنشاء الفيديو داخل الصفحة. جرّب أحدث نسخة من كروم أو سفاري.',
+    unsupported: 'متصفحك لا يدعم إنشاء الفيديو داخل الصفحة.',
+    noVideoNone: 'المتصفح ده مفيهوش أدوات إنشاء فيديو خالص (MediaRecorder وWebCodecs الاتنين مش موجودين). نزّل الكارت كصورة من تحت بنفس التصميم، أو افتح الصفحة في كروم على كمبيوتر أو موبايل أحدث لو عايز الفيديو.',
+    noVideoCodec: 'المتصفح فيه MediaRecorder بس مش بيدعم أي صيغة فيديو (mp4/webm). نزّل الكارت كصورة من تحت، أو افتح الصفحة في كروم على كمبيوتر أو موبايل أحدث.',
+    noVideoStream: 'المتصفح مش قادر يسجّل من الكانفس (canvas.captureStream). نزّل الكارت كصورة من تحت.',
+    cardImageBtn: 'نزّل الكارت كصورة',
+    cardImageHint: 'الصورة بنفس التصميم وبأعلى جودة — تنفع تبعتها على واتساب أو فيسبوك.',
+    cardImageDone: 'نزلت الصورة.',
     noSound: 'الفيديو اتنزّل من غير صوت: المتصفح ده مش بيدعم ترميز AAC اللي واتساب وفيسبوك بيقبلوه. عايز الصوت؟ افتح الصفحة على كروم (ويندوز أو أندرويد) أو سفاري.',
     noAacHint: 'المتصفح ده مش بيدعم ترميز AAC، فالفيديو هينزل من غير صوت. عايز صوت؟ افتح الصفحة على كروم (ويندوز أو أندرويد) أو سفاري.',
     line1Default: 'رمضان كريم',
@@ -143,7 +149,13 @@ const STR = {
     voiceReady: (n) => `Recorded (${n}s)`,
     voiceDenied: 'Microphone access was not allowed. Enable it in your browser settings.',
     voiceUnsupported: 'Your browser does not support audio recording.',
-    unsupported: 'Your browser does not support in-page video creation. Try the latest Chrome or Safari.',
+    unsupported: 'Your browser does not support in-page video creation.',
+    noVideoNone: 'This browser has no video tools at all (MediaRecorder and WebCodecs are both missing). Download the card as an image below, or open the page in Chrome on a computer or a newer phone for video.',
+    noVideoCodec: 'This browser has MediaRecorder but supports no video format (mp4/webm). Download the card as an image below, or open the page in Chrome on a computer or a newer phone.',
+    noVideoStream: 'This browser cannot capture the canvas (canvas.captureStream). Download the card as an image below.',
+    cardImageBtn: 'Download the card as an image',
+    cardImageHint: 'Same design, full quality — ready to share on WhatsApp or Facebook.',
+    cardImageDone: 'Image downloaded.',
     noSound: 'The video was saved without sound: this browser cannot encode AAC, which WhatsApp and Facebook accept. For sound, open this page in Chrome (Windows or Android) or Safari.',
     noAacHint: 'This browser cannot encode AAC, so the video will be saved without sound. For sound, open this page in Chrome (Windows or Android) or Safari.',
     line1Default: 'Ramadan Kareem',
@@ -704,11 +716,66 @@ function setProgress(p) {
   if (p !== null) $('rk-progress-fill').style.width = p + '%';
 }
 
+function videoSupport() {
+  if (typeof MediaRecorder === 'undefined' && typeof VideoEncoder === 'undefined') return 'none';
+  if (typeof HTMLCanvasElement === 'undefined' || !HTMLCanvasElement.prototype.captureStream) return 'stream';
+  if (typeof MediaRecorder === 'undefined') return 'codec';
+  const mimes = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+  for (const m of mimes) { try { if (MediaRecorder.isTypeSupported(m)) return 'ok'; } catch { /* next */ } }
+  return 'codec';
+}
+
+function cardFileName() {
+  const f = fmt();
+  return `ramadan-kareem-${state.template}-${f.width}x${f.height}.png`;
+}
+
+function exportCardImage() {
+  const f = fmt();
+  const c = document.createElement('canvas');
+  c.width = f.width; c.height = f.height;
+  const cx = c.getContext('2d');
+  const t = Math.min(2, Math.max(0.6, state.duration / 4));
+  drawScene(cx, state.template, c.width, c.height, t, sceneText());
+  stampLogo(cx, c.width, c.height);
+  c.toBlob((blob) => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = cardFileName();
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 20000);
+    const hint = document.getElementById('rk-fallback-hint');
+    if (hint) hint.textContent = s().cardImageDone;
+  }, 'image/png');
+}
+
+function showNoVideo(reason) {
+  const box = $('rk-unsupported');
+  if (box) {
+    box.hidden = false;
+    box.textContent = reason === 'none' ? s().noVideoNone : (reason === 'stream' ? s().noVideoStream : s().noVideoCodec);
+  }
+  const wrap = document.getElementById('rk-fallback');
+  if (wrap) {
+    wrap.hidden = false;
+    const label = document.getElementById('rk-fallback-img-label');
+    if (label) label.textContent = s().cardImageBtn;
+    const hint = document.getElementById('rk-fallback-hint');
+    if (hint) hint.textContent = s().cardImageHint;
+    const btn = document.getElementById('rk-fallback-img');
+    if (btn && !btn.dataset.wired) {
+      btn.dataset.wired = '1';
+      btn.addEventListener('click', exportCardImage);
+    }
+  }
+}
+
 async function generate() {
   if (state.recording) return;
-  if (typeof MediaRecorder === 'undefined' && typeof VideoEncoder === 'undefined') {
-    $('rk-unsupported').hidden = false;
-    $('rk-unsupported').textContent = s().unsupported;
+  const support = videoSupport();
+  if (support !== 'ok') {
+    showNoVideo(support);
     return;
   }
   $('rk-unsupported').hidden = true;
@@ -802,8 +869,7 @@ async function generate() {
     stream.getTracks().forEach((tr) => tr.stop());
     if (sound) sound.stop();
     startPreview();
-    $('rk-unsupported').hidden = false;
-    $('rk-unsupported').textContent = s().unsupported;
+    showNoVideo(videoSupport() === 'ok' ? 'codec' : videoSupport());
     return;
   }
   const rec = pickedRec ? pickedRec.rec : null;
@@ -827,8 +893,8 @@ async function generate() {
     stream.getTracks().forEach((tr) => tr.stop());
     if (sound) sound.stop();
     startPreview();
-    $('rk-unsupported').hidden = false;
-    $('rk-unsupported').textContent = message || s().unsupported;
+    if (message) { $('rk-unsupported').hidden = false; $('rk-unsupported').textContent = message; }
+    else { showNoVideo('codec'); }
   };
   let blob = null;
   let ext = picked.ext;
