@@ -1624,7 +1624,9 @@ export function drawScene(ctx, template, W, H, t, text) {
         drawStars(ctx, W, H, t, st.stars);
         drawCrescent(ctx, W * 0.78, H * 0.13, 76 * mu * 1.2, 1 + 0.05 * Math.sin(t * 0.8));
         // far houses (darker, taller band)
-        const gy = H * 0.90;
+        // ارتفاع الشارع مربوط بعرض التصميم مش بنسبة من الطول: في الستوري ١٠٨٠×١٩٢٠
+        // كان بيفضل شريط ١٩٢ بكسل فاضي تحت المشهد وبيبان كأن الفيديو مقطوع.
+        const gy = H - Math.min(H * 0.10, W * (H > W * 1.3 ? 0.06 : 0.125));
         const far = '#131c38';
         drawHouse(ctx, -W * 0.05, gy, W * 0.30, H * 0.34, far, 5, t);
         drawHouse(ctx, W * 0.22, gy, W * 0.26, H * 0.28, far, 6, t);
@@ -1635,8 +1637,12 @@ export function drawScene(ctx, template, W, H, t, text) {
         drawHouse(ctx, W * 0.02, gy, W * 0.26, H * 0.22, near, 15, t);
         drawHouse(ctx, W * 0.60, gy, W * 0.30, H * 0.24, near, 16, t);
         drawHouse(ctx, W * 0.88, gy, W * 0.20, H * 0.20, near, 17, t);
-        // street
-        ctx.fillStyle = '#03050c';
+        // street: تدرّج خفيف بدل لون مسطّح، عشان يبان أرض مش شريط أسود
+        const street = ctx.createLinearGradient(0, gy, 0, H);
+        street.addColorStop(0, '#0a1020');
+        street.addColorStop(0.55, '#05080f');
+        street.addColorStop(1, '#02040a');
+        ctx.fillStyle = street;
         ctx.fillRect(0, gy, W, H - gy);
         // the mesaharaty walks in the middle of the alley
         drawMesaharaty(ctx, W * 0.42, gy + 2, mu * 1.75, t, '#04060f');
