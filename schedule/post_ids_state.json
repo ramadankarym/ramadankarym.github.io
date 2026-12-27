@@ -1,372 +1,271 @@
 {
- "updated_at": "2026-12-26T22:53:00+02:00",
- "note": "نسختي الدائمة (مصدر الحقيقة عندي). الريبو بياخد نفس الملف في schedule/post_ids_state.json عبر PR. أي id جديد يتسجل هنا أول ما يتأكد من Graph API.",
- "items": {
-  "2026-12-20-1900-story": {
-   "post_id": "1411560904222178",
-   "kind": "story",
-   "status": "published",
-   "published_at": "2026-12-20T17:00:04Z",
-   "permalink": "https://facebook.com/stories/102639372118229/UzpfSVNDOjE0MTE1NjA5MTA4ODg4NDQ=/?view_single=1",
-   "recorded_at": "2026-12-20T19:03:00+02:00"
-  },
-  "2026-12-20-2045-reel": {
-   "post_id": "1209116018137220",
-   "kind": "reel",
-   "status": "published",
-   "scheduled_for_utc": "2026-12-20T18:45:00Z",
-   "recorded_at": "2026-12-20T19:03:00+02:00",
-   "published_at": "2026-12-20T18:45:00Z",
-   "permalink": "https://www.facebook.com/reel/1477427720615263/"
-  },
-  "2026-12-20-2120-card": {
-   "post_id": "1209116678137154",
-   "kind": "post",
-   "status": "published",
-   "scheduled_for_utc": "2026-12-20T19:20:00Z",
-   "recorded_at": "2026-12-20T19:03:00+02:00",
-   "published_at": "2026-12-20T19:20:02Z",
-   "permalink": "https://www.facebook.com/photo.php?fbid=1209116678137154"
-  },
-  "2026-12-20-2045-igreel": {
-   "post_id": "18115687757461245",
-   "kind": "ig_reel",
-   "status": "published",
-   "published_at": "2026-12-20T18:45:00Z",
-   "container_id": "17948022324406063",
-   "recorded_at": "2026-12-20T20:46:00+02:00"
-  },
-  "2026-12-20-2215-igcard": {
-   "post_id": "18121207721138602",
-   "kind": "ig_post",
-   "status": "published",
-   "container_id": "17948034675406063",
-   "recorded_at": "2026-12-20T22:17:00+02:00"
-  },
-  "2026-12-20-extra-story-2045": {
-   "post_id": "1921738122517528",
-   "media_id": "1209386071443548",
-   "kind": "story",
-   "status": "published",
-   "published_at": "2026-12-20T18:45:13Z",
-   "note": "ستوري تانية الساعة ٨:٤٥ م مش من بايبلايني — مش معروف مصدرها، تحت التحقيق"
-  },
-  "2026-12-21-1900-story": {
-   "post_id": "2749512288815731",
-   "kind": "story",
-   "status": "published",
-   "published_at": "2026-12-21T17:00:00Z",
-   "note": "read-back غير متاح للستوري؛ الـid من رد النشر نفسه",
-   "recorded_at": "2026-12-21T23:05:57+02:00"
-  },
-  "2026-12-21-2045-reel": {
-   "post_id": "3830443087131564",
-   "kind": "reel",
-   "status": "published",
-   "scheduled_for_utc": "2026-12-21T18:45:00Z",
-   "published_at": "2026-12-21T18:45:00Z",
-   "permalink": "https://www.facebook.com/reel/3830443087131564/",
-   "page_post_id": "1466390256827471_1210120364703452",
-   "recorded_at": "2026-12-21T23:05:57+02:00"
-  },
-  "2026-12-21-2120-card": {
-   "post_id": "1466390256827471_1210121024703386",
-   "kind": "post",
-   "status": "published",
-   "scheduled_for_utc": "2026-12-21T19:20:00Z",
-   "published_at": "2026-12-21T19:20:01Z",
-   "permalink": "https://www.facebook.com/photo.php?fbid=1210121024703386&set=a.445278214521008&type=3",
-   "recorded_at": "2026-12-21T23:05:57+02:00"
-  },
-  "2026-12-21-2045-igreel": {
-   "post_id": "18108169238352478",
-   "kind": "ig_reel",
-   "status": "published",
-   "published_at": "2026-12-21T18:45:40Z",
-   "container_id": "17948149527406063",
-   "permalink": "https://www.instagram.com/reel/DhOJv0Vhap_/",
-   "recorded_at": "2026-12-21T23:05:57+02:00"
-  },
-  "2026-12-21-2215-igcard": {
-   "post_id": "18137231155806555",
-   "kind": "ig_card",
-   "status": "published",
-   "published_at": "2026-12-21T20:15:44Z",
-   "container_id": "17948156229406063",
-   "permalink": "https://www.instagram.com/p/DhOUFapD-yo/",
-   "recorded_at": "2026-12-21T23:05:57+02:00"
-  },
-  "2026-12-22-2100-youtube": {
-   "kind": "youtube_short",
-   "status": "missed",
-   "note": "فات — اترفعش. فحص RSS القناة ٢٣ ديسمبر ٨:٢٢ ص: آخر فيديو على القناة ١٢ ديسمبر (beRf6YEyU4g). مفيش فيديو بـpublished 2026-12-22T19:00. الرفع على يوتيوب شغل حمادة، وأنا مش برفع.",
-   "checked_at": "2026-12-23T08:22:00+02:00",
-   "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMAVK6koSMALcGx_TtGr0Cw"
-  },
-  "2026-12-23-1900-story": {
-   "post_id": "1892194438445094",
-   "kind": "story",
-   "status": "published",
-   "published_at": "2026-12-23T19:00:05+02:00",
-   "note": "مؤكد من /stories creation_time 1798045205 + state branch",
-   "recorded_at": "2026-12-23T19:14:00+02:00",
-   "verified": "publish response + state branch (story read-back غير متاح)",
-   "verified_at": "2026-12-23T23:06:00+02:00"
-  },
-  "2026-12-23-2045-reel": {
-   "post_id": "28556443517387297",
-   "kind": "reel",
-   "platform": "facebook",
-   "status": "published",
-   "scheduled_for_utc": "2026-12-23T18:45:00Z",
-   "published_at": "2026-12-23T18:45:00Z",
-   "permalink": "https://www.facebook.com/reel/28556443517387297/",
-   "copyright_check": "matches_found=false",
-   "media_sha256": "bfc06ec773805b07fb64d0e1a69ec5d88847862ea633c84caafded9451fc245d",
-   "recorded_at": "2026-12-23T20:56:00+02:00",
-   "verified": "Graph created_time على الريل 2026-12-23T17:00:34+0000 (اتعمل ٧ م ونزل ٨:٤٥ م) + بوست الفيد 1466390256827471_1212391374476351 الساعة 18:45:00Z",
-   "verified_at": "2026-12-23T23:06:00+02:00"
-  },
-  "2026-12-23-2120-card": {
-   "post_id": "1212166894498799",
-   "kind": "post",
-   "status": "published",
-   "scheduled_for": "2026-12-23T21:20:00+02:00",
-   "recorded_at": "2026-12-23T21:35:00+02:00",
-   "published_at": "2026-12-23T19:20:01Z",
-   "permalink": "https://www.facebook.com/photo.php?fbid=1212166894498799&set=a.445278214521008&type=3",
-   "page_post_id": "1466390256827471_1212166894498799",
-   "image_sha256": "aaeb86e835c3b7c2fb984dbeefaf7e4ebe6ed7204de2eaae4e99c2d21447eb81",
-   "verified": "Graph created_time=2026-12-23T19:20:02+0000",
-   "verified_at": "2026-12-23T23:06:00+02:00"
-  },
-  "2026-12-23-2045-igreel": {
-   "post_id": "17881121238636597",
-   "kind": "reel",
-   "platform": "instagram",
-   "status": "published",
-   "published_at": "2026-12-23T18:49:08Z",
-   "permalink": "https://www.instagram.com/reel/DhTTvP9hb68/",
-   "caption_sha256": "f2754046f7d7790fe80a20d2f7bbfd37db07f435988e5bc08a0bb7d6b403520d",
-   "media_sha256": "bfc06ec773805b07fb64d0e1a69ec5d88847862ea633c84caafded9451fc245d",
-   "recorded_at": "2026-12-23T20:49:30+02:00",
-   "verified": "Graph /media timestamp=2026-12-23T18:49:08+0000",
-   "verified_at": "2026-12-23T23:06:00+02:00"
-  },
-  "2026-12-23-2215-igcard": {
-   "media_id": "18139793299809590",
-   "container_id": "17948508084406063",
-   "kind": "image_post",
-   "platform": "instagram",
-   "status": "published",
-   "published_at": "2026-12-23T22:17:44+02:00",
-   "permalink": "https://www.instagram.com/p/DhTd52BD0GB/",
-   "image_url": "https://ramadankarym.github.io/schedule-images/Page_card_1223_45.png",
-   "caption_file": "site/deliveries/2026-12-23-daily/cap_2215_igcard.txt",
-   "verified": "Graph /media timestamp=2026-12-23T20:17:44+0000 + permalink",
-   "recorded_at": "2026-12-23T22:18:00+02:00",
-   "verified_at": "2026-12-23T23:06:00+02:00"
-  },
-  "2026-12-24-2045-igreel": {
-   "post_id": "18157591699543017",
-   "kind": "igreel",
-   "status": "published",
-   "published_at": "2026-12-24T20:46:07+02:00",
-   "permalink": "https://www.instagram.com/reel/DhV4JAzga3e/",
-   "recorded_at": "2026-12-24T20:46:22+02:00"
-  },
-  "2026-12-24-2215-igcard": {
-   "post_id": "18149772430582192",
-   "kind": "igcard",
-   "status": "published",
-   "published_at": "2026-12-24T20:18:18+0000",
-   "permalink": "https://www.instagram.com/p/DhWCxeoDbKS/",
-   "recorded_at": "2026-12-24T22:18:23+02:00"
-  },
-  "2026-12-24-1900-story": {
-   "post_id": "1184004427515079",
-   "kind": "story",
-   "status": "published",
-   "published_at": "2026-12-24T19:00:00+02:00",
-   "permalink": null,
-   "verified_by": "run 51618936163 — STORY_ONLY publishes in slot; stories are write-only in Graph",
-   "recorded_at": "2026-12-24T23:04:49+02:00"
-  },
-  "2026-12-24-2045-reel": {
-   "post_id": "1221400590449465",
-   "kind": "reel",
-   "status": "published",
-   "published_at": "2026-12-24T20:45:00+02:00",
-   "permalink": "https://www.facebook.com/reel/1221400590449465/",
-   "verified_by": "Graph published_posts created_time 18:45Z",
-   "recorded_at": "2026-12-24T23:04:49+02:00"
-  },
-  "2026-12-24-2120-card": {
-   "post_id": "1213405477708274",
-   "kind": "photo",
-   "status": "published",
-   "published_at": "2026-12-24T21:20:00+02:00",
-   "permalink": "https://www.facebook.com/photo.php?fbid=1213405477708274",
-   "verified_by": "Graph published_posts created_time 19:20Z",
-   "recorded_at": "2026-12-24T23:04:49+02:00"
-  },
-  "2026-12-25-2045-igreel": {
-   "platform": "instagram",
-   "status": "published",
-   "media_id": "18029201273938273",
-   "permalink": "https://www.instagram.com/reel/DhYctDbR5XY/",
-   "published_at": "2026-12-25T20:43:45+02:00",
-   "slot": "20:45",
-   "file": "reel.mp4 (deliveries/2026-12-25-daily)",
-   "public_url": "https://ramadankarym.github.io/schedule-videos/reel_43_2026-12-25.mp4",
-   "caption_file": "cap_2045_igreel.txt",
-   "published_by": "content system agent — قرار Main ٨:٤٢ م بعد ما الحارس مالوش session",
-   "note": "اتأخر ١٫٢٥ دقيقة عن السلوت — جوّه الحد المسموح",
-   "verified": "Graph IG /media: VIDEO 18029201273938273 عند 2026-12-25T18:43:45Z"
-  },
-  "2026-12-25-2215-igcard": {
-   "platform": "instagram",
-   "status": "published",
-   "media_id": "17946916305401249",
-   "permalink": "https://www.instagram.com/p/DhYng3cj_1v/",
-   "published_at": "2026-12-25T22:17:54+02:00",
-   "slot": "22:15",
-   "file": "page_card.png (deliveries/2026-12-25-daily)",
-   "public_url": "https://ramadankarym.github.io/schedule-images/Page_card_1225_43.png",
-   "caption_file": "cap_2215_igcard.txt",
-   "note": "اتأخر ٢٫٩ دقيقة عن السلوت — جوّه الحد",
-   "verified": "Graph IG /media: IMAGE 17946916305401249 عند 2026-12-25T20:17:54Z"
-  },
-  "2026-12-25-1900-story": {
-   "platform": "facebook",
-   "kind": "story",
-   "post_id": "1029328379737444",
-   "status": "published",
-   "published_at": "2026-12-25T19:27:57+02:00",
-   "verified": "مش قابل للتحقق من Graph — الستوري write-only (موثق في ops_notes). الاعتماد على تقرير الrun 51821962314",
-   "verified_at": "2026-12-25T23:05:00+02:00"
-  },
-  "2026-12-25-2045-reel": {
-   "platform": "facebook",
-   "kind": "reel",
-   "post_id": "1214754137573408",
-   "scheduled_post_id": "1698673618561650",
-   "status": "published",
-   "published_at": "2026-12-25T20:45:00+02:00",
-   "verified": "Graph: صفحة البوستات فيها 1466390256827471_1214754137573408 بـcreated_time 2026-12-25T18:45:00Z",
-   "note": "1698673618561650 هو id إنشاء البوست المجدول (created_time 17:28:44Z) — البوست الحقيقي اللي نزل هو 1214754137573408",
-   "verified_at": "2026-12-25T23:05:00+02:00"
-  },
-  "2026-12-25-2120-card": {
-   "platform": "facebook",
-   "kind": "photo",
-   "post_id": "1214754830906672",
-   "status": "published",
-   "published_at": "2026-12-25T21:20:01+02:00",
-   "verified": "Graph: created_time 2026-12-25T19:20:01Z",
-   "verified_at": "2026-12-25T23:05:00+02:00"
-  },
-  "2026-12-26-1900-story": {
-   "post_id": "1124287167237480",
-   "kind": "story",
-   "status": "published",
-   "scheduled_for_utc": "2026-12-26T17:00:00Z",
-   "published_at": "2026-12-26T17:00:37Z",
-   "permalink": "https://facebook.com/stories/102639372118229/UzpfSVNDOjExMjQyODcxNjcyMzc0ODA=/?view_single=1",
-   "recorded_at": "2026-12-26T22:53:00+02:00",
-   "verified": "الرد المباشر على النشر ١٩:٠٠:٣٧ القاهرة (الـstories edge بيرجّع حقول فاضية بالتوكن الحالي)"
-  },
-  "2026-12-26-2045-reel": {
-   "post_id": "1203692328980982",
-   "kind": "reel",
-   "status": "published",
-   "scheduled_for_utc": "2026-12-26T18:45:00Z",
-   "published_at": "2026-12-26T18:45:00Z",
-   "permalink": "https://www.facebook.com/reel/1203692328980982/",
-   "page_post_id": "1215634880818667",
-   "recorded_at": "2026-12-26T22:53:00+02:00",
-   "verified": "published_posts edge: post 1215634880818667 بـcreated_time 18:45:00Z وpermalink /reel/1203692328980982/"
-  },
-  "2026-12-26-2120-card": {
-   "post_id": "1215635527485269",
-   "kind": "photo",
-   "status": "published",
-   "scheduled_for_utc": "2026-12-26T19:20:00Z",
-   "published_at": "2026-12-26T19:20:01Z",
-   "permalink": "https://www.facebook.com/photo.php?fbid=1215635527485269&set=a.445278214521008&type=3",
-   "recorded_at": "2026-12-26T22:53:00+02:00",
-   "verified": "published_posts edge: created_time 19:20:01Z"
-  },
-  "2026-12-26-2045-igreel": {
-   "post_id": "17997028916862664",
-   "kind": "ig_reel",
-   "status": "published",
-   "published_at": "2026-12-26T18:33:39Z",
-   "permalink": "https://www.instagram.com/reel/DhaWq4gOxQS/",
-   "recorded_at": "2026-12-26T22:53:00+02:00",
-   "verified": "IG /media: VIDEO timestamp 18:33:39Z"
-  },
-  "2026-12-26-2215-igcard": {
-   "post_id": "18015843752776364",
-   "kind": "ig_card",
-   "status": "published",
-   "published_at": "2026-12-26T19:20:27Z",
-   "permalink": "https://www.instagram.com/p/DhaWq1FGNMq/",
-   "recorded_at": "2026-12-26T22:53:00+02:00",
-   "verified": "IG /media: IMAGE timestamp 19:20:27Z"
+  "updated_at": "2026-12-20T19:10:00+02:00",
+  "note": "Post ids confirmed live against the Graph API. This file is the source of truth for ids when posts.json still says pending: the run on 2026-12-20 could not push its id write-back because GitHub rejected the bot push (GH013, required status checks).",
+  "items": {
+    "2026-12-20-1900-story": {
+      "post_id": "1411560904222178",
+      "kind": "story",
+      "status": "published",
+      "published_at": "2026-12-20T17:00:04Z",
+      "permalink": "https://facebook.com/stories/102639372118229/UzpfSVNDOjE0MTE1NjA5MTA4ODg4NDQ=/?view_single=1",
+      "recorded_at": "2026-12-20T19:03:00+02:00"
+    },
+    "2026-12-20-2045-reel": {
+      "post_id": "1209116018137220",
+      "kind": "reel",
+      "status": "published",
+      "scheduled_for_utc": "2026-12-20T18:45:00Z",
+      "recorded_at": "2026-12-20T19:03:00+02:00",
+      "published_at": "2026-12-20T18:45:00Z",
+      "permalink": "https://www.facebook.com/reel/1477427720615263/"
+    },
+    "2026-12-20-2120-card": {
+      "post_id": "1209116678137154",
+      "kind": "post",
+      "status": "published",
+      "scheduled_for_utc": "2026-12-20T19:20:00Z",
+      "recorded_at": "2026-12-20T19:03:00+02:00",
+      "published_at": "2026-12-20T19:20:02Z",
+      "permalink": "https://www.facebook.com/photo.php?fbid=1209116678137154"
+    },
+    "2026-12-20-2045-igreel": {
+      "post_id": "18115687757461245",
+      "kind": "ig_reel",
+      "status": "published",
+      "published_at": "2026-12-20T18:45:00Z",
+      "container_id": "17948022324406063",
+      "recorded_at": "2026-12-20T20:46:00+02:00"
+    },
+    "2026-12-20-2215-igcard": {
+      "post_id": "18121207721138602",
+      "kind": "ig_post",
+      "status": "published",
+      "container_id": "17948034675406063",
+      "recorded_at": "2026-12-20T22:17:00+02:00"
+    },
+    "2026-12-20-extra-story-2045": {
+      "post_id": "1921738122517528",
+      "media_id": "1209386071443548",
+      "kind": "story",
+      "status": "published",
+      "published_at": "2026-12-20T18:45:13Z",
+      "note": "ستوري تانية الساعة ٨:٤٥ م مش من بايبلايني — مش معروف مصدرها، تحت التحقيق"
+    },
+    "2026-12-21-1900-story": {
+      "post_id": "2749512288815731",
+      "kind": "story",
+      "status": "published",
+      "published_at": "2026-12-21T17:00:00Z",
+      "note": "read-back غير متاح للستوري؛ الـid من رد النشر نفسه",
+      "recorded_at": "2026-12-21T23:05:57+02:00"
+    },
+    "2026-12-21-2045-reel": {
+      "post_id": "3830443087131564",
+      "kind": "reel",
+      "status": "published",
+      "scheduled_for_utc": "2026-12-21T18:45:00Z",
+      "published_at": "2026-12-21T18:45:00Z",
+      "permalink": "https://www.facebook.com/reel/3830443087131564/",
+      "page_post_id": "1466390256827471_1210120364703452",
+      "recorded_at": "2026-12-21T23:05:57+02:00"
+    },
+    "2026-12-21-2120-card": {
+      "post_id": "1466390256827471_1210121024703386",
+      "kind": "post",
+      "status": "published",
+      "scheduled_for_utc": "2026-12-21T19:20:00Z",
+      "published_at": "2026-12-21T19:20:01Z",
+      "permalink": "https://www.facebook.com/photo.php?fbid=1210121024703386&set=a.445278214521008&type=3",
+      "recorded_at": "2026-12-21T23:05:57+02:00"
+    },
+    "2026-12-21-2045-igreel": {
+      "post_id": "18108169238352478",
+      "kind": "ig_reel",
+      "status": "published",
+      "published_at": "2026-12-21T18:45:40Z",
+      "container_id": "17948149527406063",
+      "permalink": "https://www.instagram.com/reel/DhOJv0Vhap_/",
+      "recorded_at": "2026-12-21T23:05:57+02:00"
+    },
+    "2026-12-21-2215-igcard": {
+      "post_id": "18137231155806555",
+      "kind": "ig_card",
+      "status": "published",
+      "published_at": "2026-12-21T20:15:44Z",
+      "container_id": "17948156229406063",
+      "permalink": "https://www.instagram.com/p/DhOUFapD-yo/",
+      "recorded_at": "2026-12-21T23:05:57+02:00"
+    },
+    "2026-12-23-1900-story": {
+      "post_id": "1892194438445094",
+      "kind": "story",
+      "status": "published",
+      "published_at": "2026-12-23T19:00:05+02:00",
+      "note": "مؤكد من /stories creation_time 1798045205 + state branch",
+      "recorded_at": "2026-12-23T19:14:00+02:00",
+      "verified": "publish response + state branch (story read-back غير متاح)",
+      "verified_at": "2026-12-23T23:06:00+02:00"
+    },
+    "2026-12-23-2045-reel": {
+      "post_id": "28556443517387297",
+      "kind": "reel",
+      "platform": "facebook",
+      "status": "published",
+      "scheduled_for_utc": "2026-12-23T18:45:00Z",
+      "published_at": "2026-12-23T18:45:00Z",
+      "permalink": "https://www.facebook.com/reel/28556443517387297/",
+      "copyright_check": "matches_found=false",
+      "media_sha256": "bfc06ec773805b07fb64d0e1a69ec5d88847862ea633c84caafded9451fc245d",
+      "recorded_at": "2026-12-23T20:56:00+02:00",
+      "verified": "Graph created_time على الريل 2026-12-23T17:00:34+0000 (اتعمل ٧ م ونزل ٨:٤٥ م) + بوست الفيد 1466390256827471_1212391374476351 الساعة 18:45:00Z",
+      "verified_at": "2026-12-23T23:06:00+02:00"
+    },
+    "2026-12-23-2120-card": {
+      "post_id": "1212166894498799",
+      "kind": "post",
+      "status": "published",
+      "scheduled_for": "2026-12-23T21:20:00+02:00",
+      "recorded_at": "2026-12-23T21:35:00+02:00",
+      "published_at": "2026-12-23T19:20:01Z",
+      "permalink": "https://www.facebook.com/photo.php?fbid=1212166894498799&set=a.445278214521008&type=3",
+      "page_post_id": "1466390256827471_1212166894498799",
+      "image_sha256": "aaeb86e835c3b7c2fb984dbeefaf7e4ebe6ed7204de2eaae4e99c2d21447eb81",
+      "verified": "Graph created_time=2026-12-23T19:20:02+0000",
+      "verified_at": "2026-12-23T23:06:00+02:00"
+    },
+    "2026-12-23-2045-igreel": {
+      "post_id": "17881121238636597",
+      "kind": "reel",
+      "platform": "instagram",
+      "status": "published",
+      "published_at": "2026-12-23T18:49:08Z",
+      "permalink": "https://www.instagram.com/reel/DhTTvP9hb68/",
+      "caption_sha256": "f2754046f7d7790fe80a20d2f7bbfd37db07f435988e5bc08a0bb7d6b403520d",
+      "media_sha256": "bfc06ec773805b07fb64d0e1a69ec5d88847862ea633c84caafded9451fc245d",
+      "recorded_at": "2026-12-23T20:49:30+02:00",
+      "verified": "Graph /media timestamp=2026-12-23T18:49:08+0000",
+      "verified_at": "2026-12-23T23:06:00+02:00"
+    },
+    "2026-12-24-2045-igreel": {
+      "post_id": "18157591699543017",
+      "kind": "igreel",
+      "status": "published",
+      "published_at": "2026-12-24T20:46:07+02:00",
+      "permalink": "https://www.instagram.com/reel/DhV4JAzga3e/",
+      "recorded_at": "2026-12-24T20:46:22+02:00"
+    },
+    "2026-12-24-2215-igcard": {
+      "post_id": "18149772430582192",
+      "kind": "igcard",
+      "status": "published",
+      "published_at": "2026-12-24T20:18:18+0000",
+      "permalink": "https://www.instagram.com/p/DhWCxeoDbKS/",
+      "recorded_at": "2026-12-24T22:18:23+02:00"
+    },
+    "2026-12-24-1900-story": {
+      "post_id": "1184004427515079",
+      "kind": "story",
+      "status": "published",
+      "published_at": "2026-12-24T19:00:00+02:00",
+      "permalink": null,
+      "verified_by": "run 51618936163 — STORY_ONLY publishes in slot; stories are write-only in Graph",
+      "recorded_at": "2026-12-24T23:04:49+02:00"
+    },
+    "2026-12-24-2045-reel": {
+      "post_id": "1221400590449465",
+      "kind": "reel",
+      "status": "published",
+      "published_at": "2026-12-24T20:45:00+02:00",
+      "permalink": "https://www.facebook.com/reel/1221400590449465/",
+      "verified_by": "Graph published_posts created_time 18:45Z",
+      "recorded_at": "2026-12-24T23:04:49+02:00"
+    },
+    "2026-12-24-2120-card": {
+      "post_id": "1213405477708274",
+      "kind": "photo",
+      "status": "published",
+      "published_at": "2026-12-24T21:20:00+02:00",
+      "permalink": "https://www.facebook.com/photo.php?fbid=1213405477708274",
+      "verified_by": "Graph published_posts created_time 19:20Z",
+      "recorded_at": "2026-12-24T23:04:49+02:00"
+    },
+    "2026-12-25-1900-story": {
+      "platform": "facebook",
+      "kind": "story",
+      "post_id": "1029328379737444",
+      "status": "published",
+      "published_at": "2026-12-25T19:27:57+02:00",
+      "verified": "مش قابل للتحقق من Graph — الستوري write-only (موثق في ops_notes). الاعتماد على تقرير الrun 51821962314",
+      "verified_at": "2026-12-25T23:05:00+02:00"
+    },
+    "2026-12-25-2045-reel": {
+      "platform": "facebook",
+      "kind": "reel",
+      "post_id": "1214754137573408",
+      "scheduled_post_id": "1698673618561650",
+      "status": "published",
+      "published_at": "2026-12-25T20:45:00+02:00",
+      "verified": "Graph: صفحة البوستات فيها 1466390256827471_1214754137573408 بـcreated_time 2026-12-25T18:45:00Z",
+      "note": "1698673618561650 هو id إنشاء البوست المجدول (created_time 17:28:44Z) — البوست الحقيقي اللي نزل هو 1214754137573408",
+      "verified_at": "2026-12-25T23:05:00+02:00"
+    },
+    "2026-12-25-2120-card": {
+      "platform": "facebook",
+      "kind": "photo",
+      "post_id": "1214754830906672",
+      "status": "published",
+      "published_at": "2026-12-25T21:20:01+02:00",
+      "verified": "Graph: created_time 2026-12-25T19:20:01Z",
+      "verified_at": "2026-12-25T23:05:00+02:00"
+    },
+    "2026-12-26-1900-story": {
+      "post_id": "1124287167237480",
+      "kind": "story",
+      "status": "published",
+      "scheduled_for_utc": "2026-12-26T17:00:00Z",
+      "published_at": "2026-12-26T17:00:37Z",
+      "permalink": "https://facebook.com/stories/102639372118229/UzpfSVNDOjExMjQyODcxNjcyMzc0ODA=/?view_single=1",
+      "recorded_at": "2026-12-26T22:53:00+02:00",
+      "verified": "الرد المباشر على النشر ١٩:٠٠:٣٧ القاهرة (الـstories edge بيرجّع حقول فاضية بالتوكن الحالي)"
+    },
+    "2026-12-26-2045-reel": {
+      "post_id": "1203692328980982",
+      "kind": "reel",
+      "status": "published",
+      "scheduled_for_utc": "2026-12-26T18:45:00Z",
+      "published_at": "2026-12-26T18:45:00Z",
+      "permalink": "https://www.facebook.com/reel/1203692328980982/",
+      "page_post_id": "1215634880818667",
+      "recorded_at": "2026-12-26T22:53:00+02:00",
+      "verified": "published_posts edge: post 1215634880818667 بـcreated_time 18:45:00Z وpermalink /reel/1203692328980982/"
+    },
+    "2026-12-26-2120-card": {
+      "post_id": "1215635527485269",
+      "kind": "photo",
+      "status": "published",
+      "scheduled_for_utc": "2026-12-26T19:20:00Z",
+      "published_at": "2026-12-26T19:20:01Z",
+      "permalink": "https://www.facebook.com/photo.php?fbid=1215635527485269&set=a.445278214521008&type=3",
+      "recorded_at": "2026-12-26T22:53:00+02:00",
+      "verified": "published_posts edge: created_time 19:20:01Z"
+    },
+    "2026-12-26-2045-igreel": {
+      "post_id": "17997028916862664",
+      "kind": "ig_reel",
+      "status": "published",
+      "published_at": "2026-12-26T18:33:39Z",
+      "permalink": "https://www.instagram.com/reel/DhaWq4gOxQS/",
+      "recorded_at": "2026-12-26T22:53:00+02:00",
+      "verified": "IG /media: VIDEO timestamp 18:33:39Z"
+    },
+    "2026-12-26-2215-igcard": {
+      "post_id": "18015843752776364",
+      "kind": "ig_card",
+      "status": "published",
+      "published_at": "2026-12-26T19:20:27Z",
+      "permalink": "https://www.instagram.com/p/DhaWq1FGNMq/",
+      "recorded_at": "2026-12-26T22:53:00+02:00",
+      "verified": "IG /media: IMAGE timestamp 19:20:27Z"
+    }
   }
- },
- "2026-12-22": {
-  "youtube_2100": {
-   "status": "متأخر — عند صاحب المشروع",
-   "note": "مش مرفوع الساعة ١٠:١٤ م. حمادة عنده الملف والغلاف والعنوان من ٩:٠٣. القرار: يتسجل «فات — اترفعش» لو لسه مش مرفوع بكرة الصبح.",
-   "file": "/downloads/white_days_1222_v4.mp4",
-   "title_file": "review/2026-12-22/yt_2100_title.txt",
-   "checked_at": "2026-12-22T22:14:00+02:00",
-   "evidence": "RSS feed newest entry 2026-12-21T19:00:24Z; channel shorts newest = 21 Dec video"
-  },
-  "fb_1900_post": {
-   "post_id": "1211236664591822",
-   "status": "live",
-   "created_time": "2026-12-22T17:00:59Z",
-   "verified": "Graph created_time"
-  },
-  "fb_1900_story": {
-   "post_id": "1819355279368485",
-   "status": "published",
-   "published_at": "2026-12-22T17:00:07Z",
-   "verified": "workflow record + Graph"
-  },
-  "fb_2045_reel": {
-   "post_id": "1253859773633797",
-   "status": "published",
-   "publish_time": "2026-12-22T18:45:00Z",
-   "permalink": "https://www.facebook.com/reel/1253859773633797/",
-   "verified": "Graph status"
-  },
-  "fb_2120_card": {
-   "post_id": "1211237697925052",
-   "status": "live",
-   "created_time": "2026-12-22T19:20:01Z",
-   "verified": "Graph created_time"
-  },
-  "ig_2045_reel": {
-   "media_id": "18067570751566255",
-   "status": "published",
-   "timestamp": "2026-12-22T18:45:23Z",
-   "permalink": "https://www.instagram.com/reel/DhQuef1haUG/"
-  },
-  "ig_2215_card": {
-   "media_id": "18022114559972785",
-   "status": "published",
-   "timestamp": "2026-12-22T20:14:01Z",
-   "permalink": "https://www.instagram.com/p/DhQ4sZ2D_PW/"
-  },
-  "ig_followers": 1,
-  "recorded_at": "2026-12-22T23:03:00+02:00"
- },
- "branch_note": "فرع state/post-ids بقى بيتحدّث من الوركفلو نفسه (٢٦ ديسمبر)، والملف ده نسختي المحلية الكاملة.",
- "ig_followers_2026_12_25": 1,
- "ig_followers_2026_12_26": 1,
- "ig_media_count_2026_12_26": 28
 }
