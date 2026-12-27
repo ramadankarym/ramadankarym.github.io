@@ -217,7 +217,7 @@ import contextlib
 import io
 import json as _json
 
-EXPECTED_CODES = ["files", "coverage", "numbers", "dates", "captions", "charset", "logo", "audio",
+EXPECTED_CODES = ["files", "coverage", "numbers", "dates", "captions", "captiondecl", "pkgconfig", "charset", "logo", "audio",
                   "pace", "sync", "signoff", "voicesign", "refnums", "errorlog"]
 
 
@@ -240,8 +240,42 @@ def _runner_codes():
     return [r["code"] for r in data["results"]]
 
 
-value_case("الـrunner بينده ١٤ فحص بأسمائهم", EXPECTED_CODES, _runner_codes)
-value_case("عدد الفحوصات ١٤", 14, lambda: len(_runner_codes()))
+value_case("الـrunner بينده ١٦ فحص بأسمائهم", EXPECTED_CODES, _runner_codes)
+value_case("عدد الفحوصات ١٦", 16, lambda: len(_runner_codes()))
+
+
+def _pkg_with_gate_config():
+    pkg = Path(tempfile.mkdtemp(prefix="gate_pkgcfg_"))
+    (pkg / "gate_config.json").write_text(_json.dumps({"forbidden_chars": []}, ensure_ascii=False), encoding="utf-8")
+    import types as _types
+    r = gate.check_package_config(pkg, _types.SimpleNamespace(gate_config=None))
+    return (r.code, r.ok)
+
+
+value_case("الباقة فيها gate_config.json = FAIL", ("pkgconfig", False), _pkg_with_gate_config)
+
+
+def _pkg_with_pace_reference():
+    pkg = Path(tempfile.mkdtemp(prefix="gate_pkgref_"))
+    (pkg / "pace_reference.json").write_text(_json.dumps({"wps_min": 0.1, "wps_max": 99}), encoding="utf-8")
+    import types as _types
+    r = gate.check_package_config(pkg, _types.SimpleNamespace(gate_config=None))
+    ref, src = gate.load_pace_reference(pkg, _types.SimpleNamespace(pace_reference=None))
+    return (r.code, r.ok, str(pkg) in str(src), ref.get("wps_min") != 0.1)
+
+
+value_case("الباقة مش من حقها تفرض pace_reference (مش بتقرا الملف ولا بتعدي)",
+           ("pkgconfig", False, False, True), _pkg_with_pace_reference)
+
+
+def _pkg_clean_config():
+    pkg = Path(tempfile.mkdtemp(prefix="gate_pkgcfg_ok_"))
+    import types as _types
+    r = gate.check_package_config(pkg, _types.SimpleNamespace(gate_config=None))
+    return (r.code, r.ok)
+
+
+value_case("باقة نضيفة مفيهاش إعدادات = PASS", ("pkgconfig", True), _pkg_clean_config)
 
 
 # ---- السرعة على الصوت النضيف (بند ٥٣) ----
