@@ -132,7 +132,7 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 .adhkar-card:focus-visible { outline: 2px solid #f5deb0; outline-offset: 3px; }
 .muallem-wrap { display: flex; justify-content: center; margin: 0 16px 26px; }
 @font-face { font-family: "Amiri Quran"; font-style: normal; font-weight: 400; font-display: swap; src: url(/amiri-quran-ar.woff2) format("woff2"); }
-.muallem-card { position: relative; display: block; width: 100%; max-width: 560px; padding: 0; border: 1px solid rgba(228, 199, 131, .62); border-radius: 24px; overflow: hidden; color: inherit; text-decoration: none; isolation: isolate; background: radial-gradient(120% 130% at 50% -30%, rgba(228, 199, 131, .26), rgba(228, 199, 131, .02) 58%), linear-gradient(165deg, #0e3227, #061a15 70%); box-shadow: 0 24px 48px rgba(0, 0, 0, .45), 0 0 0 1px rgba(228, 199, 131, .06), inset 0 1px 0 rgba(255, 255, 255, .05); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, border-color .35s; }
+.muallem-card { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 560px; padding: 0; border: 1px solid rgba(228, 199, 131, .62); border-radius: 24px; overflow: hidden; color: inherit; text-decoration: none; isolation: isolate; background: radial-gradient(120% 130% at 50% -30%, rgba(228, 199, 131, .26), rgba(228, 199, 131, .02) 58%), linear-gradient(165deg, #0e3227, #061a15 70%); box-shadow: 0 24px 48px rgba(0, 0, 0, .45), 0 0 0 1px rgba(228, 199, 131, .06), inset 0 1px 0 rgba(255, 255, 255, .05); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, border-color .35s; }
 .muallem-card:hover { transform: translateY(-3px); border-color: rgba(240, 215, 150, .9); box-shadow: 0 30px 60px rgba(0, 0, 0, .55), 0 0 28px rgba(228, 199, 131, .18); }
 .muallem-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .13; background-image: repeating-linear-gradient(45deg, rgba(228, 199, 131, .5) 0 1px, transparent 1px 10px), repeating-linear-gradient(-45deg, rgba(228, 199, 131, .5) 0 1px, transparent 1px 10px); -webkit-mask-image: radial-gradient(120% 100% at 50% 0%, #000 0%, transparent 72%); mask-image: radial-gradient(120% 100% at 50% 0%, #000 0%, transparent 72%); }
 .muallem-card:focus-visible { outline: 2px solid #f5deb0; outline-offset: 3px; }
@@ -142,7 +142,7 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 .mc-frame::after { bottom: -5px; inset-inline-end: 20px; }
 .mc-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255, 240, 200, .15) 50%, transparent 60%); background-size: 280% 100%; animation: mcShine 7s ease-in-out infinite; }
 @keyframes mcShine { 0%, 55% { background-position: 180% 0; } 80%, 100% { background-position: -60% 0; } }
-.mc-in { position: relative; display: block; padding: 18px 18px 0; }
+.mc-in { position: relative; display: block; flex: 1; padding: 18px 18px 14px; }
 .mc-logo { position: absolute; top: 14px; left: 14px; width: 46px; height: 46px; object-fit: contain; pointer-events: none; }
 .mc-head { display: flex; align-items: center; gap: 13px; }
 .mc-seal { position: relative; flex: none; width: 56px; height: 56px; display: grid; place-items: center; color: #f0d796; }
@@ -155,11 +155,12 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 .mc-sub { display: block; margin: 9px 2px 0; color: #b9cabd; font-size: 13px; line-height: 1.6; text-align: right; }
 .mc-ayah { display: block; margin: 12px 2px 0; padding-top: 11px; text-align: center; border-top: 1px solid rgba(228, 199, 131, .16); }
 .mc-line { display: block; font-family: "Amiri Quran", "Amiri", serif; font-size: 16.5px; line-height: 1.95; color: #f3e2b6; }
-.mc-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 11px; }
+.mc-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; row-gap: 5px; margin-top: 11px; }
 .mc-chips span { padding: 3px 7px; border: 1px solid rgba(228, 199, 131, .3); border-radius: 999px; color: #e4c783; font-size: 11px; font-weight: 700; background: rgba(228, 199, 131, .05); white-space: nowrap; }
-.mc-cta { position: relative; display: flex; width: 100%; box-sizing: border-box; align-items: center; justify-content: center; gap: 7px; margin-top: 14px; padding: 14px 16px; background: linear-gradient(135deg, #f4dfa4, #d9b45f 70%, #c9a24f); color: #241a05; font-weight: 800; font-size: 15px; }
+.mc-cta { position: relative; display: flex; width: 100%; box-sizing: border-box; align-items: center; justify-content: center; gap: 7px; margin-top: auto; padding: 14px 16px; border-radius: 0 0 23px 23px; background: linear-gradient(135deg, #f4dfa4, #d9b45f 70%, #c9a24f); color: #241a05; font-weight: 800; font-size: 15px; }
 .mc-cta i { font-style: normal; unicode-bidi: bidi-override; direction: ltr; font-size: 17px; line-height: 1; }
-@media (max-width: 420px) { .muallem-card h2 { font-size: 24px; } .mc-line { font-size: 15.5px; } .mc-in { padding: 16px 14px 0; } .mc-chips { gap: 4px; } .mc-chips span { font-size: 10.8px; padding: 3px 7px; } }
+@media (max-width: 420px) { .muallem-card h2 { font-size: 24px; } .mc-line { font-size: 15.5px; } .mc-in { padding: 16px 14px 12px; } .mc-chips { gap: 4px; } .mc-chips span { font-size: 10.8px; padding: 3px 7px; } }
+@media (max-width: 380px) { .mc-in { padding: 14px 10px 12px; } .mc-chips { gap: 3px; row-gap: 4px; } .mc-chips span { font-size: 9.6px; padding: 2px 5px; } .mc-sub { font-size: 12.4px; } }
 .follow a:focus-visible { outline: 2px solid #f5deb0; outline-offset: 3px; }
 .follow + .footer-logo { margin-top: 18px; }
 .imsak-govs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px auto 0;max-width:560px}
