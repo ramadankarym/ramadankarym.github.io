@@ -58,6 +58,15 @@ def frame(n,ar,title,desc,body,cite=None):
 <html lang="{lang}" dir="{dr}">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QSDY2V3R1E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+
+  gtag('config', 'G-QSDY2V3R1E');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b17">
 <title>{attr(title)}</title>
@@ -77,6 +86,7 @@ def frame(n,ar,title,desc,body,cite=None):
 <link rel="stylesheet" href="{up}fonts.css?v=2">
 <link rel="stylesheet" href="{up}days/days.css">
 <script type="application/ld+json">{json.dumps(structured,ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>
+<script src="/clarity.js?v=1" defer></script>
 </head>
 <body>
 <nav class="top" aria-label="{'التنقل الرئيسي' if ar else 'Main navigation'}"><a class="pill" href="{home}">{'الرئيسية' if ar else 'Home'}</a><a class="pill" lang="{'en' if ar else 'ar'}" href="{other}">{'English' if ar else 'العربية'}</a></nav>
@@ -85,6 +95,7 @@ def frame(n,ar,title,desc,body,cite=None):
 <footer><p>{'جميع الحقوق محفوظة <span class="rk-wordmark">رمضان كريم</span>' if ar else 'All rights reserved <span class="rk-wordmark">Ramadan Kareem</span>'}</p><p><a href="{home}">{'عداد رمضان' if ar else 'Ramadan countdown'}</a> · <a href="{up}privacy/">{'الخصوصية' if ar else 'Privacy'}</a></p></footer>
 </main>
 {f'<script src="{up}countdown-core.js" defer></script><script src="{up}days/live.js" defer></script>' if n else ''}
+<script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
 </body>
 </html>
 '''
@@ -120,12 +131,19 @@ def daypage(d,ar):
     heading=(f'اليوم {nloc} · {h}' if ar else f'Day {nloc} · {h}')
     desc=f'{axis}. {action}'
     sequence=f'<p class="kicker">{(f"اليوم {nloc} من السلسلة" if ar else f"Day {nloc} of the series")}</p>'
+    # شريط المرحلة (نزرع/نروي/نحصد) — عربي بس، وبيظهر من اليوم ١٧ زي الصفحات المنشورة
+    if ar and d.get('phase_ar'):
+        sequence=f'<p class="kicker">{attr(d["phase_ar"])} · يوم {a(d["phase_day"])} من {a(d["phase_len"])}</p>'+sequence
+    # سؤال النهارده — عربي بس، ومحتاجه نص في content.json
+    question=''
+    if ar and d.get('question_ar'):
+        question=f'<section class="panel"><p class="kicker">سؤال النهارده</p><h2>{attr(d["question_ar"])}</h2></section>\n'
     body=f'''{header(up,h,date_label,sequence)}
 <p class="count" hidden><span>{'باقي على رمضان الآن' if ar else 'Live Ramadan countdown'}</span><b data-days-left></b><span>{'يوم' if ar else 'days left'}</span></p>
 <p class="note" data-clock-fallback><a href="{home}">{'شوف عداد رمضان على الرئيسية' if ar else 'Open the live Ramadan countdown'}</a></p>
 <section class="panel"><p class="kicker">{'محور اليوم' if ar else 'Today’s theme'}</p><h2>{attr(axis)}</h2></section>
 <figure class="item panel"><figcaption class="kicker">{kind}</figcaption>{text}<p class="ref">{ref}</p><p class="ref source">{source}</p>{credit}</figure>
-<section class="action"><h2 class="kicker">{'خطوة النهارده' if ar else 'One thing to do today'}</h2><p>{attr(action)}</p></section>
+{question}<section class="action"><h2 class="kicker">{'خطوة النهارده' if ar else 'One thing to do today'}</h2><p>{attr(action)}</p></section>
 <nav class="nav" aria-label="{'أيام السلسلة' if ar else 'Series navigation'}">{''.join(nav)}</nav>'''
     return frame(n,ar,heading,desc,body,cite)
 
