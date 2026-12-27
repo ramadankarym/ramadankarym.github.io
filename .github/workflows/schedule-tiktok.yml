@@ -49,6 +49,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.ref_name }}
+          # التاريخ الكامل مش depth 1: خطوة اختيار الـids بتعمل git diff بين
+          # الكوميت اللي قبل الدفعة والكوميت الجديد، وفي depth 1 الكوميت ده مش
+          # موجود (الدفعة اللي فشلت ٢٧ ديسمبر: fatal: bad revision 'HEAD^').
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
@@ -89,11 +93,19 @@ jobs:
           set -euo pipefail
           base="${{ github.event.before }}"
           if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then base="HEAD^"; fi
+          # git diff لازم يفشل بصوت عالي: من غيره مش عارفين الكوميت ده جدول إيه.
+          if ! diff_out=$(git diff --unified=0 "$base" HEAD -- schedule/posts.json); then
+            echo "::error::git diff $base..HEAD failed — cannot tell which reels this commit queued."
+            exit 1
+          fi
           # إعادة كتابة الملف بتخلّي كل المدخلات تبان «مضافة»، فالفلتر الزمني
           # هو اللي بيمنع جدولة ريلات قديمة: بنسيب اللي ميعاده آخر ٣٦ ساعة بس.
           # وحدّ فوق كمان: مدخل لسه بعيد (أبعد من ٤٨ ساعة) بيتساب للمرّة اللي
           # بتاعته — من غيره كوميت واحد بيحط الموسم كله على Buffer مرة واحدة.
-          ids=$(git diff --unified=0 "$base" HEAD -- schedule/posts.json \
+          # كوميت على posts.json من غير ريل (كارت أو ستوري بس) مش خطأ: مفيش
+          # حاجة نجدولها. grep بيرجع ١ لما مفيش تطابق، وpipefail بيحوّله لفشل،
+          # فبنقول || true على السلسلة كلها بعد ما ضمنّا إن git diff نجح فوق.
+          ids=$(printf '%s\n' "$diff_out" \
                 | grep -E '^\+' | grep -oE '"id": *"[^"]+"' | sed -E 's/.*"([^"]+)"$/\1/' \
                 | grep -E -- '-reel$' | sort -u \
                 | node -e '
@@ -106,7 +118,7 @@ jobs:
                       return !Number.isNaN(t) && t > back && t < fwd;
                     });
                     process.stdout.write(keep.join(" "));
-                  ')
+                  ' || true)
           echo "ids=$ids" >> "$GITHUB_OUTPUT"
           echo "reel ids in this commit: ${ids:-none}"
 
