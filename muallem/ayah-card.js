@@ -291,9 +291,10 @@ function paintHead(ctx, surahName, ayahNo) {
 }
 
 function paintFoot(ctx, logo) {
+  // اللوجو في الركن الفاضي جنب زرار الشير (يمين تحت) — الملف الأصلي زي ما هو، من غير قص.
   if (logo && logo.complete && logo.naturalWidth) {
     const s = 196;
-    ctx.drawImage(logo, (W - s) / 2, H - 356, s, s);
+    ctx.drawImage(logo, W - 59 - 24 - s, H - 59 - 24 - s, s, s);
   }
 
   ctx.save();
