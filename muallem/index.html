@@ -118,6 +118,7 @@ h1{margin:12px 0 0;font-family:'Amiri',serif;font-size:33px;line-height:1.3;colo
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:8px}
 .s{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid rgba(228,199,131,.16);border-radius:14px;background:rgba(255,255,255,.028);color:#e6eee7;font:inherit;font-size:15px;text-align:start;cursor:pointer;transition:border-color .15s ease,background .15s ease}
 .s:hover{border-color:rgba(228,199,131,.42)}
+.s.off{opacity:.32;cursor:not-allowed}
 .s-n{flex:none;width:26px;height:26px;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:var(--gold);border:1px solid rgba(228,199,131,.35);border-radius:50%;background:rgba(228,199,131,.06)}
 .s-name{flex:1;font-family:'Amiri',serif;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s[aria-current="true"]{border-color:rgba(228,199,131,.8);background:rgba(228,199,131,.11)}
@@ -309,12 +310,12 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
     tablawi_muj:{name:'محمد الطبلاوي', surahs:'https://cdn.mp3quran.net/audio/muhammad-tablawi/r2/'},
     banna_muj:{name:'محمود علي البنا', surahs:'https://cdn.mp3quran.net/audio/mahmoud-banna/r2/'},
     ismail_muj:{name:'مصطفى إسماعيل', surahs:'https://cdn.mp3quran.net/audio/mustafa-ismail/r2/'},
-    saber_muj:{name:'صابر عبدالحكم', surahs:'https://cdn.mp3quran.net/audio/saber-abdulhakam/r10/'},
-    muaiqly_muallim:{name:'ماهر المعيقلي', surahs:'https://cdn.mp3quran.net/audio/maher-muaiqly/r2/'},
+    saber_muj:{name:'صابر عبدالحكم', surahs:'https://cdn.mp3quran.net/audio/saber-abdulhakam/r5/'},
+    muaiqly_muallim:{name:'ماهر المعيقلي', surahs:'https://cdn.mp3quran.net/audio/maher-muaiqly/r2/', have:[1,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114]},
     swaid_muallim:{name:'أيمن رشدي سويد', surahs:'https://cdn.mp3quran.net/audio/ayman-rushdi-swaid/r1/'},
-    mousa_muallim:{name:'عبدالله الموسى', surahs:'https://cdn.mp3quran.net/audio/abdullah-mousa/r2/'},
+    mousa_muallim:{name:'عبدالله الموسى', surahs:'https://cdn.mp3quran.net/audio/abdullah-mousa/r2/', have:[1,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114]},
     saber_muallim:{name:'صابر عبدالحكم', surahs:'https://cdn.mp3quran.net/audio/saber-abdulhakam/r6/'},
-    abdulbari_muallim:{name:'عبدالبارئ محمد', surahs:'https://cdn.mp3quran.net/audio/abdulbari-muhammad/r2/'}
+    abdulbari_muallim:{name:'عبدالبارئ محمد', surahs:'https://cdn.mp3quran.net/audio/abdulbari-muhammad/r2/', have:[1,3,5,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114]}
   };
   var MODE_RECITERS = {muallim:['husary','minshawy','muaiqly_muallim','swaid_muallim','mousa_muallim','saber_muallim','abdulbari_muallim'],mujawwad:['husary','minshawy','abdulbasit','muaiqly_muj','tablawi_muj','banna_muj','ismail_muj','saber_muj'],murattal:['husary','minshawy','abdulbasit','mustafa','ali','tablawi','jibreel','neana','banna','alafasy','sudais','shuraym','muaiqly','shaatree','hudhaify','ayyoub','basfar','dussary','bukhatir','qatami','sahl','abdulkareem','matroud','juhany','qahtani','qasim','budair','alaqimy','rifai','alili','salamah','ajamy','fares','alijaber','sowaid','tunaiji']};
   var MODE_NAME = {muallim:'المصحف المعلم', mujawwad:'المصحف المجود', murattal:'المصحف المرتل'};
@@ -372,6 +373,22 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
   function ayahCount(){ return SURAHS[st.s - 1][2]; }
   // تلاوات mp3quran بتيجي سورة كاملة مش آية آية، فبيبقى ليها مسار تشغيل تاني
   function surahLevel(){ var r = RECITERS[st.reciter]; return !!(r && r.surahs); }
+  // بعض تلاوات mp3quran مش فيها كل السور — بنقفل اللي مش موجود بدل ما الصوت يفشل في صمت
+  function haveList(){ var r = RECITERS[st.reciter]; return (r && r.have) ? r.have : null; }
+  function surahOk(n){ var h = haveList(); return !h || h.indexOf(n) > -1; }
+  function nextOk(n, dir){ var h = haveList(); if (!h) return Math.min(SURAHS.length, Math.max(1, n));
+    for (var i = n; i >= 1 && i <= SURAHS.length; i += dir) { if (h.indexOf(i) > -1) return i; } return null; }
+  function sizeNote(){
+    var r = RECITERS[st.reciter]; if (!r || !r.surahs) return;
+    var n = document.getElementById('p-surah-note'); if (!n || n.hidden) return;
+    var url = src();
+    fetch(url, {method:'HEAD'}).then(function(res){
+      var len = +(res.headers.get('content-length') || 0); if (!len) return;
+      var mb = (len / 1048576).toFixed(1);
+      if (n.hidden) return;
+      n.textContent = BASE_NOTE + ' — الحجم حوالي ' + ar(mb) + ' ميجا، فالأحسن واي فاي.';
+    }).catch(function(){});
+  }
   function hasMode(key, mode){
     var r = RECITERS[key];
     if (!r) return false;
@@ -384,6 +401,7 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
     return BASE + r.folders[st.mode] + '/' + pad(st.s) + pad(st.a) + '.mp3';
   }
 
+  var BASE_NOTE = 'تلاوة السورة كاملة من أرشيف mp3quran — الوضع ده مافيهوش تحديد آية، الصوت بيتشغّل للسورة كلها.';
   function paint(){
     document.getElementById('mode-description').textContent = MODE_DESCRIPTION[st.mode];
     elSurah.textContent = 'سورة ' + SURAHS[st.s - 1][1];
@@ -391,13 +409,14 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
     var full = surahLevel();
     if (full) elPos.textContent = 'تلاوة السورة كاملة';
     var sNote = document.getElementById('p-surah-note');
-    if (sNote) { sNote.hidden = !full; if (full) sNote.textContent = 'تلاوة السورة كاملة من أرشيف mp3quran — الوضع ده مافيهوش تحديد آية، الصوت بيتشغّل للسورة كلها.'; }
+    if (sNote) { sNote.hidden = !full; if (full) { var hh = haveList(); sNote.textContent = BASE_NOTE + (hh ? ' — المتاح من القارئ ده ' + ar(hh.length) + ' من ١١٤.' : ''); sizeNote(); } }
     if (full) { btnPrev.setAttribute('aria-label', 'السورة السابقة'); btnNext.setAttribute('aria-label', 'السورة التالية'); }
     if (repLabel) repLabel.textContent = full ? 'كرّر السورة' : (st.repeat ? 'التكرار شغّال' : 'كرّر الآية');
     var buttons = grid.children;
     for (var i = 0; i < buttons.length; i++) {
       var b = buttons[i];
       b.setAttribute('aria-current', (+b.dataset.s === st.s) ? 'true' : 'false');
+      if (full) { var okk = surahOk(+b.dataset.s); b.disabled = !okk; b.classList.toggle('off', !okk); } else { b.disabled = false; b.classList.remove('off'); }
     }
     markActive();
     if (sItems) markSurah();
@@ -604,8 +623,8 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
   function step(dir){
     var wasPlaying = st.playing;
     if (surahLevel()) {
-      var ns = Math.min(SURAHS.length, Math.max(1, st.s + dir));
-      if (ns === st.s) return;
+      var ns = nextOk(Math.min(SURAHS.length, Math.max(1, st.s + dir)), dir);
+      if (ns === null || ns === st.s) return;
       st.s = ns; st.a = 1;
       load(wasPlaying);
       return;
@@ -631,8 +650,9 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
   audio.addEventListener('ended', function(){
     if (st.repeat) { audio.currentTime = 0; audio.play(); return; }
     if (surahLevel()) {
-      if (st.s >= SURAHS.length) { setPlaying(false); return; }
-      st.s += 1; st.a = 1;
+      var nx = nextOk(st.s + 1, 1);
+      if (nx === null) { setPlaying(false); return; }
+      st.s = nx; st.a = 1;
       load(true);
       return;
     }
