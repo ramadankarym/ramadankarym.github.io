@@ -384,7 +384,8 @@ def check_numbers(pkg, manifest, caption):
 
 def load_gate_config(pkg, opts):
     """إعدادات البوابة (الحروف الممنوعة) — من الباقة أو من جذر الريبو جنب pace_reference.json."""
-    for cand in (getattr(opts, "gate_config", None), pkg / "gate_config.json",
+    # الباقة مش من حقها تحدد إعدادات البوابة: اتشال pkg/gate_config.json من الترتيب.
+    for cand in (getattr(opts, "gate_config", None),
                  Path(__file__).resolve().parent.parent / "gate_config.json"):
         if not cand:
             continue
@@ -397,6 +398,18 @@ def load_gate_config(pkg, opts):
             except Exception:
                 return None, str(path)
     return None, ""
+
+
+def check_package_config(pkg, opts):
+    """الباقة مش من حقها تفرض إعدادات البوابة (حروف ممنوعة / بصمة لوجو / مرجع سرعة)."""
+    bad = [n for n in ("gate_config.json", "pace_reference.json") if (Path(pkg) / n).exists()]
+    if bad:
+        return Result("pkgconfig", "مفيش إعدادات بوابة جوه الباقة", False,
+                      ["الباقة فيها " + " و".join(bad) +
+                       " — مش من حقها تحدد charset ولا logo_template.sha256 ولا pace_reference"],
+                      fix="شيل الملفات دي من الباقة؛ الإعدادات من الريبو أو --gate-config / --pace-reference للتشغيل اليدوي")
+    return Result("pkgconfig", "مفيش إعدادات بوابة جوه الباقة", True,
+                  ["الباقة مفيهاش gate_config.json ولا pace_reference.json ✓"])
 
 
 CHARSET_SKIP_KEYS = {"path", "sha256", "url", "href", "src", "file", "license_url", "id"}
@@ -1673,7 +1686,8 @@ def measure_pace(media_path, noise="-35dB", min_sil=0.35, exclude=None):
 
 
 def load_pace_reference(pkg, opts):
-    for cand in (getattr(opts, "pace_reference", None), pkg / "pace_reference.json",
+    # الباقة مش من حقها تفرض مرجع السرعة: اتشال pkg/pace_reference.json من الترتيب.
+    for cand in (getattr(opts, "pace_reference", None),
                  Path(__file__).resolve().parent.parent / "pace_reference.json"):
         if not cand:
             continue
@@ -1988,6 +2002,7 @@ def main(argv=None):
         check_dates_all(pkg, manifest, opts),
         check_captions_all(pkg, manifest, opts),
         check_caption_declarations(pkg, manifest),
+        check_package_config(pkg, opts),
         check_charset(pkg, manifest, all_caption_text, opts),
         check_logo(pkg, manifest, opts),
         check_audio(pkg, manifest, opts),
