@@ -35,6 +35,10 @@ jobs:
       - name: رندر أرقام اليوم في الـHTML
         env:
           TZ: Africa/Cairo
+          # الرقم المخبوز في الريبو بيكون أقدم من النهاردة: النشر بيرندر وقت النشر
+          # ومبيكوميتش على main (main محمي بـruleset)، فالفرق هنا متوقع ومش عيب.
+          # حارس ALLOW_JUMP بيفضل شغال في أي كتابة حقيقية برّه الفحص ده.
+          ALLOW_JUMP: '1'
         run: node tools/static/render.mjs
       - name: فحص الموقع كله
         run: node tools/preflight.mjs
