@@ -47,7 +47,11 @@
  * delete anything, so it can never double-post.
  *
  * Env:
- *   PAGE_TOKEN     required (the repo secret the scheduling workflow already uses)
+ *   PAGE_TOKEN     required. The repo secret is a System User token: Meta accepts
+ *                  it for publishing but answers #210 on this edge until it is
+ *                  exchanged for the Page's own token, which the script does
+ *                  itself (one extra call) and retries once. A Page token works
+ *                  as-is. If neither can read the edge, nothing is written.
  *   PAGE_ID        required (the Page whose published posts are listed)
  *   GRAPH_VERSION  optional, default v27.0
  *   TZ_NAME        optional, default Africa/Cairo
@@ -125,9 +129,9 @@ function classify(res, body, thrown) {
   return { kind: 'ok', failure: '' };
 }
 
-async function getJson(path) {
+async function getJson(path, token) {
   const url = `https://graph.facebook.com/${VERSION}/${path}`
-    + `${path.includes('?') ? '&' : '?'}access_token=${encodeURIComponent(TOKEN)}`;
+    + `${path.includes('?') ? '&' : '?'}access_token=${encodeURIComponent(token)}`;
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
     const text = await res.text();
@@ -139,13 +143,43 @@ async function getJson(path) {
   }
 }
 
+/* #190 invalid token, #210 "a page access token is required", #200 permissions:
+ * all mean "this token cannot read the Page", not "the Page published nothing".
+ * The repo secret is a System User token, which Meta accepts for publishing but
+ * not for this edge until it is exchanged for the Page's own token. */
+const tokenProblem = (res, body) => {
+  const code = body && body.error && body.error.code;
+  const msg = (body && body.error && body.error.message) || '';
+  return code === 190 || code === 210 || code === 200 || /page access token is required/i.test(msg);
+};
+
+async function derivePageToken() {
+  const r = await getJson(`${PAGE_ID}?fields=access_token`, TOKEN);
+  if (r.thrown || !r.body || r.body.error) {
+    console.error(`::error::could not get a Page token from PAGE_TOKEN — ${(r.body && r.body.error && r.body.error.message) || (r.thrown && r.thrown.message) || 'no answer'}`);
+    return null;
+  }
+  return r.body.access_token || null;
+}
+
 /* One call: what the Page has actually published. */
 const FEED = `${PAGE_ID}/published_posts?fields=id,created_time,permalink_url&limit=100`;
-const feed = await getJson(FEED);
-const feedResult = classify(feed.res, feed.body, feed.thrown);
+let feed = await getJson(FEED, TOKEN);
+let feedResult = classify(feed.res, feed.body, feed.thrown);
 
-if (feedResult.kind === 'auth') {
-  console.error(`::error::Graph rejected PAGE_TOKEN — ${feedResult.failure}`);
+if (tokenProblem(feed.res, feed.body)) {
+  const pageToken = await derivePageToken();
+  if (pageToken) {
+    console.log('PAGE_TOKEN cannot read this edge on its own — using the Page token derived from it');
+    feed = await getJson(FEED, pageToken);
+    feedResult = classify(feed.res, feed.body, feed.thrown);
+  }
+}
+
+if (tokenProblem(feed.res, feed.body)) {
+  // A token we cannot fix is not a verdict about any post: write nothing.
+  const why = (feed.body && feed.body.error && feed.body.error.message) || feedResult.failure;
+  console.error(`::error::no usable Page token for PAGE_ID ${PAGE_ID} — ${why} (nothing written)`);
   process.exit(1);
 }
 if (feedResult.kind !== 'ok') {
