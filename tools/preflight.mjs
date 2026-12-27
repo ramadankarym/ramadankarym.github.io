@@ -78,6 +78,7 @@ function runGuard(id, title, cmd, args) {
 
 if (!PAGES_ONLY) {
   runGuard('share-wa', 'سطر زر واتساب في كل صفحة', process.execPath, ['tools/share/apply.mjs', '--check']);
+  runGuard('countdown', 'رقم العدّاد المخبوز = المحسوب من countdown-core.js', process.execPath, ['tools/static/check-countdown.mjs']);
   runGuard('imsakiyya-guard', 'حارس الإمساكية', process.execPath, ['tools/imsakiyya/guard.mjs']);
   runGuard('ru-pages', 'فحص صفحات روسيا', process.execPath, ['tools/ru/check.mjs']);
 }

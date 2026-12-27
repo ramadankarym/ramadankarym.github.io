@@ -30,6 +30,10 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22'
+      - name: رندر أرقام اليوم في الـHTML
+        env:
+          TZ: Africa/Cairo
+        run: node tools/static/render.mjs
       - name: فحص الموقع كله
         run: node tools/preflight.mjs
       - name: التشيك ليست
