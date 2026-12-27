@@ -8,6 +8,10 @@ Before any work, read `docs/ERROR-LOG.md`: it records the mistakes that happened
 
 This file is also the single source of truth for the project's brand, voice, language and content rules, for the site, the cards, the reels, the shorts and the captions alike. The content pipelines keep working copies (`design_rules.md`, `voice_rules.md`, `copy_rules.md` in the content system); where one of them disagrees with this file, this file wins and the copy is corrected the same day.
 
+## القواعد نفسها
+
+- أي قاعدة في الملف لازم تبقى تعليمات كاملة — إيه، وليه، وإزاي تتنفذ صح — مش عنوان من سطر. القاعدة اللي مش معاها تفاصيل تنفيذ تعتبر ناقصة.
+
 ## What this project is
 
 A static site: no build step, no server, no framework, no npm. GitHub Pages serves `main` at https://ramadankarym.github.io/ (Arabic) and `/en/`, with a Pi Browser copy at https://ramadankarym2985.pinet.com. Everything runs in the visitor's browser and nothing is uploaded anywhere.
@@ -29,6 +33,21 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - Fonts are self-hosted (Amiri, Cairo, Tajawal, Amiri Quran, Aref Ruqaa, Reem Kufi; OFL). No Google Fonts request, no new font without adding it to `CREDITS.md`.
 - Check every change at phone and laptop width: text inside the frame with side margins, no overlap, no clipped logo, no empty hole in the layout.
 - Reduced motion: every animation stops when the OS asks, and all content stays readable. New motion obeys this too.
+
+## الصوت والمحتوى
+
+أي صفحة فيها صوت ومحتوى — المصحف، الابتهالات، وأي قسم صوتي جديد:
+
+- **القاعدة:** مشغّل الصوت ثابت في أعلى الصفحة، مبيتحركش مع السكرول، والمحتوى بيمر تحته.
+- **ليه:** اللي بيقرأ مش لازم يطلع لفوق علشان يوقف أو يغيّر.
+- **التفاصيل:**
+  - sticky بارتفاع محجوز، فمفيش سطر بيروح تحته.
+  - safe-area على الآيفون.
+  - ظاهر موبايل وديسكتوب، ومبيختفيش مع السكرول.
+  - فيه تشغيل/إيقاف + اللي شغال دلوقتي (السورة أو الابتهال والقارئ) + شريط تقدم.
+  - تغيير السورة أو القارئ مبيغيّرش مكان السكرول.
+  - أي قسم صوتي جديد يدخل بالقاعدة افتراضي، وأي خروج عنها يتكتب في الـPR.
+- **اللي متغيرش:** شكل المصحف والابتهالات الحالي مقبول — القاعدة بتحمي اللي شغال، مش بتعيد تصميمه.
 
 ## Covers — one generator (tools/covers/mk_cover_band.py)
 
