@@ -793,7 +793,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 
 <script>
 (function(){
-  var PLAY='Quran Radio · Cairo', PAUSE='Stop the radio';
+  var PLAY='Quran Radio · Cairo', PAUSE='Stop the radio', LOADING='Loading…', STALLED='Radio stopped — tap to resume';
   var TITLE='Quran Radio · Cairo', ARTIST='Ramadan Kareem', ALBUM='Live stream', ART192='../icon-logo-192.png', ART512='../icon-logo-512.png';
   var URL='https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8';
   function init(){
@@ -807,7 +807,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       btn.classList.toggle('is-playing', s==='playing');
       btn.classList.toggle('is-loading', s==='loading');
       btn.setAttribute('aria-pressed', s==='playing' ? 'true' : 'false');
-      if(lbl) lbl.textContent = (s==='playing'||s==='loading') ? PAUSE : PLAY;
+      if(lbl) lbl.textContent = s==='playing' ? PAUSE : (s==='loading' ? LOADING : (s==='stalled' ? STALLED : PLAY));
       syncSession(s);
     }
     var hlsLoading=false, hlsWaiters=[];
@@ -831,11 +831,11 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
           hls.on(Hls.Events.ERROR,function(ev,d){ if(d && d.fatal){ setState('idle'); } });
           hls.loadSource(URL); hls.attachMedia(audio);
         }
-        var go=function(){ audio.play().then(function(){setState('playing');}).catch(function(){setState('idle');}); };
+        var go=function(){ audio.play().catch(function(){setState('idle');}); };
         if(audio.readyState>=2) go(); else audio.addEventListener('canplay',go,{once:true});
       } else if(audio.canPlayType('application/vnd.apple.mpegurl')){
         audio.src=URL;
-        audio.play().then(function(){setState('playing');}).catch(function(){setState('idle');});
+        audio.play().catch(function(){setState('idle');});
       } else { setState('idle'); }
     }
     function stop(){
@@ -843,6 +843,27 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       if(hls){ try{ hls.stopLoad(); }catch(e){} }
       setState('idle');
     }
+
+    // الليبل بيتبع الصوت الحقيقي مش الضغطة: «إيقاف الإذاعة» بس لما الصوت يشتغل فعلاً.
+    var lastT=0, lastAt=Date.now(), reloaded=false;
+    audio.addEventListener('playing', function(){
+      if(state==='loading'){ lastT=audio.currentTime; lastAt=Date.now(); reloaded=false; setState('playing'); }
+    });
+    audio.addEventListener('pause', function(){ if(state==='playing') setState('idle'); });
+    // حارس التعليق: لو الليبل بيقول شغال والوقت واقف ٥ ثواني — إعادة تحميل مرة واحدة، وبعدها «دوس لتكمل».
+    setInterval(function(){
+      var t=audio.currentTime;
+      if(state==='stalled'){ if(t!==lastT){ lastT=t; lastAt=Date.now(); reloaded=false; setState('playing'); } return; }
+      if(state!=='playing'){ lastT=t; lastAt=Date.now(); reloaded=false; return; }
+      if(t!==lastT){ lastT=t; lastAt=Date.now(); return; }
+      if(Date.now()-lastAt<5000) return;
+      if(!reloaded){
+        reloaded=true; lastAt=Date.now();
+        try{ if(hls){ hls.stopLoad(); hls.startLoad(); } else { audio.load(); audio.play().catch(function(){}); } }catch(e){}
+        return;
+      }
+      setState('stalled');
+    },1000);
     btn.addEventListener('pointerdown',function(){ if(!window.Hls) ensureHls(function(){}); },{once:true,passive:true});
     btn.addEventListener('click',function(){ (state==='playing'||state==='loading') ? stop() : start(); });
     // keep playing when the page goes to the background: no stop on visibilitychange/pagehide,
