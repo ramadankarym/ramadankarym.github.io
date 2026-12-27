@@ -1023,16 +1023,17 @@ def check_caption_declarations(pkg, manifest):
 
     كان: `caption_files` لو جت dict (اسم الملف → بصمة) الدالة بتتخطاها في صمت،
     فالبوابة كانت بتفحص `caption_file` بس وتقول PASS على كابشن واحد من تسعة.
-    - الشكل لازم list من المسارات أو dict (اسم → بصمة/مسار)، وأي شكل تاني = FAIL بالنص.
+    - الشكل المقبول: str لملف واحد (زي `caption_file`)، أو list من المسارات، أو dict
+      (اسم → بصمة/مسار). أي شكل تاني = FAIL بالنص.
     - أي `cap_*.txt` في الباقة مش معلن = FAIL.
     - عدد المعلن (من غير تكرار) لازم يساوي عدد اللي اتفحص.
     """
     details, ok = [], True
     value = manifest.get("caption_files")
-    if value is not None and not isinstance(value, (list, dict)):
+    if value is not None and not isinstance(value, (str, list, dict)):
         return Result("captiondecl", "إعلان الكابشنات (شكل + تغطية)", False,
-                      ["شكل `caption_files` مش مفهوم: متوقع list من المسارات أو dict اسم→بصمة، "
-                       f"ووصل {type(value).__name__} — والبوابة مش هتخمّن"],
+                      ["شكل `caption_files` مش مفهوم: متوقع str لملف واحد أو list من المسارات "
+                       f"أو dict اسم→بصمة، ووصل {type(value).__name__} — والبوابة مش هتخمّن"],
                       fix="اكتب caption_files كـlist من مسارات الكابشنات (والبصمات في caption_hashes)")
     uniq = list(dict.fromkeys(declared_caption_names(manifest)))
     checked = [n for n, t in caption_texts(pkg, manifest) if t is not None]
@@ -1047,7 +1048,7 @@ def check_caption_declarations(pkg, manifest):
     if ok:
         details.append(f"كل كابشن في الباقة ({num_to_ar(len(checked))}) معلن واتفحص ✓")
     return Result("captiondecl", "إعلان الكابشنات (شكل + تغطية)", ok, details,
-                  fix="أعلن كل كابشن في caption_files واتأكد إن الشكل list من المسارات")
+                  fix="أعلن كل كابشن في caption_files (str أو list أو dict) واتأكد إن عدد المعلن = عدد المتفحص")
 
 
 def _all_captions(code, title, fn, pkg, manifest, opts, fix):
