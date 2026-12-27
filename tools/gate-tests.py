@@ -217,7 +217,7 @@ import contextlib
 import io
 import json as _json
 
-EXPECTED_CODES = ["files", "coverage", "numbers", "dates", "captions", "charset", "logo", "audio",
+EXPECTED_CODES = ["files", "coverage", "numbers", "dates", "captions", "captiondecl", "charset", "logo", "audio",
                   "pace", "sync", "signoff", "voicesign", "refnums", "errorlog"]
 
 
@@ -240,8 +240,8 @@ def _runner_codes():
     return [r["code"] for r in data["results"]]
 
 
-value_case("الـrunner بينده ١٤ فحص بأسمائهم", EXPECTED_CODES, _runner_codes)
-value_case("عدد الفحوصات ١٤", 14, lambda: len(_runner_codes()))
+value_case("الـrunner بينده ١٥ فحص بأسمائهم", EXPECTED_CODES, _runner_codes)
+value_case("عدد الفحوصات ١٥", 15, lambda: len(_runner_codes()))
 
 
 # ---- السرعة على الصوت النضيف (بند ٥٣) ----
