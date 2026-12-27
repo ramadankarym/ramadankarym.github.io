@@ -91,6 +91,8 @@ const STR = {
     cardImageBtn: 'نزّل الكارت كصورة',
     cardImageHint: 'الصورة بنفس التصميم وبأعلى جودة — تنفع تبعتها على واتساب أو فيسبوك.',
     cardImageDone: 'نزلت الصورة.',
+    cardImageBusy: 'بنجهّز الصورة…',
+    cardImageFail: 'مقدرناش نطلّع الصورة على المتصفح ده. جرّب تفتح الصفحة في كروم أو سفاري من جهاز تاني.',
     noSound: 'الفيديو اتنزّل من غير صوت: المتصفح ده مش بيدعم ترميز AAC اللي واتساب وفيسبوك بيقبلوه. عايز الصوت؟ افتح الصفحة على كروم (ويندوز أو أندرويد) أو سفاري.',
     noAacHint: 'المتصفح ده مش بيدعم ترميز AAC، فالفيديو هينزل من غير صوت. عايز صوت؟ افتح الصفحة على كروم (ويندوز أو أندرويد) أو سفاري.',
     line1Default: 'رمضان كريم',
@@ -157,6 +159,8 @@ const STR = {
     cardImageBtn: 'Download the card as an image',
     cardImageHint: 'Same design, full quality — ready to share on WhatsApp or Facebook.',
     cardImageDone: 'Image downloaded.',
+    cardImageBusy: 'Preparing the image…',
+    cardImageFail: 'Could not create the image in this browser. Try opening the page in Chrome or Safari on another device.',
     noSound: 'The video was saved without sound: this browser cannot encode AAC, which WhatsApp and Facebook accept. For sound, open this page in Chrome (Windows or Android) or Safari.',
     noAacHint: 'This browser cannot encode AAC, so the video will be saved without sound. For sound, open this page in Chrome (Windows or Android) or Safari.',
     line1Default: 'Ramadan Kareem',
@@ -753,16 +757,35 @@ function exportCardImage() {
   const t = Math.min(2, Math.max(0.6, state.duration / 4));
   drawScene(cx, state.template, c.width, c.height, t, sceneText());
   stampLogo(cx, c.width, c.height);
-  c.toBlob((blob) => {
-    if (!blob) return;
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = cardFileName();
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 20000);
-    const hint = document.getElementById('rk-fallback-hint');
-    if (hint) hint.textContent = s().cardImageDone;
-  }, 'image/png');
+  const btn = document.getElementById('rk-fallback-img');
+  const lbl = document.getElementById('rk-fallback-img-label');
+  const hint = document.getElementById('rk-fallback-hint');
+  const backLabel = s().cardImageBtn;
+  const restore = () => {
+    if (btn) btn.disabled = false;
+    if (lbl) lbl.textContent = backLabel;
+  };
+  if (btn) btn.disabled = true;
+  if (lbl) lbl.textContent = s().cardImageBusy;
+  if (hint) hint.textContent = '';
+  const fail = () => {
+    restore();
+    if (hint) hint.textContent = s().cardImageFail;
+  };
+  try {
+    c.toBlob((blob) => {
+      if (!blob) { fail(); return; }
+      try {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = cardFileName();
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 20000);
+        restore();
+        if (hint) hint.textContent = s().cardImageDone;
+      } catch { fail(); }
+    }, 'image/png');
+  } catch { fail(); }
 }
 
 function showNoVideo(reason) {
