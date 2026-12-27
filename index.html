@@ -954,13 +954,14 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
     // الليبل بيتبع الصوت الحقيقي مش الضغطة: «إيقاف الإذاعة» بس لما الصوت يشتغل فعلاً.
     var lastT=0, lastAt=Date.now(), reloaded=false;
     audio.addEventListener('playing', function(){
-      if(state==='loading'||state==='stalled'||state==='playing'){ lastT=audio.currentTime; lastAt=Date.now(); reloaded=false; setState('playing'); }
+      if(state==='loading'){ lastT=audio.currentTime; lastAt=Date.now(); reloaded=false; setState('playing'); }
     });
     audio.addEventListener('pause', function(){ if(state==='playing') setState('idle'); });
     // حارس التعليق: لو الليبل بيقول شغال والوقت واقف ٥ ثواني — إعادة تحميل مرة واحدة، وبعدها «دوس لتكمل».
     setInterval(function(){
-      if(state!=='playing'){ lastT=audio.currentTime; lastAt=Date.now(); reloaded=false; return; }
       var t=audio.currentTime;
+      if(state==='stalled'){ if(t!==lastT){ lastT=t; lastAt=Date.now(); reloaded=false; setState('playing'); } return; }
+      if(state!=='playing'){ lastT=t; lastAt=Date.now(); reloaded=false; return; }
       if(t!==lastT){ lastT=t; lastAt=Date.now(); return; }
       if(Date.now()-lastAt<5000) return;
       if(!reloaded){
