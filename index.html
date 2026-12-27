@@ -143,6 +143,7 @@ html.motion-paused .hero .share-button, html.motion-paused .hero .ambience-contr
 .mc-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255, 240, 200, .15) 50%, transparent 60%); background-size: 280% 100%; animation: mcShine 7s ease-in-out infinite; }
 @keyframes mcShine { 0%, 55% { background-position: 180% 0; } 80%, 100% { background-position: -60% 0; } }
 .mc-in { position: relative; display: block; padding: 18px 18px 0; }
+.mc-logo { position: absolute; top: 14px; left: 14px; width: 46px; height: 46px; object-fit: contain; pointer-events: none; }
 .mc-head { display: flex; align-items: center; gap: 13px; }
 .mc-seal { position: relative; flex: none; width: 56px; height: 56px; display: grid; place-items: center; color: #f0d796; }
 .mc-seal::before { content: ""; position: absolute; inset: 7px; border-radius: 13px; transform: rotate(45deg); background: linear-gradient(135deg, rgba(240, 215, 150, .18), rgba(217, 180, 95, .04)); border: 1px solid rgba(228, 199, 131, .45); }
@@ -770,6 +771,7 @@ body.hc-locked{ overflow:hidden; }
             <span class="mc-shine" aria-hidden="true"></span>
             <span class="mc-frame" aria-hidden="true"></span>
             <div class="mc-in">
+              <img class="mc-logo" src="./1-logo-full-96.webp" srcset="./1-logo-full-96.webp 1x, ./2-logo-full-320.webp 2x" width="46" height="46" alt="" aria-hidden="true" loading="lazy" decoding="async">
               <div class="mc-head">
                 <span class="mc-seal" aria-hidden="true"><svg class="mc-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6"><path d="M12.00 0.60 L13.95 7.29 L20.06 3.94 L16.71 10.05 L23.40 12.00 L16.71 13.95 L20.06 20.06 L13.95 16.71 L12.00 23.40 L10.05 16.71 L3.94 20.06 L7.29 13.95 L0.60 12.00 L7.29 10.05 L3.94 3.94 L10.05 7.29 Z"/></svg><svg class="mc-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.4C10.4 6.1 8.5 5.6 6.1 5.6v11.7c2.4 0 4.3.5 5.9 1.7 1.6-1.2 3.5-1.7 5.9-1.7V5.6c-2.4 0-4.3.5-5.9 1.8Z"/><path d="M12 7.4v11.6"/></svg></span>
                 <div class="mc-body"><span class="mc-tag">جديد</span><h2 id="muallem-title">المصحف</h2></div>
