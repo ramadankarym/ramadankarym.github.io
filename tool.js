@@ -1,6 +1,6 @@
 // Greeting-video creator: canvas + MediaRecorder, fully client-side.
 // Scene rendering lives in scenes.js and is deterministic in t.
-import { FORMATS as BASE_FORMATS, drawScene } from './scenes.js?v=26';
+import { FORMATS as BASE_FORMATS, drawScene } from './scenes.js?v=27';
 // 4:5 is the Facebook/Instagram feed size: it is not center-cropped like 9:16.
 const FORMATS = [{ id: 'portrait', width: 1080, height: 1350 }, ...BASE_FORMATS];
 
@@ -85,6 +85,7 @@ const STR = {
     voiceUnsupported: 'متصفحك لا يدعم التسجيل الصوتي.',
     unsupported: 'متصفحك لا يدعم إنشاء الفيديو داخل الصفحة. جرّب أحدث نسخة من كروم أو سفاري.',
     noSound: 'الفيديو اتنزّل من غير صوت: المتصفح ده مش بيدعم ترميز AAC اللي واتساب وفيسبوك بيقبلوه. عايز الصوت؟ افتح الصفحة على كروم (ويندوز أو أندرويد) أو سفاري.',
+    noAacHint: 'المتصفح ده مش بيدعم ترميز AAC، فالفيديو هينزل من غير صوت. عايز صوت؟ افتح الصفحة على كروم (ويندوز أو أندرويد) أو سفاري.',
     line1Default: 'رمضان كريم',
     line2Default: 'كل عام وأنتم بخير',
     namePrefix: 'من ',
@@ -144,6 +145,7 @@ const STR = {
     voiceUnsupported: 'Your browser does not support audio recording.',
     unsupported: 'Your browser does not support in-page video creation. Try the latest Chrome or Safari.',
     noSound: 'The video was saved without sound: this browser cannot encode AAC, which WhatsApp and Facebook accept. For sound, open this page in Chrome (Windows or Android) or Safari.',
+    noAacHint: 'This browser cannot encode AAC, so the video will be saved without sound. For sound, open this page in Chrome (Windows or Android) or Safari.',
     line1Default: 'Ramadan Kareem',
     line2Default: 'Wishing you a blessed month',
     namePrefix: 'From ',
@@ -1106,6 +1108,24 @@ function renderControls() {
   });
 }
 
+// تحذير مسبق: لو المتصفح مش بيدعم AAC، المستخدم يعرف قبل ما يستنى الثمانية ثواني.
+// الفحص بيحصل مرة واحدة وقت فتح الأداة، والتحقق النهائي لسه بيتم وقت التسجيل.
+async function warnIfNoAac() {
+  const makeBtn = $('rk-make');
+  if (!makeBtn || document.getElementById('rk-aac-warning')) return;
+  const ua = navigator.userAgent || '';
+  const iosish = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  if (iosish) return; // سفاري بيسجّل MP4 بصوت AAC بنفسه
+  let caps = {audio: true};
+  try { caps = await probeMp4Aac(); } catch { return; }
+  if (caps.audio || !document.body.contains(makeBtn)) return;
+  const p = document.createElement('p');
+  p.id = 'rk-aac-warning';
+  p.textContent = s().noAacHint;
+  p.style.cssText = 'margin:8px 0 0;text-align:center;font-size:13px;line-height:1.7;color:#ffd98a;opacity:.9';
+  makeBtn.insertAdjacentElement('afterend', p);
+}
+
 function init() {
   injectInk();
   injectSound();
@@ -1148,6 +1168,7 @@ function init() {
   $('rk-download').addEventListener('click', download);
   $('rk-again').addEventListener('click', () => { hideResult(); canvas.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
   startPreview();
+  warnIfNoAac().catch(() => {});
 }
 
 init();
