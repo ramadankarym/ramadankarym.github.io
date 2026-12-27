@@ -373,6 +373,10 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
   function surahOk(n){ var h = haveList(); return !h || h.indexOf(n) > -1; }
   function nextOk(n, dir){ var h = haveList(); if (!h) return Math.min(SURAHS.length, Math.max(1, n));
     for (var i = n; i >= 1 && i <= SURAHS.length; i += dir) { if (h.indexOf(i) > -1) return i; } return null; }
+  // الـCDN بيرد 302 على سورة مش موجودة وبيشغّل قارئ تاني — لازم نسناب قبل أي src()
+  function snap(){ if (!surahLevel() || surahOk(st.s)) return false;
+    var n = nextOk(st.s, 1); if (n === null) n = nextOk(st.s, -1);
+    if (n === null) return false; st.s = n; st.a = 1; return true; }
   function sizeNote(){
     var r = RECITERS[st.reciter]; if (!r || !r.surahs) return;
     var n = document.getElementById('p-surah-note'); if (!n || n.hidden) return;
@@ -381,7 +385,7 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
       var len = +(res.headers.get('content-length') || 0); if (!len) return;
       var mb = (len / 1048576).toFixed(1);
       if (n.hidden) return;
-      n.textContent = BASE_NOTE + ' — الحجم حوالي ' + ar(mb) + ' ميجا، فالأحسن واي فاي.';
+      n.textContent += ' — about ' + mb + ' MB, so Wi-Fi is better.';
     }).catch(function(){});
   }
   function hasMode(key, mode){
@@ -398,13 +402,14 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
 
   var BASE_NOTE = 'Full-surah recitation from the free mp3quran archive — this mode has no per-verse selection; the whole surah plays.';
   function paint(){
+    snap();
     document.getElementById('mode-description').textContent = MODE_DESCRIPTION[st.mode];
     elSurah.textContent = 'سورة ' + SURAHS[st.s - 1][1];
     elPos.textContent = 'Verse ' + ar(st.a) + ' من ' + ar(ayahCount());
     var full = surahLevel();
     if (full) elPos.textContent = 'Full surah recitation';
     var sNote = document.getElementById('p-surah-note');
-    if (sNote) { sNote.hidden = !full; if (full) { var hh = haveList(); sNote.textContent = BASE_NOTE + (hh ? ' — المتاح من القارئ ده ' + ar(hh.length) + ' of 114.' : ''); sizeNote(); } }
+    if (sNote) { sNote.hidden = !full; if (full) { var hh = haveList(); sNote.textContent = BASE_NOTE + (hh ? ' — ' + hh.length + ' of 114 surahs available for this reciter.' : ''); sizeNote(); } }
     if (full) { btnPrev.setAttribute('aria-label', 'Previous surah'); btnNext.setAttribute('aria-label', 'Next surah'); }
     if (repLabel) repLabel.textContent = full ? 'Repeat the surah' : (st.repeat ? 'Repeat is on' : 'Repeat the verse');
     var buttons = grid.children;
@@ -412,6 +417,14 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
       var b = buttons[i];
       b.setAttribute('aria-current', (+b.dataset.s === st.s) ? 'true' : 'false');
       if (full) { var okk = surahOk(+b.dataset.s); b.disabled = !okk; b.classList.toggle('off', !okk); } else { b.disabled = false; b.classList.remove('off'); }
+    }
+    var chipsEl = document.getElementById('chips');
+    if (chipsEl) {
+      Array.prototype.forEach.call(chipsEl.children, function(c){
+        if (!c.dataset.s) return;
+        if (full) { var okc = surahOk(+c.dataset.s); c.disabled = !okc; c.classList.toggle('off', !okc); }
+        else { c.disabled = false; c.classList.remove('off'); }
+      });
     }
     markActive();
     if (sItems) markSurah();
@@ -563,6 +576,7 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
   }
 
   function load(autoplay){
+    snap();
     st.started = true;
     resumeBtn.classList.remove('on');
     audio.src = src();
@@ -802,6 +816,7 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
     c.type = 'button';
     c.className = 'chip';
     c.textContent = 'سورة ' + SURAHS[n - 1][1];
+    c.dataset.s = n;
     c.addEventListener('click', function(){ st.s = n; st.a = 1; load(true); });
     chips.appendChild(c);
   });
