@@ -109,7 +109,8 @@
 ### 📖 المصحف
 
 - صفحة **/muallem/** فيها ٣ طرق تلاوة: **معلّم** (بيقرأ الآية وبعدها بيعيدها علشان تسمع وتكرّر وتحفظ)، **مجود**، و**مرتل**.
-- القرّاء: محمود خليل الحصري (معلم ومجود)، محمد صديق المنشاوي (معلم ومجود)، ومصطفى إسماعيل (مرتل).
+- القرّاء: **٣٦ قارئًا في المرتل** (الحصري، المنشاوي، عبدالباسط، مصطفى إسماعيل، علي حجاج، الطبلاوي، جبريل، نعينع، البنا، العفاسي، السديس، الشريم، المعيقلي، الشاطري، الحذيفي، أيوب، بصفر، الدوسري، بوخاطر، القطامي، سهل ياسين، محمد عبد الكريم، المطرود، الجهني، القحطاني، القاسم، البدير، العلاقمي، الرفاعي، عليلي، ياسر سلامة، العجمي، فارس عباد، علي جابر، أيمن سويد، الطنيجي).
+- **المعلم**: الحصري والمنشاوي. **المجود**: الحصري والمنشاوي وعبدالباسط. الأرشيف ما فيه غير التسجيلات الثلاثة دي في المجود والاتنين في المعلم، فالقايمة فيهم على قد المتاح.
 - ١١٤ سورة و٦٢٣٦ آية، مع قائمة اختيار سورة فيها بحث بالاسم.
 - نص السورة العثماني مكتوب على الصفحة، والآية اللي بتتقرأ بتتلوّن وتنزل مع الصوت، ودوس على أي آية تسمعها من عندها.
 - أزرار السابقة والتالية، وكرّر الآية، وتابع الآية.
@@ -267,7 +268,7 @@ Ramadan 1448 AH countdown plus a set of free tools, all in one static site. Ever
 
 **Adhkar.** 24 morning and evening adhkar from Hisn al-Muslim, in full with vowel marks and the repeat count, with the evening wording in brackets under each dhikr, and the source named at the bottom of the page.
 
-**Quran.** Three recitation modes: teacher (plays the ayah and repeats it), mujawwad and murattal. Reciters: Mahmoud Khalil Al-Husary (teacher and mujawwad), Mohamed Siddiq El-Minshawi (teacher and mujawwad), and Mustafa Ismail (murattal). 114 surahs and 6236 ayahs, with a surah picker and search. The Uthmani text sits on the page, the ayah being recited is highlighted and scrolls with the audio, and tapping any ayah plays from there. Previous, next, repeat ayah and follow ayah buttons. Audio streams from the free EveryAyah archive, nothing is hosted here; the text is Tanzil Uthmani.
+**Quran.** Three recitation modes: teacher (plays the ayah and repeats it), mujawwad and murattal. 36 reciters in murattal, from Al-Husary, El-Minshawi, Abdul Basit, Mustafa Ismail and Mahmoud Ali Al-Banna to Alafasy, As-Sudais, Ash-Shuraym, Al-Muaiqly, Al-Hudhaify, Yasser Ad-Dussary and more. Teacher mode carries Al-Husary and El-Minshawi, mujawwad carries Al-Husary, El-Minshawi and Abdul Basit, because that is everything the archive has in those two styles. 114 surahs and 6236 ayahs, with a surah picker and search. The Uthmani text sits on the page, the ayah being recited is highlighted and scrolls with the audio, and tapping any ayah plays from there. Previous, next, repeat ayah and follow ayah buttons. Audio streams from the free EveryAyah archive, nothing is hosted here; the text is Tanzil Uthmani.
 
 **Today's card.** A fresh shareable card every day with the countdown and the date, 15 rotating designs that change with the number at sunset. Download the image or share it.
 
