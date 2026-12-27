@@ -551,7 +551,8 @@ export function drawTextBlock(ctx, W, H, cy, t, text, accent, zoneIn, zoneAlt, o
     const wmWords = brandTitle ? line1.split(/\s+/).filter(Boolean) : null;
     const line2 = clean(text.line2);
     const closing = clean(text.closing);
-    const nameLine = `${text.namePrefix}${text.name}`.trim();
+    // أي حقل ناقص في الكائن ما يطبعش «undefined» جوه كارت التهنئة
+    const nameLine = `${text.namePrefix || ''}${text.name || ''}`.trim();
     const extra = !!(opener || closing);
     const comfort = Math.min(W, H) * 0.085;
 
