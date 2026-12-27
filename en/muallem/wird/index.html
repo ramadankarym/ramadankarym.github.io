@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QSDY2V3R1E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QSDY2V3R1E');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b17">
+<title>Daily wird and khatma: your Quran portion, and how much is left | Ramadan Kareem</title>
+<meta name="description" content="Pick your daily Quran portion by pages, juz or rub, log what you finished, and see how many pages and days are left to finish the whole Quran this Ramadan. All the maths runs in your browser: no account, no server.">
+<link rel="canonical" href="https://ramadankarym.github.io/en/muallem/wird/">
+<link rel="alternate" hreflang="ar" href="https://ramadankarym.github.io/muallem/wird/">
+<link rel="alternate" hreflang="en" href="https://ramadankarym.github.io/en/muallem/wird/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Ramadan Kareem">
+<meta property="og:title" content="Daily wird and khatma: your Quran portion, and how much is left">
+<meta property="og:description" content="Pick your portion, log what you finished, and see the pages and days left to finish the Quran in Ramadan. Everything stays on your device.">
+<meta property="og:url" content="https://ramadankarym.github.io/en/muallem/wird/">
+<meta property="og:image" content="https://ramadankarym.github.io/social-card-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ramadan Kareem: Ramadan 1448 countdown and Quran tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Daily wird and khatma: your Quran portion, and how much is left">
+<meta name="twitter:description" content="Pick your portion, log what you finished, and see the pages and days left to finish the Quran in Ramadan.">
+<meta name="twitter:image" content="https://ramadankarym.github.io/social-card-v2.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../icon-logo-32.png">
+<link rel="stylesheet" href="../../../fonts.css?v=2">
+<style>
+:root{--gold:#e4c783;--gold-soft:#f5deb0;--cream:#fff9e9;--night:#071b17;--line:rgba(228,199,131,.28)}
+*{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;padding:22px 16px 40px;color:var(--cream);font-family:'Tajawal','Segoe UI',system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 50% 6%,rgba(32,81,62,.34),transparent 38rem),radial-gradient(ellipse at 8% 84%,rgba(174,130,52,.07),transparent 28rem),linear-gradient(160deg,#081b17 0%,#0a211b 58%,#071814 100%)}
+main{max-width:720px;margin:0 auto}
+.head{text-align:center}
+.logo{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 1px rgba(228,199,131,.25),0 0 0 10px rgba(228,199,131,.04)}
+h1{margin:12px 0 6px;font-family:'Amiri',Georgia,serif;font-size:30px;line-height:1.35;color:var(--gold-soft)}
+.lead{margin:0 auto;max-width:34rem;color:#c3d2c7;font-size:15px;line-height:1.85}
+h2{margin:0 0 12px;font-family:'Amiri',Georgia,serif;font-size:22px;color:var(--gold-soft);text-align:center}
+p{color:#cfdcd2;line-height:1.9;font-size:15.5px}
+a{color:var(--gold)}
+.panel{margin-top:20px;padding:16px 14px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{appearance:none;border:1px solid var(--line);border-radius:14px;background:rgba(228,199,131,.08);color:var(--gold-soft);font:inherit;font-size:15px;font-weight:700;padding:11px 16px;cursor:pointer;transition:background .18s ease,color .18s ease}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,#f0d796,#d9b45f);color:#241a05;border-color:transparent}
+.stepper{display:flex;align-items:center;gap:10px;margin-top:14px}
+.stepper button{flex:none;width:52px;height:52px;border-radius:14px;border:1px solid var(--line);background:rgba(228,199,131,.12);color:var(--gold);font-size:24px;font-weight:700;line-height:1;cursor:pointer}
+.stepper input{flex:1;min-width:0;height:52px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:rgba(4,18,14,.55);color:var(--cream);font-family:inherit;font-size:24px;font-weight:700;text-align:center}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+.hint{margin:10px 2px 0;color:#9db2a5;font-size:13px;line-height:1.8;text-align:center}
+.total{margin:12px 0 0;text-align:center;color:var(--gold-soft);font-size:16px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 14px}
+.stats[data-cols="4"]{grid-template-columns:repeat(4,1fr)}
+.stat{border:1px solid rgba(228,199,131,.2);border-radius:14px;background:rgba(4,18,14,.4);padding:12px 6px;text-align:center}
+.stat b{display:block;font-family:'Cairo','Tajawal',system-ui,sans-serif;font-size:26px;color:var(--gold-soft);line-height:1.3}
+.stat span{display:block;margin-top:2px;color:#9db2a5;font-size:12.5px}
+.bar{height:12px;border-radius:999px;background:rgba(4,18,14,.6);border:1px solid rgba(228,199,131,.22);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#d9b45f,#f0d796);transition:width .3s ease}
+.pace{margin:12px 0 0;text-align:center;color:#cfdcd2;font-size:14.5px;line-height:1.85}
+.pace b{color:var(--gold-soft)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:16px}
+.cell{aspect-ratio:1/1;display:grid;place-items:center;border-radius:8px;border:1px solid rgba(228,199,131,.16);background:rgba(4,18,14,.35);color:#7d9387;font-size:11.5px;font-family:'Cairo','Tajawal',system-ui,sans-serif}
+.cell.done{background:linear-gradient(135deg,rgba(240,215,150,.9),rgba(217,180,95,.9));color:#241a05;border-color:transparent;font-weight:700}
+.cell.today{outline:2px solid var(--gold-soft);outline-offset:1px}
+.primary{display:block;width:100%;margin-top:14px;appearance:none;border:0;border-radius:16px;padding:15px 16px;font:inherit;font-size:17px;font-weight:700;color:#241a05;background:linear-gradient(135deg,#f0d796,#d9b45f);cursor:pointer}
+.primary[disabled]{opacity:.55;cursor:default}
+.ghost[hidden]{display:none}
+.ghost{display:block;width:100%;margin-top:10px;appearance:none;border:1px solid var(--line);border-radius:16px;padding:12px 16px;font:inherit;font-size:15px;font-weight:700;color:var(--gold-soft);background:transparent;cursor:pointer}
+.banner{margin-top:18px;padding:13px 14px;border:1px solid rgba(228,199,131,.5);border-radius:16px;background:rgba(228,199,131,.12);color:var(--gold-soft);font-size:14.5px;line-height:1.8;text-align:center}
+.banner[hidden]{display:none}
+.switch{display:flex;align-items:center;gap:10px;justify-content:center;cursor:pointer;font-size:15px;color:var(--gold-soft)}
+.switch input{width:22px;height:22px;accent-color:#d9b45f}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid rgba(228,199,131,.16);text-align:center;color:#8fa496;font-size:13px;line-height:2}
+.foot a{margin:0 6px;white-space:nowrap}
+@media (max-width:520px){.stats[data-cols="4"]{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:360px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <header class="head">
+    <a href="../" aria-label="The Quran"><img class="logo" src="../../../logo-256.webp" width="84" height="84" alt="Ramadan Kareem logo"></a>
+    <h1>Daily wird and khatma</h1>
+    <p class="lead">Pick your daily Quran portion, log what you finished, and see how many pages and days are left to finish the whole Quran this Ramadan. All the maths runs in your browser: no account, no server.</p>
+  </header>
+
+  <p class="banner" id="banner" hidden></p>
+
+  <section class="panel" aria-labelledby="h1s">
+    <h2 id="h1s">1. Your daily portion</h2>
+    <div class="chips" role="group" aria-label="Portion unit">
+      <button type="button" class="chip" data-mode="page" aria-pressed="true">Pages</button>
+      <button type="button" class="chip" data-mode="juz" aria-pressed="false">Juz</button>
+      <button type="button" class="chip" data-mode="rub" aria-pressed="false">Rub&#8217;</button>
+    </div>
+    <div class="stepper">
+      <button type="button" id="minus" aria-label="Decrease">&minus;</button>
+      <input id="num" type="text" inputmode="numeric" value="21" aria-label="Units per day">
+      <button type="button" id="plus" aria-label="Increase">+</button>
+    </div>
+    <p class="hint" id="unitHint"></p>
+    <p class="total" id="totalLine"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="h2s">
+    <h2 id="h2s">2. The khatma</h2>
+    <div class="stats" id="stats"></div>
+    <div class="bar" role="img" aria-label="Khatma progress"><i id="barFill"></i></div>
+    <p class="pace" id="paceLine"></p>
+    <div class="grid" id="grid" aria-hidden="true"></div>
+    <p class="hint" id="gridNote"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="h3s">
+    <h2 id="h3s">3. Today</h2>
+    <p class="pace" id="todayLine"></p>
+    <button type="button" class="primary" id="doneBtn">I finished today&#8217;s portion</button>
+    <button type="button" class="ghost" id="undoBtn" hidden>Remove today&#8217;s entry</button>
+  </section>
+
+  <section class="panel" aria-labelledby="h4s">
+    <h2 id="h4s">Reminder for today</h2>
+    <label class="switch"><input type="checkbox" id="remind" checked> Show a banner while today&#8217;s portion is still open</label>
+    <p class="hint">There is no account and no server, so the reminder shows when you open the page. Log your portion while the page is open.</p>
+  </section>
+
+  <p class="foot">
+    <a href="../">The Quran</a> &middot; <a href="../../qada/">Fasting qada</a> &middot; <a href="../../khotta/">Personal plan</a> &middot; <a href="../../">Ramadan Kareem</a> &middot; <a href="../../../muallem/wird/" hreflang="ar" lang="ar" dir="rtl">بالعربي</a>
+    <br>Everything stays on your device. Nothing is sent anywhere.
+  </p>
+</main>
+<script src="../../../hijri.js?v=1"></script>
+<script src="../../../muallem/wird/wird-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var W = window.RKWird;
+  var KEY = 'rk-wird-v1';
+  var DEFAULTS = {v: 1, mode: 'page', perDay: 21, log: {}, remind: true};
+  var LIMITS = {page: [1, 604], juz: [1, 30], rub: [1, 120]};
+  var STEP = {page: 1, juz: 1, rub: 1};
+  var PICK = {page: 21, juz: 1, rub: 4};
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  var el = {
+    banner: document.getElementById('banner'),
+    chips: Array.prototype.slice.call(document.querySelectorAll('.chip')),
+    num: document.getElementById('num'),
+    minus: document.getElementById('minus'),
+    plus: document.getElementById('plus'),
+    unitHint: document.getElementById('unitHint'),
+    totalLine: document.getElementById('totalLine'),
+    stats: document.getElementById('stats'),
+    barFill: document.getElementById('barFill'),
+    paceLine: document.getElementById('paceLine'),
+    grid: document.getElementById('grid'),
+    gridNote: document.getElementById('gridNote'),
+    todayLine: document.getElementById('todayLine'),
+    doneBtn: document.getElementById('doneBtn'),
+    undoBtn: document.getElementById('undoBtn'),
+    remind: document.getElementById('remind')
+  };
+
+  function n(v) { return String(v); }
+
+  function readNum(s) {
+    var out = String(s).replace(/[^0-9]/g, '');
+    return out === '' ? NaN : parseInt(out, 10);
+  }
+
+  function load() {
+    var st = {v: 1, mode: DEFAULTS.mode, perDay: DEFAULTS.perDay, log: {}, remind: true};
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && o.v === 1) {
+          if (o.mode === 'page' || o.mode === 'juz' || o.mode === 'rub') st.mode = o.mode;
+          if (isFinite(o.perDay) && o.perDay > 0) st.perDay = Math.floor(o.perDay);
+          if (o.log && typeof o.log === 'object') st.log = o.log;
+          st.remind = o.remind !== false;
+        }
+      }
+    } catch (e) { /* storage blocked: run on defaults */ }
+    return st;
+  }
+
+  function save(st) {
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* ignore */ }
+  }
+
+  var state = load();
+  var plan = null;
+
+  function clampNum() {
+    var lim = LIMITS[state.mode];
+    var v = readNum(el.num.value);
+    if (!isFinite(v)) v = PICK[state.mode];
+    v = Math.max(lim[0], Math.min(lim[1], v));
+    state.perDay = v;
+    return v;
+  }
+
+  function render() {
+    clampNum();
+    plan = W.plan({now: Date.now(), mode: state.mode, perDay: state.perDay, log: state.log});
+    var win = plan.window;
+
+    el.chips.forEach(function (c) {
+      c.setAttribute('aria-pressed', c.getAttribute('data-mode') === state.mode ? 'true' : 'false');
+    });
+    el.num.value = n(state.perDay);
+
+    var hint = state.mode === 'juz'
+      ? 'A juz is 20 pages, so your portion is ' + n(plan.perDay) + ' pages a day.'
+      : state.mode === 'rub'
+        ? 'A rub\u2019 is a quarter of a juz, 5 pages, so your portion is ' + n(plan.perDay) + ' pages a day.'
+        : 'Your portion is ' + n(plan.perDay) + ' pages a day.';
+    el.unitHint.textContent = hint;
+    el.totalLine.textContent = 'Your portion: ' + n(plan.perDay) + ' pages a day';
+
+    // Numbers with plain names: days IN Ramadan, not days LEFT before it
+    var cells = [];
+    if (win.kind === 'before') {
+      cells.push([n(win.daysUntilStart), 'days to Ramadan']);
+      cells.push([n(win.days), 'days in Ramadan']);
+    } else if (win.kind === 'inside') {
+      cells.push([n(win.daysLeft), 'days left in Ramadan']);
+    } else {
+      cells.push([n(win.daysLeft), 'days left']);
+    }
+    cells.push([n(plan.remaining), 'pages left']);
+    cells.push([n(plan.neededPerDay), 'pages a day']);
+    el.stats.innerHTML = '';
+    cells.forEach(function (c) {
+      var d = document.createElement('div');
+      d.className = 'stat';
+      var b = document.createElement('b');
+      b.textContent = c[0];
+      var sp = document.createElement('span');
+      sp.textContent = c[1];
+      d.appendChild(b);
+      d.appendChild(sp);
+      el.stats.appendChild(d);
+    });
+    el.stats.setAttribute('data-cols', String(cells.length));
+    el.barFill.style.width = Math.max(0, Math.min(100, plan.percent)) + '%';
+
+    var pace;
+    var start = new Date(win.start);
+    if (win.kind === 'before') {
+      pace = 'Ramadan 1448 starts on ' + start.getDate() + ' ' + MONTHS[start.getMonth()] + ' ' + start.getFullYear() + ' (estimated), ' + n(win.daysUntilStart) + ' days away. '
+        + 'To finish the whole month you need <b>' + n(plan.neededPerDay) + ' pages a day</b>. Any page you log before Ramadan counts towards the khatma.';
+    } else if (win.kind === 'inside') {
+      pace = n(win.daysLeft) + ' days left in Ramadan. To finish you need <b>' + n(plan.neededPerDay) + ' pages a day</b>. '
+        + (plan.onPace ? 'Your portion is on plan.' : 'Your portion is short by ' + n(plan.deficit) + ' pages a day.');
+    } else {
+      pace = 'The khatma is counted over 30 days from today. You need <b>' + n(plan.neededPerDay) + ' pages a day</b> '
+        + (plan.onPace ? 'and your portion is on plan.' : 'and your portion is short by ' + n(plan.deficit) + ' pages a day.');
+    }
+    if (plan.remaining === 0) pace = 'You finished the khatma. May Allah accept it.';
+    el.paceLine.innerHTML = pace;
+
+    var cellsStart, cellsCount, gridNote;
+    if (win.kind === 'inside' || win.kind === 'rolling') {
+      cellsStart = W.startOfDay(win.start);
+      cellsCount = win.days;
+      gridNote = win.kind === 'inside'
+        ? 'One box per day of Ramadan. Gold means you logged your portion that day.'
+        : 'One box per day of the khatma, 30 days from today. Gold means you logged your portion that day.';
+    } else {
+      cellsStart = W.startOfDay(Date.now()) - 29 * W.DAY;
+      cellsCount = 30;
+      gridNote = 'Your last 30 days. Ramadan\u2019s boxes appear here as soon as it starts.';
+    }
+    el.gridNote.textContent = gridNote;
+    var frag = document.createDocumentFragment();
+    var todayKey = plan.todayKey;
+    for (var i = 0; i < cellsCount; i++) {
+      var ms = cellsStart + i * W.DAY;
+      var key = W.dayKey(ms);
+      var cell = document.createElement('div');
+      cell.className = 'cell';
+      if (parseInt(state.log[key], 10) > 0) cell.className += ' done';
+      if (key === todayKey) cell.className += ' today';
+      cell.textContent = String(new Date(ms).getDate());
+      frag.appendChild(cell);
+    }
+    el.grid.innerHTML = '';
+    el.grid.appendChild(frag);
+
+    var todayPages = parseInt(state.log[todayKey], 10) || 0;
+    if (todayPages > 0) {
+      el.todayLine.innerHTML = 'Logged today: <b>' + n(todayPages) + ' pages</b>. ' + n(plan.remaining) + ' pages left to finish the khatma.';
+      el.doneBtn.disabled = true;
+      el.doneBtn.textContent = 'Today\u2019s portion is logged \u2713';
+      el.undoBtn.hidden = false;
+    } else {
+      el.todayLine.innerHTML = 'Today\u2019s portion is not logged yet. Your portion is <b>' + n(plan.perDay) + ' pages</b>.';
+      el.doneBtn.disabled = false;
+      el.doneBtn.textContent = 'I finished today\u2019s portion (' + n(plan.perDay) + ' pages)';
+      el.undoBtn.hidden = true;
+    }
+
+    if (state.remind && todayPages === 0) {
+      el.banner.hidden = false;
+      el.banner.textContent = 'Today\u2019s portion is still open: ' + n(plan.perDay) + ' pages. Log it below when you finish.';
+    } else {
+      el.banner.hidden = true;
+    }
+
+    el.remind.checked = state.remind;
+  }
+
+  el.chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var mode = c.getAttribute('data-mode');
+      if (mode === state.mode) return;
+      state.mode = mode;
+      state.perDay = PICK[mode];
+      save(state);
+      render();
+    });
+  });
+
+  el.minus.addEventListener('click', function () {
+    clampNum();
+    state.perDay = Math.max(LIMITS[state.mode][0], state.perDay - STEP[state.mode]);
+    save(state);
+    render();
+  });
+
+  el.plus.addEventListener('click', function () {
+    clampNum();
+    state.perDay = Math.min(LIMITS[state.mode][1], state.perDay + STEP[state.mode]);
+    save(state);
+    render();
+  });
+
+  el.num.addEventListener('change', function () { clampNum(); save(state); render(); });
+  el.num.addEventListener('blur', function () { clampNum(); save(state); render(); });
+
+  el.doneBtn.addEventListener('click', function () {
+    clampNum();
+    var key = W.dayKey(Date.now());
+    state.log[key] = state.perDay;
+    save(state);
+    render();
+  });
+
+  el.undoBtn.addEventListener('click', function () {
+    var key = W.dayKey(Date.now());
+    delete state.log[key];
+    save(state);
+    render();
+  });
+
+  el.remind.addEventListener('change', function () {
+    state.remind = el.remind.checked;
+    save(state);
+    render();
+  });
+
+  render();
+
+  setInterval(function () {
+    var key = W.dayKey(Date.now());
+    if (plan && plan.todayKey !== key) render();
+  }, 60000);
+})();
+</script>
+<script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
+</body>
+</html>
