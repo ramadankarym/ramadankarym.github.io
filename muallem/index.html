@@ -224,6 +224,7 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
 </div>
 <div class="p-extra"><button type="button" class="p-rep" id="p-repeat" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l3 3-3 3"/><path d="M20 6H8a4 4 0 0 0-4 4v1"/><path d="M7 21l-3-3 3-3"/><path d="M4 18h12a4 4 0 0 0 4-4v-1"/></svg><span id="p-rep-label">كرّر الآية</span></button></div>
 <p class="p-status" id="p-status" aria-live="polite"></p>
+<p class="p-status" id="p-surah-note" hidden></p>
 <audio id="p-audio" preload="none" playsinline></audio>
 </div>
 </div>
@@ -254,6 +255,10 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
 
 <section class="credit" aria-label="مصدر نص المصحف">
 <strong>نص المصحف العثماني من مشروع تنزيل</strong> (<a href="https://tanzil.net/" target="_blank" rel="noopener">tanzil.net</a>)، حقوق النشر ٢٠٠٧-٢٠٢٦ لمشروع تنزيل، برخصة <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>. النص منقول كما هو بدون تغيير، ونص الترخيص كامل في <a href="quran/COPYRIGHT.txt">quran/COPYRIGHT.txt</a>، وتحديثات النص عندهم على <a href="https://tanzil.net/updates/" target="_blank" rel="noopener">tanzil.net/updates</a>.
+</section>
+
+<section class="credit" aria-label="مصدر تلاوات المجود والمعلم">
+<strong>تلاوات المجود والمعلم الإضافية من أرشيف mp3quran المجاني</strong> (<a href="https://mp3quran.net/" target="_blank" rel="noopener">mp3quran.net</a>)، وبتتشغّل من عندهم مباشرة — سورة كاملة، ومفيش أي ملف صوتي محمّل على سيرفر الموقع. حقوق التلاوات لأصحابها، ولو صاحب حق طلب إزالة تلاوة بتتشال فورًا.
 </section>
 
 <div class="center"><a class="btn" href="https://ramadankarym.github.io/">العدّاد التنازلي</a></div>
@@ -299,9 +304,19 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
     fares:{name:'فارس عباد', folders:{murattal:'Fares_Abbad_64kbps'}},
     alijaber:{name:'علي جابر', folders:{murattal:'Ali_Jaber_64kbps'}},
     sowaid:{name:'أيمن سويد', folders:{murattal:'Ayman_Sowaid_64kbps'}},
-    tunaiji:{name:'خليفة الطنيجي', folders:{murattal:'khalefa_al_tunaiji_64kbps'}}
+    tunaiji:{name:'خليفة الطنيجي', folders:{murattal:'khalefa_al_tunaiji_64kbps'}},
+    muaiqly_muj:{name:'ماهر المعيقلي', surahs:'https://cdn.mp3quran.net/audio/maher-muaiqly/r3/'},
+    tablawi_muj:{name:'محمد الطبلاوي', surahs:'https://cdn.mp3quran.net/audio/muhammad-tablawi/r2/'},
+    banna_muj:{name:'محمود علي البنا', surahs:'https://cdn.mp3quran.net/audio/mahmoud-banna/r2/'},
+    ismail_muj:{name:'مصطفى إسماعيل', surahs:'https://cdn.mp3quran.net/audio/mustafa-ismail/r2/'},
+    saber_muj:{name:'صابر عبدالحكم', surahs:'https://cdn.mp3quran.net/audio/saber-abdulhakam/r10/'},
+    muaiqly_muallim:{name:'ماهر المعيقلي', surahs:'https://cdn.mp3quran.net/audio/maher-muaiqly/r2/'},
+    swaid_muallim:{name:'أيمن رشدي سويد', surahs:'https://cdn.mp3quran.net/audio/ayman-rushdi-swaid/r1/'},
+    mousa_muallim:{name:'عبدالله الموسى', surahs:'https://cdn.mp3quran.net/audio/abdullah-mousa/r2/'},
+    saber_muallim:{name:'صابر عبدالحكم', surahs:'https://cdn.mp3quran.net/audio/saber-abdulhakam/r6/'},
+    abdulbari_muallim:{name:'عبدالبارئ محمد', surahs:'https://cdn.mp3quran.net/audio/abdulbari-muhammad/r2/'}
   };
-  var MODE_RECITERS = {muallim:['husary','minshawy'],mujawwad:['husary','minshawy','abdulbasit'],murattal:['husary','minshawy','abdulbasit','mustafa','ali','tablawi','jibreel','neana','banna','alafasy','sudais','shuraym','muaiqly','shaatree','hudhaify','ayyoub','basfar','dussary','bukhatir','qatami','sahl','abdulkareem','matroud','juhany','qahtani','qasim','budair','alaqimy','rifai','alili','salamah','ajamy','fares','alijaber','sowaid','tunaiji']};
+  var MODE_RECITERS = {muallim:['husary','minshawy','muaiqly_muallim','swaid_muallim','mousa_muallim','saber_muallim','abdulbari_muallim'],mujawwad:['husary','minshawy','abdulbasit','muaiqly_muj','tablawi_muj','banna_muj','ismail_muj','saber_muj'],murattal:['husary','minshawy','abdulbasit','mustafa','ali','tablawi','jibreel','neana','banna','alafasy','sudais','shuraym','muaiqly','shaatree','hudhaify','ayyoub','basfar','dussary','bukhatir','qatami','sahl','abdulkareem','matroud','juhany','qahtani','qasim','budair','alaqimy','rifai','alili','salamah','ajamy','fares','alijaber','sowaid','tunaiji']};
   var MODE_NAME = {muallim:'المصحف المعلم', mujawwad:'المصحف المجود', murattal:'المصحف المرتل'};
   var MODE_DESCRIPTION = {
     muallim:'القارئ بيقرأ الآية، وبعدها بتتعاد تاني، آية ورا آية، علشان تسمع وتكرّر وتحفظ. اختار القارئ والسورة، وهتلاقي التكرار والتنقّل بين الآيات تحت.',
@@ -338,11 +353,11 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
       st.a = Math.min(Math.max(p.a || 1, 1), SURAHS[p.s - 1][2]);
       if (MODE_RECITERS[p.mode]) st.mode = p.mode;
       var legacyReciter = localStorage.getItem('rk-muallem-reciter');
-      if (RECITERS[p.reciter] && RECITERS[p.reciter].folders[st.mode]) st.reciter = p.reciter;
-      else if (legacyReciter && RECITERS[legacyReciter] && RECITERS[legacyReciter].folders[st.mode]) st.reciter = legacyReciter;
+      if (hasMode(p.reciter, st.mode)) st.reciter = p.reciter;
+      else if (legacyReciter && hasMode(legacyReciter, st.mode)) st.reciter = legacyReciter;
     } else {
       var r = localStorage.getItem('rk-muallem-reciter');
-      if (r && RECITERS[r] && RECITERS[r].folders.muallim) st.reciter = r;
+      if (r && hasMode(r, 'muallim')) st.reciter = r;
     }
   } catch (e) {}
 
@@ -355,14 +370,30 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
   }
 
   function ayahCount(){ return SURAHS[st.s - 1][2]; }
+  // تلاوات mp3quran بتيجي سورة كاملة مش آية آية، فبيبقى ليها مسار تشغيل تاني
+  function surahLevel(){ var r = RECITERS[st.reciter]; return !!(r && r.surahs); }
+  function hasMode(key, mode){
+    var r = RECITERS[key];
+    if (!r) return false;
+    return r.surahs ? MODE_RECITERS[mode].indexOf(key) > -1 : !!(r.folders && r.folders[mode]);
+  }
+  function pad3(n){ n = String(n); while (n.length < 3) n = '0' + n; return n; }
   function src(){
-    return BASE + RECITERS[st.reciter].folders[st.mode] + '/' + pad(st.s) + pad(st.a) + '.mp3';
+    var r = RECITERS[st.reciter];
+    if (r.surahs) return r.surahs + pad3(st.s) + '.mp3';
+    return BASE + r.folders[st.mode] + '/' + pad(st.s) + pad(st.a) + '.mp3';
   }
 
   function paint(){
     document.getElementById('mode-description').textContent = MODE_DESCRIPTION[st.mode];
     elSurah.textContent = 'سورة ' + SURAHS[st.s - 1][1];
     elPos.textContent = 'الآية ' + ar(st.a) + ' من ' + ar(ayahCount());
+    var full = surahLevel();
+    if (full) elPos.textContent = 'تلاوة السورة كاملة';
+    var sNote = document.getElementById('p-surah-note');
+    if (sNote) { sNote.hidden = !full; if (full) sNote.textContent = 'تلاوة السورة كاملة من أرشيف mp3quran — الوضع ده مافيهوش تحديد آية، الصوت بيتشغّل للسورة كلها.'; }
+    if (full) { btnPrev.setAttribute('aria-label', 'السورة السابقة'); btnNext.setAttribute('aria-label', 'السورة التالية'); }
+    if (repLabel) repLabel.textContent = full ? 'كرّر السورة' : (st.repeat ? 'التكرار شغّال' : 'كرّر الآية');
     var buttons = grid.children;
     for (var i = 0; i < buttons.length; i++) {
       var b = buttons[i];
@@ -572,6 +603,13 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
 
   function step(dir){
     var wasPlaying = st.playing;
+    if (surahLevel()) {
+      var ns = Math.min(SURAHS.length, Math.max(1, st.s + dir));
+      if (ns === st.s) return;
+      st.s = ns; st.a = 1;
+      load(wasPlaying);
+      return;
+    }
     var s = st.s, a = st.a + dir;
     if (a < 1) {
       if (s === 1) { a = 1; } else { s -= 1; a = SURAHS[s - 1][2]; }
@@ -592,6 +630,12 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
   });
   audio.addEventListener('ended', function(){
     if (st.repeat) { audio.currentTime = 0; audio.play(); return; }
+    if (surahLevel()) {
+      if (st.s >= SURAHS.length) { setPlaying(false); return; }
+      st.s += 1; st.a = 1;
+      load(true);
+      return;
+    }
     var s = st.s, a = st.a + 1;
     if (a > ayahCount()) {
       if (s === SURAHS.length) { setStatus('خلص المصحف. تقبّل الله.'); setPlaying(false); return; }
