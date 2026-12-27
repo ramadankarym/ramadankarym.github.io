@@ -6,6 +6,7 @@ const FORMATS = [{ id: 'portrait', width: 1080, height: 1350 }, ...BASE_FORMATS]
 
 // Page logo stamped on every preview frame and every recorded video: small, slightly translucent, top-left, inside social safe areas.
 const LOGO = new Image();
+LOGO.crossOrigin = 'anonymous';   // لازم: من غيره الكانفس بيتلوّث ومش بنقدر نطلّع PNG منه
 LOGO.decoding = 'async';
 LOGO.src = new URL('./logo-256.webp', import.meta.url).href;
 function stampLogo(ctx, W, H) {
