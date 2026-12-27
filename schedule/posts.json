@@ -625,7 +625,8 @@
       "image": "schedule-images/Page_card_1227_41.png",
       "status": "pending",
       "post_id": null,
-      "description": "١٨ رجب ١٤٤٨ هـ (٢٧ ديسمبر ٢٠٢٦) — الأحد."
+      "description": "١٨ رجب ١٤٤٨ هـ (٢٧ ديسمبر ٢٠٢٦) — الأحد.",
+      "telegram": true
     }
   ]
 }

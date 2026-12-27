@@ -501,6 +501,20 @@ export async function main() {
   // date, so a failed run never pushes yesterday's card.
   const posts = (data.posts || []).filter(wantsTelegram);
   let bad = 0;
+  // A day whose card carries no `telegram: true` sends nothing — and until now it said
+  // nothing either: the filter emptied the list, the loop never ran, and the channel went
+  // five days without a card while every run reported success. Say it out loud.
+  if (!posts.length) {
+    const dueToday = (data.posts || []).filter((p) => {
+      try {
+        return entryKind(p) === 'photo' && cairoDate(localToEpochSeconds(p.when, tz), tz) === today;
+      } catch { return false; }
+    });
+    if (dueToday.length) {
+      console.log(`WARN: ${dueToday.length} card(s) due today carry no "telegram": true in schedule/posts.json — nothing will be sent to the channel. Add the flag to the entry.`);
+      if (SHOULD_CHECK) bad += 1;
+    }
+  }
   for (const post of posts) {
     if (!ONLY || ONLY === 'posts') {
       const label = post.id || '(no id)';
