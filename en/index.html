@@ -48,7 +48,7 @@
     <link rel="stylesheet" href="../fonts.css?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="../icon-logo-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="../icon-logo-192.png" />
-        <link rel="stylesheet" href="../styles.css?v=12" />
+        <link rel="stylesheet" href="../styles.css?v=13" />
     <link rel="manifest" href="../manifest.webmanifest?v=9" />
     <link rel="apple-touch-icon" href="../apple-touch-logo.png" />
     <script>if ('serviceWorker' in navigator) { var hadController=!!navigator.serviceWorker.controller;var swRef=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadController||swRef)return;swRef=true;window.location.reload();}); window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js').catch(function () {}); }); }</script>
@@ -58,7 +58,7 @@
     <script src="../app.js?v=32" defer></script>
     <script src="../pi-signin.js?v=7" defer></script>
     <script>
-    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('../'+(k==='daily'?'daily-card.js?v=24':'tool.js?v=42'));}
+    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('../'+(k==='daily'?'daily-card.js?v=24':'tool.js?v=43'));}
     function all(){load('daily');load('tool')}
     var ia=0,pend=[];function touch(){if(ia)return;ia=1;['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){removeEventListener(t,touch)});pend.forEach(load)}
     ['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){addEventListener(t,touch,{passive:true})});
@@ -650,6 +650,10 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
               </button>
               <p class="rk-note" id="rk-unsupported" hidden></p>
               <div class="rk-fallback" id="rk-fallback" hidden dir="ltr">
+                <button class="share-button" id="rk-gif" type="button" hidden>
+                  <svg class="btn-ico" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                  <span id="rk-gif-label">Make an animated GIF (4 seconds)</span>
+                </button>
                 <button class="share-button" id="rk-fallback-img" type="button">
                   <svg class="btn-ico" aria-hidden="true"><use href="#i-sparkles"/></svg>
                   <span id="rk-fallback-img-label">Download the card as an image</span>
@@ -660,6 +664,7 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
 
             <div class="rk-result" id="rk-result" hidden dir="ltr">
               <video id="rk-video" controls loop muted playsinline></video>
+              <img id="rk-gif-img" alt="" hidden>
               <p class="rk-meta" id="rk-meta" dir="ltr"></p>
               <div class="rk-actions" dir="ltr">
                 <button class="share-button" id="rk-download" type="button">

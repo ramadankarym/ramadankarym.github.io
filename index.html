@@ -54,7 +54,7 @@
     <link rel="stylesheet" href="./fonts.css?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="./icon-logo-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-logo-192.png" />
-        <link rel="stylesheet" href="./styles.css?v=12" />
+        <link rel="stylesheet" href="./styles.css?v=13" />
     <link rel="stylesheet" href="./preview-hero.css?v=11" />
     <link rel="manifest" href="./manifest.webmanifest?v=10" />
     <link rel="apple-touch-icon" href="./apple-touch-logo.png" />
@@ -66,7 +66,7 @@
     <script src="./pi-signin.js?v=7" defer></script>
     <script src="./v10.js?v=29" type="module"></script>
     <script>
-    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('./'+(k==='daily'?'daily-card.js?v=24':'tool.js?v=42'));}
+    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('./'+(k==='daily'?'daily-card.js?v=24':'tool.js?v=43'));}
     function all(){load('daily');load('tool')}
     var ia=0,pend=[];function touch(){if(ia)return;ia=1;['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){removeEventListener(t,touch)});pend.forEach(load)}
     ['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){addEventListener(t,touch,{passive:true})});
@@ -740,6 +740,10 @@ body.hc-locked{ overflow:hidden; }
               </button>
               <p class="rk-note" id="rk-unsupported" hidden></p>
               <div class="rk-fallback" id="rk-fallback" hidden dir="rtl">
+                <button class="share-button" id="rk-gif" type="button" hidden>
+                  <svg class="btn-ico" aria-hidden="true"><use href="#i-sparkles"/></svg>
+                  <span id="rk-gif-label">اعمل نسخة GIF متحركة (٤ ثواني)</span>
+                </button>
                 <button class="share-button" id="rk-fallback-img" type="button">
                   <svg class="btn-ico" aria-hidden="true"><use href="#i-sparkles"/></svg>
                   <span id="rk-fallback-img-label">نزّل الكارت كصورة</span>
@@ -750,6 +754,7 @@ body.hc-locked{ overflow:hidden; }
 
             <div class="rk-result" id="rk-result" hidden dir="ltr">
               <video id="rk-video" controls loop muted playsinline></video>
+              <img id="rk-gif-img" alt="" hidden>
               <p class="rk-meta" id="rk-meta" dir="rtl"></p>
               <div class="rk-actions" dir="rtl">
                 <button class="share-button" id="rk-download" type="button">

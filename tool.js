@@ -93,6 +93,13 @@ const STR = {
     cardImageDone: 'نزلت الصورة.',
     cardImageBusy: 'بنجهّز الصورة…',
     cardImageFail: 'مقدرناش نطلّع الصورة على المتصفح ده. جرّب تفتح الصفحة في كروم أو سفاري من جهاز تاني.',
+    gifBtn: 'اعمل نسخة GIF متحركة (٤ ثواني)',
+    gifBusy: (n) => `بنجهّز الـGIF… ${n}%`,
+    gifHint: 'الـGIF بيتحرك وبيشتغل على أي جهاز، بس من غير صوت — وواتساب بيحوّله لفيديو من غير صوت برضه.',
+    gifFail: 'مقدرناش نعمل الـGIF على المتصفح ده. نزّل الكارت كصورة من تحت.',
+    gifMeta: (v) => `GIF · ${v.width}×${v.height} · ${v.secs} ثوانٍ · ${v.sizeMB} م.ب`,
+    gifDownload: 'تحميل الـGIF',
+    gifShare: 'مشاركة الـGIF',
     noSound: 'الفيديو اتنزّل من غير صوت: المتصفح ده مش بيدعم ترميز AAC اللي واتساب وفيسبوك بيقبلوه. عايز الصوت؟ افتح الصفحة على كروم (ويندوز أو أندرويد) أو سفاري.',
     noAacHint: 'المتصفح ده مش بيدعم ترميز AAC، فالفيديو هينزل من غير صوت. عايز صوت؟ افتح الصفحة على كروم (ويندوز أو أندرويد) أو سفاري.',
     line1Default: 'رمضان كريم',
@@ -161,6 +168,13 @@ const STR = {
     cardImageDone: 'Image downloaded.',
     cardImageBusy: 'Preparing the image…',
     cardImageFail: 'Could not create the image in this browser. Try opening the page in Chrome or Safari on another device.',
+    gifBtn: 'Make an animated GIF (4 seconds)',
+    gifBusy: (n) => `Building the GIF… ${n}%`,
+    gifHint: 'The GIF moves and plays on any device, but it has no sound — WhatsApp turns it into a silent video anyway.',
+    gifFail: "We couldn't build the GIF in this browser. Download the card as an image below.",
+    gifMeta: (v) => `GIF · ${v.width}×${v.height} · ${v.secs}s · ${v.sizeMB} MB`,
+    gifDownload: 'Download the GIF',
+    gifShare: 'Share the GIF',
     noSound: 'The video was saved without sound: this browser cannot encode AAC, which WhatsApp and Facebook accept. For sound, open this page in Chrome (Windows or Android) or Safari.',
     noAacHint: 'This browser cannot encode AAC, so the video will be saved without sound. For sound, open this page in Chrome (Windows or Android) or Safari.',
     line1Default: 'Ramadan Kareem',
@@ -793,6 +807,94 @@ function exportCardImage() {
   } catch { fail(); }
 }
 
+// ---- GIF fallback --------------------------------------------------------
+// آخر مخرج قبل كارت الصورة: فريمات من نفس drawScene، بترميز GIF في الجافاسكريبت
+// على طول — من غير MediaRecorder ولا WebCodecs، فبيشتغل على أي متصفح بيرسم كانفس.
+const GIF_SECS = 4;
+const GIF_FPS = 8;
+const GIF_PALS = 4;
+
+// نفس نسبة التصميم، وأقصر ضلع ٥٤٠ بكسل — ٥٤٠×٩٦٠ للستوري.
+function gifSize() {
+  const f = fmt();
+  const scale = Math.min(0.5, Math.sqrt((540 * 960) / (f.width * f.height)));
+  return { W: 2 * Math.round((f.width * scale) / 2), H: 2 * Math.round((f.height * scale) / 2) };
+}
+
+async function makeGif() {
+  if (state.recording) return;
+  const btn = document.getElementById('rk-gif');
+  const lbl = document.getElementById('rk-gif-label');
+  const hint = document.getElementById('rk-fallback-hint');
+  const { W, H } = gifSize();
+  const idleLabel = s().gifBtn;
+  hideResult();
+  state.recording = true;
+  if (btn) btn.disabled = true;
+  if (hint) hint.textContent = '';
+  const say = (pct) => {
+    setProgress(pct);
+    if (lbl) lbl.textContent = s().gifBusy(pct);
+  };
+  let wakeLock = null;
+  try { if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request('screen'); } catch { wakeLock = null; }
+  cancelAnimationFrame(previewRaf);
+  try {
+    await ensureFont();
+    const G = await import('./gifenc.js?v=1');
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    const text = sceneText();
+    // أربع بالِتّات، واحدة لكل ثانية. بتتحسب من نسخة مصغّرة (نص المقاس) عشان
+    // الحساب يفضل رخيص على موبايل قديم، وبتتخزن كألوان RGB بس.
+    const sw = Math.max(2, Math.round(W / 2)), sh = Math.max(2, Math.round(H / 2));
+    const sc = document.createElement('canvas');
+    sc.width = sw; sc.height = sh;
+    const sctx = sc.getContext('2d', { willReadFrequently: true });
+    const palettes = [];
+    for (let p = 0; p < GIF_PALS; p++) {
+      drawScene(sctx, state.template, sw, sh, p + 0.5, text);
+      palettes.push(G.quantize(sctx.getImageData(0, 0, sw, sh).data, 256, { format: 'rgb565' }));
+      say(Math.round(((p + 1) / (GIF_PALS + 1)) * 100));
+      await new Promise((r) => setTimeout(r, 0));
+    }
+    const gif = G.GIFEncoder();
+    const total = GIF_SECS * GIF_FPS;
+    const delay = Math.round(1000 / GIF_FPS);
+    for (let i = 0; i < total; i++) {
+      const t = i / GIF_FPS;
+      drawScene(ctx, state.template, W, H, t, text);
+      stampLogo(ctx, W, H);
+      const pal = palettes[Math.min(GIF_PALS - 1, Math.floor(t))];
+      const idx = G.applyPalette(ctx.getImageData(0, 0, W, H).data, pal, 'rgb565');
+      gif.writeFrame(idx, W, H, { palette: pal, delay });
+      say(25 + Math.round(((i + 1) / total) * 75));
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+    gif.finish();
+    const bytes = gif.bytes();
+    const blob = new Blob([bytes], { type: 'image/gif' });
+    if (!blob.size) throw new Error('empty gif');
+    state.video = {
+      url: URL.createObjectURL(blob), blob, ext: 'gif', gif: true, noSound: true,
+      sizeMB: (blob.size / (1024 * 1024)).toFixed(1),
+      width: W, height: H, secs: GIF_SECS,
+    };
+    if (hint) hint.textContent = s().gifHint;
+    showResult();
+  } catch {
+    if (hint) hint.textContent = s().gifFail;
+  } finally {
+    state.recording = false;
+    if (btn) btn.disabled = false;
+    if (lbl) lbl.textContent = idleLabel;
+    setProgress(null);
+    startPreview();
+    try { if (wakeLock) wakeLock.release(); } catch { /* already released */ }
+  }
+}
+
 function showNoVideo(reason) {
   const box = $('rk-unsupported');
   if (box) {
@@ -810,6 +912,16 @@ function showNoVideo(reason) {
     if (btn && !btn.dataset.wired) {
       btn.dataset.wired = '1';
       btn.addEventListener('click', exportCardImage);
+    }
+    // الـGIF مخرج إنقاذ: بيظهر بس هنا، في مسار فشل الفيديو، والمسار العادي ما بيعرفوش.
+    const gifBtn = document.getElementById('rk-gif');
+    if (gifBtn) {
+      const gifLbl = document.getElementById('rk-gif-label');
+      if (gifLbl) gifLbl.textContent = s().gifBtn;
+      if (!gifBtn.dataset.wired) {
+        gifBtn.dataset.wired = '1';
+        gifBtn.addEventListener('click', makeGif);
+      }
     }
   }
 }
@@ -996,9 +1108,25 @@ async function generate() {
 function showResult() {
   const v = state.video;
   if (!v) return;
-  $('rk-video').muted = false;
-  $('rk-video').src = v.url;
-  $('rk-meta').textContent = s().meta(v);
+  const vid = $('rk-video');
+  const img = document.getElementById('rk-gif-img');
+  const dlLabel = document.getElementById('t-download');
+  const shLabel = document.getElementById('t-share-video');
+  if (v.gif) {
+    vid.hidden = true;
+    vid.removeAttribute('src');
+    if (img) { img.src = v.url; img.hidden = false; }
+    if (dlLabel) dlLabel.textContent = s().gifDownload;
+    if (shLabel) shLabel.textContent = s().gifShare;
+  } else {
+    if (img) { img.hidden = true; img.removeAttribute('src'); }
+    vid.hidden = false;
+    vid.muted = false;
+    vid.src = v.url;
+    if (dlLabel) dlLabel.textContent = s().download;
+    if (shLabel) shLabel.textContent = s().shareVideo;
+  }
+  $('rk-meta').textContent = v.gif ? s().gifMeta(v) : s().meta(v);
   let note = document.getElementById('rk-sound-note');
   if (!note) {
     note = document.createElement('p');
@@ -1006,8 +1134,9 @@ function showResult() {
     note.style.cssText = 'margin:6px 0 0;font-size:13px;font-weight:600;color:#ffd98a;opacity:.95';
     $('rk-meta').insertAdjacentElement('afterend', note);
   }
-  note.hidden = !v.noSound;
-  if (v.noSound) note.textContent = s().noSound;
+  note.hidden = !v.noSound && !v.gif;
+  if (v.gif) note.textContent = s().gifHint;
+  else if (v.noSound) note.textContent = s().noSound;
   $('rk-result').hidden = false;
   setupShare();
   $('rk-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1059,6 +1188,8 @@ function hideResult() {
   $('rk-result').hidden = true;
   if (state.video) { URL.revokeObjectURL(state.video.url); state.video = null; }
   $('rk-video').removeAttribute('src');
+  const img = document.getElementById('rk-gif-img');
+  if (img) { img.removeAttribute('src'); img.hidden = true; }
 }
 
 function download() {
