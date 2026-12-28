@@ -75,8 +75,7 @@ const GA = `<!-- Google tag (gtag.js) -->
   gtag('config', 'G-QSDY2V3R1E');
 </script>`;
 
-// نفس سكربتات القياس اللي على الرئيسية — القسم ده كان برّه القياس خالص.
-const CLARITY = '<script src="/clarity.js?v=1" defer></script>';
+// نفس سكربت القياس اللي على الرئيسية — القسم ده كان برّه القياس خالص.
 const GOAT = `<script>
 (function(){try{if(window.__rkApp)return;var H=location.hostname;if(H!=='ramadankarym.github.io')return;var B='https://ramadankarym.goatcounter.com/count';
 function hit(p,ev,x){try{var u=B+'?p='+encodeURIComponent(p)+'&t='+encodeURIComponent(p)+(ev?'&e=true':'')+(x||'')+'&rnd='+Math.random().toString(36).slice(2,8);var i=new Image();i.referrerPolicy='no-referrer';i.src=u}catch(e){}}
@@ -88,8 +87,6 @@ if(/facebook|fb\\.com|l\\.messenger/.test(r)||q.has('fbclid'))x='facebook';else 
 hit(p,0,'&r='+encodeURIComponent(x==='direct'?'':(document.referrer||('https://'+x+'.com')))+(t?'&q='+encodeURIComponent('utm_campaign='+t):''));hit('src-'+x,1);if(t)hit('tag-'+t,1)}
 addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 </script>`;
-
-
 
 const langMenu = (selfPath) => `<span class="lang-switch"><button class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Bahasa"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg><span>Bahasa Indonesia</span></button><span class="lang-menu" role="menu" hidden><a role="menuitem" href="${selfPath}" hreflang="id" lang="id" aria-current="page">Bahasa Indonesia</a><a role="menuitem" href="/" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="/en/" hreflang="en" lang="en">English</a><a role="menuitem" href="/ru/" hreflang="ru" lang="ru">Русский</a></span></span>`;
 
@@ -188,7 +185,6 @@ ${alternates}<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../icon-logo-32.png">
 <link rel="stylesheet" href="id.css?v=${V}">
-${CLARITY}
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
 ${bodyAttrs(CITIES[0])}
@@ -289,7 +285,6 @@ ${city.hold ? '<meta name="robots" content="noindex, follow">' : ''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../../icon-logo-32.png">
 <link rel="stylesheet" href="../id.css?v=${V}">
-${CLARITY}
 </head>
 ${bodyAttrs(city)}
 <div class="hero">
