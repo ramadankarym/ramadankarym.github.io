@@ -1,0 +1,42 @@
+باقة ٢٨ ديسمبر ٢٠٢٦ — ١٩ رجب ١٤٤٨ — نزرع · يوم ٣ من ١٤ — العدّاد ٤٠
+
+الملفات والبصمات (النسخة النهائية بعد تصحيحات Main ٢٨ ديسمبر ٨:٤٣):
+  reel.mp4         e29c989a982d267437d89c18e197e6c8ff0cf26c8812c72c89a9122afbe2918a  (١٠٨٠×١٩٢٠، ٢٨٫٧٦ ث)
+  reel_4x5.mp4     c0ed9ccb15f9ce0c388954a7c1f7fcb7719b10bf3c955f0464a5868abc963711  (١٠٨٠×١٣٥٠ — نفس الرندر، خلفية مموّهة على الجانبين، مفيش قص)
+  voice.wav        4a8c12b4b5afea717bdd04ac6ce5ecaa322e7592af747323327138e994c1dc41
+  page_card.png    60d7227a0f75cdae4c691b6ca2d7f7d704b6bfd2d6490231ac22244be302d64f  (١٠٨٠×١٣٥٠)
+  story.png        97404ea9e72f1bd8027b797d67b76ce72f1f2185cf0e81188fbaff6333aa82a0  (١٠٨٠×١٩٢٠)
+  yt_cover_1228_1280x720.png  08f9198b4fc2d7f518865ddb52e3cc0770431ad749dedd19578966befbdbf045  (غلاف يوتيوب — بند إجباري من ٢٨ ديسمبر)
+  manifest.json    f4ab3020fe0c4c4c9842a3d1d8f37a4327fc41f8739c34a717caac61b79a021e
+
+تصحيحات النهاردة:
+  ١) حلقة الشارة في الستوري بقت بتلف النص بمسافة متساوية (اتقاست من bbox النص نفسه بدل تقدير العرض).
+  ٢) كارت العدّاد: «باقي» / «٤٠» / «يوم على رمضان» — الرقم بين باقي ويوم. والكارت والصفحة اتوحّدوا على نفس الترتيب: «باقي ٤٠ يوم على رمضان».
+  ٣) نسخة ٤:٥ من نفس الرندر (reel_4x5.mp4) للفيد والإعادة على فيسبوك وإنستجرام.
+  ٥) غلاف يوتيوب ١٢٨٠×٧٢٠ على نفس قالب ٢٧ ديسمبر المعتمد + بقى فحص إجباري في البوابة.
+  ٤) فريم «قبل ما ترد»: اتضاف «الكلمة دي» عشان الفريم يطابق الصوت، وكسر السطر بقى «الكلمة دي هتصلح» / «ولا هتوجع؟» — مفيش سطر بكلمة واحدة. الصوت ما اتغيّرش.
+
+السلوتات:
+  ١٩:٠٠  ستوري   story.png            cap_1900_story.txt
+  ٢٠:٠٠  جروب     —                    cap_2000_group.txt
+  ٢٠:٤٥  ريل      reel.mp4             cap_2045_reel.txt  (+ cap_2045_igreel.txt)
+  ٢١:٢٠  كارت     page_card.png        cap_2120_card.txt  (+ cap_2215_igcard.txt)
+  ٢٢:٠٠  تيك توك  reel.mp4             cap_2200_tiktok.txt
+  ٢٢:٣٠  واتساب/تليجرام —              cap_wa_channel.txt
+  شورت يوتيوب    reel.mp4             m25_shorts_desc.txt
+
+الكابشنات:
+  cap_1900_story.txt     fd29512938f77f8eded067e0685ceb57c6e4122fad2450cff26ca1ebf94b9957  (397 حرف)
+  cap_2000_group.txt     419d4b7cba8e37b088ee403b12b3f6fc78159e380585202a008ee1cd856acccd  (389 حرف)
+  cap_2045_reel.txt      7ed0e2bc72f1ae4e908ae1dff5b9a31a2c1b6ca2624e30b1c186797735f3020d  (395 حرف)
+  cap_2045_igreel.txt    7ed0e2bc72f1ae4e908ae1dff5b9a31a2c1b6ca2624e30b1c186797735f3020d  (395 حرف)
+  cap_2120_card.txt      0be48cb2bcd36896c989e7f5103e27a5c7b35f3a8dccaa8f725b28bf7b2897be  (394 حرف)
+  cap_2200_tiktok.txt    419d4b7cba8e37b088ee403b12b3f6fc78159e380585202a008ee1cd856acccd  (389 حرف)
+  cap_2215_igcard.txt    0be48cb2bcd36896c989e7f5103e27a5c7b35f3a8dccaa8f725b28bf7b2897be  (394 حرف)
+  cap_wa_channel.txt     419d4b7cba8e37b088ee403b12b3f6fc78159e380585202a008ee1cd856acccd  (389 حرف)
+  m25_shorts_desc.txt    583f77b2b1458f67d19c3cdbd57fd269300ef7f34184ed08bb9bd9fd708da446  (371 حرف)
+
+بصمة الكابشنات (bundle): 9c5c64749faae94ab866c5fa6f18779606e232a2ecf65183e31d19b1fac53f74
+
+المصدر: صحيح البخاري ٦٠١٨ — https://sunnah.com/bukhari:6018
+الهجري: ١٩ رجب ١٤٤٨ (مشتق من نتيجة aladhan المؤكدة ٢٧ ديسمبر + يوم؛ aladhan رجّع 429 في ٢٨ ديسمبر)

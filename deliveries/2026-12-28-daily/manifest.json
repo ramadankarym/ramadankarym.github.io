@@ -1,0 +1,337 @@
+{
+ "package_id": "daily-2026-12-28",
+ "arc": {
+  "phase": "نزرع",
+  "day_in_phase": 3,
+  "phase_days": 14,
+  "site_day": 19,
+  "badge": "نزرع · يوم ٣ من ١٤",
+  "yesterday_question": "إيه الحاجة اللي هتكمل عليها؟",
+  "note": "تالت يوم — من «كمّل» لـ«الكلمة»: نفس فكرة الاستمرار بس في اللسان."
+ },
+ "platforms": [
+  "facebook_page",
+  "facebook_story",
+  "facebook_group",
+  "instagram_reel",
+  "instagram_feed",
+  "tiktok",
+  "youtube_shorts",
+  "whatsapp_channel"
+ ],
+ "publish_at": "2026-12-28T22:15:00+02:00",
+ "files": [
+  {
+   "path": "reel.mp4",
+   "kind": "video",
+   "sha256": "e29c989a982d267437d89c18e197e6c8ff0cf26c8812c72c89a9122afbe2918a"
+  },
+  {
+   "path": "reel_4x5.mp4",
+   "kind": "video",
+   "sha256": "c0ed9ccb15f9ce0c388954a7c1f7fcb7719b10bf3c955f0464a5868abc963711"
+  },
+  {
+   "path": "page_card.png",
+   "kind": "image",
+   "sha256": "60d7227a0f75cdae4c691b6ca2d7f7d704b6bfd2d6490231ac22244be302d64f"
+  },
+  {
+   "path": "story.png",
+   "kind": "image",
+   "sha256": "97404ea9e72f1bd8027b797d67b76ce72f1f2185cf0e81188fbaff6333aa82a0"
+  },
+  {
+   "path": "voice.wav",
+   "kind": "audio",
+   "sha256": "4a8c12b4b5afea717bdd04ac6ce5ecaa322e7592af747323327138e994c1dc41"
+  },
+  {
+   "path": "yt_cover_1228_1280x720.png",
+   "kind": "image",
+   "sha256": "08f9198b4fc2d7f518865ddb52e3cc0770431ad749dedd19578966befbdbf045"
+  }
+ ],
+ "caption_file": "cap_2045_reel.txt",
+ "caption_files": {
+  "cap_1900_story.txt": "fd29512938f77f8eded067e0685ceb57c6e4122fad2450cff26ca1ebf94b9957",
+  "cap_2000_group.txt": "419d4b7cba8e37b088ee403b12b3f6fc78159e380585202a008ee1cd856acccd",
+  "cap_2045_reel.txt": "7ed0e2bc72f1ae4e908ae1dff5b9a31a2c1b6ca2624e30b1c186797735f3020d",
+  "cap_2045_igreel.txt": "7ed0e2bc72f1ae4e908ae1dff5b9a31a2c1b6ca2624e30b1c186797735f3020d",
+  "cap_2120_card.txt": "0be48cb2bcd36896c989e7f5103e27a5c7b35f3a8dccaa8f725b28bf7b2897be",
+  "cap_2200_tiktok.txt": "419d4b7cba8e37b088ee403b12b3f6fc78159e380585202a008ee1cd856acccd",
+  "cap_2215_igcard.txt": "0be48cb2bcd36896c989e7f5103e27a5c7b35f3a8dccaa8f725b28bf7b2897be",
+  "cap_wa_channel.txt": "419d4b7cba8e37b088ee403b12b3f6fc78159e380585202a008ee1cd856acccd",
+  "m25_shorts_desc.txt": "583f77b2b1458f67d19c3cdbd57fd269300ef7f34184ed08bb9bd9fd708da446"
+ },
+ "voice": {
+  "lines": [
+   [
+    0.0,
+    4.828
+   ],
+   [
+    4.931,
+    13.293
+   ],
+   [
+    13.397,
+    18.483
+   ],
+   [
+    18.586,
+    20.724
+   ],
+   [
+    20.828,
+    23.776
+   ]
+  ],
+  "signoff": [
+   23.879,
+   26.81
+  ],
+  "quote_span": {
+   "start": 4.931,
+   "end": 13.293,
+   "text": "ومن كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت"
+  },
+  "allowed_numbers": [
+   {
+    "number": 1,
+    "surface": "واحدة",
+    "reason": "كلمة «واحدة» تعبير عادي مش رقم إسناد"
+   },
+   {
+    "number": 40,
+    "surface": "أربعين",
+    "reason": "العدّاد"
+   }
+  ],
+  "script": "كلمة واحدة بتوجع سنين، وكلمة واحدة بتلمّ سنين. قال رسول الله ﷺ: ومن كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت. قبل ما ترد على حد، اسأل نفسك: الكلمة دي هتصلّح ولا هتوجع؟ باقي أربعين يوم على رمضان. إيه آخر كلمة قلتها وندمت عليها؟ كل عام وأنتم بخير، ورمضان كريم.",
+  "wav": "voice.wav",
+  "pace_adjust": "atempo 1.16 على الصوت المجمّع — السرعة الأصلية كانت 1.49 كلمة/ث على المدة الكاملة، بعدها 1.90"
+ },
+ "screen_text": [
+  "نزرع · يوم ٣ من ١٤",
+  "باقي ٤٠ يوم على رمضان",
+  "٤٠",
+  "صحيح البخاري ٦٠١٨",
+  "١٩ رجب ١٤٤٨ هـ (٢٨ ديسمبر ٢٠٢٦)"
+ ],
+ "counter": {
+  "publish_at": "2026-12-28T22:15:00+02:00",
+  "days": 40
+ },
+ "platform_limits": {
+  "measured_by": "المراجع اللغوي — ٢٥ ديسمبر",
+  "facebook": 63206,
+  "instagram": 2200,
+  "tiktok": 2200,
+  "youtube_shorts_bytes": 5000,
+  "story": "مفيش كابشن",
+  "whatsapp": "معلنش حد",
+  "our_longest": 1160,
+  "our_shortest": 397,
+  "note": "الـ٤٠٠/٦٠٠ اللي في البريف سقف تقديري مننا، مش حد منصة. مفيش كابشن هيتقص عشان رقم. يوتيوب بيحسب بايت والعربي بايتين للحرف."
+ },
+ "quoted_text": [
+  "وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
+  "ومن كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت"
+ ],
+ "hijri": {
+  "day": 19,
+  "month_ar": "رجب",
+  "month_en": "Rajab",
+  "year": 1448,
+  "date_ar": "١٩ رجب ١٤٤٨",
+  "gregorian": "2026-12-28",
+  "source": "مشتق من نتيجة aladhan المؤكدة ٢٧ ديسمبر (١٨ رجب) + يوم؛ aladhan رجّع 429 النهاردة"
+ },
+ "audio": {
+  "instrumental_music": false,
+  "ambient": null,
+  "sources": [
+   {
+    "kind": "voice",
+    "source": "Achird — صوت الصفحة",
+    "license": "صوت المشروع"
+   }
+  ],
+  "note": "فويس أوفر بس — مفيش خلفية صوتية. سبب الإزالة: AGENTS.md في HamadaZakaria/Content-Creation-Infrastructure (كوميت bc99bf3) بيمنع أي ستوك صوتي ويطلب خلفية CC0، وGentle Rain 01 من Pixabay مش CC0. النسخة القديمة بالتراك (بصمة 90553c5b…) اتعملت من نفس السكربت قبل الإزالة — تتولد تاني بإرجاع سطر المطر في render_1226.py."
+ },
+ "visuals": {
+  "logo_template": "assets/logo_template.png",
+  "badge": "نزرع · يوم ٣ من ١٤ على كل فريم",
+  "yt_cover": {
+   "file_16x9": "yt_cover_1228_1280x720.png",
+   "file_9x16": "yt_cover_1228_1080x1920.png",
+   "intro_seconds": 1.4,
+   "template": "نفس قالب ٢٧ ديسمبر المعتمد (برواز مزدوج، معيّنات، باند عمودي، شرطتين، لوجو كبير)",
+   "note": "بند إجباري في كل باقة يومية من ٢٨ ديسمبر — قرار Main ٦:٠١ م"
+  }
+ },
+ "credits": {
+  "clips": "كروت المشروع — من غير لقطات خارجية",
+  "audio": null,
+  "fonts": "Tajawal · Noto Naskh · Lalezar · Noto Kufi (SIL OFL)",
+  "audio_absent_reason": "لا يوجد تراك خارجي — التعليق بصوت رمضان كريم"
+ },
+ "signoffs": {
+  "builder": {
+   "agent": "content system (agent-01M8KVFG8E9V3B1AQJP55459EY)",
+   "at": "2026-12-28T09:12:00+02:00",
+   "note": "بصمات محسوبة من الباني على النسخة النهائية: حلقة الستوري، ترتيب كارت العدّاد، نسخة ٤:٥، و«الكلمة دي» في فريم الخطوة + كسر السطر «الكلمة دي هتصلح / ولا هتوجع؟». مش تحقق مستقل. الصوت ما اتغيّرش — نفس بصمة voice.wav.",
+   "files": {
+    "reel.mp4": "e29c989a982d267437d89c18e197e6c8ff0cf26c8812c72c89a9122afbe2918a",
+    "reel_4x5.mp4": "c0ed9ccb15f9ce0c388954a7c1f7fcb7719b10bf3c955f0464a5868abc963711",
+    "page_card.png": "60d7227a0f75cdae4c691b6ca2d7f7d704b6bfd2d6490231ac22244be302d64f",
+    "story.png": "97404ea9e72f1bd8027b797d67b76ce72f1f2185cf0e81188fbaff6333aa82a0",
+    "voice.wav": "4a8c12b4b5afea717bdd04ac6ce5ecaa322e7592af747323327138e994c1dc41"
+   },
+   "script_sha256": "7b9f57c32b819b1082400e11263c0c4ae4db9e55bab4a350c414d0f520d56641",
+   "voice_wav_sha256": "4a8c12b4b5afea717bdd04ac6ce5ecaa322e7592af747323327138e994c1dc41",
+   "caption_sha256": "7ed0e2bc72f1ae4e908ae1dff5b9a31a2c1b6ca2624e30b1c186797735f3020d",
+   "captions_bundle_sha256": "9c5c64749faae94ab866c5fa6f18779606e232a2ecf65183e31d19b1fac53f74"
+  },
+  "proofreader": {
+   "agent": "مراجع مستقل (task agent)",
+   "package": "daily-2026-12-28",
+   "verdict": "pass",
+   "at": "2026-12-28T09:15:00+02:00",
+   "files": {
+    "reel.mp4": "e29c989a982d267437d89c18e197e6c8ff0cf26c8812c72c89a9122afbe2918a",
+    "reel_4x5.mp4": "c0ed9ccb15f9ce0c388954a7c1f7fcb7719b10bf3c955f0464a5868abc963711",
+    "page_card.png": "60d7227a0f75cdae4c691b6ca2d7f7d704b6bfd2d6490231ac22244be302d64f",
+    "story.png": "97404ea9e72f1bd8027b797d67b76ce72f1f2185cf0e81188fbaff6333aa82a0",
+    "voice.wav": "4a8c12b4b5afea717bdd04ac6ce5ecaa322e7592af747323327138e994c1dc41"
+   },
+   "captions_bundle_sha256": "9c5c64749faae94ab866c5fa6f18779606e232a2ecf65183e31d19b1fac53f74",
+   "caption_sha256": "7ed0e2bc72f1ae4e908ae1dff5b9a31a2c1b6ca2624e30b1c186797735f3020d",
+   "captions": {
+    "cap_1900_story.txt": "fd29512938f77f8eded067e0685ceb57c6e4122fad2450cff26ca1ebf94b9957",
+    "cap_2000_group.txt": "419d4b7cba8e37b088ee403b12b3f6fc78159e380585202a008ee1cd856acccd",
+    "cap_2045_reel.txt": "7ed0e2bc72f1ae4e908ae1dff5b9a31a2c1b6ca2624e30b1c186797735f3020d",
+    "cap_2120_card.txt": "0be48cb2bcd36896c989e7f5103e27a5c7b35f3a8dccaa8f725b28bf7b2897be",
+    "m25_shorts_desc.txt": "583f77b2b1458f67d19c3cdbd57fd269300ef7f34184ed08bb9bd9fd708da446"
+   },
+   "hadith_source": "https://sunnah.com/bukhari:6018",
+   "checked": "بصمات المرفقات مطابقة · ١٠٨٠×١٩٢٠ و١٠٨٠×١٣٥٠ · ٨٦٣ فريم · ٢٨.٧٦٦٠١٦ ث · نفس الصوت في النسختين · الكارت والستوري والكابشنات زي ما وقّعت عليها بالحرف",
+   "source": "بلوك التوقيع النهائي — وصل عبر Main ٢٨ ديسمبر ٩:١٦ — اتنقل حرفيًا",
+   "cover_sha256": "08f9198b4fc2d7f518865ddb52e3cc0770431ad749dedd19578966befbdbf045",
+   "cover_signed_line": "SIGNED file=yt_cover_1228_1280x720.png sha256=08f9198b4fc2d7f518865ddb52e3cc0770431ad749dedd19578966befbdbf045 by=instinct-independent-reviewer at=2026-12-28T18:09:29+02:00",
+   "cover_source": "توقيع المراجع المستقل على الغلاف — وصل عبر Main ٢٨ ديسمبر ٦:٠٩ م — اتنقل حرفيًا"
+  },
+  "voice": {
+   "agent": "وكيل النطق والتشكيل",
+   "at": "2026-12-28T09:04:48+02:00",
+   "at_note": "وقت وصول بلوكي التوقيع من المراجع المستقل عند Main — اللحظة اللي فيها البلوك اتكتب. مش وقت اختراعه من الباني. سلسلة التوقيع: ٩:٠٤:٤٨ المراجع بعت البلوكين · ٩:١٥ أكد النسخة الأخيرة وبلوك voice فضل ساري · ٩:١٦:٠٤ Main نقلهم للباني.",
+   "package": "daily-2026-12-28",
+   "script_sha256": "7b9f57c32b819b1082400e11263c0c4ae4db9e55bab4a350c414d0f520d56641",
+   "voice_wav_sha256": "4a8c12b4b5afea717bdd04ac6ce5ecaa322e7592af747323327138e994c1dc41",
+   "pace_ok": true,
+   "pace_measured": "1.90 كلمة/ث — ٢٦.٨١٥ ثانية للـ٢٦٦ حرف",
+   "spoken_matches_screen": true,
+   "verdict": "pass",
+   "note": "الصوت اللي في الريل هو نفسه voice.wav. مفيش موسيقى ولا خلفية.",
+   "source": "بلوك التوقيع النهائي — وصل عبر Main ٢٨ ديسمبر ٩:١٦ — اتنقل حرفيًا"
+  }
+ },
+ "signoffs_superseded": [
+  {
+   "role": "proofreader",
+   "name": "وكيل التدقيق اللغوي",
+   "at": "2026-12-27T08:41:07+02:00",
+   "verdict": "pass",
+   "files": {
+    "reel_mp4": "c749ccffe716aae466d5d83953e8b68539ea15466de6af548aaf6d99d646bb17",
+    "page_card_png": "e27a2a6c67d685bcaac86f4f8e911eec276393dfb463424bb366fbbc487e2530",
+    "story_png": "0178978c11241bcd9e5ff935f2e3e90dc24c44dd4010b5ebeb07c72e37c1161f"
+   },
+   "source": "بلوك مراجعة الملفات — وصل عبر Main ٢٧ ديسمبر ٨:٤٢ — اتنقل حرفيًا (المراجع حسبه بـsha256sum على الملفات)"
+  },
+  {
+   "agent": "وكيل التدقيق اللغوي",
+   "at": "2026-12-27T08:35:35+02:00",
+   "verdict": "pass",
+   "caption_sha256": "c22f421ed33d7db8d1c1c87456dc56a91d5c73a04e86445467a40a029fd3ee8b",
+   "captions_sha256": {
+    "cap_1900_story.txt": "052e25dc42d4ea3a579b72abe8654eeb68a3898ffb68e8d91c006d024b98e074",
+    "cap_2000_group.txt": "b2af2a61f9baf2705d9d3ae20f1d5d1ca768ddf6d584da48728cf3773d40c02e",
+    "cap_2045_igreel.txt": "35c8a189f77f702d8ef2955e1b56cfaf35ddc9d61ae462e03ad42fee4d875110",
+    "cap_2045_reel.txt": "c22f421ed33d7db8d1c1c87456dc56a91d5c73a04e86445467a40a029fd3ee8b",
+    "cap_2120_card.txt": "f5053628da0d76b4ca2fb0f0d4a113c4d4e7dc2a7ffde69f4a5de8feae6542a0",
+    "cap_2200_tiktok.txt": "5a9f81c5716c7fcced787b810021d3c1f1854b92c58fa57041a1904182f1d364",
+    "cap_2215_igcard.txt": "89653fdd6a7095737c702a4f911430bd6f4512708b634557b8c696cddd3cd5c1",
+    "cap_wa_channel.txt": "58eb4f166d4a6057be9a57206d6eee2e1ad1f9aad955ae1e036a9ec6510fb935",
+    "m25_shorts_desc.txt": "7bd022f0393cdd7e289199aa4ac75944c26b3a7fc1a849379c5e37e9fbd95ef9"
+   },
+   "captions_bundle_sha256": "944d9dd91c652faaf332a8e938ec79d9c633eb674a6dd675fed1cbf5611dd6f6",
+   "captions_bundle_note": "طريقة الحساب (اتأكدت منها بنفسي — طلعت ٧٤٢٠ حرف وبصمة 944d9dd9 بالحرف): كل بلوك = نص الملف من غير سطور فاضية في الآخر، سطوره بفاصل \\n، والملفات التسعة ملزوقة ورا بعض بفاصل فاضي (مش \\n) وبدون \\n في الآخر، وsha256 على UTF-8. الترتيب: cap_2120_card، cap_1900_story، cap_2045_reel، cap_2045_igreel، cap_2215_igcard، cap_2000_group، cap_2200_tiktok، cap_wa_channel، m25_shorts_desc.",
+   "source": "توقيع وكيل التدقيق اللغوي — وصل عبر Main ٢٧ ديسمبر ٨:٣٥ — اتنقل حرفيًا",
+   "verdict_note": "fix اتنفّذ (كابشن الجروب + «وأنتم» بالهمزة) وبعدها بعت pass على البصمة الجديدة",
+   "superseded_at": "2026-12-27T16:48:00+02:00",
+   "superseded_reason": "النص اتغيّر بعد التوقيع (إضافة «تابعونا» للتسعة + استثناء كريدت الصوت) — التوقيع الجديد على f534fc45"
+  },
+  {
+   "agent": "مراجع مستقل (task agent)",
+   "at": "2026-12-27T16:46:00+02:00",
+   "verdict": "pass",
+   "caption_sha256": "8a13a14e65892e73293d0a5240c6777f2ec9aef9dbb55a15e304e1838e3c6c67",
+   "captions_bundle_sha256": "f534fc457078e741bf8ad78369ce023a5b0a1b8eed4f9e95a3666a9ebda41086",
+   "captions_sha256": {
+    "cap_1900_story.txt": "b0b1095f36c6f86c76f0e62bcde1035cbd7b9088cdc72f5ab4d92696db789b19",
+    "cap_2000_group.txt": "fdf386fcb47dacb44058c93f9433b45478989424344632b0a88a96b63915e481",
+    "cap_2045_igreel.txt": "8a13a14e65892e73293d0a5240c6777f2ec9aef9dbb55a15e304e1838e3c6c67",
+    "cap_2045_reel.txt": "8a13a14e65892e73293d0a5240c6777f2ec9aef9dbb55a15e304e1838e3c6c67",
+    "cap_2120_card.txt": "a7d567c614bae495f09e01d724e82a679da4045022223a76d716c9382cbb8405",
+    "cap_2200_tiktok.txt": "fdf386fcb47dacb44058c93f9433b45478989424344632b0a88a96b63915e481",
+    "cap_2215_igcard.txt": "a7d567c614bae495f09e01d724e82a679da4045022223a76d716c9382cbb8405",
+    "cap_wa_channel.txt": "fdf386fcb47dacb44058c93f9433b45478989424344632b0a88a96b63915e481",
+    "m25_shorts_desc.txt": "f9eb31488aa3e64f49112b631b20fe014ee2e0a52cca7d20860043dddac121a3"
+   },
+   "hadith_source": "https://sunnah.com/bukhari:6464",
+   "superseded_reason": "بلوك ٢٧ ديسمبر — مش بتاع باقة ٢٨؛ اتنقل حرفيًا زي ما وصل. الملفات والنص اتغيّروا في باقة ٢٨ فمينفعش يغطيها."
+  },
+  {
+   "agent": "وكيل النطق والتشكيل",
+   "at": "2026-12-27T08:38:00+02:00",
+   "script_sha256": "54c03048b257ed7e599e1e0a66b7372dc70d150c6fc46a5187238e252ff8393e",
+   "pace_ok": true,
+   "verdict": "pass",
+   "source": "توقيع وكيل النطق الجديد على النص بعد التعديل الإملائي — وصل عبر Main ٢٧ ديسمبر ٨:٣٨ — اتنقل حرفيًا",
+   "note": "الفرق حرف واحد عند الموضع ٣٧٨ («ا» → «أ» في «وأنتم»). voice.wav و reel.mp4 ما اتغيّرش، ومراجعة النطق سارية على النص الجديد.",
+   "superseded_reason": "بلوك ٢٧ ديسمبر — مش بتاع باقة ٢٨؛ اتنقل حرفيًا زي ما وصل. الملفات والنص اتغيّروا في باقة ٢٨ فمينفعش يغطيها."
+  },
+  {
+   "agent": "مراجع مستقل (task agent)",
+   "at": "2026-12-27T16:46:00+02:00",
+   "verdict": "pass",
+   "files": {
+    "reel.mp4": "dd736b22a7d06c36af4817482b9d45c02d8593c644b3f3f4655e2c56730608ef",
+    "page_card.png": "5b07c8a149d44902a44d036100ad493d5a1db38faa9e395eec825d7ab5020db6",
+    "story.png": "72707870d3089bf212fe3d6f370af1e6c1e0477c817be679af181160f6a1c332"
+   },
+   "superseded_reason": "بلوك ٢٧ ديسمبر — مش بتاع باقة ٢٨؛ اتنقل حرفيًا زي ما وصل. الملفات والنص اتغيّروا في باقة ٢٨ فمينفعش يغطيها."
+  }
+ ],
+ "deferred": [
+  {
+   "check": "كريدت كابشن قناة واتساب (cap_wa_channel.txt)",
+   "state": "FAIL — مؤجل بموافقة حمادة عبر Main",
+   "until": "2026-12-28",
+   "reason": "كابشن الواتساب ٤٣٣ حرف قبل الكريدت والحد ٤٠٠؛ يتقصّر مع سطر كريدت مختصر من بكرة"
+  }
+ ],
+ "caption_hashes": {
+  "cap_1900_story.txt": "fd29512938f77f8eded067e0685ceb57c6e4122fad2450cff26ca1ebf94b9957",
+  "cap_2000_group.txt": "419d4b7cba8e37b088ee403b12b3f6fc78159e380585202a008ee1cd856acccd",
+  "cap_2045_reel.txt": "7ed0e2bc72f1ae4e908ae1dff5b9a31a2c1b6ca2624e30b1c186797735f3020d",
+  "cap_2045_igreel.txt": "7ed0e2bc72f1ae4e908ae1dff5b9a31a2c1b6ca2624e30b1c186797735f3020d",
+  "cap_2120_card.txt": "0be48cb2bcd36896c989e7f5103e27a5c7b35f3a8dccaa8f725b28bf7b2897be",
+  "cap_2200_tiktok.txt": "419d4b7cba8e37b088ee403b12b3f6fc78159e380585202a008ee1cd856acccd",
+  "cap_2215_igcard.txt": "0be48cb2bcd36896c989e7f5103e27a5c7b35f3a8dccaa8f725b28bf7b2897be",
+  "cap_wa_channel.txt": "419d4b7cba8e37b088ee403b12b3f6fc78159e380585202a008ee1cd856acccd",
+  "m25_shorts_desc.txt": "583f77b2b1458f67d19c3cdbd57fd269300ef7f34184ed08bb9bd9fd708da446"
+ }
+}
