@@ -93,6 +93,11 @@ const STR = {
     cardImageDone: 'نزلت الصورة.',
     cardImageBusy: 'بنجهّز الصورة…',
     cardImageFail: 'مقدرناش نطلّع الصورة على المتصفح ده. جرّب تفتح الصفحة في كروم أو سفاري من جهاز تاني.',
+    diagTitle: 'تشخيص: ',
+    deliverFail: 'التسجيل خلص بس المتصفح ما رجّعش أي بيانات للملف. جرّب تاني، أو نزّل الكارت كصورة أو GIF من تحت.',
+    iosSave: 'حفظ / مشاركة',
+    iosSaveHint: 'على آيفون: اضغط مطوّلاً على الصورة أو الفيديو واختار «حفظ في الصور». سفاري بيتجاهل زر التحميل العادي.',
+    iosOpenFail: 'مقدرناش نفتح الملف. اضغط مطوّلاً على الصورة أو الفيديو واختار حفظ.',
     gifBtn: 'اعمل نسخة GIF متحركة (٤ ثواني)',
     gifBusy: (n) => `بنجهّز الـGIF… ${n}%`,
     gifHint: 'الـGIF بيتحرك وبيشتغل على أي جهاز، بس من غير صوت — وواتساب بيحوّله لفيديو من غير صوت برضه.',
@@ -168,6 +173,11 @@ const STR = {
     cardImageDone: 'Image downloaded.',
     cardImageBusy: 'Preparing the image…',
     cardImageFail: 'Could not create the image in this browser. Try opening the page in Chrome or Safari on another device.',
+    diagTitle: 'Diagnostic: ',
+    deliverFail: 'Recording finished but the browser returned no data for the file. Try again, or download the card as an image or GIF below.',
+    iosSave: 'Save / Share',
+    iosSaveHint: 'On iPhone: long-press the image or video and choose "Save to Photos". Safari ignores the normal download button.',
+    iosOpenFail: "We couldn't open the file. Long-press the image or video and choose Save.",
     gifBtn: 'Make an animated GIF (4 seconds)',
     gifBusy: (n) => `Building the GIF… ${n}%`,
     gifHint: 'The GIF moves and plays on any device, but it has no sound — WhatsApp turns it into a silent video anyway.',
@@ -807,6 +817,16 @@ function exportCardImage() {
   } catch { fail(); }
 }
 
+const IS_IOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (/macintosh/i.test(navigator.userAgent || '') && navigator.maxTouchPoints > 1);
+
+// سطر تشخيص على الشاشة — بيظهر لما حاجة تفشل، عشان نعرف وقعنا فين بدل التخمين.
+function showDiag(message) {
+  const d = document.getElementById('rk-diag');
+  if (!d) return;
+  d.hidden = false;
+  d.textContent = s().diagTitle + message;
+}
+
 // ---- GIF fallback --------------------------------------------------------
 // آخر مخرج قبل كارت الصورة: فريمات من نفس drawScene، بترميز GIF في الجافاسكريبت
 // على طول — من غير MediaRecorder ولا WebCodecs، فبيشتغل على أي متصفح بيرسم كانفس.
@@ -939,6 +959,8 @@ async function generate() {
     return;
   }
   $('rk-unsupported').hidden = true;
+  const diagEl = document.getElementById('rk-diag');
+  if (diagEl) diagEl.hidden = true;
   hideResult();
   await ensureFont();
   state.recording = true;
@@ -1047,7 +1069,16 @@ async function generate() {
   let done = null;
   if (rec) {
     rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
-    done = new Promise((resolve) => { rec.onstop = resolve; });
+    done = new Promise((resolve) => {
+      let settled = false;
+      const settle = (why) => { if (settled) return; settled = true; resolve(why); };
+      // iOS بيبعت آخر جزء مع حدث الإيقاف نفسه، مش في ondataavailable.
+      rec.onstop = (e) => {
+        if (e && e.data && e.data.size) chunks.push(e.data);
+        settle('stop');
+      };
+      rec.onerror = () => settle('error');
+    });
     rec.start(250);
     if (!picked.mime) {
       const at = actualType(rec);
@@ -1090,12 +1121,19 @@ async function generate() {
       blob = await webcodecs.stop();
       ext = 'mp4';
     } else {
-      rec.stop();
-      await done;
+      try { rec.stop(); } catch { /* already stopped */ }
+      // WebKit ما بيسيبش onstop ييجي أحيانًا لما الستريم فيه مسار صوت من AudioContext
+      // (webkit bug 212274)، فالوعد كان بيفضل معلّق والتقدم يقف على ١٠٠ للأبد.
+      // بنستنى ٦ ثواني وبعدها نكمّل باللي معانا.
+      const why = await Promise.race([done, new Promise((r) => setTimeout(() => r('timeout'), 6000))]);
+      if (why !== 'stop') showDiag(`stop=${why} · chunks=${chunks.length}`);
       blob = new Blob(chunks, { type: (picked.mime || 'video/webm').split(';')[0] });
     }
-  } catch { blob = null; }
-  if (!blob || !blob.size) { bail(); return; }
+  } catch (err) {
+    blob = null;
+    showDiag(`render=${(err && err.name) || '?'} ${(err && err.message) || ''}`.trim());
+  }
+  if (!blob || !blob.size) { bail(s().deliverFail + (chunks.length ? ` (chunks=${chunks.length})` : '')); return; }
   state.video = {
     url: URL.createObjectURL(blob), blob, ext, noSound: mp4Silent && !!sound,
     sizeMB: (blob.size / (1024 * 1024)).toFixed(1),
@@ -1121,14 +1159,14 @@ function showResult() {
     vid.hidden = true;
     vid.removeAttribute('src');
     if (img) { img.src = v.url; img.hidden = false; }
-    if (dlLabel) dlLabel.textContent = s().gifDownload;
+    if (dlLabel) dlLabel.textContent = IS_IOS ? s().iosSave : s().gifDownload;
     if (shLabel) shLabel.textContent = s().gifShare;
   } else {
     if (img) { img.hidden = true; img.removeAttribute('src'); }
     vid.hidden = false;
     vid.muted = false;
     vid.src = v.url;
-    if (dlLabel) dlLabel.textContent = s().download;
+    if (dlLabel) dlLabel.textContent = IS_IOS ? s().iosSave : s().download;
     if (shLabel) shLabel.textContent = s().shareVideo;
   }
   $('rk-meta').textContent = v.gif ? s().gifMeta(v) : s().meta(v);
@@ -1195,6 +1233,33 @@ function hideResult() {
   $('rk-video').removeAttribute('src');
   const img = document.getElementById('rk-gif-img');
   if (img) { img.removeAttribute('src'); img.hidden = true; }
+}
+
+// على iOS سفاري بيتجاهل download على blob:، فبنروح لشيت المشاركة (أو تاب جديد
+// يحفظ منه الزائر) بدل ما الزرار يبان شغال وهو مش بيعمل حاجة.
+async function iosDeliver() {
+  const v = state.video;
+  if (!v) return;
+  try {
+    const file = new File([v.blob], `ramadan-kareem.${v.ext}`, { type: v.blob.type || 'video/mp4' });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      await navigator.share({ files: [file], title: document.title });
+      return;
+    }
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    showDiag(`share=${(err && err.name) || '?'}`);
+  }
+  try {
+    const w = window.open(v.url, '_blank');
+    if (w) { showDiag(s().iosSaveHint); return; }
+  } catch { /* popup blocked */ }
+  showDiag(s().iosOpenFail);
+}
+
+function deliver() {
+  if (IS_IOS) { iosDeliver(); return; }
+  download();
 }
 
 function download() {
@@ -1424,7 +1489,7 @@ function init() {
   $('rk-voice-del').addEventListener('click', clearVoice);
   $('rk-music').addEventListener('change', () => { if ($('rk-music').checked) { const c = getCtx(); if (c) loadMusic(c); } });
   $('rk-make').addEventListener('click', generate);
-  $('rk-download').addEventListener('click', download);
+  $('rk-download').addEventListener('click', deliver);
   $('rk-again').addEventListener('click', () => { hideResult(); canvas.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
   startPreview();
   warnIfNoAac().catch(() => {});
