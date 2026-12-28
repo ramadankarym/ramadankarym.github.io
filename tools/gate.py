@@ -1486,6 +1486,51 @@ def parse_error_log(path):
     return {"total": total, "covered": covered, "items": items}
 
 
+# ---------------------------------------------------------------------------
+# كابشن الريل: ١٥٠ حرف حد أدنى.
+# قرار مكتوب من صاحب المشروع ٢٨ ديسمبر ٢٠٢٦ ٢١:٤٤:
+#   «وضيف تشيك في البوابة: أي ريل كابشنه أقل من ١٥٠ حرف = FAIL».
+# السبب: scripts/schedule-posts.mjs كان بيقدّم post.description على post.text،
+# فأدخالات ٢٧ و٢٨ ديسمبر (description = سطر التاريخ بس) نزّلت ريلين بكابشن
+# ٤٠ و٤٢ حرف بدل ١٠٠٢. الفحص بيقرا schedule/posts.json مش المانيفست.
+CAPTION_MIN = 150
+CAPTION_MIN_FROM = "2026-12-27"
+
+
+def check_reel_caption(pkg, manifest, opts):
+    """كابشن كل ريل في schedule/posts.json ≥ ١٥٠ حرف."""
+    root = Path(pkg).resolve().parent.parent
+    path = root / "schedule" / "posts.json"
+    if not path.exists():
+        return Result("reelcaption", "طول كابشن الريل (≥ ١٥٠ حرف)", True,
+                      ["مفيش schedule/posts.json جانب الباقة — الفحص مش منطبق"],
+                      fatal=False)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as e:
+        return Result("reelcaption", "طول كابشن الريل (≥ ١٥٠ حرف)", False,
+                      [f"posts.json مش مقروء: {e}"], fix="صلّح JSON في posts.json")
+
+    details, ok, checked = [], True, 0
+    for p in data.get("posts", []):
+        if str(p.get("kind", "")).lower() != "reel":
+            continue
+        when = str(p.get("when", ""))
+        if when[:10] < CAPTION_MIN_FROM:
+            continue
+        cap = str(p.get("text") or p.get("description") or "").strip()
+        checked += 1
+        if len(cap) < CAPTION_MIN:
+            ok = False
+            details.append(f"{p.get('id')} ({when}): الكابشن {len(cap)} حرف — أقل من {CAPTION_MIN}")
+    if checked == 0:
+        details.append("مفيش ريل في posts.json بعد الحد — الفحص مش منطبق")
+    elif ok:
+        details.append(f"{checked} ريل — كلهم ≥ {CAPTION_MIN} حرف ✓")
+    return Result("reelcaption", "طول كابشن الريل (≥ ١٥٠ حرف)", ok, details,
+                  fix="النص الكامل في post.text وdescription احتياطي بس — شيل أي description قصير")
+
+
 def check_errorlog(log_path, min_coverage):
     data = parse_error_log(log_path)
     if data is None:
@@ -2011,6 +2056,7 @@ def main(argv=None):
         check_signoff(pkg, manifest, caption),
         check_voicesign(pkg, manifest),
         check_refnums(pkg, manifest, all_caption_text),
+        check_reel_caption(pkg, manifest, opts),
     ]
     log_res, log_data = check_errorlog(opts.log, opts.min_coverage)
     results.append(log_res)

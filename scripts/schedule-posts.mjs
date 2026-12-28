@@ -422,12 +422,23 @@ async function createScheduledReel(pageId, post, epoch, publishNow) {
  throw err;
  }
 
+ // كابشن الريل ميتنشرش قصير: ٢٧ و٢٨ ديسمبر اتنشروا بـ٤٠ و٤٢ حرف (سطر التاريخ بس)
+ // لأن description كان بيغطي على text. الحاجز هنا مش في البوابة بس — الرفض قبل الرفع.
+ const reelCaption = String(post.text || post.description || '').trim();
+ if (reelCaption.length < 150) {
+ const err = new Error(`reel caption too short: ${reelCaption.length} chars for ${post.id} (minimum 150) — check text/description in schedule/posts.json`);
+ err.code = 'CAPTION_TOO_SHORT';
+ throw err;
+ }
+
  const finish = {
  access_token: TOKEN,
  upload_phase: 'finish',
  video_id: videoId,
  video_state: publishNow ? 'PUBLISHED' : 'SCHEDULED',
- description: post.description || post.text || '',
+ // النص هو الأصل: إدخال ٢٧ و٢٨ ديسمبر كان فيه description = سطر التاريخ بس،
+ // فاتنشر الريل بكابشن من ٤٠ حرف بدل ١٠٠٢. الوصف بقى احتياطي لو النص فاضي.
+ description: post.text || post.description || '',
  };
  if (!publishNow) finish.scheduled_publish_time = String(epoch);
  if (post.title) finish.title = post.title;
