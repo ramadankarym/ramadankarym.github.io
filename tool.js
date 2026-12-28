@@ -6,6 +6,7 @@ const FORMATS = [{ id: 'portrait', width: 1080, height: 1350 }, ...BASE_FORMATS]
 
 // Page logo stamped on every preview frame and every recorded video: small, slightly translucent, top-left, inside social safe areas.
 const LOGO = new Image();
+LOGO.crossOrigin = 'anonymous';   // لازم: من غيره الكانفس بيتلوّث ومش بنقدر نطلّع PNG منه
 LOGO.decoding = 'async';
 LOGO.src = new URL('./logo-256.webp', import.meta.url).href;
 function stampLogo(ctx, W, H) {
@@ -83,7 +84,26 @@ const STR = {
     voiceReady: (n) => `تم التسجيل (${n} ث)`,
     voiceDenied: 'لم يُسمح باستخدام المايك. فعّل الإذن من إعدادات المتصفح.',
     voiceUnsupported: 'متصفحك لا يدعم التسجيل الصوتي.',
-    unsupported: 'متصفحك لا يدعم إنشاء الفيديو داخل الصفحة. جرّب أحدث نسخة من كروم أو سفاري.',
+    unsupported: 'متصفحك لا يدعم إنشاء الفيديو داخل الصفحة.',
+    noVideoNone: 'المتصفح ده مفيهوش أدوات إنشاء فيديو خالص (MediaRecorder وWebCodecs الاتنين مش موجودين). نزّل الكارت كصورة من تحت بنفس التصميم، أو افتح الصفحة في كروم على كمبيوتر أو موبايل أحدث لو عايز الفيديو.',
+    noVideoCodec: 'المتصفح فيه MediaRecorder بس مش بيدعم أي صيغة فيديو (mp4/webm). نزّل الكارت كصورة من تحت، أو افتح الصفحة في كروم على كمبيوتر أو موبايل أحدث.',
+    noVideoStream: 'المتصفح مش قادر يسجّل من الكانفس (canvas.captureStream). نزّل الكارت كصورة من تحت.',
+    cardImageBtn: 'نزّل الكارت كصورة',
+    cardImageHint: 'الصورة بنفس التصميم وبأعلى جودة — تنفع تبعتها على واتساب أو فيسبوك.',
+    cardImageDone: 'نزلت الصورة.',
+    cardImageBusy: 'بنجهّز الصورة…',
+    cardImageFail: 'مقدرناش نطلّع الصورة على المتصفح ده. جرّب تفتح الصفحة في كروم أو سفاري من جهاز تاني.',
+    deliverFail: 'التسجيل خلص بس المتصفح ما رجّعش أي بيانات للملف. جرّب تاني، أو نزّل الكارت كصورة أو GIF من تحت.',
+    iosSave: 'حفظ / مشاركة',
+    iosSaveHint: 'على آيفون: اضغط مطوّلاً على الصورة أو الفيديو واختار «حفظ في الصور». سفاري بيتجاهل زر التحميل العادي.',
+    iosOpenFail: 'مقدرناش نفتح الملف. اضغط مطوّلاً على الصورة أو الفيديو واختار حفظ.',
+    gifBtn: 'اعمل نسخة GIF متحركة (٤ ثواني)',
+    gifBusy: (n) => `بنجهّز الـGIF… ${n}%`,
+    gifHint: 'الـGIF بيتحرك وبيشتغل على أي جهاز، بس من غير صوت — وواتساب بيحوّله لفيديو من غير صوت برضه.',
+    gifFail: 'مقدرناش نعمل الـGIF على المتصفح ده. نزّل الكارت كصورة من تحت.',
+    gifMeta: (v) => `GIF · ${v.width}×${v.height} · ${v.secs} ثوانٍ · ${v.sizeMB} م.ب`,
+    gifDownload: 'تحميل الـGIF',
+    gifShare: 'مشاركة الـGIF',
     noSound: 'الفيديو اتنزّل من غير صوت: المتصفح ده مش بيدعم ترميز AAC اللي واتساب وفيسبوك بيقبلوه. عايز الصوت؟ افتح الصفحة على كروم (ويندوز أو أندرويد) أو سفاري.',
     noAacHint: 'المتصفح ده مش بيدعم ترميز AAC، فالفيديو هينزل من غير صوت. عايز صوت؟ افتح الصفحة على كروم (ويندوز أو أندرويد) أو سفاري.',
     line1Default: 'رمضان كريم',
@@ -143,7 +163,26 @@ const STR = {
     voiceReady: (n) => `Recorded (${n}s)`,
     voiceDenied: 'Microphone access was not allowed. Enable it in your browser settings.',
     voiceUnsupported: 'Your browser does not support audio recording.',
-    unsupported: 'Your browser does not support in-page video creation. Try the latest Chrome or Safari.',
+    unsupported: 'Your browser does not support in-page video creation.',
+    noVideoNone: 'This browser has no video tools at all (MediaRecorder and WebCodecs are both missing). Download the card as an image below, or open the page in Chrome on a computer or a newer phone for video.',
+    noVideoCodec: 'This browser has MediaRecorder but supports no video format (mp4/webm). Download the card as an image below, or open the page in Chrome on a computer or a newer phone.',
+    noVideoStream: 'This browser cannot capture the canvas (canvas.captureStream). Download the card as an image below.',
+    cardImageBtn: 'Download the card as an image',
+    cardImageHint: 'Same design, full quality — ready to share on WhatsApp or Facebook.',
+    cardImageDone: 'Image downloaded.',
+    cardImageBusy: 'Preparing the image…',
+    cardImageFail: 'Could not create the image in this browser. Try opening the page in Chrome or Safari on another device.',
+    deliverFail: 'Recording finished but the browser returned no data for the file. Try again, or download the card as an image or GIF below.',
+    iosSave: 'Save / Share',
+    iosSaveHint: 'On iPhone: long-press the image or video and choose "Save to Photos". Safari ignores the normal download button.',
+    iosOpenFail: "We couldn't open the file. Long-press the image or video and choose Save.",
+    gifBtn: 'Make an animated GIF (4 seconds)',
+    gifBusy: (n) => `Building the GIF… ${n}%`,
+    gifHint: 'The GIF moves and plays on any device, but it has no sound — WhatsApp turns it into a silent video anyway.',
+    gifFail: "We couldn't build the GIF in this browser. Download the card as an image below.",
+    gifMeta: (v) => `GIF · ${v.width}×${v.height} · ${v.secs}s · ${v.sizeMB} MB`,
+    gifDownload: 'Download the GIF',
+    gifShare: 'Share the GIF',
     noSound: 'The video was saved without sound: this browser cannot encode AAC, which WhatsApp and Facebook accept. For sound, open this page in Chrome (Windows or Android) or Safari.',
     noAacHint: 'This browser cannot encode AAC, so the video will be saved without sound. For sound, open this page in Chrome (Windows or Android) or Safari.',
     line1Default: 'Ramadan Kareem',
@@ -704,11 +743,215 @@ function setProgress(p) {
   if (p !== null) $('rk-progress-fill').style.width = p + '%';
 }
 
+function videoSupport() {
+  if (typeof MediaRecorder === 'undefined' && typeof VideoEncoder === 'undefined') return 'none';
+  if (typeof HTMLCanvasElement === 'undefined' || !HTMLCanvasElement.prototype.captureStream) return 'stream';
+  // ملاحظة: مش بنقرر من isTypeSupported هنا. في متصفحات قديمة بترجّع false لكل الصيغ
+  // وبعدين تسجّل بصيغة افتراضية شغالة، فالقرار الحقيقي في firstThatBuilds.
+  return 'ok';
+}
+
+// تسجيل من غير ما نعلن صيغة: بعض المتصفحات بترفض التصريح وبعدين تسجّل بصيغة افتراضية.
+function defaultRecorder(tracks) {
+  try {
+    // mimeType فاضية قبل start() في كروم — بنحدد النوع بعد ما التسجيل يبدأ.
+    const rec = new MediaRecorder(new MediaStream(tracks));
+    return { rec, mime: '', ext: '' };
+  } catch { return null; }
+}
+
+// نوع الملف الفعلي: من المسجّل بعد start()، ولو لسه فاضي نفترض webm ونكمّل.
+function actualType(rec) {
+  const raw = (rec && rec.mimeType) || '';
+  const base = raw.split(';')[0].trim().toLowerCase() || 'video/webm';
+  let ext = 'webm';
+  if (base.indexOf('mp4') >= 0) ext = 'mp4';
+  else if (base.indexOf('matroska') >= 0) ext = 'mkv';
+  else if (base.indexOf('3gpp') >= 0) ext = '3gp';
+  return { mime: raw || base, base, ext };
+}
+
+function cardFileName() {
+  const f = fmt();
+  return `ramadan-kareem-${state.template}-${f.width}x${f.height}.png`;
+}
+
+function exportCardImage() {
+  const f = fmt();
+  const c = document.createElement('canvas');
+  c.width = f.width; c.height = f.height;
+  const cx = c.getContext('2d');
+  const t = Math.min(2, Math.max(0.6, state.duration / 4));
+  drawScene(cx, state.template, c.width, c.height, t, sceneText());
+  stampLogo(cx, c.width, c.height);
+  const btn = document.getElementById('rk-fallback-img');
+  const lbl = document.getElementById('rk-fallback-img-label');
+  const hint = document.getElementById('rk-fallback-hint');
+  const backLabel = s().cardImageBtn;
+  const restore = () => {
+    if (btn) btn.disabled = false;
+    if (lbl) lbl.textContent = backLabel;
+  };
+  if (btn) btn.disabled = true;
+  if (lbl) lbl.textContent = s().cardImageBusy;
+  if (hint) hint.textContent = '';
+  const fail = () => {
+    restore();
+    if (hint) hint.textContent = s().cardImageFail;
+  };
+  try {
+    c.toBlob((blob) => {
+      if (!blob) { fail(); return; }
+      try {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = cardFileName();
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 20000);
+        restore();
+        if (hint) hint.textContent = s().cardImageDone;
+      } catch { fail(); }
+    }, 'image/png');
+  } catch { fail(); }
+}
+
+const IS_IOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (/macintosh/i.test(navigator.userAgent || '') && navigator.maxTouchPoints > 1);
+
+// تفاصيل التشخيص في الكونسول بس. الزائر بيشوف رسالة مفهومة وزرار يعيد المحاولة،
+// مش «stop=timeout · chunks=0».
+function showDiag(message) {
+  try { console.warn('[rk-video] ' + message); } catch { /* no console */ }
+}
+
+// ---- GIF fallback --------------------------------------------------------
+// آخر مخرج قبل كارت الصورة: فريمات من نفس drawScene، بترميز GIF في الجافاسكريبت
+// على طول — من غير MediaRecorder ولا WebCodecs، فبيشتغل على أي متصفح بيرسم كانفس.
+const GIF_SECS = 4;
+const GIF_FPS = 8;
+const GIF_PALS = 4;
+
+// نفس نسبة التصميم، وأقصر ضلع ٥٤٠ بكسل — ٥٤٠×٩٦٠ للستوري.
+function gifSize() {
+  const f = fmt();
+  const scale = Math.min(0.5, Math.sqrt((540 * 960) / (f.width * f.height)));
+  return { W: 2 * Math.round((f.width * scale) / 2), H: 2 * Math.round((f.height * scale) / 2) };
+}
+
+async function makeGif() {
+  if (state.recording) return;
+  const btn = document.getElementById('rk-gif');
+  const lbl = document.getElementById('rk-gif-label');
+  const hint = document.getElementById('rk-fallback-hint');
+  const { W, H } = gifSize();
+  const idleLabel = s().gifBtn;
+  hideResult();
+  state.recording = true;
+  if (btn) btn.disabled = true;
+  if (hint) hint.textContent = '';
+  const say = (pct) => {
+    setProgress(pct);
+    if (lbl) lbl.textContent = s().gifBusy(pct);
+  };
+  let wakeLock = null;
+  try { if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request('screen'); } catch { wakeLock = null; }
+  cancelAnimationFrame(previewRaf);
+  try {
+    await ensureFont();
+    const G = await import('./gifenc.js?v=1');
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    const text = sceneText();
+    // أربع بالِتّات، واحدة لكل ثانية. بتتحسب من نسخة مصغّرة (نص المقاس) عشان
+    // الحساب يفضل رخيص على موبايل قديم، وبتتخزن كألوان RGB بس.
+    const sw = Math.max(2, Math.round(W / 2)), sh = Math.max(2, Math.round(H / 2));
+    const sc = document.createElement('canvas');
+    sc.width = sw; sc.height = sh;
+    const sctx = sc.getContext('2d', { willReadFrequently: true });
+    const palettes = [];
+    for (let p = 0; p < GIF_PALS; p++) {
+      drawScene(sctx, state.template, sw, sh, p + 0.5, text);
+      palettes.push(G.quantize(sctx.getImageData(0, 0, sw, sh).data, 256, { format: 'rgb565' }));
+      say(Math.round(((p + 1) / (GIF_PALS + 1)) * 100));
+      await new Promise((r) => setTimeout(r, 0));
+    }
+    const gif = G.GIFEncoder();
+    const total = GIF_SECS * GIF_FPS;
+    const delay = Math.round(1000 / GIF_FPS);
+    for (let i = 0; i < total; i++) {
+      const t = i / GIF_FPS;
+      drawScene(ctx, state.template, W, H, t, text);
+      stampLogo(ctx, W, H);
+      const pal = palettes[Math.min(GIF_PALS - 1, Math.floor(t))];
+      const idx = G.applyPalette(ctx.getImageData(0, 0, W, H).data, pal, 'rgb565');
+      gif.writeFrame(idx, W, H, { palette: pal, delay });
+      say(25 + Math.round(((i + 1) / total) * 75));
+      // yield بمهمة مش بـrAF: الكانفس مش في الصفحة، فمفيش داعي نستنى التركيب —
+      // وrAF بيتأخر لما الصفحة نفسها بترسم كتير، وده بيخلي الـGIF ياخد وقت أطول من اللازم.
+      await new Promise((r) => setTimeout(r, 0));
+    }
+    gif.finish();
+    const bytes = gif.bytes();
+    const blob = new Blob([bytes], { type: 'image/gif' });
+    if (!blob.size) throw new Error('empty gif');
+    state.video = {
+      url: URL.createObjectURL(blob), blob, ext: 'gif', gif: true, noSound: true,
+      sizeMB: (blob.size / (1024 * 1024)).toFixed(1),
+      width: W, height: H, secs: GIF_SECS,
+    };
+    if (hint) hint.textContent = s().cardImageHint;
+    showResult();
+  } catch {
+    if (hint) hint.textContent = s().gifFail;
+  } finally {
+    state.recording = false;
+    if (btn) btn.disabled = false;
+    if (lbl) lbl.textContent = idleLabel;
+    setProgress(null);
+    startPreview();
+    try { if (wakeLock) wakeLock.release(); } catch { /* already released */ }
+  }
+}
+
+function showNoVideo(reason) {
+  const box = $('rk-unsupported');
+  const aacWarn = document.getElementById('rk-aac-warning');
+  if (aacWarn) aacWarn.hidden = true;
+  if (box) {
+    box.hidden = false;
+    box.textContent = reason === 'none' ? s().noVideoNone : (reason === 'stream' ? s().noVideoStream : s().noVideoCodec);
+  }
+  const wrap = document.getElementById('rk-fallback');
+  if (wrap) {
+    wrap.hidden = false;
+    const label = document.getElementById('rk-fallback-img-label');
+    if (label) label.textContent = s().cardImageBtn;
+    const hint = document.getElementById('rk-fallback-hint');
+    if (hint) hint.textContent = s().cardImageHint;
+    const btn = document.getElementById('rk-fallback-img');
+    if (btn && !btn.dataset.wired) {
+      btn.dataset.wired = '1';
+      btn.addEventListener('click', exportCardImage);
+    }
+    // الـGIF مخرج إنقاذ: بيظهر بس هنا، في مسار فشل الفيديو، والمسار العادي ما بيعرفوش.
+    const gifBtn = document.getElementById('rk-gif');
+    if (gifBtn) {
+      const gifLbl = document.getElementById('rk-gif-label');
+      if (gifLbl) gifLbl.textContent = s().gifBtn;
+      gifBtn.hidden = false;
+      if (!gifBtn.dataset.wired) {
+        gifBtn.dataset.wired = '1';
+        gifBtn.addEventListener('click', makeGif);
+      }
+    }
+  }
+}
+
 async function generate() {
   if (state.recording) return;
-  if (typeof MediaRecorder === 'undefined' && typeof VideoEncoder === 'undefined') {
-    $('rk-unsupported').hidden = false;
-    $('rk-unsupported').textContent = s().unsupported;
+  const support = videoSupport();
+  if (support !== 'ok') {
+    showNoVideo(support);
     return;
   }
   $('rk-unsupported').hidden = true;
@@ -786,10 +1029,19 @@ async function generate() {
     }
     if (!pickedRec) {
       pickedRec = firstThatBuilds([
-        { mime: 'video/webm;codecs=vp9', ext: 'webm', audio: true },
         { mime: 'video/webm;codecs=vp8', ext: 'webm', audio: true },
+        { mime: 'video/webm;codecs=vp9', ext: 'webm', audio: true },
+        { mime: 'video/webm;codecs=h264', ext: 'webm', audio: true },
+        { mime: 'video/x-matroska;codecs=avc1', ext: 'mkv', audio: true },
+        { mime: 'video/3gpp', ext: '3gp', audio: true },
         { mime: 'video/webm', ext: 'webm', audio: true },
       ]);
+    }
+    if (!pickedRec) {
+      // آخر محاولة: من غير mimeType خالص، ونقرا الصيغة اللي المتصفح اختارها.
+      const tracks = [...stream.getVideoTracks()];
+      if (sound) tracks.push(sound.track);
+      pickedRec = defaultRecorder(tracks);
     }
   }
   if (!webcodecs && !pickedRec) {
@@ -802,8 +1054,7 @@ async function generate() {
     stream.getTracks().forEach((tr) => tr.stop());
     if (sound) sound.stop();
     startPreview();
-    $('rk-unsupported').hidden = false;
-    $('rk-unsupported').textContent = s().unsupported;
+    showNoVideo(videoSupport() === 'ok' ? 'codec' : videoSupport());
     return;
   }
   const rec = pickedRec ? pickedRec.rec : null;
@@ -812,8 +1063,22 @@ async function generate() {
   let done = null;
   if (rec) {
     rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
-    done = new Promise((resolve) => { rec.onstop = resolve; });
+    done = new Promise((resolve) => {
+      let settled = false;
+      const settle = (why) => { if (settled) return; settled = true; resolve(why); };
+      // iOS بيبعت آخر جزء مع حدث الإيقاف نفسه، مش في ondataavailable.
+      rec.onstop = (e) => {
+        if (e && e.data && e.data.size) chunks.push(e.data);
+        settle('stop');
+      };
+      rec.onerror = () => settle('error');
+    });
     rec.start(250);
+    if (!picked.mime) {
+      const at = actualType(rec);
+      picked.mime = at.base;
+      picked.ext = at.ext;
+    }
   }
   const t0 = performance.now();
   const text = sceneText();
@@ -827,8 +1092,10 @@ async function generate() {
     stream.getTracks().forEach((tr) => tr.stop());
     if (sound) sound.stop();
     startPreview();
-    $('rk-unsupported').hidden = false;
-    $('rk-unsupported').textContent = message || s().unsupported;
+    // الفشل لازم يسيب للزائر مخرج: GIF وكارت الصورة، مش رسالة وبس.
+    const why = videoSupport() === 'ok' ? 'codec' : videoSupport();
+    showNoVideo(why);
+    if (message) { $('rk-unsupported').hidden = false; $('rk-unsupported').textContent = message; }
   };
   let blob = null;
   let ext = picked.ext;
@@ -850,12 +1117,19 @@ async function generate() {
       blob = await webcodecs.stop();
       ext = 'mp4';
     } else {
-      rec.stop();
-      await done;
-      blob = new Blob(chunks, { type: picked.mime.split(';')[0] });
+      try { rec.stop(); } catch { /* already stopped */ }
+      // WebKit ما بيسيبش onstop ييجي أحيانًا لما الستريم فيه مسار صوت من AudioContext
+      // (webkit bug 212274)، فالوعد كان بيفضل معلّق والتقدم يقف على ١٠٠ للأبد.
+      // بنستنى ٦ ثواني وبعدها نكمّل باللي معانا.
+      const why = await Promise.race([done, new Promise((r) => setTimeout(() => r('timeout'), 6000))]);
+      if (why !== 'stop') showDiag(`stop=${why} · chunks=${chunks.length}`);
+      blob = new Blob(chunks, { type: (picked.mime || 'video/webm').split(';')[0] });
     }
-  } catch { blob = null; }
-  if (!blob || !blob.size) { bail(); return; }
+  } catch (err) {
+    blob = null;
+    showDiag(`render=${(err && err.name) || '?'} ${(err && err.message) || ''}`.trim());
+  }
+  if (!blob || !blob.size) { bail(s().deliverFail + (chunks.length ? ` (chunks=${chunks.length})` : '')); return; }
   state.video = {
     url: URL.createObjectURL(blob), blob, ext, noSound: mp4Silent && !!sound,
     sizeMB: (blob.size / (1024 * 1024)).toFixed(1),
@@ -873,9 +1147,25 @@ async function generate() {
 function showResult() {
   const v = state.video;
   if (!v) return;
-  $('rk-video').muted = false;
-  $('rk-video').src = v.url;
-  $('rk-meta').textContent = s().meta(v);
+  const vid = $('rk-video');
+  const img = document.getElementById('rk-gif-img');
+  const dlLabel = document.getElementById('t-download');
+  const shLabel = document.getElementById('t-share-video');
+  if (v.gif) {
+    vid.hidden = true;
+    vid.removeAttribute('src');
+    if (img) { img.src = v.url; img.hidden = false; }
+    if (dlLabel) dlLabel.textContent = IS_IOS ? s().iosSave : s().gifDownload;
+    if (shLabel) shLabel.textContent = s().gifShare;
+  } else {
+    if (img) { img.hidden = true; img.removeAttribute('src'); }
+    vid.hidden = false;
+    vid.muted = false;
+    vid.src = v.url;
+    if (dlLabel) dlLabel.textContent = IS_IOS ? s().iosSave : s().download;
+    if (shLabel) shLabel.textContent = s().shareVideo;
+  }
+  $('rk-meta').textContent = v.gif ? s().gifMeta(v) : s().meta(v);
   let note = document.getElementById('rk-sound-note');
   if (!note) {
     note = document.createElement('p');
@@ -883,8 +1173,9 @@ function showResult() {
     note.style.cssText = 'margin:6px 0 0;font-size:13px;font-weight:600;color:#ffd98a;opacity:.95';
     $('rk-meta').insertAdjacentElement('afterend', note);
   }
-  note.hidden = !v.noSound;
-  if (v.noSound) note.textContent = s().noSound;
+  note.hidden = !v.noSound && !v.gif;
+  if (v.gif) note.textContent = s().gifHint;
+  else if (v.noSound) note.textContent = s().noSound;
   $('rk-result').hidden = false;
   setupShare();
   $('rk-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -936,6 +1227,35 @@ function hideResult() {
   $('rk-result').hidden = true;
   if (state.video) { URL.revokeObjectURL(state.video.url); state.video = null; }
   $('rk-video').removeAttribute('src');
+  const img = document.getElementById('rk-gif-img');
+  if (img) { img.removeAttribute('src'); img.hidden = true; }
+}
+
+// على iOS سفاري بيتجاهل download على blob:، فبنروح لشيت المشاركة (أو تاب جديد
+// يحفظ منه الزائر) بدل ما الزرار يبان شغال وهو مش بيعمل حاجة.
+async function iosDeliver() {
+  const v = state.video;
+  if (!v) return;
+  try {
+    const file = new File([v.blob], `ramadan-kareem.${v.ext}`, { type: v.blob.type || 'video/mp4' });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      await navigator.share({ files: [file], title: document.title });
+      return;
+    }
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    showDiag(`share=${(err && err.name) || '?'}`);
+  }
+  try {
+    const w = window.open(v.url, '_blank');
+    if (w) { showDiag(s().iosSaveHint); return; }
+  } catch { /* popup blocked */ }
+  showDiag(s().iosOpenFail);
+}
+
+function deliver() {
+  if (IS_IOS) { iosDeliver(); return; }
+  download();
 }
 
 function download() {
@@ -1165,7 +1485,7 @@ function init() {
   $('rk-voice-del').addEventListener('click', clearVoice);
   $('rk-music').addEventListener('change', () => { if ($('rk-music').checked) { const c = getCtx(); if (c) loadMusic(c); } });
   $('rk-make').addEventListener('click', generate);
-  $('rk-download').addEventListener('click', download);
+  $('rk-download').addEventListener('click', deliver);
   $('rk-again').addEventListener('click', () => { hideResult(); canvas.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
   startPreview();
   warnIfNoAac().catch(() => {});
