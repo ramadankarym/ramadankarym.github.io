@@ -1,0 +1,43 @@
+name: SoloHost image
+
+# يبني صورة التطبيق ويدفعها إلى GHCR بتاج إصدار ثابت (مش latest).
+# التشغيل يدوي: Actions ← SoloHost image ← Run workflow ← اكتب رقم الإصدار.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "تاج الإصدار الثابت (مثال: 1.0.0)"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: solohost/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/ramadankarym/ramadan-kareem:${{ inputs.version }}
+            ghcr.io/ramadankarym/ramadan-kareem:sha-${{ github.sha }}
+          labels: |
+            org.opencontainers.image.title=Ramadan Kareem
+            org.opencontainers.image.source=https://github.com/ramadankarym/ramadankarym.github.io
+            org.opencontainers.image.description=Ramadan countdown, prayer times, adhkar, Quran and greeting-video tool as a static page.
