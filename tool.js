@@ -883,7 +883,7 @@ async function makeGif() {
       sizeMB: (blob.size / (1024 * 1024)).toFixed(1),
       width: W, height: H, secs: GIF_SECS,
     };
-    if (hint) hint.textContent = s().gifHint;
+    if (hint) hint.textContent = s().cardImageHint;
     showResult();
   } catch {
     if (hint) hint.textContent = s().gifFail;
@@ -899,6 +899,8 @@ async function makeGif() {
 
 function showNoVideo(reason) {
   const box = $('rk-unsupported');
+  const aacWarn = document.getElementById('rk-aac-warning');
+  if (aacWarn) aacWarn.hidden = true;
   if (box) {
     box.hidden = false;
     box.textContent = reason === 'none' ? s().noVideoNone : (reason === 'stream' ? s().noVideoStream : s().noVideoCodec);
