@@ -938,7 +938,13 @@ def check_caption(pkg, manifest, caption, opts):
         pass
 
     credits = manifest.get("credits") or {}
+    # ٢٧ ديسمبر (Main، قرار أ): كريدت ناقص + سبب مكتوب = استثناء معلن، بيتطبع في اللوج مش pass صامت.
+    # (نقل من gate_live.py — قرار Main ٢٨ ديسمبر: بوابة واحدة = فحص واحد)
     for key, label in (("clips", "كريدت اللقطات"), ("audio", "كريدت الصوت"), ("fonts", "كريدت الخطوط")):
+        reason = str(credits.get(key + "_absent_reason") or "").strip()
+        if not credits.get(key) and reason:
+            details.append(f"{label}: مستثنى — {reason}")
+            continue
         if not credits.get(key):
             missing.append(label)
 
@@ -955,6 +961,9 @@ def check_caption(pkg, manifest, caption, opts):
     stripped = caption
     for q in manifest.get("quoted_text", []) or []:
         stripped = stripped.replace(q, " ")
+    # أي نص بين «» أو ﴿﴾ اقتباس حتى لو مش مطابق حرفيًا لـquoted_text
+    # (نقل من gate_live.py — قرار Main ٢٨ ديسمبر ٦:٤٤ م: بوابة واحدة = فحص واحد)
+    stripped = re.sub(r"«[^»]*»|﴿[^﴾]*﴾", " ", stripped)
     # أي نص بين «» أو ﴿﴾ اقتباس حتى لو مش مطابق حرفيًا لـquoted_text
     stripped = re.sub(r"«[^»]*»|﴿[^﴾]*﴾", " ", stripped)
     diacritics = re.findall(r"[\u064B-\u0655\u0670]", stripped)
@@ -1486,6 +1495,187 @@ def parse_error_log(path):
     return {"total": total, "covered": covered, "items": items}
 
 
+def check_cover(pkg, manifest, opts):
+    """غلاف يوتيوب ١٢٨٠×٧٢٠ — بند إجباري في أي باقة فيها فيديو (قرار Main ٢٨ ديسمبر ٦:٠١ م)."""
+    from PIL import Image
+
+    details = []
+    ok = True
+
+    has_video = any(str(f.get("kind", "")).lower() == "video"
+                    for f in (manifest.get("files") or []))
+    if not has_video:
+        return Result("cover", "غلاف يوتيوب ١٢٨٠×٧٢٠", True,
+                      ["الباقة مفيهاش فيديو — فحص الغلاف مش منطبق"], fatal=False)
+
+    declared = ((manifest.get("visuals") or {}).get("yt_cover") or {})
+    rel = declared.get("file_16x9")
+    cand = None
+    if rel:
+        cand = (pkg / rel).resolve()
+        if not cand.exists():
+            ok = False
+            details.append(f"الغلاف المعلن في visuals.yt_cover.file_16x9 مش موجود: {rel}")
+            cand = None
+    if cand is None:
+        found = sorted(pkg.glob("yt_cover_*.png")) or sorted(pkg.glob("*yt*cover*.png"))
+        pref = [f for f in found if "1280" in f.name] or found
+        if pref:
+            cand = pref[0]
+            if not rel:
+                details.append(f"الغلاف مش معلن في visuals.yt_cover — اتلقط من الفولدر: {cand.name}")
+
+    if cand is None:
+        return Result("cover", "غلاف يوتيوب ١٢٨٠×٧٢٠", False,
+                      ["مفيش غلاف يوتيوب في الباقة — كل باقة يومية فيها فيديو لازم غلاف ١٢٨٠×٧٢٠"],
+                      fix="اعمل الغلاف على القالب المعتمد (mk_cover_*.py) بمحتوى اليوم وعدّاده، "
+                          "وحطّه في الباقة وأعلنه في manifest.files + visuals.yt_cover.file_16x9")
+
+    try:
+        with Image.open(cand) as im:
+            w, h = im.size
+    except Exception as exc:
+        return Result("cover", "غلاف يوتيوب ١٢٨٠×٧٢٠", False,
+                      [f"الغلاف مش مقروء: {cand.name} ({exc})"])
+
+    if (w, h) != (1280, 720):
+        ok = False
+        details.append(f"{cand.name}: المقاس {to_int_ar(w)}×{to_int_ar(h)} — المطلوب ١٢٨٠×٧٢٠")
+    else:
+        details.append(f"{cand.name}: ١٢٨٠×٧٢٠ ✓")
+
+    files = {str(f.get("path")): str(f.get("sha256", "")).lower()
+             for f in (manifest.get("files") or [])}
+    got = sha256_file(cand)
+    if cand.name not in files:
+        ok = False
+        details.append(f"{cand.name} مش معلن في manifest.files — من غيره مفيش بصمة ولا تغطية توقيع")
+    elif files[cand.name] != got:
+        ok = False
+        details.append(f"{cand.name}: بصمته في manifest.files مش مطابقة للملف")
+    else:
+        details.append(f"{cand.name}: معلن في manifest.files وبصمته مطابقة ✓")
+
+    if ok:
+        details.append("غلاف اليوم موجود بالمقاس الصح ومعلن ✓")
+
+    return Result("cover", "غلاف يوتيوب ١٢٨٠×٧٢٠", ok, details,
+                  fix="غلاف ١٢٨٠×٧٢٠ على القالب المعتمد بمحتوى اليوم، معلن في manifest.files "
+                      "ومغطّى بتوقيع المراجع")
+
+
+
+CHECKLIST_FROM = "2026-12-29"
+PACKAGE_ITEMS = [
+    ("story", "ستوري", "image", [(1080, 1920)]),
+    ("reel_9x16", "ريل ٩:١٦", "video", [(1080, 1920)]),
+    ("reel_4x5", "ريل ٤:٥", "video", [(1080, 1350)]),
+    ("page_card", "كارت الصفحة", "image", [(1080, 1350)]),
+    ("group_card", "كارت الجروب", "image", [(1080, 1350), (1080, 1920)]),
+    ("tiktok", "تيك توك", "video", [(1080, 1920), (1080, 1350)]),
+    ("youtube", "يوتيوب شورت", "video", [(1080, 1920), (1080, 1350)]),
+    ("youtube_cover", "غلاف يوتيوب", "image", [(1280, 720)]),
+]
+
+
+def _media_size(path):
+    """(w, h, kind) — صورة أو فيديو."""
+    from PIL import Image
+    if str(path).lower().endswith((".mp4", ".mov", ".m4v", ".webm")):
+        info = ffprobe_json(path)
+        for s in info.get("streams", []):
+            if s.get("codec_type") == "video":
+                return int(s.get("width") or 0), int(s.get("height") or 0), "video"
+        return 0, 0, "video"
+    with Image.open(path) as im:
+        w, h = im.size
+    return w, h, "image"
+
+
+
+def check_package_items(pkg, manifest, opts):
+    """تشيك ليست الباقة: ٨ بنود، كل بند وجود + مقاس + إعلان في manifest.files ببصمة مطابقة."""
+    details = []
+    ok = True
+
+    pub = str(manifest.get("publish_at") or manifest.get("package_id") or "")
+    day = pub[:10]
+    pf = manifest.get("platform_files") or {}
+    if not pf and day and day < CHECKLIST_FROM:
+        return Result("items", "تشيك ليست الباقة (٨ بنود)", True,
+                      [f"الباقة بتاريخ {day} — قبل قرار التشيك ليست (يبدأ من {CHECKLIST_FROM})، "
+                       "والمانيفست مفيهوش platform_files، فالفحص مش منطبق"],
+                      fatal=False)
+    if not pf:
+        return Result("items", "تشيك ليست الباقة (٨ بنود)", False,
+                      ["مفيش platform_files في المانيفست — التشيك ليست بيقرا البنود التمانية منه"],
+                      fix="ضيف platform_files في manifest.json بالمفاتيح: " +
+                          " · ".join(k for k, _t, _k, _d in PACKAGE_ITEMS))
+
+    by_name = {str(f.get("path", "")): (f.get("sha256") or "").strip().lower()
+               for f in (manifest.get("files") or [])}
+
+    for key, title, want_kind, sizes in PACKAGE_ITEMS:
+        rel = pf.get(key)
+        if not rel:
+            ok = False
+            details.append(f"{title}: مش معلن في platform_files — البند الناقص: {title}")
+            continue
+        path = (pkg / rel).resolve()
+        if not path.exists():
+            ok = False
+            details.append(f"{title}: الملف مش موجود في الباقة ({rel}) — البند الناقص: {title}")
+            continue
+        try:
+            w, h, kind = _media_size(path)
+        except Exception as exc:
+            ok = False
+            details.append(f"{title}: الملف مش مقروء ({rel}: {exc})")
+            continue
+        if want_kind == "video" and kind != "video":
+            ok = False
+            details.append(f"{title}: المفروض فيديو وطلع {kind} ({rel})")
+            continue
+        if (w, h) not in sizes:
+            ok = False
+            details.append(f"{title}: المقاس {to_int_ar(w)}×{to_int_ar(h)} — المطلوب " +
+                           " أو ".join(f"{to_int_ar(a)}×{to_int_ar(b)}" for a, b in sizes))
+            continue
+        sha = by_name.get(rel)
+        if sha is None:
+            ok = False
+            details.append(f"{title}: {rel} مش معلن في manifest.files — مفيش بصمة ولا تغطية توقيع")
+            continue
+        if sha != sha256_file(path):
+            ok = False
+            details.append(f"{title}: بصمة {rel} في manifest.files مش مطابقة للملف")
+            continue
+        details.append(f"{title}: {rel} · {to_int_ar(w)}×{to_int_ar(h)} · معلن وبصمته مطابقة ✓")
+
+    if ok:
+        details.append(f"كل بنود التشيك ليست ({to_int_ar(len(PACKAGE_ITEMS))}) موجودة بالمقاس الصح ✓")
+
+    return Result("items", "تشيك ليست الباقة (٨ بنود)", ok, details,
+                  fix="البند الناقص مكتوب بالاسم فوق — كمّله (وجود + مقاس + إعلان في manifest.files "
+                      "ببصمة مطابقة) قبل التسليم")
+
+
+
+def _media_size(path):
+    """(w, h, kind) — صورة أو فيديو."""
+    from PIL import Image
+    if str(path).lower().endswith((".mp4", ".mov", ".m4v", ".webm")):
+        info = ffprobe_json(path)
+        for s in info.get("streams", []):
+            if s.get("codec_type") == "video":
+                return int(s.get("width") or 0), int(s.get("height") or 0), "video"
+        return 0, 0, "video"
+    with Image.open(path) as im:
+        w, h = im.size
+    return w, h, "image"
+
+
+
 def check_errorlog(log_path, min_coverage):
     data = parse_error_log(log_path)
     if data is None:
@@ -2011,6 +2201,8 @@ def main(argv=None):
         check_signoff(pkg, manifest, caption),
         check_voicesign(pkg, manifest),
         check_refnums(pkg, manifest, all_caption_text),
+        check_cover(pkg, manifest, opts),
+        check_package_items(pkg, manifest, opts),
     ]
     log_res, log_data = check_errorlog(opts.log, opts.min_coverage)
     results.append(log_res)
