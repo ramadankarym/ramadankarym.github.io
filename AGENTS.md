@@ -67,7 +67,8 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 
 ## Voice and video
 
-- One fixed voice: the Egyptian male voice used in the countdown, street and iftar videos. Don't swap it, don't add a second narrator, don't change it without his OK.
+- One fixed voice, and it is fixed in the pipeline, not chosen per reel: the Egyptian male voice of the approved daily reels — the `voice.wav` the day's package carries. The render takes no voice-name parameter; it reads the day's approved file and refuses to run without it, so a second voice cannot slip in through a variable. Changing the voice needs his written OK, and nobody else's (his decision, 28 Dec 2026: «الصوت المثبت بتاع الريلز اليومية، مش أي صوت جديد»).
+- Nothing else speaks for us: no second narrator, no other TTS engine, no voice picked because it sounds closer to a reference. On 28 Dec 2026 samples voiced with an AI Studio model came back with «التشكيل والنطق مش هما دول بتوعنا» — a different engine is a different voice even when both are Egyptian men.
 - Every spoken line appears on screen as text, in sync with the words.
 - Every reel and video carries our own voiceover. A silent video is not finished: it is not delivered, not even as a draft for his look.
 - The text handed to the voice is fully vocalised (مشكول) word by word before generation, and the finished file is transcribed and compared to that text before any edit or scheduling. A wrong word means a re-record, not "close enough".
@@ -77,6 +78,14 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - No third-party footage, music, song or voice in our videos. A reference reel is read for its format only; its clips, audio and words are never reused.
 - Videos close on the logo end card with the link inside it, then the Facebook and TikTok buttons under the link.
 - **No audio without a written licence.** No video carries recitation or any third-party audio unless that source's licence is written down and allows reuse inside a published video. If it is not written, the audio is our own voice. Credit is not permission.
+
+## المراجعة الكتابية واللغوية قبل أي تسليم
+
+- قبل أي حاجة توصل لحمادة — ريل، كارت، كابشن، بوست — مراجعة كتابية ولغوية كاملة: الحروف، والتشكيل، والجمل، والنقاط، وعلامات الترقيم، والمسافات. مش الصوت بس، ومش الشكل بس (قاعدته، ٢٨ ديسمبر ٢٠٢٦: «المراجعه والتدقيق الكتابي واللغوي»).
+- المراجعة خطوة إجبارية في مسار الريل اليومي، مش تفضيل: الباقة متتسلّمش قبل ما حد غير اللي كتب النص يقراه كلمة كلمة ويوقّع. لو مفيش توقيع، الباقة واقفة.
+- المراجع بيقرا النص بصوت عالي ويقارنه بالمسودة سطر بسطر. أي فرق في حرف أو تشكيل أو نقطة أو ترقيم = FAIL، مش «قريب كفاية».
+- التوقيع بيتسجل في `manifest.signoffs.text`: اسم المراجع + الوقت + بصمة `sha256` للنص اللي راجعه بالحرف. لو النص اتغير بعد التوقيع، البصمة مش هتطابق والتوقيع بيسقط.
+- المراجعة دي فوق البوابة الآلية مش بدالها: البوابة بتفحص القواعد، والمراجع بيقرا المعنى واللغة. الاتنين مطلوبين.
 
 ## Reels
 
@@ -104,6 +113,8 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - Moon-dependent dates are announced, not predicted. Until Dar al-Ifta announces, the date is "تقديري" and the source is named. Never present an unconfirmed start day as fact; ask the audience instead.
 - No folk etymology or weak narration dressed as fact. A hadith or a dua goes out only with a source and grade we can defend.
 - Quran text is Tanzil Uthmani, stored unaltered with its notice. Never retype, edit or reorder it.
+- Religious text is copied, never typed: a hadith or ayah is pasted from the approved source we already store (dorar.net / sunnah.com / Tanzil) with its tashkeel exactly as it is there, then compared character by character against that source. Hand-written tashkeel on a hadith or an ayah is a defect even when it reads correctly (his rule, 28 Dec 2026: «التشكيل مش منسوخ من نصنا المعتمد»).
+- Our own words carry no tashkeel at all. Diacritics belong to quoted text only, and the quote goes in `manifest.quoted_text` so the gate can tell the two apart.
 
 ## Numbers
 
