@@ -964,8 +964,6 @@ def check_caption(pkg, manifest, caption, opts):
     # أي نص بين «» أو ﴿﴾ اقتباس حتى لو مش مطابق حرفيًا لـquoted_text
     # (نقل من gate_live.py — قرار Main ٢٨ ديسمبر ٦:٤٤ م: بوابة واحدة = فحص واحد)
     stripped = re.sub(r"«[^»]*»|﴿[^﴾]*﴾", " ", stripped)
-    # أي نص بين «» أو ﴿﴾ اقتباس حتى لو مش مطابق حرفيًا لـquoted_text
-    stripped = re.sub(r"«[^»]*»|﴿[^﴾]*﴾", " ", stripped)
     diacritics = re.findall(r"[\u064B-\u0655\u0670]", stripped)
     if diacritics:
         ok = False
@@ -1508,6 +1506,14 @@ def check_cover(pkg, manifest, opts):
         return Result("cover", "غلاف يوتيوب ١٢٨٠×٧٢٠", True,
                       ["الباقة مفيهاش فيديو — فحص الغلاف مش منطبق"], fatal=False)
 
+    # سقف تاريخي: الباقات اللي قبل قرار الغلاف بتطبع «مش منطبق» — مش PASS ولا FAIL
+    pub = str(manifest.get("publish_at") or manifest.get("package_id") or "")
+    day = pub[:10]
+    if day and day < COVER_FROM:
+        return Result("cover", "غلاف يوتيوب ١٢٨٠×٧٢٠", True,
+                      [f"الباقة بتاريخ {day} — قبل قرار الغلاف (يبدأ من {COVER_FROM})، "
+                       "فالفحص مش منطبق"], fatal=False)
+
     declared = ((manifest.get("visuals") or {}).get("yt_cover") or {})
     rel = declared.get("file_16x9")
     cand = None
@@ -1565,6 +1571,7 @@ def check_cover(pkg, manifest, opts):
 
 
 
+COVER_FROM = "2026-12-28"        # الغلاف إجباري من هنا (قرار Main ٢٨ ديسمبر)
 CHECKLIST_FROM = "2026-12-29"
 PACKAGE_ITEMS = [
     ("story", "ستوري", "image", [(1080, 1920)]),
@@ -1658,21 +1665,6 @@ def check_package_items(pkg, manifest, opts):
     return Result("items", "تشيك ليست الباقة (٨ بنود)", ok, details,
                   fix="البند الناقص مكتوب بالاسم فوق — كمّله (وجود + مقاس + إعلان في manifest.files "
                       "ببصمة مطابقة) قبل التسليم")
-
-
-
-def _media_size(path):
-    """(w, h, kind) — صورة أو فيديو."""
-    from PIL import Image
-    if str(path).lower().endswith((".mp4", ".mov", ".m4v", ".webm")):
-        info = ffprobe_json(path)
-        for s in info.get("streams", []):
-            if s.get("codec_type") == "video":
-                return int(s.get("width") or 0), int(s.get("height") or 0), "video"
-        return 0, 0, "video"
-    with Image.open(path) as im:
-        w, h = im.size
-    return w, h, "image"
 
 
 
