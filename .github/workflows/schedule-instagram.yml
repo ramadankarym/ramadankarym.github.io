@@ -1,0 +1,131 @@
+name: Schedule Instagram posts
+
+# Instagram has no scheduling of its own: the Content Publishing API takes no
+# scheduled_publish_time, so an Instagram slot goes out only if something runs
+# at its time. Until now that something was a person running ig_publish.py by
+# hand, and the 20:45 reel was missed on 19 and 28 December. This workflow is
+# the missing scheduler: the run that arrives before a slot holds for it and
+# publishes it there, the same shape the Facebook workflow already uses for the
+# 19:00 story.
+#
+# An entry opts in with an "instagram" object in schedule/posts.json; entries
+# without one are untouched. The workflow stays green when
+# IG_SYSTEM_USER_TOKEN is missing, so a queue push never goes red over a secret
+# that has not landed yet — it prints a warning instead.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (print the plan, publish nothing)"
+        type: boolean
+        default: true
+      only:
+        description: "Optional: handle only this entry id"
+        type: string
+        required: false
+  schedule:
+    # Two safety-net fires, ~15 minutes before each Instagram slot (18:45 and
+    # 20:15 UTC). The slot is normally served by the queue run below, which
+    # arrives hours earlier and holds for it; these only matter when that run
+    # never happened.
+    - cron: "30 18 * * *"
+    - cron: "0 20 * * *"
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/schedule-instagram.yml
+      - scripts/post-to-instagram.mjs
+      - schedule/posts.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: schedule-instagram
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # A queue run can arrive ~3.5h before the 20:45 slot and must also cover
+    # the 22:15 card, so the job may hold for hours. 330 keeps it inside the
+    # 6-hour job ceiling with room to finish publishing.
+    timeout-minutes: 330
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "22"
+
+      - name: Restore recorded Instagram ids
+        # Same reason as the Facebook workflow: a recorded id is the only thing
+        # that stops an entry from being published twice, and the bot cannot
+        # commit to main (the branch ruleset rejects it), so the ids live on the
+        # unprotected state/post-ids branch. No branch yet is normal.
+        run: |
+          if ! git fetch --depth=1 origin refs/heads/state/post-ids 2>/dev/null; then
+            echo "state/post-ids does not exist yet — nothing to restore."
+            exit 0
+          fi
+          if ! git show FETCH_HEAD:schedule/post_ids_state.json > "$RUNNER_TEMP/post_ids_state.json" 2>/dev/null; then
+            echo "state/post-ids carries no schedule/post_ids_state.json yet — nothing to restore."
+            exit 0
+          fi
+          node scripts/merge-post-state.mjs "$RUNNER_TEMP/post_ids_state.json" schedule/post_ids_state.json
+
+      - name: Decide whether this run may publish
+        # A push that is not a queue commit never publishes: the same rule the
+        # Facebook workflow applies, so a docs or code push can never fire a
+        # live Instagram post.
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "dry=${{ inputs.dry_run }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "dry=false" >> "$GITHUB_OUTPUT"
+          else
+            msg="$(git log -1 --format=%s)"
+            case "$msg" in
+              queue:*) echo "dry=false" >> "$GITHUB_OUTPUT"; echo "queue commit — live" ;;
+              *) echo "dry=true" >> "$GITHUB_OUTPUT"; echo "not a queue commit ($msg) — dry" ;;
+            esac
+          fi
+
+      - name: Publish the Instagram slots
+        env:
+          IG_SYSTEM_USER_TOKEN: ${{ secrets.IG_SYSTEM_USER_TOKEN }}
+          DRY_RUN: ${{ steps.mode.outputs.dry }}
+          ONLY_ID: ${{ inputs.only }}
+        run: node scripts/post-to-instagram.mjs
+
+      - name: Record the Instagram ids on the state branch
+        if: always()
+        run: |
+          if [ -z "$(git status --porcelain schedule/post_ids_state.json)" ]; then
+            echo "schedule/post_ids_state.json unchanged — no new ids to record."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git worktree remove --force "$RUNNER_TEMP/state-wt" 2>/dev/null || true
+          rm -rf "$RUNNER_TEMP/state-wt"
+          git worktree prune
+          if git fetch --depth=1 origin refs/heads/state/post-ids 2>/dev/null; then
+            git worktree add -q --detach "$RUNNER_TEMP/state-wt" FETCH_HEAD
+          else
+            git worktree add -q --detach "$RUNNER_TEMP/state-wt" HEAD
+          fi
+          cp schedule/post_ids_state.json "$RUNNER_TEMP/state-wt/schedule/post_ids_state.json"
+          cd "$RUNNER_TEMP/state-wt"
+          git add schedule/post_ids_state.json
+          if git diff --cached --quiet; then
+            echo "nothing new to record — the state branch already has these ids."
+            exit 0
+          fi
+          git commit -q -m "state: record instagram ids (run ${{ github.run_id }})"
+          git push origin HEAD:refs/heads/state/post-ids
