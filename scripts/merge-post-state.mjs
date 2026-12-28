@@ -1,7 +1,12 @@
 #!/usr/bin/env node
-/* يدمج سجل الـpost ids اللي جاي من فرع الحالة (state/post-ids) في ملف الشغل.
+/* يدمج سجل الـpost ids اللي جاي من ملف (source) في ملف تاني (target).
    البند اللي موجود في الاتنين بنفس الـpost_id بيتحدّث، والبند اللي بيختلف بيفوز فيه
-   اللي جاي من فرع الحالة، لأنه اللي كتبه هو التشغيل اللي أنشأ البوست فعلاً.
+   اللي جاي من الـsource — وبيتعلم كتحذير في واجهة Actions، لأن التعارض معناه إن
+   تشغيلين سجّلوا نفس البند بقيمتين مختلفتين.
+
+   السكربت مش بيفترض مين هو فرع الحالة: اللي بيتبعت كـsource هو اللي بيفوز.
+   - خطوة السحب بتبعت فرع الحالة كـsource، فقيمة الفرع هي اللي تفوز.
+   - خطوة التسجيل بتبعت نسخة التشغيل كـsource، فقيمة التشغيل هي اللي تفوز.
    الاستخدام: node scripts/merge-post-state.mjs <source.json> <target.json> */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
@@ -29,10 +34,14 @@ for (const [id, rec] of Object.entries(src.items || {})) {
     items[id] = { ...here, ...rec };
     updated += 1;
   } else {
-    console.log(`state merge: ${id} was ${here.post_id} here and ${rec.post_id} on the state branch — taking the state branch`);
+    // تحذير في واجهة Actions مش سطر عادي: التعارض معناه إن اتنين نشروا نفس البند.
+    console.log(`::warning title=State merge conflict::${id}: source says ${rec.post_id}, target says ${here.post_id} — keeping the source value. Two runs recorded the same slot; check which one is live.`);
     items[id] = { ...here, ...rec };
     conflicts += 1;
   }
 }
 writeFileSync(to, JSON.stringify({ ...dst, items }, null, 2) + '\n');
 console.log(`state merge: ${added} added, ${updated} refreshed, ${conflicts} conflict(s) — ${Object.keys(items).length} total in ${to}`);
+if (conflicts) {
+  console.log(`::warning title=State merge conflicts::${conflicts} slot(s) had two different ids. The source value won; verify which post is live.`);
+}
