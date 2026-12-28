@@ -870,7 +870,9 @@ async function makeGif() {
       const idx = G.applyPalette(ctx.getImageData(0, 0, W, H).data, pal, 'rgb565');
       gif.writeFrame(idx, W, H, { palette: pal, delay });
       say(25 + Math.round(((i + 1) / total) * 75));
-      await new Promise((r) => requestAnimationFrame(r));
+      // yield بمهمة مش بـrAF: الكانفس مش في الصفحة، فمفيش داعي نستنى التركيب —
+      // وrAF بيتأخر لما الصفحة نفسها بترسم كتير، وده بيخلي الـGIF ياخد وقت أطول من اللازم.
+      await new Promise((r) => setTimeout(r, 0));
     }
     gif.finish();
     const bytes = gif.bytes();
@@ -918,6 +920,7 @@ function showNoVideo(reason) {
     if (gifBtn) {
       const gifLbl = document.getElementById('rk-gif-label');
       if (gifLbl) gifLbl.textContent = s().gifBtn;
+      gifBtn.hidden = false;
       if (!gifBtn.dataset.wired) {
         gifBtn.dataset.wired = '1';
         gifBtn.addEventListener('click', makeGif);
