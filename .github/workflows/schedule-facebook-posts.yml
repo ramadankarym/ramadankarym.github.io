@@ -133,7 +133,11 @@ jobs:
           else
             git worktree add -q --detach "$RUNNER_TEMP/state-wt" HEAD
           fi
-          cp schedule/post_ids_state.json "$RUNNER_TEMP/state-wt/schedule/post_ids_state.json"
+          # مراجعة ٢٨ ديسمبر: الـcp هنا كان بيطمس أي id اتسجل على الفرع بعد سحب النسخة
+          # (النافذة بين fetch والكوميت). الدمج بيضم الاتنين بدل ما يكتب فوقهم.
+          node "$GITHUB_WORKSPACE/scripts/merge-post-state.mjs" \
+            "$GITHUB_WORKSPACE/schedule/post_ids_state.json" \
+            "$RUNNER_TEMP/state-wt/schedule/post_ids_state.json"
           cd "$RUNNER_TEMP/state-wt"
           git add schedule/post_ids_state.json
           # The worktree starts from the state branch, which may already carry this

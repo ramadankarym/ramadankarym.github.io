@@ -28,10 +28,10 @@ on:
         type: boolean
         default: false
   schedule:
-    # Two safety-net fires, ~15 minutes before each Instagram slot (18:45 and
-    # 20:15 UTC). The slot is normally served by the queue run below, which
-    # arrives hours earlier and holds for it; these only matter when that run
-    # never happened.
+    # Two safety-net fires, 15 minutes before each Instagram slot: 18:30 UTC
+    # for the 20:45 Cairo reel and 20:00 UTC for the 22:15 Cairo card. The slot
+    # is normally served by the queue run below, which arrives hours earlier
+    # and holds for it; these only matter when that run never happened.
     - cron: "30 18 * * *"
     - cron: "0 20 * * *"
   push:
@@ -125,7 +125,11 @@ jobs:
           else
             git worktree add -q --detach "$RUNNER_TEMP/state-wt" HEAD
           fi
-          cp schedule/post_ids_state.json "$RUNNER_TEMP/state-wt/schedule/post_ids_state.json"
+          # مراجعة ٢٨ ديسمبر: الـcp هنا كان بيطمس أي id اتسجل على الفرع بعد سحب النسخة
+          # (النافذة بين fetch والكوميت). الدمج بيضم الاتنين بدل ما يكتب فوقهم.
+          node "$GITHUB_WORKSPACE/scripts/merge-post-state.mjs" \
+            "$GITHUB_WORKSPACE/schedule/post_ids_state.json" \
+            "$RUNNER_TEMP/state-wt/schedule/post_ids_state.json"
           cd "$RUNNER_TEMP/state-wt"
           git add schedule/post_ids_state.json
           if git diff --cached --quiet; then
