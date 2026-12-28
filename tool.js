@@ -732,16 +732,21 @@ function videoSupport() {
 // تسجيل من غير ما نعلن صيغة: بعض المتصفحات بترفض التصريح وبعدين تسجّل بصيغة افتراضية.
 function defaultRecorder(tracks) {
   try {
+    // mimeType فاضية قبل start() في كروم — بنحدد النوع بعد ما التسجيل يبدأ.
     const rec = new MediaRecorder(new MediaStream(tracks));
-    const mime = rec.mimeType || '';
-    const base = mime.split(';')[0].trim().toLowerCase();
-    if (!base) return null;
-    let ext = 'webm';
-    if (base.indexOf('mp4') >= 0) ext = 'mp4';
-    else if (base.indexOf('matroska') >= 0) ext = 'mkv';
-    else if (base.indexOf('3gpp') >= 0) ext = '3gp';
-    return { rec, mime, ext };
+    return { rec, mime: '', ext: '' };
   } catch { return null; }
+}
+
+// نوع الملف الفعلي: من المسجّل بعد start()، ولو لسه فاضي نفترض webm ونكمّل.
+function actualType(rec) {
+  const raw = (rec && rec.mimeType) || '';
+  const base = raw.split(';')[0].trim().toLowerCase() || 'video/webm';
+  let ext = 'webm';
+  if (base.indexOf('mp4') >= 0) ext = 'mp4';
+  else if (base.indexOf('matroska') >= 0) ext = 'mkv';
+  else if (base.indexOf('3gpp') >= 0) ext = '3gp';
+  return { mime: raw || base, base, ext };
 }
 
 function cardFileName() {
@@ -927,6 +932,11 @@ async function generate() {
     rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
     done = new Promise((resolve) => { rec.onstop = resolve; });
     rec.start(250);
+    if (!picked.mime) {
+      const at = actualType(rec);
+      picked.mime = at.base;
+      picked.ext = at.ext;
+    }
   }
   const t0 = performance.now();
   const text = sceneText();
@@ -965,7 +975,7 @@ async function generate() {
     } else {
       rec.stop();
       await done;
-      blob = new Blob(chunks, { type: picked.mime.split(';')[0] });
+      blob = new Blob(chunks, { type: (picked.mime || 'video/webm').split(';')[0] });
     }
   } catch { blob = null; }
   if (!blob || !blob.size) { bail(); return; }
