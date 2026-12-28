@@ -938,12 +938,21 @@ def check_caption(pkg, manifest, caption, opts):
         pass
 
     credits = manifest.get("credits") or {}
+    # قرار صاحب المشروع (٢٧ ديسمبر ٢٠٢٦): الكريدت الناقص مع سبب مكتوب = استثناء معلن،
+    # بيتطبع في اللوج مش pass صامت. مطابق للنسخة اللي بتشغّل البوابة كل يوم (gate_live.py)
+    # — الباقة اللي مفيهاش تراك خارجي بتعدّي، واللي فيها تراك لازم تكتب كريده.
     for key, label in (("clips", "كريدت اللقطات"), ("audio", "كريدت الصوت"), ("fonts", "كريدت الخطوط")):
+        reason = str(credits.get(key + "_absent_reason") or "").strip()
+        if not credits.get(key) and reason:
+            details.append(f"{label}: مستثنى — {reason}")
+            continue
         if not credits.get(key):
             missing.append(label)
 
     # الكريدت لازم يكون في نص الكابشن نفسه، مش في الـmanifest بس
     for key, value in credits.items():
+        if str(key).endswith("_absent_reason"):
+            continue
         if not value:
             continue
         token = re.split(r"[\s·,،]+", str(value).strip())[0]

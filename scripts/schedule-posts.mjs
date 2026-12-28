@@ -387,6 +387,16 @@ async function createScheduledPost(pageId, post, imageUrl, epoch, publishNow) {
 }
 
 async function createScheduledReel(pageId, post, epoch, publishNow) {
+ // كابشن الريل ميتنشرش قصير: ٢٧ و٢٨ ديسمبر اتنشروا بـ٤٠ و٤٢ حرف (سطر التاريخ بس)
+ // لأن description كان بيغطي على text. الحاجز هنا أول السطر قبل upload_phase 'start'
+ // وقبل رفع أي بايت على ميتا — لو رفعنا وبعدين رفضنا، الفيديو بيفضل معلّق عندهم.
+ const reelCaption = String(post.text || post.description || '').trim();
+ if (reelCaption.length < 150) {
+ const err = new Error(`reel caption too short: ${reelCaption.length} chars for ${post.id} (minimum 150) — check text/description in schedule/posts.json`);
+ err.code = 'CAPTION_TOO_SHORT';
+ throw err;
+ }
+
  const start = await graphPost(`${pageId}/video_reels`, { upload_phase: 'start', access_token: TOKEN });
  const videoId = start.video_id;
  if (!videoId) throw new Error('reels start phase returned no video_id');
@@ -419,15 +429,6 @@ async function createScheduledReel(pageId, post, epoch, publishNow) {
  const e = upBody.error || {};
  const err = new Error(`reel upload failed: ${e.message || `HTTP ${upRes.status}`}`);
  err.code = e.code ?? null;
- throw err;
- }
-
- // كابشن الريل ميتنشرش قصير: ٢٧ و٢٨ ديسمبر اتنشروا بـ٤٠ و٤٢ حرف (سطر التاريخ بس)
- // لأن description كان بيغطي على text. الحاجز هنا مش في البوابة بس — الرفض قبل الرفع.
- const reelCaption = String(post.text || post.description || '').trim();
- if (reelCaption.length < 150) {
- const err = new Error(`reel caption too short: ${reelCaption.length} chars for ${post.id} (minimum 150) — check text/description in schedule/posts.json`);
- err.code = 'CAPTION_TOO_SHORT';
  throw err;
  }
 
