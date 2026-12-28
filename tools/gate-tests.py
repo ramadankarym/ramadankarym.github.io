@@ -657,7 +657,7 @@ import json as _json
 
 EXPECTED_CODES = ["manifest", "clipsrc", "files", "pkgdate", "pkgage", "pkgshape", "screen_text", "props", "timeofday", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
-                  "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
+                  "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "textsign", "voicesign",
                   "refnums", "attribution", "reelcaption", "endhold", "caplimit", "slotcaptions", "bloglink", "errorlog"]
 
 
@@ -1234,6 +1234,56 @@ def _spelled_big():
 
 case("فك «سبع مية سبعة وأربعين» = ٧٤٧", True, _spelled)
 case("فك «ستة آلاف تلتمية تسعة وتمانين» = ٦٣٨٩", True, _spelled_big)
+
+
+
+# ---- توقيع المراجعة الكتابية واللغوية (قرار ٢٨ ديسمبر ٢٠٢٦) ----
+
+def _textsign_manifest(sign=None, script="باقي ٤٥ يوم على رمضان"):
+    m = dict(BASE)
+    m["voice"] = {"script": script}
+    m["signoffs"] = {"text": sign} if sign is not None else {}
+    return m
+
+
+def _signed(**over):
+    m = _textsign_manifest()
+    sign = {"agent": "وكيل التدقيق", "at": "2026-12-29T10:00:00+02:00",
+            "sha256": gate.text_sha(Path("."), m)}
+    sign.update(over)
+    m["signoffs"] = {"text": sign}
+    return m
+
+
+case("توقيع المراجعة موجود وبصمته مطابقة = PASS", True,
+     lambda: gate.check_textsign(Path("."), _signed()))
+
+case("مفيش signoffs.text = FAIL", False,
+     lambda: gate.check_textsign(Path("."), _textsign_manifest()))
+
+case("توقيع ببصمة نص تاني = FAIL", False,
+     lambda: gate.check_textsign(Path("."), _signed(sha256="0" * 64)))
+
+case("بصمة بحروف كابيتال = PASS (المقارنة مش حساسة لحالة الحروف)", True,
+     lambda: gate.check_textsign(Path("."), _signed(
+         sha256=gate.text_sha(Path("."), _textsign_manifest()).upper())))
+
+case("توقيع من غير اسم المراجع = FAIL", False,
+     lambda: gate.check_textsign(Path("."), _signed(agent="")))
+
+case("النص اتغير بعد التوقيع = FAIL", False,
+     lambda: gate.check_textsign(Path("."), _changed_text()))
+
+case("باقة قبل بدء القاعدة = مش منطبق (مش FAIL)", True,
+     lambda: gate.check_textsign(Path("2026-12-28-daily"), _textsign_manifest()))
+
+
+def _changed_text():
+    m = _textsign_manifest(script="باقي ٤٥ يوم على رمضان")
+    m["signoffs"] = {"text": {"agent": "وكيل التدقيق", "at": "2026-12-29T10:00:00+02:00",
+                              "sha256": gate.text_sha(Path("."), m)}}
+    m["voice"] = {"script": "باقي ٤٥ يوم على رمضان."}   # نقطة زيادة بعد التوقيع
+    return m
 
 
 def main():
