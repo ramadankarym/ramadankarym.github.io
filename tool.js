@@ -93,7 +93,6 @@ const STR = {
     cardImageDone: 'نزلت الصورة.',
     cardImageBusy: 'بنجهّز الصورة…',
     cardImageFail: 'مقدرناش نطلّع الصورة على المتصفح ده. جرّب تفتح الصفحة في كروم أو سفاري من جهاز تاني.',
-    diagTitle: 'تشخيص: ',
     deliverFail: 'التسجيل خلص بس المتصفح ما رجّعش أي بيانات للملف. جرّب تاني، أو نزّل الكارت كصورة أو GIF من تحت.',
     iosSave: 'حفظ / مشاركة',
     iosSaveHint: 'على آيفون: اضغط مطوّلاً على الصورة أو الفيديو واختار «حفظ في الصور». سفاري بيتجاهل زر التحميل العادي.',
@@ -173,7 +172,6 @@ const STR = {
     cardImageDone: 'Image downloaded.',
     cardImageBusy: 'Preparing the image…',
     cardImageFail: 'Could not create the image in this browser. Try opening the page in Chrome or Safari on another device.',
-    diagTitle: 'Diagnostic: ',
     deliverFail: 'Recording finished but the browser returned no data for the file. Try again, or download the card as an image or GIF below.',
     iosSave: 'Save / Share',
     iosSaveHint: 'On iPhone: long-press the image or video and choose "Save to Photos". Safari ignores the normal download button.',
@@ -819,12 +817,10 @@ function exportCardImage() {
 
 const IS_IOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '') || (/macintosh/i.test(navigator.userAgent || '') && navigator.maxTouchPoints > 1);
 
-// سطر تشخيص على الشاشة — بيظهر لما حاجة تفشل، عشان نعرف وقعنا فين بدل التخمين.
+// تفاصيل التشخيص في الكونسول بس. الزائر بيشوف رسالة مفهومة وزرار يعيد المحاولة،
+// مش «stop=timeout · chunks=0».
 function showDiag(message) {
-  const d = document.getElementById('rk-diag');
-  if (!d) return;
-  d.hidden = false;
-  d.textContent = s().diagTitle + message;
+  try { console.warn('[rk-video] ' + message); } catch { /* no console */ }
 }
 
 // ---- GIF fallback --------------------------------------------------------
@@ -959,8 +955,6 @@ async function generate() {
     return;
   }
   $('rk-unsupported').hidden = true;
-  const diagEl = document.getElementById('rk-diag');
-  if (diagEl) diagEl.hidden = true;
   hideResult();
   await ensureFont();
   state.recording = true;
@@ -1098,8 +1092,10 @@ async function generate() {
     stream.getTracks().forEach((tr) => tr.stop());
     if (sound) sound.stop();
     startPreview();
+    // الفشل لازم يسيب للزائر مخرج: GIF وكارت الصورة، مش رسالة وبس.
+    const why = videoSupport() === 'ok' ? 'codec' : videoSupport();
+    showNoVideo(why);
     if (message) { $('rk-unsupported').hidden = false; $('rk-unsupported').textContent = message; }
-    else { showNoVideo('codec'); }
   };
   let blob = null;
   let ext = picked.ext;

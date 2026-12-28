@@ -66,7 +66,7 @@
     <script src="./pi-signin.js?v=7" defer></script>
     <script src="./v10.js?v=29" type="module"></script>
     <script>
-    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('./'+(k==='daily'?'daily-card.js?v=24':'tool.js?v=44'));}
+    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('./'+(k==='daily'?'daily-card.js?v=24':'tool.js?v=45'));}
     function all(){load('daily');load('tool')}
     var ia=0,pend=[];function touch(){if(ia)return;ia=1;['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){removeEventListener(t,touch)});pend.forEach(load)}
     ['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){addEventListener(t,touch,{passive:true})});
@@ -739,7 +739,6 @@ body.hc-locked{ overflow:hidden; }
                 <span id="rk-make-label">إنشاء الفيديو</span>
               </button>
               <p class="rk-note" id="rk-unsupported" hidden></p>
-              <p class="rk-note" id="rk-diag" hidden dir="auto"></p>
               <div class="rk-fallback" id="rk-fallback" hidden dir="rtl">
                 <button class="share-button" id="rk-gif" type="button" hidden>
                   <svg class="btn-ico" aria-hidden="true"><use href="#i-sparkles"/></svg>
