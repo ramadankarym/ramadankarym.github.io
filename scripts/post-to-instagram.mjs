@@ -35,6 +35,9 @@
 //   MAX_LATE_S            Optional, default 21600 (6h): how late a slot may
 //                         still go out. Older than that and it is skipped, so a
 //                         forgotten entry is never resurrected days later.
+//   CHECK_ONLY            "true" = resolve the Instagram account with the token
+//                         and print it, publish nothing. This is how the token
+//                         in the repo secret is proven to work.
 //   GRAPH_VERSION         Optional, default v21.0.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -184,7 +187,28 @@ async function main() {
   const dry = String(process.env.DRY_RUN ?? 'true').toLowerCase() !== 'false';
   const only = (process.env.ONLY_ID || '').trim();
   const maxWaitS = Number(process.env.MAX_WAIT_S || 18000);
+  const checkOnly = String(process.env.CHECK_ONLY || '').toLowerCase() === 'true';
   const maxLateS = Number(process.env.MAX_LATE_S || 21600);
+
+  if (checkOnly) {
+    if (!token) {
+      console.error('FAIL: IG_SYSTEM_USER_TOKEN is not set — the repo secret is missing.');
+      return 1;
+    }
+    const client = makeClient(token);
+    let igUserId = (process.env.IG_USER_ID || '').trim();
+    if (!igUserId && pageId) {
+      const page = await client.call(pageId, { fields: 'name,instagram_business_account' });
+      if (!page.ok) { console.error(`FAIL page read: ${page.error}`); return 1; }
+      igUserId = page.data?.instagram_business_account?.id || '';
+      console.log(`page: ${page.data?.name || '?'} | instagram_business_account: ${igUserId || 'NONE'}`);
+    }
+    if (!igUserId) { console.error('FAIL: no Instagram business account resolved.'); return 1; }
+    const me = await client.call(igUserId, { fields: 'username,followers_count,media_count' });
+    if (!me.ok) { console.error(`FAIL account read: ${me.error}`); return 1; }
+    console.log(`OK token works — instagram: ${me.data.username} | followers ${me.data.followers_count} | media ${me.data.media_count}`);
+    return 0;
+  }
 
   const state = loadState();
   state.items = state.items || {};

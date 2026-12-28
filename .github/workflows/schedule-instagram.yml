@@ -23,6 +23,10 @@ on:
         description: "Optional: handle only this entry id"
         type: string
         required: false
+      check:
+        description: "Check only: prove the token works, publish nothing"
+        type: boolean
+        default: false
   schedule:
     # Two safety-net fires, ~15 minutes before each Instagram slot (18:45 and
     # 20:15 UTC). The slot is normally served by the queue run below, which
@@ -101,6 +105,7 @@ jobs:
           IG_SYSTEM_USER_TOKEN: ${{ secrets.IG_SYSTEM_USER_TOKEN }}
           DRY_RUN: ${{ steps.mode.outputs.dry }}
           ONLY_ID: ${{ inputs.only }}
+          CHECK_ONLY: ${{ inputs.check }}
         run: node scripts/post-to-instagram.mjs
 
       - name: Record the Instagram ids on the state branch
