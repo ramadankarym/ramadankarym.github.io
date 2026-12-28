@@ -23,10 +23,11 @@
     "status": "scheduled",
     "at": "2026-12-27T17:23:10.829Z"
   },
-  "2027-01-05-2045-reel": {
-    "post_id": "6b328f2961da62bb5d1790e7",
-    "due_at": "2027-01-05T20:00:00.000Z",
+  "2026-12-28-2045-reel": {
+    "post_id": "6b328b714dfe28d6c273c0e3",
+    "due_at": "2026-12-28T20:00:00.000Z",
     "status": "scheduled",
-    "at": "2026-12-28T16:32:41.732Z"
+    "at": "2026-12-28T16:17:00.000Z",
+    "note": "scheduled by hand in the Buffer UI after the workflow died on an invalid API key"
   }
 }
