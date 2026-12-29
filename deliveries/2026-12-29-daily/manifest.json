@@ -44,7 +44,7 @@
   {
    "path": "story.png",
    "kind": "image",
-   "sha256": "0277a38b20eb8542fd72637472f12e19a88fec4efd641c031ad5a0f2243cc9ec"
+   "sha256": "a50233ad0f5f157fa60a101bf09ee5e2d18a878727b96a45fd4afec7785b3bad"
   },
   {
    "path": "yt_cover_1229_1280x720.png",
@@ -129,7 +129,9 @@
  ],
  "counter": {
   "publish_at": "2026-12-29T21:20:00+02:00",
-  "days": 39
+  "days": 39,
+  "live_read_at": "2026-12-29T18:58:00+02:00",
+  "rule": "countdown-core.js: يوم القاهرة + لو عدّى مغربها يزوّد يوم، ثم يطرح من ٧ فبراير"
  },
  "platform_limits": {
   "measured_by": "المراجع اللغوي — ٢٥ ديسمبر",
@@ -294,14 +296,14 @@
  },
  "signoffs": {
   "builder": {
-   "at": "2026-12-29T18:54:00+02:00",
+   "at": "2026-12-29T18:59:00+02:00",
    "by": "task-agent (Content system)",
    "files": {
     "reel.mp4": "b7c325dff1bbac8287f5ba81ecc1951b951ee2be5965cd5b284b867e9f8c3841",
     "reel_4x5.mp4": "8c0815d53f5f9439eeeea231141cb6d47b10fb22bc2735889edd787b41640712",
     "voice.wav": "941926bd1e4e5ce29b7b239d9066c34722bd88e40d7df66dc72abf036345fa52",
     "page_card.png": "08738ccfa1569795f221dd842740ce32e0da6b90b1c981ae2250ebf81b6ea7b5",
-    "story.png": "0277a38b20eb8542fd72637472f12e19a88fec4efd641c031ad5a0f2243cc9ec",
+    "story.png": "a50233ad0f5f157fa60a101bf09ee5e2d18a878727b96a45fd4afec7785b3bad",
     "yt_cover_1229_1280x720.png": "d08c7f795cb133f66a36cca59c28b2c72032d125960311bb8958811d2e1c153a",
     "yt_cover_1229_1080x1920.png": "45aa76b491139e08005064e99fcb6fd0aa45ad613d9bf6ab80b9b178c3aaaf8a"
    }

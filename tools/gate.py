@@ -309,6 +309,8 @@ def check_numbers(pkg, manifest, caption):
         ok = False
         details.append("مفيش publish_at في الـmanifest — مش قادر أتحقق من العدّاد")
     else:
+        # قرار Main ٢٩ ديسمبر ٦:٥٧ م: ممنوع قراءة id="days" من HTML (قيمة وقت البناء،
+        # بتتأخر يوم بعد المغرب). البوابة بتحسب بنفس قاعدة countdown-core.js.
         expected = expected_counter_days(publish_at)
         if declared_days is None:
             ok = False
@@ -1137,6 +1139,43 @@ def parse_dt(s):
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=CAIRO)
     return dt.astimezone(CAIRO)
+
+
+
+def cairo_sunset(y, mo, d, lat=30.0626, lon=31.2497):
+    """مغرب القاهرة — نفس معادلة countdown-core.js (sunset) بالحرف."""
+    import math
+    from datetime import datetime, timedelta, timezone
+    def o(deg): return deg * math.pi / 180.0
+    def i(rad): return 180.0 * rad / math.pi
+    s_ = lon / 15.0
+    epoch_days = (datetime(y, mo, d, tzinfo=timezone.utc) - datetime(y, 1, 1, tzinfo=timezone.utc)).days
+    u = epoch_days + (18 - s_) / 24.0
+    h = 0.9856 * u - 3.289
+    c = h + 1.916 * math.sin(o(h)) + 0.02 * math.sin(o(2 * h)) + 282.634
+    c = (c % 360 + 360) % 360
+    l_ = i(math.atan(0.91764 * math.tan(o(c))))
+    l_ = ((l_ % 360 + 360) % 360 + (90 * math.floor(c / 90) - 90 * math.floor(l_ / 90))) / 15.0
+    M = 0.39782 * math.sin(o(c))
+    m = math.cos(math.asin(M))
+    A = (math.cos(o(90.833)) - M * math.sin(o(lat))) / (m * math.cos(o(lat)))
+    if A > 1 or A < -1:
+        return None
+    dd = ((i(math.acos(A)) / 15.0 + l_ - 0.06571 * u - 6.622 - s_) % 24 + 24) % 24
+    base = datetime(y, mo, d, tzinfo=timezone.utc)
+    return base + timedelta(hours=dd)
+
+
+def expected_counter_days(publish_at):
+    """نفس قاعدة countdown-core.js: يوم القاهرة، ولو عدّى مغربها يزوّد يوم، ثم يطرح من ٧ فبراير ٢٠٢٧."""
+    from datetime import date
+    cairo = publish_at.astimezone(CAIRO)
+    maghrib = cairo_sunset(cairo.year, cairo.month, cairo.day)
+    day_index = (date(cairo.year, cairo.month, cairo.day) - date(1970, 1, 1)).days
+    if maghrib is not None and cairo >= maghrib:
+        day_index += 1
+    target_index = (date(2027, 2, 7) - date(1970, 1, 1)).days
+    return max(0, target_index - day_index)
 
 
 def expected_counter_days(publish_at):
