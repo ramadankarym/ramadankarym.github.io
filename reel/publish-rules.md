@@ -22,3 +22,9 @@
 - `publish_now: true` على أي سطر (ستوري · ريل · كارت) = **انشره دلوقتي مهما كان التأخير**.
 - من غير `publish_now` الحد زي ما هو: ستوري ٣٠ دقيقة تأخير كحد أقصى.
 - التعديل في `scripts/schedule-posts.mjs` (شرط `ahead <= -STORY_WINDOW_S && !post.publish_now`).
+
+## ٥) أي سطر بيتلغي على ميتا يتعلّم `cancelled`
+
+- قرار Main ٢٩ ديسمبر ٢٠٢٦ ٩:٢٢ م، بعد ما لقى سطرين للريل (القديم والجديد) الاتنين `scheduled`.
+- السطر اللي بيتلغي على ميتا **لازم يتعلّم `cancelled`** في `schedule/post_ids_state.json` (مع `cancelled_at` و`note`)، مش يفضل `scheduled`.
+- والمنشور فعلًا يتحدّث لـ`published` مع `permalink` — عشان الملف يبقى صورة حقيقية للي حصل، مش نيّة.
