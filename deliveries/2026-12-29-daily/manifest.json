@@ -24,12 +24,12 @@
   {
    "path": "reel.mp4",
    "kind": "video",
-   "sha256": "0e948eb6824e3458050025161ff95f9d781f0a287685b1accfff4477270d726b"
+   "sha256": "a61819a3615f3434d0e8525937ca276a4a7c5af7b52ef8a472a7ae363a52708b"
   },
   {
    "path": "reel_4x5.mp4",
    "kind": "video",
-   "sha256": "2f5273e4c08f6380434fe55382b32977d835386f5b8dfff579d08f60df0e3840"
+   "sha256": "fdba415b8a6257566f95cdd023c0095fda10e7f155123a391c9b6ab2ae085bb4"
   },
   {
    "path": "voice.wav",
@@ -134,6 +134,7 @@
   "wav_duration": 13.09
  },
  "screen_text": [
+  "بسم الله الرحمن الرحيم",
   "إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ ...",
   "سورة الإسراء ٩",
   "كل ما تتوه، ارجع للقرآن",
@@ -196,7 +197,8 @@
   "motion": "continuous (glow+particles+text entrance+badge shimmer)",
   "text_lead_seconds": 0.25,
   "end_card": "logo كبير + بدون شارة + قص ٠٫٨ ث بعد آخر كلمة",
-  "template_lock": "reel/template-lock.md"
+  "template_lock": "reel/template-lock.md",
+  "basmala": "بسم الله الرحمن الرحيم — كتابة فوق الآية في كارت ١، مش منطوقة (قاعدة حمادة ٢٩ ديسمبر ٧:٤٣ م)"
  },
  "credits": {
   "clips": null,
@@ -309,11 +311,11 @@
  },
  "signoffs": {
   "builder": {
-   "at": "2026-12-29T19:41:00+02:00",
+   "at": "2026-12-29T19:43:00+02:00",
    "by": "task-agent (Content system)",
    "files": {
-    "reel.mp4": "0e948eb6824e3458050025161ff95f9d781f0a287685b1accfff4477270d726b",
-    "reel_4x5.mp4": "2f5273e4c08f6380434fe55382b32977d835386f5b8dfff579d08f60df0e3840",
+    "reel.mp4": "a61819a3615f3434d0e8525937ca276a4a7c5af7b52ef8a472a7ae363a52708b",
+    "reel_4x5.mp4": "fdba415b8a6257566f95cdd023c0095fda10e7f155123a391c9b6ab2ae085bb4",
     "voice.wav": "ff1aa6a3c8ef37847b106979ab4ab6f469dd10e5afbfbb644517e069ab096568",
     "page_card.png": "655095e5f9550120c04d2336f801dfecb83df1916a0121f0994ec566003b00d2",
     "story.png": "c67e1d570db46a20dde172424b6e4d5cc5d220379eeb6035477ca53447e6fa60",
@@ -323,21 +325,20 @@
   },
   "proofreader": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
-   "at": "2026-12-29T19:08:00+02:00",
-   "caption_sha256": "86bbf6b00528c52814af700560e8e93667d5ba4b60f83b449ba5d901f8f00369"
+   "at": "2026-12-29T19:43:00+02:00",
+   "caption_sha256": "1b1a1116d15bc6473fb00681d1169b9856437953c341b5191f5adef34b5cb813"
   },
   "voice": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
-   "at": "2026-12-29T19:08:00+02:00",
+   "at": "2026-12-29T19:43:00+02:00",
    "script_sha256": "02ef5897f8b76b5b69b04d1590d351d4411096863d7829f94df37719451a8889",
    "pace_ok": true,
-   "note": "2.39 كلمة/ث على الكلام العادي (المرجع 2.3–3.0) · 2.06 على المدة كلها (1.9–2.2) · نسبة الكلام 87٪ — القيم زي ما أكدها وكيل النطق عبر Main ٧:٤١ م",
-   "relayed_by": "Main 2026-12-29T19:41:00+02:00"
+   "note": "2.39 كلمة/ث على الكلام (المرجع 2.3–3.0) · 2.06 على المدة · نسبة كلام 87٪"
   },
   "text": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
-   "at": "2026-12-29T19:08:00+02:00",
-   "text_sha256": "249a98dc005b2067e24d227b9665529003dac6af8f73a531f04d7f257ee9f2fa"
+   "at": "2026-12-29T19:43:00+02:00",
+   "text_sha256": "6b91b778e0572f488b2fda4493e4500ff75a7240c86da8784c1249dde11728e8"
   }
  },
  "script_rules": {

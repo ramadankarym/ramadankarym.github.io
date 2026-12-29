@@ -33,7 +33,8 @@ WHITE = (255, 255, 255)
 FPS = 30
 SCENES = [
     {"kind": "card", "cap": "", "font": "naskh",
-     "lines": ["إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ ..."], "src": "سورة الإسراء ٩", "hs": 86},
+     "lines": ["إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ ..."], "src": "سورة الإسراء ٩", "hs": 86,
+     "basmala": "بسم الله الرحمن الرحيم"},
     {"kind": "card", "cap": "", "lines": ["كل ما تتوه،", "ارجع للقرآن"], "src": "", "hs": 118},
     {"kind": "number", "label": "باقي", "number": "٣٩", "unit": "يوم على رمضان"},
     {"kind": "card", "cap": "", "lines": ["ابدأ بصفحة", "النهاردة"], "src": "", "hs": 108},
@@ -76,6 +77,9 @@ def build_layers(i, W, H, K):
         n = len(sc["lines"])
         lh = int(LOCK['card']['headline_line'] * (1.0 if sc.get("font") != "naskh" else 1.2))
         y0 = int(LOCK['card']['headline_center'] * K) - (n * lh) // 2
+        if sc.get("basmala"):
+            _bf = fnt(FNS, max(30, int(42 * K)))
+            out.append((text_img(sc["basmala"], _bf, GOLD), None, y0 - int(84 * K), 0.0))
         for j, ln in enumerate(sc["lines"]):
             f = fit(ln, fp, W - 200, min(sc["hs"], LOCK["sizes"]["headline"]))
             tin = 0.0 if j == 0 else 0.35
