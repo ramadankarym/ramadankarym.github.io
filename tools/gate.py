@@ -1269,7 +1269,7 @@ def check_script_rules(pkg, manifest, opts):
 
 
 def check_text_lead(pkg, manifest, opts):
-    """المكتوب يقع على الكلمة: كل كارت لازم يظهر في نفس لحظة أول كلمة فيه (±٠٫٠٥ ث). قرار Main ٢٩ ديسمبر ٧:٣٦ م.
+    """المكتوب يسبق المنطوق: كل كارت يظهر ٠٫٢ ث قبل أول كلمة (المدى ٠٫١–٠٫٣). قرار Main ٢٩ ديسمبر ٧:٤٨ م.
     بيقيس من الفيديو نفسه: أول فريم فيه نص دهبي في منطقة الكارت مقابل توقيت أول كلمة."""
     import subprocess as _sp
     import tempfile as _tf
@@ -1325,13 +1325,13 @@ def check_text_lead(pkg, manifest, opts):
             ok = False
             continue
         lead = w - appear
-        flag = "" if -0.05 <= lead <= 0.05 else "  ← مرفوض"
-        if not (-0.05 <= lead <= 0.05):
+        flag = "" if 0.10 <= lead <= 0.30 else "  ← مرفوض"
+        if not (0.10 <= lead <= 0.30):
             ok = False
         details.append("كارت %s: النص ظهر %.2f · أول كلمة %.2f · الفرق %.2f%s"
                        % (i + 1, appear, w, lead, flag))
     return Result("text_lead", "المكتوب يقع على الكلمة (٠٫٠)", ok, details,
-                  fix="النص لازم يظهر في نفس لحظة أول كلمة (±٠٫٠٥ ث) — قرار Main ٢٩ ديسمبر ٧:٣٦ م")
+                  fix="النص يظهر ٠٫٢ ث قبل أول كلمة (٠٫١–٠٫٣) — قرار Main ٢٩ ديسمبر ٧:٤٨ م")
 
 
 FORMAT_RULES_PATH = "reel/format-rules.md"

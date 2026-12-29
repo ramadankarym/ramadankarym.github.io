@@ -15,7 +15,7 @@ WT = json.load(open('/downloads/site/reel/word-timings.json', encoding='utf-8'))
 CARD_FIRST = {}
 for _w in WT:
     CARD_FIRST.setdefault(_w['card'], _w['start'])
-LEAD = 0.0
+LEAD = 0.2
 TOTAL = round(WT[-1]['end'] + 0.8, 3)
 NCARDS = 5
 CUTS = [max(0.0, round(CARD_FIRST[i + 1] - LEAD, 3)) for i in range(NCARDS)] + [TOTAL]
@@ -34,7 +34,7 @@ FPS = 30
 SCENES = [
     {"kind": "card", "cap": "", "font": "naskh",
      "lines": ["إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ ..."], "src": "سورة الإسراء ٩", "hs": 86,
-     "basmala": "بسم الله الرحمن الرحيم"},
+     "basmala": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"},
     {"kind": "card", "cap": "", "lines": ["كل ما تتوه،", "ارجع للقرآن"], "src": "", "hs": 118},
     {"kind": "number", "label": "باقي", "number": "٣٩", "unit": "يوم على رمضان"},
     {"kind": "card", "cap": "", "lines": ["ابدأ بصفحة", "النهاردة"], "src": "", "hs": 108},

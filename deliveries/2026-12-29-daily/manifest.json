@@ -24,12 +24,12 @@
   {
    "path": "reel.mp4",
    "kind": "video",
-   "sha256": "a61819a3615f3434d0e8525937ca276a4a7c5af7b52ef8a472a7ae363a52708b"
+   "sha256": "466844b19724ef1778256d4c4922e330dbb37ded72f656efb970598f9a84ddca"
   },
   {
    "path": "reel_4x5.mp4",
    "kind": "video",
-   "sha256": "fdba415b8a6257566f95cdd023c0095fda10e7f155123a391c9b6ab2ae085bb4"
+   "sha256": "091dcfa0ac47e84c4f1d4ac04d1e5989e5a7dea644c42d500f8417565b345a4c"
   },
   {
    "path": "voice.wav",
@@ -39,12 +39,12 @@
   {
    "path": "page_card.png",
    "kind": "image",
-   "sha256": "cd2c4adefb128f6095262136992b954effb6479c2fd9034f4ed2113d5d01ea36"
+   "sha256": "adab4bc4d84cce960b6e42c682399e63e9a3b5991897837deca421058b55428e"
   },
   {
    "path": "story.png",
    "kind": "image",
-   "sha256": "0f20fbcd0091cacf8d346ddaf98474605e92b677aa4ba68fc094ab64fd929103"
+   "sha256": "4bcbee8f3927939e5e32603e96805e2ab44d2132202780522a6abf3b51083f79"
   },
   {
    "path": "yt_cover_1229_1280x720.png",
@@ -124,11 +124,11 @@
    10.82
   ],
   "scene_starts": [
-   0.26,
-   4.02,
-   6.64,
-   9.22,
-   10.82
+   0.06,
+   3.82,
+   6.44,
+   9.02,
+   10.62
   ],
   "word_timings": "reel/word-timings.json",
   "wav_duration": 13.09
@@ -195,10 +195,10 @@
   },
   "style": "cards-5-29dec",
   "motion": "continuous (glow+particles+text entrance+badge shimmer)",
-  "text_lead_seconds": 0.25,
+  "text_lead_seconds": 0.2,
   "end_card": "logo كبير + بدون شارة + قص ٠٫٨ ث بعد آخر كلمة",
   "template_lock": "reel/template-lock.md",
-  "basmala": "بسم الله الرحمن الرحيم — كتابة فوق الآية في كارت الريل والكارت والستوري، مش منطوقة (قاعدة حمادة ٢٩ ديسمبر)"
+  "basmala": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ — مشكّلة، فوق الآية في الريل والكارت والستوري، مش منطوقة"
  },
  "credits": {
   "clips": null,
@@ -310,14 +310,14 @@
  },
  "signoffs": {
   "builder": {
-   "at": "2026-12-29T19:46:00+02:00",
+   "at": "2026-12-29T19:50:00+02:00",
    "by": "task-agent (Content system)",
    "files": {
-    "reel.mp4": "a61819a3615f3434d0e8525937ca276a4a7c5af7b52ef8a472a7ae363a52708b",
-    "reel_4x5.mp4": "fdba415b8a6257566f95cdd023c0095fda10e7f155123a391c9b6ab2ae085bb4",
+    "reel.mp4": "466844b19724ef1778256d4c4922e330dbb37ded72f656efb970598f9a84ddca",
+    "reel_4x5.mp4": "091dcfa0ac47e84c4f1d4ac04d1e5989e5a7dea644c42d500f8417565b345a4c",
     "voice.wav": "ff1aa6a3c8ef37847b106979ab4ab6f469dd10e5afbfbb644517e069ab096568",
-    "page_card.png": "cd2c4adefb128f6095262136992b954effb6479c2fd9034f4ed2113d5d01ea36",
-    "story.png": "0f20fbcd0091cacf8d346ddaf98474605e92b677aa4ba68fc094ab64fd929103",
+    "page_card.png": "adab4bc4d84cce960b6e42c682399e63e9a3b5991897837deca421058b55428e",
+    "story.png": "4bcbee8f3927939e5e32603e96805e2ab44d2132202780522a6abf3b51083f79",
     "yt_cover_1229_1280x720.png": "aa6710357bbb8a89135156a8ba097fef65de874de5479f1715c7e838d73e64f1",
     "yt_cover_1229_1080x1920.png": "540d5c4ef342bb0a42ac193868e39401a920d88bd5b3350ef3a5d925dc866b44"
    }
