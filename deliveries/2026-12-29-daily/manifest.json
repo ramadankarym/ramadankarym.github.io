@@ -1,0 +1,292 @@
+{
+ "package_id": "2026-12-29-daily",
+ "arc": {
+  "phase": "نزرع",
+  "day_in_phase": 3,
+  "phase_days": 14,
+  "site_day": 19,
+  "badge": "نزرع · يوم ٣ من ١٤",
+  "yesterday_question": "إيه الحاجة اللي هتكمل عليها؟",
+  "note": "تالت يوم — من «كمّل» لـ«الكلمة»: نفس فكرة الاستمرار بس في اللسان."
+ },
+ "platforms": [
+  "facebook_page",
+  "facebook_story",
+  "facebook_group",
+  "instagram_reel",
+  "instagram_feed",
+  "tiktok",
+  "youtube_shorts",
+  "whatsapp_channel"
+ ],
+ "publish_at": "2026-12-29T21:20:00+02:00",
+ "files": [
+  {
+   "path": "reel.mp4",
+   "kind": "video",
+   "sha256": "83eb686bad4ba42499f7db45ddb7464227adb30636f0d7c3572448cc8ba8f9b7"
+  },
+  {
+   "path": "reel_4x5.mp4",
+   "kind": "video",
+   "sha256": "5d7076acf1edb6afd8fb6b74370b0ff07072242d877f56d0f26fe031f876e566"
+  },
+  {
+   "path": "voice.wav",
+   "kind": "audio",
+   "sha256": "55fd2538f79433ef74611a0ac19179cb397e211b91e23aae41ed12676227db73"
+  },
+  {
+   "path": "page_card.png",
+   "kind": "image",
+   "sha256": "08738ccfa1569795f221dd842740ce32e0da6b90b1c981ae2250ebf81b6ea7b5"
+  },
+  {
+   "path": "story.png",
+   "kind": "image",
+   "sha256": "363492079683eb0e29914d3f52774b65fbc49029720db08222a3f65b6ef1e886"
+  },
+  {
+   "path": "yt_cover_1229_1280x720.png",
+   "kind": "image",
+   "sha256": "d08c7f795cb133f66a36cca59c28b2c72032d125960311bb8958811d2e1c153a"
+  },
+  {
+   "path": "yt_cover_1229_1080x1920.png",
+   "kind": "image",
+   "sha256": "45aa76b491139e08005064e99fcb6fd0aa45ad613d9bf6ab80b9b178c3aaaf8a"
+  }
+ ],
+ "caption_file": "cap_2045_reel.txt",
+ "caption_files": {
+  "cap_1900_story.txt": "9ce91c3114d4a9c4c36de9aa6135682e657335856a19ad2bb8bf919ee2705a22",
+  "cap_2000_group.txt": "9a5c07dffafe2fda0525582690b5c2bfe424571cce30a15473b0ed4867522fbe",
+  "cap_2045_igreel.txt": "dbacff80c5571513c45f3e92811b9225ba46d4563667898a94f0b2438d644109",
+  "cap_2045_reel.txt": "a78f74ce7d6ce7a6d7b63884fb5128f6ea43bbb7927f7e0469f0baff08407ecb",
+  "cap_2120_card.txt": "66e18b40f2bee329b5451673c2ac126552ebc81bb7cb11ee863901a20d3e7d87",
+  "cap_2200_tiktok.txt": "e669a777a0a8695e1578621718bbf344259daf126db5fbabc0b9e8238fe877c8",
+  "cap_2215_igcard.txt": "8ba0d486802fc708d83228f48a2ca4ae95135735a505d2f8860f260ed67a4bdf",
+  "cap_wa_channel.txt": "06fa47658650db2d2160b8bd88ee91b9953bc1bcea94b47f4bbe3a262507ed94",
+  "m25_shorts_desc.txt": "3965c687c97ecd718075dc53391d92dbbf9e69bdb18c07a40f095a72537fbffe"
+ },
+ "voice": {
+  "script": "مهمتك النهاردة قبل رمضان: اقرأ صفحة من القرآن. صفحة واحدة مش كتير، بس هي اللي بتفرق. إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ. القرآن بيوريك الطريق الصح. باقي تسعة وتلاتين يوم على رمضان. هتقرا إيه النهاردة؟ كل عام وأنتم بخير، ورمضان كريم.",
+  "wav": "voice.wav",
+  "quote_span": {
+   "start": 5.925,
+   "end": 9.785,
+   "text": "إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ"
+  },
+  "allowed_numbers": [
+   {
+    "number": 39,
+    "surface": "تسعة وتلاتين",
+    "reason": "العدّاد"
+   },
+   {
+    "number": 1,
+    "surface": "واحدة",
+    "reason": "كلمة «واحدة» في «صفحة واحدة» تعبير عادي مش رقم"
+   }
+  ],
+  "lines": [
+   [
+    0.0,
+    3.332
+   ],
+   [
+    3.532,
+    5.725
+   ],
+   [
+    5.925,
+    9.785
+   ],
+   [
+    9.985,
+    10.58
+   ],
+   [
+    10.78,
+    11.945
+   ],
+   [
+    12.145,
+    13.875
+   ]
+  ],
+  "signoff": [
+   14.075,
+   16.637
+  ],
+  "note": "السكوت اتضغط لـ٠٫٢٠ ث بين المقاطع (قرار Main ٢٩ ديسمبر: نسبة الكلام ≥ ٨٠٪). الصوت نفسه هو Achird بدون أي تغيير في السرعة."
+ },
+ "screen_text": [
+  "مهمتك النهاردة قبل رمضان: اقرأ صفحة من القرآن",
+  "إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ ...",
+  "سورة الإسراء ٩",
+  "باقي ٣٩ يوم على رمضان"
+ ],
+ "counter": {
+  "publish_at": "2026-12-29T21:20:00+02:00",
+  "days": 39
+ },
+ "platform_limits": {
+  "measured_by": "المراجع اللغوي — ٢٥ ديسمبر",
+  "facebook": 63206,
+  "instagram": 2200,
+  "tiktok": 2200,
+  "youtube_shorts_bytes": 5000,
+  "story": "مفيش كابشن",
+  "whatsapp": "معلنش حد",
+  "our_longest": 1160,
+  "our_shortest": 397,
+  "note": "الـ٤٠٠/٦٠٠ اللي في البريف سقف تقديري مننا، مش حد منصة. مفيش كابشن هيتقص عشان رقم. يوتيوب بيحسب بايت والعربي بايتين للحرف."
+ },
+ "quoted_text": [
+  "إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ",
+  "إن هذا القرآن يهدي للتي هي أقوم"
+ ],
+ "hijri": {
+  "day": 20,
+  "month_ar": "رجب",
+  "month_en": "Rajab",
+  "year": 1448,
+  "date_ar": "٢٠ رجب ١٤٤٨",
+  "gregorian": "2026-12-29",
+  "source": "api.aladhan.com/v1/gToH/29-12-2026 (نداء مباشر)"
+ },
+ "task": {
+  "n": 1,
+  "counter": 39,
+  "text": "اقرأ صفحة من القرآن"
+ },
+ "audio": {
+  "instrumental_music": false,
+  "sources": [
+   {
+    "kind": "voice",
+    "source": "Achird — صوت الصفحة",
+    "license": "صوت المشروع"
+   }
+  ],
+  "note": "فويس أوفر بس — مفيش خلفية صوتية (قاعدة AGENTS.md: مفيش ستوك صوتي غير CC0)."
+ },
+ "visuals": {
+  "yt_cover": {
+   "file_16x9": "yt_cover_1229_1280x720.png",
+   "file_9x16": "yt_cover_1229_1080x1920.png"
+  },
+  "style": "cinematic-1",
+  "clip": "Pexels 40974026",
+  "logo_mode": "end_card_only"
+ },
+ "credits": {
+  "clips": "كروت المشروع · لقطة: Pexels (40974026)",
+  "audio": null,
+  "fonts": "Tajawal · Noto Naskh · Lalezar (SIL OFL)",
+  "audio_absent_reason": "لا يوجد تراك خارجي — التعليق بصوت رمضان كريم (Achird)"
+ },
+ "delivery_items": [
+  {
+   "n": 1,
+   "slot": "story",
+   "time": "٧:٠٠",
+   "label": "ستوري الصفحة",
+   "owner": "auto",
+   "caption_file": "cap_1900_story.txt",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "slot": "telegram",
+   "time": "٧:٠٠",
+   "label": "قناة تليجرام",
+   "owner": "auto",
+   "caption_file": null,
+   "note": "نزل تلقائي ٧:٠٠ — مش محتاج منك"
+  },
+  {
+   "n": 3,
+   "slot": "group",
+   "time": "٨:٠٠",
+   "label": "بوست الجروب",
+   "owner": "hamada",
+   "caption_file": "cap_2000_group.txt",
+   "note": ""
+  },
+  {
+   "n": 4,
+   "slot": "reel",
+   "time": "٨:٤٥",
+   "label": "ريل فيسبوك",
+   "owner": "auto",
+   "caption_file": "cap_2045_reel.txt",
+   "note": ""
+  },
+  {
+   "n": 5,
+   "slot": "igreel",
+   "time": "٨:٤٥",
+   "label": "ريل إنستجرام",
+   "owner": "auto",
+   "caption_file": "cap_2045_igreel.txt",
+   "note": ""
+  },
+  {
+   "n": 6,
+   "slot": "youtube",
+   "time": "٩:٠٠",
+   "label": "يوتيوب شورت",
+   "owner": "auto",
+   "caption_file": "m25_shorts_desc.txt",
+   "note": "الغلاف ١٢٨٠×٧٢٠ معاه"
+  },
+  {
+   "n": 7,
+   "slot": "page_card",
+   "time": "٩:٢٠",
+   "label": "كارت الصفحة",
+   "owner": "auto",
+   "caption_file": "cap_2120_card.txt",
+   "note": ""
+  },
+  {
+   "n": 8,
+   "slot": "tiktok",
+   "time": "١٠:٠٠",
+   "label": "تيك توك",
+   "owner": "auto",
+   "caption_file": "cap_2200_tiktok.txt",
+   "note": ""
+  },
+  {
+   "n": 9,
+   "slot": "igcard",
+   "time": "١٠:١٥",
+   "label": "كارت إنستجرام",
+   "owner": "auto",
+   "caption_file": "cap_2215_igcard.txt",
+   "note": ""
+  },
+  {
+   "n": 10,
+   "slot": "whatsapp",
+   "time": "١٠:٣٠",
+   "label": "قناة واتساب",
+   "owner": "hamada",
+   "caption_file": "cap_wa_channel.txt",
+   "note": ""
+  }
+ ],
+ "platform_files": {
+  "story": "story.png",
+  "reel_9x16": "reel.mp4",
+  "reel_4x5": "reel_4x5.mp4",
+  "page_card": "page_card.png",
+  "group_card": "page_card.png",
+  "tiktok": "reel.mp4",
+  "youtube": "reel.mp4",
+  "youtube_cover": "yt_cover_1229_1280x720.png"
+ }
+}
