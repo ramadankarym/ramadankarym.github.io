@@ -325,20 +325,19 @@
   },
   "proofreader": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
-   "at": "2026-12-29T19:43:00+02:00",
+   "at": "2026-12-29T20:24:00+02:00",
    "caption_sha256": "1b1a1116d15bc6473fb00681d1169b9856437953c341b5191f5adef34b5cb813"
   },
   "voice": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
-   "at": "2026-12-29T19:43:00+02:00",
+   "at": "2026-12-29T20:24:00+02:00",
    "script_sha256": "02ef5897f8b76b5b69b04d1590d351d4411096863d7829f94df37719451a8889",
-   "pace_ok": true,
-   "note": "2.39 كلمة/ث على الكلام (المرجع 2.3–3.0) · 2.06 على المدة · نسبة كلام 87٪"
+   "pace_ok": true
   },
   "text": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
-   "at": "2026-12-29T19:43:00+02:00",
-   "text_sha256": "6b91b778e0572f488b2fda4493e4500ff75a7240c86da8784c1249dde11728e8"
+   "at": "2026-12-29T20:24:00+02:00",
+   "text_sha256": "2c9e5a31c1d9589932cf188f0d7c1dfc93a3d4bf08d247947f50f9e464b59784"
   }
  },
  "script_rules": {
