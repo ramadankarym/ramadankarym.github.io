@@ -24,12 +24,12 @@
   {
    "path": "reel.mp4",
    "kind": "video",
-   "sha256": "e5c24072272163aee624eac1dd66545b70bd6676b72f082b4f00a03b5635e4c9"
+   "sha256": "d03118c63afb252139af576c93e5d8aa812ad7a68ddcda344b479223f52fd299"
   },
   {
    "path": "reel_4x5.mp4",
    "kind": "video",
-   "sha256": "5a6e49bff1c0b78338176e8c43a0f1eaa5884a7b6d378539689455243aa1c631"
+   "sha256": "e0214f885929e52e48b78cae754c7737f54f921d5ad9575e7512741fdf3db5e7"
   },
   {
    "path": "voice.wav",
@@ -129,13 +129,14 @@
    15.968
   ],
   "scene_starts": [
-   0.0,
-   6.483,
-   11.097,
-   12.0,
-   13.551,
-   15.744
-  ]
+   0.054,
+   6.533,
+   11.147,
+   12.05,
+   13.601,
+   15.794
+  ],
+  "word_timings": "reel/word-timings.json"
  },
  "screen_text": [
   "مهمتك النهاردة قبل رمضان: اقرأ صفحة من القرآن",
@@ -312,11 +313,11 @@
  },
  "signoffs": {
   "builder": {
-   "at": "2026-12-29T19:15:00+02:00",
+   "at": "2026-12-29T19:25:00+02:00",
    "by": "task-agent (Content system)",
    "files": {
-    "reel.mp4": "e5c24072272163aee624eac1dd66545b70bd6676b72f082b4f00a03b5635e4c9",
-    "reel_4x5.mp4": "5a6e49bff1c0b78338176e8c43a0f1eaa5884a7b6d378539689455243aa1c631",
+    "reel.mp4": "d03118c63afb252139af576c93e5d8aa812ad7a68ddcda344b479223f52fd299",
+    "reel_4x5.mp4": "e0214f885929e52e48b78cae754c7737f54f921d5ad9575e7512741fdf3db5e7",
     "voice.wav": "941926bd1e4e5ce29b7b239d9066c34722bd88e40d7df66dc72abf036345fa52",
     "page_card.png": "08738ccfa1569795f221dd842740ce32e0da6b90b1c981ae2250ebf81b6ea7b5",
     "story.png": "a50233ad0f5f157fa60a101bf09ee5e2d18a878727b96a45fd4afec7785b3bad",

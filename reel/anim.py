@@ -11,6 +11,14 @@ def load_lock():
     m = re.search(r'```json\n(.*?)```', txt, re.S)
     return json.loads(m.group(1))
 LOCK = load_lock()
+WT = json.load(open('/downloads/site/reel/word-timings.json', encoding='utf-8'))['words']
+CARD_FIRST = {}
+for _w in WT:
+    CARD_FIRST.setdefault(_w['card'], _w['start'])
+LEAD = 0.2
+CUTS = [round(CARD_FIRST[i + 1] - LEAD, 3) for i in range(6)] + [19.706]
+def _widx(n):
+    return WT[n]['start'] - LEAD
 MIN_CLEAR = LOCK['min_clearance']
 DECOR = [tuple(d) for d in LOCK['decorations']]
 
@@ -19,9 +27,7 @@ FAJ = FD + 'Tajawal-ExtraBold.ttf'
 FNS = FD + 'NotoNaskhArabic-Bold.ttf'
 GOLD = (232, 196, 106)
 WHITE = (255, 255, 255)
-CUTS = [0.0, 6.483, 11.097, 12.000, 13.551, 15.744, 19.706]
-# أول كلمة في كل كارت (من الفويس) — الكارت بيبدأ ٠٫٢٥ ث قبلها
-WORDS = [0.250, 6.733, 11.347, 12.250, 13.801, 15.994]
+
 FPS = 30
 SCENES = [
     {"kind": "card", "cap": "صفحة واحدة مش كتير",
@@ -66,12 +72,12 @@ def build_layers(i, W, H, K):
     if sc["kind"] == "card":
         if sc["cap"]:
             f = fit(sc["cap"], FAJ, W - 220, LOCK['sizes']['caption'])
-            out.append((text_img(sc["cap"], f, WHITE), None, int(LOCK['card']['caption'][0] * K) + (70 if K < 0.9 else 0), 3.764))
+            out.append((text_img(sc["cap"], f, WHITE), None, int(LOCK['card']['caption'][0] * K) + (70 if K < 0.9 else 0), _widx(8) - CUTS[0]))
         fp = FNS if sc.get("font") == "naskh" else FAJ
         n = len(sc["lines"])
         lh = int(LOCK['card']['headline_line'] * (1.0 if sc.get("font") != "naskh" else 1.2))
         y0 = int(LOCK['card']['headline_center'] * K) - (n * lh) // 2
-        HOOK_T = [0.0, 1.17, 2.33]
+        HOOK_T = [_widx(0) - CUTS[0], _widx(2) - CUTS[0], _widx(4) - CUTS[0]]
         for j, ln in enumerate(sc["lines"]):
             f = fit(ln, fp, W - 200, min(sc["hs"], LOCK["sizes"]["headline"]))
             tin = HOOK_T[j] if i == 0 else (0.0 if j == 0 else 0.35)
@@ -83,15 +89,15 @@ def build_layers(i, W, H, K):
         f = fit(sc["label"], FAJ, W - 300, 64)
         out.append((text_img(sc["label"], f, WHITE), None, int(690 * K), 0.0))
         f = fit(sc["number"], FAJ, W - 300, 190)
-        out.append((text_img(sc["number"], f, GOLD), None, int(870 * K), 0.20))
+        out.append((text_img(sc["number"], f, GOLD), None, int(870 * K), 0.0))
         f = fit(sc["unit"], FAJ, W - 300, 62)
-        out.append((text_img(sc["unit"], f, WHITE), None, int(1050 * K), 0.50))
+        out.append((text_img(sc["unit"], f, WHITE), None, int(1050 * K), 0.10))
     elif sc["kind"] == "end":
         fl = FD + 'Lalezar-Regular.ttf'
         lg = Image.open('/downloads/popost-lab/rk/assets/logo.png').convert('RGBA')
         lg = lg.resize((int(300 * K), int(300 * K)), Image.LANCZOS)
         out.append((lg, None, int(LOCK['end']['logo'][0] * K), 0.0))
-        out.append((text_img("رمضان كريم", fnt(fl, int(LOCK["sizes"]["ramadan_kareem"] * K)), GOLD), None, int(LOCK["end"]["ramadan_kareem"][0] * K), 0.10))
+        out.append((text_img("رمضان كريم", fnt(fl, int(LOCK["sizes"]["ramadan_kareem"] * K)), GOLD), None, int(LOCK["end"]["ramadan_kareem"][0] * K), 0.0))
         out.append((text_img("كل عام وأنتم بخير", fit("كل عام وأنتم بخير", FAJ, W - 300, LOCK["sizes"]["kol_am"]), WHITE), None, int(LOCK["end"]["kol_am"][0] * K), 0.35))
         out.append((text_img(sc["share"], fit(sc["share"], FAJ, W - 300, LOCK["sizes"]["share"]), GOLD), None, int(LOCK["end"]["share"][0] * K), 0.55))
         _lf = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 40)
