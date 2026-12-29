@@ -102,8 +102,9 @@ def build_layers(i, W, H, K):
         out.append((text_img("رمضان كريم", fnt(fl, int(LOCK["sizes"]["ramadan_kareem"] * K)), GOLD), None, int(LOCK["end"]["ramadan_kareem"][0] * K), 0.0))
         out.append((text_img("كل عام وأنتم بخير", fit("كل عام وأنتم بخير", FAJ, W - 300, LOCK["sizes"]["kol_am"]), WHITE), None, int(LOCK["end"]["kol_am"][0] * K), 0.35))
         out.append((text_img(sc["share"], fit(sc["share"], FAJ, W - 300, LOCK["sizes"]["share"]), GOLD), None, int(LOCK["end"]["share"][0] * K), 0.55))
-        _lf = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 40)
-        out.append((text_img("ramadankarym.github.io", _lf, WHITE), None, int(LOCK["end"]["link"][0] * K), 0.7))
+        # لينك النهاية: ذهبي وأوضح، تحت الكلام الختامي مباشرة (حمادة ٢٩ ديسمبر ٩:٣٩ م)
+        _lf = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 54)
+        out.append((text_img("ramadankarym.github.io", _lf, GOLD), None, int(LOCK["end"]["link"][0] * K), 0.7))
     # البادج
     fb = fit(BADGE, FAJ, 400, 34)
     _t = text_img(BADGE, fb, GOLD)

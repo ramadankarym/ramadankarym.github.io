@@ -916,7 +916,9 @@ async function main() {
  console.log(`WAIT ${label}: story publishes only in its own slot, ${Math.round(ahead / 60)} min away`);
  continue;
  }
- } else if (ahead <= -STORY_WINDOW_S) {
+ } else if (ahead <= -STORY_WINDOW_S && !post.publish_now) {
+ // قرار Main ٢٩ ديسمبر ٨:٠٦ م: publish_now يتخطى حد التأخير — سلوت واقع من غير ما حد يعرف
+ // أخطر من ستوري متأخر. من غير publish_now الحد زي ما هو.
  throw new Error(`the story slot passed ${Math.round(-ahead / 60)} min ago (allowed 30 min late); post it by hand`);
  }
  const storyImage = absoluteImageUrl(post, data);

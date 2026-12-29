@@ -1,0 +1,35 @@
+name: Counter watch — حارس العدّاد
+
+# قرار Main ٢٩ ديسمبر ٢٠٢٦ ٨:٠٦ م: الموقع وقف على ٤١ من ٢٧ ديسمبر لأن Pages كان
+# بيفشل، والرقم الغلط فضل على صفحة عامة. الفحص ده بيقرا الرقم المنشور فعليًا من
+# HTML الموقع ويقارنه بالحساب من countdown-core.js، ولو اختلفوا بيفتح Issue.
+on:
+  schedule:
+    - cron: '0 4 * * *'    # ٦:٠٠ الصبح بتوقيت القاهرة (UTC+2)
+    - cron: '30 16 * * *'  # ٦:٣٠ بعد المغرب بتوقيت القاهرة
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: counter-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '22'
+
+      - name: Compare the published counter with countdown-core.js
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/counter-watch.mjs --issue

@@ -69,10 +69,19 @@ function prayerBox(lang) {
 /* ---------- الحماية قبل أي كتابة: الرقم ميرجعش لورا وميقفزش ---------- */
 const problems = [];
 if (process.env.ALLOW_JUMP !== '1') {
-  const oldDays = unNum(cell(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), 'days'));
+  // الحارس بيقارن بالرقم **المنشور على الموقع** (PUBLISHED_DAYS) مش بالرقم اللي في
+  // الملف. الفرق مهم: الملف على main بيتأخر لما يتدمج فرع قديم شايل رقمه القديم،
+  // وكان الحارس بيقرا الرجوع الطبيعي (٤١ ← ٣٩ لأن الوقت عدّى) كإنه قفزة ويقفل النشر
+  // كله. اللايف هو اللي الزائر شايفه، وهو المرجع الصح.
+  const liveRaw = process.env.PUBLISHED_DAYS;
+  const fromLive = liveRaw != null && String(liveRaw).trim() !== '';
+  const oldDays = fromLive
+    ? unNum(liveRaw)
+    : unNum(cell(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), 'days'));
+  const src = fromLive ? 'المنشور' : 'الملف';
   if (Number.isFinite(oldDays)) {
-    if (parts.days > oldDays) problems.push('العدد رجع لورا: ' + oldDays + ' → ' + parts.days + ' (بيقل يوم كل يوم، مبيزيدش)');
-    else if (oldDays - parts.days > 1) problems.push('العدد قفز: ' + oldDays + ' → ' + parts.days + ' (أكتر من يوم في مرة)');
+    if (parts.days > oldDays) problems.push('العدد رجع لورا (' + src + '): ' + oldDays + ' → ' + parts.days + ' (بيقل يوم كل يوم، مبيزيدش)');
+    else if (oldDays - parts.days > 1) problems.push('العدد قفز (' + src + '): ' + oldDays + ' → ' + parts.days + ' (أكتر من يوم في مرة)');
   }
 }
 if (problems.length) {

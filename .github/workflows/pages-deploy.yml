@@ -29,6 +29,11 @@ on:
     - cron: '45 17 * * *'
       timezone: 'Africa/Cairo'
   workflow_dispatch:
+    inputs:
+      allow_jump:
+        description: 'اسمح بقفزة في العداد (ALLOW_JUMP=1) — للتصحيح المقصود بس'
+        required: false
+        default: 'false'
 
 permissions:
   contents: read
@@ -59,7 +64,18 @@ jobs:
       - name: Render today's numbers into the HTML
         env:
           TZ: Africa/Cairo
-        run: node tools/static/render.mjs
+          ALLOW_JUMP: ${{ inputs.allow_jump || 'false' }}
+        run: |
+          # الحارس بيقارن بالرقم المنشور على الموقع مش بالرقم اللي في الملف: الملف على
+          # main بيتأخر لما يتدمج فرع قديم، والرجوع الطبيعي (٤١ ← ٣٩) كان بيتقري كقفزة
+          # ويقفل النشر. لو اللايف مش راضي يرد، الحارس بيرجع للملف زي الأول.
+          PUBLISHED_DAYS=$(curl -s --max-time 15 https://ramadankarym.github.io/ | grep -o 'id="days"[^>]*>[^<]*' | head -1 | sed 's/.*>//') || true
+          export PUBLISHED_DAYS
+          echo "الرقم المنشور على اللايف: ${PUBLISHED_DAYS:-'(مش راضي أقراه — هقارن بالملف)'}"
+          if [ "$ALLOW_JUMP" = "1" ]; then
+            echo "ALLOW_JUMP=1 — القفزة مسموحة بقرار صريح."
+          fi
+          node tools/static/render.mjs
 
       - name: Preflight before publishing anything
         run: node tools/preflight.mjs

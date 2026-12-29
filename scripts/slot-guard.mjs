@@ -57,6 +57,41 @@ if (out) appendFileSync(out, `alerts<<EOF\n${alerts.join('\n')}\nEOF\n`);
 if (alerts.length) {
   console.log(`ALERT ${alerts.length} سلوت في الخطر:`);
   for (const a of alerts) console.log('  ' + a);
+  if (process.argv.includes('--issue')) await openIssue(alerts);
   process.exit(2);
 }
 console.log(`OK: مفيش سلوت في الخطر خلال ${WINDOW_MIN} دقيقة`);
+
+async function openIssue(list) {
+  const token = process.env.GITHUB_TOKEN;
+  const repo = process.env.GITHUB_REPOSITORY;
+  if (!token || !repo) { console.log('مفيش توكن/ريبو — الإنذار طبع في اللوج بس'); return; }
+  const body = [
+    'الحارس لقى سلوت على بُعد ٢٠ دقيقة أو أقل ولسه مش مجدول ولا منشور:',
+    '',
+    '```',
+    ...list,
+    '```',
+    '',
+    'الخطوة: افتح schedule/posts.json على main، تأكد من السطر، وشغّل schedule-facebook-posts بـ dry_run=false.',
+    'ولو السطر عليه publish_now: true هينشر فورًا مهما كان التأخير.',
+  ].join('\n');
+  const res = await fetch(`https://api.github.com/repos/${repo}/issues`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      title: `سلوت في الخطر — ${new Date().toISOString().slice(0, 16)}Z`,
+      body,
+    }),
+  });
+  if (res.ok) {
+    const j = await res.json();
+    console.log('ISSUE ' + j.html_url);
+  } else {
+    console.log('تعذر فتح Issue: HTTP ' + res.status + ' ' + (await res.text()).slice(0, 200));
+  }
+}
