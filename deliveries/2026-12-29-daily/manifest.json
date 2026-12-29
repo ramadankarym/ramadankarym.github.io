@@ -24,12 +24,12 @@
   {
    "path": "reel.mp4",
    "kind": "video",
-   "sha256": "04e987eab697ebe07ccdc17883d30fb7c7477d6751dd12134871142baea4ef9c"
+   "sha256": "e66ee4597028c1fe7147ff581db463aa84cca2765f2c6ccd8b5f83fc7a57b071"
   },
   {
    "path": "reel_4x5.mp4",
    "kind": "video",
-   "sha256": "0664a1691c4431cbf0dffa37f2ff0cd3a5e1cf03b9a9daf058d53144c9a24d62"
+   "sha256": "44f19a03b45a16ee466ca9739e8e85a7d70f56278025905183b62a100bda10e8"
   },
   {
    "path": "voice.wav",
@@ -177,15 +177,15 @@
    "file_16x9": "yt_cover_1229_1280x720.png",
    "file_9x16": "yt_cover_1229_1080x1920.png"
   },
-  "style": "cinematic-1",
-  "clip": "Pexels 40974026",
-  "logo_mode": "end_card_only"
+  "style": "cards-6-28dec",
+  "motion": "continuous (glow+particles+text entrance+badge shimmer)"
  },
  "credits": {
   "clips": "كروت المشروع · لقطة: Pexels (40974026)",
   "audio": null,
   "fonts": "Tajawal · Noto Naskh · Lalezar (SIL OFL)",
-  "audio_absent_reason": "لا يوجد تراك خارجي — التعليق بصوت رمضان كريم (Achird)"
+  "audio_absent_reason": "لا يوجد تراك خارجي — التعليق بصوت رمضان كريم (Achird)",
+  "clips_absent_reason": "ريل كروت من تصميمنا (قالب ٢٨ ديسمبر) — مفيش لقطات ستوك خام"
  },
  "delivery_items": [
   {
@@ -288,5 +288,20 @@
   "tiktok": "reel.mp4",
   "youtube": "reel.mp4",
   "youtube_cover": "yt_cover_1229_1280x720.png"
+ },
+ "signoffs": {
+  "builder": {
+   "at": "2026-12-29T17:28:37+02:00",
+   "by": "task-agent (Content system)",
+   "files": {
+    "reel.mp4": "e66ee4597028c1fe7147ff581db463aa84cca2765f2c6ccd8b5f83fc7a57b071",
+    "reel_4x5.mp4": "44f19a03b45a16ee466ca9739e8e85a7d70f56278025905183b62a100bda10e8",
+    "voice.wav": "941926bd1e4e5ce29b7b239d9066c34722bd88e40d7df66dc72abf036345fa52",
+    "page_card.png": "08738ccfa1569795f221dd842740ce32e0da6b90b1c981ae2250ebf81b6ea7b5",
+    "story.png": "363492079683eb0e29914d3f52774b65fbc49029720db08222a3f65b6ef1e886",
+    "yt_cover_1229_1280x720.png": "d08c7f795cb133f66a36cca59c28b2c72032d125960311bb8958811d2e1c153a",
+    "yt_cover_1229_1080x1920.png": "45aa76b491139e08005064e99fcb6fd0aa45ad613d9bf6ab80b9b178c3aaaf8a"
+   }
+  }
  }
 }
