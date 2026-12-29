@@ -336,8 +336,9 @@
   },
   "text": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
-   "at": "2026-12-29T20:24:00+02:00",
-   "text_sha256": "2c9e5a31c1d9589932cf188f0d7c1dfc93a3d4bf08d247947f50f9e464b59784"
+   "at": "2026-12-29T22:05:00+02:00",
+   "sha256": "be09b7ee136ab41b137d9b002f1b92b61455ffa6c836f9530ba76039bd04d26d",
+   "text_sha256": "be09b7ee136ab41b137d9b002f1b92b61455ffa6c836f9530ba76039bd04d26d"
   }
  },
  "script_rules": {
