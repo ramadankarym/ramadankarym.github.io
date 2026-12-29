@@ -1504,6 +1504,84 @@ def check_design_link(pkg, manifest, opts):
                   ["لينك التصميم جذر الموقع ✓"])
 
 
+def check_end_link(pkg, manifest, opts):
+    """لينك كارت النهاية: ذهبي، تحت الكلام الختامي مباشرة (حمادة ٢٩ ديسمبر ٢٠٢٦ ٩:٣٩ م).
+    بيقرا مكان اللينك من reel/template-lock.md ويقيس لون البكسلات في الشريط ده
+    على آخر فريم — مش بيثق في إعلان."""
+    import os as _os
+    import tempfile as _tf
+    details, ok = [], True
+    fmt = manifest.get("format") or {}
+    eff = str(fmt.get("rules_effective_from") or "").strip()
+    pkg_date = str(manifest.get("package_id") or "")[:10]
+    if eff and pkg_date and pkg_date < eff:
+        return Result("end_link", "لينك النهاية ذهبي تحت الختام", True,
+                      [f"القاعدة سارية من {eff} — الباقة {pkg_date} قبلها، مش منطبقة"],
+                      fatal=False)
+    root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+    lock_p = _os.path.join(root, "reel/template-lock.md")
+    if not _os.path.exists(lock_p):
+        return Result("end_link", "لينك النهاية ذهبي تحت الختام", False,
+                      ["مفيش reel/template-lock.md — مش قادر أعرف مكان اللينك"],
+                      fix="حط reel/template-lock.md في الريبو")
+    txt = open(lock_p, encoding="utf-8").read()
+    m = re.search(r"```json\n(.*?)```", txt, re.S)
+    try:
+        lock = json.loads(m.group(1))
+        y0, y1 = lock["end"]["link"]
+    except Exception as e:
+        return Result("end_link", "لينك النهاية ذهبي تحت الختام", False,
+                      [f"مش قادر أقرا مكان اللينك من القالب: {e}"],
+                      fix="تأكد إن end.link موجود في JSON القالب")
+    reel = None
+    for it in (manifest.get("files") or []):
+        if it.get("path", "").endswith(".mp4") and "4x5" not in it.get("path", ""):
+            reel = it["path"]
+            break
+    if not reel:
+        return Result("end_link", "لينك النهاية ذهبي تحت الختام", False,
+                      ["مفيش ريل ٩:١٦"], fix="أعلن reel.mp4 في المانيفست")
+    path = str((pkg / reel).resolve())
+    code, out, err = run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                          "-of", "csv=p=0", path])
+    try:
+        dur = float(out.strip().splitlines()[0])
+    except Exception:
+        return Result("end_link", "لينك النهاية ذهبي تحت الختام", False,
+                      ["مش قادر أقرا مدة الريل"], fix="اتأكد إن reel.mp4 سليم")
+    tmp = _tf.mkdtemp(prefix="gate_endlink_")
+    frame = _os.path.join(tmp, "end.png")
+    run(["ffmpeg", "-v", "error", "-y", "-ss", "%.2f" % max(0.0, dur - 0.4), "-i", path,
+         "-frames:v", "1", frame])
+    try:
+        from PIL import Image
+        import numpy as _np
+        a = _np.asarray(Image.open(frame).convert("RGB"), dtype=_np.int16)
+        H = a.shape[0]
+        k = H / 1920.0
+        band = a[int(y0 * k):int(y1 * k) + int(40 * k), :, :]
+        if band.size == 0:
+            raise RuntimeError("شريط اللينك فاضي")
+        r, g, b = band[:, :, 0], band[:, :, 1], band[:, :, 2]
+        gold = (r > 150) & (g > 110) & (b < 140) & ((r - b) > 40)
+        white = (r > 200) & (g > 200) & (b > 200)
+        ng, nw = int(gold.sum()), int(white.sum())
+        details.append(f"الشريط {int(y0)}–{int(y1)}: ذهبي {to_int_ar(ng)} بكسل · أبيض {to_int_ar(nw)} بكسل")
+        if ng < 300:
+            ok = False
+            details.append("مفيش لينك ذهبي في شريط النهاية — لازم ذهبي تحت الكلام الختامي")
+        elif nw > ng:
+            ok = False
+            details.append("اللينك في شريط النهاية مش ذهبي (بكسلات أبيض أكتر من الذهبي)")
+        else:
+            details.append("اللينك ذهبي تحت الكلام الختامي ✓")
+    except Exception as e:
+        ok = False
+        details.append(f"مش قادر أقيس لون اللينك: {e}")
+    return Result("end_link", "لينك النهاية ذهبي تحت الختام", ok, details,
+                  fix="ارسم اللينك بلون GOLD وحجم أوضح تحت سطر الختام مباشرة")
+
+
 def check_files(pkg, manifest):
     """سلامة الملفات: موجودة وبصمتها مطابقة."""
     details = []
@@ -2369,6 +2447,7 @@ def main(argv=None):
         check_voice_labels(pkg, manifest, opts),
         check_group_rule(pkg, manifest, opts),
         check_design_link(pkg, manifest, opts),
+        check_end_link(pkg, manifest, opts),
         check_coverage(pkg, manifest),
         check_numbers_all(pkg, manifest, opts),
         check_dates_all(pkg, manifest, opts),
