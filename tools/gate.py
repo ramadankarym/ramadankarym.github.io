@@ -1449,6 +1449,20 @@ def check_voice_labels(pkg, manifest, opts):
                   ["مفيش تسمية سورة ولا راوي ولا كريدت في النص المنطوق ✓"])
 
 
+def check_group_rule(pkg, manifest, opts):
+    """بوست الجروب نص لوحده من غير صورة (reel/publish-rules.md — حمادة ٢١ ديسمبر و٢٩ ديسمبر ٧:٤٥ م)."""
+    pf = manifest.get("platform_files") or {}
+    imgs = (".png", ".jpg", ".jpeg", ".webp")
+    bad = [k for k, v in pf.items() if "group" in str(k).lower() and str(v).lower().endswith(imgs)]
+    if bad:
+        return Result("group_rule", "بوست الجروب نص من غير صورة", False,
+                      ["معلن صورة للجروب: " + "، ".join(bad),
+                       "قاعدة حمادة: الجروب كابشن بس — مفيش كارت جروب ولا صورة"],
+                      fix="شيل مدخل الجروب من platform_files، وسيب الكارت للصفحة بس")
+    return Result("group_rule", "بوست الجروب نص من غير صورة", True,
+                  ["مفيش صورة معلنة للجروب — كابشن بس ✓"])
+
+
 def check_files(pkg, manifest):
     """سلامة الملفات: موجودة وبصمتها مطابقة."""
     details = []
@@ -2312,6 +2326,7 @@ def main(argv=None):
         check_text_lead(pkg, manifest, opts),
         check_format_rules(pkg, manifest, opts),
         check_voice_labels(pkg, manifest, opts),
+        check_group_rule(pkg, manifest, opts),
         check_coverage(pkg, manifest),
         check_numbers_all(pkg, manifest, opts),
         check_dates_all(pkg, manifest, opts),
