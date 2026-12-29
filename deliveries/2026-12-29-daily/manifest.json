@@ -305,19 +305,19 @@
   },
   "proofreader": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
-   "at": "2026-12-29T17:45:00+02:00",
-   "caption_sha256": "a78f74ce7d6ce7a6d7b63884fb5128f6ea43bbb7927f7e0469f0baff08407ecb"
+   "at": "2026-12-29T18:22:00+02:00",
+   "caption_sha256": "4e07233f04e26ae1b4893cab5e1a731764cdd0ed223fa35c9429d20e95d58890"
   },
   "voice": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
-   "at": "2026-12-29T17:45:00+02:00",
+   "at": "2026-12-29T18:22:00+02:00",
    "script_sha256": "c8c45daf979b80f24a4d42484255676882862eb88bd6fac856d33402b22a9db8",
    "pace_ok": true
   },
   "text": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
-   "at": "2026-12-29T17:45:00+02:00",
-   "text_sha256": "4e28e95f2984459db95f49679f1d11d0da47f4b883e1ceb1cac76c3258850efa"
+   "at": "2026-12-29T18:22:00+02:00",
+   "text_sha256": "555c62eb3feb7a9f99f32656c91c523f241f066c3921e5bc0e7fdc84d209a055"
   }
  }
 }
