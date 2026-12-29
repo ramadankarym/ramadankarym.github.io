@@ -2,7 +2,8 @@ name: Instagram posts — نشر إنستجرام
 
 # كان ناقص في الريبو تمامًا: كل سلوت إنستجرام كان محتاج نشر يدوي.
 # بياخد نفس schedule/posts.json، والأنواع: ig_reel و ig_post.
-# Secrets المطلوبة: IG_TOKEN (سيستم يوزر عنده instagram_content_publish) و IG_USER_ID.
+# السر المستخدم: IG_SYSTEM_USER_TOKEN (سيستم يوزر عنده instagram_content_publish).
+# آي دي حساب إنستجرام للأعمال: 17841472181872884 (ramadankarym2027).
 on:
   schedule:
     - cron: '*/10 * * * *'
@@ -41,7 +42,7 @@ jobs:
 
       - name: Publish due Instagram entries
         env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_SYSTEM_USER_TOKEN }}
+          IG_USER_ID: 17841472181872884
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) || 'false' }}
         run: node scripts/instagram-posts.mjs
