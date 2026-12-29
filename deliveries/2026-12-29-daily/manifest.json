@@ -24,12 +24,12 @@
   {
    "path": "reel.mp4",
    "kind": "video",
-   "sha256": "f8805af3a19c72e959b0012710d85a6a0a8dfbfaa72afc3e2c12288ae3cb6072"
+   "sha256": "4c373a616b60920620fb11cd544a45bd748d48a3890704b3df7555b8c966e083"
   },
   {
    "path": "reel_4x5.mp4",
    "kind": "video",
-   "sha256": "218a787505995981a769dd9d30edf0eae9b889dc6e8e77932b635b41d31de522"
+   "sha256": "44de82e63a4753123ca92a809b90764b290d78a460bb97646d554d35249b1fef"
   },
   {
    "path": "voice.wav",
@@ -178,7 +178,8 @@
    "file_9x16": "yt_cover_1229_1080x1920.png"
   },
   "style": "cards-6-28dec",
-  "motion": "continuous (glow+particles+text entrance+badge shimmer)"
+  "motion": "continuous (glow+particles+text entrance+badge shimmer)",
+  "text_lead_seconds": 0.25
  },
  "credits": {
   "clips": null,
@@ -291,11 +292,11 @@
  },
  "signoffs": {
   "builder": {
-   "at": "2026-12-29T18:19:00+02:00",
+   "at": "2026-12-29T18:42:00+02:00",
    "by": "task-agent (Content system)",
    "files": {
-    "reel.mp4": "f8805af3a19c72e959b0012710d85a6a0a8dfbfaa72afc3e2c12288ae3cb6072",
-    "reel_4x5.mp4": "218a787505995981a769dd9d30edf0eae9b889dc6e8e77932b635b41d31de522",
+    "reel.mp4": "4c373a616b60920620fb11cd544a45bd748d48a3890704b3df7555b8c966e083",
+    "reel_4x5.mp4": "44de82e63a4753123ca92a809b90764b290d78a460bb97646d554d35249b1fef",
     "voice.wav": "941926bd1e4e5ce29b7b239d9066c34722bd88e40d7df66dc72abf036345fa52",
     "page_card.png": "08738ccfa1569795f221dd842740ce32e0da6b90b1c981ae2250ebf81b6ea7b5",
     "story.png": "0277a38b20eb8542fd72637472f12e19a88fec4efd641c031ad5a0f2243cc9ec",
