@@ -217,8 +217,10 @@ import contextlib
 import io
 import json as _json
 
-EXPECTED_CODES = ["files", "coverage", "numbers", "dates", "captions", "captiondecl", "pkgconfig", "charset", "logo", "audio",
-                  "pace", "sync", "signoff", "voicesign", "refnums", "errorlog"]
+EXPECTED_CODES = ["files", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
+                  "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
+                  "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
+                  "refnums", "reelcaption", "errorlog"]
 
 
 def _runner_codes():
@@ -240,8 +242,8 @@ def _runner_codes():
     return [r["code"] for r in data["results"]]
 
 
-value_case("الـrunner بينده ١٦ فحص بأسمائهم", EXPECTED_CODES, _runner_codes)
-value_case("عدد الفحوصات ١٦", 16, lambda: len(_runner_codes()))
+value_case("الـrunner بينده الفحوصات بأسمائهم", EXPECTED_CODES, _runner_codes)
+value_case("عدد الفحوصات = عدد الأسماء في القايمة", len(EXPECTED_CODES), lambda: len(_runner_codes()))
 
 
 def _pkg_with_gate_config():
