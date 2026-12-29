@@ -39,22 +39,22 @@
   {
    "path": "page_card.png",
    "kind": "image",
-   "sha256": "08738ccfa1569795f221dd842740ce32e0da6b90b1c981ae2250ebf81b6ea7b5"
+   "sha256": "655095e5f9550120c04d2336f801dfecb83df1916a0121f0994ec566003b00d2"
   },
   {
    "path": "story.png",
    "kind": "image",
-   "sha256": "a50233ad0f5f157fa60a101bf09ee5e2d18a878727b96a45fd4afec7785b3bad"
+   "sha256": "c67e1d570db46a20dde172424b6e4d5cc5d220379eeb6035477ca53447e6fa60"
   },
   {
    "path": "yt_cover_1229_1280x720.png",
    "kind": "image",
-   "sha256": "d08c7f795cb133f66a36cca59c28b2c72032d125960311bb8958811d2e1c153a"
+   "sha256": "aa6710357bbb8a89135156a8ba097fef65de874de5479f1715c7e838d73e64f1"
   },
   {
    "path": "yt_cover_1229_1080x1920.png",
    "kind": "image",
-   "sha256": "45aa76b491139e08005064e99fcb6fd0aa45ad613d9bf6ab80b9b178c3aaaf8a"
+   "sha256": "540d5c4ef342bb0a42ac193868e39401a920d88bd5b3350ef3a5d925dc866b44"
   }
  ],
  "caption_file": "cap_2045_reel.txt",
@@ -309,16 +309,16 @@
  },
  "signoffs": {
   "builder": {
-   "at": "2026-12-29T19:37:00+02:00",
+   "at": "2026-12-29T19:41:00+02:00",
    "by": "task-agent (Content system)",
    "files": {
     "reel.mp4": "0e948eb6824e3458050025161ff95f9d781f0a287685b1accfff4477270d726b",
     "reel_4x5.mp4": "2f5273e4c08f6380434fe55382b32977d835386f5b8dfff579d08f60df0e3840",
     "voice.wav": "ff1aa6a3c8ef37847b106979ab4ab6f469dd10e5afbfbb644517e069ab096568",
-    "page_card.png": "08738ccfa1569795f221dd842740ce32e0da6b90b1c981ae2250ebf81b6ea7b5",
-    "story.png": "a50233ad0f5f157fa60a101bf09ee5e2d18a878727b96a45fd4afec7785b3bad",
-    "yt_cover_1229_1280x720.png": "d08c7f795cb133f66a36cca59c28b2c72032d125960311bb8958811d2e1c153a",
-    "yt_cover_1229_1080x1920.png": "45aa76b491139e08005064e99fcb6fd0aa45ad613d9bf6ab80b9b178c3aaaf8a"
+    "page_card.png": "655095e5f9550120c04d2336f801dfecb83df1916a0121f0994ec566003b00d2",
+    "story.png": "c67e1d570db46a20dde172424b6e4d5cc5d220379eeb6035477ca53447e6fa60",
+    "yt_cover_1229_1280x720.png": "aa6710357bbb8a89135156a8ba097fef65de874de5479f1715c7e838d73e64f1",
+    "yt_cover_1229_1080x1920.png": "540d5c4ef342bb0a42ac193868e39401a920d88bd5b3350ef3a5d925dc866b44"
    }
   },
   "proofreader": {
