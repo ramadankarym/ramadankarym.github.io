@@ -65,7 +65,12 @@ jobs:
         env:
           TZ: Africa/Cairo
           ALLOW_JUMP: ${{ inputs.allow_jump || 'false' }}
-        run: node tools/static/render.mjs
+        run: |
+          if [ "$ALLOW_JUMP" = "1" ]; then
+            echo "ALLOW_JUMP=1 — القفزة مسموحة بقرار صريح. الرقم المنشور قبل الرندر:"
+            curl -s https://ramadankarym.github.io/ | grep -o 'id="days"[^>]*>[^<]*' | head -1 || true
+          fi
+          node tools/static/render.mjs
 
       - name: Preflight before publishing anything
         run: node tools/preflight.mjs
