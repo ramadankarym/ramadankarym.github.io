@@ -24,12 +24,12 @@
   {
    "path": "reel.mp4",
    "kind": "video",
-   "sha256": "e66ee4597028c1fe7147ff581db463aa84cca2765f2c6ccd8b5f83fc7a57b071"
+   "sha256": "f8805af3a19c72e959b0012710d85a6a0a8dfbfaa72afc3e2c12288ae3cb6072"
   },
   {
    "path": "reel_4x5.mp4",
    "kind": "video",
-   "sha256": "44f19a03b45a16ee466ca9739e8e85a7d70f56278025905183b62a100bda10e8"
+   "sha256": "be16fbe43d1defc24a7ba333dab2919532a8426f1e2dae09877e9ab4f212c60f"
   },
   {
    "path": "voice.wav",
@@ -294,8 +294,8 @@
    "at": "2026-12-29T17:28:37+02:00",
    "by": "task-agent (Content system)",
    "files": {
-    "reel.mp4": "e66ee4597028c1fe7147ff581db463aa84cca2765f2c6ccd8b5f83fc7a57b071",
-    "reel_4x5.mp4": "44f19a03b45a16ee466ca9739e8e85a7d70f56278025905183b62a100bda10e8",
+    "reel.mp4": "f8805af3a19c72e959b0012710d85a6a0a8dfbfaa72afc3e2c12288ae3cb6072",
+    "reel_4x5.mp4": "be16fbe43d1defc24a7ba333dab2919532a8426f1e2dae09877e9ab4f212c60f",
     "voice.wav": "941926bd1e4e5ce29b7b239d9066c34722bd88e40d7df66dc72abf036345fa52",
     "page_card.png": "08738ccfa1569795f221dd842740ce32e0da6b90b1c981ae2250ebf81b6ea7b5",
     "story.png": "363492079683eb0e29914d3f52774b65fbc49029720db08222a3f65b6ef1e886",
