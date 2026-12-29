@@ -1,0 +1,47 @@
+name: Instagram posts — نشر إنستجرام
+
+# كان ناقص في الريبو تمامًا: كل سلوت إنستجرام كان محتاج نشر يدوي.
+# بياخد نفس schedule/posts.json، والأنواع: ig_reel و ig_post.
+# Secrets المطلوبة: IG_TOKEN (سيستم يوزر عنده instagram_content_publish) و IG_USER_ID.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'تجربة من غير نشر'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-posts
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '22'
+
+      - name: Restore recorded post ids
+        run: |
+          if git fetch --depth=1 origin refs/heads/state/post-ids 2>/dev/null; then
+            git show FETCH_HEAD:schedule/post_ids_state.json > schedule/post_ids_state.json 2>/dev/null || true
+          fi
+
+      - name: Publish due Instagram entries
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) || 'false' }}
+        run: node scripts/instagram-posts.mjs
