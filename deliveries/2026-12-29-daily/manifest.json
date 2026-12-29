@@ -24,12 +24,12 @@
   {
    "path": "reel.mp4",
    "kind": "video",
-   "sha256": "67a8e22c91bfb6875bbd392fd4d7b79c242099723057a80cfcbc5b9e0d1bbbad"
+   "sha256": "b7c325dff1bbac8287f5ba81ecc1951b951ee2be5965cd5b284b867e9f8c3841"
   },
   {
    "path": "reel_4x5.mp4",
    "kind": "video",
-   "sha256": "1c92a47ebc99b06ccc6f139a1efbb5ad399e36bfc451bc70d7367fb659e3b4a3"
+   "sha256": "8c0815d53f5f9439eeeea231141cb6d47b10fb22bc2735889edd787b41640712"
   },
   {
    "path": "voice.wav",
@@ -180,7 +180,8 @@
   "style": "cards-6-28dec",
   "motion": "continuous (glow+particles+text entrance+badge shimmer)",
   "text_lead_seconds": 0.25,
-  "end_card": "logo كبير + بدون شارة + قص ٠٫٨ ث بعد آخر كلمة"
+  "end_card": "logo كبير + بدون شارة + قص ٠٫٨ ث بعد آخر كلمة",
+  "template_lock": "reel/template-lock.md"
  },
  "credits": {
   "clips": null,
@@ -293,11 +294,11 @@
  },
  "signoffs": {
   "builder": {
-   "at": "2026-12-29T18:48:00+02:00",
+   "at": "2026-12-29T18:54:00+02:00",
    "by": "task-agent (Content system)",
    "files": {
-    "reel.mp4": "67a8e22c91bfb6875bbd392fd4d7b79c242099723057a80cfcbc5b9e0d1bbbad",
-    "reel_4x5.mp4": "1c92a47ebc99b06ccc6f139a1efbb5ad399e36bfc451bc70d7367fb659e3b4a3",
+    "reel.mp4": "b7c325dff1bbac8287f5ba81ecc1951b951ee2be5965cd5b284b867e9f8c3841",
+    "reel_4x5.mp4": "8c0815d53f5f9439eeeea231141cb6d47b10fb22bc2735889edd787b41640712",
     "voice.wav": "941926bd1e4e5ce29b7b239d9066c34722bd88e40d7df66dc72abf036345fa52",
     "page_card.png": "08738ccfa1569795f221dd842740ce32e0da6b90b1c981ae2250ebf81b6ea7b5",
     "story.png": "0277a38b20eb8542fd72637472f12e19a88fec4efd641c031ad5a0f2243cc9ec",
