@@ -66,9 +66,14 @@ jobs:
           TZ: Africa/Cairo
           ALLOW_JUMP: ${{ inputs.allow_jump || 'false' }}
         run: |
+          # الحارس بيقارن بالرقم المنشور على الموقع مش بالرقم اللي في الملف: الملف على
+          # main بيتأخر لما يتدمج فرع قديم، والرجوع الطبيعي (٤١ ← ٣٩) كان بيتقري كقفزة
+          # ويقفل النشر. لو اللايف مش راضي يرد، الحارس بيرجع للملف زي الأول.
+          PUBLISHED_DAYS=$(curl -s --max-time 15 https://ramadankarym.github.io/ | grep -o 'id="days"[^>]*>[^<]*' | head -1 | sed 's/.*>//') || true
+          export PUBLISHED_DAYS
+          echo "الرقم المنشور على اللايف: ${PUBLISHED_DAYS:-'(مش راضي أقراه — هقارن بالملف)'}"
           if [ "$ALLOW_JUMP" = "1" ]; then
-            echo "ALLOW_JUMP=1 — القفزة مسموحة بقرار صريح. الرقم المنشور قبل الرندر:"
-            curl -s https://ramadankarym.github.io/ | grep -o 'id="days"[^>]*>[^<]*' | head -1 || true
+            echo "ALLOW_JUMP=1 — القفزة مسموحة بقرار صريح."
           fi
           node tools/static/render.mjs
 
