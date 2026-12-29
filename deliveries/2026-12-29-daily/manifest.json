@@ -310,19 +310,20 @@
   },
   "proofreader": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
-   "at": "2026-12-29T18:22:00+02:00",
-   "caption_sha256": "4e07233f04e26ae1b4893cab5e1a731764cdd0ed223fa35c9429d20e95d58890"
+   "at": "2026-12-29T19:08:00+02:00",
+   "caption_sha256": "86bbf6b00528c52814af700560e8e93667d5ba4b60f83b449ba5d901f8f00369"
   },
   "voice": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
-   "at": "2026-12-29T18:22:00+02:00",
+   "at": "2026-12-29T19:08:00+02:00",
    "script_sha256": "c8c45daf979b80f24a4d42484255676882862eb88bd6fac856d33402b22a9db8",
-   "pace_ok": true
+   "pace_ok": true,
+   "note": "2.81 كلمة/ث على الكلام (المرجع 2.3–3.0) · 2.18 على الريل كله · نسبة الكلام 84٪"
   },
   "text": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
-   "at": "2026-12-29T18:22:00+02:00",
-   "text_sha256": "555c62eb3feb7a9f99f32656c91c523f241f066c3921e5bc0e7fdc84d209a055"
+   "at": "2026-12-29T19:08:00+02:00",
+   "text_sha256": "249a98dc005b2067e24d227b9665529003dac6af8f73a531f04d7f257ee9f2fa"
   }
  },
  "script_rules": {
