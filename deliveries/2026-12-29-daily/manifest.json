@@ -2,12 +2,12 @@
  "package_id": "2026-12-29-daily",
  "arc": {
   "phase": "نزرع",
-  "day_in_phase": 3,
+  "day_in_phase": 4,
   "phase_days": 14,
-  "site_day": 19,
-  "badge": "نزرع · يوم ٣ من ١٤",
-  "yesterday_question": "إيه الحاجة اللي هتكمل عليها؟",
-  "note": "تالت يوم — من «كمّل» لـ«الكلمة»: نفس فكرة الاستمرار بس في اللسان."
+  "site_day": 20,
+  "badge": "نزرع",
+  "yesterday_question": "إيه آخر كلمة قلتها وندمت عليها؟",
+  "note": "رابع يوم — من «الكلمة» لـ«الصفحة»: نفس فكرة الإحسان في اللسان، بقت في القرآن."
  },
  "platforms": [
   "facebook_page",
@@ -29,7 +29,7 @@
   {
    "path": "reel_4x5.mp4",
    "kind": "video",
-   "sha256": "be16fbe43d1defc24a7ba333dab2919532a8426f1e2dae09877e9ab4f212c60f"
+   "sha256": "218a787505995981a769dd9d30edf0eae9b889dc6e8e77932b635b41d31de522"
   },
   {
    "path": "voice.wav",
@@ -44,7 +44,7 @@
   {
    "path": "story.png",
    "kind": "image",
-   "sha256": "363492079683eb0e29914d3f52774b65fbc49029720db08222a3f65b6ef1e886"
+   "sha256": "0277a38b20eb8542fd72637472f12e19a88fec4efd641c031ad5a0f2243cc9ec"
   },
   {
    "path": "yt_cover_1229_1280x720.png",
@@ -61,13 +61,13 @@
  "caption_files": {
   "cap_1900_story.txt": "9ce91c3114d4a9c4c36de9aa6135682e657335856a19ad2bb8bf919ee2705a22",
   "cap_2000_group.txt": "9a5c07dffafe2fda0525582690b5c2bfe424571cce30a15473b0ed4867522fbe",
-  "cap_2045_igreel.txt": "dbacff80c5571513c45f3e92811b9225ba46d4563667898a94f0b2438d644109",
-  "cap_2045_reel.txt": "a78f74ce7d6ce7a6d7b63884fb5128f6ea43bbb7927f7e0469f0baff08407ecb",
+  "cap_2045_igreel.txt": "089fc14f15228bf84f77f572e217f2777a2a8375964ec0a2e58a217f38fb87bf",
+  "cap_2045_reel.txt": "4e07233f04e26ae1b4893cab5e1a731764cdd0ed223fa35c9429d20e95d58890",
   "cap_2120_card.txt": "66e18b40f2bee329b5451673c2ac126552ebc81bb7cb11ee863901a20d3e7d87",
-  "cap_2200_tiktok.txt": "e669a777a0a8695e1578621718bbf344259daf126db5fbabc0b9e8238fe877c8",
+  "cap_2200_tiktok.txt": "7eb0685cd9292dcf09d2edead061ebb70eb04f5f97e88a251e0c3b079e45653a",
   "cap_2215_igcard.txt": "8ba0d486802fc708d83228f48a2ca4ae95135735a505d2f8860f260ed67a4bdf",
-  "cap_wa_channel.txt": "06fa47658650db2d2160b8bd88ee91b9953bc1bcea94b47f4bbe3a262507ed94",
-  "m25_shorts_desc.txt": "3965c687c97ecd718075dc53391d92dbbf9e69bdb18c07a40f095a72537fbffe"
+  "cap_wa_channel.txt": "549f0a9fe11ad7eef36d0253a13f301b517451400979f2f52525ea836ce21d0b",
+  "m25_shorts_desc.txt": "0937d8ba1298f79eb6f2e59b1441a3318e50ac87ca4b055adf697e58a32908fb"
  },
  "voice": {
   "script": "مهمتك النهاردة قبل رمضان: اقرأ صفحة من القرآن. صفحة واحدة مش كتير، بس هي اللي بتفرق. إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ. القرآن بيوريك الطريق الصح. باقي تسعة وتلاتين يوم على رمضان. هتقرا إيه النهاردة؟ كل عام وأنتم بخير، ورمضان كريم.",
@@ -181,11 +181,11 @@
   "motion": "continuous (glow+particles+text entrance+badge shimmer)"
  },
  "credits": {
-  "clips": "كروت المشروع · لقطة: Pexels (40974026)",
+  "clips": null,
   "audio": null,
   "fonts": "Tajawal · Noto Naskh · Lalezar (SIL OFL)",
   "audio_absent_reason": "لا يوجد تراك خارجي — التعليق بصوت رمضان كريم (Achird)",
-  "clips_absent_reason": "ريل كروت من تصميمنا (قالب ٢٨ ديسمبر) — مفيش لقطات ستوك خام"
+  "clips_absent_reason": "الباقة كلها كروت من تصميمنا (قالب ٢٨ ديسمبر) — مفيش لقطات ستوك"
  },
  "delivery_items": [
   {
@@ -291,14 +291,14 @@
  },
  "signoffs": {
   "builder": {
-   "at": "2026-12-29T17:28:37+02:00",
+   "at": "2026-12-29T18:19:00+02:00",
    "by": "task-agent (Content system)",
    "files": {
     "reel.mp4": "f8805af3a19c72e959b0012710d85a6a0a8dfbfaa72afc3e2c12288ae3cb6072",
-    "reel_4x5.mp4": "be16fbe43d1defc24a7ba333dab2919532a8426f1e2dae09877e9ab4f212c60f",
+    "reel_4x5.mp4": "218a787505995981a769dd9d30edf0eae9b889dc6e8e77932b635b41d31de522",
     "voice.wav": "941926bd1e4e5ce29b7b239d9066c34722bd88e40d7df66dc72abf036345fa52",
     "page_card.png": "08738ccfa1569795f221dd842740ce32e0da6b90b1c981ae2250ebf81b6ea7b5",
-    "story.png": "363492079683eb0e29914d3f52774b65fbc49029720db08222a3f65b6ef1e886",
+    "story.png": "0277a38b20eb8542fd72637472f12e19a88fec4efd641c031ad5a0f2243cc9ec",
     "yt_cover_1229_1280x720.png": "d08c7f795cb133f66a36cca59c28b2c72032d125960311bb8958811d2e1c153a",
     "yt_cover_1229_1080x1920.png": "45aa76b491139e08005064e99fcb6fd0aa45ad613d9bf6ab80b9b178c3aaaf8a"
    }
