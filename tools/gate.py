@@ -1334,6 +1334,101 @@ def check_text_lead(pkg, manifest, opts):
                   fix="النص لازم يظهر في نفس لحظة أول كلمة (±٠٫٠٥ ث) — قرار Main ٢٩ ديسمبر ٧:٣٦ م")
 
 
+FORMAT_RULES_PATH = "reel/format-rules.md"
+
+
+def check_format_rules(pkg, manifest, opts):
+    """قواعد الفورمات (reel/format-rules.md — قرار Main ٢٩ ديسمبر ٧:٣٥ م):
+    الطول ١٢–١٥ ث، سطرين على الكارت كحد أقصى، وتغيير بصري حقيقي في أول ثانيتين.
+    الباقي إعلان في المانيفست."""
+    import os as _os
+    import tempfile as _tf
+    details, ok = [], True
+    root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+    if not _os.path.exists(_os.path.join(root, FORMAT_RULES_PATH)):
+        ok = False
+        details.append("ملف القواعد مش موجود: " + FORMAT_RULES_PATH)
+    else:
+        details.append("ملف القواعد موجود: " + FORMAT_RULES_PATH + " ✓")
+    fmt = manifest.get("format") or {}
+    if not fmt:
+        ok = False
+        details.append("مفيش format في المانيفست — القواعد لازم تتعلن")
+    reel = None
+    for it in (manifest.get("files") or []):
+        if it.get("path", "").endswith(".mp4") and "4x5" not in it.get("path", ""):
+            reel = it["path"]
+            break
+    if not reel:
+        return Result("format_rules", "قواعد الفورمات", False,
+                      details + ["مفيش ريل ٩:١٦ في files[]"],
+                      fix="أعلن reel.mp4 في المانيفست")
+    path = str((pkg / reel).resolve())
+    code, out, err = run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                          "-of", "csv=p=0", path])
+    try:
+        dur = float(out.strip().splitlines()[0])
+    except Exception:
+        return Result("format_rules", "قواعد الفورمات", False,
+                      details + ["مش قادر أقرا مدة الريل: " + reel],
+                      fix="اتأكد إن reel.mp4 ملف فيديو سليم")
+    serial = fmt.get("serial_story") is True
+    if dur < 12.0 or dur > 15.0:
+        if serial:
+            details.append("الطول %.2f ث برّه ١٢–١٥ — مسلسل قصصي معلن، مستثنى" % dur)
+        else:
+            ok = False
+            details.append("الطول %.2f ث برّه ١٢–١٥ ث (القاعدة ١)" % dur)
+    else:
+        details.append("الطول %.2f ث داخل ١٢–١٥ ✓" % dur)
+
+    lines = fmt.get("card_lines")
+    if not isinstance(lines, list) or not lines:
+        ok = False
+        details.append("مفيش format.card_lines — عدد سطور النص لكل كارت (القاعدة ٣)")
+    else:
+        try:
+            bad = [i + 1 for i, v in enumerate(lines) if int(v) > 2]
+        except (TypeError, ValueError):
+            bad = []
+            ok = False
+            details.append("format.card_lines فيه قيمة مش رقم")
+        if bad:
+            ok = False
+            details.append("كروت فيها أكتر من سطرين: " + "، ".join("كارت %d" % b for b in bad))
+        else:
+            details.append("كل الكروت ≤ سطرين (%d كارت) ✓" % len(lines))
+
+    # الحركة في أول ثانيتين: فريم ٠٫٢ مقابل فريم ٢٫٠
+    tmp = _tf.mkdtemp(prefix="gate_fmt_")
+    fr = []
+    for ts in (0.2, 2.0):
+        o = _os.path.join(tmp, "f_%s.png" % ts)
+        run(["ffmpeg", "-v", "error", "-y", "-ss", "%.2f" % ts, "-i", path, "-frames:v", "1", o])
+        fr.append(o)
+    try:
+        from PIL import Image
+        import numpy as _np
+        a = _np.asarray(Image.open(fr[0]).convert("RGB"), dtype=_np.int16)
+        b = _np.asarray(Image.open(fr[1]).convert("RGB"), dtype=_np.int16)
+        if a.shape != b.shape:
+            ok = False
+            details.append("فريم ٠٫٢ وفريم ٢٫٠ مقاسهم مختلف")
+        else:
+            diff = _np.abs(a - b).mean()
+            changed = float((_np.abs(a - b).max(axis=2) > 12).mean() * 100)
+            if diff < 1.5 and changed < 1.0:
+                ok = False
+                details.append("مفيش تغيير بصري في أول ثانيتين: فرق الفريم %.2f (لازم ≥ ١٫٥) و%.1f٪ بكسل متغير (لازم ≥ ١٪)" % (diff, changed))
+            else:
+                details.append("تغيير بصري في أول ثانيتين: فرق الفريم %.2f · %.1f٪ بكسل متغير ✓" % (diff, changed))
+    except Exception as e:
+        ok = False
+        details.append("مش قادر أقارن الفريمين: %s" % e)
+    return Result("format_rules", "قواعد الفورمات (١٢–١٥ ث · سطرين · حركة)", ok, details,
+                  fix="اقرا reel/format-rules.md، وظبط الطول والكروت والحركة، وأعلن format في المانيفست")
+
+
 def check_files(pkg, manifest):
     """سلامة الملفات: موجودة وبصمتها مطابقة."""
     details = []
@@ -2195,6 +2290,7 @@ def main(argv=None):
         check_files(pkg, manifest),
         check_script_rules(pkg, manifest, opts),
         check_text_lead(pkg, manifest, opts),
+        check_format_rules(pkg, manifest, opts),
         check_coverage(pkg, manifest),
         check_numbers_all(pkg, manifest, opts),
         check_dates_all(pkg, manifest, opts),
