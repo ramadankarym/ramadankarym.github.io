@@ -15,8 +15,10 @@ WT = json.load(open('/downloads/site/reel/word-timings.json', encoding='utf-8'))
 CARD_FIRST = {}
 for _w in WT:
     CARD_FIRST.setdefault(_w['card'], _w['start'])
-LEAD = 0.2
-CUTS = [round(CARD_FIRST[i + 1] - LEAD, 3) for i in range(6)] + [19.706]
+LEAD = 0.0
+TOTAL = round(WT[-1]['end'] + 0.8, 3)
+NCARDS = 5
+CUTS = [max(0.0, round(CARD_FIRST[i + 1] - LEAD, 3)) for i in range(NCARDS)] + [TOTAL]
 def _widx(n):
     return WT[n]['start'] - LEAD
 MIN_CLEAR = LOCK['min_clearance']
@@ -30,14 +32,11 @@ WHITE = (255, 255, 255)
 
 FPS = 30
 SCENES = [
-    {"kind": "card", "cap": "صفحة واحدة مش كتير",
-     "lines": ["مهمتك النهاردة", "قبل رمضان:", "اقرأ صفحة من القرآن"], "src": "", "hs": 78},
     {"kind": "card", "cap": "", "font": "naskh",
      "lines": ["إِنَّ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ ..."], "src": "سورة الإسراء ٩", "hs": 86},
-    {"kind": "card", "cap": "اقرا صفحة النهاردة",
-     "lines": ["القرآن بيوريك", "الطريق الصح"], "src": "", "hs": 84},
+    {"kind": "card", "cap": "", "lines": ["كل ما تتوه،", "ارجع للقرآن"], "src": "", "hs": 118},
     {"kind": "number", "label": "باقي", "number": "٣٩", "unit": "يوم على رمضان"},
-    {"kind": "card", "cap": "", "lines": ["هتقرا إيه", "النهاردة؟"], "src": "", "hs": 104},
+    {"kind": "card", "cap": "", "lines": ["ابدأ بصفحة", "النهاردة"], "src": "", "hs": 108},
     {"kind": "end", "share": "ابعت الريل لحد محتاجها"},
 ]
 BADGE = "نزرع"
@@ -77,10 +76,9 @@ def build_layers(i, W, H, K):
         n = len(sc["lines"])
         lh = int(LOCK['card']['headline_line'] * (1.0 if sc.get("font") != "naskh" else 1.2))
         y0 = int(LOCK['card']['headline_center'] * K) - (n * lh) // 2
-        HOOK_T = [_widx(0) - CUTS[0], _widx(2) - CUTS[0], _widx(4) - CUTS[0]]
         for j, ln in enumerate(sc["lines"]):
             f = fit(ln, fp, W - 200, min(sc["hs"], LOCK["sizes"]["headline"]))
-            tin = HOOK_T[j] if i == 0 else (0.0 if j == 0 else 0.35)
+            tin = 0.0 if j == 0 else 0.35
             out.append((text_img(ln, f, GOLD), None, y0 + j * lh, tin))
         if sc["src"]:
             f = fit(sc["src"], FNS, W - 300, 40)
@@ -139,7 +137,7 @@ def main():
               rnd.uniform(0.25, 0.7), rnd.choice([1.5, 2, 2.5, 3])) for _ in range(46)]
 
     # طبقات النص لكل مشهد + تحقق المسافة ٤٠ بكسل عن أي زخرفة
-    layers = [build_layers(i, W, H, K) for i in range(6)]
+    layers = [build_layers(i, W, H, K) for i in range(len(SCENES))]
     for i, ls in enumerate(layers):
         for (img, _x, y, _t) in ls:
             y0, y1 = y, y + img.height
@@ -157,7 +155,7 @@ def main():
     maxf = int(sys.argv[3]) if len(sys.argv) > 3 else total
     for f in range(min(total, maxf)):
         t = f / FPS
-        i = max(0, min(5, sum(1 for c in CUTS[1:6] if t >= c)))
+        i = max(0, min(len(SCENES) - 1, sum(1 for c in CUTS[1:-1] if t >= c)))
         base = (bge if SCENES[i]["kind"] == "end" else bgc).copy()
         d = ImageDraw.Draw(base, "RGBA")
         # هالة متحركة
@@ -188,7 +186,7 @@ def main():
         for (limg, _x, y, tin) in layers[i]:
             if loc < tin:
                 continue
-            p = min(1.0, (loc - tin) / 0.25)
+            p = min(1.0, (loc - tin) / 0.10)
             ease = 1 - (1 - p) ** 3
             alpha = int(255 * ease)
             dy = int((1 - ease) * 26) + int(4 * (loc - tin) * 0.5)  # صعود + انزلاق هادي

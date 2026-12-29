@@ -1269,7 +1269,7 @@ def check_script_rules(pkg, manifest, opts):
 
 
 def check_text_lead(pkg, manifest, opts):
-    """المكتوب يسبق المنطوق: كل كارت لازم يظهر قبل أول كلمة فيه بـ٠٫٢٥ ث (حد أقصى ٠٫٤).
+    """المكتوب يقع على الكلمة: كل كارت لازم يظهر في نفس لحظة أول كلمة فيه (±٠٫٠٥ ث). قرار Main ٢٩ ديسمبر ٧:٣٦ م.
     بيقيس من الفيديو نفسه: أول فريم فيه نص دهبي في منطقة الكارت مقابل توقيت أول كلمة."""
     import subprocess as _sp
     import tempfile as _tf
@@ -1319,19 +1319,19 @@ def check_text_lead(pkg, manifest, opts):
             if gold(t) > thr:
                 appear = t
                 break
-            t += 0.1
+            t += 0.02
         if appear is None:
             details.append("كارت %s: النص مش ظاهر قبل كلمته" % (i + 1))
             ok = False
             continue
         lead = w - appear
-        flag = "" if 0.05 <= lead <= 0.45 else "  ← مرفوض"
-        if not (0.05 <= lead <= 0.45):
+        flag = "" if -0.05 <= lead <= 0.05 else "  ← مرفوض"
+        if not (-0.05 <= lead <= 0.05):
             ok = False
         details.append("كارت %s: النص ظهر %.2f · أول كلمة %.2f · الفرق %.2f%s"
                        % (i + 1, appear, w, lead, flag))
-    return Result("text_lead", "المكتوب يسبق المنطوق (٠٫٢٥ ث)", ok, details,
-                  fix="قدّم أو أخّر ظهور الكارت بحيث يبقى ٠٫٢٥ ث قبل أول كلمة — مش أكتر من ٠٫٤")
+    return Result("text_lead", "المكتوب يقع على الكلمة (٠٫٠)", ok, details,
+                  fix="النص لازم يظهر في نفس لحظة أول كلمة (±٠٫٠٥ ث) — قرار Main ٢٩ ديسمبر ٧:٣٦ م")
 
 
 def check_files(pkg, manifest):
