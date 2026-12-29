@@ -1429,6 +1429,26 @@ def check_format_rules(pkg, manifest, opts):
                   fix="اقرا reel/format-rules.md، وظبط الطول والكروت والحركة، وأعلن format في المانيفست")
 
 
+LABEL_WORDS = ["سورة", "الإسراء", "البخاري", "مسلم", "الترمذي", "راوي", "حقوق", "CC BY"]
+
+
+def check_voice_labels(pkg, manifest, opts):
+    """التسميات والكريدت كتابة على الشاشة بس (reel/script-rules.md بند ٥ — حمادة ٢٩ ديسمبر ٧:٤١ م):
+    اسم السورة/الراوي/الكريدت ممنوع يتقال في الفويس."""
+    script = ((manifest.get("voice") or {}).get("script") or "").strip()
+    if not script:
+        return Result("voice_labels", "التسميات والكريدت مش منطوقة", True,
+                      ["مفيش voice.script — مفيش نطق يتفحص"], fatal=False)
+    hits = [w for w in LABEL_WORDS if w in script]
+    if hits:
+        return Result("voice_labels", "التسميات والكريدت مش منطوقة", False,
+                      ["السكريبت المنطوق فيه تسمية/كريدت: " + "، ".join(hits),
+                       "التسمية تتكتب على الشاشة بس — اسم السورة والراوي والكريدت متنطقش"],
+                      fix="شيل التسمية من voice.script وسيبها في screen_text بس")
+    return Result("voice_labels", "التسميات والكريدت مش منطوقة", True,
+                  ["مفيش تسمية سورة ولا راوي ولا كريدت في النص المنطوق ✓"])
+
+
 def check_files(pkg, manifest):
     """سلامة الملفات: موجودة وبصمتها مطابقة."""
     details = []
@@ -2291,6 +2311,7 @@ def main(argv=None):
         check_script_rules(pkg, manifest, opts),
         check_text_lead(pkg, manifest, opts),
         check_format_rules(pkg, manifest, opts),
+        check_voice_labels(pkg, manifest, opts),
         check_coverage(pkg, manifest),
         check_numbers_all(pkg, manifest, opts),
         check_dates_all(pkg, manifest, opts),

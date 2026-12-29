@@ -62,7 +62,7 @@
   "cap_1900_story.txt": "84c4520430318e9cdfcbb255c12ed5da495ab3f88efcfbb313203e946c9bb5d1",
   "cap_2000_group.txt": "c8087bbf44ceb0190643ca1eec8d06e37bb603812cb52e650003fcf26868562f",
   "cap_2045_igreel.txt": "0c1c0ca3abee32ccc04450545068fdd04782c6762b551396bfac0ceac914460b",
-  "cap_2045_reel.txt": "26a7d832abef0be789c549daf3d0362591f83dbe8fed0d67777b33d8b4f744d1",
+  "cap_2045_reel.txt": "1b1a1116d15bc6473fb00681d1169b9856437953c341b5191f5adef34b5cb813",
   "cap_2120_card.txt": "1f56630ed9a3743434bfbf935860e48bfb8820f6f9795a8c095a265f7dfb5f20",
   "cap_2200_tiktok.txt": "12694817775f5d92a6ceccae86e9ed16984c416a5602a80281f66e30d7bc8f13",
   "cap_2215_igcard.txt": "ee46d2035542d6c32f783a61e37c8074e0dcc544942860e9be6d4be7d5265647",
@@ -329,9 +329,10 @@
   "voice": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
    "at": "2026-12-29T19:08:00+02:00",
-   "script_sha256": "c8c45daf979b80f24a4d42484255676882862eb88bd6fac856d33402b22a9db8",
+   "script_sha256": "02ef5897f8b76b5b69b04d1590d351d4411096863d7829f94df37719451a8889",
    "pace_ok": true,
-   "note": "2.81 كلمة/ث على الكلام (المرجع 2.3–3.0) · 2.18 على الريل كله · نسبة الكلام 84٪"
+   "note": "2.39 كلمة/ث على الكلام العادي (المرجع 2.3–3.0) · 2.06 على المدة كلها (1.9–2.2) · نسبة الكلام 87٪ — القيم زي ما أكدها وكيل النطق عبر Main ٧:٤١ م",
+   "relayed_by": "Main 2026-12-29T19:41:00+02:00"
   },
   "text": {
    "agent": "مراجع مستقل (task agent-01MAP5HWT3V73BJRSQYTE04WE3)",
