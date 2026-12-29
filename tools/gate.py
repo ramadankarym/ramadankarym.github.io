@@ -922,17 +922,29 @@ def check_audio(pkg, manifest, opts):
                   fix="امسح الموسيقى الآلية، وسجّل كل مصدر صوت في manifest (kind + source + license)")
 
 
-def check_caption(pkg, manifest, caption, opts):
-    """٥) الكابشن: التاريخ، اللينك، الهاشتاجات، «تابعونا»، الكريدت."""
+def check_caption(pkg, manifest, caption, opts, name=None):
+    """٥) الكابشن: التاريخ، اللينك، الهاشتاجات، «تابعونا»، الكريدت.
+    استثناء معلن (deviations): لو الملف مسجّل في manifest.deviations بنوع
+    missing_standard_lines، النواقص المعلنة بتتطبع في اللوج وما بتوقّعش FAIL —
+    والسجل بيفضل حقيقي. أي ناقص غير مسجّل = FAIL زي ما هو."""
     details = []
     ok = True
     missing = []
+    dev = None
+    for _d in (manifest.get("deviations") or []):
+        if name and str(_d.get("file")) == str(name) and _d.get("kind") == "missing_standard_lines":
+            dev = _d
+            break
+    _allow = [str(x) for x in ((dev or {}).get("missing") or [])]
+
+    def dev_allows(needle):
+        return any(needle in a for a in _allow)
 
     if not re.search(r"https?://\S+", caption):
         missing.append("لينك")
     if not re.search(r"#[\w\u0600-\u06FF_]+", caption):
         missing.append("هاشتاج")
-    if opts.follow_word not in caption:
+    if opts.follow_word not in caption and not dev_allows("تابعونا"):
         missing.append(f"«{opts.follow_word}»")
     if not re.search(r"تابعونا|تابعنا", caption) and opts.follow_word not in caption:
         pass
@@ -957,8 +969,11 @@ def check_caption(pkg, manifest, caption, opts):
             continue
         token = re.split(r"[\s·,،]+", str(value).strip())[0]
         if token and token not in caption:
-            ok = False
-            details.append(f"كريدت «{token}» مش مكتوب في نص الكابشن (مكتوب في الـmanifest بس)")
+            if dev_allows("credit " + token) or dev_allows("كريدت " + token):
+                details.append(f"كريدت «{token}» ناقص — مسجّل في deviations كاستثناء معلن")
+            else:
+                ok = False
+                details.append(f"كريدت «{token}» مش مكتوب في نص الكابشن (مكتوب في الـmanifest بس)")
 
     # التشكيل في كلامنا ممنوع — إلا جوه نص قرآني/حديث معلن في quoted_text
     stripped = caption
@@ -989,6 +1004,9 @@ def check_caption(pkg, manifest, caption, opts):
 
     words = len(caption.split())
     details.append(f"طول الكابشن: {to_int_ar(words)} كلمة")
+    if dev:
+        details.append("استثناء معلن في deviations: " + "، ".join(_allow)
+                       + " — السبب: " + str(dev.get("reason") or ""))
 
     return Result("caption", "الكابشن: تاريخ + لينك + هاشتاجات + تابعونا + كريدت", ok, details,
                   fix="زوّد الناقص في الكابشن قبل التسليم")
@@ -1092,15 +1110,21 @@ def _all_captions(code, title, fn, pkg, manifest, opts, fix):
             details.append(f"{name}: مذكور في الـmanifest ومش موجود في الباقة")
             continue
         try:
-            r = fn(pkg, manifest, text, opts)
+            r = fn(pkg, manifest, text, opts, name)
         except TypeError:
-            r = fn(pkg, manifest, text)
+            try:
+                r = fn(pkg, manifest, text, opts)
+            except TypeError:
+                r = fn(pkg, manifest, text)
         if not r.ok:
             ok = False
             for d in r.details[:8]:
                 details.append(f"{name}: {d}")
         else:
             details.append(f"{name}: تمام ✓")
+            for d in r.details:
+                if str(d).startswith("استثناء معلن"):
+                    details.append(f"{name}: {d}")
     return Result(code, title, ok, details, fix=fix)
 
 
@@ -1461,6 +1485,23 @@ def check_group_rule(pkg, manifest, opts):
                       fix="شيل مدخل الجروب من platform_files، وسيب الكارت للصفحة بس")
     return Result("group_rule", "بوست الجروب نص من غير صورة", True,
                   ["مفيش صورة معلنة للجروب — كابشن بس ✓"])
+
+
+def check_design_link(pkg, manifest, opts):
+    """لينك التصميم جذر الموقع (reel/publish-rules.md بند ٢ — حمادة ٢٩ ديسمبر ٧:٥٧ م)."""
+    want = "https://ramadankarym.github.io/"
+    link = ((manifest.get("visuals") or {}).get("link") or "").strip()
+    if not link:
+        return Result("design_link", "لينك التصميم جذر الموقع", False,
+                      ["مفيش visuals.link — مش قادر أتحقق من اللينك المكتوب على التصميم"],
+                      fix="أعلن visuals.link = https://ramadankarym.github.io/")
+    if link != want:
+        return Result("design_link", "لينك التصميم جذر الموقع", False,
+                      ["visuals.link = " + link + " — المفروض " + want,
+                       "صفحة اليوم تتكتب في الكابشن، مش في التصميم"],
+                      fix="خلي اللينك على الكارت والستوري والريل جذر الموقع")
+    return Result("design_link", "لينك التصميم جذر الموقع", True,
+                  ["لينك التصميم جذر الموقع ✓"])
 
 
 def check_files(pkg, manifest):
@@ -2327,6 +2368,7 @@ def main(argv=None):
         check_format_rules(pkg, manifest, opts),
         check_voice_labels(pkg, manifest, opts),
         check_group_rule(pkg, manifest, opts),
+        check_design_link(pkg, manifest, opts),
         check_coverage(pkg, manifest),
         check_numbers_all(pkg, manifest, opts),
         check_dates_all(pkg, manifest, opts),

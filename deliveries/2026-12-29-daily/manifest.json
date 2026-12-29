@@ -372,5 +372,16 @@
    "دعوة مشاركة"
   ],
   "caption_is_sentence": true
- }
+ },
+ "deviations": [
+  {
+   "file": "cap_1900_story.txt",
+   "kind": "missing_standard_lines",
+   "missing": [
+    "credit Tajawal",
+    "تابعونا"
+   ],
+   "reason": "الستوري نزلت ٨:٠٧ بنص قصير بعد ما فات سلوتها ٧:٠٠"
+  }
+ ]
 }
