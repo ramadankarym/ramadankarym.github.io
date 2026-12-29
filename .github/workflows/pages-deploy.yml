@@ -29,6 +29,11 @@ on:
     - cron: '45 17 * * *'
       timezone: 'Africa/Cairo'
   workflow_dispatch:
+    inputs:
+      allow_jump:
+        description: 'اسمح بقفزة في العداد (ALLOW_JUMP=1) — للتصحيح المقصود بس'
+        required: false
+        default: 'false'
 
 permissions:
   contents: read
@@ -59,6 +64,7 @@ jobs:
       - name: Render today's numbers into the HTML
         env:
           TZ: Africa/Cairo
+          ALLOW_JUMP: ${{ inputs.allow_jump || 'false' }}
         run: node tools/static/render.mjs
 
       - name: Preflight before publishing anything

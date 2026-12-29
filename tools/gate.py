@@ -1221,6 +1221,265 @@ def check_coverage(pkg, manifest):
                   fix="وقّع كل ملف بالبصمة بتاعته في بلوك signoffs المناسب — الملف اللي مش موقّع مش مغطّى")
 
 
+
+RULES_PATH = "reel/script-rules.md"
+
+
+def check_script_rules(pkg, manifest, opts):
+    """قواعد كتابة الريلز + البند ٦ (حمادة ٢٩ ديسمبر): ملف القواعد موجود،
+    والريل بيعلن إن الصوت مش تقليد قارئ ومفيش موسيقى."""
+    import os as _os
+    details, ok = [], True
+    root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+    if not _os.path.exists(_os.path.join(root, RULES_PATH)):
+        ok = False
+        details.append("ملف القواعد مش موجود: " + RULES_PATH)
+    else:
+        details.append("ملف القواعد موجود: " + RULES_PATH + " ✓")
+    sr = manifest.get("script_rules") or {}
+    if sr.get("checked") is not True:
+        ok = False
+        details.append("مش متأكد: مفيش script_rules.checked = true")
+    else:
+        if not str(sr.get("quote_verified_at") or "").strip():
+            ok = False
+            details.append("ناقص script_rules.quote_verified_at")
+        if not str(sr.get("quote_source") or "").strip():
+            ok = False
+            details.append("ناقص script_rules.quote_source")
+        if sr.get("explanation_separate") is not True:
+            ok = False
+            details.append("script_rules.explanation_separate لازم true")
+        if sr.get("no_fabricated_promises") is not True:
+            ok = False
+            details.append("script_rules.no_fabricated_promises لازم true")
+    # البند ٦
+    if sr.get("no_reciter_imitation") is not True:
+        ok = False
+        details.append("البند ٦: لازم script_rules.no_reciter_imitation = true (الصوت مش تقليد قارئ ولا استنساخه)")
+    if sr.get("no_music") is not True:
+        ok = False
+        details.append("البند ٦: لازم script_rules.no_music = true (مفيش موسيقى ولا مؤثرات)")
+    if ok:
+        details.append("القواعد معلنة متحققة — النص اتحقق في %s من %s"
+                       % (sr.get("quote_verified_at"), sr.get("quote_source")))
+    return Result("script_rules", "قواعد كتابة الريلز + البند ٦", ok, details,
+                  fix="اقرا reel/script-rules.md، وحقق النص، وأعلن script_rules في المانيفست")
+
+
+
+def check_text_lead(pkg, manifest, opts):
+    """المكتوب يسبق المنطوق: كل كارت يظهر ٠٫٢ ث قبل أول كلمة (المدى ٠٫١–٠٫٣). قرار Main ٢٩ ديسمبر ٧:٤٨ م.
+    بيقيس من الفيديو نفسه: أول فريم فيه نص دهبي في منطقة الكارت مقابل توقيت أول كلمة."""
+    import subprocess as _sp
+    import tempfile as _tf
+    import os as _os
+    voice = manifest.get("voice") or {}
+    words = voice.get("line_words")
+    reel = None
+    for it in (manifest.get("files") or []):
+        if it.get("path", "").endswith(".mp4") and "4x5" not in it.get("path", ""):
+            reel = it["path"]
+            break
+    if not words:
+        return Result("text_lead", "المكتوب يسبق المنطوق", False,
+                      ["مفيش voice.line_words في المانيفست — مش قادر أتحقق من توقيت ظهور النص"],
+                      fix="سجّل توقيت أول كلمة لكل كارت في manifest.voice.line_words")
+    if not reel:
+        return Result("text_lead", "المكتوب يسبق المنطوق", False,
+                      ["مفيش ريل ٩:١٦ في files[]"], fix="أعلن reel.mp4 في المانيفست")
+    path = str((pkg / reel).resolve())
+    tmp = _tf.mkdtemp(prefix="gate_lead_")
+    def gold(ts):
+        out = _os.path.join(tmp, "f.png")
+        _sp.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ts:.2f}", "-i", path,
+                 "-frames:v", "1", out], check=False)
+        try:
+            from PIL import Image
+            import numpy as _np
+            a = _np.array(Image.open(out).convert("RGB"))[600:1250, 200:880, :]
+            m = (a[:, :, 0] > 170) & (a[:, :, 1] > 140) & (a[:, :, 2] < 170)
+            return int(m.sum())
+        except Exception:
+            return 0
+    starts = voice.get("scene_starts") or [0.0] * len(words)
+    details, ok = [], True
+    for i, w in enumerate(words):
+        w = float(w)
+        s0 = float(starts[i]) if i < len(starts) else 0.0
+        full = gold(min(w + 0.6, (float(starts[i + 1]) - 0.15) if i + 1 < len(starts) else w + 0.6))
+        if full < 500:
+            details.append("كارت %s: مفيش نص مقروء عند كلمته (%.2f)" % (i + 1, w))
+            ok = False
+            continue
+        thr = full * 0.15
+        appear = None
+        t = max(0.0, s0)
+        while t <= w + 0.2:
+            if gold(t) > thr:
+                appear = t
+                break
+            t += 0.02
+        if appear is None:
+            details.append("كارت %s: النص مش ظاهر قبل كلمته" % (i + 1))
+            ok = False
+            continue
+        lead = w - appear
+        flag = "" if 0.10 <= lead <= 0.30 else "  ← مرفوض"
+        if not (0.10 <= lead <= 0.30):
+            ok = False
+        details.append("كارت %s: النص ظهر %.2f · أول كلمة %.2f · الفرق %.2f%s"
+                       % (i + 1, appear, w, lead, flag))
+    return Result("text_lead", "المكتوب يقع على الكلمة (٠٫٠)", ok, details,
+                  fix="النص يظهر ٠٫٢ ث قبل أول كلمة (٠٫١–٠٫٣) — قرار Main ٢٩ ديسمبر ٧:٤٨ م")
+
+
+FORMAT_RULES_PATH = "reel/format-rules.md"
+
+
+def check_format_rules(pkg, manifest, opts):
+    """قواعد الفورمات (reel/format-rules.md — قرار Main ٢٩ ديسمبر ٧:٣٥ م):
+    الطول ١٢–١٥ ث، سطرين على الكارت كحد أقصى، وتغيير بصري حقيقي في أول ثانيتين.
+    الباقي إعلان في المانيفست."""
+    import os as _os
+    import tempfile as _tf
+    details, ok = [], True
+    root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+    if not _os.path.exists(_os.path.join(root, FORMAT_RULES_PATH)):
+        ok = False
+        details.append("ملف القواعد مش موجود: " + FORMAT_RULES_PATH)
+    else:
+        details.append("ملف القواعد موجود: " + FORMAT_RULES_PATH + " ✓")
+    fmt = manifest.get("format") or {}
+    if not fmt:
+        ok = False
+        details.append("مفيش format في المانيفست — القواعد لازم تتعلن")
+    reel = None
+    for it in (manifest.get("files") or []):
+        if it.get("path", "").endswith(".mp4") and "4x5" not in it.get("path", ""):
+            reel = it["path"]
+            break
+    if not reel:
+        return Result("format_rules", "قواعد الفورمات", False,
+                      details + ["مفيش ريل ٩:١٦ في files[]"],
+                      fix="أعلن reel.mp4 في المانيفست")
+    path = str((pkg / reel).resolve())
+    code, out, err = run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                          "-of", "csv=p=0", path])
+    try:
+        dur = float(out.strip().splitlines()[0])
+    except Exception:
+        return Result("format_rules", "قواعد الفورمات", False,
+                      details + ["مش قادر أقرا مدة الريل: " + reel],
+                      fix="اتأكد إن reel.mp4 ملف فيديو سليم")
+    serial = fmt.get("serial_story") is True
+    if dur < 12.0 or dur > 15.0:
+        if serial:
+            details.append("الطول %.2f ث برّه ١٢–١٥ — مسلسل قصصي معلن، مستثنى" % dur)
+        else:
+            ok = False
+            details.append("الطول %.2f ث برّه ١٢–١٥ ث (القاعدة ١)" % dur)
+    else:
+        details.append("الطول %.2f ث داخل ١٢–١٥ ✓" % dur)
+
+    lines = fmt.get("card_lines")
+    if not isinstance(lines, list) or not lines:
+        ok = False
+        details.append("مفيش format.card_lines — عدد سطور النص لكل كارت (القاعدة ٣)")
+    else:
+        try:
+            bad = [i + 1 for i, v in enumerate(lines) if int(v) > 2]
+        except (TypeError, ValueError):
+            bad = []
+            ok = False
+            details.append("format.card_lines فيه قيمة مش رقم")
+        if bad:
+            ok = False
+            details.append("كروت فيها أكتر من سطرين: " + "، ".join("كارت %d" % b for b in bad))
+        else:
+            details.append("كل الكروت ≤ سطرين (%d كارت) ✓" % len(lines))
+
+    # الحركة في أول ثانيتين: فريم ٠٫٢ مقابل فريم ٢٫٠
+    tmp = _tf.mkdtemp(prefix="gate_fmt_")
+    fr = []
+    for ts in (0.2, 2.0):
+        o = _os.path.join(tmp, "f_%s.png" % ts)
+        run(["ffmpeg", "-v", "error", "-y", "-ss", "%.2f" % ts, "-i", path, "-frames:v", "1", o])
+        fr.append(o)
+    try:
+        from PIL import Image
+        import numpy as _np
+        a = _np.asarray(Image.open(fr[0]).convert("RGB"), dtype=_np.int16)
+        b = _np.asarray(Image.open(fr[1]).convert("RGB"), dtype=_np.int16)
+        if a.shape != b.shape:
+            ok = False
+            details.append("فريم ٠٫٢ وفريم ٢٫٠ مقاسهم مختلف")
+        else:
+            diff = _np.abs(a - b).mean()
+            changed = float((_np.abs(a - b).max(axis=2) > 12).mean() * 100)
+            if diff < 1.5 and changed < 1.0:
+                ok = False
+                details.append("مفيش تغيير بصري في أول ثانيتين: فرق الفريم %.2f (لازم ≥ ١٫٥) و%.1f٪ بكسل متغير (لازم ≥ ١٪)" % (diff, changed))
+            else:
+                details.append("تغيير بصري في أول ثانيتين: فرق الفريم %.2f · %.1f٪ بكسل متغير ✓" % (diff, changed))
+    except Exception as e:
+        ok = False
+        details.append("مش قادر أقارن الفريمين: %s" % e)
+    return Result("format_rules", "قواعد الفورمات (١٢–١٥ ث · سطرين · حركة)", ok, details,
+                  fix="اقرا reel/format-rules.md، وظبط الطول والكروت والحركة، وأعلن format في المانيفست")
+
+
+LABEL_WORDS = ["سورة", "الإسراء", "البخاري", "مسلم", "الترمذي", "راوي", "حقوق", "CC BY"]
+
+
+def check_voice_labels(pkg, manifest, opts):
+    """التسميات والكريدت كتابة على الشاشة بس (reel/script-rules.md بند ٥ — حمادة ٢٩ ديسمبر ٧:٤١ م):
+    اسم السورة/الراوي/الكريدت ممنوع يتقال في الفويس."""
+    script = ((manifest.get("voice") or {}).get("script") or "").strip()
+    if not script:
+        return Result("voice_labels", "التسميات والكريدت مش منطوقة", True,
+                      ["مفيش voice.script — مفيش نطق يتفحص"], fatal=False)
+    hits = [w for w in LABEL_WORDS if w in script]
+    if hits:
+        return Result("voice_labels", "التسميات والكريدت مش منطوقة", False,
+                      ["السكريبت المنطوق فيه تسمية/كريدت: " + "، ".join(hits),
+                       "التسمية تتكتب على الشاشة بس — اسم السورة والراوي والكريدت متنطقش"],
+                      fix="شيل التسمية من voice.script وسيبها في screen_text بس")
+    return Result("voice_labels", "التسميات والكريدت مش منطوقة", True,
+                  ["مفيش تسمية سورة ولا راوي ولا كريدت في النص المنطوق ✓"])
+
+
+def check_group_rule(pkg, manifest, opts):
+    """بوست الجروب نص لوحده من غير صورة (reel/publish-rules.md — حمادة ٢١ ديسمبر و٢٩ ديسمبر ٧:٤٥ م)."""
+    pf = manifest.get("platform_files") or {}
+    imgs = (".png", ".jpg", ".jpeg", ".webp")
+    bad = [k for k, v in pf.items() if "group" in str(k).lower() and str(v).lower().endswith(imgs)]
+    if bad:
+        return Result("group_rule", "بوست الجروب نص من غير صورة", False,
+                      ["معلن صورة للجروب: " + "، ".join(bad),
+                       "قاعدة حمادة: الجروب كابشن بس — مفيش كارت جروب ولا صورة"],
+                      fix="شيل مدخل الجروب من platform_files، وسيب الكارت للصفحة بس")
+    return Result("group_rule", "بوست الجروب نص من غير صورة", True,
+                  ["مفيش صورة معلنة للجروب — كابشن بس ✓"])
+
+
+def check_design_link(pkg, manifest, opts):
+    """لينك التصميم جذر الموقع (reel/publish-rules.md بند ٢ — حمادة ٢٩ ديسمبر ٧:٥٧ م)."""
+    want = "https://ramadankarym.github.io/"
+    link = ((manifest.get("visuals") or {}).get("link") or "").strip()
+    if not link:
+        return Result("design_link", "لينك التصميم جذر الموقع", False,
+                      ["مفيش visuals.link — مش قادر أتحقق من اللينك المكتوب على التصميم"],
+                      fix="أعلن visuals.link = https://ramadankarym.github.io/")
+    if link != want:
+        return Result("design_link", "لينك التصميم جذر الموقع", False,
+                      ["visuals.link = " + link + " — المفروض " + want,
+                       "صفحة اليوم تتكتب في الكابشن، مش في التصميم"],
+                      fix="خلي اللينك على الكارت والستوري والريل جذر الموقع")
+    return Result("design_link", "لينك التصميم جذر الموقع", True,
+                  ["لينك التصميم جذر الموقع ✓"])
+
+
 def check_files(pkg, manifest):
     """سلامة الملفات: موجودة وبصمتها مطابقة."""
     details = []
@@ -1576,10 +1835,39 @@ def parse_dt(s):
     return dt.astimezone(CAIRO)
 
 
+def cairo_sunset(y, mo, d, lat=30.0626, lon=31.2497):
+    """مغرب القاهرة — نفس معادلة countdown-core.js (sunset) بالحرف."""
+    from datetime import datetime, timedelta, timezone
+    def o(deg): return deg * math.pi / 180.0
+    def i(rad): return 180.0 * rad / math.pi
+    s_ = lon / 15.0
+    epoch_days = (datetime(y, mo, d, tzinfo=timezone.utc) - datetime(y, 1, 1, tzinfo=timezone.utc)).days
+    u = epoch_days + (18 - s_) / 24.0
+    h = 0.9856 * u - 3.289
+    c = h + 1.916 * math.sin(o(h)) + 0.02 * math.sin(o(2 * h)) + 282.634
+    c = (c % 360 + 360) % 360
+    l_ = i(math.atan(0.91764 * math.tan(o(c))))
+    l_ = ((l_ % 360 + 360) % 360 + (90 * math.floor(c / 90) - 90 * math.floor(l_ / 90))) / 15.0
+    M = 0.39782 * math.sin(o(c))
+    m = math.cos(math.asin(M))
+    A = (math.cos(o(90.833)) - M * math.sin(o(lat))) / (m * math.cos(o(lat)))
+    if A > 1 or A < -1:
+        return None
+    dd = ((i(math.acos(A)) / 15.0 + l_ - 0.06571 * u - 6.622 - s_) % 24 + 24) % 24
+    return datetime(y, mo, d, tzinfo=timezone.utc) + timedelta(hours=dd)
+
+
 def expected_counter_days(publish_at):
-    """نفس قاعدة الموقع: الأيام الكاملة الباقية لغروب ٧ فبراير ٢٠٢٧ بتوقيت القاهرة."""
-    delta = COUNTER_TARGET - publish_at
-    return int(math.floor(delta.total_seconds() / 86400))
+    """نفس قاعدة countdown-core.js: يوم القاهرة، +١ لو عدّى مغربها، ثم الطرح من ٧ فبراير ٢٠٢٧.
+    (قرار Main ٢٩ ديسمبر ٦:٥٧ م — ممنوع قراءة id="days" من HTML لأنها قيمة وقت البناء.)"""
+    from datetime import date
+    cairo = publish_at.astimezone(CAIRO)
+    maghrib = cairo_sunset(cairo.year, cairo.month, cairo.day)
+    day_index = (date(cairo.year, cairo.month, cairo.day) - date(1970, 1, 1)).days
+    if maghrib is not None and cairo >= maghrib:
+        day_index += 1
+    target_index = (date(2027, 2, 7) - date(1970, 1, 1)).days
+    return max(0, target_index - day_index)
 
 
 def minutes_to_flip(publish_at):
@@ -2051,6 +2339,12 @@ def main(argv=None):
 
     results = [
         check_files(pkg, manifest),
+        check_script_rules(pkg, manifest, opts),
+        check_text_lead(pkg, manifest, opts),
+        check_format_rules(pkg, manifest, opts),
+        check_voice_labels(pkg, manifest, opts),
+        check_group_rule(pkg, manifest, opts),
+        check_design_link(pkg, manifest, opts),
         check_coverage(pkg, manifest),
         check_numbers_all(pkg, manifest, opts),
         check_dates_all(pkg, manifest, opts),
