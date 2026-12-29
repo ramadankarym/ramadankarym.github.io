@@ -324,5 +324,15 @@
    "at": "2026-12-29T18:22:00+02:00",
    "text_sha256": "555c62eb3feb7a9f99f32656c91c523f241f066c3921e5bc0e7fdc84d209a055"
   }
+ },
+ "script_rules": {
+  "checked": true,
+  "quote_verified_at": "2026-12-29T16:05:00+02:00",
+  "quote_source": "api.alquran.cloud/v1/ayah/17:9/quran-uthmani — الرسم العثماني، سورة الإسراء ٩",
+  "explanation_separate": true,
+  "no_fabricated_promises": true,
+  "excerpt_declared": true,
+  "no_music": true,
+  "materials_licensed": "كل العناصر من تصميمنا (إطار، خطوط SIL OFL) — مفيش ستوك"
  }
 }

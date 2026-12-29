@@ -670,6 +670,45 @@ def check_signoff(pkg, manifest, caption):
                   fix="وكيل التدقيق يوقّع على نفس نسخة النص (بالبصمة) قبل التسليم")
 
 
+
+RULES_PATH = "reel/script-rules.md"
+
+
+def check_script_rules(pkg, manifest, opts):
+    """قواعد كتابة الريلز (حمادة ٢٩ ديسمبر): الملف موجود والـmanifest بيعلن إنها اتحققت."""
+    import os as _os
+    details, ok = [], True
+    root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+    rules = _os.path.join(root, RULES_PATH)
+    if not _os.path.exists(rules):
+        ok = False
+        details.append("ملف القواعد مش موجود: " + RULES_PATH)
+    else:
+        details.append("ملف القواعد موجود: " + RULES_PATH + " ✓")
+    sr = manifest.get("script_rules") or {}
+    if sr.get("checked") is not True:
+        ok = False
+        details.append("مش متأكد: مفيش script_rules.checked = true — القواعد مش معلنة كمتحققة")
+    else:
+        if not str(sr.get("quote_verified_at") or "").strip():
+            ok = False
+            details.append("ناقص script_rules.quote_verified_at (وقت التحقق من النص الشرعي)")
+        if not str(sr.get("quote_source") or "").strip():
+            ok = False
+            details.append("ناقص script_rules.quote_source (مصدر النص الشرعي)")
+        if sr.get("explanation_separate") is not True:
+            ok = False
+            details.append("script_rules.explanation_separate لازم true (الشرح مفصول عن النص)")
+        if sr.get("no_fabricated_promises") is not True:
+            ok = False
+            details.append("script_rules.no_fabricated_promises لازم true (مفيش وعود مختلقة)")
+        if ok:
+            details.append("القواعد معلنة متحققة — النص اتحقق في %s من %s"
+                           % (sr.get("quote_verified_at"), sr.get("quote_source")))
+    return Result("script_rules", "قواعد كتابة الريلز", ok, details,
+                  fix="اقرا reel/script-rules.md وحقق النص الشرعي، وبعدين سجّل script_rules في المانيفست")
+
+
 def check_files(pkg, manifest):
     """سلامة الملفات: موجودة وبصمتها مطابقة."""
     details = []
@@ -1404,6 +1443,7 @@ def main(argv=None):
 
     results = [
         check_files(pkg, manifest),
+        check_script_rules(pkg, manifest, opts),
         check_numbers(pkg, manifest, caption),
         check_dates(pkg, manifest, caption),
         check_logo(pkg, manifest, opts),
