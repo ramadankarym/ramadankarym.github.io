@@ -8,15 +8,11 @@ Before any work, read `docs/ERROR-LOG.md`: it records the mistakes that happened
 
 This file is also the single source of truth for the project's brand, voice, language and content rules, for the site, the cards, the reels, the shorts and the captions alike. The content pipelines keep working copies (`design_rules.md`, `voice_rules.md`, `copy_rules.md` in the content system); where one of them disagrees with this file, this file wins and the copy is corrected the same day.
 
-## القواعد نفسها
-
-- أي قاعدة في الملف لازم تبقى تعليمات كاملة — إيه، وليه، وإزاي تتنفذ صح — مش عنوان من سطر. القاعدة اللي مش معاها تفاصيل تنفيذ تعتبر ناقصة.
-
 ## What this project is
 
 A static site: no build step, no server, no framework, no npm. GitHub Pages serves `main` at https://ramadankarym.github.io/ (Arabic) and `/en/`, with a Pi Browser copy at https://ramadankarym2985.pinet.com. Everything runs in the visitor's browser and nothing is uploaded anywhere.
 
-So: no backend, no database, no sign-up of our own, no paid service. Three third-party scripts are allowed: the Pi SDK, and only when a visitor taps the Pi sign-in button; Microsoft Clarity's tag, which loads from `/clarity.js` for heatmaps and session recordings only after the visitor agrees in the on-page bar, and never when Do Not Track or Global Privacy Control is on (see Privacy); and Google Analytics (`gtag.js`, `G-QSDY2V3R1E`), which counts visits and shows which pages are read most, and whose cookies the Privacy page describes. A change that needs anything else is the wrong change.
+So: no backend, no database, no sign-up of our own, no paid service. Two third-party scripts are allowed: the Pi SDK, and only when a visitor taps the Pi sign-in button, and Microsoft Clarity's tag, which loads from `/clarity.js` for heatmaps and session recordings only after the visitor agrees in the on-page bar, and never when Do Not Track or Global Privacy Control is on (see Privacy). A change that needs anything else is the wrong change.
 
 ## Brand
 
@@ -34,27 +30,6 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - Check every change at phone and laptop width: text inside the frame with side margins, no overlap, no clipped logo, no empty hole in the layout.
 - Reduced motion: every animation stops when the OS asks, and all content stays readable. New motion obeys this too.
 
-## الصوت والمحتوى
-
-أي صفحة فيها صوت ومحتوى — المصحف، الابتهالات، وأي قسم صوتي جديد:
-
-- **القاعدة:** مشغّل الصوت ثابت في أعلى الصفحة، مبيتحركش مع السكرول، والمحتوى بيمر تحته.
-- **ليه:** اللي بيقرأ مش لازم يطلع لفوق علشان يوقف أو يغيّر.
-- **التفاصيل:**
-  - sticky بارتفاع محجوز، فمفيش سطر بيروح تحته.
-  - safe-area على الآيفون.
-  - ظاهر موبايل وديسكتوب، ومبيختفيش مع السكرول.
-  - فيه تشغيل/إيقاف + اللي شغال دلوقتي (السورة أو الابتهال والقارئ) + شريط تقدم.
-  - تغيير السورة أو القارئ مبيغيّرش مكان السكرول.
-  - أي قسم صوتي جديد يدخل بالقاعدة افتراضي، وأي خروج عنها يتكتب في الـPR.
-- **اللي متغيرش:** شكل المصحف والابتهالات الحالي مقبول — القاعدة بتحمي اللي شغال، مش بتعيد تصميمه.
-
-## Covers — one generator (tools/covers/mk_cover_band.py)
-
-- غلاف يوتيوب: الكادر الدهبي والباند اللي في النص، ١٢٨٠×٧٢٠، من نفس المولّد اللي عمل الـ١٧.
-- غلاف الريل والتيك توك: نفس التصميم بمقاس ١٠٨٠×١٩٢٠.
-- أي غلاف جديد لازم يطلع من المولّد ده، وممنوع تصميم جديد أو تعديل على غلاف معتمد.
-
 ## Language
 
 - A hadith, a Quranic verse, the narration of a prophetic dialogue, and any quotation are written and spoken in fuṣḥā, verbatim, with their diacritics, exactly as the official source prints them. Never paraphrased, never reworded, never from memory.
@@ -67,25 +42,16 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 
 ## Voice and video
 
-- One fixed voice, and it is fixed in the pipeline, not chosen per reel: the Egyptian male voice of the approved daily reels — the `voice.wav` the day's package carries. The render takes no voice-name parameter; it reads the day's approved file and refuses to run without it, so a second voice cannot slip in through a variable. Changing the voice needs his written OK, and nobody else's (his decision, 28 Dec 2026: «الصوت المثبت بتاع الريلز اليومية، مش أي صوت جديد»).
-- Nothing else speaks for us: no second narrator, no other TTS engine, no voice picked because it sounds closer to a reference. On 28 Dec 2026 samples voiced with an AI Studio model came back with «التشكيل والنطق مش هما دول بتوعنا» — a different engine is a different voice even when both are Egyptian men.
+- **الصوت والموسيقى (البند ٦ المعتمد من حمادة ٢٩ ديسمبر ٢٠٢٦):** ممنوع الموسيقى والمؤثرات جوه الريل، أصوات طبيعة بس. وممنوع تقليد صوت قارئ أو استنساخه، وممنوع تقديم أي صوت آلي على إنه تلاوة قارئ معروف. الآية تتقرا بصوت المشروع الهادئ بالفصحى وبالرسم العثماني، وده هو المعتمد. التفاصيل في `reel/script-rules.md`.
+- One fixed voice: the Egyptian male voice used in the countdown, street and iftar videos. Don't swap it, don't add a second narrator, don't change it without his OK.
 - Every spoken line appears on screen as text, in sync with the words.
-- Every reel and video carries our own voiceover. A silent video is not finished: it is not delivered, not even as a draft for his look.
+- Every reel and video carries our own voiceover. A music-only or a silent video is not finished: it is not delivered, not even as a draft for his look.
 - The text handed to the voice is fully vocalised (مشكول) word by word before generation, and the finished file is transcribed and compared to that text before any edit or scheduling. A wrong word means a re-record, not "close enough".
 - The on-screen text matches the narration line by line. A card never carries a line the voice does not say, and never a line from an older script.
 - The end card is spoken as well as printed: «رمضان كريم» and «كل عام وأنتم بخير» are heard, not only shown.
-- The bed under the voice is a quiet natural sound — rain, wind, water, birds — never music (his decision, 22 Dec 2026: «صوت هادي مطر طبيعة أشياء مثل ذلك»). It sits well under the voice, with the sound's source and licence in `CREDITS.md` and the credit line at the end of the video and in the caption. Any other sound must be free-licensed and listed in `CREDITS.md` before it ships.
-- No third-party footage, music, song or voice in our videos. A reference reel is read for its format only; its clips, audio and words are never reused.
+- **No music and no musical effects in any reel** (البند ٦، ٢٩ ديسمبر ٢٠٢٦). Nature sounds only, and they are listed in `CREDITS.md`. The old "Desert City" bed is retired.
+- No third-party footage, song or voice in our videos. A reference reel is read for its format only; its clips, audio and words are never reused.
 - Videos close on the logo end card with the link inside it, then the Facebook and TikTok buttons under the link.
-- **No audio without a written licence.** No video carries recitation or any third-party audio unless that source's licence is written down and allows reuse inside a published video. If it is not written, the audio is our own voice. Credit is not permission.
-
-## المراجعة الكتابية واللغوية قبل أي تسليم
-
-- قبل أي حاجة توصل لحمادة — ريل، كارت، كابشن، بوست — مراجعة كتابية ولغوية كاملة: الحروف، والتشكيل، والجمل، والنقاط، وعلامات الترقيم، والمسافات. مش الصوت بس، ومش الشكل بس (قاعدته، ٢٨ ديسمبر ٢٠٢٦: «المراجعه والتدقيق الكتابي واللغوي»).
-- المراجعة خطوة إجبارية في مسار الريل اليومي، مش تفضيل: الباقة متتسلّمش قبل ما حد غير اللي كتب النص يقراه كلمة كلمة ويوقّع. لو مفيش توقيع، الباقة واقفة.
-- المراجع بيقرا النص بصوت عالي ويقارنه بالمسودة سطر بسطر. أي فرق في حرف أو تشكيل أو نقطة أو ترقيم = FAIL، مش «قريب كفاية».
-- التوقيع بيتسجل في `manifest.signoffs.text`: اسم المراجع + الوقت + بصمة `sha256` للنص اللي راجعه بالحرف. لو النص اتغير بعد التوقيع، البصمة مش هتطابق والتوقيع بيسقط.
-- المراجعة دي فوق البوابة الآلية مش بدالها: البوابة بتفحص القواعد، والمراجع بيقرا المعنى واللغة. الاتنين مطلوبين.
 
 ## Reels
 
@@ -97,6 +63,16 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - Length is 20 to 30 seconds. Shorter reads rushed; longer loses the loop.
 - The end card holds at least 1.9 seconds after the last word.
 - No fade from zero at a scene start: the pipeline cuts, so a fade flashes an empty frame. A small y or scale nudge is allowed.
+
+## Covers
+
+- Every cover is 1280×720: a rounded gold frame with diamond corners, and the whole content sits inside a vertical 9:16 band (360×640) in the middle of the frame.
+- Inside the band, top to bottom: the logo, the hook on two lines, a gold divider, the ayah or hadith with full diacritics from the source, the source line, «X يوم على رمضان ٢٠٢٧», and the link.
+- The same file cropped to the band and scaled to 1080×1920 is the vertical Short frame. The band is exactly 9:16, so that crop is exact and the frame is not drawn twice.
+- The number is not the design; the hook and the quoted text carry it. A counter-only cover is a defect.
+- Every cover's text comes from that video's own description, never from `content.json`: the two do not match, and a day's hadith on another video's cover makes the cover lie about both.
+- A video with no ayah or hadith carries the hook, the counter and the link, with no quote or source block.
+- Owner's wording (26 Dec 2026): «قاعدة الغلاف (يوتيوب وكل منصة): الغلاف ١٢٨٠×٧٢٠ فيه كادر دهبي مدوّر بزوايا معينات، والمحتوى كله جوه باند عمودي ٩:١٦ في نص الكادر (٣٦٠×٦٤٠). الباند من فوق لتحت: اللوجو، الهوك سطرين، خط فاصل دهبي، نص الآية أو الحديث بالتشكيل من المصدر، سطر المصدر، «X يوم على رمضان ٢٠٢٧»، واللينك. نفس الملف لما يتقص الباند على ١٠٨٠×١٩٢٠ يطلع فريم عمودي صح للشورت. الرقم مش أساس التصميم؛ الأساس الهوك والنص. نص كل غلاف يتأخد من وصف الفيديو نفسه، مش من content.json.»
 
 ## Cards
 
@@ -113,8 +89,6 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - Moon-dependent dates are announced, not predicted. Until Dar al-Ifta announces, the date is "تقديري" and the source is named. Never present an unconfirmed start day as fact; ask the audience instead.
 - No folk etymology or weak narration dressed as fact. A hadith or a dua goes out only with a source and grade we can defend.
 - Quran text is Tanzil Uthmani, stored unaltered with its notice. Never retype, edit or reorder it.
-- Religious text is copied, never typed: a hadith or ayah is pasted from the approved source we already store (dorar.net / sunnah.com / Tanzil) with its tashkeel exactly as it is there, then compared character by character against that source. Hand-written tashkeel on a hadith or an ayah is a defect even when it reads correctly (his rule, 28 Dec 2026: «التشكيل مش منسوخ من نصنا المعتمد»).
-- Our own words carry no tashkeel at all. Diacritics belong to quoted text only, and the quote goes in `manifest.quoted_text` so the gate can tell the two apart.
 
 ## Numbers
 
@@ -129,9 +103,6 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - The counter is mentioned inside a natural sentence, worded for each platform, never as a separate line at the end and never twice in one caption.
 - A caption that carries recitation puts the audio source next to the reciter's name: «المصدر: MP3Quran» or «المصدر: Quran Foundation (quran.com)».
 - Nothing is published or posted without his explicit approval. Deliver the file and the caption, show a preview, and wait for his yes.
-
-## Publishing ownership
-The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reels and the Telegram mirror, calling the Graph API and the bot API with tokens held in repo secrets. TikTok is the one exception: it is published through Buffer (free plan, one TikTok channel, OAuth connection, API key in repo secrets) because TikTok's Content Posting API publishes publicly only for audited apps and its audit rejects single-account tools. No paid tool, plan or credit may be used for publishing; every route must run on a free tier, and no platform may be reached by logging in with a password, only OAuth, API keys or repo secrets. If a provider closes its free tier, throttles, or a token/key expires, the owning workflow must fail loudly (never silently skip), the fallback is the platform's own scheduler with a manual upload, and the owner hears about it the same day.
 
 ## Repetition
 
@@ -150,7 +121,7 @@ The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reel
 
 ## Privacy
 
-- No accounts of our own, no sign-up forms, no payments, no uploads. No cookie beyond the cookie-free GoatCounter counter, Google Analytics' own cookies (`_ga`, `_ga_G-QSDY2V3R1E`), which a visitor can block in browser settings, and Microsoft Clarity's own analytics cookies (`_clck`, `_clsk`, and Microsoft's `MUID`), which are set only after the visitor agrees; Clarity masks input fields and drop-downs in every mode, its default masking mode hides numbers and email addresses, and `/privacy/` says so. Pi sign-in is the one exception and it is optional: it works inside Pi Browser only, Pi hands the site the visitor's Pi username and an app-local uid, and the site keeps them on the visitor's device. No access token is stored, no server of ours is involved, and signing in unlocks nothing. Video, audio, names and location stay on the visitor's device.
+- No accounts of our own, no sign-up forms, no payments, no uploads. No cookie beyond the cookie-free GoatCounter counter and Microsoft Clarity's own analytics cookies (`_clck`, `_clsk`, and Microsoft's `MUID`), which are set only after the visitor agrees; Clarity masks input fields and drop-downs in every mode, its default masking mode hides numbers and email addresses, and `/privacy/` says so. Pi sign-in is the one exception and it is optional: it works inside Pi Browser only, Pi hands the site the visitor's Pi username and an app-local uid, and the site keeps them on the visitor's device. No access token is stored, no server of ours is involved, and signing in unlocks nothing. Video, audio, names and location stay on the visitor's device.
 
 ## The repo and the site
 
@@ -174,14 +145,3 @@ Every change passes one command before anyone hears «خلصت»: `node tools/pr
 - **Anything that reaches him, not only code.** Before a message to him says «خلصت» or «نزل لايف», a second agent checks the claim against the source itself (the live page, the file, the deployed commit), and the message carries the evidence. For repo work that check is the review comment on the PR; for a card, a video, a caption or a report it is a second agent looking at the thing before it is sent. The one who reports is not the one who confirms.
 - **Evidence, or it did not happen.** A screenshot of the real page, a link that opens the thing itself, or the preflight output. «اتأكدت» without evidence is not a check.
 - **Errors are logged the same night.** Every mistake that reaches him goes into `INCIDENTS.md`: what he was told, what was true, the cause, and the rule or check that changed. `node tools/weekly-report.mjs` builds the weekly report from it every Friday at 21:00 Cairo.
-
-## أخطاؤنا
-
-سجل أخطائنا إحنا، الأحدث الأول. ده اللي أي وكيل بيقراه قبل ما يشتغل، والتفصيل الكامل لكل واقعة في `INCIDENTS.md`.
-
-- ١٤ ديسمبر ٢٠٢٦ — ريل «آيات الصيام — البقرة ١٨٣» اتنشر بتلاوة عبد الباسط عبد الصمد من مصدر من غير ترخيص مكتوب، وجاله Content ID claim على يوتيوب (بيحجب روسيا وبيلاروسيا بس). القاعدة: مفيش تلاوة ولا صوت خارجي في أي فيديو إلا بترخيص مكتوب، وغير كده صوتنا إحنا. حمادة قرر يسيب الفيديو زي ما هو.
-- ٢٦ ديسمبر ٢٠٢٦ — غلاف شورت اليوم اتعمل بتصميم غير المعتمد، لأنه مفيش مولّد واحد ولا قاعدة تصميم مكتوبة كانت متّبعة. القاعدة: أي غلاف من `tools/covers/mk_cover_band.py` وبس.
-- ٢٦ ديسمبر ٢٠٢٦ — كوميت الجدولة اتكتب `queue(` بدل `queue:`، والكود بيختبر `startsWith('queue:')`، فالتشغيل قعد dry والجدولة ما حصلتش. القاعدة: بعد أي كوميت جدولة أتأكد من الـpost id في فرع الحالة.
-- ٢٣ ديسمبر ٢٠٢٦ — سكربت بافر بياخد كابشن الريل من `text` بدل كابشن تيك توك، من أول يوم اشتغل. القاعدة: كابشن كل منصة من ملفها.
-- ١٩ ديسمبر ٢٠٢٦ — إنستجرام مخرجش خالص يوم ١٩ ديسمبر. القاعدة: جارد يومي للسلوت.
-- ١٣ ديسمبر ٢٠٢٦ — رقم حديث طلع معكوس (٣٢٠٦ بدل ٦٠٢٣) في شورت منشور. القاعدة: كل رقم إسناد يتشاف على الشاشة قبل النشر، ومفيش نشر من غير مراجعة وتدقيق.

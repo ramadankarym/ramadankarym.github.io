@@ -24,12 +24,12 @@
   {
    "path": "reel.mp4",
    "kind": "video",
-   "sha256": "b7c325dff1bbac8287f5ba81ecc1951b951ee2be5965cd5b284b867e9f8c3841"
+   "sha256": "e5c24072272163aee624eac1dd66545b70bd6676b72f082b4f00a03b5635e4c9"
   },
   {
    "path": "reel_4x5.mp4",
    "kind": "video",
-   "sha256": "8c0815d53f5f9439eeeea231141cb6d47b10fb22bc2735889edd787b41640712"
+   "sha256": "5a6e49bff1c0b78338176e8c43a0f1eaa5884a7b6d378539689455243aa1c631"
   },
   {
    "path": "voice.wav",
@@ -119,7 +119,23 @@
    15.994,
    18.906
   ],
-  "note": "Achird بدون رقم الآية. السكوت مضغوط لـ٠٫٢٠ ث ثم atempo 0.88 لإدخال السرعة في المرجع (قرار Main ٢٩ ديسمبر: السرعة ونسبة الكلام الاتنين داخل النطاق)."
+  "note": "Achird بدون رقم الآية. السكوت مضغوط لـ٠٫٢٠ ث ثم atempo 0.88 لإدخال السرعة في المرجع (قرار Main ٢٩ ديسمبر: السرعة ونسبة الكلام الاتنين داخل النطاق).",
+  "line_words": [
+   0.254,
+   6.707,
+   11.327,
+   12.234,
+   13.78,
+   15.968
+  ],
+  "scene_starts": [
+   0.0,
+   6.483,
+   11.097,
+   12.0,
+   13.551,
+   15.744
+  ]
  },
  "screen_text": [
   "مهمتك النهاردة قبل رمضان: اقرأ صفحة من القرآن",
@@ -296,11 +312,11 @@
  },
  "signoffs": {
   "builder": {
-   "at": "2026-12-29T18:59:00+02:00",
+   "at": "2026-12-29T19:15:00+02:00",
    "by": "task-agent (Content system)",
    "files": {
-    "reel.mp4": "b7c325dff1bbac8287f5ba81ecc1951b951ee2be5965cd5b284b867e9f8c3841",
-    "reel_4x5.mp4": "8c0815d53f5f9439eeeea231141cb6d47b10fb22bc2735889edd787b41640712",
+    "reel.mp4": "e5c24072272163aee624eac1dd66545b70bd6676b72f082b4f00a03b5635e4c9",
+    "reel_4x5.mp4": "5a6e49bff1c0b78338176e8c43a0f1eaa5884a7b6d378539689455243aa1c631",
     "voice.wav": "941926bd1e4e5ce29b7b239d9066c34722bd88e40d7df66dc72abf036345fa52",
     "page_card.png": "08738ccfa1569795f221dd842740ce32e0da6b90b1c981ae2250ebf81b6ea7b5",
     "story.png": "a50233ad0f5f157fa60a101bf09ee5e2d18a878727b96a45fd4afec7785b3bad",
@@ -334,6 +350,7 @@
   "no_fabricated_promises": true,
   "excerpt_declared": true,
   "no_music": true,
-  "materials_licensed": "كل العناصر من تصميمنا (إطار، خطوط SIL OFL) — مفيش ستوك"
+  "materials_licensed": "كل العناصر من تصميمنا (إطار، خطوط SIL OFL) — مفيش ستوك",
+  "no_reciter_imitation": true
  }
 }
