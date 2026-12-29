@@ -733,9 +733,9 @@ async function validateClip(blob, ext, secs) {
     if ((ext === 'mp4' || ext === '3gp') && !mp4ish) return 'badheader';
     if ((ext === 'webm' || ext === 'mkv') && !webmish) return 'badheader';
   }
-  // ١٢ كيلو في الثانية سقف متحفظ جدًا: ٨ ثواني = ٩٦ كيلو، وأي تسجيل حقيقي أكبر من كده بكتير.
-  const floor = Math.max(24000, Math.round(secs * 12000));
-  if (blob.size < floor) return 'tiny';
+  // حد أدنى صغير جدًا للسلامة بس: مشهد شبه ساكن بيتضغط لدرجة إن ٨ ثواني ١٠٨٠
+  // بتطلع ١٩ كيلو وهو ملف سليم فعلًا. الحجم مش دليل على الفشل — الهيدر هو الدليل.
+  if (blob.size < 1024) return 'tiny';
   return 'ok';
 }
 
@@ -955,6 +955,17 @@ async function generate() {
       blob = new Blob(chunks, { type: picked.mime.split(';')[0] });
     }
   } catch { blob = null; }
+  // webm من MediaRecorder بيتكتب من غير Duration في الهيدر، فالمشغّل بيعرض ٠:٠٠
+  // والفيديو سليم. بنكتب المدة بعد التسجيل (fix-webm-duration، MIT، محلي).
+  if (blob && blob.size && (ext === 'webm' || ext === 'mkv')) {
+    try {
+      await import('./fix-webm-duration.js?v=1');
+      if (typeof window.ysFixWebmDuration === 'function') {
+        const fixed = await window.ysFixWebmDuration(blob, Math.round(state.duration * 1000), { logger: false });
+        if (fixed && fixed.size) blob = fixed;
+      }
+    } catch { /* المدة تفضل ناقصة — الفيديو لسه بيتشغّل */ }
+  }
   const verdict = await validateClip(blob, ext, state.duration);
   if (verdict !== 'ok') {
     try { console.warn('[rk-video] ملف مرفوض:', verdict, blob && blob.size, ext); } catch { /* no console */ }
