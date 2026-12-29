@@ -7,6 +7,9 @@ const FORMATS = [{ id: 'portrait', width: 1080, height: 1350 }, ...BASE_FORMATS]
 // Page logo stamped on every preview frame and every recorded video: small, slightly translucent, top-left, inside social safe areas.
 const LOGO = new Image();
 LOGO.decoding = 'async';
+// crossOrigin قبل src: من غيرها الصورة بتبقى cross-origin في المعاينات (githack بيحوّل
+// الصور لـraw.githubusercontent) فبتلوّث الكانفس وtoBlob بيرمي SecurityError.
+LOGO.crossOrigin = 'anonymous';
 LOGO.src = new URL('./logo-256.webp', import.meta.url).href;
 function stampLogo(ctx, W, H) {
   if (!LOGO.complete || !LOGO.naturalWidth) return;
