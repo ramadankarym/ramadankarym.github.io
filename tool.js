@@ -84,6 +84,12 @@ const STR = {
     voiceDenied: 'لم يُسمح باستخدام المايك. فعّل الإذن من إعدادات المتصفح.',
     voiceUnsupported: 'متصفحك لا يدعم التسجيل الصوتي.',
     unsupported: 'متصفحك لا يدعم إنشاء الفيديو داخل الصفحة. جرّب أحدث نسخة من كروم أو سفاري.',
+    emptyFile: 'التسجيل خلص بس الملف طلع فاضي — المتصفح ده مش قادر يسجّل الفيديو فعلًا. نزّل الكارت كصورة بنفس التصميم من تحت، أو افتح الصفحة في كروم على جهاز أحدث.',
+    cardImageBtn: 'نزّل الكارت كصورة',
+    cardImageHint: 'نفس التصميم وبأعلى جودة — صورة تنفع تبعتها على واتساب أو فيسبوك.',
+    cardImageDone: 'نزلت الصورة.',
+    cardImageBusy: 'بنجهّز الصورة…',
+    cardImageFail: 'مقدرناش نطلّع الصورة على المتصفح ده.',
     noSound: 'الفيديو اتنزّل من غير صوت: المتصفح ده مش بيدعم ترميز AAC اللي واتساب وفيسبوك بيقبلوه. عايز الصوت؟ افتح الصفحة على كروم (ويندوز أو أندرويد) أو سفاري.',
     noAacHint: 'المتصفح ده مش بيدعم ترميز AAC، فالفيديو هينزل من غير صوت. عايز صوت؟ افتح الصفحة على كروم (ويندوز أو أندرويد) أو سفاري.',
     line1Default: 'رمضان كريم',
@@ -144,6 +150,12 @@ const STR = {
     voiceDenied: 'Microphone access was not allowed. Enable it in your browser settings.',
     voiceUnsupported: 'Your browser does not support audio recording.',
     unsupported: 'Your browser does not support in-page video creation. Try the latest Chrome or Safari.',
+    emptyFile: 'Recording finished but the file came out empty — this browser cannot record video. Download the card as an image below, or open the page in Chrome on a newer device.',
+    cardImageBtn: 'Download the card as an image',
+    cardImageHint: 'Same design at full quality — an image you can send on WhatsApp or Facebook.',
+    cardImageDone: 'Image downloaded.',
+    cardImageBusy: 'Preparing the image…',
+    cardImageFail: 'Could not create the image in this browser.',
     noSound: 'The video was saved without sound: this browser cannot encode AAC, which WhatsApp and Facebook accept. For sound, open this page in Chrome (Windows or Android) or Safari.',
     noAacHint: 'This browser cannot encode AAC, so the video will be saved without sound. For sound, open this page in Chrome (Windows or Android) or Safari.',
     line1Default: 'Ramadan Kareem',
@@ -704,6 +716,76 @@ function setProgress(p) {
   if (p !== null) $('rk-progress-fill').style.width = p + '%';
 }
 
+// ---- التحقق من الملف قبل ما الزائر يشوفه --------------------------------
+// MediaRecorder بيرجّع blob بأي حجم، حتى لو الكوديك ما كتبش فريمات: على WebView
+// قديم طلع ملف webm ١٩ كيلو لـ٨ ثواني ١٠٨٠. الحجم لوحده مش كفاية ولا الهيدر لوحده.
+async function validateClip(blob, ext, secs) {
+  if (!blob || !blob.size) return 'empty';
+  let head;
+  try { head = new Uint8Array(await blob.slice(0, 16).arrayBuffer()); } catch { head = null; }
+  if (head && head.length >= 8) {
+    const tag = String.fromCharCode(head[4], head[5], head[6], head[7]);
+    const mp4ish = tag === 'ftyp';
+    const webmish = head[0] === 0x1a && head[1] === 0x45 && head[2] === 0xdf && head[3] === 0xa3;
+    if ((ext === 'mp4' || ext === '3gp') && !mp4ish) return 'badheader';
+    if ((ext === 'webm' || ext === 'mkv') && !webmish) return 'badheader';
+  }
+  // ١٢ كيلو في الثانية سقف متحفظ جدًا: ٨ ثواني = ٩٦ كيلو، وأي تسجيل حقيقي أكبر من كده بكتير.
+  const floor = Math.max(24000, Math.round(secs * 12000));
+  if (blob.size < floor) return 'tiny';
+  return 'ok';
+}
+
+function cardFileName() {
+  const f = fmt();
+  return `ramadan-kareem-${state.template}-${f.width}x${f.height}.png`;
+}
+
+// مخرج مضمون على أي متصفح فيه canvas: صورة PNG بنفس التصميم.
+function exportCardImage() {
+  const f = fmt();
+  const c = document.createElement('canvas');
+  c.width = f.width; c.height = f.height;
+  const cx = c.getContext('2d');
+  const t = Math.min(2, Math.max(0.6, state.duration / 4));
+  drawScene(cx, state.template, c.width, c.height, t, sceneText());
+  stampLogo(cx, c.width, c.height);
+  const btn = document.getElementById('rk-fallback-img');
+  const lbl = document.getElementById('rk-fallback-img-label');
+  const hint = document.getElementById('rk-fallback-hint');
+  const restore = () => { if (btn) btn.disabled = false; if (lbl) lbl.textContent = s().cardImageBtn; };
+  if (btn) btn.disabled = true;
+  if (lbl) lbl.textContent = s().cardImageBusy;
+  if (hint) hint.textContent = '';
+  const fail = () => { restore(); if (hint) hint.textContent = s().cardImageFail; };
+  try {
+    c.toBlob((blob) => {
+      if (!blob) { fail(); return; }
+      try {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = cardFileName();
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 20000);
+        restore();
+        if (hint) hint.textContent = s().cardImageDone;
+      } catch { fail(); }
+    }, 'image/png');
+  } catch { fail(); }
+}
+
+function showCardFallback() {
+  const wrap = document.getElementById('rk-fallback');
+  if (!wrap) return;
+  wrap.hidden = false;
+  const lbl = document.getElementById('rk-fallback-img-label');
+  if (lbl) lbl.textContent = s().cardImageBtn;
+  const hint = document.getElementById('rk-fallback-hint');
+  if (hint) hint.textContent = s().cardImageHint;
+  const btn = document.getElementById('rk-fallback-img');
+  if (btn && !btn.dataset.wired) { btn.dataset.wired = '1'; btn.addEventListener('click', exportCardImage); }
+}
+
 async function generate() {
   if (state.recording) return;
   if (typeof MediaRecorder === 'undefined' && typeof VideoEncoder === 'undefined') {
@@ -793,6 +875,14 @@ async function generate() {
     }
   }
   if (!webcodecs && !pickedRec) {
+    // آخر محاولة: من غير mimeType خالص ونسيب المتصفح يختار، وبعد start() نقرا اللي اختاره.
+    try {
+      const tracks = [...stream.getVideoTracks()];
+      if (sound) tracks.push(sound.track);
+      pickedRec = { rec: new MediaRecorder(new MediaStream(tracks), { videoBitsPerSecond: bits }), mime: '', ext: 'webm' };
+    } catch { pickedRec = null; }
+  }
+  if (!webcodecs && !pickedRec) {
     state.recording = false;
     try { if (wakeLock) wakeLock.release(); } catch { /* already released */ }
     if (hint) hint.remove();
@@ -814,6 +904,13 @@ async function generate() {
     rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
     done = new Promise((resolve) => { rec.onstop = resolve; });
     rec.start(250);
+    if (!picked.mime) {
+      const raw = (rec.mimeType || '').split(';')[0].trim().toLowerCase();
+      if (raw) {
+        picked.mime = raw;
+        picked.ext = raw.indexOf('mp4') >= 0 ? 'mp4' : (raw.indexOf('webm') >= 0 ? 'webm' : (raw.indexOf('3gpp') >= 0 ? '3gp' : (raw.indexOf('matroska') >= 0 ? 'mkv' : 'webm')));
+      }
+    }
   }
   const t0 = performance.now();
   const text = sceneText();
@@ -855,7 +952,13 @@ async function generate() {
       blob = new Blob(chunks, { type: picked.mime.split(';')[0] });
     }
   } catch { blob = null; }
-  if (!blob || !blob.size) { bail(); return; }
+  const verdict = await validateClip(blob, ext, state.duration);
+  if (verdict !== 'ok') {
+    try { console.warn('[rk-video] ملف مرفوض:', verdict, blob && blob.size, ext); } catch { /* no console */ }
+    bail(s().emptyFile);
+    showCardFallback();
+    return;
+  }
   state.video = {
     url: URL.createObjectURL(blob), blob, ext, noSound: mp4Silent && !!sound,
     sizeMB: (blob.size / (1024 * 1024)).toFixed(1),
