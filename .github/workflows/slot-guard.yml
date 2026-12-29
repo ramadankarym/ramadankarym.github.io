@@ -32,21 +32,8 @@ jobs:
             git show FETCH_HEAD:schedule/post_ids_state.json > schedule/post_ids_state.json 2>/dev/null || true
           fi
 
-      - name: Check the next slots
-        id: guard
-        continue-on-error: true
-        run: node scripts/slot-guard.mjs
-
-      - name: Open an issue when a slot is at risk
-        if: steps.guard.outputs.alerts != ''
+      - name: Guard the next slots
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh issue create \
-            --title "سلوت في الخطر — $(date -u +%Y-%m-%dT%H:%MZ)" \
-            --body "الحارس لقى سلوت على بُعد ٢٠ دقيقة أو أقل ولسه مش مجدول ولا منشور:
-
-${{ steps.guard.outputs.alerts }}
-
-الخطوة: افتح schedule/posts.json على main، تأكد من السطر، وشغّل schedule-facebook-posts بـ dry_run=false. ولو السطر عليه publish_now: true هينشر فورًا مهما كان التأخير." \
-            || echo "تعذر فتح Issue"
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/slot-guard.mjs --issue
