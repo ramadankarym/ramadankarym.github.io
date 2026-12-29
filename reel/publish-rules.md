@@ -15,3 +15,10 @@
 - أي لينك على **كارت أو ستوري أو ريل** = `https://ramadankarym.github.io/` بالظبط.
 - صفحة اليوم تتكتب في **الكابشن** لو احتجناها، مش في التصميم.
 - الفحص: `check_design_link` في `tools/gate.py` — `manifest.visuals.link` لازم يساوي `https://ramadankarym.github.io/`.
+
+## ٤) التأخير: `publish_now` يتخطى الحد
+
+- قرار Main ٢٩ ديسمبر ٢٠٢٦ ٨:٠٦ م، بعد ما الستوري اتأخرت ٦٥ دقيقة وفاتت: **السلوت اللي يقع من غير ما حد يعرف أخطر من ستوري متأخر**.
+- `publish_now: true` على أي سطر (ستوري · ريل · كارت) = **انشره دلوقتي مهما كان التأخير**.
+- من غير `publish_now` الحد زي ما هو: ستوري ٣٠ دقيقة تأخير كحد أقصى.
+- التعديل في `scripts/schedule-posts.mjs` (شرط `ahead <= -STORY_WINDOW_S && !post.publish_now`).
