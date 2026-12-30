@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T12:15:02.000Z",
+ "updated_at": "2026-12-30T12:15:58.000Z",
  "note": "Post ids confirmed live against the Graph API. This file is the source of truth for ids when posts.json still says pending: the run on 2026-12-20 could not push its id write-back because GitHub rejected the bot push (GH013, required status checks). | 2026-12-30: مسحت الـids بتاعة اليوم عشان البوستات المتجدولة بالنص القديم اتمسحت وتتجدول تاني بالنص المصحح.",
  "items": {
   "2026-12-20-1900-story": {
@@ -356,6 +356,30 @@
    "published_at": "2026-12-29T18:07:27.555Z",
    "scheduled_for_utc": "2026-12-29T17:00:00.000Z",
    "recorded_at": "2026-12-29T18:07:27.556Z"
+  },
+  "2026-12-30-2045-reel": {
+   "post_id": "2416409749120328",
+   "kind": "reel",
+   "status": "hold",
+   "note": "البوست المتجدول اتمسح من ميتا ٣٠ ديسمبر ٢:١٤ م — الـid محفوظ هنا كعلامة توقف لحد مراجعة حمادة للنص المصحح"
+  },
+  "2026-12-30-2045-igreel": {
+   "post_id": "1495536996107462",
+   "kind": "reel",
+   "status": "hold",
+   "note": "نفس السبب — علامة توقف"
+  },
+  "2026-12-30-2120-card": {
+   "post_id": "1219853040396851",
+   "kind": "photo",
+   "status": "hold",
+   "note": "نفس السبب — علامة توقف"
+  },
+  "2026-12-30-2215-igcard": {
+   "post_id": "1219853083730180",
+   "kind": "photo",
+   "status": "hold",
+   "note": "نفس السبب — علامة توقف"
   }
  }
 }
