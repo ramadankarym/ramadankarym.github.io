@@ -217,7 +217,7 @@ import contextlib
 import io
 import json as _json
 
-EXPECTED_CODES = ["files", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
+EXPECTED_CODES = ["files", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
                   "refnums", "reelcaption", "errorlog"]
@@ -678,6 +678,63 @@ def main():
         return 1
     print(f"كل الحالات ({len(CASES)}) زي المتوقع")
     return 0
+
+
+# ---- نص الشاشة مقابل الأصل (بند ٦٠) ----
+
+import json as _json
+import tempfile as _tempfile
+
+
+def _pkg_with(drawn, manifest_extra, files=None):
+    d = Path(_tempfile.mkdtemp())
+    if drawn is not None:
+        (d / "drawn_text.json").write_text(_json.dumps(drawn, ensure_ascii=False), encoding="utf-8")
+    m = {"files": files if files is not None else [{"kind": "image", "path": "card.png"}],
+         "screen_text": [], "screen_text_by_asset": {}}
+    m.update(manifest_extra)
+    return d, m
+
+
+OK_DRAWN = {"card.png": ["باقي ٤٥ يوم على رمضان", "صحيح مسلم ٦٥٧"]}
+OK_DECL = {"screen_text": ["باقي ٤٥ يوم على رمضان", "صحيح مسلم ٦٥٧"],
+           "screen_text_by_asset": {"card.png": ["باقي ٤٥ يوم على رمضان", "صحيح مسلم ٦٥٧"]}}
+
+
+def _st(drawn, extra, files=None):
+    return gate.check_screen_text(*_pkg_with(drawn, extra, files))
+
+
+case("نص الشاشة مطابق للأصل = PASS", True,
+     lambda: _st(OK_DRAWN, OK_DECL).ok)
+
+case("سطر معلن ومش على الأصل = FAIL (البسملة اللي مكانت على الكارت)", False,
+     lambda: _st(OK_DRAWN, {"screen_text": OK_DECL["screen_text"] + ["بسم الله الرحمن الرحيم"],
+                            "screen_text_by_asset": OK_DECL["screen_text_by_asset"]}).ok)
+
+case("سطر على الأصل ومش معلن = FAIL (سطر الختام اللي كان ناقص)", False,
+     lambda: _st({"card.png": OK_DRAWN["card.png"] + ["ابعت الريل لحد يصلي الفجر معاك"]},
+                 OK_DECL).ok)
+
+case("مفيش drawn_text.json والباقة بتعلن نص = FAIL", False,
+     lambda: _st(None, OK_DECL).ok)
+
+case("مفيش نص معلن أصلاً = مش منطبق (مش FAIL)", True,
+     lambda: _st(None, {"screen_text": [], "screen_text_by_asset": {}}).ok)
+
+case("لكل أصل: سطر معلن للأصل ومش عليه = FAIL", False,
+     lambda: _st({"card.png": ["باقي ٤٥ يوم على رمضان"],
+                  "story.png": ["باقي ٤٥ يوم على رمضان"]},
+                 {"screen_text": ["باقي ٤٥ يوم على رمضان", "صحيح مسلم ٦٥٧"],
+                  "screen_text_by_asset": {"card.png": ["باقي ٤٥ يوم على رمضان", "صحيح مسلم ٦٥٧"],
+                                           "story.png": ["باقي ٤٥ يوم على رمضان"]}},
+                 files=[{"kind": "image", "path": "card.png"}, {"kind": "image", "path": "story.png"}]).ok)
+
+case("أصل في drawn_text.json ومش ملف في الباقة = FAIL", False,
+     lambda: _st({"card.png": ["باقي ٤٥ يوم على رمضان"], "ghost.png": ["باقي ٤٥ يوم على رمضان"]},
+                 {"screen_text": ["باقي ٤٥ يوم على رمضان"],
+                  "screen_text_by_asset": {"card.png": ["باقي ٤٥ يوم على رمضان"],
+                                           "ghost.png": ["باقي ٤٥ يوم على رمضان"]}}).ok)
 
 
 if __name__ == "__main__":

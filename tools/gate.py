@@ -1456,6 +1456,96 @@ def check_format_rules(pkg, manifest, opts):
 LABEL_WORDS = ["سورة", "الإسراء", "البخاري", "مسلم", "الترمذي", "راوي", "حقوق", "CC BY"]
 
 
+def _norm_screen(s):
+    return " ".join(str(s).split())
+
+
+def _asset_in_files(manifest, asset):
+    for f in manifest.get("files") or []:
+        if isinstance(f, dict) and str(f.get("path") or "") == asset:
+            return True
+        if isinstance(f, str) and f == asset:
+            return True
+    return False
+
+
+def check_screen_text(pkg, manifest):
+    """screen_text لازم يوصف اللي على الأصل بالحرف — لا سطر من النية ولا سطر ناقص.
+
+    الأصل = drawn_text.json، اللي المولّد بيكتبه من نفس دالة الرسم اللي بترسم
+    السطر على الصورة. أي سطر معلن ومش على الأصل = FAIL، وأي سطر على الأصل
+    ومش معلن = FAIL.
+    """
+    declared = [_norm_screen(x) for x in (manifest.get("screen_text") or [])]
+    by_asset = manifest.get("screen_text_by_asset") or {}
+    if not declared and not by_asset:
+        return Result("screen_text", "نص الشاشة مقابل الأصل", True,
+                      ["مفيش screen_text معلن — مفيش حاجة تتقارن"])
+
+    path = Path(pkg) / "drawn_text.json"
+    if not path.exists():
+        return Result("screen_text", "نص الشاشة مقابل الأصل", False,
+                      ["المانيفست بيعلن نص شاشة ومفيش drawn_text.json في الباقة — "
+                       "مفيش أصل نتأكد بيه إن السطر فعلاً على الصورة"],
+                      fix="خلّي المولّد يكتب drawn_text.json من نفس دالة الرسم، "
+                          "وبعدها اكتب screen_text من الملف ده بالحرف")
+    try:
+        drawn = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return Result("screen_text", "نص الشاشة مقابل الأصل", False,
+                      [f"drawn_text.json مش مقروء: {exc}"],
+                      fix="أعد كتابة drawn_text.json من المولّد")
+    if not isinstance(drawn, dict):
+        return Result("screen_text", "نص الشاشة مقابل الأصل", False,
+                      ["drawn_text.json لازم يكون {أصل: [سطور]}"],
+                      fix="اكتب الملف من المولّد من غير تعديل باليد")
+
+    ok = True
+    details = []
+    union = []
+    for lines in drawn.values():
+        for t in lines:
+            n = _norm_screen(t)
+            if n not in union:
+                union.append(n)
+
+    for t in declared:
+        if t not in union:
+            ok = False
+            details.append(f"«{t}» مكتوب في screen_text ومش موجود على أي أصل")
+    for t in union:
+        if t not in declared:
+            ok = False
+            details.append(f"«{t}» موجود على الأصل ومش مكتوب في screen_text")
+
+    if by_asset:
+        for asset, lines in drawn.items():
+            if not (Path(pkg) / asset).exists() and not _asset_in_files(manifest, asset):
+                ok = False
+                details.append(f"«{asset}» في drawn_text.json ومش ملف في الباقة")
+            dec = [_norm_screen(x) for x in (by_asset.get(asset) or [])]
+            act = [_norm_screen(x) for x in lines]
+            for t in dec:
+                if t not in act:
+                    ok = False
+                    details.append(f"{asset}: «{t}» معلن ومش على الأصل")
+            for t in act:
+                if t not in dec:
+                    ok = False
+                    details.append(f"{asset}: «{t}» على الأصل ومش معلن")
+        for asset in by_asset:
+            if asset not in drawn:
+                ok = False
+                details.append(f"{asset}: معلن في screen_text_by_asset ومش في drawn_text.json")
+
+    if ok:
+        details.append(f"مطابق: {len(declared)} سطر معلن = {len(union)} سطر على الأصل، "
+                       f"{len(drawn)} أصل")
+    return Result("screen_text", "نص الشاشة مقابل الأصل", ok, details,
+                  fix="اكتب screen_text من drawn_text.json بالحرف — مفيش سطر من النية، "
+                      "ومفيش سطر على الأصل من غير ما يتكتب")
+
+
 def check_voice_labels(pkg, manifest, opts):
     """التسميات والكريدت كتابة على الشاشة بس (reel/script-rules.md بند ٥ — حمادة ٢٩ ديسمبر ٧:٤١ م):
     اسم السورة/الراوي/الكريدت ممنوع يتقال في الفويس."""
@@ -2441,6 +2531,7 @@ def main(argv=None):
 
     results = [
         check_files(pkg, manifest),
+        check_screen_text(pkg, manifest),
         check_script_rules(pkg, manifest, opts),
         check_text_lead(pkg, manifest, opts),
         check_format_rules(pkg, manifest, opts),
