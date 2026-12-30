@@ -46,6 +46,14 @@ for url in $URLS; do
   adb shell am start -a android.intent.action.VIEW -d "$url" com.android.chrome > /dev/null
   sleep "$WAIT_SECONDS"
 
+  # كروم على أندرويد ١٣ بيطلع أول مرة دايالوج «Chrome notifications make things
+  # easier» بيغطي نص الصفحة. بنضغط «No thanks» (إحداثيات الشاشة ١٠٨٠×١٩٢٠
+  # ببروفايل Nexus 5). على أندرويد ٨ الدايالوج ده مش موجود، فالضغطة مش بتتنفّذ.
+  if [ "$first" = 1 ] && [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 33 ]; then
+    adb shell input tap 525 1491 || true
+    sleep 2
+  fi
+
   # شريط موافقة Clarity بتاع الموقع نفسه (مش جزء من الصفحة) بيغطي آخر الشاشة
   # في أول زيارة. بنضغط «لا شكرًا» مرة واحدة — الاختيار بيتخزن للأصل كله،
   # فباقي الصفحات بتطلع من غير الشريط.
