@@ -1840,17 +1840,26 @@ def parse_error_log(path):
         title = re.sub(r"^[٠-٩0-9]{4}[-/][٠-٩0-9]{1,2}[-/][٠-٩0-9]{1,2}\s*[—-]?\s*", "", title)
         status = ""
         check = ""
+        code = "__missing__"
         for line in b.splitlines():
             ls = line.strip()
             if ls.startswith("- **الحالة:**"):
-                status = ls.split(":", 1)[-1].strip()
+                status = ls.split(":**", 1)[-1].strip()
             if ls.startswith("- **الفحص:**"):
-                check = ls.split(":", 1)[-1].strip()
-        auto = bool(re.search(r"بوابة|gate\.py", check))
-        partial = bool(re.search(r"جزئي", check))
-        manual = bool(re.search(r"يدوي|محتاج|مش موجود|لسه", check))
-        covered = auto and not partial and not manual
-        items.append({"num": num, "title": title, "status": status, "check": check, "covered": covered})
+                check = ls.split(":**", 1)[-1].strip()
+            if ls.startswith("- **كود الفحص:**"):
+                val = ls.split(":**", 1)[-1].strip()
+                code = None if val in ("—", "-", "") else val
+        if code == "__missing__":
+            # بنود قديمة من غير حقل الكود: نفس التقدير النصي القديم
+            auto = bool(re.search(r"بوابة|gate\.py", check))
+            partial = bool(re.search(r"جزئي", check))
+            manual = bool(re.search(r"يدوي|محتاج|مش موجود|لسه", check))
+            covered = auto and not partial and not manual
+        else:
+            covered = code is not None
+        items.append({"num": num, "title": title, "status": status, "check": check,
+                      "code": code if code != "__missing__" else None, "covered": covered})
     total = len(items)
     covered = sum(1 for i in items if i["covered"])
     return {"total": total, "covered": covered, "items": items}
@@ -2398,6 +2407,224 @@ def check_pace(pkg, manifest, opts):
 
 # ---------------------------------------------------------------- التشغيل
 
+# ---------------------------------------------------------------- مولّد سجل الأخطاء (ledger)
+#
+# الفكرة: السجل ما يتكتبش بدراع. كل بند بيقول أنهي «كود فحص» بيحرسه، والبوابة لما
+# بتشتغل بتحدّث حالة كل كود في `docs/error-log.state.json`، وبعدين بتعيد توليد بنود
+# السجل من الحالة دي: كود وقع = بند مفتوح بتاريخه، كود عدّى = البند بيتقفل.
+# البنود اللي كودها «—» (يدوي) البوابة مش بتلمسها خالص.
+#
+# مفيش كتابة على `main` من الـCI: `--ledger` بيتشغّل محليًا وبيتدفع مع نفس الـPR،
+# والـCI بيشغّل `--ledger --check` فبيرفض الـPR لو السجل مش متزامن مع الحالة.
+
+LEDGER_STATE_DEFAULT = "docs/error-log.state.json"
+
+CODE_AREA = {
+    "files": "محتوى / تسليم",
+    "script_rules": "محتوى",
+    "text_lead": "محتوى",
+    "format_rules": "محتوى",
+    "voice_labels": "صوت",
+    "group_rule": "نشر",
+    "design_link": "محتوى",
+    "end_link": "محتوى",
+    "coverage": "تسليم",
+    "numbers": "محتوى",
+    "dates": "محتوى",
+    "caption": "محتوى",
+    "captiondecl": "محتوى",
+    "pkgconfig": "تسليم",
+    "charset": "محتوى",
+    "logo": "محتوى / تصميم",
+    "audio": "صوت",
+    "pace": "صوت",
+    "sync": "صوت",
+    "signoff": "نشر",
+    "voicesign": "صوت",
+    "refnums": "محتوى",
+    "reelcaption": "نشر",
+    "errorlog": "أتمتة",
+}
+
+AUTO_OWNER = "البوابة (تلقائي)"
+
+# فحوصات نتيجتها بتتغير مع بيئة التشغيل (خطوط عربية، إصدار ffmpeg) — الرندر المحلي
+# ممكن يفوّتها وهي عدّية على CI أو العكس. مش بتتكتب في السجل من تشغيل محلي:
+# الحكم عليها من تشغيل الـCI اللي فيه نفس الخطوط، و`--ledger-check` بتتأكد إن الواقع
+# منها ليه بند.
+ENV_DEPENDENT = {"end_link"}
+
+
+def ledger_load(path):
+    path = Path(path)
+    if not path.exists():
+        return {"codes": {}}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {"codes": {}}
+    data.setdefault("codes", {})
+    return data
+
+
+def ledger_dump(state):
+    return json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+
+
+def ledger_update(state, results, package, now, skip=()):
+    """بيحدّث حالة كل كود من نتايج تشغيل واحد. بيرجع قايمة تغييرات مقروءة."""
+    codes = state.setdefault("codes", {})
+    stamp = now.strftime("%Y-%m-%d")
+    changes = []
+    for r in results:
+        if r.code == "errorlog":
+            continue  # الحالة نفسها مش بتتحرس بحالة
+        if r.code in skip:
+            continue  # بيتأثر ببيئة التشغيل — مش بيتكتب من تشغيل محلي
+        cur = codes.get(r.code) or {}
+        prev = cur.get("status")
+        new = "ok" if r.ok else "fail"
+        cur["title"] = r.title
+        cur["area"] = CODE_AREA.get(r.code, "أتمتة")
+        cur["fatal"] = bool(r.fatal)
+        if new == "fail":
+            cur["last_fail"] = stamp
+            cur["last_fail_package"] = package
+            first = next((d for d in r.details if d), "")
+            cur["last_fail_detail"] = first
+            if r.fix:
+                cur["last_fail_fix"] = r.fix
+        else:
+            cur["last_ok"] = stamp
+            cur["last_ok_package"] = package
+        if prev != new:
+            changes.append((r.code, prev, new))
+        cur["status"] = new
+        codes[r.code] = cur
+    return changes
+
+
+def _ar_num(x):
+    return str(x).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
+
+
+def ledger_item_block(num, code, st):
+    """بند السجل المولّد لكود واحد."""
+    status = st.get("status")
+    title = st.get("title") or code
+    area = st.get("area") or "أتمتة"
+    lines = [f"## {_ar_num(num)} — {_ar_num(st.get('last_fail') or st.get('last_ok') or '')} — {title} (تلقائي: `{code}`)"]
+    lines.append(f"- **المنطقة:** {area}")
+    if st.get("last_fail"):
+        detail = st.get("last_fail_detail") or ""
+        lines.append(f"- **إيه اللي حصل:** آخر فشل {_ar_num(st['last_fail'])} على باقة `{st.get('last_fail_package','')}`" + (f": {detail}" if detail else "."))
+        if st.get("last_fail_fix"):
+            lines.append(f"- **الإصلاح المقترح:** {st['last_fail_fix']}")
+    if status == "fail":
+        lines.append("- **الحالة:** مفتوح — الفحص واقف حاليًا.")
+    else:
+        lines.append(f"- **الحالة:** اتصلح — الفحص عدّى في {_ar_num(st.get('last_ok',''))} (باقة `{st.get('last_ok_package','')}`).")
+    lines.append(f"- **الفحص:** بوابة التسليم — `gate.py: {code}`")
+    lines.append(f"- **كود الفحص:** {code}")
+    lines.append(f"- **مين لاقاه:** {AUTO_OWNER}")
+    return "\n".join(lines)
+
+
+ITEM_SPLIT = re.compile(r"\n(?=## )")
+
+
+def _item_code(block):
+    m = re.search(r"^- \*\*كود الفحص:\*\*\s*([^\s—]+)", block, flags=re.M)
+    if not m:
+        return None
+    val = m.group(1).strip()
+    return None if val in ("—", "-", "") else val
+
+
+def _item_num(block):
+    m = re.match(r"## ([٠-٩0-9]+) —", block)
+    return ar_to_int(m.group(1)) if m else None
+
+
+def _item_status_line(block):
+    m = re.search(r"^- \*\*الحالة:\*\*\s*(.*)$", block, flags=re.M)
+    return (m.group(0), m.group(1).strip()) if m else (None, "")
+
+
+def ledger_apply_to_log(log_path, state):
+    """بيرجع (نص السجل المتوقّع، قايمة تغييرات). مفيش كتابة على القرص هنا.
+
+    قاعدة الأمان: البند المكتوب بإيد بيتلمس منه **سطر الحالة بس**، وبس لما الحالة
+    تختلف. السبب والقاعدة والتفاصيل ملك صاحبها ومش بيتولّدوا.
+
+    قاعدة التغطية: الكود الواحد ممكن يكون حارس على أكتر من بند (logo على ٣ بنود،
+    caption على ٥). لو الفحص وقع، **كل** بنود الكود بتتفتح — مش أول واحد بس.
+    """
+    log_path = Path(log_path)
+    text = log_path.read_text(encoding="utf-8")
+    blocks = ITEM_SPLIT.split(text)
+    codes = state.get("codes") or {}
+    changes = []
+    nums = [n for n in (_item_num(b) for b in blocks) if n]
+    nxt = (max(nums) + 1) if nums else 1
+    for code in sorted(codes):
+        st = codes[code]
+        want_open = st.get("status") == "fail"
+        hits = [i for i, b in enumerate(blocks) if _item_code(b) == code]
+        if not hits:
+            if not want_open:
+                continue  # السجل سجل أخطاء: فحص عدّى مالهوش بند
+            blocks.append(ledger_item_block(nxt, code, st))
+            changes.append(f"بند جديد {nxt} للكود {code} ({st.get('status')})")
+            nxt += 1
+            continue
+        for idx in hits:
+            block = blocks[idx]
+            num = _item_num(block)
+            line, cur = _item_status_line(block)
+            if not line:
+                continue
+            is_open = cur.startswith("مفتوح")
+            if want_open and not is_open:
+                new_line = (f"- **الحالة:** مفتوح — رجع في {_ar_num(st.get('last_fail',''))} "
+                            f"(باقة `{st.get('last_fail_package','')}`).")
+            elif not want_open and is_open:
+                new_line = (f"- **الحالة:** اتصلح — الفحص عدّى في {_ar_num(st.get('last_ok',''))} "
+                            f"(باقة `{st.get('last_ok_package','')}`).")
+            else:
+                continue
+            blocks[idx] = block.replace(line, new_line, 1)
+            changes.append(f"بند {num} ({code}): {'فتح' if want_open else 'قفل'}")
+    return "\n".join(blocks), changes
+
+
+def ledger_check_problems(results, log_text):
+    """قاعدة أحادية الاتجاه: الفحص واقع دلوقتي ⇒ البند لازم يكون مفتوح.
+
+    الاتجاه التاني مفتوح (فحص عدّى وبنده مفتوح مش تناقض). بيرجع قايمة مشاكل بالعربي.
+    """
+    statuses = {}
+    for blk in ITEM_SPLIT.split(log_text):
+        c = _item_code(blk)
+        if not c:
+            continue
+        _line, cur = _item_status_line(blk)
+        statuses.setdefault(c, []).append((_item_num(blk), cur.startswith("مفتوح")))
+    problems = []
+    for r in results:
+        if r.ok or not r.fatal or r.code == "errorlog":
+            continue
+        items = statuses.get(r.code) or []
+        if not items:
+            problems.append(f"{r.code}: {r.title} — واقع ومالوش بند خالص")
+            continue
+        closed = [n for n, is_open in items if not is_open]
+        if closed:
+            nums = "، ".join(_ar_num(n) for n in closed)
+            problems.append(f"{r.code}: {r.title} — واقع والبند {nums} مكتوب عليه «اتصلح»")
+    return problems
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="بوابة تسليم الباقة — بتمنع التسليم لو أي فحص وقع")
     ap.add_argument("--package", required=True, help="مجلد الباقة (فيه manifest.json)")
@@ -2417,6 +2644,13 @@ def main(argv=None):
     ap.add_argument("--now", default=None,
                     help="وقت 'دلوقتي' للاختبار (ISO) — الافتراضي ساعة الجهاز")
     ap.add_argument("--json", action="store_true", help="مخرج JSON")
+    ap.add_argument("--ledger", action="store_true",
+                    help="حدّث docs/error-log.state.json وولّد بنود السجل من نتايج التشغيل")
+    ap.add_argument("--ledger-check", action="store_true",
+                    help="اتأكد إن السجل متزامن مع الحالة (بيرجع ١ لو مش متزامن)")
+    ap.add_argument("--state", default=LEDGER_STATE_DEFAULT, help="مسار ملف حالة السجل")
+    ap.add_argument("--include-env", action="store_true",
+                    help="اكتب برضه الفحوصات اللي بتتأثر ببيئة التشغيل (end_link) — لما تعيد إنتاج فشل الـCI محليًا")
     opts = ap.parse_args(argv)
 
     global NOW
@@ -2466,6 +2700,36 @@ def main(argv=None):
     ]
     log_res, log_data = check_errorlog(opts.log, opts.min_coverage)
     results.append(log_res)
+
+    if opts.ledger or opts.ledger_check:
+        state_path = Path(opts.state)
+        state = ledger_load(state_path)
+        if opts.ledger_check:
+            # قاعدة أحادية الاتجاه: الفحص واقع دلوقتي (وده حكم الـCI نفسه) فالبند لازم
+            # يكون مفتوح. الاتجاه التاني مفتوح — فحص عدّى وبنده لسه مفتوح مش تناقض،
+            # لأن البند ممكن يكون مستني حاجة تانية غير الفحص.
+            # مفيش استثناء لأكواد البيئة هنا: لو end_link وقع على CI لازم يبقى له بند
+            # مفتوح، وإلا الفحص يبقى أعمى عنه للأبد.
+            problems = ledger_check_problems(results, Path(opts.log).read_text(encoding="utf-8"))
+            if problems:
+                log("السجل مش متزامن مع الفحص:")
+                for pr in problems:
+                    log("  - " + pr)
+                log("شغّل محليًا: python3 tools/gate.py --package <dir> --ledger وادفع السجل مع نفس الـPR")
+                return EXIT_FAIL
+            log("كل فحص واقع وله بند مفتوح ✓")
+            return EXIT_PASS
+        if opts.include_env:
+            env_skip = set()
+        else:
+            env_skip = set(ENV_DEPENDENT)
+        state_changes = ledger_update(state, results, pkg.name, NOW or datetime.now(CAIRO), skip=env_skip)
+        new_log, log_changes = ledger_apply_to_log(Path(opts.log), state)
+        Path(opts.log).write_text(new_log, encoding="utf-8")
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        state_path.write_text(ledger_dump(state), encoding="utf-8")
+        log(f"السجل اتحدّث: {len(state_changes)} تغيير حالة · {len(log_changes)} تعديل بند")
+        return EXIT_PASS
 
     failed = [r for r in results if not r.ok and r.fatal]
     verdict = "FAIL" if failed else "PASS"
