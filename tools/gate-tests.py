@@ -53,6 +53,29 @@ def with_voice(**voice):
     return manifest
 
 
+# ---- حتمية القياس: نفس الملف لازم يدّي نفس الرقم، والخوارزمية مكتوبة ----
+
+value_case("خوارزمية القياس موصوفة بثوابتها (تغيير صامت = فشل)",
+           "pace-v1 · PCM ١٦ كيلو أحادي · فريم ٢٠ مللي · عتبة النطق = أرضية (شريحة ١٠٪) + ١٥ dB · تجميع فجوات ١٢٠ مللي",
+           lambda: gate.pace_algo_line())
+
+
+def _pace_same_twice():
+    """نفس الملف مرتين = نفس الرقم بالظبط، وكل مدخلات القياس موجودة في الناتج."""
+    a = gate.measure_pace(_voice_fixture())
+    b = gate.measure_pace(_voice_fixture())
+    keys = ("speech", "pauses", "duration", "avg_pause", "longest_pause")
+    if any(a.get(k) != b.get(k) for k in keys):
+        return False
+    # المدخلات اللي بيتحاسب عليها الرقم لازم تبقى مطبوعة مش مخفية
+    for k in ("speech", "duration", "pauses"):
+        if k not in a:
+            return False
+    return True
+
+
+value_case("القياس حتمي: نفس الملف مرتين = نفس الرقم", True, _pace_same_twice, media=True)
+
 # ---- أرقام الإسناد: الاختبار الإلزامي ----
 
 case("فويس بيقول رقم الإسناد بالحروف = FAIL", False, lambda: gate.check_refnums(
