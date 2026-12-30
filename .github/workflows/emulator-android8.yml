@@ -1,17 +1,28 @@
-name: Emulator check — أندرويد ٨
+name: Emulator check — أندرويد ٨ و١٣
 
-# فحص يدوي بس. اتطلب ٣٠ ديسمبر ٢٠٢٦ (قرار Main ١١:٥٣ م): أي تعديل على الموقع أو
-# مولّد الفيديو كان بيستنى صاحبه يجرّبه على تليفونه القديم (Y6s، أندرويد ٨) قبل ما
-# نعرف إنه شغال. الفحص ده بيفتح الموقع الحقيقي في كروم على محاكي أندرويد ٨
-# (API 26، آخر نظام بيدعمه كروم الحالي) وبصوّر الصفحات، فالاختبار يبقى عندنا
-# إحنا الأول، مش عند صاحبه.
+# فحص يدوي بس (`workflow_dispatch`، مفيش جدولة). اتطلب ٣٠ ديسمبر ٢٠٢٦ (قرار Main
+# ١١:٥٣ م، وبعده ١٢:١٨ ص): أي تعديل على الموقع أو مولّد الفيديو كان بيستنى صاحبه
+# يجرّبه على تليفونه القديم (Y6s، أندرويد ٨) قبل ما نعرف إنه شغال.
+#
+# الوظيفتين بيشتغلوا مع بعض في تشغيلة واحدة، ولكل واحدة معنى مختلف:
+#
+# ١) android-8-smoke — أندرويد ٨ (API 26). **فحص «بتفتح ولا لأ» بس، مش مرجع بصري.**
+#    السبب: صورة API 26 بتيجي بكروم ٥٨ من ٢٠١٧، مش كروم محدّث زي اللي على تليفون
+#    حقيقي (كروم ١٢٠ آخر إصدار بيدعم أندرويد ٨). وعلى كروم ٥٨ بيطلع في اللوج:
+#    `Unexpected token import` على /en/ و`Unexpected token .` في pi-signin.js
+#    (optional chaining) و`globalThis is not defined` في gtag — كلها حاجات كروم
+#    حديث بيفهمها. فالصور هنا بتثبت إن الصفحة بتوصل وبتفتح من غير كراش، وخلاص.
+#    أي حاجة تبان ناقصة هنا لازم تتأكد على وظيفة android-13-visual قبل ما تتقال عيب.
+#
+# ٢) android-13-visual — أندرويد ١٣ (API 33) بكروم حديث: دي الصور اللي تتقرا
+#    كمرجع بصري للشكل.
 #
 # ليه مش mobile-runner: المولّد ده محتاج KVM على جهاز، والبيئة اللي بنشتغل فيها
 # مفيهاش فيرتشواليزيشن. GitHub Actions على ubuntu-latest فيه KVM، والريبو public
 # فالدقايق مش محسوبة — يعني صفر تكلفة (قاعدة «صفر مصاريف» في AGENTS.md).
 #
-# مش بديل عن التليفون الحقيقي: المحاكي بيمسك أخطاء الكود والشكل، مش بطء العتاد
-# ولا مواصفات Y6s بالظبط. اللي بيثبت إن الجهاز القديم نفسه شغال يفضل صاحبه.
+# كروم مصدره صورة النظام بس. مفيش تحميل APK من موقع خارجي: مفيش داعي نجيب بايناري
+# من طرف تالت على ريبو عام.
 #
 # مفيش secrets، ومفيش كتابة على الريبو: الفحص بيقرا الموقع الحقيقي بس.
 
@@ -35,8 +46,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  android8:
-    name: android-8
+  android8-smoke:
+    name: android-8-smoke
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -54,7 +65,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: محاكي أندرويد ٨ + تصوير الصفحات
+      - name: أندرويد ٨ — بتفتح ولا لأ
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 26
@@ -71,11 +82,55 @@ jobs:
           # لازم تبقى في ملف بيتنفّذ مرة واحدة — `scripts/emulator-shots.sh`.
           script: bash scripts/emulator-shots.sh
 
-      - name: رفع الصور
+      - name: رفع صور أندرويد ٨
         if: always()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with:
-          name: android8-screenshots
+          name: android8-smoke-screenshots
+          path: shots/
+          retention-days: 14
+          if-no-files-found: warn
+
+  android13-visual:
+    name: android-13-visual
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      URLS: ${{ inputs.urls }}
+      WAIT_SECONDS: ${{ inputs.wait_seconds }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: تفعيل KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # أندرويد ١٣ بكروم حديث: الصور دي هي المرجع البصري.
+      - name: أندرويد ١٣ — الشكل
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 33
+          target: google_apis_playstore
+          arch: x86_64
+          # نفس البروفايل بتاع أندرويد ٨، عشان مقاس الشاشة يبقى واحد في الصورتين
+          # وضغطة شريط الموافقة في السكربت تفضل في مكانها.
+          profile: 'Nexus 5'
+          cores: 2
+          ram-size: 3072M
+          disable-animations: true
+          emulator-boot-timeout: 1200
+          emulator-options: '-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim'
+          script: bash scripts/emulator-shots.sh
+
+      - name: رفع صور أندرويد ١٣
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: android13-screenshots
           path: shots/
           retention-days: 14
           if-no-files-found: warn
