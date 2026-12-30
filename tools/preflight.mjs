@@ -209,6 +209,13 @@ if (!PAGES_ONLY) {
   if (/sitemap-test/.test(robots) || /sitemap-test\.xml/.test(indexXml)) details.push('في إشارة لـ sitemap-test.xml — الملف ده اتشال ومش المفروض يرجع');
   const strays = fs.readdirSync(ROOT).filter((f) => /^sitemap.*\.xml$/i.test(f) && !['sitemap.xml', 'sitemap-index.xml'].includes(f));
   if (strays.length) details.push(`ملفات sitemap زايدة في الجذر: ${strays.join(', ')} — شيلها، جوجل بيلاقيها ويدوّر عليها`);
+  /* أي XML في /sitemaps/ لازم يكون مقصود: main.xml (اللي في الـindex) أو خريطة الأولوية
+     اللي بيولّدها tools/sitemap/priority.mjs. ملف تجربة اتنزل لايف مرة (٣٠ ديسمبر) وفضل
+     متاح لجوجل بعد ما التجربة خلصت، فالفحص ده بيمنع تكراره. */
+  const allowedSitemaps = new Set(['main.xml', 'sitemap-2027.xml']);
+  const extraMaps = fs.readdirSync(path.join(ROOT, 'sitemaps'))
+    .filter((f) => f.endsWith('.xml') && !allowedSitemaps.has(f));
+  if (extraMaps.length) details.push(`ملفات XML في /sitemaps/ مش مقصودة: ${extraMaps.join(', ')} — شيلها، أو ضيفها للقائمة بمسوّغ`);
   add('sitemap-index', 'الـ sitemap index بيشاور على sitemaps/main.xml ومتزامن مع sitemap.xml', details.length === 0, details);
 }
 
