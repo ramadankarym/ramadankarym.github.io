@@ -98,6 +98,15 @@ for url in $URLS; do
     fail=1
   fi
 
+  # فحص المقدمة: لو كروم مات أو خرج، اللي على الشاشة بيبقى لانشر الأندرويد
+  # (خلفية صورة = نسبة رسم عالية جدًا)، فالنسبة لوحدها بتعدّي غلط. لازم نتأكد
+  # إن كروم هو اللي في المقدمة قبل ما نصدّق أي قياس.
+  focus=$(adb shell dumpsys window | grep -m1 mCurrentFocus | tr -d '\r')
+  if ! printf '%s' "$focus" | grep -q 'com.android.chrome'; then
+    echo "::error::كروم مش في المقدمة بعد ${waited}ث — ${focus} — ${url}"
+    fail=1
+  fi
+
   # كروم على أندرويد ١٣ بيطلع أول مرة دايالوج «Chrome notifications make things
   # easier» بيغطي نص الصفحة. بنضغط «No thanks» (شاشة ١٠٨٠×١٩٢٠، بروفايل Nexus 5).
   # على أندرويد ٨ الدايالوج ده مش موجود، فالضغطة مش بتتنفّذ.
