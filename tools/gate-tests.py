@@ -217,7 +217,7 @@ import contextlib
 import io
 import json as _json
 
-EXPECTED_CODES = ["files", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
+EXPECTED_CODES = ["files", "pkgdate", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
                   "refnums", "reelcaption", "errorlog"]
@@ -762,9 +762,8 @@ case("باقة ٣١ ديسمبر من غير drawn_text.json = FAIL", False,
 case("تاريخ الباقة بيتقرأ من اسم المجلد", True,
      lambda: gate.package_date(Path("2026-12-30-daily"), {}) == gate.SCREEN_TEXT_REQUIRED_FROM)
 
-case("تاريخ الباقة بيتقرأ من package_id لو الاسم مالوش تاريخ", True,
-     lambda: gate.package_date(Path("some-package"), {"package_id": "daily-2026-12-28"})
-     == gate.datetime(2026, 12, 28).date())
+case("مفيش publish_at ومفيش تاريخ في الاسم = مفيش تاريخ (package_id مش مصدر)", True,
+     lambda: gate.package_date(Path("some-package"), {"package_id": "daily-2026-12-28"}) is None)
 
 
 # ---- تسجيل نسخة البوابة ونتيجتها جوّه الباقة (بند ٦ في نطاق الـCI) ----
@@ -807,6 +806,37 @@ case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة", True,
 case("باقة بتاريخ النهاردة من غير drawn_text.json = FAIL", False,
      lambda: gate.check_screen_text(
          *_pkg_dated(gate.datetime.now(gate.CAIRO).strftime("%Y-%m-%d") + "-daily", None)).ok)
+
+
+# ---- تاريخ الباقة من publish_at (مش من اسم المجلد) ----
+
+def _pkg_named(name, publish_at=None):
+    d = Path(_tempfile.mkdtemp()) / name
+    d.mkdir(parents=True)
+    m = {"files": [], "screen_text": [], "screen_text_by_asset": {}}
+    if publish_at:
+        m["publish_at"] = publish_at
+    return d, m
+
+
+case("اسم المجلد مختلف عن publish_at = FAIL", False,
+     lambda: gate.check_pkg_date(*_pkg_named("2026-12-20-daily", "2026-12-30T21:20:00+02:00")).ok)
+
+case("مفيش publish_at خالص = FAIL", False,
+     lambda: gate.check_pkg_date(*_pkg_named("2026-12-30-daily", None)).ok)
+
+case("الاسم وpublish_at نفس اليوم = PASS", True,
+     lambda: gate.check_pkg_date(*_pkg_named("2026-12-30-daily", "2026-12-30T21:20:00+02:00")).ok)
+
+case("تاريخ الباقة بيتاخد من publish_at مش من اسم المجلد", True,
+     lambda: gate.package_date(*_pkg_named("2026-12-20-daily", "2026-12-30T21:20:00+02:00"))
+     == gate.datetime(2026, 12, 30).date())
+
+case("ملف قواعد مش في الريبو خالص = missing (يعني الفحص مش منطبق)", True,
+     lambda: gate.rule_file_state("reel/does-not-exist-at-all.md") == "missing")
+
+case("ملف قواعد موجود في الفرع = present", True,
+     lambda: gate.rule_file_state("tools/gate.py") == "present")
 
 
 if __name__ == "__main__":

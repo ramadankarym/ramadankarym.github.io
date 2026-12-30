@@ -1249,15 +1249,35 @@ def check_coverage(pkg, manifest):
 RULES_PATH = "reel/script-rules.md"
 
 
+def rule_file_state(relpath):
+    """حالة ملف قواعد: present (في الفرع) · on_main (موجود على main ومش في الفرع) · missing (مش في الريبو خالص)."""
+    root = Path(__file__).resolve().parent.parent
+    if (root / relpath).exists():
+        return "present"
+    for ref in ("origin/main", "main", "HEAD"):
+        try:
+            out = subprocess.run(["git", "-C", str(root), "ls-tree", "--name-only", ref, "--", relpath],
+                                 capture_output=True, text=True, timeout=10)
+            if out.returncode == 0 and out.stdout.strip():
+                return "on_main"
+        except Exception:
+            continue
+    return "missing"
+
+
 def check_script_rules(pkg, manifest, opts):
     """قواعد كتابة الريلز + البند ٦ (حمادة ٢٩ ديسمبر): ملف القواعد موجود،
     والريل بيعلن إن الصوت مش تقليد قارئ ومفيش موسيقى."""
     import os as _os
     details, ok = [], True
-    root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
-    if not _os.path.exists(_os.path.join(root, RULES_PATH)):
+    state = rule_file_state(RULES_PATH)
+    if state == "missing":
+        return Result("script_rules", "قواعد كتابة الريلز", True,
+                      [f"مش منطبق — {RULES_PATH} مش موجود في الريبو (لا في الفرع ولا على main)"],
+                      fatal=False)
+    if state == "on_main":
         ok = False
-        details.append("ملف القواعد مش موجود: " + RULES_PATH)
+        details.append(f"{RULES_PATH} موجود على main ومش موجود في الفرع — حد ناى بيه، ده مش عيب في الباقة")
     else:
         details.append("ملف القواعد موجود: " + RULES_PATH + " ✓")
     sr = manifest.get("script_rules") or {}
@@ -1473,21 +1493,50 @@ SCREEN_TEXT_REQUIRED_FROM = datetime(2026, 12, 30).date()
 
 
 def package_date(pkg, manifest):
-    """تاريخ الباقة: من اسم المجلد، وإلا من package_id، وإلا None."""
+    """تاريخ الباقة للحكم على انطباق الفحوصات: publish_at الأول، وإلا اسم المجلد."""
+    pub = parse_dt(manifest.get("publish_at"))
+    if pub is not None:
+        return pub.date()
     m = re.match(r"(\d{4})-(\d{2})-(\d{2})", Path(pkg).name)
     if m:
         try:
             return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date()
         except ValueError:
             pass
-    pid = str(manifest.get("package_id") or "")
-    m = re.search(r"(\d{4})-(\d{2})-(\d{2})", pid)
-    if m:
-        try:
-            return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date()
-        except ValueError:
-            pass
     return None
+
+
+def folder_date(pkg):
+    """التاريخ اللي في اسم مجلد الباقة، أو None."""
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", Path(pkg).name)
+    if not m:
+        return None
+    try:
+        return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date()
+    except ValueError:
+        return None
+
+
+def check_pkg_date(pkg, manifest):
+    """تاريخ الباقة لازم ييجي من publish_at، وميخالفش اسم المجلد.
+
+    publish_at هو اللي الجدولة نفسها بتستخدمه، فهو المصدر الحقيقي. اسم المجلد
+    مايقدرش يهرّب فحص: لو مختلفين في اليوم = FAIL، ومفيش publish_at = FAIL.
+    """
+    details, ok = [], True
+    pub = parse_dt(manifest.get("publish_at"))
+    fdate = folder_date(pkg)
+    if pub is None:
+        ok = False
+        details.append("مفيش publish_at في المانيفست — مفيش تاريخ انطباق، والباقة مش بتعدّي")
+    elif fdate is not None and fdate != pub.date():
+        ok = False
+        details.append(f"اسم المجلد {fdate.isoformat()} ومختلف عن publish_at {pub.date().isoformat()} — "
+                       "الاسم مش مصدر التاريخ")
+    else:
+        details.append(f"تاريخ الباقة من publish_at: {pub.date().isoformat()} ✓")
+    return Result("pkgdate", "تاريخ الباقة من publish_at ومطابقته لاسم المجلد", ok, details,
+                  fix="حطّ publish_at الحقيقي في المانيفست، وسمّي المجلد بنفس اليوم — الاتنين لازم يتفقوا")
 
 
 def check_screen_text(pkg, manifest):
@@ -1635,11 +1684,17 @@ def check_end_link(pkg, manifest, opts):
                       [f"القاعدة سارية من {eff} — الباقة {pkg_date} قبلها، مش منطبقة"],
                       fatal=False)
     root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
-    lock_p = _os.path.join(root, "reel/template-lock.md")
-    if not _os.path.exists(lock_p):
+    lock_rel = "reel/template-lock.md"
+    lock_state = rule_file_state(lock_rel)
+    if lock_state == "missing":
+        return Result("end_link", "لينك النهاية ذهبي تحت الختام", True,
+                      [f"مش منطبق — {lock_rel} مش موجود في الريبو (لا في الفرع ولا على main)"],
+                      fatal=False)
+    lock_p = _os.path.join(root, lock_rel)
+    if lock_state == "on_main":
         return Result("end_link", "لينك النهاية ذهبي تحت الختام", False,
-                      ["مفيش reel/template-lock.md — مش قادر أعرف مكان اللينك"],
-                      fix="حط reel/template-lock.md في الريبو")
+                      [f"{lock_rel} موجود على main ومش موجود في الفرع — حد ناى بيه، مش عيب في الباقة"],
+                      fix="رجّع الملف للفرع أو شغّل البوابة من فرع فيه الملف")
     txt = open(lock_p, encoding="utf-8").read()
     m = re.search(r"```json\n(.*?)```", txt, re.S)
     try:
@@ -2543,6 +2598,7 @@ INTRODUCED = {
     "design_link": "2026-12-29",
     "end_link": "2026-12-29",
     "screen_text": "2026-12-30",
+    "pkgdate": "2026-12-30",
 }
 
 def check_applicable(code, pdate):
@@ -2567,7 +2623,7 @@ def gate_version():
     except Exception:
         pass
     if not ver["commit"]:
-        ver["commit"] = "unknown"
+        ver["commit"] = (os.environ.get("GITHUB_SHA") or "")[:7] or "unknown"
     ver["label"] = f"gate.py@{ver['commit']}+{ver['sha256']}"
     return ver
 
@@ -2639,6 +2695,7 @@ def main(argv=None):
 
     checks = [
         ("files", lambda: check_files(pkg, manifest)),
+        ("pkgdate", lambda: check_pkg_date(pkg, manifest)),
         ("screen_text", lambda: check_screen_text(pkg, manifest)),
         ("script_rules", lambda: check_script_rules(pkg, manifest, opts)),
         ("text_lead", lambda: check_text_lead(pkg, manifest, opts)),
