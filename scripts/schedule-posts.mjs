@@ -19,6 +19,7 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { statusRefused, verdictFromPagePosts, reelCaption } from './reel-status.mjs';
+import { isInstagramKind } from './post-state-platform.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -135,6 +136,9 @@ function applyRecordedIds(data) {
  let applied = 0;
  for (const post of data.posts || []) {
  if (!post || !post.id || !items[post.id]) continue;
+ // Instagram entries are the Instagram workflow's business. Merging a Page id
+ // into one is what made its script believe the slot had already published.
+ if (isInstagramKind(post.kind)) continue;
  const rec = items[post.id];
  if (!rec.post_id) continue;
  if (post.post_id && post.post_id !== rec.post_id) {
@@ -166,6 +170,9 @@ function recordState(post) {
  state.updated_at = at;
  state.items[post.id] = {
  post_id: post.post_id,
+ // Which platform produced this id. Without it the two paths share one
+ // namespace and a Page id can silence an Instagram slot (30 Dec 2026).
+ platform: 'facebook',
  kind: post.kind || null,
  status: post.status || null,
  ...(post.published_at ? { published_at: post.published_at } : {}),
@@ -512,6 +519,7 @@ async function checkToday(all, pageId, tz, now) {
  let bad = 0;
  for (const post of all) {
  if (!post || !post.when) continue;
+ if (isInstagramKind(post.kind)) continue; // Instagram verifies its own slots
  let epoch;
  try { epoch = localToEpochSeconds(post.when, tz); } catch { continue; }
  if (cairoDate(epoch, tz) !== today) continue;
@@ -629,6 +637,7 @@ async function checkYesterday(all, pageId, tz, now) {
  };
  for (const post of all) {
  if (!post || !post.when) continue;
+ if (isInstagramKind(post.kind)) continue; // Instagram verifies its own slots
  let epoch;
  try { epoch = localToEpochSeconds(post.when, tz); } catch { continue; }
  if (cairoDate(epoch, tz) !== yesterday) continue;
@@ -702,6 +711,9 @@ async function main() {
  const all = data.posts;
  const todo = all.filter((p) => {
  if (!p || typeof p !== 'object') return false;
+ // Never schedule an Instagram entry on the Page: it has its own workflow,
+ // and scheduling it here posts the same content twice.
+ if (isInstagramKind(p.kind)) return false;
  if (ONLY && p.id !== ONLY) return false;
  if (p.post_id) return false; // already scheduled
  return (p.status || 'pending') === 'pending';

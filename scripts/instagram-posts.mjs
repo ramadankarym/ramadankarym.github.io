@@ -10,6 +10,7 @@
 //   ONLY_ID      نشر سطر واحد بالـid
 //   PUBLISH_NOW  "true" = انشر السطور المستحقة فورًا مهما كان التأخير
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { blockedByRecord } from './post-state-platform.mjs';
 
 const GRAPH = process.env.GRAPH_VERSION || 'v21.0';
 const FILE = 'schedule/posts.json';
@@ -66,11 +67,15 @@ if (!token || !igUser) {
 }
 
 let done = 0;
+let stateDirty = false;
 for (const p of posts) {
   if (!KINDS.has(p.kind)) continue;
   if (only && p.id !== only) continue;
   const rec = state[p.id] || {};
-  if (rec.post_id || rec.status === 'published') continue;
+  // Only a record written by this path may stop it. Until 30 Dec a Page post id
+  // was recorded under the same entry and this line read it as "already
+  // published", so the slot was skipped and the run still said success.
+  if (blockedByRecord(rec, 'instagram')) continue;
   const epoch = localToEpochSeconds(p.when, tz);
   if (!Number.isFinite(epoch)) continue;
   const ahead = epoch - now;
@@ -101,6 +106,18 @@ for (const p of posts) {
     const pub = await api(`${igUser}/media_publish`, { creation_id: c.id });
     console.log(`PUBLISHED ${p.id} -> ${pub.id}`);
     p.status = 'published'; p.post_id = pub.id; p.published_at = new Date().toISOString();
+    // Record it under Instagram's own name, in the same overlay the Page
+    // scheduler uses, so neither path can silence the other.
+    state[p.id] = {
+      post_id: pub.id,
+      platform: 'instagram',
+      kind: p.kind || null,
+      status: 'published',
+      published_at: p.published_at,
+      container_id: c.id,
+      recorded_at: new Date().toISOString(),
+    };
+    stateDirty = true;
     done++;
   } catch (e) {
     console.log(`BAD ${p.id}: ${e.message}`);
@@ -108,4 +125,7 @@ for (const p of posts) {
   }
 }
 if (!dry && done) writeFileSync(FILE, JSON.stringify(data, null, 1) + '\n');
+if (!dry && stateDirty) {
+  writeFileSync(STATE, JSON.stringify({ ...(state && state.updated_at ? {} : {}), items: state, updated_at: new Date().toISOString() }, null, 2) + '\n');
+}
 console.log(dry ? 'DRY RUN — مفيش نشر' : `خلص: ${done} منشور`);
