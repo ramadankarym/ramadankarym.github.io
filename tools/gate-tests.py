@@ -839,5 +839,21 @@ case("ملف قواعد موجود في الفرع = present", True,
      lambda: gate.rule_file_state("tools/gate.py") == "present")
 
 
+# ---- ALWAYS_ON: فحوصات مش بتتقفل بقاعدة التاريخ ----
+
+case("كل فحص في ALWAYS_ON بيشتغل على باقة قديمة (٢٠ ديسمبر)", True,
+     lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 20).date())
+                 for c in gate.ALWAYS_ON))
+
+case("pkgdate وfiles وcoverage وsignoff كلهم في ALWAYS_ON", True,
+     lambda: {"pkgdate", "files", "coverage", "signoff"} <= gate.ALWAYS_ON)
+
+case("فحص محتوى زي captions لسه بيتقفل على باقة ٢٠ ديسمبر", True,
+     lambda: not gate.check_applicable("captions", gate.datetime(2026, 12, 20).date()))
+
+case("كل فحص في ALWAYS_ON له تاريخ في INTRODUCED كمان", True,
+     lambda: all(c in gate.INTRODUCED for c in gate.ALWAYS_ON))
+
+
 if __name__ == "__main__":
     sys.exit(main())
