@@ -79,6 +79,7 @@ for url in $URLS; do
   # انتظار الرسم: مش أقل من WAIT_SECONDS، وبعدها نعيد القياس كل ٤ ثواني لحد ما يعدّي.
   sleep "$WAIT_SECONDS"
   waited=$WAIT_SECONDS
+  ratio=""
   painted=1
   while [ "$waited" -lt "$MAX_WAIT" ]; do
     adb exec-out screencap > /tmp/raw.bin
@@ -89,11 +90,12 @@ for url in $URLS; do
     sleep 4
     waited=$((waited + 4))
   done
-  # صفحة قليلة الرسم مش فشل للوظيفة: أندرويد ٨ بكروم ٥٨ بيرسم حاجات أقل بكتير
-  # من كروم حديث (وده معروف ومكتوب في الـworkflow). بنسجّل النسبة في device.txt
-  # وبنتحذّر، والفشل بيفضل للحالة الوحيدة اللي مش ليها تفسير: صورة فاضية.
+  # صفحة مرسمتش = فشل، مش تحذير: ده بالظبط العيب اللي الفحص اتعمل عشانه (صورة
+  # خلفية فاضية من غير محتوى). النسبة المقاسة بتتكتب في الرسالة عشان اللي يقرا
+  # الـrun يعرف الصفحة رسمت قد إيه.
   if [ "$painted" != 0 ]; then
-    echo "::warning::الصفحة رسمت أقل من ${MIN_RATIO} في ${MAX_WAIT}ث: $url"
+    echo "::error::الصفحة رسمت ${ratio} بس بعد ${waited}ث (الحد الأدنى ${MIN_RATIO}): $url"
+    fail=1
   fi
 
   # كروم على أندرويد ١٣ بيطلع أول مرة دايالوج «Chrome notifications make things
