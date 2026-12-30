@@ -22,7 +22,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 # ---------------------------------------------------------------- ثوابت المشروع
@@ -2514,6 +2514,45 @@ def check_pace(pkg, manifest, opts):
 
 # ---------------------------------------------------------------- التشغيل
 
+# تاريخ إدخال كل فحص — من تاريخ الريبو نفسه (أول كوميت ظهر فيه كود الفحص).
+# الباقة اللي تاريخها أقدم من الفحص: الفحص «مش منطبق» عليها، ويتسجل بسببه، ومش بيتحسب أحمر.
+# قاعدة الكتابة: لو مش متأكد من تاريخ فحص، حطّ أقدم تاريخ تتأكد منه — الغلط في الاتجاه ده أرحم.
+INTRODUCED = {
+    "files": "2026-12-22",
+    "numbers": "2026-12-22",
+    "dates": "2026-12-22",
+    "logo": "2026-12-22",
+    "audio": "2026-12-22",
+    "signoff": "2026-12-22",
+    "errorlog": "2026-12-22",
+    "captions": "2026-12-22",
+    "pace": "2026-12-23",
+    "sync": "2026-12-23",
+    "voicesign": "2026-12-23",
+    "coverage": "2026-12-24",
+    "charset": "2026-12-24",
+    "refnums": "2026-12-24",
+    "captiondecl": "2026-12-27",
+    "pkgconfig": "2026-12-27",
+    "reelcaption": "2026-12-28",
+    "script_rules": "2026-12-29",
+    "text_lead": "2026-12-29",
+    "format_rules": "2026-12-29",
+    "voice_labels": "2026-12-29",
+    "group_rule": "2026-12-29",
+    "design_link": "2026-12-29",
+    "end_link": "2026-12-29",
+    "screen_text": "2026-12-30",
+}
+
+def check_applicable(code, pdate):
+    """الفحص منطبق لو الباقة مش أقدم من تاريخ إدخال الفحص."""
+    intro = INTRODUCED.get(code)
+    if pdate is None or intro is None:
+        return True
+    return pdate >= date.fromisoformat(intro)
+
+
 def gate_version():
     """بصمة نسخة البوابة اللي حكمت — sha256 للملف + كوميت الريبو لو موجود."""
     import hashlib
@@ -2591,34 +2630,49 @@ def main(argv=None):
     caps = caption_texts(pkg, manifest)
     all_caption_text = "\n".join(t for _n, t in caps if t)
 
-    results = [
-        check_files(pkg, manifest),
-        check_screen_text(pkg, manifest),
-        check_script_rules(pkg, manifest, opts),
-        check_text_lead(pkg, manifest, opts),
-        check_format_rules(pkg, manifest, opts),
-        check_voice_labels(pkg, manifest, opts),
-        check_group_rule(pkg, manifest, opts),
-        check_design_link(pkg, manifest, opts),
-        check_end_link(pkg, manifest, opts),
-        check_coverage(pkg, manifest),
-        check_numbers_all(pkg, manifest, opts),
-        check_dates_all(pkg, manifest, opts),
-        check_captions_all(pkg, manifest, opts),
-        check_caption_declarations(pkg, manifest),
-        check_package_config(pkg, opts),
-        check_charset(pkg, manifest, all_caption_text, opts),
-        check_logo(pkg, manifest, opts),
-        check_audio(pkg, manifest, opts),
-        check_pace(pkg, manifest, opts),
-        check_sync(pkg, manifest, opts),
-        check_signoff(pkg, manifest, caption),
-        check_voicesign(pkg, manifest),
-        check_refnums(pkg, manifest, all_caption_text),
-        check_reel_caption(pkg, manifest, opts),
+    pdate = package_date(pkg, manifest)
+
+    def _not_applicable(code, intro):
+        return Result(code, "فحص مش منطبق على الباقة", True,
+                      [f"الفحص دخل العمل {intro} والباقة تاريخها {pdate.isoformat()} — "
+                       "مش منطبق عليها، ومش بيتحسب أحمر"], fatal=False)
+
+    checks = [
+        ("files", lambda: check_files(pkg, manifest)),
+        ("screen_text", lambda: check_screen_text(pkg, manifest)),
+        ("script_rules", lambda: check_script_rules(pkg, manifest, opts)),
+        ("text_lead", lambda: check_text_lead(pkg, manifest, opts)),
+        ("format_rules", lambda: check_format_rules(pkg, manifest, opts)),
+        ("voice_labels", lambda: check_voice_labels(pkg, manifest, opts)),
+        ("group_rule", lambda: check_group_rule(pkg, manifest, opts)),
+        ("design_link", lambda: check_design_link(pkg, manifest, opts)),
+        ("end_link", lambda: check_end_link(pkg, manifest, opts)),
+        ("coverage", lambda: check_coverage(pkg, manifest)),
+        ("numbers", lambda: check_numbers_all(pkg, manifest, opts)),
+        ("dates", lambda: check_dates_all(pkg, manifest, opts)),
+        ("captions", lambda: check_captions_all(pkg, manifest, opts)),
+        ("captiondecl", lambda: check_caption_declarations(pkg, manifest)),
+        ("pkgconfig", lambda: check_package_config(pkg, opts)),
+        ("charset", lambda: check_charset(pkg, manifest, all_caption_text, opts)),
+        ("logo", lambda: check_logo(pkg, manifest, opts)),
+        ("audio", lambda: check_audio(pkg, manifest, opts)),
+        ("pace", lambda: check_pace(pkg, manifest, opts)),
+        ("sync", lambda: check_sync(pkg, manifest, opts)),
+        ("signoff", lambda: check_signoff(pkg, manifest, caption)),
+        ("voicesign", lambda: check_voicesign(pkg, manifest)),
+        ("refnums", lambda: check_refnums(pkg, manifest, all_caption_text)),
+        ("reelcaption", lambda: check_reel_caption(pkg, manifest, opts)),
+        ("errorlog", lambda: check_errorlog(opts.log, opts.min_coverage)[0]),
     ]
+
+    results = []
+    for code, fn in checks:
+        if not check_applicable(code, pdate):
+            results.append(_not_applicable(code, INTRODUCED[code]))
+            continue
+        results.append(fn())
+
     log_res, log_data = check_errorlog(opts.log, opts.min_coverage)
-    results.append(log_res)
 
     failed = [r for r in results if not r.ok and r.fatal]
     verdict = "FAIL" if failed else "PASS"

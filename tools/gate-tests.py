@@ -782,5 +782,32 @@ def _record_written():
 case("gate_result.json بيتكتب ونسخة البوابة فيه مش فاضية", True, _record_written)
 
 
+# ---- قاعدة التاريخ: كل فحص بيبدأ من تاريخ إدخاله ----
+
+def _every_code_dated():
+    missing = [c for c in gate.EXPECTED_CODES if c not in gate.INTRODUCED] \
+        if hasattr(gate, "EXPECTED_CODES") else [c for c in EXPECTED_CODES if c not in gate.INTRODUCED]
+    return not missing
+
+
+case("كل فحص في القايمة له تاريخ إدخال في INTRODUCED", True, _every_code_dated)
+
+case("باقة ٢٨ ديسمبر: screen_text وscript_rules مش منطبقين", True,
+     lambda: (not gate.check_applicable("screen_text", gate.datetime(2026, 12, 28).date())
+              and not gate.check_applicable("script_rules", gate.datetime(2026, 12, 28).date())))
+
+case("باقة ٢٨ ديسمبر: files وpace منطبقين (كانوا موجودين وقتها)", True,
+     lambda: (gate.check_applicable("files", gate.datetime(2026, 12, 28).date())
+              and gate.check_applicable("pace", gate.datetime(2026, 12, 28).date())))
+
+case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة", True,
+     lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 30).date())
+                 for c in EXPECTED_CODES))
+
+case("باقة بتاريخ النهاردة من غير drawn_text.json = FAIL", False,
+     lambda: gate.check_screen_text(
+         *_pkg_dated(gate.datetime.now(gate.CAIRO).strftime("%Y-%m-%d") + "-daily", None)).ok)
+
+
 if __name__ == "__main__":
     sys.exit(main())
