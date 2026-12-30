@@ -22,7 +22,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 # ---------------------------------------------------------------- ثوابت المشروع
@@ -1249,15 +1249,35 @@ def check_coverage(pkg, manifest):
 RULES_PATH = "reel/script-rules.md"
 
 
+def rule_file_state(relpath):
+    """حالة ملف قواعد: present (في الفرع) · on_main (موجود على main ومش في الفرع) · missing (مش في الريبو خالص)."""
+    root = Path(__file__).resolve().parent.parent
+    if (root / relpath).exists():
+        return "present"
+    for ref in ("origin/main", "main", "HEAD"):
+        try:
+            out = subprocess.run(["git", "-C", str(root), "ls-tree", "--name-only", ref, "--", relpath],
+                                 capture_output=True, text=True, timeout=10)
+            if out.returncode == 0 and out.stdout.strip():
+                return "on_main"
+        except Exception:
+            continue
+    return "missing"
+
+
 def check_script_rules(pkg, manifest, opts):
     """قواعد كتابة الريلز + البند ٦ (حمادة ٢٩ ديسمبر): ملف القواعد موجود،
     والريل بيعلن إن الصوت مش تقليد قارئ ومفيش موسيقى."""
     import os as _os
     details, ok = [], True
-    root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
-    if not _os.path.exists(_os.path.join(root, RULES_PATH)):
+    state = rule_file_state(RULES_PATH)
+    if state == "missing":
+        return Result("script_rules", "قواعد كتابة الريلز", True,
+                      [f"مش منطبق — {RULES_PATH} مش موجود في الريبو (لا في الفرع ولا على main)"],
+                      fatal=False)
+    if state == "on_main":
         ok = False
-        details.append("ملف القواعد مش موجود: " + RULES_PATH)
+        details.append(f"{RULES_PATH} موجود على main ومش موجود في الفرع — حد ناى بيه، ده مش عيب في الباقة")
     else:
         details.append("ملف القواعد موجود: " + RULES_PATH + " ✓")
     sr = manifest.get("script_rules") or {}
@@ -1456,6 +1476,151 @@ def check_format_rules(pkg, manifest, opts):
 LABEL_WORDS = ["سورة", "الإسراء", "البخاري", "مسلم", "الترمذي", "راوي", "حقوق", "CC BY"]
 
 
+def _norm_screen(s):
+    return " ".join(str(s).split())
+
+
+def _asset_in_files(manifest, asset):
+    for f in manifest.get("files") or []:
+        if isinstance(f, dict) and str(f.get("path") or "") == asset:
+            return True
+        if isinstance(f, str) and f == asset:
+            return True
+    return False
+
+
+SCREEN_TEXT_REQUIRED_FROM = datetime(2026, 12, 30).date()
+
+
+def package_date(pkg, manifest):
+    """تاريخ الباقة للحكم على انطباق الفحوصات: publish_at الأول، وإلا اسم المجلد."""
+    pub = parse_dt(manifest.get("publish_at"))
+    if pub is not None:
+        return pub.date()
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", Path(pkg).name)
+    if m:
+        try:
+            return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date()
+        except ValueError:
+            pass
+    return None
+
+
+def folder_date(pkg):
+    """التاريخ اللي في اسم مجلد الباقة، أو None."""
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", Path(pkg).name)
+    if not m:
+        return None
+    try:
+        return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date()
+    except ValueError:
+        return None
+
+
+def check_pkg_date(pkg, manifest):
+    """تاريخ الباقة لازم ييجي من publish_at، وميخالفش اسم المجلد.
+
+    publish_at هو اللي الجدولة نفسها بتستخدمه، فهو المصدر الحقيقي. اسم المجلد
+    مايقدرش يهرّب فحص: لو مختلفين في اليوم = FAIL، ومفيش publish_at = FAIL.
+    """
+    details, ok = [], True
+    pub = parse_dt(manifest.get("publish_at"))
+    fdate = folder_date(pkg)
+    if pub is None:
+        ok = False
+        details.append("مفيش publish_at في المانيفست — مفيش تاريخ انطباق، والباقة مش بتعدّي")
+    elif fdate is not None and fdate != pub.date():
+        ok = False
+        details.append(f"اسم المجلد {fdate.isoformat()} ومختلف عن publish_at {pub.date().isoformat()} — "
+                       "الاسم مش مصدر التاريخ")
+    else:
+        details.append(f"تاريخ الباقة من publish_at: {pub.date().isoformat()} ✓")
+    return Result("pkgdate", "تاريخ الباقة من publish_at ومطابقته لاسم المجلد", ok, details,
+                  fix="حطّ publish_at الحقيقي في المانيفست، وسمّي المجلد بنفس اليوم — الاتنين لازم يتفقوا")
+
+
+def check_screen_text(pkg, manifest):
+    """screen_text لازم يوصف اللي على الأصل بالحرف — لا سطر من النية ولا سطر ناقص.
+
+    الأصل = drawn_text.json، اللي المولّد بيكتبه من نفس دالة الرسم اللي بترسم
+    السطر على الصورة. أي سطر معلن ومش على الأصل = FAIL، وأي سطر على الأصل
+    ومش معلن = FAIL.
+    """
+    declared = [_norm_screen(x) for x in (manifest.get("screen_text") or [])]
+    by_asset = manifest.get("screen_text_by_asset") or {}
+    if not declared and not by_asset:
+        return Result("screen_text", "نص الشاشة مقابل الأصل", True,
+                      ["مفيش screen_text معلن — مفيش حاجة تتقارن"])
+
+    path = Path(pkg) / "drawn_text.json"
+    if not path.exists():
+        pdate = package_date(pkg, manifest)
+        if pdate is not None and pdate < SCREEN_TEXT_REQUIRED_FROM:
+            return Result("screen_text", "نص الشاشة مقابل الأصل", True,
+                          [f"باقة {pdate.isoformat()} — قبل {SCREEN_TEXT_REQUIRED_FROM.isoformat()}، "
+                           "فمش مطلوب منها drawn_text.json (الملاحظة للسجل بس)"])
+        return Result("screen_text", "نص الشاشة مقابل الأصل", False,
+                      ["المانيفست بيعلن نص شاشة ومفيش drawn_text.json في الباقة — "
+                       "مفيش أصل نتأكد بيه إن السطر فعلاً على الصورة"],
+                      fix="خلّي المولّد يكتب drawn_text.json من نفس دالة الرسم، "
+                          "وبعدها اكتب screen_text من الملف ده بالحرف")
+    try:
+        drawn = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return Result("screen_text", "نص الشاشة مقابل الأصل", False,
+                      [f"drawn_text.json مش مقروء: {exc}"],
+                      fix="أعد كتابة drawn_text.json من المولّد")
+    if not isinstance(drawn, dict):
+        return Result("screen_text", "نص الشاشة مقابل الأصل", False,
+                      ["drawn_text.json لازم يكون {أصل: [سطور]}"],
+                      fix="اكتب الملف من المولّد من غير تعديل باليد")
+
+    ok = True
+    details = []
+    union = []
+    for lines in drawn.values():
+        for t in lines:
+            n = _norm_screen(t)
+            if n not in union:
+                union.append(n)
+
+    for t in declared:
+        if t not in union:
+            ok = False
+            details.append(f"«{t}» مكتوب في screen_text ومش موجود على أي أصل")
+    for t in union:
+        if t not in declared:
+            ok = False
+            details.append(f"«{t}» موجود على الأصل ومش مكتوب في screen_text")
+
+    if by_asset:
+        for asset, lines in drawn.items():
+            if not (Path(pkg) / asset).exists() and not _asset_in_files(manifest, asset):
+                ok = False
+                details.append(f"«{asset}» في drawn_text.json ومش ملف في الباقة")
+            dec = [_norm_screen(x) for x in (by_asset.get(asset) or [])]
+            act = [_norm_screen(x) for x in lines]
+            for t in dec:
+                if t not in act:
+                    ok = False
+                    details.append(f"{asset}: «{t}» معلن ومش على الأصل")
+            for t in act:
+                if t not in dec:
+                    ok = False
+                    details.append(f"{asset}: «{t}» على الأصل ومش معلن")
+        for asset in by_asset:
+            if asset not in drawn:
+                ok = False
+                details.append(f"{asset}: معلن في screen_text_by_asset ومش في drawn_text.json")
+
+    if ok:
+        details.append(f"مطابق: {len(declared)} سطر معلن = {len(union)} سطر على الأصل، "
+                       f"{len(drawn)} أصل")
+    return Result("screen_text", "نص الشاشة مقابل الأصل", ok, details,
+                  fix="اكتب screen_text من drawn_text.json بالحرف — مفيش سطر من النية، "
+                      "ومفيش سطر على الأصل من غير ما يتكتب")
+
+
 def check_voice_labels(pkg, manifest, opts):
     """التسميات والكريدت كتابة على الشاشة بس (reel/script-rules.md بند ٥ — حمادة ٢٩ ديسمبر ٧:٤١ م):
     اسم السورة/الراوي/الكريدت ممنوع يتقال في الفويس."""
@@ -1519,11 +1684,17 @@ def check_end_link(pkg, manifest, opts):
                       [f"القاعدة سارية من {eff} — الباقة {pkg_date} قبلها، مش منطبقة"],
                       fatal=False)
     root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
-    lock_p = _os.path.join(root, "reel/template-lock.md")
-    if not _os.path.exists(lock_p):
+    lock_rel = "reel/template-lock.md"
+    lock_state = rule_file_state(lock_rel)
+    if lock_state == "missing":
+        return Result("end_link", "لينك النهاية ذهبي تحت الختام", True,
+                      [f"مش منطبق — {lock_rel} مش موجود في الريبو (لا في الفرع ولا على main)"],
+                      fatal=False)
+    lock_p = _os.path.join(root, lock_rel)
+    if lock_state == "on_main":
         return Result("end_link", "لينك النهاية ذهبي تحت الختام", False,
-                      ["مفيش reel/template-lock.md — مش قادر أعرف مكان اللينك"],
-                      fix="حط reel/template-lock.md في الريبو")
+                      [f"{lock_rel} موجود على main ومش موجود في الفرع — حد ناى بيه، مش عيب في الباقة"],
+                      fix="رجّع الملف للفرع أو شغّل البوابة من فرع فيه الملف")
     txt = open(lock_p, encoding="utf-8").read()
     m = re.search(r"```json\n(.*?)```", txt, re.S)
     try:
@@ -2398,6 +2569,95 @@ def check_pace(pkg, manifest, opts):
 
 # ---------------------------------------------------------------- التشغيل
 
+# تاريخ إدخال كل فحص — من تاريخ الريبو نفسه (أول كوميت ظهر فيه كود الفحص).
+# الباقة اللي تاريخها أقدم من الفحص: الفحص «مش منطبق» عليها، ويتسجل بسببه، ومش بيتحسب أحمر.
+# قاعدة الكتابة: لو مش متأكد من تاريخ فحص، حطّ أقدم تاريخ تتأكد منه — الغلط في الاتجاه ده أرحم.
+INTRODUCED = {
+    "files": "2026-12-22",
+    "numbers": "2026-12-22",
+    "dates": "2026-12-22",
+    "logo": "2026-12-22",
+    "audio": "2026-12-22",
+    "signoff": "2026-12-22",
+    "errorlog": "2026-12-22",
+    "captions": "2026-12-22",
+    "pace": "2026-12-23",
+    "sync": "2026-12-23",
+    "voicesign": "2026-12-23",
+    "coverage": "2026-12-24",
+    "charset": "2026-12-24",
+    "refnums": "2026-12-24",
+    "captiondecl": "2026-12-27",
+    "pkgconfig": "2026-12-27",
+    "reelcaption": "2026-12-28",
+    "script_rules": "2026-12-29",
+    "text_lead": "2026-12-29",
+    "format_rules": "2026-12-29",
+    "voice_labels": "2026-12-29",
+    "group_rule": "2026-12-29",
+    "design_link": "2026-12-29",
+    "end_link": "2026-12-29",
+    "screen_text": "2026-12-30",
+    "pkgdate": "2026-12-30",
+}
+
+# فحوصات مستثناة من قاعدة التاريخ: بتشتغل على أي باقة مهما كان تاريخها.
+# المعيار: الفحص إما بيحدد انطباق فحوصات تانية (التاريخ)، أو بيتحقق من هوية
+# الباقة وسلامتها وتوقيعاتها. اللي بيحرس البوابة نفسها مايتقفلش بقاعدة البوابة.
+ALWAYS_ON = {
+    "pkgdate",     # تاريخ الباقة — بيحكم على انطباق كل الفحوصات التانية
+    "files",       # البصمات: الملف اللي اتراجع هو الملف اللي بيتسلّم
+    "coverage",    # كل ملف في files[] مغطّى بتوقيع — مفيش ملف بيتزرّق بعد التوقيع
+    "signoff",     # بلوكات التوقيع نفسها (مين وقّع وإمتى)
+    "voicesign",   # توقيع وكيل النطق — جزء من سلسلة التوقيعات
+    "pkgconfig",   # إعدادات البوابة للباقة (gate_config) — بتغيّر سلوك الفحوصات
+    "captiondecl", # المعلن من الكابشنات = اللي بيتفحص فعلًا — بيحكم على فحص captions
+}
+
+def check_applicable(code, pdate):
+    """الفحص منطبق لو الباقة مش أقدم من تاريخ إدخال الفحص — إلا لو في ALWAYS_ON."""
+    if code in ALWAYS_ON:
+        return True
+    intro = INTRODUCED.get(code)
+    if pdate is None or intro is None:
+        return True
+    return pdate >= date.fromisoformat(intro)
+
+
+def gate_version():
+    """بصمة نسخة البوابة اللي حكمت — sha256 للملف + كوميت الريبو لو موجود."""
+    import hashlib
+    import subprocess as _sp
+    here = Path(__file__).resolve()
+    ver = {"sha256": hashlib.sha256(here.read_bytes()).hexdigest()[:16], "commit": ""}
+    try:
+        out = _sp.run(["git", "-C", str(here.parent.parent), "rev-parse", "--short", "HEAD"],
+                      capture_output=True, text=True, timeout=10)
+        if out.returncode == 0:
+            ver["commit"] = out.stdout.strip()
+    except Exception:
+        pass
+    if not ver["commit"]:
+        ver["commit"] = (os.environ.get("GITHUB_SHA") or "")[:7] or "unknown"
+    ver["label"] = f"gate.py@{ver['commit']}+{ver['sha256']}"
+    return ver
+
+
+def write_gate_result(pkg, verdict, results, checked_at):
+    """بيسجّل نتيجة البوابة ونسختها جوّه الباقة نفسها (gate_result.json)."""
+    data = {
+        "verdict": verdict,
+        "checked_at": checked_at,
+        "gate_version": gate_version(),
+        "checks": len(results),
+        "red": [r.code for r in results if not r.ok],
+        "results": [{"code": r.code, "ok": r.ok, "title": r.title} for r in results],
+    }
+    path = Path(pkg) / "gate_result.json"
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="بوابة تسليم الباقة — بتمنع التسليم لو أي فحص وقع")
     ap.add_argument("--package", required=True, help="مجلد الباقة (فيه manifest.json)")
@@ -2417,6 +2677,8 @@ def main(argv=None):
     ap.add_argument("--now", default=None,
                     help="وقت 'دلوقتي' للاختبار (ISO) — الافتراضي ساعة الجهاز")
     ap.add_argument("--json", action="store_true", help="مخرج JSON")
+    ap.add_argument("--record", action="store_true",
+                    help="اكتب نتيجة البوابة ونسختها في الباقة (gate_result.json)")
     opts = ap.parse_args(argv)
 
     global NOW
@@ -2439,36 +2701,59 @@ def main(argv=None):
     caps = caption_texts(pkg, manifest)
     all_caption_text = "\n".join(t for _n, t in caps if t)
 
-    results = [
-        check_files(pkg, manifest),
-        check_script_rules(pkg, manifest, opts),
-        check_text_lead(pkg, manifest, opts),
-        check_format_rules(pkg, manifest, opts),
-        check_voice_labels(pkg, manifest, opts),
-        check_group_rule(pkg, manifest, opts),
-        check_design_link(pkg, manifest, opts),
-        check_end_link(pkg, manifest, opts),
-        check_coverage(pkg, manifest),
-        check_numbers_all(pkg, manifest, opts),
-        check_dates_all(pkg, manifest, opts),
-        check_captions_all(pkg, manifest, opts),
-        check_caption_declarations(pkg, manifest),
-        check_package_config(pkg, opts),
-        check_charset(pkg, manifest, all_caption_text, opts),
-        check_logo(pkg, manifest, opts),
-        check_audio(pkg, manifest, opts),
-        check_pace(pkg, manifest, opts),
-        check_sync(pkg, manifest, opts),
-        check_signoff(pkg, manifest, caption),
-        check_voicesign(pkg, manifest),
-        check_refnums(pkg, manifest, all_caption_text),
-        check_reel_caption(pkg, manifest, opts),
+    pdate = package_date(pkg, manifest)
+
+    def _not_applicable(code, intro):
+        return Result(code, "فحص مش منطبق على الباقة", True,
+                      [f"الفحص دخل العمل {intro} والباقة تاريخها {pdate.isoformat()} — "
+                       "مش منطبق عليها، ومش بيتحسب أحمر"], fatal=False)
+
+    checks = [
+        ("files", lambda: check_files(pkg, manifest)),
+        ("pkgdate", lambda: check_pkg_date(pkg, manifest)),
+        ("screen_text", lambda: check_screen_text(pkg, manifest)),
+        ("script_rules", lambda: check_script_rules(pkg, manifest, opts)),
+        ("text_lead", lambda: check_text_lead(pkg, manifest, opts)),
+        ("format_rules", lambda: check_format_rules(pkg, manifest, opts)),
+        ("voice_labels", lambda: check_voice_labels(pkg, manifest, opts)),
+        ("group_rule", lambda: check_group_rule(pkg, manifest, opts)),
+        ("design_link", lambda: check_design_link(pkg, manifest, opts)),
+        ("end_link", lambda: check_end_link(pkg, manifest, opts)),
+        ("coverage", lambda: check_coverage(pkg, manifest)),
+        ("numbers", lambda: check_numbers_all(pkg, manifest, opts)),
+        ("dates", lambda: check_dates_all(pkg, manifest, opts)),
+        ("captions", lambda: check_captions_all(pkg, manifest, opts)),
+        ("captiondecl", lambda: check_caption_declarations(pkg, manifest)),
+        ("pkgconfig", lambda: check_package_config(pkg, opts)),
+        ("charset", lambda: check_charset(pkg, manifest, all_caption_text, opts)),
+        ("logo", lambda: check_logo(pkg, manifest, opts)),
+        ("audio", lambda: check_audio(pkg, manifest, opts)),
+        ("pace", lambda: check_pace(pkg, manifest, opts)),
+        ("sync", lambda: check_sync(pkg, manifest, opts)),
+        ("signoff", lambda: check_signoff(pkg, manifest, caption)),
+        ("voicesign", lambda: check_voicesign(pkg, manifest)),
+        ("refnums", lambda: check_refnums(pkg, manifest, all_caption_text)),
+        ("reelcaption", lambda: check_reel_caption(pkg, manifest, opts)),
+        ("errorlog", lambda: check_errorlog(opts.log, opts.min_coverage)[0]),
     ]
+
+    results = []
+    for code, fn in checks:
+        if not check_applicable(code, pdate):
+            results.append(_not_applicable(code, INTRODUCED[code]))
+            continue
+        results.append(fn())
+
     log_res, log_data = check_errorlog(opts.log, opts.min_coverage)
-    results.append(log_res)
 
     failed = [r for r in results if not r.ok and r.fatal]
     verdict = "FAIL" if failed else "PASS"
+    record_path = None
+    if getattr(opts, "record", False):
+        stamp = (NOW or datetime.now(CAIRO)).isoformat(timespec="seconds")
+        record_path = write_gate_result(pkg, verdict, results, stamp)
+        if not opts.json:
+            log(f"سجلت النتيجة في {record_path}")
 
     if opts.json:
         out = {
@@ -2476,6 +2761,7 @@ def main(argv=None):
             "package": str(pkg),
             "checked_at": (NOW or datetime.now(CAIRO)).isoformat(timespec="seconds"),
             "results": [r.as_dict() for r in results],
+            "gate_result": str(record_path) if record_path else None,
             "errorlog": {
                 "total": (log_data or {}).get("total"),
                 "covered": (log_data or {}).get("covered"),

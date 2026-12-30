@@ -217,7 +217,7 @@ import contextlib
 import io
 import json as _json
 
-EXPECTED_CODES = ["files", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
+EXPECTED_CODES = ["files", "pkgdate", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
                   "refnums", "reelcaption", "errorlog"]
@@ -678,6 +678,181 @@ def main():
         return 1
     print(f"كل الحالات ({len(CASES)}) زي المتوقع")
     return 0
+
+
+# ---- نص الشاشة مقابل الأصل (بند ٦٠) ----
+
+import json as _json
+import tempfile as _tempfile
+
+
+def _pkg_with(drawn, manifest_extra, files=None):
+    d = Path(_tempfile.mkdtemp())
+    if drawn is not None:
+        (d / "drawn_text.json").write_text(_json.dumps(drawn, ensure_ascii=False), encoding="utf-8")
+    m = {"files": files if files is not None else [{"kind": "image", "path": "card.png"}],
+         "screen_text": [], "screen_text_by_asset": {}}
+    m.update(manifest_extra)
+    return d, m
+
+
+OK_DRAWN = {"card.png": ["باقي ٤٥ يوم على رمضان", "صحيح مسلم ٦٥٧"]}
+OK_DECL = {"screen_text": ["باقي ٤٥ يوم على رمضان", "صحيح مسلم ٦٥٧"],
+           "screen_text_by_asset": {"card.png": ["باقي ٤٥ يوم على رمضان", "صحيح مسلم ٦٥٧"]}}
+
+
+def _st(drawn, extra, files=None):
+    return gate.check_screen_text(*_pkg_with(drawn, extra, files))
+
+
+case("نص الشاشة مطابق للأصل = PASS", True,
+     lambda: _st(OK_DRAWN, OK_DECL).ok)
+
+case("سطر معلن ومش على الأصل = FAIL (البسملة اللي مكانت على الكارت)", False,
+     lambda: _st(OK_DRAWN, {"screen_text": OK_DECL["screen_text"] + ["بسم الله الرحمن الرحيم"],
+                            "screen_text_by_asset": OK_DECL["screen_text_by_asset"]}).ok)
+
+case("سطر على الأصل ومش معلن = FAIL (سطر الختام اللي كان ناقص)", False,
+     lambda: _st({"card.png": OK_DRAWN["card.png"] + ["ابعت الريل لحد يصلي الفجر معاك"]},
+                 OK_DECL).ok)
+
+case("مفيش drawn_text.json والباقة بتعلن نص = FAIL", False,
+     lambda: _st(None, OK_DECL).ok)
+
+case("مفيش نص معلن أصلاً = مش منطبق (مش FAIL)", True,
+     lambda: _st(None, {"screen_text": [], "screen_text_by_asset": {}}).ok)
+
+case("لكل أصل: سطر معلن للأصل ومش عليه = FAIL", False,
+     lambda: _st({"card.png": ["باقي ٤٥ يوم على رمضان"],
+                  "story.png": ["باقي ٤٥ يوم على رمضان"]},
+                 {"screen_text": ["باقي ٤٥ يوم على رمضان", "صحيح مسلم ٦٥٧"],
+                  "screen_text_by_asset": {"card.png": ["باقي ٤٥ يوم على رمضان", "صحيح مسلم ٦٥٧"],
+                                           "story.png": ["باقي ٤٥ يوم على رمضان"]}},
+                 files=[{"kind": "image", "path": "card.png"}, {"kind": "image", "path": "story.png"}]).ok)
+
+case("أصل في drawn_text.json ومش ملف في الباقة = FAIL", False,
+     lambda: _st({"card.png": ["باقي ٤٥ يوم على رمضان"], "ghost.png": ["باقي ٤٥ يوم على رمضان"]},
+                 {"screen_text": ["باقي ٤٥ يوم على رمضان"],
+                  "screen_text_by_asset": {"card.png": ["باقي ٤٥ يوم على رمضان"],
+                                           "ghost.png": ["باقي ٤٥ يوم على رمضان"]}}).ok)
+
+
+# ---- نطاق البوابة بالتاريخ: drawn_text.json إلزامي من ٣٠ ديسمبر ٢٠٢٦ ----
+
+def _pkg_dated(dirname, drawn):
+    d = Path(_tempfile.mkdtemp()) / dirname
+    d.mkdir(parents=True)
+    if drawn is not None:
+        (d / "drawn_text.json").write_text(_json.dumps(drawn, ensure_ascii=False), encoding="utf-8")
+    m = {"files": [{"kind": "image", "path": "card.png"}],
+         "screen_text": ["باقي ٤٥ يوم على رمضان"],
+         "screen_text_by_asset": {"card.png": ["باقي ٤٥ يوم على رمضان"]}}
+    return d, m
+
+
+case("باقة ٢٨ ديسمبر من غير drawn_text.json = PASS بملاحظة (مش أحمر)", True,
+     lambda: gate.check_screen_text(*_pkg_dated("2026-12-28-daily", None)).ok)
+
+case("باقة ٣٠ ديسمبر من غير drawn_text.json = FAIL", False,
+     lambda: gate.check_screen_text(*_pkg_dated("2026-12-30-daily", None)).ok)
+
+case("باقة ٣١ ديسمبر من غير drawn_text.json = FAIL", False,
+     lambda: gate.check_screen_text(*_pkg_dated("2026-12-31-daily", None)).ok)
+
+case("تاريخ الباقة بيتقرأ من اسم المجلد", True,
+     lambda: gate.package_date(Path("2026-12-30-daily"), {}) == gate.SCREEN_TEXT_REQUIRED_FROM)
+
+case("مفيش publish_at ومفيش تاريخ في الاسم = مفيش تاريخ (package_id مش مصدر)", True,
+     lambda: gate.package_date(Path("some-package"), {"package_id": "daily-2026-12-28"}) is None)
+
+
+# ---- تسجيل نسخة البوابة ونتيجتها جوّه الباقة (بند ٦ في نطاق الـCI) ----
+
+def _record_written():
+    d = Path(_tempfile.mkdtemp())
+    path = gate.write_gate_result(d, "FAIL", [gate.Result("files", "ملفات", True)],
+                                 "2026-12-30T17:00:00+02:00")
+    data = _json.loads(path.read_text(encoding="utf-8"))
+    return (path.exists() and data["verdict"] == "FAIL"
+            and bool(data["gate_version"]["label"]) and len(data["gate_version"]["sha256"]) >= 8
+            and data["checks"] == 1)
+
+
+case("gate_result.json بيتكتب ونسخة البوابة فيه مش فاضية", True, _record_written)
+
+
+# ---- قاعدة التاريخ: كل فحص بيبدأ من تاريخ إدخاله ----
+
+def _every_code_dated():
+    missing = [c for c in gate.EXPECTED_CODES if c not in gate.INTRODUCED] \
+        if hasattr(gate, "EXPECTED_CODES") else [c for c in EXPECTED_CODES if c not in gate.INTRODUCED]
+    return not missing
+
+
+case("كل فحص في القايمة له تاريخ إدخال في INTRODUCED", True, _every_code_dated)
+
+case("باقة ٢٨ ديسمبر: screen_text وscript_rules مش منطبقين", True,
+     lambda: (not gate.check_applicable("screen_text", gate.datetime(2026, 12, 28).date())
+              and not gate.check_applicable("script_rules", gate.datetime(2026, 12, 28).date())))
+
+case("باقة ٢٨ ديسمبر: files وpace منطبقين (كانوا موجودين وقتها)", True,
+     lambda: (gate.check_applicable("files", gate.datetime(2026, 12, 28).date())
+              and gate.check_applicable("pace", gate.datetime(2026, 12, 28).date())))
+
+case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة", True,
+     lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 30).date())
+                 for c in EXPECTED_CODES))
+
+case("باقة بتاريخ النهاردة من غير drawn_text.json = FAIL", False,
+     lambda: gate.check_screen_text(
+         *_pkg_dated(gate.datetime.now(gate.CAIRO).strftime("%Y-%m-%d") + "-daily", None)).ok)
+
+
+# ---- تاريخ الباقة من publish_at (مش من اسم المجلد) ----
+
+def _pkg_named(name, publish_at=None):
+    d = Path(_tempfile.mkdtemp()) / name
+    d.mkdir(parents=True)
+    m = {"files": [], "screen_text": [], "screen_text_by_asset": {}}
+    if publish_at:
+        m["publish_at"] = publish_at
+    return d, m
+
+
+case("اسم المجلد مختلف عن publish_at = FAIL", False,
+     lambda: gate.check_pkg_date(*_pkg_named("2026-12-20-daily", "2026-12-30T21:20:00+02:00")).ok)
+
+case("مفيش publish_at خالص = FAIL", False,
+     lambda: gate.check_pkg_date(*_pkg_named("2026-12-30-daily", None)).ok)
+
+case("الاسم وpublish_at نفس اليوم = PASS", True,
+     lambda: gate.check_pkg_date(*_pkg_named("2026-12-30-daily", "2026-12-30T21:20:00+02:00")).ok)
+
+case("تاريخ الباقة بيتاخد من publish_at مش من اسم المجلد", True,
+     lambda: gate.package_date(*_pkg_named("2026-12-20-daily", "2026-12-30T21:20:00+02:00"))
+     == gate.datetime(2026, 12, 30).date())
+
+case("ملف قواعد مش في الريبو خالص = missing (يعني الفحص مش منطبق)", True,
+     lambda: gate.rule_file_state("reel/does-not-exist-at-all.md") == "missing")
+
+case("ملف قواعد موجود في الفرع = present", True,
+     lambda: gate.rule_file_state("tools/gate.py") == "present")
+
+
+# ---- ALWAYS_ON: فحوصات مش بتتقفل بقاعدة التاريخ ----
+
+case("كل فحص في ALWAYS_ON بيشتغل على باقة قديمة (٢٠ ديسمبر)", True,
+     lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 20).date())
+                 for c in gate.ALWAYS_ON))
+
+case("pkgdate وfiles وcoverage وsignoff وcaptiondecl كلهم في ALWAYS_ON", True,
+     lambda: {"pkgdate", "files", "coverage", "signoff", "captiondecl"} <= gate.ALWAYS_ON)
+
+case("فحص محتوى زي captions لسه بيتقفل على باقة ٢٠ ديسمبر", True,
+     lambda: not gate.check_applicable("captions", gate.datetime(2026, 12, 20).date()))
+
+case("كل فحص في ALWAYS_ON له تاريخ في INTRODUCED كمان", True,
+     lambda: all(c in gate.INTRODUCED for c in gate.ALWAYS_ON))
 
 
 if __name__ == "__main__":
