@@ -7,11 +7,14 @@
 #
 # المدخلات من البيئة: URLS (صفحات مفصولة بمسافة) و WAIT_SECONDS.
 # لو جايين فاضيين (تشغيل بـpush مش بـworkflow_dispatch) بياخد الافتراضي تحت.
+#
+# لكل صفحة صورتين: أول واحدة فوق، والتانية بعد سحب لتحت — لأن أقسام الموقع
+# (مولّد الفيديو، البطاقة اليومية) بتتحمّل لما تدخل الشاشة.
 
 set -uo pipefail
 
 : "${URLS:=https://ramadankarym.github.io/ https://ramadankarym.github.io/#creator https://ramadankarym.github.io/en/}"
-: "${WAIT_SECONDS:=30}"
+: "${WAIT_SECONDS:=35}"
 
 mkdir -p shots
 
@@ -24,7 +27,9 @@ mkdir -p shots
 
 # أول تشغيل لكروم على صورة نضيفة بيطلع شاشة ترحيب وإعداد بتغطي الصفحة.
 # الملف ده بيخلي كروم يتخطاها؛ محتاج set-debug-app علشان كروم يقراه.
-adb shell 'echo "chrome --disable-fre --no-first-run --no-default-browser-check" > /data/local/tmp/chrome-command-line'
+# --disable-translate + --lang=ar: شريط «This page is in Arabic. Translate?»
+# كان بيغطي تلت الشاشة في كل صورة.
+adb shell 'echo "chrome --disable-fre --no-first-run --no-default-browser-check --disable-translate --lang=ar" > /data/local/tmp/chrome-command-line'
 adb shell am set-debug-app --persistent com.android.chrome
 adb shell wm dismiss-keyguard || true
 
@@ -33,19 +38,32 @@ i=0
 for url in $URLS; do
   i=$((i + 1))
   name=$(printf '%s' "$url" | sed -e 's|https\?://||' -e 's|[^A-Za-z0-9._-]|_|g')
-  out="shots/${i}-${name}.png"
   echo "--- $i: $url"
 
   adb shell am force-stop com.android.chrome
   sleep 2
   adb shell am start -a android.intent.action.VIEW -d "$url" com.android.chrome > /dev/null
   sleep "$WAIT_SECONDS"
-  adb exec-out screencap -p > "$out"
 
+  out="shots/${i}-${name}.png"
+  adb exec-out screencap -p > "$out"
   if [ ! -s "$out" ]; then
     echo "!! التصوير طلع فاضي: $url"
     fail=1
   fi
+
+  # سحب لتحت عشان الأقسام اللي بتتحمّل لما تدخل الشاشة، وبعدين صورة تانية.
+  adb shell input swipe 540 1500 540 500 300
+  sleep 1
+  adb shell input swipe 540 1500 540 500 300
+  sleep 6
+  out2="shots/${i}-${name}-scrolled.png"
+  adb exec-out screencap -p > "$out2"
+  if [ ! -s "$out2" ]; then
+    echo "!! التصوير التاني طلع فاضي: $url"
+    fail=1
+  fi
+
   echo "$i  $url  $(adb shell dumpsys window | grep -m1 mCurrentFocus | tr -d '\r')" | tee -a shots/device.txt
 done
 
