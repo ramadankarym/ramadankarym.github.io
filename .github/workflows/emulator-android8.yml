@@ -1,0 +1,115 @@
+name: Emulator check — أندرويد ٨
+
+# فحص يدوي بس. اتطلب ٣٠ ديسمبر ٢٠٢٦ (قرار Main ١١:٥٣ م): أي تعديل على الموقع أو
+# مولّد الفيديو كان بيستنى صاحبه يجرّبه على تليفونه القديم (Y6s، أندرويد ٨) قبل ما
+# نعرف إنه شغال. الفحص ده بيفتح الموقع الحقيقي في كروم على محاكي أندرويد ٨
+# (API 26، آخر نظام بيدعمه كروم الحالي) وبصوّر الصفحات، فالاختبار يبقى عندنا
+# إحنا الأول، مش عند صاحبه.
+#
+# ليه مش mobile-runner: المولّد ده محتاج KVM على جهاز، والبيئة اللي بنشتغل فيها
+# مفيهاش فيرتشواليزيشن. GitHub Actions على ubuntu-latest فيه KVM، والريبو public
+# فالدقايق مش محسوبة — يعني صفر تكلفة (قاعدة «صفر مصاريف» في AGENTS.md).
+#
+# مش بديل عن التليفون الحقيقي: المحاكي بيمسك أخطاء الكود والشكل، مش بطء العتاد
+# ولا مواصفات Y6s بالظبط. اللي بيثبت إن الجهاز القديم نفسه شغال يفضل صاحبه.
+#
+# مفيش secrets، ومفيش كتابة على الريبو: الفحص بيقرا الموقع الحقيقي بس.
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'الصفحات اللي تتفتح، مفصولة بمسافة'
+        required: false
+        default: 'https://ramadankarym.github.io/ https://ramadankarym.github.io/#creator https://ramadankarym.github.io/en/'
+      wait_seconds:
+        description: 'ثواني انتظار بعد فتح كل صفحة قبل التصوير'
+        required: false
+        default: '30'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: emulator-android8
+  cancel-in-progress: true
+
+jobs:
+  android8:
+    name: android-8
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      URLS: ${{ inputs.urls }}
+      WAIT_SECONDS: ${{ inputs.wait_seconds }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # المحاكي على لينكس محتاج KVM. الخطوة دي بتفتح الصلاحية للمستخدم بتاع الـrunner.
+      - name: تفعيل KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: محاكي أندرويد ٨ + تصوير الصفحات
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 26
+          target: google_apis_playstore
+          # API 26 مش فيه صورة playstore بـx86_64 — المتاح x86 بس.
+          arch: x86
+          profile: 'Nexus 5'
+          cores: 2
+          ram-size: 2048M
+          disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: '-no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim'
+          script: |
+            set -u
+            mkdir -p shots
+            {
+              echo "device:  $(adb shell getprop ro.product.model | tr -d '\r')"
+              echo "android: $(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r'))"
+              echo "chrome:  $(adb shell dumpsys package com.android.chrome | grep -m1 versionName | tr -d '\r')"
+              echo "emulator: $(adb shell getprop ro.kernel.qemu.avd_name | tr -d '\r')"
+            } | tee shots/device.txt
+
+            # أول تشغيل لكروم على صورة نضيفة بيطلع شاشة ترحيب وإعداد بتغطي الصفحة.
+            # الملف ده بيخلي كروم يتخطاها؛ محتاج set-debug-app علشان كروم يقراه.
+            adb shell 'echo "chrome --disable-fre --no-first-run --no-default-browser-check" > /data/local/tmp/chrome-command-line'
+            adb shell am set-debug-app --persistent com.android.chrome
+            adb shell wm dismiss-keyguard || true
+            adb shell settings put global window_animation_scale 0 || true
+            adb shell settings put global transition_animation_scale 0 || true
+            adb shell settings put global animator_duration_scale 0 || true
+
+            i=0
+            for url in $URLS; do
+              i=$((i+1))
+              name=$(printf '%s' "$url" | sed -e 's|https\?://||' -e 's|[^A-Za-z0-9._-]|_|g')
+              echo "--- $i: $url"
+              adb shell am force-stop com.android.chrome
+              sleep 2
+              adb shell am start -a android.intent.action.VIEW -d "$url" com.android.chrome
+              sleep "$WAIT_SECONDS"
+              adb exec-out screencap -p > "shots/${i}-${name}.png"
+              echo "$i $url $(adb shell dumpsys window | grep -m1 mCurrentFocus | tr -d '\r')" | tee -a shots/device.txt
+            done
+
+            # أخطاء الجافاسكريبت في كروم بتطلع في اللوج — بتتحفظ كدليل تاني مع الصور.
+            adb logcat -d -v brief | grep -i -E 'chromium|cr_|console' | tail -n 300 > shots/chrome-logcat.txt || true
+            adb shell am force-stop com.android.chrome || true
+
+            ls -l shots
+
+      - name: رفع الصور
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: android8-screenshots
+          path: shots/
+          retention-days: 14
+          if-no-files-found: warn
