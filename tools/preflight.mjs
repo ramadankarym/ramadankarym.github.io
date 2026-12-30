@@ -209,13 +209,16 @@ if (!PAGES_ONLY) {
   if (/sitemap-test/.test(robots) || /sitemap-test\.xml/.test(indexXml)) details.push('في إشارة لـ sitemap-test.xml — الملف ده اتشال ومش المفروض يرجع');
   const strays = fs.readdirSync(ROOT).filter((f) => /^sitemap.*\.xml$/i.test(f) && !['sitemap.xml', 'sitemap-index.xml'].includes(f));
   if (strays.length) details.push(`ملفات sitemap زايدة في الجذر: ${strays.join(', ')} — شيلها، جوجل بيلاقيها ويدوّر عليها`);
-  /* أي XML في /sitemaps/ لازم يكون مقصود: main.xml (اللي في الـindex) أو خريطة الأولوية
-     اللي بيولّدها tools/sitemap/priority.mjs. ملف تجربة اتنزل لايف مرة (٣٠ ديسمبر) وفضل
-     متاح لجوجل بعد ما التجربة خلصت، فالفحص ده بيمنع تكراره. */
-  const allowedSitemaps = new Set(['main.xml', 'sitemap-2027.xml']);
+  /* خريطة واحدة هي الحقيقة. أي XML في /sitemaps/ لازم يكون متسجّل هنا بمسوّغ مكتوب،
+     ولو مش متسجّل الفحص بيفشل. السبب: ٣٠ ديسمبر ٢٠٢٦ اتنزلت خريطة تجربة (٣ لينكات)
+     وخريطة أولوية (٤٠ لينك) وفضلوا لايف بعد ما التجربة خلصت، فبقى للموقع أكتر من
+     حقيقة واحدة وأي حد بيقارن بيتلخبط. لو احتجت خريطة تانية، سجّلها هنا واكتب ليه. */
+  const SITEMAP_FILES = new Map([
+    ['main.xml', 'نسخة مطابقة بايت ببايت من sitemap.xml، وsitemap-index.xml بيشاور عليها (tools/sitemap/sync.mjs)'],
+  ]);
   const extraMaps = fs.readdirSync(path.join(ROOT, 'sitemaps'))
-    .filter((f) => f.endsWith('.xml') && !allowedSitemaps.has(f));
-  if (extraMaps.length) details.push(`ملفات XML في /sitemaps/ مش مقصودة: ${extraMaps.join(', ')} — شيلها، أو ضيفها للقائمة بمسوّغ`);
+    .filter((f) => f.endsWith('.xml') && !SITEMAP_FILES.has(f));
+  if (extraMaps.length) details.push(`ملفات XML في /sitemaps/ مش متسجّلة بمسوّغ: ${extraMaps.join(', ')} — شيلها، أو سجّلها في SITEMAP_FILES بمسوّغ مكتوب`);
   add('sitemap-index', 'الـ sitemap index بيشاور على sitemaps/main.xml ومتزامن مع sitemap.xml', details.length === 0, details);
 }
 
