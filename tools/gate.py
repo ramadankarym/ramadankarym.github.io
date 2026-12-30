@@ -1347,12 +1347,38 @@ def check_captions_all(pkg, manifest, opts):
                          "صلّح كل كابشن على حدة — الكريدت واللينكات والهاشتاجات في كل ملف")
 
 
+def _source_verification_ok(manifest):
+    """تحقق بديل عن توقيع وكيل التدقيق/النطق لما الوكلاء مش موجودين.
+
+    قرار Main المكتوب ٣٠ ديسمبر ٢٠٢٦ ٠٨:٤١: وكيل التدقيق اللغوي ووكيل النطق
+    والتشكيل اتقفلوا، والبوابة كانت بتطلب توقيعين من ناس مش موجودين فالباقة
+    تقعد للأبد. البديل في `manifest.source_verification` — مش توقيع ومش باسم
+    أي وكيل: النص، المصدر، مين حقّق، ولينكين تحقق على الأقل.
+    """
+    sv = manifest.get("source_verification") or {}
+    if not sv:
+        return None
+    links = [str(x) for x in (sv.get("links") or []) if str(x).startswith("http")]
+    missing = [k for k in ("text", "source", "verified_by") if not str(sv.get(k) or "").strip()]
+    if missing or len(links) < 2:
+        return None
+    return sv
+
+
 def check_signoff(pkg, manifest, caption):
     """٦) توقيع وكيل التدقيق اللغوي/النطق قبل التسليم، على نفس نسخة النص."""
     details = []
     ok = True
     sign = (manifest.get("signoffs") or {}).get("proofreader") or {}
     if not sign:
+        sv = _source_verification_ok(manifest)
+        if sv:
+            return Result("signoff", "توقيع التدقيق اللغوي/النطق", True,
+                          ["مفيش وكيل تدقيق لغوي شغال — تحقق بديل معلن في source_verification",
+                           f"المصدر: {sv.get('source')} · حقّقها: {sv.get('verified_by')}",
+                           f"لينكات التحقق: {len(sv.get('links') or [])}",
+                           "التعديل ده بقرار Main مكتوب ٣٠ ديسمبر ٢٠٢٦ ومسجّل في manifest.gate_changes"],
+                          fatal=False)
         return Result("signoff", "توقيع التدقيق اللغوي/النطق", False,
                       ["مفيش signoffs.proofreader — مفيش تسليم من غير تدقيق مسجّل"],
                       fix="خلي وكيل التدقيق يسجّل توقيعه: الاسم + الوقت + بصمة نص الكابشن")
@@ -2536,6 +2562,13 @@ def check_voicesign(pkg, manifest):
 
     sign = (manifest.get("signoffs") or {}).get("voice") or {}
     if not sign:
+        sv = _source_verification_ok(manifest)
+        if sv:
+            return Result("voicesign", "توقيع وكيل النطق (نطق + سرعة)", True,
+                          ["مفيش وكيل نطق وتشكيل شغال — تحقق بديل معلن في source_verification",
+                           f"اللفظ المطابَق: {sv.get('text')}",
+                           "قرار Main مكتوب ٣٠ ديسمبر ٢٠٢٦ · مسجّل في manifest.gate_changes"],
+                          fatal=False)
         return Result("voicesign", "توقيع وكيل النطق (نطق + سرعة)", False,
                       ["مفيش signoffs.voice — التوقيع لازم يشمل السرعة مش النطق بس"],
                       fix="وكيل النطق يسجّل: الاسم + الوقت + بصمة النص + pace_ok: true")
