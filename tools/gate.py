@@ -3226,7 +3226,7 @@ def _speech_threshold(db):
     return floor, floor + FLOOR_DB, floor + FLOOR_DB
 
 
-def measure_pace(media_path, noise="-35dB", min_sil=0.35, exclude=None, card=None):
+def measure_pace(media_path, noise="-35dB", min_sil=0.35, exclude=None, card=None, declared_pause=0.0):
     """زمن النطق الفعلي: فريمات ٢٠ مللي وعتبة نسبية وتجميع الفجوات.
 
     العتبة الثابتة (−٣٥ dB / ٠.٣٥ ث) كانت بتفوّت فواصل قصيرة (نقط مطر مثلًا)،
@@ -3329,7 +3329,11 @@ def measure_pace(media_path, noise="-35dB", min_sil=0.35, exclude=None, card=Non
             internal.append((j - i) * frame_s)
         i = j
 
-    ratio = speech / duration if duration else 0.0
+    # الوقفات المعلنة في المانيفست (بداية/بين السطور/ختام) جزء من التصميم، مش سكوت ميت.
+    # قرار Main ٣٠ ديسمبر ٢٠٢٦ ٤:١١ م: نسبة الكلام تتحسب على المدى المنطوق بس.
+    declared = max(0.0, float(declared_pause or 0.0))
+    ratio_base = max(0.0, duration - declared)
+    ratio = speech / ratio_base if ratio_base else 0.0
     warning = None
     if ratio >= 0.97:
         warning = ("الخلفية عالية أو مفيش فواصل — نسبة الكلام "
@@ -3351,6 +3355,8 @@ def measure_pace(media_path, noise="-35dB", min_sil=0.35, exclude=None, card=Non
         "card_db": (round(float(db[card_mask].mean()), 1) if card_mask.any() else None),
         "silence_total": round(max(0.0, duration - speech), 2),
         "speech_ratio": round(ratio, 3),
+        "declared_pause_s": round(declared, 2),
+        "ratio_base_s": round(ratio_base, 2),
         "pauses": len(internal),
         "avg_pause": round(sum(internal) / len(internal), 2) if internal else 0.0,
         "longest_pause": round(max(internal), 2) if internal else 0.0,
@@ -3525,7 +3531,16 @@ def check_pace(pkg, manifest, opts):
                                f"«{qs[:40]}…» نص على الشاشة مش منطوق، وكلماته بتكبّر رقم السرعة"],
                               fix="شيل النص من voice.script لو مش منطوق، أو سجّل quote_span لو منطوق")
 
-    m = measure_pace(media, noise=noise, min_sil=min_sil, exclude=exclude, card=card)
+    # الوقفات المعلنة في المانيفست بتتخصم من مقام نسبة الكلام
+    declared_total = 0.0
+    try:
+        dp = ((manifest.get("voice") or {}).get("declared_pauses") or {})
+        if isinstance(dp, dict):
+            declared_total = (float(dp.get("lead_s") or 0) + float(dp.get("tail_s") or 0)
+                              + float(dp.get("between_s") or 0) * int(dp.get("between_count") or 0))
+    except (TypeError, ValueError):
+        declared_total = 0.0
+    m = measure_pace(media, noise=noise, min_sil=min_sil, exclude=exclude, card=card, declared_pause=declared_total)
     # duration_total في القياس بيطلع **ناقص الكارت**، والمقارنة لازم تكون مع مدة الـwav
     # الكاملة. قبل كده كان quote_span بيتقارن بالمدة الناقصة، فباقة فيها كارت ساكت
     # وتلاوة مع بعض كانت بتترفض وهي سليمة (مراجعة #228).
