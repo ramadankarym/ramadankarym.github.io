@@ -2006,6 +2006,21 @@ def _pcm_16k(media_path):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+PACE_ALGO_VERSION = 1
+
+
+def pace_algo_line():
+    """وصف الخوارزمية اللي اتقاس بيها الرقم — بيتطبع في كل تشغيل.
+
+    السبب: نفس الملف طلع ٢٫٥٢ و٢٫٣٩ في تشغيلين. قبل أي نقاش عن عتبة أو تسامح، لازم
+    اللي بيقرا النتيجة يشوف بالظبط إيه اللي اتحسب. أي تغيير في ثوابت القياس لازم
+    يتغيّر معاه PACE_ALGO_VERSION، و`gate-tests.py` بيمسك التغيير الصامت.
+    """
+    return (f"pace-v{PACE_ALGO_VERSION} · PCM ١٦ كيلو أحادي · فريم {num_to_ar(FRAME_MS)} مللي · "
+            f"عتبة النطق = أرضية (شريحة ١٠٪) + {num_to_ar(FLOOR_DB)} dB · تجميع فجوات "
+            f"{num_to_ar(int(GAP_MERGE * 1000))} مللي")
+
+
 def _speech_threshold(db):
     """عتبة النطق: أرضية الخلفية + ١٥ dB — عتبة واحدة، مفيش فرع تاني.
 
@@ -2157,7 +2172,7 @@ def count_words(text):
 
 def check_pace(pkg, manifest, opts):
     """السرعة: كلمات/ثانية ومتوسط الوقفة مقابل مرجع الريلز المعتمدة."""
-    details = []
+    details = [pace_algo_line()]
     ok = True
 
     has_media = any(str(f.get("kind", "")).lower() in ("video", "audio")
