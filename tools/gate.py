@@ -3171,6 +3171,8 @@ def minutes_to_flip(publish_at):
 FRAME_MS = 20          # فريم القياس
 GAP_MERGE = 0.12       # أي فجوة أقصر من كده بتتجمع جوه الكلام
 FLOOR_DB = 15          # عتبة النطق = أرضية الخلفية + ١٥ dB
+DIGITAL_FLOOR_DB = -100.0   # تحت كده الملف صامت رقميًا، مش تسجيل فيه خلفية
+FIXED_SPEECH_DB = -50.0     # عتبة ثابتة للملفات الرقمية
 
 
 def _pcm_16k(media_path):
@@ -3211,9 +3213,16 @@ def _speech_threshold(db):
 
     كان فيه فرع «أو منتصف المجموعتين» وطلع على نفس الملف ١.٨٨ و٢.٠٠ (فرق ١٠٪)
     — الاختيار بين اتنين كان هو الحكم. اتشال (بند ٥٣).
+
+    استثناء الصمت الرقمي (قرار Main ٣٠ ديسمبر ٢٠٢٦ ٣:٤٧ م): ملف الصوت اللي
+    أرضيته تحت −١٠٠ dB صامت رقميًا، فـ«الأرضية + ١٥» بتطلع −١٦٥ dB — يعني
+    العتبة تحت أي صوت، وذيول الصدى بتتعدّ كلام فزمن النطق بيتضخم والسرعة
+    بتطلع أقل من حقيقتها. على الملفات دي بنستخدم عتبة ثابتة −٥٠ dB.
     """
     import numpy as np
     floor = float(np.percentile(db, 10))
+    if floor < DIGITAL_FLOOR_DB:
+        return floor, FIXED_SPEECH_DB, FIXED_SPEECH_DB
     return floor, floor + FLOOR_DB, floor + FLOOR_DB
 
 
