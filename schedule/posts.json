@@ -686,11 +686,12 @@
    "id": "2026-12-30-1900-story",
    "when": "2026-12-30T19:00",
    "kind": "story",
-   "status": "pending",
+   "status": "hold",
    "post_id": null,
    "image": "schedule-images/Story_3012_9x16.png",
    "text": "صلّي الفجر في وقته. باقي ٣٨ يوم على رمضان.\n\nقال رسول الله ﷺ: «مَنْ صَلَّى الصُّبْحَ فَهُوَ فِي ذِمَّةِ اللَّهِ …» — صحيح مسلم ٦٥٧.\n\nيعني أول ما تصلي الفجر، ربنا هو اللي حافظك باقي يومك.\n\nتابعونا 👇\nhttps://ramadankarym.github.io/\n#رمضان_كريم #عداد_رمضان #كم_باقي\nكروت المشروع · خطوط: Tajawal · Noto Naskh · Lalezar (SIL OFL)",
-   "publish_now": true
+   "publish_now": true,
+   "hold_reason": "بانتظار مراجعة حمادة للنص المصحح (٣٠ ديسمبر)"
   },
   {
    "id": "2026-12-30-2045-reel",
