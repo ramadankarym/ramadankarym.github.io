@@ -1469,6 +1469,27 @@ def _asset_in_files(manifest, asset):
     return False
 
 
+SCREEN_TEXT_REQUIRED_FROM = datetime(2026, 12, 30).date()
+
+
+def package_date(pkg, manifest):
+    """تاريخ الباقة: من اسم المجلد، وإلا من package_id، وإلا None."""
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", Path(pkg).name)
+    if m:
+        try:
+            return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date()
+        except ValueError:
+            pass
+    pid = str(manifest.get("package_id") or "")
+    m = re.search(r"(\d{4})-(\d{2})-(\d{2})", pid)
+    if m:
+        try:
+            return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date()
+        except ValueError:
+            pass
+    return None
+
+
 def check_screen_text(pkg, manifest):
     """screen_text لازم يوصف اللي على الأصل بالحرف — لا سطر من النية ولا سطر ناقص.
 
@@ -1484,6 +1505,11 @@ def check_screen_text(pkg, manifest):
 
     path = Path(pkg) / "drawn_text.json"
     if not path.exists():
+        pdate = package_date(pkg, manifest)
+        if pdate is not None and pdate < SCREEN_TEXT_REQUIRED_FROM:
+            return Result("screen_text", "نص الشاشة مقابل الأصل", True,
+                          [f"باقة {pdate.isoformat()} — قبل {SCREEN_TEXT_REQUIRED_FROM.isoformat()}، "
+                           "فمش مطلوب منها drawn_text.json (الملاحظة للسجل بس)"])
         return Result("screen_text", "نص الشاشة مقابل الأصل", False,
                       ["المانيفست بيعلن نص شاشة ومفيش drawn_text.json في الباقة — "
                        "مفيش أصل نتأكد بيه إن السطر فعلاً على الصورة"],
@@ -2488,6 +2514,40 @@ def check_pace(pkg, manifest, opts):
 
 # ---------------------------------------------------------------- التشغيل
 
+def gate_version():
+    """بصمة نسخة البوابة اللي حكمت — sha256 للملف + كوميت الريبو لو موجود."""
+    import hashlib
+    import subprocess as _sp
+    here = Path(__file__).resolve()
+    ver = {"sha256": hashlib.sha256(here.read_bytes()).hexdigest()[:16], "commit": ""}
+    try:
+        out = _sp.run(["git", "-C", str(here.parent.parent), "rev-parse", "--short", "HEAD"],
+                      capture_output=True, text=True, timeout=10)
+        if out.returncode == 0:
+            ver["commit"] = out.stdout.strip()
+    except Exception:
+        pass
+    if not ver["commit"]:
+        ver["commit"] = "unknown"
+    ver["label"] = f"gate.py@{ver['commit']}+{ver['sha256']}"
+    return ver
+
+
+def write_gate_result(pkg, verdict, results, checked_at):
+    """بيسجّل نتيجة البوابة ونسختها جوّه الباقة نفسها (gate_result.json)."""
+    data = {
+        "verdict": verdict,
+        "checked_at": checked_at,
+        "gate_version": gate_version(),
+        "checks": len(results),
+        "red": [r.code for r in results if not r.ok],
+        "results": [{"code": r.code, "ok": r.ok, "title": r.title} for r in results],
+    }
+    path = Path(pkg) / "gate_result.json"
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="بوابة تسليم الباقة — بتمنع التسليم لو أي فحص وقع")
     ap.add_argument("--package", required=True, help="مجلد الباقة (فيه manifest.json)")
@@ -2507,6 +2567,8 @@ def main(argv=None):
     ap.add_argument("--now", default=None,
                     help="وقت 'دلوقتي' للاختبار (ISO) — الافتراضي ساعة الجهاز")
     ap.add_argument("--json", action="store_true", help="مخرج JSON")
+    ap.add_argument("--record", action="store_true",
+                    help="اكتب نتيجة البوابة ونسختها في الباقة (gate_result.json)")
     opts = ap.parse_args(argv)
 
     global NOW
@@ -2560,6 +2622,12 @@ def main(argv=None):
 
     failed = [r for r in results if not r.ok and r.fatal]
     verdict = "FAIL" if failed else "PASS"
+    record_path = None
+    if getattr(opts, "record", False):
+        stamp = (NOW or datetime.now(CAIRO)).isoformat(timespec="seconds")
+        record_path = write_gate_result(pkg, verdict, results, stamp)
+        if not opts.json:
+            log(f"سجلت النتيجة في {record_path}")
 
     if opts.json:
         out = {
@@ -2567,6 +2635,7 @@ def main(argv=None):
             "package": str(pkg),
             "checked_at": (NOW or datetime.now(CAIRO)).isoformat(timespec="seconds"),
             "results": [r.as_dict() for r in results],
+            "gate_result": str(record_path) if record_path else None,
             "errorlog": {
                 "total": (log_data or {}).get("total"),
                 "covered": (log_data or {}).get("covered"),

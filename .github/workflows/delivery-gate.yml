@@ -1,13 +1,21 @@
 name: delivery-gate
 
-# بوابة التسليم: أي باقة جديدة في deliveries/ لازم تعدّي الفحوصات قبل الدمج.
-# الهدف: deliveries/<اسم الباقة>/ فيها manifest.json + caption.txt + الملفات.
+# بوابة التسليم: بتفحص الباقات اللي اتغيّرت في الـPR بس.
+# مش بتعدّي على أرشيف deliveries/ كله — باقة قديمة اتسلّمت مش المفروض تحوّل main أحمر.
+#
+# النطاق:
+#   - workflow_dispatch + package  → الباقة دي بس.
+#   - PR فيه manifest باقة اتغيّر → الباقات دي بس (git diff base...head).
+#   - PR مسّهش أي manifest باقة (مثال: tools/gate.py بس) → مفيش فحص، الـjob أخضر بملاحظة.
+#   - git diff فشل أو رجع فاضي خالص → الـjob يقع بصوت عالي.
+# كل باقة بتتفحص بيتكتب نتيجتها + نسخة البوابة في gate_result.json جوّه الباقة.
 
 on:
   pull_request:
     paths:
       - "deliveries/**"
       - "tools/gate.py"
+      - "tools/gate-scope.sh"
   workflow_dispatch:
     inputs:
       package:
@@ -20,6 +28,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -31,21 +41,67 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
 
-      - name: فحص الباقة
+      - name: اختبار سكربت النطاق
+        run: bash tools/gate-scope.sh --self-test
+
+      - name: تحديد نطاق الفحص
+        id: scope
+        env:
+          INPUT_PACKAGE: ${{ github.event.inputs.package }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -uo pipefail
+          if [ -n "${INPUT_PACKAGE}" ]; then
+            printf '%s\n' "${INPUT_PACKAGE}" > /tmp/pkgs.txt
+            echo "manual: ${INPUT_PACKAGE}"
+            exit 0
+          fi
+          set +e
+          bash tools/gate-scope.sh "${BASE_SHA}" "${HEAD_SHA}" > /tmp/pkgs.txt 2>/tmp/scope.err
+          rc=$?
+          set -e
+          cat /tmp/scope.err
+          if [ "${rc}" -eq 2 ] || [ "${rc}" -eq 3 ]; then
+            echo "::error::نطاق الفحص مش معروف (rc=${rc}) — مش بنمرر بوابة على العمياني"
+            exit 1
+          fi
+          if [ ! -s /tmp/pkgs.txt ]; then
+            echo "::notice::مفيش باقة اتغيّرت في الـPR — مفيش فحص أرشيف، والـjob أخضر بقرار مكتوب."
+          fi
+          cat /tmp/pkgs.txt
+
+      - name: فحص الباقات في النطاق
         env:
           TZ: Africa/Cairo
         run: |
-          set -e
-          if [ -n "${{ github.event.inputs.package }}" ]; then
-            python3 tools/gate.py --package "${{ github.event.inputs.package }}" --log docs/ERROR-LOG.md
-          else
-            found=0
-            for d in deliveries/*/; do
-              [ -f "$d/manifest.json" ] || continue
-              found=1
-              echo "== $d"
-              python3 tools/gate.py --package "$d" --log docs/ERROR-LOG.md
-            done
-            if [ "$found" = "0" ]; then echo "مفيش باقات في deliveries/"; fi
+          set -euo pipefail
+          if [ ! -s /tmp/pkgs.txt ]; then
+            echo "مفيش باقات في النطاق — تم."
+            exit 0
           fi
+          rc=0
+          while IFS= read -r d; do
+            [ -n "$d" ] || continue
+            if [ ! -f "$d/manifest.json" ]; then
+              echo "::error::الباقة $d مش موجودة أو ملهاش manifest.json"
+              rc=1; continue
+            fi
+            echo "== $d"
+            if ! python3 tools/gate.py --package "$d" --log docs/ERROR-LOG.md --record; then
+              rc=1
+            fi
+            cat "$d/gate_result.json" || true
+          done < /tmp/pkgs.txt
+          exit "${rc}"
 
+      - name: رفع سجل البوابة
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-results
+          path: |
+            /tmp/pkgs.txt
+            deliveries/*/gate_result.json
+          if-no-files-found: ignore
+          retention-days: 14

@@ -737,5 +737,50 @@ case("أصل في drawn_text.json ومش ملف في الباقة = FAIL", False
                                            "ghost.png": ["باقي ٤٥ يوم على رمضان"]}}).ok)
 
 
+# ---- نطاق البوابة بالتاريخ: drawn_text.json إلزامي من ٣٠ ديسمبر ٢٠٢٦ ----
+
+def _pkg_dated(dirname, drawn):
+    d = Path(_tempfile.mkdtemp()) / dirname
+    d.mkdir(parents=True)
+    if drawn is not None:
+        (d / "drawn_text.json").write_text(_json.dumps(drawn, ensure_ascii=False), encoding="utf-8")
+    m = {"files": [{"kind": "image", "path": "card.png"}],
+         "screen_text": ["باقي ٤٥ يوم على رمضان"],
+         "screen_text_by_asset": {"card.png": ["باقي ٤٥ يوم على رمضان"]}}
+    return d, m
+
+
+case("باقة ٢٨ ديسمبر من غير drawn_text.json = PASS بملاحظة (مش أحمر)", True,
+     lambda: gate.check_screen_text(*_pkg_dated("2026-12-28-daily", None)).ok)
+
+case("باقة ٣٠ ديسمبر من غير drawn_text.json = FAIL", False,
+     lambda: gate.check_screen_text(*_pkg_dated("2026-12-30-daily", None)).ok)
+
+case("باقة ٣١ ديسمبر من غير drawn_text.json = FAIL", False,
+     lambda: gate.check_screen_text(*_pkg_dated("2026-12-31-daily", None)).ok)
+
+case("تاريخ الباقة بيتقرأ من اسم المجلد", True,
+     lambda: gate.package_date(Path("2026-12-30-daily"), {}) == gate.SCREEN_TEXT_REQUIRED_FROM)
+
+case("تاريخ الباقة بيتقرأ من package_id لو الاسم مالوش تاريخ", True,
+     lambda: gate.package_date(Path("some-package"), {"package_id": "daily-2026-12-28"})
+     == gate.datetime(2026, 12, 28).date())
+
+
+# ---- تسجيل نسخة البوابة ونتيجتها جوّه الباقة (بند ٦ في نطاق الـCI) ----
+
+def _record_written():
+    d = Path(_tempfile.mkdtemp())
+    path = gate.write_gate_result(d, "FAIL", [gate.Result("files", "ملفات", True)],
+                                 "2026-12-30T17:00:00+02:00")
+    data = _json.loads(path.read_text(encoding="utf-8"))
+    return (path.exists() and data["verdict"] == "FAIL"
+            and bool(data["gate_version"]["label"]) and len(data["gate_version"]["sha256"]) >= 8
+            and data["checks"] == 1)
+
+
+case("gate_result.json بيتكتب ونسخة البوابة فيه مش فاضية", True, _record_written)
+
+
 if __name__ == "__main__":
     sys.exit(main())
