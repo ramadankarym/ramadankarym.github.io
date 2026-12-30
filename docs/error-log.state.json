@@ -58,6 +58,16 @@
       "status": "fail",
       "title": "لينك التصميم جذر الموقع"
     },
+    "end_link": {
+      "area": "محتوى",
+      "fatal": true,
+      "last_fail": "2026-12-30",
+      "last_fail_detail": "مفيش reel/template-lock.md — مش قادر أعرف مكان اللينك",
+      "last_fail_fix": "حط reel/template-lock.md في الريبو",
+      "last_fail_package": "2026-12-28-daily",
+      "status": "fail",
+      "title": "لينك النهاية ذهبي تحت الختام"
+    },
     "files": {
       "area": "محتوى / تسليم",
       "fatal": true,
