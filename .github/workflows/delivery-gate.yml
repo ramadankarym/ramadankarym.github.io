@@ -105,3 +105,21 @@ jobs:
             deliveries/*/gate_result.json
           if-no-files-found: ignore
           retention-days: 14
+      # السجل ما بيتكتبش بدراع: أي تغيير في نتايج الفحص لازم ييجي معاه سجل متزامن.
+      # لو الخطوة دي وقعت: شغّل `python3 tools/gate.py --package <dir> --ledger` محليًا
+      # وادفع docs/ERROR-LOG.md و docs/error-log.state.json مع نفس الـPR.
+      - name: السجل متزامن مع نتايج الفحص (ledger)
+        if: always()
+        env:
+          TZ: Africa/Cairo
+        run: |
+          set -e
+          if [ -n "${{ github.event.inputs.package }}" ]; then
+            python3 tools/gate.py --package "${{ github.event.inputs.package }}" --log docs/ERROR-LOG.md --ledger-check
+          else
+            for d in deliveries/*/; do
+              [ -f "$d/manifest.json" ] || continue
+              echo "== $d"
+              python3 tools/gate.py --package "$d" --log docs/ERROR-LOG.md --ledger-check
+            done
+          fi
