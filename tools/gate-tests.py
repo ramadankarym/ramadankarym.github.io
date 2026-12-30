@@ -75,6 +75,120 @@ def _pace_same_twice():
 
 
 value_case("القياس حتمي: نفس الملف مرتين = نفس الرقم", True, _pace_same_twice, media=True)
+# ---- مولّد السجل (ledger): فشل بيفتح بند، نجاح بيقفله، والتشغيل مرتين مش بيكرر ----
+
+def _ledger_roundtrip():
+    import tempfile, json as _json
+    from pathlib import Path as _P
+    tmp = _P(tempfile.mkdtemp())
+    log = tmp / "ERROR-LOG.md"
+    log.write_text("# سجل\n\n## ١ — ٢٠٢٦-١٢-٢٢ — بند يدوي قديم\n- **الفحص:** يدوي.\n- **كود الفحص:** —\n- **الحالة:** مفتوح.\n", encoding="utf-8")
+    state_path = tmp / "state.json"
+
+    fail = [gate.Result("logo", "لوجو واحد في كل فريم", False, ["لوجو ناقص في الفريم ٣"])]
+    ok = [gate.Result("logo", "لوجو واحد في كل فريم", True, ["اتفحص ١١٩ فريم"])]
+    now = gate.datetime(2026, 12, 30, 9, 0, tzinfo=gate.CAIRO)
+
+    st = gate.ledger_load(state_path)
+    gate.ledger_update(st, fail, "pkg-a", now)
+    text1, ch1 = gate.ledger_apply_to_log(log, st)
+    if not ch1 or "لوجو واحد في كل فريم" not in text1:
+        return False
+    log.write_text(text1, encoding="utf-8")
+    # التشغيل التاني بنفس الحالة: مفيش بند جديد
+    text1b, ch1b = gate.ledger_apply_to_log(log, st)
+    if ch1b or text1b != text1:
+        return False
+    # نجاح بعد فشل: البند بيتقفل
+    gate.ledger_update(st, ok, "pkg-b", now)
+    log.write_text(text1b, encoding="utf-8")
+    text2, ch2 = gate.ledger_apply_to_log(log, st)
+    if "اتصلح" not in text2 or "مفتوح — الفحص واقف" in text2:
+        return False
+    # البند اليدوي ما اتلمسش
+    if "بند يدوي قديم" not in text2:
+        return False
+    # عدد البنود المولّدة = ١ بس
+    if text2.count("(تلقائي: `logo`)") != 1:
+        return False
+    return True
+
+
+case("السجل: فشل بيفتح بند · نجاح بيقفله · مش بيتكرر · اليدوي ما اتلمسش", True, _ledger_roundtrip)
+
+def _ledger_preserves_handwritten_body():
+    import tempfile
+    from pathlib import Path as _P
+    tmp = _P(tempfile.mkdtemp())
+    log = tmp / "ERROR-LOG.md"
+    log.write_text(
+        "# سجل\n\n## ١ — ٢٠٢٦-١٢-٢٢ — لوجو متراكب\n"
+        "- **السبب الجذري:** التكوين حط لوجو زيادة.\n"
+        "- **القاعدة:** لوجو واحد بس في كل فريم.\n"
+        "- **كود الفحص:** logo\n"
+        "- **الحالة:** اتصلح — الفحص والاختبار في `main`.\n",
+        encoding="utf-8")
+    st = {"codes": {"logo": {"title": "لوجو واحد في كل فريم", "area": "محتوى", "status": "fail",
+                             "last_fail": "2026-12-30", "last_fail_package": "pkg-x",
+                             "last_fail_detail": "لوجو ناقص"}}}
+    text, ch = gate.ledger_apply_to_log(log, st)
+    if not ch:
+        return False
+    if "التكوين حط لوجو زيادة" not in text:
+        return False
+    if "لوجو واحد بس في كل فريم" not in text:
+        return False
+    if "مفتوح — رجع في" not in text:
+        return False
+    return text.count("## ١") == 1
+
+
+case("السجل: بند مكتوب بإيد بيتفتح تاني لما الفحص يرجع يقع — ونصه بيفضل زي ما هو", True, _ledger_preserves_handwritten_body)
+
+def _ledger_multi_item_same_code():
+    """الكود الواحد حارس على أكتر من بند: الفحص يقع ⇒ كلهم يتفتحوا، مش أول واحد بس."""
+    import tempfile
+    from pathlib import Path as _P
+    tmp = _P(tempfile.mkdtemp())
+    log = tmp / "ERROR-LOG.md"
+    log.write_text(
+        "# سجل\n\n"
+        "## ١ — ٢٠٢٦-١٢-٢٢ — لوجو متراكب\n- **كود الفحص:** logo\n- **الحالة:** اتصلح.\n\n"
+        "## ٢ — ٢٠٢٦-١٢-٢٢ — لوجو مكرر في كارت الختام\n- **كود الفحص:** logo\n- **الحالة:** اتصلح.\n",
+        encoding="utf-8")
+    st = {"codes": {"logo": {"title": "لوجو واحد في كل فريم", "area": "محتوى", "status": "fail",
+                             "last_fail": "2026-12-30", "last_fail_package": "pkg-x"}}}
+    text, ch = gate.ledger_apply_to_log(log, st)
+    return text.count("مفتوح — رجع في") == 2
+
+
+case("السجل: الفحص الواقع بيفتح كل بنوده (مش أول واحد بس)", True, _ledger_multi_item_same_code)
+
+
+def _ledger_one_way_rule():
+    """الفحص واقع والبند «اتصلح» = تناقض ⇒ الـcheck بيفشل. فحص عدّى وبنده مفتوح = عادي."""
+    log = ("## ١ — ٢٠٢٦-١٢-٢٢ — لوجو\n- **كود الفحص:** logo\n- **الحالة:** اتصلح — الفحص في main.\n\n"
+           "## ٢ — ٢٠٢٦-١٢-٢٢ — كابشن\n- **كود الفحص:** caption\n- **الحالة:** مفتوح.\n\n"
+           "## ٣ — ٢٠٢٦-١٢-٢٢ — سينك\n- **كود الفحص:** sync\n- **الحالة:** مفتوح.\n")
+    results = [gate.Result("logo", "لوجو واحد", False, ["x"]),
+               gate.Result("caption", "كابشن", True, ["ok"]),
+               gate.Result("sync", "تزامن", False, ["x"])]
+    problems = gate.ledger_check_problems(results, log)
+    # logo: واقع وبنده مقفول ⇒ مشكلة واحدة. caption: عدّى وبنده مفتوح ⇒ مش مشكلة.
+    # sync: واقع وبنده مفتوح ⇒ تمام.
+    return len(problems) == 1 and problems[0].startswith("logo:")
+
+
+case("السجل: قاعدة أحادية الاتجاه (واقع + بند مقفول = فشل · عدّى + بند مفتوح = عادي)", True, _ledger_one_way_rule)
+
+
+def _ledger_missing_item_for_failing_code():
+    log = "## ١ — ٢٠٢٦-١٢-٢٢ — كابشن\n- **كود الفحص:** caption\n- **الحالة:** مفتوح.\n"
+    problems = gate.ledger_check_problems([gate.Result("pace", "سرعة", False, ["x"])], log)
+    return len(problems) == 1 and "مالوش بند" in problems[0]
+
+
+case("السجل: فحص واقع من غير بند = مشكلة", True, _ledger_missing_item_for_failing_code)
 
 # ---- أرقام الإسناد: الاختبار الإلزامي ----
 
