@@ -35,6 +35,7 @@ adb shell wm dismiss-keyguard || true
 
 fail=0
 i=0
+first=1
 for url in $URLS; do
   i=$((i + 1))
   name=$(printf '%s' "$url" | sed -e 's|https\?://||' -e 's|[^A-Za-z0-9._-]|_|g')
@@ -44,6 +45,15 @@ for url in $URLS; do
   sleep 2
   adb shell am start -a android.intent.action.VIEW -d "$url" com.android.chrome > /dev/null
   sleep "$WAIT_SECONDS"
+
+  # شريط موافقة Clarity بتاع الموقع نفسه (مش جزء من الصفحة) بيغطي آخر الشاشة
+  # في أول زيارة. بنضغط «لا شكرًا» مرة واحدة — الاختيار بيتخزن للأصل كله،
+  # فباقي الصفحات بتطلع من غير الشريط.
+  if [ "$first" = 1 ]; then
+    adb shell input tap 432 1683 || true
+    sleep 3
+    first=0
+  fi
 
   out="shots/${i}-${name}.png"
   adb exec-out screencap -p > "$out"
