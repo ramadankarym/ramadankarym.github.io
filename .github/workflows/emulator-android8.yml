@@ -16,6 +16,10 @@ name: Emulator check — أندرويد ٨
 # مفيش secrets، ومفيش كتابة على الريبو: الفحص بيقرا الموقع الحقيقي بس.
 
 on:
+  # مؤقت للتشغيل التجريبي على الفرع بس: GitHub مش بيسمح dispatch لـworkflow
+  # لسه مش موجود على main. بيتشال في الكوميت اللي بعده.
+  push:
+    branches: [emulator-android8]
   workflow_dispatch:
     inputs:
       urls:
