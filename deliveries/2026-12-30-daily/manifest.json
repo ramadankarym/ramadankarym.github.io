@@ -1,0 +1,466 @@
+{
+ "package_id": "daily-2026-12-30",
+ "arc": {
+  "phase": "نزرع",
+  "day_in_phase": 5,
+  "phase_days": 14,
+  "site_day": 21,
+  "badge": "نزرع",
+  "yesterday_question": "إيه الصفحة اللي هتقراها النهاردة؟",
+  "note": "خامس يوم — من «ارجع للقرآن» لـ«الفجر»: نفس فكرة البداية الصغيرة، بقت في الصلاة نفسها."
+ },
+ "platforms": [
+  "facebook_page",
+  "facebook_story",
+  "facebook_group",
+  "instagram_reel",
+  "instagram_feed",
+  "tiktok",
+  "youtube_shorts",
+  "whatsapp_channel"
+ ],
+ "publish_at": "2026-12-30T21:20:00+02:00",
+ "files": [
+  {
+   "path": "page_card.png",
+   "kind": "image",
+   "sha256": "441b1759291835585695fe2ee8a86b14edff9df7fe17aabec0123ba73f5171ca"
+  },
+  {
+   "path": "story.png",
+   "kind": "image",
+   "sha256": "18a793a8aaaecdb9544f1e2c3ca3d507fc4759bd499eaeaab47758435b65b1c2"
+  },
+  {
+   "path": "yt_cover_1230_1280x720.png",
+   "kind": "image",
+   "sha256": "caa3fb7786228b40841b5281f4ee756d1080a385b5bc93d1b1aad068ec14d62b"
+  },
+  {
+   "path": "yt_cover_1230_1080x1920.png",
+   "kind": "image",
+   "sha256": "b0a992fec09b2b6bc8e2566be3093b343a47e540d18d4840cb64382142929878"
+  },
+  {
+   "path": "voice.wav",
+   "kind": "audio",
+   "sha256": "4c068cc644578227d6013a0dd8e17b745b03758e9714851b4426b780812207bd"
+  },
+  {
+   "path": "reel.mp4",
+   "kind": "video",
+   "sha256": "549df641c8554b8243643754033f08a5c97925b6e789c5c45dbc4df8f49e9b4f"
+  },
+  {
+   "path": "reel_4x5.mp4",
+   "kind": "video",
+   "sha256": "cf03e26a16f3e133f952141420a512099d20ac549969c763793fd0ad682f3c52"
+  }
+ ],
+ "caption_file": "cap_2045_reel.txt",
+ "caption_files": {
+  "cap_1900_story.txt": "0212edd8ee14b175cf4ffdb132528992c480457145c61848473ad2268e3c2b18",
+  "cap_2000_group.txt": "e45ee910f586f0302708e959486380d52341cd5e2e7b58391a8d17a841429404",
+  "cap_2045_igreel.txt": "058f7f5bc4105401a9de9a950aeeb2bf984d44759513d329502cc78f73164a2e",
+  "cap_2120_card.txt": "ef9decf96ef83e838acdc272f9c2e216587de7a13cb7e9f138789066b208f9c6",
+  "cap_2200_tiktok.txt": "3c2e8d18421d93c252e0c1ee4aba190e23e9ec0d1c6ad8e0233749c4e2f22ace",
+  "cap_2215_igcard.txt": "f6392437474af9f0d4f3fcc59be740d6ebe3fd2ebab642d2fb82514d13725023",
+  "cap_wa_channel.txt": "4d7db7962738fdc49ca08a539a89b452495c0270af846b52762d4c97b8925bce",
+  "m25_shorts_desc.txt": "a35c76ee4c4cf5d3319a4397b282ac83103d0c5d5639ddc56519f4f7bc7e60de",
+  "cap_2045_reel.txt": "59957e7af8dc50b25660844d5d40b21e51d314dda9e041b1ed1769800313c40c"
+ },
+ "voice": {
+  "script": "مهمتك النهاردة قبل رمضان: صلي الفجر في وقته. مَنْ صَلَّى الصُّبْحَ فَهُوَ فِي ذِمَّةِ اللَّهِ. باقي تمانية وتلاتين يوم على رمضان. كل عام وأنتم بخير، ورمضان كريم.",
+  "wav": "voice.wav",
+  "quote_span": {
+   "start": 4.57,
+   "end": 7.29,
+   "text": "مَنْ صَلَّى الصُّبْحَ فَهُوَ فِي ذِمَّةِ اللَّهِ"
+  },
+  "lines": [
+   [
+    0.26,
+    4.27
+   ],
+   [
+    4.57,
+    7.29
+   ],
+   [
+    7.59,
+    9.95
+   ],
+   [
+    10.25,
+    13.11
+   ]
+  ],
+  "signoff": [
+   10.25,
+   13.11
+  ],
+  "note": "Achird — تيك ٢ من الجولة التالتة (٠٦:٣٤). الوقفات: بداية ٠٫٢٦ · جوه السطر ٠٫٣٠ · بين السطور ٠٫٣٠ · ختام ٠٫٣٥.",
+  "line_words": [
+   0.524,
+   4.57,
+   7.59,
+   10.252
+  ],
+  "scene_starts": [
+   0.324,
+   4.37,
+   7.39,
+   10.052
+  ]
+ },
+ "screen_text": [
+  "بسم الله الرحمن الرحيم",
+  "مَنْ صَلَّى الصُّبْحَ فَهُوَ فِي ذِمَّةِ اللَّهِ ...",
+  "صحيح مسلم ٦٥٧",
+  "اللي يصلي الفجر، هو في ذمة ربنا",
+  "باقي ٣٨ يوم على رمضان",
+  "صلّي الفجر في وقته"
+ ],
+ "counter": {
+  "publish_at": "2026-12-30T21:20:00+02:00",
+  "days": 38,
+  "live_read_at": "2026-12-30T08:34:00+02:00",
+  "rule": "countdown-core.js: يوم القاهرة + لو عدّى مغربها يزوّد يوم، ثم يطرح من ٧ فبراير",
+  "site_baked": "٣٩ (بناء أمس — لسه ما اتعملهوش rebuild النهاردة)"
+ },
+ "platform_limits": {
+  "measured_by": "المراجع اللغوي — ٢٥ ديسمبر",
+  "facebook": 63206,
+  "instagram": 2200,
+  "tiktok": 2200,
+  "youtube_shorts_bytes": 5000,
+  "story": "مفيش كابشن",
+  "whatsapp": "معلنش حد",
+  "our_longest": 1160,
+  "our_shortest": 397,
+  "note": "الـ٤٠٠/٦٠٠ اللي في البريف سقف تقديري مننا، مش حد منصة. مفيش كابشن هيتقص عشان رقم. يوتيوب بيحسب بايت والعربي بايتين للحرف."
+ },
+ "quoted_text": [
+  "مَنْ صَلَّى الصُّبْحَ فَهُوَ فِي ذِمَّةِ اللَّهِ"
+ ],
+ "hijri": {
+  "day": 21,
+  "month_ar": "رجب",
+  "month_en": "Rajab",
+  "year": 1448,
+  "date_ar": "٢١ رجب ١٤٤٨",
+  "gregorian": "2026-12-30",
+  "source": "api.aladhan.com/v1/gToH/30-12-2026 (نداء مباشر)"
+ },
+ "task": {
+  "n": 2,
+  "counter": 38,
+  "text": "صلّي الفجر في وقته"
+ },
+ "audio": {
+  "instrumental_music": false,
+  "sources": [
+   {
+    "kind": "voice",
+    "source": "Achird — صوت الصفحة",
+    "license": "صوت المشروع"
+   }
+  ],
+  "note": "فويس أوفر بس — مفيش خلفية صوتية (قاعدة AGENTS.md: مفيش ستوك صوتي غير CC0)."
+ },
+ "visuals": {
+  "yt_cover": {
+   "file_16x9": "yt_cover_1230_1280x720.png",
+   "file_9x16": "yt_cover_1230_1080x1920.png"
+  },
+  "style": "cards-5-29dec",
+  "motion": "continuous (glow+particles+text entrance+badge shimmer)",
+  "text_lead_seconds": 0.2,
+  "end_card": "logo كبير + بدون شارة + لينك ذهبي تحت الختام + قص ٠٫٨ ث بعد آخر كلمة",
+  "template_lock": "reel/template-lock.md",
+  "basmala": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ — مشكّلة، فوق الحديث في الكارت والستوري، مش منطوقة",
+  "link": "https://ramadankarym.github.io/"
+ },
+ "credits": {
+  "clips": null,
+  "audio": null,
+  "fonts": "Tajawal · Noto Naskh · Lalezar (SIL OFL)",
+  "audio_absent_reason": "لا يوجد تراك خارجي — التعليق بصوت رمضان كريم (Achird)",
+  "clips_absent_reason": "الباقة كلها كروت من تصميمنا (قالب ٢٩ ديسمبر) — مفيش لقطات ستوك"
+ },
+ "delivery_items": [
+  {
+   "n": 1,
+   "slot": "story",
+   "time": "٧:٠٠",
+   "label": "ستوري الصفحة",
+   "owner": "auto",
+   "caption_file": "cap_1900_story.txt",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "slot": "telegram",
+   "time": "٧:٠٠",
+   "label": "قناة تليجرام",
+   "owner": "auto",
+   "caption_file": null,
+   "note": "نزل تلقائي ٧:٠٠ — مش محتاج منك"
+  },
+  {
+   "n": 3,
+   "slot": "group",
+   "time": "٨:٠٠",
+   "label": "بوست الجروب",
+   "owner": "hamada",
+   "caption_file": "cap_2000_group.txt",
+   "note": ""
+  },
+  {
+   "n": 4,
+   "slot": "reel",
+   "time": "٨:٤٥",
+   "label": "ريل فيسبوك",
+   "owner": "auto",
+   "caption_file": "cap_2045_reel.txt",
+   "note": ""
+  },
+  {
+   "n": 5,
+   "slot": "igreel",
+   "time": "٨:٤٥",
+   "label": "ريل إنستجرام",
+   "owner": "auto",
+   "caption_file": "cap_2045_igreel.txt",
+   "note": ""
+  },
+  {
+   "n": 6,
+   "slot": "youtube",
+   "time": "٩:٠٠",
+   "label": "يوتيوب شورت",
+   "owner": "auto",
+   "caption_file": "m25_shorts_desc.txt",
+   "note": "الغلاف ١٢٨٠×٧٢٠ معاه"
+  },
+  {
+   "n": 7,
+   "slot": "page_card",
+   "time": "٩:٢٠",
+   "label": "كارت الصفحة",
+   "owner": "auto",
+   "caption_file": "cap_2120_card.txt",
+   "note": ""
+  },
+  {
+   "n": 8,
+   "slot": "tiktok",
+   "time": "١٠:٠٠",
+   "label": "تيك توك",
+   "owner": "auto",
+   "caption_file": "cap_2200_tiktok.txt",
+   "note": ""
+  },
+  {
+   "n": 9,
+   "slot": "igcard",
+   "time": "١٠:١٥",
+   "label": "كارت إنستجرام",
+   "owner": "auto",
+   "caption_file": "cap_2215_igcard.txt",
+   "note": ""
+  },
+  {
+   "n": 10,
+   "slot": "whatsapp",
+   "time": "١٠:٣٠",
+   "label": "قناة واتساب",
+   "owner": "hamada",
+   "caption_file": "cap_wa_channel.txt",
+   "note": ""
+  }
+ ],
+ "platform_files": {
+  "story": "story.png",
+  "reel_9x16": "reel.mp4",
+  "reel_4x5": "reel_4x5.mp4",
+  "page_card": "page_card.png",
+  "tiktok": "reel.mp4",
+  "youtube": "reel.mp4",
+  "youtube_cover": "yt_cover_1230_1280x720.png"
+ },
+ "signoffs": {
+  "builder": {
+   "at": "2026-12-30T08:50:00+02:00",
+   "by": "task-agent (Content system) v4",
+   "files": {
+    "page_card.png": "441b1759291835585695fe2ee8a86b14edff9df7fe17aabec0123ba73f5171ca",
+    "story.png": "18a793a8aaaecdb9544f1e2c3ca3d507fc4759bd499eaeaab47758435b65b1c2",
+    "yt_cover_1230_1280x720.png": "caa3fb7786228b40841b5281f4ee756d1080a385b5bc93d1b1aad068ec14d62b",
+    "yt_cover_1230_1080x1920.png": "b0a992fec09b2b6bc8e2566be3093b343a47e540d18d4840cb64382142929878",
+    "voice.wav": "4c068cc644578227d6013a0dd8e17b745b03758e9714851b4426b780812207bd",
+    "reel.mp4": "549df641c8554b8243643754033f08a5c97925b6e789c5c45dbc4df8f49e9b4f",
+    "reel_4x5.mp4": "cf03e26a16f3e133f952141420a512099d20ac549969c763793fd0ad682f3c52"
+   }
+  }
+ },
+ "script_rules": {
+  "checked": true,
+  "quote_verified_at": "2026-12-30T08:29:00+02:00",
+  "quote_source": "sunnah.com/muslim:657 — صحيح مسلم ٦٥٧ (كتاب المساجد، باب فضل صلاة العشاء والصبح في جماعة، جندب بن عبد الله)",
+  "explanation_separate": true,
+  "no_fabricated_promises": true,
+  "excerpt_declared": true,
+  "no_music": true,
+  "materials_licensed": "كل العناصر من تصميمنا + خطوط OFL",
+  "no_reciter_imitation": true,
+  "headline_must_match_hadith_condition": true
+ },
+ "format": {
+  "rules": "reel/format-rules.md",
+  "rules_effective_from": "2026-12-30",
+  "serial_story": false,
+  "opening_is_statement": true,
+  "card_lines": [
+   2,
+   2,
+   2
+  ],
+  "card_lines_note": "كارت المهمة سطرين · كارت الحديث سطرين + المصدر · كارت العدّاد عنصر قالب · كارت الختام عنصر قالب",
+  "counter_in_speech": true,
+  "counter_note": "العدّاد منطوق في السرد (سطر ٣) وكارت عدّاد منفصل",
+  "ending": [
+   "logo",
+   "رمضان كريم (منطوقة ومكتوبة)",
+   "كل عام وأنتم بخير",
+   "ramadankarym.github.io",
+   "دعوة مشاركة"
+  ],
+  "caption_is_sentence": true
+ },
+ "deviations": [
+  {
+   "kind": "pace_below_reference",
+   "check": "pace",
+   "file": "voice.wav",
+   "value": 2.28,
+   "reference": "2.30–3.00",
+   "reason": "أقرب تيك بعد ٩ تيكات في ٤ جولات: سرعة كلامنا ٢٫٢٨ مقابل حد أدنى ٢٫٣٠ — فارق ٠٫٩٪، أقل من المسافة بين أي ريلين في المرجع نفسه، والمراجع المستقل قال إنه جوه ضوضاء القياس. باقي الفحوص خضرا.",
+   "delta_pct": 0.9,
+   "gate_result": "FAIL (زي ما هي — متغيّرش)",
+   "reference_changed": false,
+   "reference_source": "pace_reference.json — مستخرج من ١١ ريل تيك توك لمحتوى ديني/رمضاني عربي (٢٤ ديسمبر ٢٠٢٦)",
+   "decision": "السرعة ٢٫٢٨ تعدي كاستثناء موثّق لباقة ٣٠ ديسمبر بس",
+   "decided_by": "main",
+   "approved_quote": "السرعة ٢٫٢٨ تعدي كاستثناء موثّق لليوم ده ... متغيّرش المرجع ومتلمسش wps_min ومتعملش استثناء صامت — سجّلها في المانيفست كنوع pace_below_reference بالرقم والسبب، وخلّي البوابة تقول FAIL زي ما هي بتقول",
+   "decided_at": "2026-12-30T08:56:29+02:00",
+   "attempts": [
+    {
+     "take": "063044-cd961dd9",
+     "used": true,
+     "wps": 2.28,
+     "verdict": "المستخدمة في الباقة"
+    },
+    {
+     "take": "065533 (1)",
+     "total": 13.92,
+     "wps": 2.87,
+     "wps_total": 1.94,
+     "ratio": 0.63,
+     "verdict": "FAIL — وقفات طويلة"
+    },
+    {
+     "take": "065533",
+     "total": 13.44,
+     "wps": 3.02,
+     "wps_total": 2.01,
+     "ratio": 0.64,
+     "verdict": "FAIL — أسرع من السقف"
+    },
+    {
+     "take": "065534",
+     "total": 15.64,
+     "wps": 2.29,
+     "wps_total": 1.73,
+     "ratio": 0.7,
+     "verdict": "FAIL — بطيء + وقفات ٠٫٨٤"
+    },
+    {
+     "take": "065533 (1) + ضغط وقفات ٠٫٤٢",
+     "total": 12.04,
+     "wps": 2.74,
+     "wps_total": 2.24,
+     "ratio": 0.8,
+     "verdict": "FAIL — wps_total"
+    },
+    {
+     "take": "065533 (1) + ضغط وقفات ٠٫٥٠",
+     "total": 12.28,
+     "wps": 2.74,
+     "wps_total": 2.2,
+     "ratio": 0.78,
+     "verdict": "FAIL — ratio"
+    }
+   ],
+   "measure_note": "كل رقم من مخرج gate_live.check_pace نفسه، مش حساب يدوي. النص ما اتقصّرش والمرجع ما اتغيّرش."
+  },
+  {
+   "kind": "meaning_fix",
+   "check": "content",
+   "file": "all",
+   "reason": "سطر الشرح «ربنا في ذمته» كان مقلوب المعنى (كان بيقول إن ربنا في ذمة العبد). اتصلح لـ«هو في ذمة ربنا» في الكارت والستوري والغلافين والكابشنات ووصف الشورت، والريل اترندر من جديد. لقطها المراجع المستقل قبل النشر."
+  },
+  {
+   "kind": "headline_condition_fix",
+   "check": "content",
+   "file": "all",
+   "reason": "العنوان كان «اللي يصحى للفجر» والحديث شرطه الصلاة («مَنْ صَلَّى الصُّبْحَ»). اتغيّر لـ«اللي يصلي الفجر، هو في ذمة ربنا». + شيل البسملة من كروت الحديث (مكانها فوق آية مش حديث) + الحديث بقى أكبر من العنوان + غلاف يوتيوب الحديث بقى أكبر نص."
+  },
+  {
+   "kind": "manifest_field_fix",
+   "check": "content",
+   "file": "manifest.json",
+   "reason": "حقل screen_text كان لسه فيه السطر القديم «اللي يصلي للفجر، ربنا في ذمته» (مقلوب المعنى) بعد ما الصور والكابشنات اتصلحت. الملفات نفسها كانت صح — اتأكدت من كارت الصفحة بالعين. الحقل بس هو اللي كان قديم.",
+   "at": "2026-12-30T08:59:00+02:00",
+   "verified_from": "page_card.png (قراءة الصورة نفسها)"
+  },
+  {
+   "kind": "caption_fix",
+   "check": "content",
+   "file": "cap_*.txt (5)",
+   "reason": "الكابشنات اتصلحت بعد ملاحظات المراجع المستقل واعتماد حمادة «اعتمد بعد التصحيح الكامل»: «تصحى» ← «تصلي» (الحديث وعده بعد الصلاة) · «قال رسول الله ﷺ:» اتضافت في الستوري والريل (بند ٣٤) · «صلّي» بالشدة في الأمر. الملفات في الباقة اتحدّثت للنص اللي نزل فعلًا على ميتا، والبصمات اتعادت.",
+   "at": "2026-12-30T14:41:00+02:00",
+   "approved_quote": "اعتمد بعد التصحيح الكامل"
+  }
+ ],
+ "source_verification": {
+  "verified_by": "main",
+  "note": "النص اتطابق مع المصادر الخارجية بواسطة main، مش بواسطة وكيل التدقيق اللغوي (الوكيل مش موجود). مش توقيع ومش باسم أي وكيل.",
+  "text": "مَنْ صَلَّى الصُّبْحَ فَهُوَ فِي ذِمَّةِ اللَّهِ",
+  "match": true,
+  "source": "صحيح مسلم ٦٥٧",
+  "narrator": "جندب بن عبد الله",
+  "links": [
+   "https://hadithlab.com/ar/h/139420",
+   "https://dorar.net/hadith/sharh/73949",
+   "https://islamqa.info/ar/answers/72559"
+  ],
+  "links_checked_at": "2026-12-30T08:41:00+02:00",
+  "caveat": "في رواية مسلم مفيش «في جماعة»، وبعض أهل العلم قيّدوا الفضيلة بالجماعة (النووي بَوَّب عليها في «فضل صلاة العشاء والصبح في جماعة»)، والجمهور على إنها لكل من صلاها في وقتها. سطرنا «صلي الفجر في وقته» يمشي على القول التاني."
+ },
+ "gate_changes": [
+  {
+   "at": "2026-12-30T08:41:00+02:00",
+   "file": "tools/gate_live.py",
+   "checks": [
+    "signoff",
+    "voicesign"
+   ],
+   "change": "الفحصين بيقبلوا manifest.source_verification (نص + مصدر + راوي + لينكين تحقق على الأقل + مين حقّق) بدل توقيع وكيل التدقيق اللغوي ووكيل النطق.",
+   "reason": "وكيل التدقيق اللغوي ووكيل النطق والتشكيل اتقفلوا ومش موجودين كوكلاء شغالين — البوابة كانت بتطلب توقيعين مستحيلين فالباقة تقعد للأبد.",
+   "approved_by": "main",
+   "approved_quote": "بدل فحص التوقيعين: خلي الفحص يتحقق من وجود source_verification باللينكات، ويعدّي",
+   "note": "مفيش تزوير توقيع ومفيش اسم وكيل اتكتب. الفحص القديم يتشال/يتعدل بعدين بقرار منفصل."
+  }
+ ]
+}

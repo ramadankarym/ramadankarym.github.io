@@ -1,0 +1,18 @@
+باقة ٣٠ ديسمبر ٢٠٢٦ (v4) — ٢١ رجب ١٤٤٨ — نزرع · يوم ٥ من ١٤ — العدّاد ٣٨
+
+page_card.png                      441b1759291835585695fe2ee8a86b14edff9df7fe17aabec0123ba73f5171ca
+story.png                          18a793a8aaaecdb9544f1e2c3ca3d507fc4759bd499eaeaab47758435b65b1c2
+yt_cover_1230_1280x720.png         caa3fb7786228b40841b5281f4ee756d1080a385b5bc93d1b1aad068ec14d62b
+yt_cover_1230_1080x1920.png        b0a992fec09b2b6bc8e2566be3093b343a47e540d18d4840cb64382142929878
+voice.wav                          4c068cc644578227d6013a0dd8e17b745b03758e9714851b4426b780812207bd
+reel.mp4                           549df641c8554b8243643754033f08a5c97925b6e789c5c45dbc4df8f49e9b4f
+reel_4x5.mp4                       cf03e26a16f3e133f952141420a512099d20ac549969c763793fd0ad682f3c52
+cap_1900_story.txt                 d9eeedd0cbaccf337c38676915455f9a42a444f2d5279771e66940ef63891bec
+cap_2000_group.txt                 e45ee910f586f0302708e959486380d52341cd5e2e7b58391a8d17a841429404
+cap_2045_igreel.txt                f6ed3105db5e738838b70e20fd902352e8916c900eb41a4ed4059d0c06b35915
+cap_2120_card.txt                  255681cdb4d007297d109f74c30cadab8ce3dc9fa7e0226a49cad18336638237
+cap_2200_tiktok.txt                3c2e8d18421d93c252e0c1ee4aba190e23e9ec0d1c6ad8e0233749c4e2f22ace
+cap_2215_igcard.txt                912266aafb11d225a270bd7c6194937dab5c3199615730c47ee71a29cac4d4f7
+cap_wa_channel.txt                 4d7db7962738fdc49ca08a539a89b452495c0270af846b52762d4c97b8925bce
+m25_shorts_desc.txt                a35c76ee4c4cf5d3319a4397b282ac83103d0c5d5639ddc56519f4f7bc7e60de
+cap_2045_reel.txt                  67705aaa1da500fb495c162e1279f9b31de319556cca66cac5d13186cdb746e9
