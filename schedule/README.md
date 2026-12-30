@@ -72,3 +72,13 @@ that ID before attempting Telegram. A timeout or crash after the claim leaves
 it in place; check Telegram before attempting any manual recovery. Do not remove
 claims as a routine retry. GitHub's scheduled runs can be delayed; outside the
 verification window the workflow logs and skips rather than mirroring old posts.
+
+## بند استثنائي أسبوعي — ليلة الصيام
+
+قرار حمادة ٣٠ ديسمبر ٢٠٢٦ ٧:١٤ م: «جدولها مع النشر اليومي، خليها استثنائي علشان الصيام».
+
+- كل **ليلة أحد** (لصيام الإثنين) وكل **ليلة أربع** (لصيام الخميس) بتتضاف **مدخلة واحدة استثنائية** في `posts.json` جنب سلوتات اليوم الستة، مش بدلها ومش بند برّه الجدول.
+- المدخلة: كارت + كابشن مستقلين، في سلوت المسا الفاضي (٩:٤٥ م أو ١٠:٣٠ م حسب اليوم).
+- المحتوى: فضل صيام اليوم بحديث متحقَّق من مصدره مكتوب على الكارت + النية قبل النوم + السحور. **مفيش أي رقم متغير في التصميم** (لا عدّاد ولا تاريخ).
+- المصدر والمصادر اللغوية تتكتب في سجل الباقة. أي نص شرعي يتنسخ من المصدر حرفيًا ويتراجع حرف بحرف قبل الرندر.
+- التسمية في `id`: `<date>-2145-thursday-night` أو `<date>-2145-monday-night`، و`note`: «استثنائي — ليلة صيام».
