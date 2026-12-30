@@ -58,7 +58,7 @@
     <script src="../app.js?v=32" defer></script>
     <script src="../pi-signin.js?v=7" defer></script>
     <script>
-    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('../'+(k==='daily'?'daily-card.js?v=24':'tool.js?v=41'));}
+    (function(){var done={};function load(k){if(done[k])return;done[k]=1;import('../'+(k==='daily'?'daily-card.js?v=24':'tool.js?v=42'));}
     function all(){load('daily');load('tool')}
     var ia=0,pend=[];function touch(){if(ia)return;ia=1;['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){removeEventListener(t,touch)});pend.forEach(load)}
     ['touchstart','wheel','keydown','pointerdown','mousemove'].forEach(function(t){addEventListener(t,touch,{passive:true})});
@@ -649,6 +649,13 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
                 <span id="rk-make-label">Create the video</span>
               </button>
               <p class="rk-note" id="rk-unsupported" hidden></p>
+              <div class="rk-fallback" id="rk-fallback" hidden dir="ltr">
+                <button class="share-button" id="rk-fallback-img" type="button">
+                  <svg class="btn-ico" aria-hidden="true"><use href="#i-download"/></svg>
+                  <span id="rk-fallback-img-label">Download the card as an image</span>
+                </button>
+                <p class="rk-note" id="rk-fallback-hint"></p>
+              </div>
             </div>
 
             <div class="rk-result" id="rk-result" hidden dir="ltr">
