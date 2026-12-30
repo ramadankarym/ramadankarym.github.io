@@ -1517,6 +1517,74 @@ def folder_date(pkg):
         return None
 
 
+def check_pkgshape(pkg, manifest):
+    """الشكل المعلن لازم يطابق الملفات واللي الباقة بتقول إنها هتسلّمه.
+
+    الباب الخلفي اللي بنقفله: باقة بتعلن إن مفيهاش ريل وهي فعلًا بتسلّم ريل،
+    أو باقة ناقصة ريل وبتقول إنها هتنشره. الإعلان لازم يطابق الاتنين.
+    """
+    a = declared_assets(manifest)
+    if a is None:
+        return Result("pkgshape", "شكل الباقة المعلن", False,
+                      ["مفيش assets في المانيفست — الباقة لازم تقول شكلها: "
+                       "ريل / ستوري / كارت / عدّاد / صوت"],
+                      fix='حطّ "assets": {"reel": true/false, "story": …, "card": …, "counter": …, "audio": …}')
+    details, ok = [], True
+    unknown = [k for k in a if k not in ASSETS]
+    if unknown:
+        ok = False
+        details.append("مفاتيح مش معروفة في assets: " + "، ".join(map(str, unknown)))
+    for k, v in a.items():
+        if not isinstance(v, bool):
+            ok = False
+            details.append(f"assets.{k} لازم true/false — لقيت {v!r}")
+
+    kinds = {}
+    for f in manifest.get("files") or []:
+        if isinstance(f, dict):
+            kinds.setdefault(str(f.get("kind") or ""), []).append(str(f.get("path") or ""))
+
+    if kinds.get("video") and not a.get("reel"):
+        ok = False
+        details.append("فيه ملف فيديو في files[] وassets.reel مش true: " + "، ".join(kinds["video"]))
+    if kinds.get("audio") and not a.get("audio"):
+        ok = False
+        details.append("فيه ملف صوت في files[] وassets.audio مش true: " + "، ".join(kinds["audio"]))
+    if (kinds.get("image") or kinds.get("photo")) and not (a.get("card") or a.get("story")):
+        ok = False
+        details.append("فيه صور في files[] ومفيش card ولا story معلنين")
+
+    decl = []
+    for c in manifest.get("caption_files") or []:
+        if isinstance(c, dict):
+            decl.append(str(c.get("platform") or "") + " " + str(c.get("file") or ""))
+    for p in manifest.get("platforms") or []:
+        decl.append(str(p))
+    decl_txt = " ".join(decl).lower()
+    if "reel" in decl_txt and not a.get("reel"):
+        ok = False
+        details.append("الباقة بتعلن تسليم ريل (caption_files/platforms) وassets.reel مش true")
+    if "story" in decl_txt and not a.get("story"):
+        ok = False
+        details.append("الباقة بتعلن تسليم ستوري وassets.story مش true")
+
+    counter = manifest.get("counter") or {}
+    if counter and not a.get("counter"):
+        ok = False
+        details.append("فيه counter في المانيفست وassets.counter مش true")
+    if a.get("counter") and not counter.get("days"):
+        ok = False
+        details.append("assets.counter = true ومفيش counter.days")
+
+    if ok:
+        on = [k for k in ASSETS if a.get(k)]
+        off = [k for k in ASSETS if not a.get(k)]
+        details.append("الشكل مطابق — موجود: " + ("، ".join(on) if on else "مفيش") +
+                       " · مش موجود: " + ("، ".join(off) if off else "مفيش"))
+    return Result("pkgshape", "شكل الباقة المعلن ومطابقته للملفات", ok, details,
+                  fix="الـassets لازم تطابق الملفات فعلًا واللي الباقة بتقول إنها هتسلّمه")
+
+
 def check_pkg_date(pkg, manifest):
     """تاريخ الباقة لازم ييجي من publish_at، وميخالفش اسم المجلد.
 
@@ -2599,6 +2667,7 @@ INTRODUCED = {
     "end_link": "2026-12-29",
     "screen_text": "2026-12-30",
     "pkgdate": "2026-12-30",
+    "pkgshape": "2026-12-30",
 }
 
 # فحوصات مستثناة من قاعدة التاريخ: بتشتغل على أي باقة مهما كان تاريخها.
@@ -2612,10 +2681,40 @@ ALWAYS_ON = {
     "voicesign",   # توقيع وكيل النطق — جزء من سلسلة التوقيعات
     "pkgconfig",   # إعدادات البوابة للباقة (gate_config) — بتغيّر سلوك الفحوصات
     "captiondecl", # المعلن من الكابشنات = اللي بيتفحص فعلًا — بيحكم على فحص captions
+    "pkgshape",    # شكل الباقة بيحدد انطباق فحوصات الريل/الصوت/العدّاد
 }
 
-def check_applicable(code, pdate):
-    """الفحص منطبق لو الباقة مش أقدم من تاريخ إدخال الفحص — إلا لو في ALWAYS_ON."""
+# الشكل اللي الباقة بتعلنه: أنهي أصول موجودة فعلًا. الفحوصات بتتحسب على المُعلن بس،
+# وpkgshape بيتأكد إن الإعلان ده مطابق للملفات ولللي الباقة نفسها بتقوله إنها هتسلّمه.
+ASSETS = ("reel", "story", "card", "counter", "audio")
+
+# الفحص محتاج الأصل ده. لو الأصل مش معلن في الباقة، الفحص «مش منطبق» مش أحمر.
+ASSET_REQUIRED = {
+    "reel": ("script_rules", "text_lead", "format_rules", "end_link", "reelcaption", "pace", "sync"),
+    "audio": ("audio", "voicesign"),
+    "counter": ("numbers", "refnums"),
+    "story": (),
+    "card": ("design_link",),
+}
+
+
+def declared_assets(manifest):
+    a = manifest.get("assets")
+    return a if isinstance(a, dict) else None
+
+
+def asset_present(manifest, asset):
+    a = declared_assets(manifest)
+    return bool(a and a.get(asset) is True)
+
+
+def check_applicable(code, pdate, manifest=None):
+    """الفحص منطبق لو الباقة مش أقدم من تاريخ إدخال الفحص — إلا لو في ALWAYS_ON.
+    ولو الفحص محتاج أصل مش معلن في الباقة (ريل/صوت/عدّاد) → مش منطبق كمان."""
+    if manifest is not None and declared_assets(manifest) is not None:
+        for asset, codes in ASSET_REQUIRED.items():
+            if code in codes and not asset_present(manifest, asset):
+                return False
     if code in ALWAYS_ON:
         return True
     intro = INTRODUCED.get(code)
@@ -2711,6 +2810,7 @@ def main(argv=None):
     checks = [
         ("files", lambda: check_files(pkg, manifest)),
         ("pkgdate", lambda: check_pkg_date(pkg, manifest)),
+        ("pkgshape", lambda: check_pkgshape(pkg, manifest)),
         ("screen_text", lambda: check_screen_text(pkg, manifest)),
         ("script_rules", lambda: check_script_rules(pkg, manifest, opts)),
         ("text_lead", lambda: check_text_lead(pkg, manifest, opts)),
@@ -2739,7 +2839,7 @@ def main(argv=None):
 
     results = []
     for code, fn in checks:
-        if not check_applicable(code, pdate):
+        if not check_applicable(code, pdate, manifest):
             results.append(_not_applicable(code, INTRODUCED[code]))
             continue
         results.append(fn())
