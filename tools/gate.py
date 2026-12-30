@@ -2611,6 +2611,7 @@ ALWAYS_ON = {
     "signoff",     # بلوكات التوقيع نفسها (مين وقّع وإمتى)
     "voicesign",   # توقيع وكيل النطق — جزء من سلسلة التوقيعات
     "pkgconfig",   # إعدادات البوابة للباقة (gate_config) — بتغيّر سلوك الفحوصات
+    "captiondecl", # المعلن من الكابشنات = اللي بيتفحص فعلًا — بيحكم على فحص captions
 }
 
 def check_applicable(code, pdate):

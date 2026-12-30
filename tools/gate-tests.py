@@ -845,8 +845,8 @@ case("كل فحص في ALWAYS_ON بيشتغل على باقة قديمة (٢٠ �
      lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 20).date())
                  for c in gate.ALWAYS_ON))
 
-case("pkgdate وfiles وcoverage وsignoff كلهم في ALWAYS_ON", True,
-     lambda: {"pkgdate", "files", "coverage", "signoff"} <= gate.ALWAYS_ON)
+case("pkgdate وfiles وcoverage وsignoff وcaptiondecl كلهم في ALWAYS_ON", True,
+     lambda: {"pkgdate", "files", "coverage", "signoff", "captiondecl"} <= gate.ALWAYS_ON)
 
 case("فحص محتوى زي captions لسه بيتقفل على باقة ٢٠ ديسمبر", True,
      lambda: not gate.check_applicable("captions", gate.datetime(2026, 12, 20).date()))
