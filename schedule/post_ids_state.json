@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T19:10:00+02:00",
+  "updated_at": "2026-12-30T21:06:00Z",
   "note": "Post ids confirmed live against the Graph API. This file is the source of truth for ids when posts.json still says pending: the run on 2026-12-20 could not push its id write-back because GitHub rejected the bot push (GH013, required status checks).",
   "items": {
     "2026-12-20-1900-story": {
@@ -358,32 +358,45 @@
       "recorded_at": "2026-12-29T18:07:27.556Z"
     },
     "2026-12-30-2045-reel": {
-      "post_id": "1703625958210063",
+      "post_id": "1220258000356355",
+      "platform": "facebook",
       "kind": "reel",
-      "status": "scheduled",
-      "scheduled_for_utc": "2026-12-30T18:45:00.000Z",
-      "recorded_at": "2026-12-30T12:21:15.401Z"
+      "status": "published",
+      "published_at": "2026-12-30T21:13:29+02:00",
+      "permalink": "https://www.facebook.com/reel/1220258000356355/",
+      "note": "النسخة المصححة (بَاقِي مشكّلة). الأصل 1703625958210063 اتمسح واستُبدل بعد تصحيح الصوت.",
+      "verified": "page /posts created_time 2026-12-30T19:13:29Z"
     },
     "2026-12-30-2045-igreel": {
-      "post_id": "2306575510199414",
-      "kind": "reel",
-      "status": "scheduled",
-      "scheduled_for_utc": "2026-12-30T18:45:00.000Z",
-      "recorded_at": "2026-12-30T12:21:53.691Z"
+      "post_id": "18076081337788586",
+      "platform": "instagram",
+      "kind": "ig_reel",
+      "status": "published",
+      "published_at": "2026-12-30T19:14:44Z",
+      "permalink": "https://www.instagram.com/reel/DhlYNhhq0mN/",
+      "note": "النسخة المصححة. 2306575510199414 كان رقم بوست فيسبوك مسجّل غلط مكان رقم إنستجرام — سبب وقف سلوت إنستجرام.",
+      "verified": "IG /media timestamp 2026-12-30T19:14:44+0000"
     },
     "2026-12-30-2120-card": {
       "post_id": "1219906730391482",
       "kind": "photo",
-      "status": "scheduled",
+      "status": "published",
       "scheduled_for_utc": "2026-12-30T19:20:00.000Z",
-      "recorded_at": "2026-12-30T12:22:28.041Z"
+      "recorded_at": "2026-12-30T12:22:28.041Z",
+      "platform": "facebook",
+      "published_at": "2026-12-30T21:20:01+02:00",
+      "permalink": "https://www.facebook.com/photo.php?fbid=1219906730391482",
+      "verified": "page /posts created_time 19:20:01Z"
     },
     "2026-12-30-2215-igcard": {
-      "post_id": "1219906770391478",
-      "kind": "photo",
-      "status": "scheduled",
-      "scheduled_for_utc": "2026-12-30T20:15:00.000Z",
-      "recorded_at": "2026-12-30T12:22:29.805Z"
+      "post_id": "18139890109663636",
+      "platform": "instagram",
+      "kind": "ig_post",
+      "status": "published",
+      "published_at": "2026-12-30T20:14:30Z",
+      "permalink": "https://www.instagram.com/p/DhlWmfbD43V/",
+      "note": "الكارت المكرر على فيسبوك (1219906770391478) اتلغى قبل سلوطه.",
+      "verified": "IG /media timestamp 2026-12-30T20:14:30+0000"
     },
     "2026-12-30-1900-story": {
       "post_id": "30808464518754995",
@@ -391,14 +404,30 @@
       "status": "published",
       "published_at": "2026-12-30T17:00:06.459Z",
       "scheduled_for_utc": "2026-12-30T17:00:00.000Z",
-      "recorded_at": "2026-12-30T17:00:06.460Z"
+      "recorded_at": "2026-12-30T17:00:06.460Z",
+      "platform": "facebook",
+      "note": "ستوري — الـstories مش بتتقرا من الـAPI"
     },
     "2026-12-30-2145-thursday-night": {
       "post_id": "1220171810364974",
       "kind": "photo",
-      "status": "scheduled",
+      "status": "published",
       "scheduled_for_utc": "2026-12-30T19:45:00.000Z",
-      "recorded_at": "2026-12-30T17:19:13.678Z"
+      "recorded_at": "2026-12-30T17:19:13.678Z",
+      "platform": "facebook",
+      "published_at": "2026-12-30T21:45+02:00",
+      "permalink": "https://www.facebook.com/1466390256827471_1220171810364974",
+      "verified": "page /posts created_time 19:45Z — النص مطابق للكابشن"
+    },
+    "2026-12-30-2215-tiktok": {
+      "post_id": "7725193237190741255",
+      "platform": "tiktok",
+      "kind": "reel",
+      "status": "published",
+      "published_at": "2026-12-30T20:15:00Z",
+      "permalink": "https://www.tiktok.com/@ramadankarym/video/7725193237190741255",
+      "note": "Buffer 6b356349bb0f54f22d7bd39c — البوست القديم 6b34e67befeef029caff8b7f اتمسح قبل ما ينزل (كان بفيديو وكابشن قديمين).",
+      "verified": "TikTok video id timestamp = 2026-12-30 20:15 UTC"
     }
   }
 }
