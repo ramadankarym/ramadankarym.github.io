@@ -89,7 +89,8 @@ if (!PAGES_ONLY) {
   runGuard('cron-timezone-selftest', 'فحص توقيت الكرون بيمسك وركفلو بلا توقيت معلن (fixture)', process.execPath, ['tools/workflows/cron-timezone.mjs', '--self-test']);
   runGuard('wordmark-font', 'كلمة البراند «رمضان كريم» على خط واحد (Lalezar)', process.execPath, ['tools/brand/wordmark-font.mjs']);
   runGuard('wordmark-font-selftest', 'فحص خط البراند بيمسك خط تاني وصفحة من غير قاعدة (fixture)', process.execPath, ['tools/brand/wordmark-font.mjs', '--self-test']);
-  runGuard('tashkeel-gate', 'تشكيل في كلامنا بيوقف الجدولة قبل النشر (fixture)', process.execPath, ['tools/caption/tashkeel.mjs', '--self-test']);
+  runGuard('caption-approved', 'الكابشن المجدول لازم يطابق النص المعتمد بالبصمة (fixture)', process.execPath, ['tools/caption/approved.mjs', '--self-test']);
+  runGuard('caption-queue-match', 'كل كابشن في الطابور مطابق لبصمة نصه (صفر إيجابيات كاذبة)', process.execPath, ['tools/caption/approved.mjs', '--queue', 'schedule/posts.json']);
   runGuard('ayah-meta', 'بيانات كارت الآية (مكان النزول) مطابقة لمولّدها', process.execPath, ['tools/quran/build-ayah-meta.mjs', '--check']);
   runGuard('card-meta-slot', 'سطر مكان النزول في مكانه الثابت على الكارت', process.execPath, ['tools/quran/card-meta-test.mjs']);
 }
