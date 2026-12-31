@@ -159,6 +159,23 @@ jobs:
         if: steps.datecheck.outcome == 'failure'
         run: node tools/live-date-check.mjs --attempts 6 --delay 20
 
+      # بند ١٠: كل صفحة اتغيّرت في الدفعة دي تتأكد على الموقع الحقيقي، مش الرئيسية بس.
+      # لو الفحص نفسه مش قادر يتحقق (شبكة/مهلة) بيفشل الـjob — مش بيعدّي بالسكوت.
+      - name: Verify every changed page is live
+        run: |
+          BASE="https://ramadankarym.github.io"
+          git fetch --no-tags --depth=2 origin main || true
+          PATHS=$(git diff --name-only HEAD~1 HEAD -- '*.html' \
+            | sed -E 's#(^|/)index\.html$#\1#' \
+            | sed -E 's#^#/#' | sort -u)
+          if [ -z "$PATHS" ]; then
+            echo "مفيش صفحات HTML اتغيّرت في الدفعة دي — الفحص بيتخطى (مش بينجح بالسكوت)."
+            exit 0
+          fi
+          echo "صفحات هتتفحص:"; echo "$PATHS"
+          printf '%s\n' "$PATHS" > /tmp/changed-paths.txt
+          node tools/deploy/verify-live.mjs --base "$BASE" --paths-file /tmp/changed-paths.txt
+
       # عنوان الـrun بالعربي، عشان القديم يبان من قايمة Actions من غير فتح لوج.
       - name: Arabic run title when the page is stale
         if: failure()
