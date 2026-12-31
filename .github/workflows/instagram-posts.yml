@@ -15,6 +15,13 @@ on:
         description: 'تجربة من غير نشر (اكتب true)'
         required: false
         default: 'false'
+      only:
+        description: 'سطر واحد بالـid بس (بيستخدمه حارس السلوت للإنقاذ)'
+        required: false
+      publish_now:
+        description: 'انشر السطر مهما كان متأخر (PUBLISH_NOW=true)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -59,6 +66,9 @@ jobs:
           # والجراف بيرفضه (Object with ID ... does not exist).
           IG_USER_ID: '17841472181872884'
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) || 'false' }}
+          # حارس السلوت بيبعت السطر المطلوب بس عشان الإنقاذ ما ينشرش سطور تانية
+          ONLY_ID: ${{ inputs.only }}
+          PUBLISH_NOW: ${{ inputs.publish_now }}
         run: node scripts/instagram-posts.mjs
 
       - name: Record the post ids on the state branch

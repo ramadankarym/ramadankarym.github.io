@@ -78,6 +78,12 @@ for (const p of posts) {
   // was recorded under the same entry and this line read it as "already
   // published", so the slot was skipped and the run still said success.
   if (blockedByRecord(rec, 'instagram')) continue;
+  // مسودة أو ملغي مبيتنشرش حتى لو اتبعتله dispatch بـpublish_now (ملاحظة المراجع على #351)
+  const rawStatus = String(rec.status || p.status || 'pending').toLowerCase();
+  if (['draft', 'cancelled', 'canceled', 'example'].includes(rawStatus)) {
+    console.log(`SKIP ${p.id}: الحالة ${rawStatus} — مش بننشرها`);
+    continue;
+  }
   const epoch = localToEpochSeconds(p.when, tz);
   if (!Number.isFinite(epoch)) continue;
   const ahead = epoch - now;
