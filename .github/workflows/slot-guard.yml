@@ -10,6 +10,8 @@ on:
 permissions:
   contents: read
   issues: write
+  # الحارس بينقذ السلوت بنفسه: بيبعت workflow_dispatch للـworkflow المسؤول
+  actions: write
 
 concurrency:
   group: slot-guard
@@ -18,7 +20,8 @@ concurrency:
 jobs:
   guard:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # ٥ دقايق كانت كفاية للإنذار؛ بقى فيه استنى ٣ دقايق وإعادة قراءة بعد الـdispatch
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -36,4 +39,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          SLOT_RECHECK_SEC: '180'
         run: node scripts/slot-guard.mjs --issue
