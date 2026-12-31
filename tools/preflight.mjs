@@ -90,6 +90,8 @@ if (!PAGES_ONLY) {
   runGuard('wordmark-font', 'كلمة البراند «رمضان كريم» على خط واحد (Lalezar)', process.execPath, ['tools/brand/wordmark-font.mjs']);
   runGuard('wordmark-font-selftest', 'فحص خط البراند بيمسك خط تاني وصفحة من غير قاعدة (fixture)', process.execPath, ['tools/brand/wordmark-font.mjs', '--self-test']);
   runGuard('caption-approved', 'الكابشن المجدول لازم يطابق النص المعتمد بالبصمة (fixture)', process.execPath, ['tools/caption/approved.mjs', '--self-test']);
+  runGuard('output-files', 'كل ملف معلن في الطابور موجود وحجمه > ٠ وامتداده صح', process.execPath, ['tools/delivery/output-files.mjs']);
+  runGuard('output-files-selftest', 'فحص الملفات الناتجة بيمسك المفقود والفاضي والامتداد الغلط (fixture)', process.execPath, ['tools/delivery/output-files.mjs', '--self-test']);
   runGuard('ayah-meta', 'بيانات كارت الآية (مكان النزول) مطابقة لمولّدها', process.execPath, ['tools/quran/build-ayah-meta.mjs', '--check']);
   runGuard('ayah-place-complete', 'ملف مكان النزول فيه ١١٤ سورة بلا نقص ولا زيادة (fixture)', process.execPath, ['tools/quran/build-ayah-meta.mjs', '--self-test']);
   runGuard('card-meta-slot', 'سطر مكان النزول في مكانه الثابت على الكارت', process.execPath, ['tools/quran/card-meta-test.mjs']);
