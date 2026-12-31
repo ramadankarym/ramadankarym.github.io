@@ -42,6 +42,11 @@ jobs:
         run: node tools/static/render.mjs
       - name: فحص الموقع كله
         run: node tools/preflight.mjs
+      # طور القمر بقى معلومة على الصفحة، فلازم يطابق المصدر الفلكي مش التقويم الهجري.
+      # الفحص بيشغّل نفس ملف الحساب اللي الصفحة بتشغّله، ومعه اختبار سالب
+      # بيتأكد إن الصيغة القديمة (المبنية على اليوم الهجري) بتفشل عليه.
+      - name: فحص طور القمر (فلكي)
+        run: node tools/moon/phase-check.mjs
       - name: اختبارات فحص اللي بيتنشر
         run: node tools/sitemap/check-published-tests.mjs
       # اختبارات البوابة كانت بتتشغّل بالإيد بس، فتعديل في gate.py بيعدّي وهو كاسر
