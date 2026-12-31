@@ -102,6 +102,8 @@ if (!PAGES_ONLY) {
   runGuard('ayah-meta', 'بيانات كارت الآية (مكان النزول) مطابقة لمولّدها', process.execPath, ['tools/quran/build-ayah-meta.mjs', '--check']);
   runGuard('ayah-place-complete', 'ملف مكان النزول فيه ١١٤ سورة بلا نقص ولا زيادة (fixture)', process.execPath, ['tools/quran/build-ayah-meta.mjs', '--self-test']);
   runGuard('card-meta-slot', 'سطر مكان النزول في مكانه الثابت على الكارت', process.execPath, ['tools/quran/card-meta-test.mjs']);
+  runGuard('logo-presentation', 'اللوجو: مفيش قص دايرة ومفيش صورة من رابط مطلق', process.execPath, ['tools/logo/presentation.mjs', '--check']);
+  runGuard('logo-presentation-selftest', 'حارس عرض اللوجو بيمسك القص والرابط المطلق (fixture)', process.execPath, ['tools/logo/presentation.mjs', '--self-test']);
 }
 
 /* ---------- ٢) الستايل المشترك: نفس الملف بنفس النسخة في كل صفحة ---------- */
