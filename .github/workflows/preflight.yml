@@ -63,6 +63,18 @@ jobs:
         run: python -m pip install --quiet numpy pillow
       - name: اختبارات البوابة (gate-tests)
         run: python3 tools/gate-tests.py
+      - name: كومنتات المراجعة وتوقيت آخر كوميت
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate > /tmp/review-comments.json
+          gh api "repos/$REPO/commits/$HEAD_SHA" --jq .commit.committer.date > /tmp/head-committed-at.txt
+          echo "كومنتات: $(jq length /tmp/review-comments.json) · آخر كوميت: $(cat /tmp/head-committed-at.txt)"
       - name: التشيك ليست
         if: github.event_name == 'pull_request'
         env:
@@ -71,4 +83,7 @@ jobs:
           REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: node tools/pr-gate.mjs
+          REVIEW_COMMENTS_FILE: /tmp/review-comments.json
+        run: |
+          export HEAD_COMMITTED_AT="$(cat /tmp/head-committed-at.txt)"
+          node tools/pr-gate.mjs

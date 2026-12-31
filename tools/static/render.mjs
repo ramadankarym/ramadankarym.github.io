@@ -92,11 +92,14 @@ if (problems.length) {
 /* ---------- الكتابة ---------- */
 let touched = 0;
 const changed = [];
+const visited = [];
+const DRY = process.env.RENDER_DRY === '1';
 function edit(file, fn) {
+  visited.push(file);
   const p = path.join(ROOT, file);
   const before = fs.readFileSync(p, 'utf8');
   const after = fn(before);
-  if (after !== before) { fs.writeFileSync(p, after); touched++; changed.push(file); }
+  if (after !== before) { if (!DRY) fs.writeFileSync(p, after); touched++; changed.push(file); }
   return {before, after};
 }
 /* بيطلّع الرقم من الـHTML زي ما هو مكتوب (عربي أو إنجليزي) */
@@ -199,7 +202,7 @@ console.log(report.join('\n'));
 
 /* الثواني مش بتتكتب: بتتغير كل لحظة، والجافاسكريبت بيملاها أول ما الصفحة تفتح. */
 if (process.env.RENDER_JSON === '1') {
-  console.log(JSON.stringify({at: NOW.toISOString(), days: parts.days, hours: parts.hours, minutes: parts.minutes, dayPages: dayFiles.length, filesChanged: touched, changed}, null, 1));
+  console.log(JSON.stringify({at: NOW.toISOString(), days: parts.days, hours: parts.hours, minutes: parts.minutes, dayPages: dayFiles.length, filesChanged: touched, changed, visited}, null, 1));
 }
 if (problems.length) {
   console.error('\nمش هينفع أكمّل:\n- ' + problems.join('\n- ') + '\nلو ده مقصود، شغّل بـ ALLOW_JUMP=1');
