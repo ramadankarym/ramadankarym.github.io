@@ -80,6 +80,7 @@ function runGuard(id, title, cmd, args) {
 if (!PAGES_ONLY) {
   runGuard('share-wa', 'سطر زر واتساب في كل صفحة', process.execPath, ['tools/share/apply.mjs', '--check']);
   runGuard('countdown', 'رقم العدّاد المخبوز = المحسوب من countdown-core.js', process.execPath, ['tools/static/check-countdown.mjs']);
+  runGuard('countdown-selftest', 'فحص العدّاد بيقرا كل شكل عدّاد وبيقع على الرقم القديم (fixture)', process.execPath, ['tools/static/check-countdown.mjs', '--self-test']);
   runGuard('imsakiyya-guard', 'حارس الإمساكية', process.execPath, ['tools/imsakiyya/guard.mjs']);
   runGuard('sitemap-lastmod', 'lastmod كل لينك = تاريخ آخر كوميت للملف', process.execPath, ['tools/sitemap/lastmod.mjs', '--check']);
   runGuard('sitemap-html', 'خريطة HTML فيها كل لينك في sitemap.xml', process.execPath, ['tools/sitemap/html.mjs', '--check']);
