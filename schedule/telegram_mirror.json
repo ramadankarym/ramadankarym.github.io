@@ -1,0 +1,5 @@
+{
+  "enabled": true,
+  "note": "The switch for verify-telegram-mirror.yml. It is a file, not a repository variable, because the automation cannot set variables (403): turning the mirror on or off is one reviewed line in a PR. The script reads it and stays silent unless enabled is true.",
+  "updated_at": "2026-12-25"
+}

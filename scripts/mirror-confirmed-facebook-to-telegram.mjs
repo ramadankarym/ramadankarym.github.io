@@ -33,11 +33,12 @@ function facebookPermalink(path) {
 }
 async function json(response) { try { return await response.json(); } catch { return {}; } }
 
-export async function run({ env, data, fetcher = fetch, now = new Date(), log = warning }) {
+export async function run({ env, data, ids = {}, switchOn = true, fetcher = fetch, now = new Date(), log = warning }) {
  let http;
  const opts = (extra = {}) => ({ signal: AbortSignal.timeout(12000), redirect: 'error', ...extra });
  if (env.GITHUB_REF !== 'refs/heads/main') return log('non-main ref; no send');
  if (!['schedule','workflow_dispatch'].includes(env.GITHUB_EVENT_NAME)) return log('event not allowed; no send');
+ if (!switchOn) return log('mirror is off in schedule/telegram_mirror.json; no send');
  if (env.GITHUB_EVENT_NAME === 'workflow_dispatch' && env.MIRROR_MANUAL_LIVE !== 'true') return log('manual dry run; no send');
  const slot = env.GITHUB_EVENT_NAME === 'schedule' ? SLOTS.get(env.SLOT_CRON) : env.SLOT_MANUAL;
  if (![...SLOTS.values()].includes(slot)) return log('unknown slot; no send');
@@ -69,11 +70,26 @@ export async function run({ env, data, fetcher = fetch, now = new Date(), log = 
    !/^[\w.-]+\/[\w.-]+$/.test(env.GITHUB_REPOSITORY || '')) {
   return log('missing or invalid Pages, Telegram or ledger configuration; no send');
  }
- const entries = (data.posts || []).filter(x => String(x.when || '').slice(0,16) === `${local.day}T${slot}` &&
-   ['scheduled','published'].includes(x.status) && idOK(x.post_id));
+ // The Facebook ids do not reach posts.json on main: the bot's write-back is rejected by
+ // the branch ruleset (GH013), so the ids live on the state/post-ids branch instead. An
+ // entry whose posts.json row still says "pending" is eligible when the state file has a
+ // confirmed id for it. Meta is still asked to confirm the post before anything is sent,
+ // so a stale id can only stop a send, never cause one.
+ const savedIds = (ids && ids.items) || {};
+ const withIds = (data.posts || []).map((x) => {
+   const saved = savedIds[x.id] || {};
+   const fromFile = idOK(x.post_id) ? x.post_id : null;
+   const postId = fromFile || (idOK(saved.post_id) ? saved.post_id : null);
+   const kind = String(x.kind || saved.kind || '').toLowerCase();
+   return { ...x, post_id: postId, kind, id_source: fromFile ? 'posts.json' : (postId ? 'state/post-ids' : null) };
+ });
+ const skipStatus = ['canceled', 'cancelled', 'example', 'draft'];
+ const entries = withIds.filter((x) => String(x.when || '').slice(0,16) === `${local.day}T${slot}` &&
+   !skipStatus.includes(String(x.status || 'pending').toLowerCase()) && x.post_id);
  if (!entries.length) return log(`${slot}: no eligible registered Facebook post; no send`);
  if (entries.length !== 1) return log(`${slot}: multiple eligible Facebook entries; no send`);
  const p = entries[0];
+ log(`${slot}: ${p.id || '(no id)'} using post ${p.post_id} from ${p.id_source}`);
  if (p.kind === 'story') return log(`${slot}: Facebook Stories have no verified public permalink in this workflow; no send`);
 
  async function graph(id, fields) {
@@ -144,9 +160,18 @@ export async function run({ env, data, fetcher = fetch, now = new Date(), log = 
  } catch { return log(`${slot}: ledger or Telegram request failed; no automatic retries; check the channel before redriving`); }
 }
 
+// The switch lives in the repo, not in a repository variable: the automation cannot set
+// variables (403), so enabling or disabling the mirror is one reviewed line in a PR.
+async function readJsonOr(path, fallback) {
+ try { return JSON.parse(await readFile(path, 'utf8')); } catch { return fallback; }
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
  try {
-  await run({ env: process.env, data: JSON.parse(await readFile('schedule/posts.json','utf8')) });
+  const data = JSON.parse(await readFile('schedule/posts.json', 'utf8'));
+  const mirror = await readJsonOr('schedule/telegram_mirror.json', { enabled: false });
+  const ids = await readJsonOr('schedule/post_ids_state.json', {});
+  await run({ env: process.env, data, ids, switchOn: mirror.enabled === true });
  } catch {
   warning('unable to load or process the queue; no automatic retry');
  }

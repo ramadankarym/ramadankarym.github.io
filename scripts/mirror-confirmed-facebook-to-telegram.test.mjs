@@ -85,3 +85,24 @@ test('a run before its slot and a run past the catch-up window both stay quiet',
  assert.equal(before.calls.length,0);
  assert.equal(tooLate.calls.length,0);
 });
+
+// The switch and the ids both live in the repo: the automation cannot set repository
+// variables (403), and posts.json on main keeps saying pending because the bot's
+// write-back is rejected by the branch ruleset.
+test('the mirror stays silent unless schedule/telegram_mirror.json says enabled',async()=>{
+ const f=fixture(); await runWith(f,{switchOn:false}); assert.equal(f.calls.length,0);
+});
+test('a pending posts.json row is mirrored using the id from state/post-ids',async()=>{
+ const f=fixture();
+ const pending={...data,posts:[{id:'e1',when:'2026-12-18T14:00',status:'pending',kind:'photo'}]};
+ const ids={items:{e1:{post_id:'789',kind:'photo',status:'scheduled'}}};
+ await runWith(f,{data:pending,ids});
+ assert.equal(f.sends().length,1);
+ assert.ok(f.calls[2].url.endsWith(createHash('sha256').update('123_890').digest('hex')+'.json'));
+});
+test('a pending row with no id anywhere is still skipped',async()=>{
+ const f=fixture();
+ const pending={...data,posts:[{id:'e1',when:'2026-12-18T14:00',status:'pending',kind:'photo'}]};
+ await runWith(f,{data:pending,ids:{items:{}}});
+ assert.equal(f.calls.length,0);
+});
