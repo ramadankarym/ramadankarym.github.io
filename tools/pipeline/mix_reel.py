@@ -35,7 +35,7 @@ def duration(path):
 
 
 def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
-        total=None, tail=None, tail_at=None):
+        total=None, tail=None, tail_at=None, voice_at=None):
     """total: طول الصوت الناتج (افتراضي = طول الفويس). لو الفيديو أطول من الفويس
     (فنش مركّب جوّاه)، مرّر total=طول الفيديو و tail=صوت الفنش و tail_at=بدايته."""
     total = float(total) if total else duration(voice)
@@ -43,8 +43,10 @@ def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
         if not os.path.exists(tail):
             raise SystemExit('خطأ: ملف صوت الذيل مش موجود: %s' % tail)
         t_at = float(tail_at or 0.0)
-        fc = (f"[1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
-              f"volume={VOICE_GAIN},apad[v];"
+        v_at = int(float(voice_at or 0.0) * 1000)
+        v_chain = (f"[1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
+                   f"volume={VOICE_GAIN}," + (f"adelay={v_at}|{v_at}," if v_at else "") + "apad[v];")
+        fc = (v_chain +
               f"[3:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
               f"adelay={int(t_at*1000)}|{int(t_at*1000)}[t];"
               f"[v][t]amix=inputs=2:duration=longest:normalize=0,atrim=0:{total:.3f}[vm];"
@@ -72,7 +74,7 @@ def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
         floor = [l.split('Noise floor dB:')[-1].strip() for l in stats.stderr.splitlines() if 'Noise floor dB' in l]
         rms = [l.split('RMS level dB:')[-1].strip() for l in stats.stderr.splitlines() if 'RMS level dB' in l]
         res = {'out': out, 'seconds': round(total, 3), 'rain': use_rain,
-               'tail': tail, 'tail_at': t_at,
+               'tail': tail, 'tail_at': t_at, 'voice_at': float(voice_at or 0.0),
                'noise_floor_db': floor[-1] if floor else None,
                'rms_db': rms[-1] if rms else None}
         print(json.dumps(res, ensure_ascii=False))
@@ -126,7 +128,7 @@ if __name__ == '__main__':
         del a[i:i + 2]
     kw = {}
     for flag, key, cast in (('--total', 'total', float), ('--tail', 'tail', str),
-                            ('--tail-at', 'tail_at', float)):
+                            ('--tail-at', 'tail_at', float), ('--voice-at', 'voice_at', float)):
         if flag in a:
             i = a.index(flag)
             kw[key] = cast(a[i + 1])

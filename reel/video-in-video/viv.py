@@ -235,7 +235,10 @@ class Renderer(object):
             a += cm * (0.35 + 0.65 * (0.5 + 0.5 * math.sin(2 * math.pi * t / st['period'] + k * 1.7)))
         arr = np.asarray(im).astype(np.float32)
         arr = 255 - (255 - arr) * (1 - np.clip(a, 0, 1)[..., None] * st['gain'])
-        return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+        out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+        # لازم RGB قبل ما الفريم يتبعت لـffmpeg: البايب معرّف rgb24 (٣ بايت للبكسل).
+        # RGBA (٤ بايت) كان بيطلّع فيديو مشوّه.
+        return out.convert('RGB') if out.mode != 'RGB' else out
 
 
 def main():
