@@ -2,7 +2,8 @@
 // بيطبع آخر بوستات الصفحة من ميتا — للتأكد إن سطر معيّن نزل فعلًا.
 // التشغيل: PAGE_TOKEN=... node scripts/fb-recent-posts.mjs [limit]
 const TOKEN = process.env.PAGE_TOKEN;
-const VERSION = process.env.GRAPH_VERSION || 'v21.0';
+// نفس نسخة البايبلاين (schedule-posts.mjs:82) — v27.0
+const VERSION = (process.env.GRAPH_VERSION || 'v27.0').trim();
 const limit = Number(process.argv[2] || 10);
 
 if (!TOKEN) {
