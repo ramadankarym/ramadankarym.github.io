@@ -90,6 +90,9 @@ jobs:
           test -f _site/.well-known/assetlinks.json
           echo "staged: $(find _site -name '*.html' | wc -l) HTML pages · dot-paths: $(find _site -path '*/.*' -type f | wc -l)"
 
+      - name: فحص اللي بيتنشر فعلًا (robots + الخرايط من _site)
+        run: node tools/sitemap/check-published.mjs --dir _site
+
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
       # ‏include-hidden-files لازم تبقى true: الأكشن بترمي أي حاجة بتبدأ بنقطة
