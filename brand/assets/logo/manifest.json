@@ -1,8 +1,16 @@
 {
- "note": "نسخ مطابقة بايت-بايت من نسخ اللوجو اللي على الموقع. الأصل بيفضل في مكانه على الموقع، والكيت نسخة مقفولة للوكلاء. لو اللوجو اتغير على الموقع، شغّل brand/check.py --logos — هيفشل لحد ما النسخ تتحدّث في نفس الـPR.",
+ "note": "نسخ مطابقة بايت-بايت من نسخ اللوجو اللي على الموقع. الأصل بيفضل في مكانه على الموقع، والكيت نسخة مقفولة للوكلاء. الماستر `master-2048.png` هو مصدر كل الأصول — أي تعديل على اللوجو يبدأ منه ويعيد توليد الباقي. لو اللوجو اتغير على الموقع، شغّل brand/check.py --logos — هيفشل لحد ما النسخ تتحدّث في نفس الـPR.",
  "logo_rule": "رسمة حمادة الأصلية: المدفع النحاسي والعجل برة الحلقة الذهبية. تُستخدم زي ما هي: ممنوع إعادة رسم، ثري دي، مد الماسورة، قص الحلقة، أو تلوين.",
- "updated": "2026-12-17",
+ "updated": "2026-12-31",
  "files": [
+  {
+   "brand_path": "brand/assets/logo/master-2048.png",
+   "role": "الماستر الأصلي من كانفا: ٢٠٤٨×٢٠٤٨ PNG شفاف — كل الأصول التانية بتتولّد منه، مفيش نسخة تانية مصدرها",
+   "bytes": 4800633,
+   "sha256": "bae7f6e23d70422285aca0539fa006779ffe334026aef1f8920e4e93dc258f45",
+   "width": 2048,
+   "height": 2048
+  },
   {
    "brand_path": "brand/assets/logo/ramadan-logo.svg",
    "source_path": "ramadan-logo.svg",
@@ -16,8 +24,8 @@
    "brand_path": "brand/assets/logo/1-logo-full-96.webp",
    "source_path": "1-logo-full-96.webp",
    "role": "اللوجو الكامل ٩٦ بكسل — أصغر مقاس في srcset الهيدر",
-   "bytes": 6328,
-   "sha256": "27a54afb1441ae468489e06c8f6f6fc3cf64892144b9d11166055414a3a8dca5",
+   "bytes": 6936,
+   "sha256": "ff0c589cbd9621aada8c15698cb1a2abf707b6dec1788e4d95d495b1e912d6e8",
    "width": 96,
    "height": 96
   },
@@ -25,8 +33,8 @@
    "brand_path": "brand/assets/logo/2-logo-full-320.webp",
    "source_path": "2-logo-full-320.webp",
    "role": "اللوجو الكامل ٣٢٠ بكسل — المقاس الأساسي في الهيدر",
-   "bytes": 36066,
-   "sha256": "b32a6d29aa7ecc51ec05dd3a327e3bbdb8e754464ecbe99b61ee1fa19e7f917d",
+   "bytes": 41238,
+   "sha256": "6182f8b81872d2a089c69a04484d31d5845ee89369fa3079423a4785af9e4d41",
    "width": 320,
    "height": 320
   },
@@ -34,8 +42,8 @@
    "brand_path": "brand/assets/logo/3-logo-full-640.webp",
    "source_path": "3-logo-full-640.webp",
    "role": "اللوجو الكامل ٦٤٠ بكسل — srcset للشاشات عالية الدقة",
-   "bytes": 105042,
-   "sha256": "0cc7f9d4c85ddda1a4a37571f3bd8be29c4f0f2a8766a77715aacb617df8c2d0",
+   "bytes": 118570,
+   "sha256": "25a579d4f327fef95ca78f6f63fb271b04762165184080ae11c8525dd551a60c",
    "width": 640,
    "height": 640
   },
@@ -43,8 +51,8 @@
    "brand_path": "brand/assets/logo/logo-256.webp",
    "source_path": "logo-256.webp",
    "role": "اللوجو ٢٥٦ بكسل — واترمارك الفيديو، صفحة الكارت، ٤٠٤، وصفحات المحتوى",
-   "bytes": 23296,
-   "sha256": "d82337b2cf51558db6e025a976042867b64f272025b9268ec2b7be13b22645f0",
+   "bytes": 23936,
+   "sha256": "4078312003eba27b9263ddcd8e11596b1682a28dcf3c2ae68136cf432b90b092",
    "width": 256,
    "height": 256
   },
@@ -52,8 +60,8 @@
    "brand_path": "brand/assets/logo/icon-logo-32.png",
    "source_path": "icon-logo-32.png",
    "role": "فافيكون ٣٢ بكسل",
-   "bytes": 3210,
-   "sha256": "03f66a36c524e4bd0feec9d5e285321706769a90e0fc5e771dafa7d0540aa4fe",
+   "bytes": 3206,
+   "sha256": "8e758c9bf5f6e94d350997a68e2f1fe05a9d712c243d76b8aae1715eead8b86e",
    "width": 32,
    "height": 32
   },
@@ -61,8 +69,8 @@
    "brand_path": "brand/assets/logo/icon-logo-192.png",
    "source_path": "icon-logo-192.png",
    "role": "أيقونة ١٩٢ بكسل (PWA وأيقونة الصفحة)",
-   "bytes": 19394,
-   "sha256": "083aec97c6b4f0985176a1ee395698f586e95daac7e92a760a7efa893e7e2501",
+   "bytes": 75510,
+   "sha256": "9f2605ecd9f83e9cdeea15ca1f9c22b2e5c95072880bdd09be96727d52c23616",
    "width": 192,
    "height": 192
   },
@@ -70,8 +78,8 @@
    "brand_path": "brand/assets/logo/icon-logo-512.png",
    "source_path": "icon-logo-512.png",
    "role": "أيقونة ٥١٢ بكسل (PWA)",
-   "bytes": 96181,
-   "sha256": "fdcef9bae66eafdc0d2724ea01ce61b2ef1ebdbc7c85d7b9ac51e43b88ceb85e",
+   "bytes": 435538,
+   "sha256": "32bb1723ede956755375dde23fa6d444a6a69e7e237688a747b9360df490fe0a",
    "width": 512,
    "height": 512
   },
@@ -79,8 +87,8 @@
    "brand_path": "brand/assets/logo/icon-logo-maskable-512.png",
    "source_path": "icon-logo-maskable-512.png",
    "role": "أيقونة maskable ٥١٢ بكسل (أندرويد)",
-   "bytes": 69865,
-   "sha256": "f8f73ad6ae7756f4bd67b2acbaf4dfb9376894d9a6fdb6a2636f4085acfef6ff",
+   "bytes": 275364,
+   "sha256": "f0b9c55c6ad4657d4013f72ff163866ffb3235b1c5918cbc4878bc88055a72eb",
    "width": 512,
    "height": 512
   },
@@ -88,8 +96,8 @@
    "brand_path": "brand/assets/logo/apple-touch-logo.png",
    "source_path": "apple-touch-logo.png",
    "role": "apple-touch-icon ١٨٠ بكسل",
-   "bytes": 52778,
-   "sha256": "8ffc5a32400057a8e235928a3a26dfd79ce601d90beca317331eb4d2e27c2404",
+   "bytes": 67171,
+   "sha256": "cc7b9456cc48ea8c6ae24a07a0c062c6d1a0139143852d5cd94dd5158bcbb5f6",
    "width": 180,
    "height": 180
   },
@@ -97,8 +105,8 @@
    "brand_path": "brand/assets/logo/social-card-v2.png",
    "source_path": "social-card-v2.png",
    "role": "كارت اللينك ١٢٠٠×٦٣٠ — اللي بيظهر في المشاركات",
-   "bytes": 240469,
-   "sha256": "80f1da0ec170d189c3d872a00ca035b91f80959e2e9c01301d1806c24bb41b31",
+   "bytes": 433509,
+   "sha256": "ce48e5bea29e190a9154392c49f349e1ca8ab2ab4b8f2f46d37e5096991b0bc3",
    "width": 1200,
    "height": 630
   }
