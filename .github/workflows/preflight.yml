@@ -50,6 +50,9 @@ jobs:
       # Clarity (وشريط الموافقة العربي) للصفحات العربية بس، وGoatCounter لكل الصفحات.
       - name: فحص القياس (Clarity/GoatCounter)
         run: node tools/analytics-check.mjs
+      # خانة رقم العدّاد كانت أضيق من أعرض رقم عربي-هندي، فـ٣ كان بيتقص في الصفحة.
+      - name: فحص اتساع خانة رقم العدّاد
+        run: node tools/ui/digit-cell-check.mjs
       - name: اختبارات فحص اللي بيتنشر
         run: node tools/sitemap/check-published-tests.mjs
       # اختبارات البوابة كانت بتتشغّل بالإيد بس، فتعديل في gate.py بيعدّي وهو كاسر

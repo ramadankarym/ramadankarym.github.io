@@ -438,9 +438,13 @@ html.v10-ready .countdown-panel { opacity: 1; transform: none; }
 .dg {
   position: relative;
   display: inline-block;
-  width: .62em;
-  min-width: .62em;
-  flex: 0 0 .62em;
+  /* عرض الخانة لازم يستوعب أعرض رقم عربي-هندي في Cairo: ٣ = ٠٫٧٥em تقدّم،
+     وحبره من -٠٫١em لـ٠٫٧em. على ٠٫٦٢em الرقم بيتوسّط بتقدّمه فيتقص منه
+     جنبه الشمال (~٠٫١٧em) — ده اللي كان بيخلي ٣ يبان ناقص. ٠٫٧٨em = أعرض
+     تقدّم + هامش. */
+  width: .78em;
+  min-width: .78em;
+  flex: 0 0 .78em;
   height: 1.12em;
   overflow: hidden;
   transition: filter .2s ease;
