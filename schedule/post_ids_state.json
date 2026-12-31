@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T19:10:00+02:00",
+  "updated_at": "2026-12-31T17:06:39.033Z",
   "note": "Post ids confirmed live against the Graph API. This file is the source of truth for ids when posts.json still says pending: the run on 2026-12-20 could not push its id write-back because GitHub rejected the bot push (GH013, required status checks).",
   "items": {
     "2026-12-20-1900-story": {
@@ -444,6 +444,15 @@
       "status": "scheduled",
       "scheduled_for_utc": "2026-12-31T19:20:00.000Z",
       "recorded_at": "2026-12-31T09:54:03.046Z"
+    },
+    "2026-12-31-1900-story": {
+      "post_id": "1089454007500397",
+      "platform": "facebook",
+      "kind": "story",
+      "status": "published",
+      "published_at": "2026-12-31T17:06:39.032Z",
+      "scheduled_for_utc": "2026-12-31T17:00:00.000Z",
+      "recorded_at": "2026-12-31T17:06:39.033Z"
     }
   }
 }
