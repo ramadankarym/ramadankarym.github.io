@@ -1,57 +1,50 @@
 // قمر الهيرو بيعرض الطور الحقيقي، ذهبي، وبيتحرك بهدوء.
-// الطور بيتحسب من يوم الشهر الهجري اللي جاي من hijri.js بتاعنا (نفس الملف اللي
-// بيغذّي التقويم والعداد) — مفيش صورة ثابتة ومفيش API خارجي.
-//   phase = 2π(d−1)/N   ·   k = (1 − cos phase)/2   ·   N طول الشهر (٢٩ أو ٣٠)
-// الحد الفاصل (terminator) بيتـرسم كقوس بيضاوي نص قطره الأفقي |cos phase|·R —
+// الطور بيتحسب فلكيًا من لحظة الزيارة (moon-astro.js — Meeus low precision):
+// الاستطالة بين الشمس والقمر → k = (1 − cos الاستطالة)/2، والمتزايد/المتناقص
+// من إشارة الاستطالة. مفيش تقويم هجري في الحساب: التواريخ الهجرية في hijri.js
+// تقديرية للعدّاد، والطور لازم يطابق السما.
+// الحد الفاصل (terminator) بيتـرسم كقوس بيضاوي نص قطره الأفقي |1−2k|·R —
 // ده الشكل الحقيقي مش قرص مسطّح ولا هلال مرسوم.
-// اتجاه النور مثبّت على اتجاه اللوجو (الشمال) طول الشهر — قرار صاحب الموقع،
-// مش الفلك. النسبة نفسها (k) هي الحقيقية بتاعة اليوم الهجري، اللي بيتغيّر هو الجانب بس.
-// لو اليوم الهجري مش معروف (مفيش شهر مطابق، أو اليوم برّه ١..N) سايبين الهلال
-// الثابت اللي في الصفحة زي ما هو — مش بنرسم طور غلط.
+// اتجاه النور بيتبع الطور زي الفلك (شمال الكوكب): المتزايد نوره يمين،
+// والمتناقص نوره شمال. (قرار ٣١ ديسمبر ٢٠٢٦: المعلومة الصح أهم من شكل ثابت.)
+// للاختبار: ?moon=2026-12-31 بيثبّت اللحظة، ومفيش دعم ليوم هجري — الطور مش
+// دالة في التقويم.
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
 
-  function forcedDay() {
+  function forcedMs() {
     try {
       var v = new URLSearchParams(location.search).get('moon');
-      if (v && /^\d{1,2}$/.test(v)) return Math.min(30, Math.max(1, parseInt(v, 10)));
+      if (!v) return 0;
+      var t = Date.parse(v);
+      if (!isNaN(t)) return t;
     } catch (e) { /* بيئة قديمة من غير URLSearchParams */ }
     return 0;
   }
 
-  function phase() {
-    var forced = forcedDay();
-    if (!window.RKHijri) return forced ? { d: forced, n: 30 } : null;
-    var h = window.RKHijri.fromMs(Date.now());
-    var d = forced;
-    var n = 30;
-    if (h && h.d) {
-      n = window.RKHijri.monthLength(h.y, h.m) || 30;
-      if (!d) d = h.d;
-    } else if (!d) {
-      return null;
-    }
-    if (!(d >= 1 && d <= n)) return null;
-    return { d: d, n: n };
+  function astro() {
+    if (!window.RKMoonAstro || typeof window.RKMoonAstro.state !== 'function') return null;
+    return window.RKMoonAstro.state(forcedMs() || Date.now());
   }
 
-  function litFraction(d, n) {
-    var k = (1 - Math.cos((2 * Math.PI * (d - 1)) / n)) / 2;
-    // النسبة الحقيقية، بحد أدنى ١٨٪: هلال أول يوم حقيقته ٠–٣٪ وبيبقى قرص مطفي على ١١٨ بكسل.
-    return Math.min(1, Math.max(0.18, k));
+  function litFraction(k) {
+    // النسبة الحقيقية زي ما هي. الأرضية ٠.٤٪ للرسم بس (قوس نصف قطره صفر
+    // بيدي شكل مكسور) — الرقم المعلن في data-illumination هو الحقيقي.
+    return Math.min(1, Math.max(0.004, k));
   }
 
-  function build(k) {
+  function build(k, waxing) {
     var R = 50;
     // نص القطر الأفقي للحد الفاصل. لازم يتقاس من نفس النسبة المرسومة k
     // (a/R = |1−2k|): لو اتقاس من الطور الخام، اليوم اللي النسبة بتتقصّ فيه
     // بيرسم قوس على الليمب بالظبط والنور بيختفي خالص.
     var a = Math.abs(1 - 2 * k) * R;
-    // الليمب المنوّر دايمًا الشمال (زي اللوجو). القوس الراجع لازم ينحى نفس
-    // ناحية الليمب في الهلال، والعكس في الأحدب.
-    var limbSweep = 0;
-    var backSweep = k < 0.5 ? 1 : 0;
+    // الليمب المنوّر: يمين في المتزايد، شمال في المتناقص.
+    var right = !!waxing;
+    var limbSweep = right ? 1 : 0;
+    // القوس الراجع ينحى ناحية الليمب في الهلال، والعكس في الأحدب.
+    var backSweep = ((k < 0.5) === !right) ? 1 : 0;
     var litPath = 'M 60 10 A 50 50 0 0 ' + limbSweep + ' 60 110 A ' + a.toFixed(2) + ' 50 0 0 ' + backSweep + ' 60 10 Z';
 
     var svg = document.createElementNS(NS, 'svg');
@@ -117,15 +110,16 @@
     // القمر الظاهر في الهيرو هو img اللي v10.js بيركّبه جوه .fx-moon.
     var img = document.querySelector('.fx-moon img');
     if (!img || !img.parentNode) return false;
-    var p = phase();
-    if (!p) return true; // يوم ملتبس: الهلال الثابت زي ما هو
-    var k = litFraction(p.d, p.n);
+    var s = astro();
+    if (!s) return true; // مفيش حساب فلكي متاح: الهلال الثابت زي ما هو
+    var k = litFraction(s.illumination);
     ensureMotion();
-    var svg = build(k);
-    svg.setAttribute('data-hijri-day', String(p.d));
-    svg.setAttribute('data-hijri-month-length', String(p.n));
-    svg.setAttribute('data-illumination', k.toFixed(3));
-    svg.setAttribute('data-illumination-real', ((1 - Math.cos((2 * Math.PI * (p.d - 1)) / p.n)) / 2).toFixed(3));
+    var svg = build(k, s.waxing);
+    svg.setAttribute('data-illumination', s.illumination.toFixed(3));
+    svg.setAttribute('data-elongation', s.elongation.toFixed(1));
+    svg.setAttribute('data-waxing', s.waxing ? '1' : '0');
+    svg.setAttribute('data-phase', s.phase);
+    svg.setAttribute('data-source', 'meeus');
     svg.style.width = '100%';
     svg.style.height = '100%';
     svg.style.display = 'block';
