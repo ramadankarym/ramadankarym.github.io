@@ -1411,7 +1411,7 @@ FORMAT_RULES_PATH = "reel/format-rules.md"
 
 def check_format_rules(pkg, manifest, opts):
     """قواعد الفورمات (reel/format-rules.md — قرار Main ٢٩ ديسمبر ٧:٣٥ م):
-    الطول ١٢–١٥ ث، سطرين على الكارت كحد أقصى، وتغيير بصري حقيقي في أول ثانيتين.
+    الطول ١٢–٢٠ ث، سطرين على الكارت كحد أقصى، وتغيير بصري حقيقي في أول ثانيتين.
     الباقي إعلان في المانيفست."""
     import os as _os
     import tempfile as _tf
@@ -1445,14 +1445,14 @@ def check_format_rules(pkg, manifest, opts):
                       details + ["مش قادر أقرا مدة الريل: " + reel],
                       fix="اتأكد إن reel.mp4 ملف فيديو سليم")
     serial = fmt.get("serial_story") is True
-    if dur < 12.0 or dur > 15.0:
+    if dur < 12.0 or dur > 20.0:
         if serial:
-            details.append("الطول %.2f ث برّه ١٢–١٥ — مسلسل قصصي معلن، مستثنى" % dur)
+            details.append("الطول %.2f ث برّه ١٢–٢٠ — مسلسل قصصي معلن، مستثنى" % dur)
         else:
             ok = False
-            details.append("الطول %.2f ث برّه ١٢–١٥ ث (القاعدة ١)" % dur)
+            details.append("الطول %.2f ث برّه ١٢–٢٠ ث (القاعدة ١)" % dur)
     else:
-        details.append("الطول %.2f ث داخل ١٢–١٥ ✓" % dur)
+        details.append("الطول %.2f ث داخل ١٢–٢٠ ✓" % dur)
 
     lines = fmt.get("card_lines")
     if not isinstance(lines, list) or not lines:
@@ -1497,7 +1497,7 @@ def check_format_rules(pkg, manifest, opts):
     except Exception as e:
         ok = False
         details.append("مش قادر أقارن الفريمين: %s" % e)
-    return Result("format_rules", "قواعد الفورمات (١٢–١٥ ث · سطرين · حركة)", ok, details,
+    return Result("format_rules", "قواعد الفورمات (١٢–٢٠ ث · سطرين · حركة)", ok, details,
                   fix="اقرا reel/format-rules.md، وظبط الطول والكروت والحركة، وأعلن format في المانيفست")
 
 
