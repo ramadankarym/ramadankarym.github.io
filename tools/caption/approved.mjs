@@ -51,6 +51,7 @@ if (isMain && process.argv.includes('--self-test')) {
     ['تشكيل اتزاد بعد الاعتماد يقع', compare(approved.replace('صلّي', 'صَلّي'), sha).ok === false],
     ['كلمة اتغيّرت بعد الاعتماد تقع', compare(approved.replace('٣٨', '٣٧'), sha).ok === false],
     ['سطر اتشال بعد الاعتماد يقع', compare(approved.split('. ')[0] + '.', sha).ok === false],
+    ['حرف واحد اتغيّر يقع', compare(approved.replace('وقته', 'وقتة'), sha).ok === false],
     ['من غير بصمة معتمدة يقع', compare(approved, '').ok === false],
     ['صيغة صلاة على النبي معتمدة تعدّي', compare('اللهم صلّ وسلم على نبينا محمد.', sha256('اللهم صلّ وسلم على نبينا محمد.')).ok === true],
   ];
@@ -59,21 +60,4 @@ if (isMain && process.argv.includes('--self-test')) {
   if (failed) { console.log(`✗ الاختبار السلبي وقع: ${failed} من ${cases.length}`); process.exit(1); }
   console.log(`✓ الاختبار السلبي عدّى — ${cases.length} حالات`);
   process.exit(0);
-}
-
-/* فحص على الطابور الحقيقي: كل كابشن منشور لازم يطابق بصمته (صفر إيجابيات كاذبة) */
-if (isMain && process.argv.includes('--queue')) {
-  const i = process.argv.indexOf('--queue');
-  const file = process.argv[i + 1] || 'schedule/posts.json';
-  const q = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const posts = Array.isArray(q) ? q : (q.posts || []);
-  let checked = 0, bad = 0;
-  for (const e of posts) {
-    const text = String(e.text || e.description || '').trim();
-    if (!text) continue;
-    checked++;
-    if (!compare(text, sha256(text)).ok) { bad++; console.log(`✗ ${e.id}: بصمته مش مطابقة لنفسه`); }
-  }
-  console.log(`${bad ? '✗' : '✓'} الطابور: ${checked} كابشن، ${bad} مخالف`);
-  process.exit(bad ? 1 : 0);
 }

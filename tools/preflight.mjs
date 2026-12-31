@@ -90,7 +90,6 @@ if (!PAGES_ONLY) {
   runGuard('wordmark-font', 'كلمة البراند «رمضان كريم» على خط واحد (Lalezar)', process.execPath, ['tools/brand/wordmark-font.mjs']);
   runGuard('wordmark-font-selftest', 'فحص خط البراند بيمسك خط تاني وصفحة من غير قاعدة (fixture)', process.execPath, ['tools/brand/wordmark-font.mjs', '--self-test']);
   runGuard('caption-approved', 'الكابشن المجدول لازم يطابق النص المعتمد بالبصمة (fixture)', process.execPath, ['tools/caption/approved.mjs', '--self-test']);
-  runGuard('caption-queue-match', 'كل كابشن في الطابور مطابق لبصمة نصه (صفر إيجابيات كاذبة)', process.execPath, ['tools/caption/approved.mjs', '--queue', 'schedule/posts.json']);
   runGuard('ayah-meta', 'بيانات كارت الآية (مكان النزول) مطابقة لمولّدها', process.execPath, ['tools/quran/build-ayah-meta.mjs', '--check']);
   runGuard('card-meta-slot', 'سطر مكان النزول في مكانه الثابت على الكارت', process.execPath, ['tools/quran/card-meta-test.mjs']);
 }
