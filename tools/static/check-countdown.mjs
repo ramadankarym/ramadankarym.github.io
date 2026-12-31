@@ -12,7 +12,7 @@ import {fileURLToPath} from 'node:url';
 
 const ROOT = process.env.SITE_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const argTol = process.argv.indexOf('--tol');
-const TOL = Number(argTol > -1 ? process.argv[argTol + 1] : (process.env.COUNTDOWN_TOLERANCE_DAYS || 1));
+const TOL = Number(argTol > -1 ? process.argv[argTol + 1] : (process.env.COUNTDOWN_TOLERANCE_DAYS || 0));
 
 const ctx = {window: {}, Intl, Date, Math};
 vm.createContext(ctx);
