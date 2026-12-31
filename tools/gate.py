@@ -1530,6 +1530,59 @@ def folder_date(pkg):
 PKG_MAX_AGE_DAYS = 3
 
 
+def declared_paths(manifest):
+    """كل المسارات اللي المانيفست بيعلنها صريح."""
+    out = set()
+    for f in manifest.get("files") or []:
+        if isinstance(f, dict):
+            if f.get("path"):
+                out.add(str(f["path"]))
+        elif isinstance(f, str):
+            out.add(f)
+    for key in ("caption_files",):
+        for c in manifest.get(key) or []:
+            out.add(str(c))
+    for key in ("caption_file", "gate_config", "audio_file", "video", "image"):
+        v = manifest.get(key)
+        if isinstance(v, str) and v:
+            out.add(v)
+    return out
+
+
+# ملفات إدارية معروفة إنها مش وسائط معلنة
+ADMIN_FILES = {"manifest.json", "gate_config.json", "README.md", ".gitkeep"}
+MEDIA_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".mov", ".webm", ".mp3", ".wav", ".m4a", ".aac"}
+
+
+def check_undeclared(pkg, manifest):
+    """أي ملف في مجلد الباقة مش معلن في المانيفست = مخالفة.
+
+    check_files بتلف على manifest.files بس، فأي ملف زيادة (ريل أو صورة محدش بصم عليها)
+    كان بيدخل مع الباقة والباقة تعدّي. الفحص ده بيقارن محتوى المجلد الفعلي بالمعلن.
+    """
+    root = Path(pkg)
+    declared = declared_paths(manifest)
+    details, extra = [], []
+    for dirpath, _dirs, names in os.walk(root):
+        for n in names:
+            full = Path(dirpath) / n
+            rel = full.relative_to(root).as_posix()
+            if rel in ADMIN_FILES or rel in declared:
+                continue
+            # الوسائط هي الخطر: صورة أو صوت أو فيديو محدش بصم عليه. الملفات النصية
+            # (MAPPING.txt، drawn_text.json) أدلة باقة، مش حاجة بتتسلّم للجمهور.
+            if Path(rel).suffix.lower() in MEDIA_EXT:
+                extra.append(rel)
+    ok = not extra
+    if extra:
+        details.append(f"{len(extra)} ملف في الباقة مش معلن في المانيفست: " + "، ".join(sorted(extra)[:10]))
+        details.append("أي ملف مش معلن = حد يقدر يحط وسيط محدش بصم عليه والباقة تعدّي")
+    else:
+        details.append("كل ملف في الباقة معلن في المانيفست ✓")
+    return Result("undeclared", "مفيش ملفات زيادة مش معلنة في الباقة", ok, details,
+                  fix="أعلن الملف في manifest.files (أو caption_files) أو شيله من الباقة")
+
+
 def check_pkg_age(pkg, manifest, today=None):
     """أرضية صلبة: أي باقة أقدم من ٣ أيام من تاريخ التشغيل = FAIL، مهما كان publish_at.
 
@@ -2730,6 +2783,7 @@ INTRODUCED = {
     "end_link": "2026-12-29",
     "screen_text": "2026-12-30",
     "pkgage": "2026-12-31",
+    "undeclared": "2026-12-31",
     "pkgdate": "2026-12-30",
     "pkgshape": "2026-12-30",
 }
@@ -2738,6 +2792,7 @@ INTRODUCED = {
 # المعيار: الفحص إما بيحدد انطباق فحوصات تانية (التاريخ)، أو بيتحقق من هوية
 # الباقة وسلامتها وتوقيعاتها. اللي بيحرس البوابة نفسها مايتقفلش بقاعدة البوابة.
 ALWAYS_ON = {
+    "undeclared", # أي ملف مش معلن بيعدّي مع الباقة لو الفحص ده اتخطى
     "pkgage",     # عمر الباقة — أرضية صلبة، مايتخطاش بقاعدة التاريخ
     "pkgdate",     # تاريخ الباقة — بيحكم على انطباق كل الفحوصات التانية
     "files",       # البصمات: الملف اللي اتراجع هو الملف اللي بيتسلّم
@@ -3102,6 +3157,7 @@ def main(argv=None):
         ("files", lambda: check_files(pkg, manifest)),
         ("pkgdate", lambda: check_pkg_date(pkg, manifest)),
         ("pkgage", lambda: check_pkg_age(pkg, manifest)),
+        ("undeclared", lambda: check_undeclared(pkg, manifest)),
         ("pkgshape", lambda: check_pkgshape(pkg, manifest)),
         ("screen_text", lambda: check_screen_text(pkg, manifest)),
         ("script_rules", lambda: check_script_rules(pkg, manifest, opts)),

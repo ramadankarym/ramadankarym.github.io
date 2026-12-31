@@ -354,7 +354,7 @@ import contextlib
 import io
 import json as _json
 
-EXPECTED_CODES = ["files", "pkgdate", "pkgage", "pkgshape", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
+EXPECTED_CODES = ["files", "pkgdate", "pkgage", "undeclared", "pkgshape", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
                   "refnums", "reelcaption", "errorlog"]
@@ -968,6 +968,26 @@ case("الاسم وpublish_at نفس اليوم = PASS", True,
 # القاعدة الجديدة: أقدم تاريخ من (اسم المجلد، publish_at) — publish_at المتأخر ميقدرش يأخّر
 # تاريخ الباقة ويخلي فحوصات تبقى «مش منطبقة».
 
+
+
+def _undeclared_extra_file():
+    """ملف ٥ كيلو مش معلن في المانيفست لازم يقع."""
+    pkg, manifest = _pkg_named("2026-12-30-daily", "2026-12-30T21:20:00+02:00")
+    (pkg / "manifest.json").write_text("{}", encoding="utf-8")
+    (pkg / "undeclared_extra.mp4").write_bytes(b"x" * 5120)
+    r = gate.check_undeclared(pkg, manifest)
+    return r.ok is False and any("undeclared_extra.mp4" in d for d in r.details)
+
+
+def _undeclared_clean():
+    pkg, manifest = _pkg_named("2026-12-30-daily", "2026-12-30T21:20:00+02:00")
+    (pkg / "manifest.json").write_text("{}", encoding="utf-8")
+    (pkg / "a.png").write_bytes(b"x")
+    return gate.check_undeclared(pkg, {"files": [{"path": "a.png"}]}).ok is True
+
+
+case("ملف ٥ كيلو مش معلن في الباقة = مخالفة", True, _undeclared_extra_file)
+case("باقة كل ملفاتها معلنة = تعدّي", True, _undeclared_clean)
 
 def _pkgage_floor():
     """باقة قديمة (٦٠ يوم) لازم تفشل مهما كان publish_at، والباقة الحديثة تعدّي."""
