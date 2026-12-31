@@ -139,7 +139,9 @@ if (CHECK) {
      المستقبل، ومفيش قيمة أحدث من الكوميت بتاعها (دي اللي تبقى كذب). */
   const problems = [];
   if (missing.length) problems.push(`${missing.length} لينك من غير lastmod خالص`);
-  const today = new Date().toISOString().slice(0, 10);
+  // «النهاردة» بتوقيت القاهرة مش UTC: تواريخ الكوميتات بتتكتب بتوقيت القاهرة،
+  // فبين ١٢ بالليل و٢ الصبح (UTC لسه اليوم اللي فات) كل كوميت جديد كان بيطلع «في المستقبل».
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
   const future = dates.filter((d) => d > today);
   if (future.length) problems.push(`${future.length} لينك lastmod بتاعه في المستقبل (${future[0]})`);
 
