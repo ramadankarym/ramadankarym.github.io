@@ -90,6 +90,15 @@ export function classify(posts, state, now, tz, opts = {}) {
       continue;
     }
 
+    // فات وقته ولسه مش منشور/مجدول → تنبيه واضح فورًا (حتى جوّه الـgrace)،
+    // عشان الحارس ما يقولش «OK» وسلوت ناقص. الـdispatch لسه بيستنى الـgrace.
+    if (ahead < 0 && !DONE.has(status) && status !== 'scheduled' && late < graceMin * 60) {
+      alerts.push({ id: p.id, when: p.when, kind: p.kind || '?', status,
+        note: `فات ${Math.max(1, Math.round(late / 60))} دقيقة ولسه مش منشور`,
+        workflow: workflowFor(p.kind) });
+      continue;
+    }
+
     if (ahead < 0 && late >= graceMin * 60) {
       if (DONE.has(status) || p.publish_now === true) continue;
       if (status === 'scheduled') continue;
@@ -405,6 +414,10 @@ function selfTest() {
   // جوّه الـgrace (فات دقيقتين) → ولا حاجة
   const r4 = classify([{ id: 'g', when: '2026-12-31T19:58', kind: 'reel', status: 'pending' }], {}, now, tz);
   t('فات دقيقتين (جوّه ٥) → مش rescue', r4.rescue.length === 0);
+  t('فات دقيقتين ولسه pending → تنبيه واضح', r4.alerts.length === 1 && /لسه مش منشور/.test(r4.alerts[0].note));
+  const r4b = classify([{ id: 'g2', when: '2026-12-31T19:58', kind: 'reel', status: 'pending' }],
+    { g2: { status: 'published', post_id: '9' } }, now, tz);
+  t('فات دقيقتين بس منشور في السجل → مش تنبيه', r4b.alerts.length === 0);
 
   // scheduled في السجل → مش بيتلمس
   const r5 = classify([{ id: 's', when: '2026-12-31T19:00', kind: 'reel', status: 'pending' }],

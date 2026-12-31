@@ -359,6 +359,20 @@ async function checkToken(pageId) {
  return body;
 }
 
+// ٣١ ديسمبر: مسار الصور كان بيطبع «image HTTP 200» وخلاص، فماكناش نعرف
+// الكارت نزل ولا لأ. ده بيقرا الحالة الحقيقية من ميتا بعد الإنشاء.
+async function logMetaStatus(id, label) {
+ if (!id) return;
+ try {
+ const r = await fetch(`https://graph.facebook.com/${VERSION}/${id}?fields=status,created_time,permalink_url&access_token=${TOKEN}`)
+ .then((x) => x.json());
+ if (r?.error) { console.log(`  META ${label}: قراءة الحالة فشلت — ${r.error.message}`); return; }
+ console.log(`  META ${label} ${id}: status=${r.status || '?'} created=${r.created_time || '?'} ${r.permalink_url || ''}`.trim());
+ } catch (e) {
+ console.log(`  META ${label}: قراءة الحالة فشلت — ${e.message}`);
+ }
+}
+
 async function createScheduledPost(pageId, post, imageUrl, epoch, publishNow) {
  const text = post.text || '';
  // publishNow: post it now (no scheduled_publish_time). Meta rejects a
@@ -947,6 +961,7 @@ async function main() {
  const imageUrl = absoluteImageUrl(post, data);
  await waitForImage(imageUrl, label);
  result = await createScheduledPost(pageId, post, imageUrl, epoch, publishNow);
+ await logMetaStatus(result?.id, post.id);
  }
 
  post.status = immediate ? 'published' : 'scheduled';
