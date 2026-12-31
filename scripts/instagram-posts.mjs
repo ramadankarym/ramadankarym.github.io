@@ -104,10 +104,13 @@ for (const p of posts) {
   if (!src) { console.log(`BAD ${p.id}: مفيش ${isReel ? 'video' : 'image'}`); continue; }
   const caption = String(p.text || '');
   try {
+    // الغلاف المعتمد: إنستجرام بياخده وقت إنشاء الكونتينر (cover_url) ومش بيتغير بعد النشر
+    const cover = isReel ? absUrl(p.cover) : null;
+    if (isReel && !cover) console.log(`NOCOVER ${p.id}: مفيش cover في السطر — الريل هينزل بفريم من الفيديو`);
     const c = await api(`${igUser}/media`, isReel
-      ? { media_type: 'REELS', video_url: src, caption, share_to_feed: 'true' }
+      ? { media_type: 'REELS', video_url: src, caption, share_to_feed: 'true', ...(cover ? { cover_url: cover } : {}) }
       : { image_url: src, caption });
-    console.log(`${dry ? 'DRY ' : ''}CONTAINER ${p.id} -> ${c.id} (${isReel ? 'reel' : 'image'}) ${src}`);
+    console.log(`${dry ? 'DRY ' : ''}CONTAINER ${p.id} -> ${c.id} (${isReel ? 'reel' : 'image'}) ${src}${cover ? ' | cover ' + cover : ''}`);
     if (dry) continue;
     // الفيديو محتاج وقت معالجة — بنستنى FINISHED قبل النشر
     for (let i = 0; i < 60; i++) {
