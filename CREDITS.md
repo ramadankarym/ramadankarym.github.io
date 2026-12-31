@@ -78,7 +78,7 @@ Please check updates at: http://tanzil.net/updates/
 
 - `reel/assets/bg_card.png` · `bg_card45.png` · `bg_end.png` · `bg_end45.png` — the reel card and end-card backgrounds (1080×1920 and 1080×1350), drawn in-house for this project. No third-party artwork.
 - `reel/assets/rain.mp3` — a 60-second excerpt of «Gentle Rain 01» by DRAGON-STUDIO, downloaded from https://pixabay.com/sound-effects/nature-gentle-rain-01-437305/ under the Pixabay Content License (free for commercial use). The full 10-minute original is not in the repo.
-- `reel/assets/signoff_ramadan_kareem.wav` — the project's own fixed recording of «رمضان كريم» (Achird voice), used in every reel ending.
+- `reel/assets/signoff_ramadan_kareem.wav` — the project's own recording of «رمضان كريم» (Achird voice) from the approved 17 December reel. **Retired 1 January 2027:** no longer used in any reel ending. The sign-off is now recorded in the same continuous voice-over file as the body (`reel/rules/voice_rules.md`). Kept as a historical asset only.
 - `reel/video-in-video/plate.png` — the clean card plate for the video-in-video template, drawn in-house.
 
 ## Brand type
