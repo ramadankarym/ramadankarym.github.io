@@ -1,0 +1,12 @@
+/* سطر «شوف كمان» في آخر المحتوى: جزء من الصفحة، مش ملحق. */
+.see-also{
+  margin:26px 0 0;
+  padding:14px 0 0;
+  border-top:1px solid rgba(201,176,112,.28);
+  font-size:.94em;
+  line-height:1.85;
+  color:rgba(245,222,176,.82);
+  text-align:start;
+}
+.see-also a{color:#e4c783;text-decoration:underline;text-underline-offset:3px}
+.see-also a:hover{color:#f5deb0}
