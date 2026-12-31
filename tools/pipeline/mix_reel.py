@@ -39,6 +39,8 @@ def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
     """total: طول الصوت الناتج (افتراضي = طول الفويس). لو الفيديو أطول من الفويس
     (فنش مركّب جوّاه)، مرّر total=طول الفيديو و tail=صوت الفنش و tail_at=بدايته."""
     total = float(total) if total else duration(voice)
+    FADE_END = 0.06          # خفوت قصير في آخر الملف
+    FO = max(0.0, total - FADE_END)
     if tail:
         if not os.path.exists(tail):
             raise SystemExit('خطأ: ملف صوت الذيل مش موجود: %s' % tail)
@@ -53,7 +55,7 @@ def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
               f"[2:a]volume={rain},atrim=0:{total:.3f},aresample=48000,"
               f"aformat=sample_fmts=fltp:channel_layouts=stereo[r];"
               f"[vm][r]amix=inputs=2:duration=longest:normalize=0,"
-              f"{LOUDNORM},atrim=0:{total:.3f}[a]")
+              f"{LOUDNORM},atrim=0:{total:.3f},afade=t=out:st={FO:.3f}:d={FADE_END}[a]")
         rf = rain_file or os.environ.get('RAIN_FILE') or RAIN
         if not use_rain:
             fc = fc.replace('[vm][r]amix=inputs=2:duration=longest:normalize=0,', '')
@@ -83,7 +85,7 @@ def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
         fc = (f"[1:a]volume={VOICE_GAIN},apad[v];"
               f"[2:a]volume={rain},atrim=0:{total:.3f}[r];"
               f"[v][r]amix=inputs=2:duration=longest:normalize=0,"
-              f"{LOUDNORM},atrim=0:{total:.3f}[a]")
+              f"{LOUDNORM},atrim=0:{total:.3f},afade=t=out:st={FO:.3f}:d={FADE_END}[a]")
         rf = rain_file or os.environ.get('RAIN_FILE') or RAIN
         if not os.path.exists(rf):
             raise SystemExit('خطأ: ملف المطر مش موجود: %s — حطّه أو مرّر RAIN_FILE' % rf)
@@ -92,7 +94,7 @@ def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
                '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
                '-ar', '48000', '-ac', '2', '-t', f'{total:.3f}', out]
     else:
-        fc = (f"[1:a]apad,{LOUDNORM},atrim=0:{total:.3f}[a]")
+        fc = (f"[1:a]apad,{LOUDNORM},atrim=0:{total:.3f},afade=t=out:st={FO:.3f}:d={FADE_END}[a]")
         cmd = ['ffmpeg', '-y', '-i', video, '-i', voice,
                '-filter_complex', fc, '-map', '0:v', '-map', '[a]',
                '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
