@@ -348,6 +348,7 @@ const foot = (L, up) => `${followRow(L)}${qrRow(L, up)}<footer>
 </main>
 <script src="${up}lang-switch.js?v=1" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
+<script src="/gc.js?v=1" defer></script>
 </body>
 </html>`;
 
@@ -527,6 +528,7 @@ border-radius:999px;color:#f0d796;font-size:12.5px;font-weight:700;text-decorati
   paint(); setInterval(paint, 30000);
 })();
 </script>
+<script src="/gc.js?v=1" defer></script>
 </body>
 </html>`;
   write(code + '/embed/counter/index.html', widget);

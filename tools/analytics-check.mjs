@@ -41,11 +41,20 @@ function ok(cond, msg) {
   if (!cond) { failures += 1; console.error('FAIL: ' + msg); }
 }
 
+// صفحات العداد المدمجة (iframe على مواقع تانية): مفيش أي تحليلات فيها.
+const EMBED = /(^|\/)embed\/counter\/index\.html$/;
+
 const pages = walk(ROOT).map((p) => ({ p, info: inspect(readFileSync(p, 'utf8')) }))
   .filter((x) => x.info);
+const embeds = pages.filter((x) => EMBED.test(x.p.replace(/\\/g, '/')));
+const normal = pages.filter((x) => !EMBED.test(x.p.replace(/\\/g, '/')));
 
-const badClarity = pages.filter((x) => x.info.clarity && !x.info.lang.startsWith('ar'));
-const noCounter = pages.filter((x) => !x.info.counter);
+const badClarity = normal.filter((x) => x.info.clarity && !x.info.lang.startsWith('ar'));
+const noCounter = normal.filter((x) => !x.info.counter);
+const dirtyEmbeds = embeds.filter((x) => x.info.clarity || x.info.counter);
+
+ok(dirtyEmbeds.length === 0,
+   `صفحة عداد مدمجة فيها تحليلات: ${dirtyEmbeds.map((x) => x.p.replace(ROOT + '/', '')).join(', ')}`);
 
 ok(badClarity.length === 0,
    `Clarity متحمّل على ${badClarity.length} صفحة مش عربية: ${badClarity.slice(0, 5).map((x) => x.p.replace(ROOT + '/', '')).join(', ')}`);
