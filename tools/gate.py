@@ -1545,6 +1545,34 @@ def folder_date(pkg):
         return None
 
 
+PKG_MAX_AGE_DAYS = 3
+
+
+def check_pkg_age(pkg, manifest, today=None):
+    """أرضية صلبة: أي باقة أقدم من ٣ أيام من تاريخ التشغيل = FAIL، مهما كان publish_at.
+
+    الفحوصات الأحدث بتتخطى على الباقات القديمة (قاعدة INTRODUCED)، فاللي بيبني الباقة
+    يقدر يكتب تاريخ قديم ويقفل نص الفحوصات. الأرضية دي بتخلي التاريخ القديم مستحيل،
+    مش غير مفضّل — والفحص نفسه مستثنى من _not_applicable عشان مايتخطاش.
+    """
+    d = package_date(pkg, manifest)
+    details, ok = [], True
+    if d is None:
+        return Result("pkgage", "عمر الباقة", False,
+                      ["مفيش تاريخ للباقة (لا في اسم المجلد ولا publish_at) — مش قادر أحكم على عمرها"],
+                      fix="سمّي المجلد بتاريخه وحط publish_at مطابق")
+    today = today or datetime.now(CAIRO).date()
+    age = (today - d).days
+    if age > PKG_MAX_AGE_DAYS:
+        ok = False
+        details.append(f"الباقة بتاريخ {d.isoformat()} وعمرها {age} يوم (الحد {PKG_MAX_AGE_DAYS}) — "
+                       "باقة قديمة بتتخطى الفحوصات الأحدث، فمش بتعدّي")
+    else:
+        details.append(f"عمر الباقة {age} يوم (الحد {PKG_MAX_AGE_DAYS}) ✓")
+    return Result("pkgage", "عمر الباقة", ok, details,
+                  fix="ابني الباقة بتاريخ النهاردة؛ التاريخ القديم مستحيل مش غير مفضّل")
+
+
 def check_pkgshape(pkg, manifest):
     """الشكل المعلن لازم يطابق الملفات واللي الباقة بتقول إنها هتسلّمه.
 
@@ -2783,6 +2811,7 @@ INTRODUCED = {
     "design_link": "2026-12-29",
     "end_link": "2026-12-29",
     "screen_text": "2026-12-30",
+    "pkgage": "2026-12-31",
     "pkgdate": "2026-12-30",
     "pkgshape": "2026-12-30",
     "endhold": "2026-12-31",
@@ -2792,6 +2821,7 @@ INTRODUCED = {
 # المعيار: الفحص إما بيحدد انطباق فحوصات تانية (التاريخ)، أو بيتحقق من هوية
 # الباقة وسلامتها وتوقيعاتها. اللي بيحرس البوابة نفسها مايتقفلش بقاعدة البوابة.
 ALWAYS_ON = {
+    "pkgage",     # عمر الباقة — أرضية صلبة، مايتخطاش بقاعدة التاريخ
     "pkgdate",     # تاريخ الباقة — بيحكم على انطباق كل الفحوصات التانية
     "files",       # البصمات: الملف اللي اتراجع هو الملف اللي بيتسلّم
     "coverage",    # كل ملف في files[] مغطّى بتوقيع — مفيش ملف بيتزرّق بعد التوقيع
@@ -3154,6 +3184,7 @@ def main(argv=None):
     checks = [
         ("files", lambda: check_files(pkg, manifest)),
         ("pkgdate", lambda: check_pkg_date(pkg, manifest)),
+        ("pkgage", lambda: check_pkg_age(pkg, manifest)),
         ("pkgshape", lambda: check_pkgshape(pkg, manifest)),
         ("screen_text", lambda: check_screen_text(pkg, manifest)),
         ("script_rules", lambda: check_script_rules(pkg, manifest, opts)),
