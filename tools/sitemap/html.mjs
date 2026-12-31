@@ -34,26 +34,41 @@ const arNum = (n) => String(n).replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
 /* ---------- الأقسام: كل قسم بيلقط صفحاته بمسارها ---------- */
 const AR_SECTIONS = [
   { id: 'counter', h: 'العدّاد ومواعيد رمضان',
+    note: 'العداد بيقل مع غروب الشمس بتوقيت القاهرة، والصفحات دي فيها الموعد والتاريخ الميلادي والكارت والفيديو.' ,
     files: ['index.html', 'ramadan-2027/index.html', 'ramadan-2027-egypt/index.html', 'ramadan-1448-gregorian/index.html', 'card/index.html', 'embed/index.html'] },
-  { id: 'imsakiyya', h: 'الإمساكية والمحافظات', prefix: 'imsakiyya/' },
-  { id: 'days', h: '٦٠ يوم لرمضان', prefix: 'days/' },
-  { id: 'tools', h: 'الأدوات', files: ['qada/index.html', 'khotta/index.html', 'shop/index.html'] },
-  { id: 'quran', h: 'المصحف', prefix: 'muallem/' },
-  { id: 'adhkar', h: 'الأذكار', files: ['adhkar/index.html'] },
+  { id: 'imsakiyya', h: 'الإمساكية والمحافظات', prefix: 'imsakiyya/',
+    note: 'لكل محافظة صفحتها بمواعيد الشهر كامل، بطريقة الهيئة المصرية العامة للمساحة.' },
+  { id: 'days', h: '٦٠ يوم لرمضان', prefix: 'days/',
+    note: 'صفحة لكل يوم من الستين يوم اللي قبل رمضان، فيها بطاقة اليوم وتاريخه الهجري.' },
+  { id: 'tools', h: 'الأدوات', files: ['qada/index.html', 'khotta/index.html', 'shop/index.html'],
+    note: 'أدوات بتشتغل على جهازك من غير تسجيل: خطة رمضان، وقضاء الصيام، وإمساكية المحلات للطبع.' },
+  { id: 'quran', h: 'المصحف', prefix: 'muallem/',
+    note: 'المصحف معلم ومجود ومرتل، وورد يومي بيحسب فاضل كام على الختمة.' },
+  { id: 'adhkar', h: 'الأذكار', files: ['adhkar/index.html'],
+    note: 'أذكار الصباح والمساء مكتوبة كاملة من حصن المسلم.' },
   { id: 'project', h: 'صفحات المشروع',
+    note: 'مين اللي ورا المشروع، وإيه اللي اتبنى، والشروط والخصوصية.',
     files: ['about/index.html', 'portfolio/index.html', 'sponsors/index.html', 'terms/index.html', 'privacy/index.html', 'sitemap/index.html'] },
-  { id: 'en', h: 'النسخة الإنجليزية', prefix: 'en/' },
-  { id: 'other', h: 'بلغات تانية', prefixes: ['ru/', 'id/'] },
+  { id: 'en', h: 'النسخة الإنجليزية', prefix: 'en/',
+    note: 'النسخة الإنجليزية من الموقع، بنفس الصفحات.' },
+  { id: 'other', h: 'بلغات تانية', prefixes: ['ru/', 'id/'],
+    note: 'صفحات بلغتين تانيين: الروسية والإندونيسية.' },
 ];
 
 const EN_SECTIONS = [
   { id: 'counter', h: 'Countdown and Ramadan dates',
+    note: 'The counter drops at Cairo sunset; these pages carry the date, the calendar conversion, the card and the embed.',
     files: ['en/index.html', 'en/ramadan-2027/index.html', 'en/how-many-days-until-ramadan/index.html', 'en/card/index.html', 'en/embed/index.html'] },
-  { id: 'imsakiyya', h: 'Imsakiyya and governorates', prefix: 'en/imsakiyya/' },
-  { id: 'days', h: '60 Days to Ramadan', prefix: 'en/days/' },
-  { id: 'tools', h: 'Tools', files: ['en/qada/index.html', 'en/khotta/index.html', 'en/shop/index.html'] },
-  { id: 'quran', h: 'The Quran', prefix: 'en/muallem/' },
+  { id: 'imsakiyya', h: 'Imsakiyya and governorates', prefix: 'en/imsakiyya/',
+    note: 'One page per governorate, with the full month, computed the way the Egyptian Survey Authority prints it.' },
+  { id: 'days', h: '60 Days to Ramadan', prefix: 'en/days/',
+    note: 'One page for each of the 60 days before Ramadan, with that day card and Hijri date.' },
+  { id: 'tools', h: 'Tools', files: ['en/qada/index.html', 'en/khotta/index.html', 'en/shop/index.html'],
+    note: 'Tools that run on your device with no sign-up: the Ramadan plan, making up missed fasts, and a printable imsakiyya for shops.' },
+  { id: 'quran', h: 'The Quran', prefix: 'en/muallem/',
+    note: 'The Quran, teacher and reciter, with a daily wird and how much is left on a khatma.' },
   { id: 'project', h: 'About the project',
+    note: 'Who runs the project, what is built, and the terms and privacy pages.',
     files: ['en/about/index.html', 'en/portfolio/index.html', 'en/sponsors/index.html', 'en/terms/index.html', 'en/privacy/index.html', 'en/sitemap/index.html'] },
 ];
 
@@ -148,6 +163,7 @@ p{color:#d3dfd6;line-height:1.9;font-size:16px}
 .lead{max-width:640px;margin:10px auto 0;text-align:center;color:#bfd0c6}
 .card{margin-top:20px;padding:16px 20px 20px;border:1px solid rgba(228,199,131,.22);border-radius:18px;background:rgba(255,255,255,.03)}
 .count{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:999px;background:rgba(228,199,131,.12);border:1px solid rgba(228,199,131,.3);color:var(--gold-soft);font-size:13px;font-weight:700;vertical-align:middle}
+.snote{margin:-4px 0 12px;color:#a9bcb0;font-size:14.5px;line-height:1.8}
 ul.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 18px}
 ul.list li{margin:0}
 ul.list a{display:block;padding:7px 0;color:#e9e2cd;text-decoration:none;font-size:15px;line-height:1.5;border-bottom:1px solid rgba(228,199,131,.08);word-break:break-word}
@@ -196,6 +212,7 @@ function sectionHtml(s) {
   const items = s.items.slice().sort((a, b) => a.href.localeCompare(b.href, 'en'));
   return `<section class="card" id="${s.id}">
 <h2>${esc(s.h)}<span class="count">${s.count}</span></h2>
+${s.note ? `<p class="snote">${esc(s.note)}</p>` : ''}
 <ul class="list">
 ${items.map((e) => `<li><a href="${esc(e.href)}">${esc(e.label)}</a></li>`).join('\n')}
 </ul>
