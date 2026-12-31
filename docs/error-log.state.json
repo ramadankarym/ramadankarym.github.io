@@ -3,7 +3,7 @@
     "audio": {
       "area": "صوت",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "الصوت: مفيش موسيقى آلية + كل مصدر مرخّص"
@@ -11,7 +11,7 @@
     "captiondecl": {
       "area": "محتوى",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "إعلان الكابشنات (شكل + تغطية)"
@@ -19,11 +19,11 @@
     "captions": {
       "area": "أتمتة",
       "fatal": true,
-      "last_fail": "2026-12-30",
+      "last_fail": "2026-12-31",
       "last_fail_detail": "كابشنات معلنة: ٩ · ملفات مختلفة اتفحصت: ٩",
       "last_fail_fix": "صلّح كل كابشن على حدة — الكريدت واللينكات والهاشتاجات في كل ملف",
       "last_fail_package": "2026-12-30-daily",
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-28-daily",
       "status": "fail",
       "title": "كابشنات الباقة (كل ملف)"
@@ -31,7 +31,7 @@
     "charset": {
       "area": "محتوى",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "حروف عربية سليمة (مفيش فارسي/أوردو)"
@@ -39,7 +39,7 @@
     "coverage": {
       "area": "تسليم",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "تغطية التوقيع لكل ملف"
@@ -47,7 +47,7 @@
     "dates": {
       "area": "محتوى",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "التواريخ"
@@ -59,7 +59,7 @@
       "last_fail_detail": "مفيش visuals.link — مش قادر أتحقق من اللينك المكتوب على التصميم",
       "last_fail_fix": "أعلن visuals.link = https://ramadankarym.github.io/",
       "last_fail_package": "2026-12-28-daily",
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "لينك التصميم جذر الموقع"
@@ -71,7 +71,7 @@
       "last_fail_detail": "مفيش reel/template-lock.md — مش قادر أعرف مكان اللينك",
       "last_fail_fix": "حط reel/template-lock.md في الريبو",
       "last_fail_package": "2026-12-28-daily",
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "لينك النهاية ذهبي تحت الختام"
@@ -79,7 +79,7 @@
     "files": {
       "area": "محتوى / تسليم",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "ملفات الباقة وبصماتها"
@@ -91,7 +91,7 @@
       "last_fail_detail": "ملف القواعد موجود: reel/format-rules.md ✓",
       "last_fail_fix": "اقرا reel/format-rules.md، وظبط الطول والكروت والحركة، وأعلن format في المانيفست",
       "last_fail_package": "2026-12-28-daily",
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "قواعد الفورمات (١٢–١٥ ث · سطرين · حركة)"
@@ -99,7 +99,7 @@
     "group_rule": {
       "area": "نشر",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "بوست الجروب نص من غير صورة"
@@ -107,7 +107,7 @@
     "logo": {
       "area": "محتوى / تصميم",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "لوجو واحد في كل فريم"
@@ -115,7 +115,7 @@
     "numbers": {
       "area": "محتوى",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "الأرقام والعدّاد"
@@ -123,19 +123,27 @@
     "pace": {
       "area": "صوت",
       "fatal": true,
-      "last_fail": "2026-12-30",
+      "last_fail": "2026-12-31",
       "last_fail_detail": "pace-v1 · PCM ١٦ كيلو أحادي · فريم ٢٠ مللي · عتبة النطق = أرضية (شريحة ١٠٪) + ١٥ dB · تجميع فجوات ١٢٠ مللي",
       "last_fail_fix": "أعد ضبط الفويس لحد ما يدخل في مرجع السرعة، وسجّل توقيع النطق الجديد",
       "last_fail_package": "2026-12-30-daily",
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-28-daily",
       "status": "fail",
       "title": "سرعة الصوت مقابل المرجع"
     },
+    "pkgage": {
+      "area": "أتمتة",
+      "fatal": true,
+      "last_ok": "2026-12-31",
+      "last_ok_package": "2026-12-30-daily",
+      "status": "ok",
+      "title": "عمر الباقة"
+    },
     "pkgconfig": {
       "area": "تسليم",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "مفيش إعدادات بوابة جوه الباقة"
@@ -143,15 +151,25 @@
     "pkgdate": {
       "area": "أتمتة",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "تاريخ الباقة من publish_at ومطابقته لاسم المجلد"
     },
+    "pkgshape": {
+      "area": "أتمتة",
+      "fatal": true,
+      "last_fail": "2026-12-31",
+      "last_fail_detail": "مفيش assets في المانيفست — الباقة لازم تقول شكلها: ريل / ستوري / كارت / عدّاد / صوت",
+      "last_fail_fix": "حطّ \"assets\": {\"reel\": true/false, \"story\": …, \"card\": …, \"counter\": …, \"audio\": …}",
+      "last_fail_package": "2026-12-30-daily",
+      "status": "fail",
+      "title": "شكل الباقة المعلن"
+    },
     "reelcaption": {
       "area": "نشر",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "طول كابشن الريل (≥ ١٥٠ حرف)"
@@ -159,7 +177,7 @@
     "refnums": {
       "area": "محتوى",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "أرقام الإسناد المنطوقة"
@@ -167,7 +185,7 @@
     "screen_text": {
       "area": "أتمتة",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "نص الشاشة مقابل الأصل"
@@ -179,7 +197,7 @@
       "last_fail_detail": "ملف القواعد مش موجود: reel/script-rules.md",
       "last_fail_fix": "اقرا reel/script-rules.md، وحقق النص، وأعلن script_rules في المانيفست",
       "last_fail_package": "2026-12-28-daily",
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "قواعد كتابة الريلز"
@@ -187,7 +205,7 @@
     "signoff": {
       "area": "نشر",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "توقيع التدقيق اللغوي/النطق"
@@ -195,7 +213,7 @@
     "sync": {
       "area": "صوت",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "تزامن الصوت مع الصورة"
@@ -207,15 +225,27 @@
       "last_fail_detail": "مفيش voice.line_words في المانيفست — مش قادر أتحقق من توقيت ظهور النص",
       "last_fail_fix": "سجّل توقيت أول كلمة لكل كارت في manifest.voice.line_words",
       "last_fail_package": "2026-12-28-daily",
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "المكتوب يقع على الكلمة (٠٫٠)"
     },
+    "undeclared": {
+      "area": "أتمتة",
+      "fatal": true,
+      "last_fail": "2026-12-31",
+      "last_fail_detail": "1 ملف في الباقة مش معلن في المانيفست: yt_cover_1228_1080x1920.png",
+      "last_fail_fix": "أعلن الملف في manifest.files (أو caption_files) أو شيله من الباقة",
+      "last_fail_package": "2026-12-28-daily",
+      "last_ok": "2026-12-31",
+      "last_ok_package": "2026-12-30-daily",
+      "status": "ok",
+      "title": "مفيش ملفات زيادة مش معلنة في الباقة"
+    },
     "voice_labels": {
       "area": "صوت",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "التسميات والكريدت مش منطوقة"
@@ -223,7 +253,7 @@
     "voicesign": {
       "area": "صوت",
       "fatal": true,
-      "last_ok": "2026-12-30",
+      "last_ok": "2026-12-31",
       "last_ok_package": "2026-12-30-daily",
       "status": "ok",
       "title": "توقيع وكيل النطق (نطق + سرعة)"
