@@ -46,6 +46,10 @@ jobs:
         run: node tools/sitemap/check-published-tests.mjs
       # اختبارات البوابة كانت بتتشغّل بالإيد بس، فتعديل في gate.py بيعدّي وهو كاسر
       # حالاتها (حصل مع تعديل عدّ الكابشنات ٣١ ديسمبر). بقت جزء من الفحص.
+      - name: تثبيت متطلبات اختبارات البوابة
+        # حالات اللوجو/الوسائط محتاجة PIL وnumpy — من غيرهم الاختبار بيسقط باستثناء
+        # مش بيتخطى، وده كان بيوقّع الفحص كله.
+        run: python -m pip install --quiet numpy pillow
       - name: اختبارات البوابة (gate-tests)
         run: python3 tools/gate-tests.py
       - name: التشيك ليست
