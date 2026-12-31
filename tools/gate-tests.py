@@ -256,6 +256,19 @@ case("تشكيل بره الاقتباس = بيتحسب", True, lambda: _tashkee
     "كروت المشروع · صوت مطر: Pixabay (DRAGON-STUDIO) · خطوط: Tajawal"))
 
 
+# ---- الشدة إملاء مش تشكيل (قرار ٣١ ديسمبر) ----
+
+case("الشدة على الحرف المضاعف مسموحة في كلامنا", False, lambda: _tashkeel_reported(
+    {"quoted_text": []},
+    "رتّب مكان صلاتك وصلّي الفجر في وقته\nتابعونا #رمضان\nhttps://ramadankarym.github.io/\n"
+    "كروت المشروع · صوت مطر: Pixabay (DRAGON-STUDIO) · خطوط: Tajawal"))
+
+case("الحركات في كلامنا ممنوعة", True, lambda: _tashkeel_reported(
+    {"quoted_text": []},
+    "رَتِّب مكان صلاتك\nتابعونا #رمضان\nhttps://ramadankarym.github.io/\n"
+    "كروت المشروع · صوت مطر: Pixabay (DRAGON-STUDIO) · خطوط: Tajawal"))
+
+
 # ---- اللوجو: مش بيتخطى في صمت ----
 
 def _logo_fails_without_template():

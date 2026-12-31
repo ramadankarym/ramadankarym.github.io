@@ -473,6 +473,9 @@ def check_charset(pkg, manifest, caption, opts):
 
 # ---------------------------------------------------------------- أرقام الإسناد المنطوقة
 
+# التطبيع للمقارنة بس (مش لقاعدة المحتوى): بيشيل التشكيل كله — والشدة جزء منه —
+# لأن المقارنة بين اللي اتسمع واللي مكتوب مش بتفرق بالشدة. قاعدة المحتوى في
+# `check_caption` ليها مدى تاني (الشدة مسموحة، الحركات ممنوعة — قرار ٣١ ديسمبر).
 AR_DIACRITICS = re.compile(r"[\u064B-\u0652\u0670\u0640]")
 
 
@@ -991,11 +994,15 @@ def check_caption(pkg, manifest, caption, opts, name=None):
         stripped = stripped.replace(q, " ")
     # أي نص بين «» أو ﴿﴾ اقتباس حتى لو مش مطابق حرفيًا لـquoted_text
     stripped = re.sub(r"«[^»]*»|﴿[^﴾]*﴾", " ", stripped)
-    diacritics = re.findall(r"[\u064B-\u0655\u0670]", stripped)
+    # قرار مكتوب (٣١ ديسمبر): الشدة (U+0651) على الحرف المضاعف إملاء عادي مش تشكيل —
+    # «رتّب» و«علّم» و«ظبّط» و«صلّي» كلها كتابة صح، ومنعها كان بيوقّع نص معتمد
+    # (١٧ مهمة من ٤٠ في بنك المهام). الممنوع هو الحركات: فتحة/ضمة/كسرة/تنوين/سكون.
+    diacritics = re.findall(r"[\u064B-\u0650\u0652-\u0655\u0670]", stripped)
     if diacritics:
         ok = False
         uniq = "".join(sorted(set(diacritics)))
-        details.append(f"تشكيل في كلامنا: {uniq} — التشكيل للقرآن/الحديث بس، ولو جوه اقتباس حطه في quoted_text")
+        details.append(f"تشكيل في كلامنا: {uniq} — الحركات في كلامنا ممنوعة "
+                       "(الشدة على الحرف المضاعف مسموحة)، والقرآن/الحديث في quoted_text")
 
     if missing:
         ok = False
@@ -1023,7 +1030,13 @@ def check_caption(pkg, manifest, caption, opts, name=None):
 
 
 def declared_caption_names(manifest):
-    """كل الكابشنات المعلنة في الـmanifest بالترتيب، من غير دمج المكرر."""
+    """كل الكابشنات المعلنة في الـmanifest بالترتيب، **زي ما هي بالتكرار**.
+
+    التكرار مقصود يفضل هنا: `caption_file` عادةً واحد من `caption_files`،
+    واللوج لازم يبان فيه الفرق بين الخام والمميز (باقة ٢٨ ديسمبر: «معلنة: ١٠ ·
+    ملفات مختلفة: ٩») — التكرار في الإعلان عيب مانيفست بيتقال مش بيتخفي.
+    اللي محتاج أسماء ملفات حقيقية يستخدم `declared_caption_names_unique`.
+    """
     names = [manifest.get("caption_file") or "caption.txt"]
     for key, value in manifest.items():
         kl = str(key).lower()
@@ -1053,6 +1066,11 @@ def declared_caption_names(manifest):
                 elif isinstance(k, str) and ("/" in k or k.endswith((".txt", ".md"))):
                     names.append(k)
     return names
+
+
+def declared_caption_names_unique(manifest):
+    """نفس القائمة بعد شيل التكرار — للفحوص اللي بتلف على الملفات فعلًا."""
+    return list(dict.fromkeys(declared_caption_names(manifest)))
 
 
 def caption_texts(pkg, manifest):
@@ -1085,7 +1103,7 @@ def check_caption_declarations(pkg, manifest):
                       ["شكل `caption_files` مش مفهوم: متوقع str لملف واحد أو list من المسارات "
                        f"أو dict اسم→بصمة، ووصل {type(value).__name__} — والبوابة مش هتخمّن"],
                       fix="اكتب caption_files كـlist من مسارات الكابشنات (والبصمات في caption_hashes)")
-    uniq = list(dict.fromkeys(declared_caption_names(manifest)))
+    uniq = declared_caption_names_unique(manifest)
     checked = [n for n, t in caption_texts(pkg, manifest) if t is not None]
     details.append(f"معلن: {num_to_ar(len(uniq))} · اتفحص: {num_to_ar(len(checked))}")
     missing = [n for n in sorted(p.name for p in Path(pkg).glob("cap_*.txt")) if n not in checked]
