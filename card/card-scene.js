@@ -1240,13 +1240,8 @@ function stampLogo(ctx, W, H, logo) {
   ctx.fillStyle = '#071b17';
   ctx.fill();
   ctx.restore();
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2);
-  ctx.closePath();
-  ctx.clip();
+  // اللوجو بيتـرسم كامل — مفيش قص دايرة (المدفع والعجل برة الحلقة)
   ctx.drawImage(logo, x, y, d, d);
-  ctx.restore();
   ctx.save();
   ctx.strokeStyle = GOLD;
   ctx.globalAlpha = 0.85;
