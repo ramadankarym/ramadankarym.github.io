@@ -825,7 +825,8 @@ async function main() {
  }
  const near = reelsWithin24h(all, epoch, tz);
  line += ` | reels within 24h: ${near}${near > MAX_REELS_24H ? ' (OVER META LIMIT 30)' : ''}`;
- if (post.cover) line += ' | cover ignored (Reels API has no cover parameter)';
+ if (post.cover) line += ` | cover ${absoluteImageUrl({ image: post.cover }, data) || '(مش موجود)'}`;
+ else line += ' | NO cover — هينزل بفريم من الفيديو';
  } else {
  line += ` | ${imageUrl ? 'photo ' + imageUrl : 'text only'}`;
  if (imageUrl && !/^https?:/i.test(post.image) && !existsSync(post.image)) {
@@ -941,8 +942,23 @@ async function main() {
  if (!post.video && !post.video_url) throw new Error('reel entry needs "video" (repo path) or "video_url"');
  const near = reelsWithin24h(all, epoch, tz);
  if (near > MAX_REELS_24H) throw new Error(`reel rate limit: ${near} entries within 24h (Meta allows ${MAX_REELS_24H})`);
- if (post.cover) console.log(' note: cover ignored, the Reels publishing API has no cover parameter');
  result = await createScheduledReel(pageId, post, epoch, publishNow);
+ // الغلاف: الـReels API مفيهوش باراميتر غلاف وقت النشر، بس بعد ما الفيديو يتعمل
+ // ينفع نثبّت صورة غلاف بـ/{video-id}/thumbnails (is_preferred=true).
+ if (post.cover && result?.id) {
+   const coverUrl = absoluteImageUrl({ image: post.cover }, data);
+   if (!coverUrl) console.log(`  NOCOVER ${post.id}: الغلاف مش موجود — ${post.cover}`);
+   else {
+     try {
+       const th = await graphPost(`${result.id}/thumbnails`, { source: coverUrl, is_preferred: 'true', access_token: TOKEN });
+       console.log(`  COVER ${post.id}: اتحط غلاف ${coverUrl}${th?.success === false ? ' (ميتا رجّعت success=false)' : ''}`);
+     } catch (e) {
+       console.log(`  COVER_FAIL ${post.id}: ${e.message} — الفيديو نزل بفريم`);
+     }
+   }
+ } else if (!post.cover) {
+   console.log(`  NOCOVER ${post.id}: مفيش cover في السطر — هينزل بفريم من الفيديو`);
+ }
  } else {
  const imageUrl = absoluteImageUrl(post, data);
  await waitForImage(imageUrl, label);

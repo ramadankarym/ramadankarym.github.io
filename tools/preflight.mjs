@@ -266,6 +266,26 @@ if (!PAGES_ONLY) {
   add('reel-caption', 'كل ريل في الطابور عنده كابشن (text أو description)', details.length === 0, details);
 }
 
+/* ---------- كل ريل/ريل انستجرام لسه ما اتنشرش لازم يكون له غلاف موجود ---------- */
+const NOW_MIN = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 16); // القاهرة UTC+2 (وبعض الصيف +3)
+{
+  const details = [];
+  let posts = [];
+  try { const q = JSON.parse(read('schedule/posts.json')); posts = Array.isArray(q) ? q : (q.posts || []); } catch (e) { /* الفحص اللي فوق بيبلّغ عنه */ }
+  const needCover = posts
+    .filter((e) => e && (e.kind === 'reel' || e.kind === 'ig_reel'))
+    .filter((e) => !['published', 'cancelled', 'canceled', 'example'].includes(String(e.status || 'pending')))
+    // السطور القديمة اللي عدّت خلاص مش بنطالبها بغلاف — القاعدة للسطور الجاية
+    .filter((e) => String(e.when || '') >= NOW_MIN)
+    .filter((e) => !e.cover);
+  if (needCover.length) details.push(`ريل من غير cover (الغلاف المعتمد): ${needCover.slice(0, 10).map((e) => e.id).join(', ')}`);
+  for (const e of posts.filter((x) => x && (x.kind === 'reel' || x.kind === 'ig_reel') && x.cover).slice(0, 30)) {
+    const rel = String(e.cover).replace(/^https?:\/\/[^/]+\//, '');
+    if (!existsSync(join(ROOT, rel))) details.push(`${e.id}: ملف الغلاف مش موجود — ${e.cover}`);
+  }
+  add('reel-cover', 'كل ريل لسه ما اتنشرش عنده غلاف معتمد موجود', details.length === 0, details);
+}
+
 /* ---------- المخرجات ---------- */
 const familyCount = new Map();
 for (const p of pages) familyCount.set(p.family, (familyCount.get(p.family) || 0) + 1);

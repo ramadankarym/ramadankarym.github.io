@@ -215,6 +215,11 @@ async function main() {
     }
   }
 
+  // تيك توك (عن طريق Buffer) بياخد فريم بزمن (thumbnailOffset) — مفيش باراميتر صورة غلاف.
+  // يعني الغلاف المعتمد لازم يبقى أول فريم في الفيديو نفسه.
+  if (entry.cover) {
+    console.log(`COVER_NOTE ${entry.id}: السطر عنده cover (${entry.cover}) بس TikTok publishing API مبياخدش صورة غلاف — الغلاف لازم يبقى أول فريم في الفيديو`);
+  }
   const assetId = await uploadVideo(entry.video, orgId);
   console.log(`asset ${assetId} uploaded for ${entry.video}`);
 
