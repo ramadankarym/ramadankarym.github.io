@@ -14,8 +14,9 @@ on:
     paths:
       - schedule/posts.json
   schedule:
-    # 14:00 UTC = 16:00 Cairo. GitHub reads cron in UTC and has no timezone option, so the
-    # UTC value is what runs and the Cairo time is only this comment. The run holds until
+    # 14:00 UTC = 16:00 Cairo. القيمة هنا UTC عن قصد: الكرون مكتوب UTC والكلام ده
+    # هو اللي بيشغّل. (GitHub بقى فيه timezone: من مارس ٢٠٢٦، وإحنا مش بنستخدمه هنا
+    # لأن السكربت نفسه بيحسب سلوت القاهرة.) The run holds until
     # the channel's 19:00 Cairo slot and posts then, so a late fire still lands before the
     # slot instead of missing it: every fire of the Facebook workflow so far arrived 2h53m
     # to 4h44m after its cron.

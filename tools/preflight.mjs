@@ -84,6 +84,8 @@ if (!PAGES_ONLY) {
   runGuard('sitemap-html', 'خريطة HTML فيها كل لينك في sitemap.xml', process.execPath, ['tools/sitemap/html.mjs', '--check']);
   runGuard('sitemap-lastmod-selftest', 'مولّد lastmod بياخد تواريخ git الحقيقية (fixture)', process.execPath, ['tools/sitemap/lastmod.mjs', '--self-test']);
   runGuard('ru-pages', 'فحص صفحات روسيا', process.execPath, ['tools/ru/check.mjs']);
+  runGuard('cron-timezone', 'كل وركفلو بوقت بيقول توقيته صريح (timezone أو تعليق UTC)', process.execPath, ['tools/workflows/cron-timezone.mjs']);
+  runGuard('cron-timezone-selftest', 'فحص توقيت الكرون بيمسك وركفلو بلا توقيت معلن (fixture)', process.execPath, ['tools/workflows/cron-timezone.mjs', '--self-test']);
 }
 
 /* ---------- ٢) الستايل المشترك: نفس الملف بنفس النسخة في كل صفحة ---------- */
