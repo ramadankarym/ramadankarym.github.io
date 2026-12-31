@@ -788,3 +788,12 @@
 - **الفحص:** بوابة التسليم — `gate.py: captions`
 - **كود الفحص:** captions
 - **مين لاقاه:** البوابة (تلقائي)
+
+## ٦٧ — ٢٠٢٦-١٢-٣١ — دفع مباشر على `main` بلا مراجعة ولا فحوصات
+- **المنطقة:** أتمتة
+- **إيه اللي حصل:** أمر واحد فيه `git add && commit && push` اتنفّذ والشجرة واقفة على `main`، فالـcommit `49c5d38` طلع على `main` مباشرة، وجيت هَب قال `Bypassed rule violations — 2 of 2 required status checks are expected`. مفيش مراجعة ومفيش فحوصات.
+- **السبب الحقيقي:** مفيش حاجز تقني يمنع الدفع على `main`؛ القاعدة كانت مكتوبة في المحادثة بس.
+- **الإصلاح:** `.githooks/pre-push` بيرفض أي دفع لـ`refs/heads/main` إلا بـ`ALLOW_MAIN_PUSH=1`، والتفعيل `git config core.hooksPath .githooks` متوثّق في `AGENTS.md`.
+- **الحالة:** اتصلح.
+- **الفحص:** `.githooks/pre-push`
+- **مين لاقاه:** المهندس (بنفسه)

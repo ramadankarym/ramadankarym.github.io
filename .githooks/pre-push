@@ -1,0 +1,12 @@
+#!/bin/sh
+# حاجز تقني: مفيش دفع مباشر على main (ERROR-LOG ٦٧).
+# استثناء واعٍ فقط: ALLOW_MAIN_PUSH=1 git push ...
+if [ "$ALLOW_MAIN_PUSH" = "1" ]; then exit 0; fi
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main)
+      echo "✗ ممنوع الدفع على main مباشرة — افتح فرع وPR." >&2
+      exit 1;;
+  esac
+done
+exit 0
