@@ -50,6 +50,11 @@
    "path": "yt_cover_1228_1280x720.png",
    "kind": "image",
    "sha256": "08f9198b4fc2d7f518865ddb52e3cc0770431ad749dedd19578966befbdbf045"
+  },
+  {
+   "path": "yt_cover_1228_1080x1920.png",
+   "kind": "image",
+   "sha256": "40c911a4647788de37911aca39f15b21d7edcdb13c017c2fc7733878bf9985fc"
   }
  ],
  "caption_file": "cap_2045_reel.txt",
