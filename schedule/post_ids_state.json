@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T19:10:00+02:00",
+  "updated_at": "2026-12-31T09:54:03.046Z",
   "note": "Post ids confirmed live against the Graph API. This file is the source of truth for ids when posts.json still says pending: the run on 2026-12-20 could not push its id write-back because GitHub rejected the bot push (GH013, required status checks).",
   "items": {
     "2026-12-20-1900-story": {
@@ -428,6 +428,22 @@
       "permalink": "https://www.tiktok.com/@ramadankarym/video/7725193237190741255",
       "note": "Buffer 6b356349bb0f54f22d7bd39c — البوست القديم 6b34e67befeef029caff8b7f اتمسح قبل ما ينزل (كان بفيديو وكابشن قديمين).",
       "verified": "TikTok video id timestamp = 2026-12-30 20:15 UTC"
+    },
+    "2026-12-31-2045-reel": {
+      "post_id": "1190159006833464",
+      "platform": "facebook",
+      "kind": "reel",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-31T18:45:00.000Z",
+      "recorded_at": "2026-12-31T09:53:29.275Z"
+    },
+    "2026-12-31-2120-card": {
+      "post_id": "1220835733631915",
+      "platform": "facebook",
+      "kind": "photo",
+      "status": "scheduled",
+      "scheduled_for_utc": "2026-12-31T19:20:00.000Z",
+      "recorded_at": "2026-12-31T09:54:03.046Z"
     }
   }
 }
