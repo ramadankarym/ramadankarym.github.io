@@ -1,36 +1,38 @@
 #!/usr/bin/env node
-// حارس السلوت — نسخة ٢ (قرار Main ٣١ ديسمبر ٢٠٢٦ ٧:٠٨ م).
+// حارس السلوت — نسخة ٣ (مراجعة ٣١ ديسمبر ٢٠٢٦: cap + marker + PUBLISH_NOW + قراءة الحالة الأول).
 //
-// النسخة ١ كانت بتنذّر قبل السلوت بـ٢٠ دقيقة وخلاص. النهاردة اتأكد إن ده مش كفاية:
-// كرون جيت هَب وصّل ٢ من ٢٨٨ تشغيل للحارس، والستوري ٧م كان هيفوت لولا dispatch يدوي.
+// النسخة ١ كانت بتنذّر قبل السلوت بس. النسخة ٢ بقت تعمل dispatch، بس المراجع لقى
+// تلات عيوب حقيقية: الإنقاذ بيبعت dispatch من غير PUBLISH_NOW (فأي سطر فيسبوك متأخر
+// أكتر من ١١ دقيقة بيترفض)، مفيش سقف تأخير ولا منع تكرار (كرون كل ٥ دقايق = ٢٦
+// dispatch و٢٦ Issue)، والحالة كانت بتتقرا من ملف محلي بايت (آخر كتابة ٢٠ ديسمبر).
 //
-// النسخة دي بتعمل تلات حاجات:
-//   ١. قبل السلوت بـ٢٠ دقيقة: ALERT لو السطر لسه مش مجدول ولا منشور (زي الأول).
-//   ٢. بعد السلوت بـ٥ دقايق ولسه مش منشور: **بتعمل dispatch** للـworkflow الصح
-//      بـ`only=<id>` و`dry_run=false` — إنقاذ تلقائي بدل ما السلوت يضيع.
-//   ٣. بعد ٣ دقايق: بتقرا سجل الحالة من فرع `state/post-ids` تاني، ولو لسه مش منشور
-//      بتفتح Issue بالنتيجة. يعني البلاغ بيقول «اتصرف ولا لأ»، مش «خد بالك».
-//
-// الأنواع: facebook (story/reel/photo/feed/link) · instagram (ig_reel/ig_post/ig_card).
-// تيك توك مش قابل للdispatch (بينشر من Buffer) — بيتسجل في البلاغ بس.
+// النسخة دي:
+//   ١. بتقرا `state/post-ids` من الـAPI **قبل** أي تصنيف. لو مش قادرة تقرا → بتقع
+//      بصوت عالي (exit 4) بدل ما تصنّف على العمياني.
+//   ٢. بتصنّف: alert (قبل السلوت) · rescue (فات ≤ السقف وله workflow) ·
+//      manual (فات أكتر من السقف، أو نوع مش قابل للdispatch، أو اتبعتله dispatch قبل كده).
+//   ٣. الـdispatch بيبعت `dry_run=false` + `only=<id>` + `publish_now=true`.
+//   ٤. بعد الـdispatch بيكتب علامة في `schedule/slot_guard_state.json` على فرع
+//      `state/post-ids` — نفس السطر ما بيتبعتله dispatch تاني (مرة واحدة بس).
+//   ٥. بعد ٣ دقايق بيعيد القراءة ويبلّغ بالنتيجة.
 //
 // التشغيل: node scripts/slot-guard.mjs [--issue] [--self-test]
-// اختبارات: --self-test (من غير شبكة ولا dispatch)
 import { readFileSync, existsSync, appendFileSync } from 'node:fs';
 
 const WINDOW_MIN = Number(process.env.SLOT_WINDOW_MIN || 20);
 const GRACE_MIN = Number(process.env.SLOT_GRACE_MIN || 5);
+const MAX_LATE_MIN = Number(process.env.SLOT_MAX_LATE_MIN || 45);
 const RECHECK_SEC = Number(process.env.SLOT_RECHECK_SEC || 180);
 const FILE = process.env.SLOT_FILE || 'schedule/posts.json';
 const STATE = process.env.SLOT_STATE || 'schedule/post_ids_state.json';
 const STATE_BRANCH = process.env.SLOT_STATE_BRANCH || 'state/post-ids';
 const STATE_PATH = 'schedule/post_ids_state.json';
-// مرجع الـdispatch — main في التشغيل الحقيقي، وفرع للتجربة
+const GUARD_PATH = 'schedule/slot_guard_state.json';
 const DISPATCH_REF = process.env.SLOT_DISPATCH_REF || 'main';
+// SLOT_DRY=true: يقول هيعمل إيه من غير dispatch ومن غير كتابة علامة (للقياس والمراجعة)
+const DRY = process.env.SLOT_DRY === 'true';
 
-// الحالات اللي معناها «مش محتاج إنقاذ»
 const READY = new Set(['scheduled', 'published', 'canceled', 'example']);
-// الحالات اللي معناها «خلص خلاص»
 const DONE = new Set(['published', 'canceled', 'example']);
 
 export function localToEpochSeconds(local, tz) {
@@ -48,7 +50,6 @@ export function localToEpochSeconds(local, tz) {
   return Math.floor((asUTC - (seen - asUTC)) / 1000);
 }
 
-// الـworkflow المسؤول عن النوع، أو null لو مش قابل للdispatch
 export function workflowFor(kind) {
   const k = String(kind || '').toLowerCase();
   if (k === 'ig_reel' || k === 'ig_post' || k === 'ig_card') return 'instagram-posts.yml';
@@ -58,12 +59,19 @@ export function workflowFor(kind) {
   return null;
 }
 
-// بيفرز السطور لـ: alerts (قبل السلوت) و overdue (فات وقته ولسه مش منشور)
+// بيرجّع {alerts, rescue, manual}
+//   alerts  = سلوت جاي خلال النافذة ولسه مش جاهز
+//   rescue  = فات ≤ السقف وله workflow → ينفع dispatch
+//   manual  = فات أكتر من السقف، أو نوع مش قابل للdispatch، أو اتبعتله dispatch قبل كده
 export function classify(posts, state, now, tz, opts = {}) {
   const windowMin = opts.windowMin ?? WINDOW_MIN;
   const graceMin = opts.graceMin ?? GRACE_MIN;
+  const maxLateMin = opts.maxLateMin ?? MAX_LATE_MIN;
+  const dispatched = opts.dispatched || {};
   const alerts = [];
-  const overdue = [];
+  const rescue = [];
+  const manual = [];
+
   for (const p of posts) {
     const epoch = localToEpochSeconds(p.when, tz);
     if (!Number.isFinite(epoch)) continue;
@@ -71,9 +79,8 @@ export function classify(posts, state, now, tz, opts = {}) {
     const status = String(rec.status || p.status || 'pending');
     const postId = rec.post_id || p.post_id;
     const ahead = epoch - now;
-    const late = -ahead; // ثواني بعد السلوت
+    const late = -ahead;
 
-    // ١) قبل السلوت: إنذار زي النسخة الأولى
     if (ahead > 0 && ahead <= windowMin * 60) {
       const ready = READY.has(status) || Boolean(postId) || p.publish_now === true;
       if (!ready) {
@@ -83,16 +90,35 @@ export function classify(posts, state, now, tz, opts = {}) {
       continue;
     }
 
-    // ٢) بعد السلوت: فات وقته ولسه مش منشور
     if (ahead < 0 && late >= graceMin * 60) {
       if (DONE.has(status) || p.publish_now === true) continue;
-      // «scheduled» على فيسبوك = ميتا هينشره في وقته، مش محتاج إنقاذ
       if (status === 'scheduled') continue;
-      overdue.push({ id: p.id, when: p.when, kind: p.kind || '?', status,
-        note: `فات من ${Math.round(late / 60)} دقيقة`, workflow: workflowFor(p.kind) });
+      const lateMin = Math.round(late / 60);
+      const wf = workflowFor(p.kind);
+      const base = { id: p.id, when: p.when, kind: p.kind || '?', status, lateMin, workflow: wf,
+        note: `فات من ${lateMin} دقيقة` };
+      if (dispatched[p.id]) {
+        manual.push({ ...base, reason: `اتبعتله dispatch قبل كده (${dispatched[p.id].at || '?'}) — مش بنكررها` });
+        continue;
+      }
+      if (lateMin > maxLateMin) {
+        manual.push({ ...base, reason: `فات أكتر من ${maxLateMin} دقيقة — مش بننشر متأخر كده تلقائيًا` });
+        continue;
+      }
+      if (!wf) {
+        manual.push({ ...base, reason: 'النوع مش قابل للdispatch (بينشر من بره GitHub)' });
+        continue;
+      }
+      rescue.push(base);
     }
   }
-  return { alerts, overdue };
+  return { alerts, rescue, manual };
+}
+
+export function dispatchInputs(workflow, id) {
+  const inputs = { dry_run: 'false', publish_now: 'true' };
+  if (workflow === 'schedule-facebook-posts.yml' || workflow === 'instagram-posts.yml') inputs.only = id;
+  return inputs;
 }
 
 async function api(path, opts = {}) {
@@ -116,9 +142,7 @@ async function api(path, opts = {}) {
 }
 
 export async function dispatchWorkflow(workflow, id) {
-  const inputs = { dry_run: 'false' };
-  if (workflow === 'schedule-facebook-posts.yml') inputs.only = id;
-  if (workflow === 'instagram-posts.yml') inputs.only = id;
+  const inputs = dispatchInputs(workflow, id);
   await api(`/actions/workflows/${workflow}/dispatches`, {
     method: 'POST',
     body: JSON.stringify({ ref: DISPATCH_REF, inputs }),
@@ -126,28 +150,44 @@ export async function dispatchWorkflow(workflow, id) {
   return { workflow, inputs };
 }
 
-// بيقرا سجل الحالة من فرع الحالة نفسه (اللي الـworkflows بيكتبوا عليه)
-export async function readStateFromBranch() {
-  const token = process.env.GITHUB_TOKEN;
-  const repo = process.env.GITHUB_REPOSITORY;
-  if (!token || !repo) return null;
+async function readBranchFile(path) {
   try {
-    const j = await api(`/contents/${STATE_PATH}?ref=${encodeURIComponent(STATE_BRANCH)}`);
-    const text = Buffer.from(j.content, 'base64').toString('utf8');
-    const parsed = JSON.parse(text);
-    return parsed.items || parsed.ids || parsed || {};
+    const j = await api(`/contents/${path}?ref=${encodeURIComponent(STATE_BRANCH)}`);
+    if (!j || !j.content) return { json: null, sha: null };
+    return { json: JSON.parse(Buffer.from(j.content, 'base64').toString('utf8')), sha: j.sha };
   } catch (e) {
-    console.log(`مش قادر أقرا سجل الحالة من ${STATE_BRANCH}: ${e.message}`);
-    return null;
+    if (String(e.message).includes('404')) return { json: null, sha: null };
+    throw e;
   }
+}
+
+export async function readStateFromBranch() {
+  const f = await readBranchFile(STATE_PATH);
+  const parsed = f.json;
+  if (!parsed) return null;
+  return parsed.items || parsed.ids || parsed || {};
+}
+
+async function readGuardState() {
+  const f = await readBranchFile(GUARD_PATH);
+  const j = f.json || {};
+  return { dispatched: j.dispatched || {}, sha: f.sha };
+}
+
+async function writeGuardState(state, sha) {
+  const body = JSON.stringify(state, null, 1) + '\n';
+  const payload = {
+    message: `slot-guard: علامة dispatch (${Object.keys(state.dispatched || {}).length} سطر)`,
+    content: Buffer.from(body, 'utf8').toString('base64'),
+    branch: STATE_BRANCH,
+  };
+  if (sha) payload.sha = sha;
+  await api(`/contents/${GUARD_PATH}`, { method: 'PUT', body: JSON.stringify(payload) });
 }
 
 async function openIssue(title, body) {
   try {
-    const issue = await api('/issues', {
-      method: 'POST',
-      body: JSON.stringify({ title, body }),
-    });
+    const issue = await api('/issues', { method: 'POST', body: JSON.stringify({ title, body }) });
     if (issue?.html_url) console.log(`ISSUE ${issue.html_url}`);
   } catch (e) {
     console.log(`فتح الـIssue فشل: ${e.message} — البلاغ في اللوج بس`);
@@ -160,72 +200,97 @@ async function main() {
   const data = JSON.parse(readFileSync(FILE, 'utf8'));
   const posts = Array.isArray(data) ? data : data.posts || [];
   const tz = (Array.isArray(data) ? null : data.timezone) || 'Africa/Cairo';
-  let state = {};
-  if (existsSync(STATE)) {
-    try {
-      const j = JSON.parse(readFileSync(STATE, 'utf8'));
-      state = j.items || j.ids || j || {};
-    } catch { state = {}; }
-  }
-
   const now = process.env.SLOT_NOW
     ? Math.floor(new Date(process.env.SLOT_NOW).getTime() / 1000)
     : Math.floor(Date.now() / 1000);
 
-  const { alerts, overdue } = classify(posts, state, now, tz);
+  // ١) الحالة من فرع الحالة قبل أي تصنيف — ملف محلي بايت = تصنيف غلط
+  const state = await readStateFromBranch();
+  if (!state) {
+    console.log(`FAIL مش قادر أقرا ${STATE_PATH} من ${STATE_BRANCH} — مش هصنّف على العمياني`);
+    process.exit(4);
+  }
+  console.log(`STATE ${Object.keys(state).length} سطر من ${STATE_BRANCH}`);
+
+  let guard = { dispatched: {}, sha: null };
+  try { guard = await readGuardState(); } catch (e) { console.log(`تحذير: علامة الحارس مش مقروءة (${e.message})`); }
+
+  const { alerts, rescue, manual } = classify(posts, state, now, tz, { dispatched: guard.dispatched });
   const wantIssue = process.argv.includes('--issue');
   const lines = [];
   let exitCode = 0;
 
+  for (const a of alerts) {
+    const line = `${a.id} | ${a.when} | ${a.kind} | الحالة: ${a.status} | ${a.note}`;
+    lines.push(`إنذار: ${line}`);
+  }
   if (alerts.length) {
-    console.log(`ALERT ${alerts.length} سلوت في الخطر خلال ${WINDOW_MIN} دقيقة:`);
-    for (const a of alerts) {
-      const line = `${a.id} | ${a.when} | ${a.kind} | الحالة: ${a.status} | ${a.note}`;
-      console.log('  ' + line);
-      lines.push(line);
-    }
+    console.log(`ALERT ${alerts.length} سلوت في الخطر خلال ${WINDOW_MIN} دقيقة`);
     exitCode = 2;
   }
 
-  const dispatchable = overdue.filter((o) => o.workflow);
-  const manual = overdue.filter((o) => !o.workflow);
+  for (const m of manual) {
+    const line = `${m.id} | ${m.when} | ${m.kind} | ${m.note} — ${m.reason}`;
+    console.log(`MANUAL ${line}`);
+    lines.push(`يدوي: ${line}`);
+    if (!exitCode) exitCode = 2;
+  }
 
-  if (dispatchable.length) {
-    console.log(`LATE ${dispatchable.length} سلوت فات وقته ولسه مش منشور — بنبعت dispatch:`);
-    const dispatched = [];
-    for (const o of dispatchable) {
-      const line = `${o.id} | ${o.when} | ${o.kind} | الحالة: ${o.status} | ${o.note}`;
-      try {
-        const d = await dispatchWorkflow(o.workflow, o.id);
-        console.log(`  DISPATCH ${o.id} -> ${d.workflow} ${JSON.stringify(d.inputs)}`);
-        dispatched.push({ ...o, ok: true });
-      } catch (e) {
-        console.log(`  DISPATCH_FAIL ${o.id} -> ${o.workflow}: ${e.message}`);
-        dispatched.push({ ...o, ok: false, error: e.message });
+  if (rescue.length) {
+    console.log(`LATE ${rescue.length} سلوت فات وقته ولسه مش منشور — بنبعت dispatch:`);
+    const done = [];
+    for (const r of rescue) {
+      if (DRY) {
+        console.log(`  DRY-DISPATCH ${r.id} -> ${r.workflow} ${JSON.stringify(dispatchInputs(r.workflow, r.id))}`);
+        lines.push(`DRY فات: ${r.id} | ${r.when} | ${r.kind} | ${r.note}`);
+        continue;
       }
-      lines.push(`فات: ${line}`);
+      try {
+        const d = await dispatchWorkflow(r.workflow, r.id);
+        console.log(`  DISPATCH ${r.id} -> ${d.workflow} ${JSON.stringify(d.inputs)}`);
+        done.push({ ...r, ok: true });
+        guard.dispatched[r.id] = {
+          at: new Date(now * 1000).toISOString(),
+          workflow: r.workflow,
+          late_min: r.lateMin,
+        };
+        lines.push(`فات: ${r.id} | ${r.when} | ${r.kind} | ${r.note} — اتبعت dispatch`);
+      } catch (e) {
+        console.log(`  DISPATCH_FAIL ${r.id} -> ${r.workflow}: ${e.message}`);
+        done.push({ ...r, ok: false, error: e.message });
+        lines.push(`فات: ${r.id} — dispatch فشل: ${e.message}`);
+        exitCode = 3;
+      }
     }
 
-    if (dispatched.some((d) => d.ok)) {
+    // ٢) العلامة تتكتب قبل الانتظار — لو التشغيل اتقطع، السطر مش هيتكرر
+    if (DRY) {
+      console.log('DRY: مفيش كتابة علامة ومفيش انتظار');
+    } else {
+      try {
+        await writeGuardState({ dispatched: guard.dispatched, updated_at: new Date(now * 1000).toISOString() }, guard.sha);
+        console.log(`MARK ${Object.keys(guard.dispatched).length} سطر في ${GUARD_PATH}`);
+      } catch (e) {
+        console.log(`تحذير: كتابة علامة الحارس فشلت (${e.message}) — ممكن يتكرر dispatch`);
+      }
+    }
+
+    if (!DRY && done.some((d) => d.ok)) {
       console.log(`بستنى ${RECHECK_SEC} ثانية وأعيد القراءة من ${STATE_BRANCH}...`);
       await sleep(RECHECK_SEC);
       const fresh = await readStateFromBranch();
       if (fresh) {
-        const still = dispatched.filter((d) => {
-          const rec = fresh[d.id] || {};
-          const st = String(rec.status || 'pending');
-          return d.ok && !DONE.has(st);
-        });
-        for (const d of dispatched) {
+        const still = [];
+        for (const d of done) {
           const rec = fresh[d.id] || {};
           const st = String(rec.status || 'pending');
           console.log(`  RECHECK ${d.id}: ${st}${rec.post_id ? ' · ' + rec.post_id : ''}`);
           lines.push(`إعادة فحص ${d.id}: ${st}${rec.post_id ? ' · ' + rec.post_id : ''}`);
+          if (d.ok && !DONE.has(st)) still.push(d.id);
         }
         if (still.length) {
           exitCode = 3;
-          const msg = `الحارس شغّل dispatch لـ${still.length} سلوت ولسه مش منشور بعد ${Math.round(RECHECK_SEC / 60)} دقايق: ` +
-            still.map((s) => s.id).join('، ');
+          const msg = `dispatch اتبعت لـ${still.length} سلوت ولسه مش منشور: ${still.join('، ')}`;
           console.log(`FAIL ${msg}`);
           lines.push(msg);
         } else {
@@ -235,19 +300,7 @@ async function main() {
         exitCode = 3;
         lines.push('مش قادر أتحقق من نتيجة الـdispatch (سجل الحالة مش مقروء)');
       }
-    } else {
-      exitCode = 3;
     }
-  }
-
-  if (manual.length) {
-    console.log(`MANUAL ${manual.length} سلوت فات وقته ومش قابل للdispatch:`);
-    for (const o of manual) {
-      const line = `${o.id} | ${o.when} | ${o.kind} | الحالة: ${o.status} | ${o.note} — محتاج تدخل بشري`;
-      console.log('  ' + line);
-      lines.push(line);
-    }
-    if (!exitCode) exitCode = 2;
   }
 
   const out = process.env.GITHUB_OUTPUT;
@@ -255,7 +308,7 @@ async function main() {
 
   if (lines.length && wantIssue) {
     await openIssue(
-      `حارس السلوت: ${dispatchable.length ? 'dispatch تلقائي' : 'سلوت في الخطر'} — ${new Date(now * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC`,
+      `حارس السلوت: ${rescue.length ? 'dispatch تلقائي' : 'سلوت محتاج تدخل'} — ${new Date(now * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC`,
       [
         'الحارس لقى سطور محتاجة تصرف:',
         '',
@@ -263,14 +316,14 @@ async function main() {
         ...lines,
         '```',
         '',
-        dispatchable.length
-          ? 'اتبعث dispatch للـworkflow المسؤول، والنتيجة فوق في سطر RECHECK.'
-          : 'مفيش dispatch ممكن له النوع ده — محتاج تدخل بشري.',
+        rescue.length
+          ? 'اتبعث dispatch (publish_now=true) للـworkflow المسؤول، والنتيجة فوق في سطر RECHECK.'
+          : 'مفيش dispatch اتبعت — السطور دي محتاجة تدخل بشري.',
       ].join('\n'),
     );
   }
 
-  if (!lines.length) console.log(`OK: مفيش سلوت في الخطر ولا سلوت فات وقته`);
+  if (!lines.length) console.log('OK: مفيش سلوت في الخطر ولا سلوت فات وقته');
   process.exit(exitCode);
 }
 
@@ -280,6 +333,7 @@ function selfTest() {
   const tz = 'Africa/Cairo';
   const cases = [];
   const t = (name, ok) => cases.push([name, ok]);
+  const now = Math.floor(Date.UTC(2026, 11, 31, 18, 0, 0) / 1000); // 20:00 القاهرة
 
   t('facebook: story/reel/photo/feed', ['story', 'reel', 'photo', 'feed'].every(
     (k) => workflowFor(k) === 'schedule-facebook-posts.yml'));
@@ -288,37 +342,43 @@ function selfTest() {
   t('tiktok مش قابل للdispatch', workflowFor('tiktok') === null);
   t('نوع مجهول مش قابل للdispatch', workflowFor('podcast') === null);
 
-  // سلوت فات من ٧ دقايق ولسه pending → لازم يتلقط كـoverdue مع الـworkflow الصح
-  const now = Math.floor(Date.UTC(2026, 11, 31, 18, 0, 0) / 1000); // 20:00 القاهرة
+  // الـdispatch بيبعت publish_now=true (كان ناقص = السطر المتأخر بيترفض)
+  t('dispatch بيبعت publish_now=true', dispatchInputs('schedule-facebook-posts.yml', 'x').publish_now === 'true');
+  t('dispatch بيبعت only', dispatchInputs('schedule-facebook-posts.yml', 'x').only === 'x');
+
   const posts = [
-    { id: 'ig', when: '2026-12-31T19:45', kind: 'ig_reel', status: 'pending' },
-    { id: 'fb', when: '2026-12-31T19:20', kind: 'photo', status: 'pending' },
+    { id: 'ig', when: '2026-12-31T19:45', kind: 'ig_reel', status: 'pending' },   // فات ١٥ د
+    { id: 'fb', when: '2026-12-31T19:20', kind: 'photo', status: 'pending' },     // فات ٤٠ د
+    { id: 'old', when: '2026-12-31T18:30', kind: 'reel', status: 'pending' },     // فات ٩٠ د → فوق السقف
     { id: 'done', when: '2026-12-31T19:00', kind: 'story', status: 'published' },
     { id: 'sched', when: '2026-12-31T19:00', kind: 'reel', status: 'scheduled' },
     { id: 'fresh', when: '2026-12-31T19:57', kind: 'reel', status: 'pending' },
     { id: 'tt', when: '2026-12-31T19:30', kind: 'tiktok', status: 'pending' },
   ];
   const r = classify(posts, {}, now, tz);
-  const ids = r.overdue.map((o) => o.id).sort().join(',');
-  t('السلوتات الفايتة: ig,fb,tt (والمجدول/المنشور/اللي لسه وقته لأ)', ids === 'fb,ig,tt');
-  t('ig_reel → instagram-posts', r.overdue.find((o) => o.id === 'ig')?.workflow === 'instagram-posts.yml');
-  t('photo → schedule-facebook-posts', r.overdue.find((o) => o.id === 'fb')?.workflow === 'schedule-facebook-posts.yml');
-  t('tiktok من غير workflow (تدخل بشري)', r.overdue.find((o) => o.id === 'tt')?.workflow === null);
-  t('مفيش alert لسلوت فات (الـalert للقبل بس)', r.alerts.length === 0);
+  const ids = r.rescue.map((o) => o.id).sort().join(',');
+  t('الإنقاذ: ig,fb بس (old فوق السقف، tt مش قابل، done/sched/fresh لأ)', ids === 'fb,ig');
+  t('old في manual بسبب السقف', r.manual.some((m) => m.id === 'old' && /أكتر من/.test(m.reason)));
+  t('tt في manual (مش قابل للdispatch)', r.manual.some((m) => m.id === 'tt' && /بره GitHub/.test(m.reason)));
+  t('ig_reel → instagram-posts', r.rescue.find((o) => o.id === 'ig')?.workflow === 'instagram-posts.yml');
 
-  // إنذار قبل السلوت: سلوت بعد ١٠ دقايق ولسه pending
-  const r2 = classify([{ id: 'soon', when: '2026-12-31T20:10', kind: 'reel', status: 'pending' }], {}, now, tz);
-  t('قبل السلوت بـ١٠ دقايق → alert', r2.alerts.length === 1 && r2.alerts[0].id === 'soon');
-  t('ومش overdue', r2.overdue.length === 0);
+  // سطر اتبعتله dispatch قبل كده → manual، مش rescue
+  const r2 = classify(posts, {}, now, tz, { dispatched: { fb: { at: '2026-12-31T17:55:00Z' } } });
+  t('علامة dispatch قديمة = manual (منع التكرار)', r2.manual.some((m) => m.id === 'fb' && /اتبعتله/.test(m.reason))
+    && !r2.rescue.some((o) => o.id === 'fb'));
 
-  // سلوت فات من دقيقتين بس (جوّه الـgrace) → مش overdue
-  const r3 = classify([{ id: 'g', when: '2026-12-31T19:58', kind: 'reel', status: 'pending' }], {}, now, tz);
-  t('فات دقيقتين (جوّه ٥ دقايق سماح) → مش overdue', r3.overdue.length === 0);
+  // قبل السلوت بـ١٠ دقايق → alert بس
+  const r3 = classify([{ id: 'soon', when: '2026-12-31T20:10', kind: 'reel', status: 'pending' }], {}, now, tz);
+  t('قبل السلوت → alert', r3.alerts.length === 1 && r3.rescue.length === 0);
 
-  // حالة scheduled في السجل بتوقف الإنقاذ حتى لو فات الوقت
-  const r4 = classify([{ id: 's', when: '2026-12-31T19:00', kind: 'reel', status: 'pending' }],
+  // جوّه الـgrace (فات دقيقتين) → ولا حاجة
+  const r4 = classify([{ id: 'g', when: '2026-12-31T19:58', kind: 'reel', status: 'pending' }], {}, now, tz);
+  t('فات دقيقتين (جوّه ٥) → مش rescue', r4.rescue.length === 0);
+
+  // scheduled في السجل → مش بيتلمس
+  const r5 = classify([{ id: 's', when: '2026-12-31T19:00', kind: 'reel', status: 'pending' }],
     { s: { status: 'scheduled', post_id: '1' } }, now, tz);
-  t('سجل الحالة scheduled → مش overdue', r4.overdue.length === 0);
+  t('سجل scheduled → مش rescue', r5.rescue.length === 0);
 
   let failed = 0;
   for (const [name, ok] of cases) {

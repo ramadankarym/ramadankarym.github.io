@@ -12,6 +12,8 @@ permissions:
   issues: write
   # الحارس بينقذ السلوت بنفسه: بيبعت workflow_dispatch للـworkflow المسؤول
   actions: write
+  # وبيحط علامة «اتبعتله dispatch» في schedule/slot_guard_state.json على فرع الحالة
+  contents: write
 
 concurrency:
   group: slot-guard
