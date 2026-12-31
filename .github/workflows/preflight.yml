@@ -44,6 +44,10 @@ jobs:
         run: node tools/preflight.mjs
       - name: اختبارات فحص اللي بيتنشر
         run: node tools/sitemap/check-published-tests.mjs
+      # اختبارات البوابة كانت بتتشغّل بالإيد بس، فتعديل في gate.py بيعدّي وهو كاسر
+      # حالاتها (حصل مع تعديل عدّ الكابشنات ٣١ ديسمبر). بقت جزء من الفحص.
+      - name: اختبارات البوابة (gate-tests)
+        run: python3 tools/gate-tests.py
       - name: التشيك ليست
         if: github.event_name == 'pull_request'
         env:
