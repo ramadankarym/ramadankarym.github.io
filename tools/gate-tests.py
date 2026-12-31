@@ -290,6 +290,26 @@ case("من غير voice.lines = مش منطبق", True,
      lambda: gate.check_endhold(
          Path("."), {"files": [{"kind": "video", "path": "reel.mp4"}]}).ok)
 
+def _endhold_broken_media():
+    """ffprobe بيفشل على ملف مش وسائط — لازم FAIL مش تخطي صامت."""
+    import tempfile as _tf
+    pkg = Path(_tf.mkdtemp(prefix="gate_endhold_"))
+    (pkg / "reel.mp4").write_bytes(b"not a video at all")
+    r = gate.check_endhold(pkg, {"voice": {"lines": [[0.0, 16.7]]},
+                                 "files": [{"kind": "video", "path": "reel.mp4"}]})
+    return r.ok is False and r.fatal is True
+
+case("ffprobe بيفشل على الريل = FAIL (مش تخطي)", True, _endhold_broken_media)
+
+def _endhold_missing_reel():
+    import tempfile as _tf
+    pkg = Path(_tf.mkdtemp(prefix="gate_endhold2_"))
+    r = gate.check_endhold(pkg, {"voice": {"lines": [[0.0, 16.7]]},
+                                 "files": [{"kind": "video", "path": "reel.mp4"}]})
+    return r.ok is False and r.fatal is True
+
+case("الريل مش موجود في الباقة = FAIL (مش تخطي)", True, _endhold_missing_reel)
+
 
 # ---- اللوجو: مش بيتخطى في صمت ----
 
