@@ -63,6 +63,38 @@ function extractCounters(html) {
   return {found, unknown};
 }
 
+/* اختبار ذاتي: كل شكل عدّاد لازم يتقرا، والرقم القديم لازم يقع. */
+if (process.argv.includes('--self-test')) {
+  const cases = [
+    ['<b data-days-left>39</b>', 'number', 39],
+    ['<span id="days">٣٩</span>', 'number', 39],
+    ['<span id="rk-days">51</span>', 'number', 51],
+    ['<span id="rk-days">—</span>', 'empty', null],
+    ['<span id="some-future-days-widget">12</span>', 'number', 12],
+    ['<span id="rk-days">قريب</span>', 'unknown', null],
+  ];
+  let ok = 0;
+  for (const [html, kind, val] of cases) {
+    const {found, unknown} = extractCounters(html);
+    const got = unknown.length ? 'unknown' : (found[0] && found[0].empty ? 'empty' : 'number');
+    const num = found[0] && !found[0].empty ? Number(digits(found[0].raw)) : null;
+    const pass = got === kind && (kind !== 'number' || num === val);
+    console.log(`${pass ? '✓' : '✗'} ${html} → ${got}${num !== null ? ' ' + num : ''}`);
+    if (!pass) process.exit(1);
+    ok++;
+  }
+  /* الحالة اللي كسرت الموقع: رقم قديم في صفحة برّه days/ */
+  const stale = '<html><body><h1>موعد رمضان</h1><span id="rk-days">51</span></body></html>';
+  const {found} = extractCounters(stale);
+  const staleNum = found.length ? Number(digits(found[0].raw)) : null;
+  const wouldFail = staleNum === null || Math.abs(staleNum - expected) > TOL;
+  console.log(`${wouldFail ? '✓' : '✗'} رقم قديم خارج days/ (${staleNum} ضد المتوقع ${expected}) بيسقط الفحص`);
+  if (!wouldFail) process.exit(1);
+  ok++;
+  console.log(`كل حالات الاختبار الذاتي (${ok}) عدّت`);
+  process.exit(0);
+}
+
 const rows = [];
 const shapes = new Set();
 const unknown = [];
