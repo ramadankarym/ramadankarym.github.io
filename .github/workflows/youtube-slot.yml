@@ -1,0 +1,63 @@
+name: YouTube slot — هل شورت النهاردة اترفع؟
+
+# الرفع على يوتيوب يدوي: مفيش YouTube publisher في الـActions. يوم ٢٧ ديسمبر ٢٠٢٦ الباقة
+# اتبعتت واتعتمدت، وفيسبوك وتيك توك نزلوا، والشورت ما اترفعش — والفجوة كسرت توزيع خلاصة
+# Shorts (٣٦٥ مشاهدة فردي يوم ٢٥ مقابل ٢ يوم ٢٨).
+#
+# حارس السلوتات بيفتح Issue قبل الموعد للسلوتات المسجلة في posts.json، والشورت اليدوي
+# مالوش مدخل هناك ومش بيتفحص بعد الموعد. الـjob ده بيسدّ الفجوة: بيقرا الـfeed العام
+# للقناة بعد موعد السلوت، ولو مفيش فيديو بتاريخ اليوم بيفتح Issue في نفس الليلة.
+#
+# من غير أي توكن ومن غير OAuth ومن غير أسرار: الـfeed عام (RSS) ومفيش أي كتابة على
+# أي منصة. الـIssue بيتفتح بـGITHUB_TOKEN المدمج، وده مش سر ولا تكامل خارجي.
+on:
+  schedule:
+    # ١١:٣٠ م بتوقيت القاهرة — بعد السلوت بوقت كافي، ولسه نفس الليلة.
+    # ليه مش ٩:٢٥ م (السلوت + ١٠ دقايق)؟ من الـfeed، الرفع عادةً ٩:٠٠–٩:١٦ م، بس فيه
+    # أيام نزل ١٠:١٩ م و١١:٠٣ م (٢٤ و٢٢ ديسمبر). الفحص ٩:٢٥ كان هيدّي إنذار كاذب في
+    # الأيام دي، والتنبيه اللي صاحبه بيتجاهله أسوأ من مفيش تنبيه. ١١:٣٠ لسه نفس الليلة.
+    # سطر timezone بيتقرا فعلًا (جيتهاب دعمته من مارس ٢٠٢٦)، فالدقيقة بتوقيت القاهرة مش UTC.
+    # الدقيقة مش مستديرة عن قصد: جيتهاب بيأخّر الجدولة في الدقايق المستديرة اللي كل
+    # الريبوهات بتتزاحم فيها.
+    - cron: '30 23 * * *'
+      timezone: 'Africa/Cairo'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'التاريخ اللي يتفحص (YYYY-MM-DD بتوقيت القاهرة). سيبها فاضية للنهاردة'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: youtube-slot
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '22'
+
+      # الفحص نفسه: بيقرا الـfeed، بيحوّل وقت النشر لتوقيت القاهرة، وبيقارن بتاريخ اليوم.
+      # لو مفيش فيديو: بيفتح Issue بعنوان واضح وبيرجع بكود 1 (الـjob يبان أحمر).
+      - name: هل فيه فيديو النهاردة؟
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ -n "${{ inputs.date }}" ]; then
+            node tools/youtube/slot-check.mjs --date "${{ inputs.date }}"
+          else
+            node tools/youtube/slot-check.mjs
+          fi
