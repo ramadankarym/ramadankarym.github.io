@@ -85,6 +85,8 @@ if (!PAGES_ONLY) {
   runGuard('render-coverage', 'كل صفحة فيها رقم عدّاد بيمشي عليها الرندر', process.execPath, ['tools/static/render-coverage.mjs']);
   runGuard('render-coverage-selftest', 'فحص تغطية الرندر بيمسك صفحة عدّاد برّه الرندر (fixture)', process.execPath, ['tools/static/render-coverage.mjs', '--self-test']);
   runGuard('review-signature-selftest', 'قراءة توقيع المراجع من الكومنت بتمسك التوقيع الغلط والقديم (fixture)', process.execPath, ['tools/review-signature.mjs', '--self-test']);
+  runGuard('errorlog-summary', 'ملخص ERROR-LOG مطابق لبنوده (مش رقم مكتوب بإيد)', process.execPath, ['tools/errorlog/summary.mjs', '--check']);
+  runGuard('errorlog-summary-selftest', 'مولّد ملخص ERROR-LOG بيمسك العدّ الغلط (fixture)', process.execPath, ['tools/errorlog/summary.mjs', '--self-test']);
   runGuard('sitemap-lastmod', 'lastmod كل لينك = تاريخ آخر كوميت للملف', process.execPath, ['tools/sitemap/lastmod.mjs', '--check']);
   runGuard('sitemap-html', 'خريطة HTML فيها كل لينك في sitemap.xml', process.execPath, ['tools/sitemap/html.mjs', '--check']);
   runGuard('sitemap-lastmod-selftest', 'مولّد lastmod بياخد تواريخ git الحقيقية (fixture)', process.execPath, ['tools/sitemap/lastmod.mjs', '--self-test']);
