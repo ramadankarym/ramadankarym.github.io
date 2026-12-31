@@ -1023,7 +1023,13 @@ def check_caption(pkg, manifest, caption, opts, name=None):
 
 
 def declared_caption_names(manifest):
-    """كل الكابشنات المعلنة في الـmanifest بالترتيب، من غير دمج المكرر."""
+    """كل الكابشنات المعلنة في الـmanifest بالترتيب، من غير تكرار.
+
+    `caption_file` هو عادةً واحد من `caption_files`، فالقائمة الخام كانت بتعدّ
+    الملف مرتين: باقة ٢٨ ديسمبر طلعت «١٠ معلن / ٩ ملفات» والفرق ملف واحد
+    متكرر مش ملف ناقص. التكرار بيتشال هنا من المصدر عشان أي عدّ أو مقارنة
+    (فحص التغطية مثلًا) تشوف أسماء الملفات الحقيقية.
+    """
     names = [manifest.get("caption_file") or "caption.txt"]
     for key, value in manifest.items():
         kl = str(key).lower()
@@ -1052,7 +1058,7 @@ def declared_caption_names(manifest):
                             break
                 elif isinstance(k, str) and ("/" in k or k.endswith((".txt", ".md"))):
                     names.append(k)
-    return names
+    return list(dict.fromkeys(names))
 
 
 def caption_texts(pkg, manifest):

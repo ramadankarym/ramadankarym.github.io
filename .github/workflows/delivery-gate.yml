@@ -108,18 +108,28 @@ jobs:
       # السجل ما بيتكتبش بدراع: أي تغيير في نتايج الفحص لازم ييجي معاه سجل متزامن.
       # لو الخطوة دي وقعت: شغّل `python3 tools/gate.py --package <dir> --ledger` محليًا
       # وادفع docs/ERROR-LOG.md و docs/error-log.state.json مع نفس الـPR.
+      #
+      # النطاق هنا نفس نطاق خطوة الفحص (/tmp/pkgs.txt) — مش أرشيف deliveries/ كله.
+      # قبل ٣١ ديسمبر كانت بتلف على كل الباقات، فباقة قديمة اتسلّمت (٢٨ و٣٠ ديسمبر)
+      # كانت بتوقّع كل الـPRs: فحص جديد يتضاف ⇒ الباقة القديمة تبقى حمرا ⇒ main مقفول.
+      # وده كان ضد قاعدة الـworkflow نفسها فوق: «باقة قديمة اتسلّمت مش المفروض تحوّل main أحمر».
       - name: السجل متزامن مع نتايج الفحص (ledger)
         if: always()
         env:
           TZ: Africa/Cairo
         run: |
-          set -e
-          if [ -n "${{ github.event.inputs.package }}" ]; then
-            python3 tools/gate.py --package "${{ github.event.inputs.package }}" --log docs/ERROR-LOG.md --ledger-check
-          else
-            for d in deliveries/*/; do
-              [ -f "$d/manifest.json" ] || continue
-              echo "== $d"
-              python3 tools/gate.py --package "$d" --log docs/ERROR-LOG.md --ledger-check
-            done
+          set -euo pipefail
+          if [ ! -s /tmp/pkgs.txt ]; then
+            echo "مفيش باقات في نطاق الـPR — مفيش سجل يتزامن، والـjob أخضر بقرار مكتوب."
+            exit 0
           fi
+          rc=0
+          while IFS= read -r d; do
+            [ -n "$d" ] || continue
+            [ -f "$d/manifest.json" ] || continue
+            echo "== $d"
+            if ! python3 tools/gate.py --package "$d" --log docs/ERROR-LOG.md --ledger-check; then
+              rc=1
+            fi
+          done < /tmp/pkgs.txt
+          exit "${rc}"
