@@ -7,14 +7,14 @@ usage:
   --fade     مدة خفوت صوت الريل قبل اللحام (ثانية، افتراضي 0.35)
   --cut-at   تقص الريل عند الزمن ده قبل ما يلتحم الكليب (لإحلال كارت النهاية)
 
-الكليب: /downloads/out/cannon_sting.mp4 (1080x1920, 30fps, 3.6s, AAC 44.1k)
+الكليب الافتراضي: reel/sting/cannon_sting_v3.mp4 (1080x1920, 30fps, 4.4s, AAC 48k stereo)
 الناتج: 1080x1920, 30fps, h264 crf 18, AAC 48k stereo, faststart.
 البوم بيقع عند (نهاية الريل + 1.15s) بالظبط، ومفيش صوت من الريل بعد اللحام.
 """
 import json, os, subprocess, sys, tempfile
 from PIL import Image
 
-STING = '/downloads/out/cannon_sting_v2.mp4'
+STING = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cannon_sting_v3.mp4')
 FFMPEG = 'ffmpeg'
 FFPROBE = 'ffprobe'
 BOOM_OFFSET = 1.15
