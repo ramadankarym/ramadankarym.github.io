@@ -35,6 +35,14 @@ function get(url) {
   });
 }
 
+/* مسارات noindex مقصودة: صفحات الودجت اللي المفروض ما تتترتبش.
+   أي noindex برّا القايمة دي بيفضل يفشل. */
+export const INTENTIONAL_NOINDEX = [
+  '/embed/counter/', '/en/embed/counter/', '/fr/embed/counter/', '/tr/embed/counter/', '/ur/embed/counter/',
+  '/404.html',
+];
+const isIntentionalNoindex = (p) => INTENTIONAL_NOINDEX.includes(p.startsWith('/') ? p : '/' + p);
+
 /* بيرجّع {ok, problems, checked} — problems فاضية معناها كل الصفحات سليمة */
 export async function verifyPages(base, paths, fetchImpl = get) {
   const problems = [];
@@ -45,7 +53,8 @@ export async function verifyPages(base, paths, fetchImpl = get) {
     if (r.error) { problems.push(`${url}: الفحص نفسه فشل — ${r.error}`); continue; }
     if (r.status !== 200) { problems.push(`${url}: رد ${r.status} بدل ٢٠٠`); continue; }
     if (!/<html[\s>]/i.test(r.body)) { problems.push(`${url}: الرد ٢٠٠ بس مش صفحة HTML`); continue; }
-    if (/noindex/i.test(r.body) && !/canonical/i.test(r.body)) { problems.push(`${url}: صفحة noindex`); continue; }
+    /* صفحة noindex مقصودة لو: مسار ودجت في القايمة، أو فيها canonical (noindex + canonical = تعايش مقصود). */
+    if (/noindex/i.test(r.body) && !/canonical/i.test(r.body) && !isIntentionalNoindex(p)) { problems.push(`${url}: صفحة noindex`); continue; }
     checked.push(url);
   }
   return {ok: problems.length === 0, problems, checked};
@@ -66,6 +75,11 @@ if (isMain && process.argv.includes('--self-test')) {
     '/ok/': '<!doctype html><html><head><link rel="canonical" href="/ok/"></head><body>ok</body></html>',
     '/noindex/': '<html><head><meta name="robots" content="noindex"></head><body>x</body></html>',
     '/notpage/': 'plain text, not html',
+    '/embed/counter/': '<html><head><meta name="robots" content="noindex"></head><body>widget</body></html>',
+    '/en/embed/counter/': '<html><head><meta name="robots" content="noindex"></head><body>widget</body></html>',
+    '/plain/': '<html><head><meta name="robots" content="noindex"></head><body>page</body></html>',
+    '/noindex-canonical/': '<html><head><meta name="robots" content="noindex"><link rel="canonical" href="/noindex-canonical/"></head><body>page</body></html>',
+    '/404.html': '<html><head><meta name="robots" content="noindex"></head><body>404</body></html>',
   };
   const server = http.createServer((req, res) => {
     const body = routes[req.url];
@@ -81,6 +95,10 @@ if (isMain && process.argv.includes('--self-test')) {
   const notHtml = await verifyPages(base, ['/notpage/']);
   const noindex = await verifyPages(base, ['/noindex/']);
   const dead = await verifyPages('http://127.0.0.1:1', ['/ok/']);
+  const widget = await verifyPages(base, ['/embed/counter/', '/en/embed/counter/']);
+  const strayNoindex = await verifyPages(base, ['/plain/']);
+  const noindexCanonical = await verifyPages(base, ['/noindex-canonical/']);
+  const notFound = await verifyPages(base, ['/404.html']);
 
   server.close();
   const checks = [
@@ -88,6 +106,10 @@ if (isMain && process.argv.includes('--self-test')) {
     ['صفحة ٤٠٤ تقع', missing.ok === false && missing.problems.some((p) => p.includes('404'))],
     ['رد مش HTML يقع', notHtml.ok === false],
     ['صفحة noindex تقع', noindex.ok === false],
+    ['noindex مقصود في مسار الودجت يعدّي', widget.ok === true && widget.checked.length === 2],
+    ['noindex في مسار برّا قايمة الودجت لسه يقع', strayNoindex.ok === false && strayNoindex.problems.some((p) => p.includes('noindex'))],
+    ['noindex + canonical يعدّي (الإعفاء القديم رجع)', noindexCanonical.ok === true],
+    ['/404.html يعدّي', notFound.ok === true],
     ['الشبكة واقعة = الفحص نفسه فشل، مش نجاح', dead.ok === false && dead.problems.some((p) => p.includes('الفحص نفسه فشل'))],
   ];
   let failed = 0;
