@@ -1,11 +1,16 @@
 #!/usr/bin/env node
-/* أرقام العدّاد في الـHTML لازم تطابق اللي countdown-core.js بيحسبه.
+/* أرقام العدّاد في الـHTML لازم تطابق اللي countdown-core.js كان بيحسبه
+   في لحظة كوميت الصفحة نفسها. الفحص بيقرا الملف من `git show HEAD:<file>`
+   (الحالة الملتزمة، مش شغل الشجرة) — عشان أي رندر في الـCI ما يقدرش يصلّح
+   الرقم قبل الفحص. (٣١ ديسمبر ٢٠٢٦: الـCI كان بيرندر قبل الفحص، فمستحيل يفشل.)
    الرقم بيتخبز في الصفحات وقت الرندر (tools/static/render.mjs) عشان الزاحف
    واللي من غير JS يشوفوا رقم حقيقي، مش رقم قديم. الفحص ده بيمسك الاتنين:
    رقم ناقص/مش رقم، ورقم فات عليه أكتر من يوم.
    الاستخدام: node tools/static/check-countdown.mjs [--tol N]
    خروج 1 لو فيه صفحة مخالفة. */
 import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
@@ -22,7 +27,16 @@ if (!RK || typeof RK.daysLeft !== 'function') {
   console.error('✗ countdown-core.js مش بيطلّع RK.daysLeft');
   process.exit(1);
 }
-const expected = RK.daysLeft(Date.now());
+const expectedNow = RK.daysLeft(Date.now());
+
+/* المحتوى الملتزم + وقت الكوميت، من git نفسه. */
+function committed(rel) {
+  try {
+    const html = execFileSync('git', ['show', `HEAD:${rel}`], {cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024});
+    const ct = execFileSync('git', ['log', '-1', '--format=%ct', '--', rel], {cwd: ROOT, encoding: 'utf8'}).trim();
+    return {html, commitMs: ct ? Number(ct) * 1000 : null};
+  } catch (e) { return null; }
+}
 
 const AR = '٠١٢٣٤٥٦٧٨٩';
 function digits(s) {
@@ -87,9 +101,40 @@ if (process.argv.includes('--self-test')) {
   const stale = '<html><body><h1>موعد رمضان</h1><span id="rk-days">51</span></body></html>';
   const {found} = extractCounters(stale);
   const staleNum = found.length ? Number(digits(found[0].raw)) : null;
-  const wouldFail = staleNum === null || Math.abs(staleNum - expected) > TOL;
-  console.log(`${wouldFail ? '✓' : '✗'} رقم قديم خارج days/ (${staleNum} ضد المتوقع ${expected}) بيسقط الفحص`);
+  const wouldFail = staleNum === null || Math.abs(staleNum - expectedNow) > TOL;
+  console.log(`${wouldFail ? '✓' : '✗'} رقم قديم خارج days/ (${staleNum} ضد المتوقع ${expectedNow}) بيسقط الفحص`);
   if (!wouldFail) process.exit(1);
+  ok++;
+  /* fixture حقيقي (نفس سيناريو المراجع ٣١ ديسمبر ٢٠٢٦): مستودع مؤقت، رقم غلط
+     في الكوميت → لازم يقع، ورندر في الشجرة بعديه مايصلّحهوش، وبعد تصحيح الكوميت يعدّي. */
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cdcheck-'));
+  fs.copyFileSync(path.join(ROOT, 'countdown-core.js'), path.join(tmp, 'countdown-core.js'));
+  fs.mkdirSync(path.join(tmp, 'days/01'), {recursive: true});
+  const page = (n) => `<html><body><span id="days">${n}</span></body></html>`;
+  fs.writeFileSync(path.join(tmp, 'days/01/index.html'), page('99'));
+  const g = (args) => execFileSync('git', args, {cwd: tmp, encoding: 'utf8'});
+  const gitC = (...a) => g(['-c', 'user.name=t', '-c', 'user.email=t@t', ...a]);
+  g(['init', '-q']); gitC('add', '-A'); gitC('commit', '-qm', 'p');
+  const run = () => {
+    try { execFileSync(process.execPath, [path.join(ROOT, 'tools/static/check-countdown.mjs')],
+      {cwd: ROOT, encoding: 'utf8', env: {...process.env, SITE_ROOT: tmp}}); return 0; } catch (e) { return e.status || 1; }
+  };
+  const bad = run();
+  console.log(`${bad === 1 ? '✓' : '✗'} رقم مخبوز غلط في الكوميت بيسقط الفحص (exit ${bad})`);
+  if (bad !== 1) process.exit(1);
+  ok++;
+  /* تعديل الشجرة (زي رندر الـCI) مايصلّحش الفحص — الفحص بيقرا HEAD */
+  fs.writeFileSync(path.join(tmp, 'days/01/index.html'), page(String(expectedNow)));
+  const afterTreeEdit = run();
+  console.log(`${afterTreeEdit === 1 ? '✓' : '✗'} تعديل الشجرة من غير كوميت مايصلّحش الفحص (exit ${afterTreeEdit})`);
+  if (afterTreeEdit !== 1) process.exit(1);
+  ok++;
+  const ct = Number(g(['log', '-1', '--format=%ct']).trim()) * 1000;
+  fs.writeFileSync(path.join(tmp, 'days/01/index.html'), page(String(RK.daysLeft(ct))));
+  gitC('add', '-A'); gitC('commit', '-qm', 'p2');
+  const good = run();
+  console.log(`${good === 0 ? '✓' : '✗'} رقم مطابق لوقت الكوميت بيعدّي (exit ${good})`);
+  if (good !== 0) process.exit(1);
   ok++;
   console.log(`كل حالات الاختبار الذاتي (${ok}) عدّت`);
   process.exit(0);
@@ -99,15 +144,18 @@ const rows = [];
 const shapes = new Set();
 const unknown = [];
 for (const f of walk(ROOT)) {
-  const h = fs.readFileSync(f, 'utf8');
   const rel = path.relative(ROOT, f).split(path.sep).join('/');
+  const fromGit = committed(rel);
+  const h = fromGit ? fromGit.html : fs.readFileSync(f, 'utf8');
+  const commitMs = fromGit ? fromGit.commitMs : null;
   const {found, unknown: unk} = extractCounters(h);
   if (!found.length && !unk.length) continue;
   for (const item of found) {
     if (item.empty) continue;
     const n = digits(item.raw);
     shapes.add(item.shape);
-    rows.push({rel, raw: item.raw, n: n === '' ? null : Number(n), shape: item.shape});
+    const expect = commitMs === null ? expectedNow : RK.daysLeft(commitMs);
+    rows.push({rel, raw: item.raw, n: n === '' ? null : Number(n), shape: item.shape, commitMs, expect});
   }
   for (const u of unk) unknown.push({rel, attrs: `${u.shape} → «${u.text}»`});
 }
@@ -123,15 +171,16 @@ if (!rows.length) {
   process.exit(1);
 }
 
-const bad = rows.filter((r) => r.n === null || Math.abs(r.n - expected) > TOL);
+const bad = rows.filter((r) => r.n === null || Math.abs(r.n - r.expect) > TOL);
 const values = rows.map((r) => r.n).filter((n) => n !== null);
+const expects = [...new Set(rows.map((r) => r.expect))].sort((a, b) => a - b);
 const pages = new Set(rows.map((r) => r.rel));
-console.log(`العدّاد: المحسوب ${expected} · الصفحات ${pages.size} · عناصر ${rows.length} · الأشكال ${[...shapes].join(' · ')} · المدى ${Math.min(...values)}–${Math.max(...values)} · تسامح ${TOL} يوم`);
+console.log(`العدّاد: المتوقع حسب وقت الكوميت ${expects.join('/')} (دلوقتي ${expectedNow}) · الصفحات ${pages.size} · عناصر ${rows.length} · الأشكال ${[...shapes].join(' · ')} · المدى ${Math.min(...values)}–${Math.max(...values)} · تسامح ${TOL} يوم`);
 
 if (bad.length) {
   console.log(`✗ ${bad.length} صفحة مخالفة:`);
-  for (const r of bad.slice(0, 10)) console.log(`    ${r.rel}: «${r.raw}» (المتوقع ${expected})`);
+  for (const r of bad.slice(0, 10)) console.log(`    ${r.rel}: «${r.raw}» (المتوقع ${r.expect} وقت كوميته ${r.commitMs ? new Date(r.commitMs).toISOString() : '—'})`);
   if (bad.length > 10) console.log(`    … و${bad.length - 10} كمان`);
   process.exit(1);
 }
-console.log('✓ كل أرقام العدّاد المخبوزة مطابقة للمحسوب');
+console.log('✓ كل أرقام العدّاد المخبوزة مطابقة لحساب لحظة كوميتها (من git، مش من الشجرة)');
