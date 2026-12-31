@@ -269,6 +269,28 @@ case("الحركات في كلامنا ممنوعة", True, lambda: _tashkeel_re
     "كروت المشروع · صوت مطر: Pixabay (DRAGON-STUDIO) · خطوط: Tajawal"))
 
 
+# ---- ثبات كارت النهاية (≥ ١٫٩ ث) — قاعدة AGENTS.md ----
+
+value_case("الثبات = مدة الريل − آخر كلمة", True,
+           lambda: gate.end_card_hold(16.739, 17.6) == 0.861)
+
+case("ريل ٣١ ديسمبر (ثبات ٠٫٨٦ ث) = FAIL", False,
+     lambda: gate.check_endhold(
+         Path("."), {"voice": {"lines": [[0.0, 16.739]]},
+                     "files": [{"kind": "video", "path": "reel.mp4"}]},
+         duration=17.6).ok)
+
+case("نفس الريل بـ+١٫٩ ث = PASS", True,
+     lambda: gate.check_endhold(
+         Path("."), {"voice": {"lines": [[0.0, 16.739]]},
+                     "files": [{"kind": "video", "path": "reel.mp4"}]},
+         duration=18.639).ok)
+
+case("من غير voice.lines = مش منطبق", True,
+     lambda: gate.check_endhold(
+         Path("."), {"files": [{"kind": "video", "path": "reel.mp4"}]}).ok)
+
+
 # ---- اللوجو: مش بيتخطى في صمت ----
 
 def _logo_fails_without_template():
@@ -370,7 +392,7 @@ import json as _json
 EXPECTED_CODES = ["files", "pkgdate", "pkgshape", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
-                  "refnums", "reelcaption", "errorlog"]
+                  "refnums", "reelcaption", "endhold", "errorlog"]
 
 
 def _runner_codes():
@@ -949,9 +971,15 @@ case("باقة ٢٨ ديسمبر: files وpace منطبقين (كانوا موج
      lambda: (gate.check_applicable("files", gate.datetime(2026, 12, 28).date())
               and gate.check_applicable("pace", gate.datetime(2026, 12, 28).date())))
 
-case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة", True,
+case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة (ما عدا اللي دخل بعدها)", True,
      lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 30).date())
-                 for c in EXPECTED_CODES))
+                 for c in EXPECTED_CODES if c != "endhold"))
+
+case("ثبات كارت النهاية مش منطبق على باقة ٣٠ ديسمبر", True,
+     lambda: not gate.check_applicable("endhold", gate.datetime(2026, 12, 30).date()))
+
+case("ثبات كارت النهاية منطبق من ٣١ ديسمبر", True,
+     lambda: gate.check_applicable("endhold", gate.datetime(2026, 12, 31).date()))
 
 case("باقة بتاريخ النهاردة من غير drawn_text.json = FAIL", False,
      lambda: gate.check_screen_text(
