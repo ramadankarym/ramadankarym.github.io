@@ -309,6 +309,33 @@ def _endhold_missing_reel():
     return r.ok is False and r.fatal is True
 
 case("الريل مش موجود في الباقة = FAIL (مش تخطي)", True, _endhold_missing_reel)
+# ---- حدود الكابشن حسب المنصة (البوابة هي المرجع) ----
+
+def _caps_limits(posts):
+    import tempfile as _tf
+    root = Path(_tf.mkdtemp(prefix="gate_caplim_"))
+    pkg = root / "deliveries" / "2026-12-31-daily"
+    pkg.mkdir(parents=True)
+    (root / "schedule").mkdir()
+    (root / "schedule" / "posts.json").write_text(_json.dumps({"posts": posts}), encoding="utf-8")
+    return gate.check_caption_limits(pkg, {}, CaptionOpts()).ok
+
+
+value_case("حد فيسبوك للريل ٦٣٢٠٦", True, lambda: gate.caption_limit_for("reel") == 63206)
+value_case("حد إنستجرام ٢٢٠٠", True, lambda: gate.caption_limit_for("ig_reel") == 2200)
+value_case("نوع مش معروف = مفيش حد", True, lambda: gate.caption_limit_for("podcast") is None)
+
+case("كابشن ٩١١ حرف على ريل فيسبوك = PASS", True,
+     lambda: _caps_limits([{"id": "r", "kind": "reel", "when": "2026-12-31T20:45", "text": "ا" * 911}]))
+
+case("كابشن ٢٣٠٠ حرف على إنستجرام = FAIL", False,
+     lambda: _caps_limits([{"id": "i", "kind": "ig_reel", "when": "2026-12-31T20:45", "text": "ا" * 2300}]))
+
+case("٢٢٠٠ بالظبط على إنستجرام = PASS", True,
+     lambda: _caps_limits([{"id": "i2", "kind": "ig_post", "when": "2026-12-31T22:15", "text": "ا" * 2200}]))
+
+case("بند قبل ٣١ ديسمبر مش بيتحسب", True,
+     lambda: _caps_limits([{"id": "old", "kind": "ig_reel", "when": "2026-12-20T20:45", "text": "ا" * 5000}]))
 
 
 # ---- اللوجو: مش بيتخطى في صمت ----
@@ -412,7 +439,7 @@ import json as _json
 EXPECTED_CODES = ["files", "pkgdate", "pkgage", "pkgshape", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
-                  "refnums", "reelcaption", "endhold", "errorlog"]
+                  "refnums", "reelcaption", "endhold", "caplimit", "errorlog"]
 
 
 def _runner_codes():
@@ -1145,13 +1172,16 @@ case("باقة ٢٨ ديسمبر: files وpace منطبقين (كانوا موج
 
 case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة (ما عدا اللي دخل بعدها)", True,
      lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 30).date())
-                 for c in EXPECTED_CODES if c != "endhold"))
+                 for c in EXPECTED_CODES if c not in ("endhold", "caplimit")))
 
 case("ثبات كارت النهاية مش منطبق على باقة ٣٠ ديسمبر", True,
      lambda: not gate.check_applicable("endhold", gate.datetime(2026, 12, 30).date()))
 
 case("ثبات كارت النهاية منطبق من ٣١ ديسمبر", True,
      lambda: gate.check_applicable("endhold", gate.datetime(2026, 12, 31).date()))
+
+case("حد الكابشن مش منطبق على باقة ٣٠ ديسمبر", True,
+     lambda: not gate.check_applicable("caplimit", gate.datetime(2026, 12, 30).date()))
 
 case("باقة بتاريخ النهاردة من غير drawn_text.json = FAIL", False,
      lambda: gate.check_screen_text(
