@@ -16,6 +16,7 @@ const GRAPH = process.env.GRAPH_VERSION || 'v21.0';
 const FILE = 'schedule/posts.json';
 const STATE = 'schedule/post_ids_state.json';
 const WINDOW_S = 15 * 60;      // نفس نافذة فيسبوك: ١٥ دقيقة
+const LATE_S = 60 * 60;        // بعده: كرون جيت هَب بيتأخر ساعات، فبنسمح بساعة تأخير بدل ما السلوت يضيع في صمت
 const KINDS = new Set(['ig_reel', 'ig_post']);
 
 function localToEpochSeconds(local, tz) {
@@ -67,6 +68,7 @@ if (!token || !igUser) {
 }
 
 let done = 0;
+let missed = 0;
 let stateDirty = false;
 for (const p of posts) {
   if (!KINDS.has(p.kind)) continue;
@@ -80,10 +82,17 @@ for (const p of posts) {
   if (!Number.isFinite(epoch)) continue;
   const ahead = epoch - now;
   const now_ = p.publish_now === true || process.env.PUBLISH_NOW === 'true';
-  if (!now_ && (ahead > WINDOW_S || ahead < -WINDOW_S)) {
-    console.log(`SKIP ${p.id}: ${Math.round(ahead / 60)} دقيقة عن السلوت`);
+  if (!now_ && ahead > WINDOW_S) {
+    console.log(`SKIP ${p.id}: ${Math.round(ahead / 60)} دقيقة قبل السلوت`);
     continue;
   }
+  // ٢٩ ديسمبر: مفيش تشغيل ٥ ساعات، والسلوت خرج من النافذة واتسجّل skip في صمت.
+  if (!now_ && ahead < -LATE_S) {
+    console.log(`MISSED ${p.id}: السلوت فات من ${Math.round(-ahead / 60)} دقيقة ومش منشور`);
+    missed++;
+    continue;
+  }
+  if (!now_ && ahead < 0) console.log(`LATE ${p.id}: متأخر ${Math.round(-ahead / 60)} دقيقة — بننشر`);
   const isReel = p.kind === 'ig_reel';
   const src = isReel ? absUrl(p.video) : absUrl(p.image);
   if (!src) { console.log(`BAD ${p.id}: مفيش ${isReel ? 'video' : 'image'}`); continue; }
@@ -128,4 +137,4 @@ if (!dry && done) writeFileSync(FILE, JSON.stringify(data, null, 1) + '\n');
 if (!dry && stateDirty) {
   writeFileSync(STATE, JSON.stringify({ ...(state && state.updated_at ? {} : {}), items: state, updated_at: new Date().toISOString() }, null, 2) + '\n');
 }
-console.log(dry ? 'DRY RUN — مفيش نشر' : `خلص: ${done} منشور`);
+console.log(dry ? 'DRY RUN — مفيش نشر' : `خلص: ${done} منشور` + (missed ? ` · ${missed} سلوت فات` : ''));

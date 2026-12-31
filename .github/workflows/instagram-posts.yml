@@ -10,9 +10,11 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'تجربة من غير نشر'
+        # ٢٩ ديسمبر: الافتراضي 'true' خلّى أول تشغيل يدوي يجهّز الكونتينر وينشرش،
+        # والسلوت ضاع. الافتراضي بقى نشر حقيقي؛ للتجربة ابعته 'true' بإيدك.
+        description: 'تجربة من غير نشر (اكتب true)'
         required: false
-        default: 'true'
+        default: 'false'
 
 permissions:
   contents: write
@@ -53,7 +55,9 @@ jobs:
       - name: Publish due Instagram entries
         env:
           IG_TOKEN: ${{ secrets.IG_SYSTEM_USER_TOKEN }}
-          IG_USER_ID: 17841472181872884
+          # لازم بين علامات تنصيص: YAML بيقرا الرقم كـfloat وبيبعته 1.78414721818729E+16
+          # والجراف بيرفضه (Object with ID ... does not exist).
+          IG_USER_ID: '17841472181872884'
           DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) || 'false' }}
         run: node scripts/instagram-posts.mjs
 
