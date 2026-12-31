@@ -93,6 +93,12 @@ export function classify(posts, state, now, tz, opts = {}) {
     if (ahead < 0 && late >= graceMin * 60) {
       if (DONE.has(status) || p.publish_now === true) continue;
       if (status === 'scheduled') continue;
+      // الإنقاذ للسطور اللي حالتها pending بس. draft/cancelled/cancelled مش بننشرها
+      // حتى لو فات وقتها: dispatch بـpublish_now كان بينشر مسودة إنستجرام فعلًا.
+      if (status !== 'pending') {
+        console.log(`SKIP ${p.id}: حالته ${status} مش pending — مش بننقذه`);
+        continue;
+      }
       const lateMin = Math.round(late / 60);
       const wf = workflowFor(p.kind);
       const base = { id: p.id, when: p.when, kind: p.kind || '?', status, lateMin, workflow: wf,
@@ -404,6 +410,16 @@ function selfTest() {
   const r5 = classify([{ id: 's', when: '2026-12-31T19:00', kind: 'reel', status: 'pending' }],
     { s: { status: 'scheduled', post_id: '1' } }, now, tz);
   t('سجل scheduled → مش rescue', r5.rescue.length === 0);
+
+  // draft و cancelled مش بيتنقذوا أبدًا
+  // ١٩:٥٠ = فات ١٠ دقايق (جوّه السقف) — المكان اللي الإنقاذ بيحصل فيه
+  for (const dead of ['draft', 'cancelled', 'canceled']) {
+    const rd = classify([{ id: 'd', when: '2026-12-31T19:50', kind: 'ig_reel', status: dead }], {}, now, tz);
+    t(`حالة ${dead} → مش rescue`, rd.rescue.length === 0 && rd.manual.length === 0);
+  }
+  // pending لسه بيتنقذ
+  const rp = classify([{ id: 'p', when: '2026-12-31T19:50', kind: 'ig_reel', status: 'pending' }], {}, now, tz);
+  t('حالة pending → rescue', rp.rescue.length === 1);
 
   // البلاغ اليدوي مرة واحدة لكل سلوت
   const man = [{ id: 'a' }, { id: 'b' }];
