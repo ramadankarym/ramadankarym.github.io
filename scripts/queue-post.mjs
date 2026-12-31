@@ -21,6 +21,7 @@
 // Running it twice is harmless: an id already in the file is left alone.
 
 import { readFileSync, existsSync } from 'node:fs';
+import {compare} from '../tools/caption/approved.mjs';
 import { basename, extname } from 'node:path';
 
 const REPO = (process.env.REPO || 'ramadankarym/ramadankarym.github.io').trim();
@@ -56,6 +57,27 @@ if (!image && !video) fail('give --image (photo post) or --video (reel)');
 
 const caption = readFileSync(captionFile, 'utf8').trim();
 if (!caption) fail(`caption file is empty: ${captionFile}`);
+
+/* بوابة قبل الجدولة (بند ٥٦): النص اللي بيتجدول لازم يطابق النص اللي اتراجع
+   واتعتمد — بالبصمة (sha256)، مش بالشكل. «صلّي» و«اللهم صلّ» بيعدّوا لأنهم معتمدين
+   كده؛ وأي فرق بعد الاعتماد (تشكيل أو كلمة أو ترتيب) بيوقف الطابور هنا، قبل أي API. */
+const approvedSha = arg('approved-sha');
+const manifestPath = arg('manifest');
+let approvedText = '';
+let approved = approvedSha;
+if (!approved && manifestPath && existsSync(manifestPath)) {
+  const m = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  approved = m.caption_sha256 || (m.signoffs && m.signoffs.proofreader && m.signoffs.proofreader.caption_sha256) || '';
+  const cf = m.caption_file;
+  if (cf && existsSync(cf)) approvedText = readFileSync(cf, 'utf8').trim();
+}
+const gate = compare(caption, approved, approvedText);
+if (!gate.ok) {
+  fail(`الكابشن مش مطابق للنص المعتمد: ${gate.reason}` +
+    (gate.diff ? `\n    ${gate.diff}` : '') +
+    `\n    المعتمد: ${approved ? approved.slice(0, 16) + '…' : '(مفيش)'} · المجدول: ${gate.actual.slice(0, 16)}…` +
+    '\n    مرّر --manifest بمانيفست الباقة المعتمد أو --approved-sha ببصمة النص المراجَع.');
+}
 
 function fail(msg) {
   console.error(`ERROR: ${msg}`);
