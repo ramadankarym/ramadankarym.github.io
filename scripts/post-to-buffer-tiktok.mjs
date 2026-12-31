@@ -48,6 +48,13 @@ async function gql(query, variables) {
     body: JSON.stringify({ query, variables }),
   });
   const text = await res.text();
+  // Buffer answers 401/403 with a JSON body that has neither `errors` nor
+  // `data` ({"message":"Unauthorized"}). Parsing that as a success turned an
+  // auth failure into "Cannot read properties of undefined (reading
+  // 'account')" several lines later. Report what Buffer actually said.
+  if (!res.ok) {
+    fail(`Buffer HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ""}: ${text.slice(0, 300)}`);
+  }
   let json;
   try {
     json = JSON.parse(text);
@@ -57,6 +64,7 @@ async function gql(query, variables) {
   if (json.errors?.length) {
     fail(`Buffer GraphQL error: ${json.errors.map((e) => e.message).join(" | ")}`);
   }
+  if (!json.data) fail(`Buffer returned no data (${res.status}): ${text.slice(0, 300)}`);
   return json.data;
 }
 
@@ -188,9 +196,14 @@ async function main() {
     return;
   }
 
-  const orgId =
-    process.env.BUFFER_ORG_ID ||
-    (await gql(`{ account { organizations { id } } }`)).account.organizations[0].id;
+  let orgId = process.env.BUFFER_ORG_ID;
+  if (!orgId) {
+    const data = await gql(`{ account { organizations { id } } }`);
+    orgId = data?.account?.organizations?.[0]?.id;
+    if (!orgId) {
+      fail("Buffer returned no organization for this API key — check the key is valid and has account:read");
+    }
+  }
 
   const assetId = await uploadVideo(entry.video, orgId);
   console.log(`asset ${assetId} uploaded for ${entry.video}`);
