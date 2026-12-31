@@ -41,12 +41,51 @@ function ayahCount(surah) {
 
 /* ---------- مكان النزول ---------- */
 
+/* الملف لازم يكون كامل: ١١٤ سورة بلا زيادة ولا نقص. سورة ناقصة معناها كارت
+   بيطلع من غير سطر مكان النزول ومحدش بياخد باله. */
+function checkPlaces(map) {
+  const out = [];
+  const keys = Object.keys(map || {});
+  const extra = keys.filter((k) => !/^\d+$/.test(k) || Number(k) < 1 || Number(k) > 114);
+  if (extra.length) out.push(`مفاتيح مش سور في ayah-place: ${extra.slice(0, 5).join(', ')}`);
+  const missing = [];
+  for (let s = 1; s <= 114; s++) {
+    const v = map[String(s)];
+    if (v === undefined) { missing.push(s); continue; }
+    if (v !== 'مكية' && v !== 'مدنية') out.push(`مكان النزول غلط للسورة ${s}: ${v}`);
+  }
+  if (missing.length) out.push(`سور ناقصة من ayah-place: ${missing.join(', ')}`);
+  if (keys.length !== 114) out.push(`عدد السور في ayah-place ${keys.length} بدل ١١٤`);
+  return out;
+}
+
+/* ---------- اختبار سلبي: الملف الناقص لازم يقع ---------- */
+if (process.argv.includes('--self-test')) {
+  const src = JSON.parse(fs.readFileSync(SRC_PLACE, 'utf8')).surahs;
+  const full = checkPlaces(src);
+  const oneLess = {...src};
+  delete oneLess['7'];
+  const missing7 = checkPlaces(oneLess);
+  const wrongValue = {...src, '3': 'مكية بالغلط'};
+  const wrong = checkPlaces(wrongValue);
+  const extraKey = {...src, 'sura7': 'مكية'};
+  const extra = checkPlaces(extraKey);
+  const checks = [
+    ['الملف الكامل عدّى', full.length === 0],
+    ['سورة ناقصة اتكشفت', missing7.some((m) => m.includes('ناقصة') && m.includes('7'))],
+    ['قيمة غلط اتكشفت', wrong.some((m) => m.includes('غلط'))],
+    ['مفتاح زيادة اتكشف', extra.some((m) => m.includes('مش سور'))],
+  ];
+  let failed = 0;
+  for (const [t, ok] of checks) { if (!ok) failed++; console.log(`${ok ? '✓' : '✗'} ${t}`); }
+  if (failed) { console.log(`✗ الاختبار السلبي وقع: ${failed} من ${checks.length}`); process.exit(1); }
+  console.log(`✓ الاختبار السلبي عدّى — ${checks.length} حالات`);
+  process.exit(0);
+}
+
 const placeSrc = JSON.parse(fs.readFileSync(SRC_PLACE, 'utf8'));
 const places = placeSrc.surahs || {};
-for (let s = 1; s <= 114; s++) {
-  const v = places[String(s)];
-  if (v !== 'مكية' && v !== 'مدنية') problems.push(`مكان النزول ناقص أو غلط للسورة ${s}: ${v}`);
-}
+for (const p of checkPlaces(places)) problems.push(p);
 const placeOut = {
   src: placeSrc.src,
   checked: placeSrc.checked,
