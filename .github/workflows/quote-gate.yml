@@ -61,7 +61,9 @@ jobs:
       - name: تحديد الباقات في النطاق
         id: scope
         env:
-          INPUT_PACKAGE: ${{ github.event.inputs.package }}
+          # github.event.inputs للـworkflow_dispatch، وinputs للـworkflow_call — من غير كده
+          # اللي بينادي الـworkflow من workflow تاني بيوصله فاضي والبوابة تنزل على «أحدث باقة».
+          INPUT_PACKAGE: ${{ github.event.inputs.package || inputs.package }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.sha }}
         run: |
