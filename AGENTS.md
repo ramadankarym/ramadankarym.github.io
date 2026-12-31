@@ -186,6 +186,15 @@ Every change passes one command before anyone hears «خلصت»: `node tools/pr
 - **Evidence, or it did not happen.** A screenshot of the real page, a link that opens the thing itself, or the preflight output. «اتأكدت» without evidence is not a check.
 - **Errors are logged the same night.** Every mistake that reaches him goes into `INCIDENTS.md`: what he was told, what was true, the cause, and the rule or check that changed. `node tools/weekly-report.mjs` builds the weekly report from it every Friday at 21:00 Cairo.
 
+## المحاكي (`emulator-android8.yml`)
+
+الوظيفتين في الـworkflow مالهمش نفس المعنى، وخلطهم بيسلّم عيب مش موجود.
+
+- **أندرويد ٨ (API 26) = «بتفتح ولا لأ» بس.** الصورة دي بتيجي بكروم ٥٨ من ٢٠١٧، والموقع بيستخدم ES modules، فكروم ٥٨ بيرمي `Unexpected token import` والجافاسكريبت ما بتتنفّذش خالص. الصفحة بتترندر (الفورم بيظهر في الصورة) بس أي سلوك جافاسكريبت مش موجود. **فالمحاكي ده مش صالح لاختبار أي حاجة فيها ES modules**، وأي نتيجة «مش شغال» طالعة منه مش دليل على عيب في الكود. (قياس ٣١ ديسمبر ٢٠٢٦: `Unexpected token import` على `/`، و`Unexpected token .` في pi-signin.js، و`globalThis is not defined` في gtag.)
+- **أندرويد ١٣ (API 33) بكروم حديث = أقرب حاجة عندنا لكروما أندرويد حقيقي.** نفس القياس على `/` و`#creator`: صفر سطور `CONSOLE` أو `Uncaught` في اللوج.
+- **ولا واحدة منهم بتحكم على تليفون حقيقي.** عيب `MediaRecorder` (webm من غير مدة، #301) سلوكه بيتغيّر بالعتاد: مشفّر الفيديو والرام. القرار النهائي على تليفون حمادة (Y6s، أندرويد ٩)، مش على المحاكي. مفيش داعي نصرف جولات Actions على صورة مش دليل.
+- **التصوير في المحاكي بيتعارض مع لوحة كروم «Chrome notifications make things easier»** اللي بتغطي نص الشاشة في أول تشغيل. الضغط بالإحداثيات مش موثوق: الصورة بتطلع مصغّرة عن مقاس الشاشة الحقيقي (٨٠٤×١٤٢٩ لشاشة ١٠٨٠×١٩٢٠)، والضغطة بتقع في مكان غلط. لو حد احتاج صورة من المحاكي، الطريقة الصح `adb shell pm grant com.android.chrome android.permission.POST_NOTIFICATIONS` قبل تشغيل كروم.
+
 ## أخطاؤنا
 
 سجل أخطائنا إحنا، الأحدث الأول. ده اللي أي وكيل بيقراه قبل ما يشتغل، والتفصيل الكامل لكل واقعة في `INCIDENTS.md`.
