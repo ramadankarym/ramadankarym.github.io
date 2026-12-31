@@ -86,6 +86,8 @@ if (!PAGES_ONLY) {
   runGuard('ru-pages', 'فحص صفحات روسيا', process.execPath, ['tools/ru/check.mjs']);
   runGuard('cron-timezone', 'كل وركفلو بوقت بيقول توقيته صريح (timezone أو تعليق UTC)', process.execPath, ['tools/workflows/cron-timezone.mjs']);
   runGuard('cron-timezone-selftest', 'فحص توقيت الكرون بيمسك وركفلو بلا توقيت معلن (fixture)', process.execPath, ['tools/workflows/cron-timezone.mjs', '--self-test']);
+  runGuard('wordmark-font', 'كلمة البراند «رمضان كريم» على خط واحد (Lalezar)', process.execPath, ['tools/brand/wordmark-font.mjs']);
+  runGuard('wordmark-font-selftest', 'فحص خط البراند بيمسك خط تاني وصفحة من غير قاعدة (fixture)', process.execPath, ['tools/brand/wordmark-font.mjs', '--self-test']);
 }
 
 /* ---------- ٢) الستايل المشترك: نفس الملف بنفس النسخة في كل صفحة ---------- */
