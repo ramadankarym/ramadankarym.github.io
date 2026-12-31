@@ -34,8 +34,49 @@ def duration(path):
     return float(out.stdout.strip())
 
 
-def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None):
-    total = duration(voice)
+def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
+        total=None, tail=None, tail_at=None):
+    """total: طول الصوت الناتج (افتراضي = طول الفويس). لو الفيديو أطول من الفويس
+    (فنش مركّب جوّاه)، مرّر total=طول الفيديو و tail=صوت الفنش و tail_at=بدايته."""
+    total = float(total) if total else duration(voice)
+    if tail:
+        if not os.path.exists(tail):
+            raise SystemExit('خطأ: ملف صوت الذيل مش موجود: %s' % tail)
+        t_at = float(tail_at or 0.0)
+        fc = (f"[1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
+              f"volume={VOICE_GAIN},apad[v];"
+              f"[3:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
+              f"adelay={int(t_at*1000)}|{int(t_at*1000)}[t];"
+              f"[v][t]amix=inputs=2:duration=longest:normalize=0,atrim=0:{total:.3f}[vm];"
+              f"[2:a]volume={rain},atrim=0:{total:.3f},aresample=48000,"
+              f"aformat=sample_fmts=fltp:channel_layouts=stereo[r];"
+              f"[vm][r]amix=inputs=2:duration=longest:normalize=0,"
+              f"{LOUDNORM},atrim=0:{total:.3f}[a]")
+        rf = rain_file or os.environ.get('RAIN_FILE') or RAIN
+        if not use_rain:
+            fc = fc.replace('[vm][r]amix=inputs=2:duration=longest:normalize=0,', '')
+            fc = fc.replace('[2:a]volume=', '[2:a]anull,volume=')
+        if not os.path.exists(rf):
+            raise SystemExit('خطأ: ملف المطر مش موجود: %s' % rf)
+        cmd = ['ffmpeg', '-y', '-i', video, '-i', voice, '-stream_loop', '-1', '-i', rf,
+               '-i', tail, '-filter_complex', fc, '-map', '0:v', '-map', '[a]',
+               '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+               '-ar', '48000', '-ac', '2', '-t', f'{total:.3f}', out]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode:
+            print(r.stderr[-1500:])
+            raise SystemExit('mix failed')
+        stats = subprocess.run(['ffmpeg', '-i', out, '-af',
+                                'astats=measure_perchannel=none:measure_overall=Noise_floor+RMS_level',
+                                '-f', 'null', '-'], capture_output=True, text=True)
+        floor = [l.split('Noise floor dB:')[-1].strip() for l in stats.stderr.splitlines() if 'Noise floor dB' in l]
+        rms = [l.split('RMS level dB:')[-1].strip() for l in stats.stderr.splitlines() if 'RMS level dB' in l]
+        res = {'out': out, 'seconds': round(total, 3), 'rain': use_rain,
+               'tail': tail, 'tail_at': t_at,
+               'noise_floor_db': floor[-1] if floor else None,
+               'rms_db': rms[-1] if rms else None}
+        print(json.dumps(res, ensure_ascii=False))
+        return res
     if use_rain:
         fc = (f"[1:a]volume={VOICE_GAIN},apad[v];"
               f"[2:a]volume={rain},atrim=0:{total:.3f}[r];"
@@ -83,4 +124,11 @@ if __name__ == '__main__':
         i = a.index('--rain')
         rain = float(a[i + 1])
         del a[i:i + 2]
-    mix(a[0], a[1], a[2], rain=rain, use_rain=use_rain)
+    kw = {}
+    for flag, key, cast in (('--total', 'total', float), ('--tail', 'tail', str),
+                            ('--tail-at', 'tail_at', float)):
+        if flag in a:
+            i = a.index(flag)
+            kw[key] = cast(a[i + 1])
+            del a[i:i + 2]
+    mix(a[0], a[1], a[2], rain=rain, use_rain=use_rain, **kw)
