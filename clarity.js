@@ -38,10 +38,10 @@
   var lang = (document.documentElement.getAttribute('lang') || 'ar').toLowerCase();
   var isEn = lang.indexOf('en') === 0;
   var T = isEn ? {
-    text: 'We use Microsoft Clarity to see how people use the page: heatmaps and short recordings.',
+    text: 'We use Microsoft Clarity to see how the page is used.',
     ok: 'Allow', no: 'No thanks', more: 'Details', label: 'Cookies and analytics'
   } : {
-    text: 'بنستخدم Microsoft Clarity عشان نشوف إزاي الناس بتستخدم الصفحة: خرائط حرارة وتسجيلات قصيرة.',
+    text: 'بنستخدم Clarity عشان نعرف نصلّح اللي بيلخبط الزوار.',
     ok: 'موافق', no: 'لأ شكرًا', more: 'التفاصيل', label: 'الكوكيز والإحصاءات'
   };
   var href = isEn ? '/en/privacy/' : '/privacy/';
@@ -73,7 +73,17 @@
       '<button type="button" class="rk-no">' + T.no + '</button></span>';
     document.body.appendChild(bar);
 
-    function done(v) { save(v); if (bar.parentNode) bar.parentNode.removeChild(bar); }
+    /* الشريط ثابت في الآخر، فبنحجز مساحته تحت الصفحة عشان ميجاش على المحتوى. */
+    function reserve() { document.body.style.paddingBottom = bar.offsetHeight + 'px'; }
+    reserve();
+    window.addEventListener('resize', reserve);
+
+    function done(v) {
+      save(v);
+      window.removeEventListener('resize', reserve);
+      document.body.style.paddingBottom = '';
+      if (bar.parentNode) bar.parentNode.removeChild(bar);
+    }
     bar.querySelector('.rk-ok').addEventListener('click', function () { done('granted'); loadClarity(); });
     bar.querySelector('.rk-no').addEventListener('click', function () { done('denied'); });
   }
