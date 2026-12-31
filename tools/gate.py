@@ -1521,17 +1521,17 @@ SCREEN_TEXT_REQUIRED_FROM = datetime(2026, 12, 30).date()
 
 
 def package_date(pkg, manifest):
-    """تاريخ الباقة للحكم على انطباق الفحوصات: publish_at الأول، وإلا اسم المجلد."""
+    """تاريخ الباقة للحكم على انطباق الفحوصات: **أقدم** تاريخ من (اسم المجلد، publish_at).
+
+    قبل كده كان بياخد publish_at الأول لو موجود، فحقل واحد في المانيفست كان بيأخّر
+    تاريخ الباقة ويخلي فحوصات كتير «مش منطبقة» — يعني يقفل ٢١ فحص بتعديل حقل.
+    أقدم تاريخ = أسوأ حالة، فمفيش فحص بيتخطى بسبب حقل متلاعب بيه.
+    """
     pub = parse_dt(manifest.get("publish_at"))
-    if pub is not None:
-        return pub.date()
-    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", Path(pkg).name)
-    if m:
-        try:
-            return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date()
-        except ValueError:
-            pass
-    return None
+    pub_d = pub.date() if pub is not None else None
+    fdate = folder_date(pkg)
+    known = [d for d in (pub_d, fdate) if d is not None]
+    return min(known) if known else None
 
 
 def folder_date(pkg):
@@ -1627,8 +1627,9 @@ def check_pkg_date(pkg, manifest):
         details.append("مفيش publish_at في المانيفست — مفيش تاريخ انطباق، والباقة مش بتعدّي")
     elif fdate is not None and fdate != pub.date():
         ok = False
-        details.append(f"اسم المجلد {fdate.isoformat()} ومختلف عن publish_at {pub.date().isoformat()} — "
-                       "الاسم مش مصدر التاريخ")
+        diff = abs((fdate - pub.date()).days)
+        details.append(f"اسم المجلد {fdate.isoformat()} ومختلف عن publish_at {pub.date().isoformat()} "
+                       f"بفارق {diff} يوم — الاتنين لازم يتفقوا، وفرق كبير معناه إن حقل publish_at بيتلاعب بيه")
     else:
         details.append(f"تاريخ الباقة من publish_at: {pub.date().isoformat()} ✓")
     return Result("pkgdate", "تاريخ الباقة من publish_at ومطابقته لاسم المجلد", ok, details,
@@ -3143,6 +3144,9 @@ def main(argv=None):
     pdate = package_date(pkg, manifest)
 
     def _not_applicable(code, intro):
+        # pkgdate هو اللي بيحدد التاريخ، فمينفعش يتخطى نفسه (وهو اللي بيكشف publish_at المتلاعب بيه)
+        if code == "pkgdate":
+            return check_pkg_date(pkg, manifest)
         return Result(code, "فحص مش منطبق على الباقة", True,
                       [f"الفحص دخل العمل {intro} والباقة تاريخها {pdate.isoformat()} — "
                        "مش منطبق عليها، ومش بيتحسب أحمر"], fatal=False)
