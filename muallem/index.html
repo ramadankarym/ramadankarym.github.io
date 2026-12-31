@@ -437,12 +437,31 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
 
   function file3(n){ return (n < 10 ? '00' : n < 100 ? '0' : '') + n; }
 
+  /* مكان النزول: ملف صغير (١١٤ سورة) بيتحمّل مرة واحدة، ومصدره مكتوب جواه.
+     لو ما حمّلش، الصفحة والكارت بيكملوا من غيره — مفيش سطر مكان نزول مخترع. */
+  var places = null;
+  function loadPlaces(){
+    if (places || !window.fetch) return;
+    places = {};
+    fetch('ayah-place.json', {cache:'force-cache'}).then(function(r){ return r.json(); }).then(function(d){
+      places = d.surahs || {};
+      refreshMeta();
+    }).catch(function(){});
+  }
+  function placeOf(s){ return (places && places[String(s)]) || ''; }
+  function refreshMeta(){
+    var d = txtCache[txtShown];
+    if (!d) return;
+    var pl = placeOf(txtShown);
+    mMeta.textContent = ar(d.a.length) + ' آية' + (pl ? ' · ' + pl : '');
+  }
+
   function renderText(s){
     var d = txtCache[s];
     if (!d) return;
     txtShown = s;
     mName.textContent = 'سورة ' + SURAHS[s - 1][1];
-    mMeta.textContent = ar(d.a.length) + ' آية';
+    refreshMeta();
     if (d.b) { mBasmala.textContent = d.b; mBasmala.hidden = false; }
     else { mBasmala.textContent = ''; mBasmala.hidden = true; }
     var frag = document.createDocumentFragment();
@@ -487,7 +506,7 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
   function openAyahCard(n, txt) {
     var name = SURAHS[st.s - 1][1];
     import('./ayah-card.js').then(function (m) {
-      m.openCard({surahName: name, ayahNo: n, text: txt});
+      m.openCard({surahName: name, ayahNo: n, text: txt, place: placeOf(st.s)});
     }).catch(function () {
       setStatus('تعذّر تجهيز الكارت، جرّب تاني.');
     });
@@ -497,7 +516,7 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
     if (txtShown === s) { markActive(); return; }
     if (txtCache[s]) { renderText(s); return; }
     mName.textContent = 'سورة ' + SURAHS[s - 1][1];
-    mMeta.textContent = ar(ayahCount()) + ' آية';
+    mMeta.textContent = ar(ayahCount()) + ' آية' + (placeOf(s) ? ' · ' + placeOf(s) : '');
     mBasmala.hidden = true;
     mAyat.innerHTML = '<p class="mushaf-wait">بيحمّل نص السورة…</p>';
     fetch('quran/' + file3(s) + '.json', {cache:'force-cache'}).then(function(r){
@@ -845,6 +864,7 @@ a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
   }
 
   paint();
+  loadPlaces();
   ensureText(st.s);
   if (st.s !== 1 || st.a !== 1) {
     resumeBtn.textContent = 'كمّل من سورة ' + SURAHS[st.s - 1][1] + '، الآية ' + ar(st.a) + ' · ' + MODE_NAME[st.mode] + ' · ' + RECITERS[st.reciter].name;

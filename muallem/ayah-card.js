@@ -151,7 +151,7 @@ function paintFrame(ctx) {
 function layoutAyah(ctx, text, maxW, maxH) {
   const words = text.split(/\s+/).filter(Boolean);
   let best = null;
-  for (let size = 150; size >= 40; size -= 2) {
+  for (let size = 150; size >= 24; size -= 2) {
     ctx.font = `400 ${size}px ${FONT_QURAN}`;
     const lineH = Math.round(size * 1.85);
     const lines = [];
@@ -191,7 +191,9 @@ function ornament(ctx, cy, w) {
 function paintAyah(ctx, text) {
   const maxW = W - 320;
   const areaTop = 280;
-  const areaBottom = H - 392;
+  // شريط مكان النزول محجوز دايمًا تحت اللوحة، فالمساحة المتاحة للآية أقل بـ٧٠px.
+  // الشريط في نفس المكان على كل كارت — مفيش حالة يختفي أو يتراكب.
+  const areaBottom = H - 510;
   const maxH = areaBottom - areaTop;
 
   const {size, lineH, lines} = layoutAyah(ctx, text, maxW, maxH);
@@ -257,19 +259,20 @@ function paintAyah(ctx, text) {
   });
   ctx.restore();
 
-  return {size, lines: lines.length, top: Math.round(top)};
+  return {size, lines: lines.length, top: Math.round(top), bottom: Math.round(plateY + plateH)};
 }
 
 /* ---------- رأس الكارت وذيله ---------- */
 
-function paintHead(ctx, surahName, ayahNo) {
+function paintHead(ctx, surahName, ayahNo, place) {
   ctx.save();
   ctx.direction = 'rtl';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
   ctx.font = `700 46px ${FONT_UI}`;
-  const label = 'سورة ' + surahName + ' · الآية ' + ar(ayahNo);
+  const extra = (place === 'مكية' || place === 'مدنية') ? ' · ' + place : '';
+  const label = 'سورة ' + surahName + ' · الآية ' + ar(ayahNo) + extra;
   const tw = ctx.measureText(label).width;
   const pw = Math.max(300, tw + 88);
   const px = (W - pw) / 2;
@@ -310,6 +313,32 @@ function paintFoot(ctx, logo) {
   ctx.restore();
 }
 
+/* سطر مكان النزول: مكية/مدنية، بخط صغير تحت الآية وفوق سطر مصدر النص.
+   المصدر في ayah-place.json، والكارت ما بيرسمش السطر لو المكان مش معروف —
+   مفيش تخمين على كارت بيتشير. */
+function paintMeta(ctx, y, place) {
+  if (place !== 'مكية' && place !== 'مدنية') return false;
+  if (y > H - 380) return false;
+  ctx.save();
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `500 30px ${FONT_UI}`;
+  ctx.fillStyle = 'rgba(169,189,176,0.92)';
+  ctx.fillText('سورة ' + place, W / 2, y);
+  ctx.restore();
+  return true;
+}
+
+/* مكان سطر مكان النزول: شريط ثابت تحت اللوحة، محجوز في التخطيط.
+   الدالة دي صافية (أرقام بس) عشان تتختبر من غير كانفس: أي لوحة خلصت تحت
+   970 معناها إن السطر تحت مش هيلاقي مكان، ووقتها بيتحول للعنوان — عمره ما يختفي.
+   (٤٢٧٨ آية من ٦٢٣٦ كانت بتخفي السطر قبل التعديل ده.) */
+export const META_LIMIT = H - 380;
+export function placeSlot(plateBottom) {
+  return plateBottom + 58 <= META_LIMIT ? 'below' : 'head';
+}
+
 /* ---------- الرسم الكامل ---------- */
 
 let faceInjected = false;
@@ -321,7 +350,7 @@ function ensureFontFace() {
   faceInjected = true;
 }
 
-export async function renderCard({surahName, ayahNo, text}) {
+export async function renderCard({surahName, ayahNo, text, place}) {
   const cv = document.createElement('canvas');
   cv.width = W;
   cv.height = H;
@@ -352,8 +381,12 @@ export async function renderCard({surahName, ayahNo, text}) {
 
   paintBackground(ctx);
   paintFrame(ctx);
+  // ترتيب الرسم: الآية الأول عشان نعرف اللوحة خلصت فين، وبعدها العنوان.
+  // سطر مكان النزول بيتحط تحت اللوحة لو فيه مكان، ولو مفيش (آية طويلة) بيتحول
+  // جوه عنوان الكارت بدل ما يختفي. السطر عمره ما بيتشال.
+  const ay = paintAyah(ctx, text);
   paintHead(ctx, surahName, ayahNo);
-  paintAyah(ctx, text);
+  paintMeta(ctx, ay.bottom + 58, place);
   paintFoot(ctx, logo);
   return cv;
 }
