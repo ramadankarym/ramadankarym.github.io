@@ -221,6 +221,7 @@ ${FOOTER}
 <script src="salat.js?v=${V}"></script>
 <script src="ru-page.js?v=${V}" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
+<script src="/gc.js?v=1" defer></script>
 </body>
 </html>
 `;
@@ -316,6 +317,7 @@ ${FOOTER}
 <script src="../salat.js?v=${V}"></script>
 <script src="../ru-page.js?v=${V}" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
+<script src="/gc.js?v=1" defer></script>
 </body>
 </html>
 `;

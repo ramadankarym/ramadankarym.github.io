@@ -14,6 +14,10 @@
   var app = false;
   try { app = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch (e) {}
   if (app) return;
+  // Clarity على الصفحات العربية بس. الشريط نصه عربي، وطلع فوق محتوى فرنسي/تركي/أردي
+  // (حمادة شافه في /fr/). الصفحات التانية بتاخد GoatCounter من gc.js، ومن غير شريط.
+  var lang = (document.documentElement.getAttribute('lang') || 'ar').toLowerCase();
+  if (lang.indexOf('ar') !== 0) return;
   var KEY = 'rk-clarity-consent', PROJECT = 'zwny0iad8d', loaded = false;
 
   function loadClarity() {
@@ -35,7 +39,6 @@
   if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.msDoNotTrack === '1') return;
   if (window.top !== window.self) return;
 
-  var lang = (document.documentElement.getAttribute('lang') || 'ar').toLowerCase();
   var isEn = lang.indexOf('en') === 0;
   var T = isEn ? {
     text: 'We use Microsoft Clarity to see how the page is used.',
