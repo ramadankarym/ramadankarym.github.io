@@ -87,6 +87,7 @@ def frame(n,ar,title,desc,body,cite=None):
 <link rel="stylesheet" href="{up}days/days.css">
 <script type="application/ld+json">{json.dumps(structured,ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>
 <script src="/clarity.js?v=1" defer></script>
+<script src="/gc.js?v=1" defer></script>
 </head>
 <body>
 <nav class="top" aria-label="{'التنقل الرئيسي' if ar else 'Main navigation'}"><a class="pill" href="{home}">{'الرئيسية' if ar else 'Home'}</a><a class="pill" lang="{'en' if ar else 'ar'}" href="{other}">{'English' if ar else 'العربية'}</a></nav>

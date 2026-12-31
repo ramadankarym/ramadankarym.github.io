@@ -272,8 +272,7 @@ ${CSS}
 </style>
 <script type="application/ld+json">${ldCrumb}</script>
 <script type="application/ld+json">${ld}</script>
-<script src="${pre}clarity.js?v=1" defer></script>
-</head>
+${isAr ? `<script src="${pre}clarity.js?v=1" defer></script>\n` : ''}</head>
 <body>
 ${RK_HOME(pre)}
 <main>
