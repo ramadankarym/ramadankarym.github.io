@@ -104,6 +104,7 @@ if (!PAGES_ONLY) {
   runGuard('card-meta-slot', 'سطر مكان النزول في مكانه الثابت على الكارت', process.execPath, ['tools/quran/card-meta-test.mjs']);
   runGuard('logo-presentation', 'اللوجو: مفيش قص دايرة ومفيش صورة من رابط مطلق', process.execPath, ['tools/logo/presentation.mjs', '--check']);
   runGuard('logo-presentation-selftest', 'حارس عرض اللوجو بيمسك القص والرابط المطلق (fixture)', process.execPath, ['tools/logo/presentation.mjs', '--self-test']);
+  runGuard('image-license', 'ترخيص الصور: ImageObject مستقل بالحقول الأربعة لكل صورة أساسية', process.execPath, ['tools/seo/image-license.mjs', '--check']);
 }
 
 /* ---------- ٢) الستايل المشترك: نفس الملف بنفس النسخة في كل صفحة ---------- */
