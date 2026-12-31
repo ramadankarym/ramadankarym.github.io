@@ -21,6 +21,7 @@
 // Running it twice is harmless: an id already in the file is left alone.
 
 import { readFileSync, existsSync } from 'node:fs';
+import {ownDiacritics} from '../tools/caption/tashkeel.mjs';
 import { basename, extname } from 'node:path';
 
 const REPO = (process.env.REPO || 'ramadankarym/ramadankarym.github.io').trim();
@@ -56,6 +57,16 @@ if (!image && !video) fail('give --image (photo post) or --video (reel)');
 
 const caption = readFileSync(captionFile, 'utf8').trim();
 if (!caption) fail(`caption file is empty: ${captionFile}`);
+
+/* بوابة قبل الجدولة (بند ٥٦): تشكيل في «كلامنا» بيوقف الطابور هنا، مش بعد النشر.
+   التشكيل مسموح جوه «» أو ﴿﴾ أو في النص المعلن في --quoted. */
+const quotedArg = [];
+process.argv.forEach((a, i) => { if (a === '--quoted' && process.argv[i + 1]) quotedArg.push(process.argv[i + 1]); });
+const tashkeel = ownDiacritics(caption, quotedArg);
+if (tashkeel.chars) {
+  fail(`تشكيل في كلامنا: ${tashkeel.chars}${tashkeel.sample ? ' — …' + tashkeel.sample + '…' : ''}\n` +
+    '    التشكيل للقرآن/الحديث بس. حط الاقتباس بين «» أو مرّره في --quoted، وشيل التشكيل من نصنا.');
+}
 
 function fail(msg) {
   console.error(`ERROR: ${msg}`);
