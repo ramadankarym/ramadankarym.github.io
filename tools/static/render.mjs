@@ -162,6 +162,18 @@ for (const [file, lang] of dayFiles) {
 }
 
 
+/* صفحات /ramadan-2027/: عندها نفس العدّاد بصيغة <span id="rk-days">، وكانت
+   برّه الرندر اليومي فبتقعد على رقم الأمس — والفحص بيسامح صفر. (٣١ ديسمبر ٢٠٢٦) */
+const landingFiles = [];
+for (const [file, lang] of [['ramadan-2027/index.html', 'ar'], ['en/ramadan-2027/index.html', 'en']]) {
+  if (!fs.existsSync(path.join(ROOT, file))) continue;
+  const res = edit(file, (html) => {
+    html = must(html, /<span id="rk-days">[^<]*<\/span>/, 'rk-days in ' + file);
+    return html.replace(/(<span id="rk-days">)[^<]*(<\/span>)/, (m, a, b) => a + num(parts.days, lang) + b);
+  });
+  landingFiles.push([file, dayCell(res.before)]);
+}
+
 /* ---------- التقرير ---------- */
 function line(lang, key, label) {
   const b = seen[lang].before[key], a = seen[lang].after[key];
@@ -178,6 +190,10 @@ for (const [lang, label] of [['ar', 'المواقيت (عربي)'], ['en', 'ال
 }
 const dayMoved = Object.entries(dayBefore).filter(([f]) => changed.includes(f)).length;
 report.push('صفحات الأيام — ' + dayFiles.length + ' صفحة، اتكتب فيهم ' + newDays + ' يوم، اتغيّر منهم ' + dayMoved);
+if (landingFiles.length) {
+  const moved = landingFiles.filter(([f]) => changed.includes(f)).length;
+  report.push('صفحات رمضان ٢٠٢٧ — ' + landingFiles.length + ' صفحة، اتغيّر منهم ' + moved);
+}
 report.push('ملفات اتغيّرت — ' + touched);
 console.log(report.join('\n'));
 
