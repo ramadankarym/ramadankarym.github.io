@@ -337,6 +337,18 @@ case("٢٢٠٠ بالظبط على إنستجرام = PASS", True,
 case("بند قبل ٣١ ديسمبر مش بيتحسب", True,
      lambda: _caps_limits([{"id": "old", "kind": "ig_reel", "when": "2026-12-20T20:45", "text": "ا" * 5000}]))
 
+case("feed = فيسبوك", True, lambda: gate.caption_limit_for("feed") == 63206)
+case("post = فيسبوك", True, lambda: gate.caption_limit_for("post") == 63206)
+
+case("نوع مجهول = FAIL (مش تخطي)", False,
+     lambda: _caps_limits([{"id": "u", "kind": "podcast", "when": "2026-12-31T20:45", "text": "نص"}]))
+
+case("بند من غير kind = FAIL (مش تخطي)", False,
+     lambda: _caps_limits([{"id": "nk", "when": "2026-12-31T20:45", "text": "نص"}]))
+
+case("feed بكابشن طويل على فيسبوك = PASS", True,
+     lambda: _caps_limits([{"id": "f", "kind": "feed", "when": "2026-12-31T20:00", "text": "ا" * 3000}]))
+
 
 # ---- اللوجو: مش بيتخطى في صمت ----
 

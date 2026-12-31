@@ -2308,6 +2308,7 @@ PLATFORM_CAPTION_MAX = {
 
 KIND_PLATFORM = {
     "reel": "facebook", "photo": "facebook", "story": "facebook", "link": "facebook",
+    "feed": "facebook", "post": "facebook",
     "ig_reel": "instagram", "ig_post": "instagram", "ig_card": "instagram",
     "tiktok": "tiktok", "shorts": "youtube",
 }
@@ -2340,14 +2341,20 @@ def check_caption_limits(pkg, manifest, opts):
 
     details, ok, checked = [], True, 0
     for p in data.get("posts", []):
-        limit = caption_limit_for(p.get("kind"))
-        if limit is None:
-            continue
         when = str(p.get("when", ""))
         if when[:10] < CAPTION_MAX_FROM:
             continue
+        kind = str(p.get("kind") or "").lower()
+        limit = caption_limit_for(kind)
         cap = str(p.get("text") or p.get("description") or "").strip()
         checked += 1
+        # النوع المجهول بيفشل — الفحص مش بيعدّي على العمياني. نوع جديد أو مكتوب
+        # غلط كان بياخد `continue` ويعني «مفيش حد» بدل «مش عارف الحد».
+        if limit is None:
+            ok = False
+            details.append(f"{p.get('id')} ({when}): النوع «{kind or 'فاضي'}» مش في جدول "
+                           f"المنصات — مفيش حد أقدر أطبقه، والفحص مش هيعدّيه")
+            continue
         if len(cap) > limit:
             ok = False
             details.append(f"{p.get('id')} ({when}): {len(cap)} حرف — فوق حد "
