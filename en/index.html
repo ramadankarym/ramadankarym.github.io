@@ -207,9 +207,6 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
   12%{opacity:1;transform:translate(-50%,-50%) rotate(-136deg) scale(1)}
   40%{opacity:.9;transform:translate(-50%,-50%) rotate(-136deg) scale(1.12)}
   100%{opacity:0;transform:translate(-50%,-50%) rotate(-136deg) scale(1.35)}}
-  12%{opacity:1;transform:translate(-50%,-50%) rotate(-136deg) scaleX(1) scaleY(1)}
-  40%{opacity:.9;transform:translate(-50%,-50%) rotate(-136deg) scaleX(1.15) scaleY(1.1)}
-  100%{opacity:0;transform:translate(-50%,-50%) rotate(-136deg) scaleX(1.35) scaleY(1.25)}}
 @keyframes cfCore{
   0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
   10%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
@@ -232,7 +229,7 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
   78%{transform:translate(-.5px,.4px) rotate(-.2deg)}}
 @media (prefers-reduced-motion:reduce){
   .is-firing .cf-core,.is-firing .cf-flash,.is-firing .cf-ring,.is-firing .cf-smoke{animation:none!important;opacity:0!important}
-  .is-firing .footer-logo{animation:none!important;transform:none!important;filter:drop-shadow(0 0 9px rgba(255,206,120,.9))}}
+  .is-firing .footer-logo{animation:none!important;transform:none!important;filter:drop-shadow(0 0 9px rgba(255,206,120,.9))!important}}
 </style>
 <style id="hdr-fix">
 .topbar .brand-text{display:inline-flex;flex-direction:column;gap:1px;line-height:1.25;white-space:nowrap}
@@ -996,7 +993,7 @@ a.addEventListener('click',function(){set('seq')});b.addEventListener('click',fu
 (function(){
   var wrap=document.querySelector('.footer-logo-wrap');
   if(!wrap) return;
-  var last=0, audio=null;
+  var last=0, audio=null, timer=0;
   function audioBusy(){
     var q=document.getElementById('quran-radio');
     if(q && (q.classList.contains('is-playing') || q.getAttribute('aria-pressed')==='true')) return true;
@@ -1009,10 +1006,11 @@ a.addEventListener('click',function(){set('seq')});b.addEventListener('click',fu
     var now=Date.now();
     if(now-last>=1100){
       last=now;
+      clearTimeout(timer);
       wrap.classList.remove('is-firing');
       void wrap.offsetWidth;
       wrap.classList.add('is-firing');
-      setTimeout(function(){ wrap.classList.remove('is-firing'); }, 1250);
+      timer=setTimeout(function(){ wrap.classList.remove('is-firing'); }, 1250);
     }
     if(audioBusy()) return;
     try{
