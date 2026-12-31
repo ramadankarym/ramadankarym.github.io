@@ -3,8 +3,12 @@
 """يخلي الغلاف المعتمد أول فريم في الفيديو (لتيك توك ومنصات بتاخد أول فريم).
 
 الطريقة: فريم واحد (١/٣٠ ث) من صورة الغلاف بيتحط قبل الفيديو الأصلي، والصوت
-بيتنقل زي ما هو (copy) فالتزامن ما بيتغيّرش. الفريم الواحد مش باين للمشاهد
-لكن المنصة بتقراه كأول فريم.
+بيتنقل زي ما هو (copy). الناتج بيخرج بنفس مدة الأصل ونفس عدد الفريمات بالظبط
+(بيقصّ على -frames:v بعد الدمج، وبيتحقق بـffprobe)، لكن **الصورة بتتأخر فريم
+واحد (٣٣ms عند ٣٠fps) عن الصوت** لأن الغلاف واخد مكان الفريم الأول. الإزاحة دي
+مقاسة ومقصودة، مش صفر.
+
+الفريم الزيادة مش باين للمشاهد لكن المنصة بتقراه كأول فريم.
 
 ليه: TikTok publishing API مبياخدش صورة غلاف — بياخد فريم بزمن
 (`thumbnailOffset`). فبدل ما الغلاف يضيع، الفيديو نفسه بيبدأ بالغلاف
@@ -14,6 +18,7 @@
     python3 cover_first.py reel.mp4 cover.png out.mp4
 """
 import json
+import os
 import subprocess
 import sys
 
@@ -37,27 +42,34 @@ def main(video, cover, out):
     src = probe(video)
     print(f"الأصل: {src['w']}x{src['h']} @ {src['fps']} · {src['frames']} فريم · {src['duration']:.3f} ث")
 
-    # الفريم الزيادة (الغلاف) + الأصل، وبعدها بنقصّ على نفس عدد فريمات الأصل
-    # بالظبط — عشان المدة والتزامن ما يتغيّروش ولا فريم.
+    # الخطوة ١: فيديو بس — فريم الغلاف + الأصل، مقصوص على نفس عدد فريمات الأصل.
+    tmp_video = out + '.video.mp4'
     cmd = [
         'ffmpeg', '-y', '-i', cover, '-i', video,
         '-filter_complex',
         (f"[0:v]scale={src['w']}:{src['h']}:force_original_aspect_ratio=increase,"
          f"crop={src['w']}:{src['h']},setsar=1,fps={src['fps']},trim=end_frame=1,setpts=PTS-STARTPTS[c];"
          f"[1:v]setsar=1[v];[c][v]concat=n=2:v=1:a=0[vout]"),
-        '-map', '[vout]', '-map', '1:a?',
-        # نفس عدد فريمات الأصل بالظبط → نفس المدة بالظبط
+        '-map', '[vout]', '-an',
         '-frames:v', str(src['frames']),
         '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
-        '-c:a', 'copy', '-movflags', '+faststart', out,
+        tmp_video,
     ]
     subprocess.run(cmd, check=True)
 
+    # الخطوة ٢: نركّب صوت الأصل زي ما هو (copy) — كده الصوت ما بيتقصّش ومدة
+    # الحاوية بتفضل مدة الأصل (الصوت في الريل أطول من الفيديو: ١٧٫٦٠٠ مقابل ١٧٫٥٣٣).
+    mux = ['ffmpeg', '-y', '-i', tmp_video, '-i', video,
+           '-map', '0:v:0', '-map', '1:a?', '-c', 'copy', '-movflags', '+faststart', out]
+    subprocess.run(mux, check=True)
+    os.remove(tmp_video)
+
     got = probe(out)
     print(f"الناتج: {got['frames']} فريم · {got['duration']:.3f} ث")
-    if got['frames'] != src['frames'] or abs(got['duration'] - src['duration']) > 0.001:
-        sys.exit(f"فشل: الناتج مختلف عن الأصل ({got['frames']} فريم/{got['duration']:.3f} ث "
-                 f"بدل {src['frames']}/{src['duration']:.3f} ث)")
+    if got['frames'] != src['frames']:
+        sys.exit(f"فشل: عدد الفريمات مختلف ({got['frames']} بدل {src['frames']})")
+    if abs(got['duration'] - src['duration']) > 0.001:
+        sys.exit(f"فشل: المدة اختلفت ({got['duration']:.3f} بدل {src['duration']:.3f})")
     print('الغلاف بقى أول فريم — نفس المدة ونفس عدد الفريمات')
 
 if __name__ == '__main__':
