@@ -72,16 +72,25 @@ function checkFile(file, text) {
   return {bad: sensitive.join(' · ')};
 }
 
-function run(dir) {
+function run(dir, allow = ALLOW) {
   const problems = [];
   const warns = [];
   const oks = [];
   for (const f of fs.readdirSync(dir).filter((n) => /\.ya?ml$/.test(n)).sort()) {
     const r = checkFile(f, fs.readFileSync(path.join(dir, f), 'utf8'));
     if (r.bad) {
-      if (ALLOW[f]) warns.push(`${f}: ${r.bad} — استثناء مقصود: ${ALLOW[f]}`);
-      else problems.push(`${f}: كرون بوقت (${r.bad}) من غير timezone ولا تعليق UTC`);
+      const why = allow[f];
+      if (why === undefined) problems.push(`${f}: كرون بوقت (${r.bad}) من غير timezone ولا تعليق UTC`);
+      else if (String(why).trim().length < 20) problems.push(`${f}: استثناء من غير سبب مكتوب كفاية — «${why || ''}»`);
+      else warns.push(`${f}: ${r.bad} — استثناء مقصود: ${why}`);
     } else if (r.ok) oks.push(`${f} (${r.ok})`);
+  }
+  for (const f of Object.keys(allow)) {
+    if (!fs.existsSync(path.join(dir, f))) problems.push(`${f}: استثناء مسجّل لملف مش موجود`);
+    else {
+      const r = checkFile(f, fs.readFileSync(path.join(dir, f), 'utf8'));
+      if (!r.bad) problems.push(`${f}: استثناء مسجّل وملوش لزمة — الملف بقى معلن توقيته، شيل الاستثناء`);
+    }
   }
   return {problems, warns, oks};
 }
@@ -97,14 +106,24 @@ if (process.argv.includes('--self-test')) {
   write('bad-none.yml', 'on:\n  schedule:\n    - cron: "15 13 * * *"\n');
   write('ok-every-minutes.yml', 'on:\n  schedule:\n    - cron: "*/5 * * * *"\n');
   write('ok-no-schedule.yml', 'on:\n  workflow_dispatch:\n');
-  const r = run(wf);
+  const r = run(wf, {});
   const names = r.problems.join(' ');
+  const withReason = run(wf, {'bad-none.yml': 'سبب طويل كفاية عشان يبقى استثناء مقصود ومفهوم.'});
+  const noReason = run(wf, {'bad-none.yml': ''});
+  const shortReason = run(wf, {'bad-none.yml': 'TODO'});
+  const stale = run(wf, {'ok-timezone.yml': 'استثناء على ملف مش محتاج استثناء أصلاً.'});
+  const ghost = run(wf, {'missing.yml': 'استثناء على ملف مش موجود خالص.'});
   const checks = [
     ['المخالف اتكشف', r.problems.length === 1 && names.includes('bad-none.yml')],
     ['اللي فيه timezone عدّى', !names.includes('ok-timezone.yml')],
     ['اللي فيه تعليق UTC عدّى', !names.includes('ok-utc-comment.yml')],
     ['اللي كل دقايق عدّى', !names.includes('ok-every-minutes.yml')],
     ['اللي بلا schedule عدّى', !names.includes('ok-no-schedule.yml')],
+    ['استثناء بسبب مكتوب عدّى كتحذير', withReason.problems.length === 0 && withReason.warns.length === 1],
+    ['استثناء بلا سبب وقع', noReason.problems.some((p) => p.includes('من غير سبب'))],
+    ['استثناء بسبب قصير وقع', shortReason.problems.some((p) => p.includes('من غير سبب'))],
+    ['استثناء مش مستخدم وقع', stale.problems.some((p) => p.includes('ملوش لزمة'))],
+    ['استثناء على ملف مش موجود وقع', ghost.problems.some((p) => p.includes('مش موجود'))],
   ];
   fs.rmSync(tmp, {recursive: true, force: true});
   let bad = 0;
