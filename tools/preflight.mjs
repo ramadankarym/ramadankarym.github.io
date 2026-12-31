@@ -267,7 +267,11 @@ if (!PAGES_ONLY) {
 }
 
 /* ---------- كل ريل/ريل انستجرام لسه ما اتنشرش لازم يكون له غلاف موجود ---------- */
-const NOW_MIN = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 16); // القاهرة UTC+2 (وبعض الصيف +3)
+// `when` في posts.json بتوقيت القاهرة — فالمقارنة بتوقيت القاهرة كمان (مش UTC+3 ثابتة)
+const NOW_MIN = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hour12: false,
+}).format(new Date()).replace(' ', 'T');
 {
   const details = [];
   let posts = [];

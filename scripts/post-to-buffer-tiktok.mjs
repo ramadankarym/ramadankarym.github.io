@@ -17,8 +17,10 @@
 //   TZ_NAME=Africa/Cairo  timezone for the slot
 
 import { readFile, writeFile, stat } from "node:fs/promises";
-import { createReadStream } from "node:fs";
-import { basename } from "node:path";
+import { createReadStream, existsSync, mkdtempSync } from "node:fs";
+import { basename, join, resolve } from "node:path";
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
 
 const API = "https://api.buffer.com";
 const UPLOADS = "https://uploads.buffer.com/uploads";
@@ -201,8 +203,31 @@ async function main() {
     return;
   }
 
+  // تجهيز الغلاف بيحصل قبل الـdry كمان، عشان الـdry يثبت إن الأداة بتتنادى فعلًا.
+  // تيك توك مبياخدش صورة غلاف — فبنحط الغلاف المعتمد كأول فريم في الفيديو نفسه
+  // (tools/cover-first.py بيحافظ على نفس المدة ونفس عدد الفريمات). لو الأداة
+  // فشلت، الرفع بيكمل بالفيديو الأصلي مع تحذير — مش بيفشل.
+  let uploadPath = entry.video;
+  if (entry.cover) {
+    const coverPath = /^https?:/i.test(entry.cover) ? null : resolve(process.cwd(), String(entry.cover));
+    if (!coverPath || !existsSync(coverPath)) {
+      console.log(`COVER_FIRST_SKIP ${entry.id}: ملف الغلاف مش موجود (${entry.cover}) — هنرفع الفيديو زي ما هو`);
+    } else {
+      try {
+        const dir = mkdtempSync(join(tmpdir(), 'tiktok-cover-'));
+        const outPath = join(dir, `${entry.id}.mp4`);
+        execFileSync('python3', [join(process.cwd(), 'tools', 'cover-first.py'), uploadPath, coverPath, outPath], { stdio: 'inherit' });
+        if (!existsSync(outPath)) throw new Error('الأداة مارجّعتش ملف');
+        uploadPath = outPath;
+        console.log(`COVER_FIRST ${entry.id}: الغلاف ${entry.cover} بقى أول فريم — بنرفع ${outPath}`);
+      } catch (e) {
+        console.log(`COVER_FIRST_FAIL ${entry.id}: ${e.message} — هنرفع الفيديو الأصلي`);
+        uploadPath = entry.video;
+      }
+    }
+  }
   if (DRY) {
-    console.log(JSON.stringify({ dry_run: true, entry: wanted, video: entry.video, dueAt, caption: text.slice(0, 120), thumb: THUMB_OFFSET_MS }, null, 2));
+    console.log(JSON.stringify({ dry_run: true, entry: wanted, video: entry.video, upload: uploadPath, cover: entry.cover || null, dueAt, caption: text.slice(0, 120), thumb: THUMB_OFFSET_MS }, null, 2));
     return;
   }
 
@@ -215,13 +240,8 @@ async function main() {
     }
   }
 
-  // تيك توك (عن طريق Buffer) بياخد فريم بزمن (thumbnailOffset) — مفيش باراميتر صورة غلاف.
-  // يعني الغلاف المعتمد لازم يبقى أول فريم في الفيديو نفسه.
-  if (entry.cover) {
-    console.log(`COVER_NOTE ${entry.id}: السطر عنده cover (${entry.cover}) بس TikTok publishing API مبياخدش صورة غلاف — الغلاف لازم يبقى أول فريم في الفيديو`);
-  }
-  const assetId = await uploadVideo(entry.video, orgId);
-  console.log(`asset ${assetId} uploaded for ${entry.video}`);
+  const assetId = await uploadVideo(uploadPath, orgId);
+  console.log(`asset ${assetId} uploaded for ${uploadPath}`);
 
   const input = {
     channelId: CHANNEL,
