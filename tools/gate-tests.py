@@ -354,7 +354,7 @@ import contextlib
 import io
 import json as _json
 
-EXPECTED_CODES = ["files", "pkgdate", "pkgshape", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
+EXPECTED_CODES = ["files", "pkgdate", "pkgage", "pkgshape", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
                   "refnums", "reelcaption", "errorlog"]
@@ -967,6 +967,22 @@ case("الاسم وpublish_at نفس اليوم = PASS", True,
 
 # القاعدة الجديدة: أقدم تاريخ من (اسم المجلد، publish_at) — publish_at المتأخر ميقدرش يأخّر
 # تاريخ الباقة ويخلي فحوصات تبقى «مش منطبقة».
+
+
+def _pkgage_floor():
+    """باقة قديمة (٦٠ يوم) لازم تفشل مهما كان publish_at، والباقة الحديثة تعدّي."""
+    import datetime as _dt
+    old_pkg, old_man = _pkg_named("2026-11-01-daily", "2026-11-01T21:20:00+02:00")
+    new_pkg, new_man = _pkg_named("2026-12-30-daily", "2026-12-30T21:20:00+02:00")
+    today = _dt.date(2026, 12, 31)
+    r_old = gate.check_pkg_age(old_pkg, old_man, today=today)
+    r_new = gate.check_pkg_age(new_pkg, new_man, today=today)
+    return (r_old.ok is False) and (r_new.ok is True)
+
+
+case("أرضية عمر الباقة: باقة عمرها ٦٠ يوم تفشل والباقة الحديثة تعدّي", True, _pkgage_floor)
+
+case("pkgage مستثنى من التخطي بقاعدة التاريخ", True, lambda: "pkgage" in gate.ALWAYS_ON)
 
 def _pkgdate_blocks_when_publish_at_late():
     """الملف الوهمي: publish_at بعد اسم المجلد بـ٦ شهور. لازم check_pkg_date يقع،
