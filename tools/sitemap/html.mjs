@@ -34,7 +34,7 @@ const arNum = (n) => String(n).replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
 /* ---------- الأقسام: كل قسم بيلقط صفحاته بمسارها ---------- */
 const AR_SECTIONS = [
   { id: 'counter', h: 'العدّاد ومواعيد رمضان',
-    files: ['index.html', 'ramadan-2027-egypt/index.html', 'ramadan-1448-gregorian/index.html', 'card/index.html', 'embed/index.html'] },
+    files: ['index.html', 'ramadan-2027/index.html', 'ramadan-2027-egypt/index.html', 'ramadan-1448-gregorian/index.html', 'card/index.html', 'embed/index.html'] },
   { id: 'imsakiyya', h: 'الإمساكية والمحافظات', prefix: 'imsakiyya/' },
   { id: 'days', h: '٦٠ يوم لرمضان', prefix: 'days/' },
   { id: 'tools', h: 'الأدوات', files: ['qada/index.html', 'khotta/index.html', 'shop/index.html'] },
