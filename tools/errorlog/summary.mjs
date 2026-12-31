@@ -102,28 +102,38 @@ function selfTest() {
   const w = countItems(weird);
   ok(w.unknown.length === 1 && !w.sumOk, 'بند بصيغة حالة مختلفة عدّى بهدوء: ' + JSON.stringify(w));
 
-  /* fixture حقيقي: مجلد مؤقت فيه ERROR-LOG بسطر غلط، ونشغّل مسار --check */
+  /* fixture حقيقي: مجلد مؤقت، وكل حالة بتتقاس بمخرجها هي — مش بـexit code
+     ممكن ييجي من سبب تاني. */
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'elsum-'));
   fs.mkdirSync(path.join(tmp, 'docs'), { recursive: true });
   const logPath = path.join(tmp, 'docs/ERROR-LOG.md');
   const wrongLine = '**ملخص سريع:** ٥٣ بند · مفتوح ١٧ · اتصلح ٣٤ · اتصلح من الأصل ٢ · كلام قديم';
-  fs.writeFileSync(logPath, '# السجل\n\n' + wrongLine + '\n\n' + sample);
   const run = (flag) => {
     try {
-      execFileSync(process.execPath, [fileURLToPath(import.meta.url), flag],
-        { encoding: 'utf8', env: { ...process.env, SITE_ROOT: tmp } });
-      return 0;
-    } catch (e) { return e.status || 1; }
+      const stdout = execFileSync(process.execPath, [fileURLToPath(import.meta.url), flag],
+        { encoding: 'utf8', stdio: 'pipe', env: { ...process.env, SITE_ROOT: tmp } });
+      return { status: 0, out: stdout };
+    } catch (e) { return { status: e.status || 1, out: `${e.stdout || ''}${e.stderr || ''}` }; }
   };
-  const bad = run('--check');
-  ok(bad === 1, `--check على سطر غلط مااتفشلش (exit ${bad})`);
+
+  /* (أ) سطر ملخص غلط، والبنود سليمة → الرفض لازم يكون بسبب السطر بالظبط */
+  fs.writeFileSync(logPath, '# السجل\n\n' + wrongLine + '\n\n' + sample);
+  const badLine = run('--check');
+  ok(badLine.status === 1 && /ملخص ERROR-LOG مش مطابق/.test(badLine.out) && !/حالته مش معروفة/.test(badLine.out),
+     `رفض سطر غلط مش معزول: exit ${badLine.status} · ${badLine.out.slice(0, 120)}`);
+
+  /* (ب) --write يصلّح السطر، وبعده --check يعدّي */
   const wrote = run('--write');
-  ok(wrote === 0, `--write فشل (exit ${wrote})`);
+  ok(wrote.status === 0, `--write فشل (exit ${wrote.status})`);
   const good = run('--check');
-  ok(good === 0, `--check بعد --write لسه بيفشل (exit ${good})`);
-  fs.writeFileSync(logPath, '# السجل\n\n' + wrongLine + '\n\n' + sample + '\n## ٩ — يوم\n- **الحالة:** مبهم\n');
+  ok(good.status === 0 && /ملخص ERROR-LOG مطابق/.test(good.out), `--check بعد --write لسه بيفشل (exit ${good.status})`);
+
+  /* (ج) السطر الصح مكتوب، وبعده بند بحالة مبهمة → الرفض لازم يكون بسبب الحالة بس */
+  const afterWrite = fs.readFileSync(logPath, 'utf8');
+  fs.writeFileSync(logPath, afterWrite + '\n## ٩ — يوم\n- **الحالة:** مبهم\n');
   const unknownCase = run('--check');
-  ok(unknownCase === 1, `بند بحالة مبهمة مااتفشلش (exit ${unknownCase})`);
+  ok(unknownCase.status === 1 && /حالته مش معروفة/.test(unknownCase.out) && !/ملخص ERROR-LOG مش مطابق/.test(unknownCase.out),
+     `رفض الحالة المبهمة مش معزول: exit ${unknownCase.status} · ${unknownCase.out.slice(0, 120)}`);
 
   if (fail) { console.error(`\n${fail} من ${n} حالة فشلت`); process.exit(1); }
   console.log(`ملخص ERROR-LOG: ${n} فحص عدّوا`);
