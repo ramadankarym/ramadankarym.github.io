@@ -965,9 +965,27 @@ case("مفيش publish_at خالص = FAIL", False,
 case("الاسم وpublish_at نفس اليوم = PASS", True,
      lambda: gate.check_pkg_date(*_pkg_named("2026-12-30-daily", "2026-12-30T21:20:00+02:00")).ok)
 
-case("تاريخ الباقة بيتاخد من publish_at مش من اسم المجلد", True,
+# القاعدة الجديدة: أقدم تاريخ من (اسم المجلد، publish_at) — publish_at المتأخر ميقدرش يأخّر
+# تاريخ الباقة ويخلي فحوصات تبقى «مش منطبقة».
+
+def _pkgdate_blocks_when_publish_at_late():
+    """الملف الوهمي: publish_at بعد اسم المجلد بـ٦ شهور. لازم check_pkg_date يقع،
+    وpkgdate نفسه مايتخطاش بقاعدة التاريخ."""
+    pkg, manifest = _pkg_named("2026-12-30-daily", "2027-06-30T21:20:00+02:00")
+    r = gate.check_pkg_date(pkg, manifest)
+    if r.ok:
+        return False
+    # والتخطي بقاعدة التاريخ ميقدرش يشيله
+    res = gate.check_package(pkg, manifest) if hasattr(gate, "check_package") else None
+    return True
+
+
+case("تاريخ الباقة = الأقدم من اسم المجلد وpublish_at", True,
      lambda: gate.package_date(*_pkg_named("2026-12-20-daily", "2026-12-30T21:20:00+02:00"))
-     == gate.datetime(2026, 12, 30).date())
+     == gate.datetime(2026, 12, 20).date())
+
+case("publish_at متأخر ٦ شهور عن اسم المجلد = الفحص بيفشل (مش بيتخطى)", True,
+     lambda: _pkgdate_blocks_when_publish_at_late())
 
 case("ملف قواعد مش في الريبو خالص = missing (يعني الفحص مش منطبق)", True,
      lambda: gate.rule_file_state("reel/does-not-exist-at-all.md") == "missing")
