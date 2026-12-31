@@ -292,6 +292,24 @@ const NOW_MIN = new Intl.DateTimeFormat('sv-SE', {
   add('reel-cover', 'كل ريل لسه ما اتنشرش عنده غلاف معتمد موجود', details.length === 0, details);
 }
 
+/* ---------- نسخ اللوجو في كيت البراند مطابقة للموقع ---------- */
+{
+  const details = [];
+  let ok = true;
+  try {
+    const out = execFileSync('python3', ['brand/check.py', '--logos'], { encoding: 'utf8', cwd: ROOT });
+    const logoLines = out.split('\n').filter((l) => l.includes('لوجو:'));
+    if (logoLines.length) { ok = false; for (const l of logoLines.slice(0, 6)) details.push(l.trim()); }
+  } catch (e) {
+    const out = `${e.stdout || ''}${e.stderr || ''}`;
+    const logoLines = out.split('\n').filter((l) => l.includes('لوجو:'));
+    if (logoLines.length) { ok = false; for (const l of logoLines.slice(0, 6)) details.push(l.trim()); }
+    else if (!out.trim()) { ok = false; details.push('brand/check.py ما اشتغلش'); }
+    // فشل بسبب الألوان/الخطوط القديمة مش شغلنا هنا — البوابة ليها baseline بتاعها
+  }
+  add('brand-logos', 'نسخ اللوجو في brand/assets/logo مطابقة للموقع', ok, details);
+}
+
 /* ---------- المخرجات ---------- */
 const familyCount = new Map();
 for (const p of pages) familyCount.set(p.family, (familyCount.get(p.family) || 0) + 1);
