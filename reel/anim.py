@@ -16,7 +16,10 @@ CARD_FIRST = {}
 for _w in WT:
     CARD_FIRST.setdefault(_w['card'], _w['start'])
 LEAD = 0.2
-TOTAL = round(WT[-1]['end'] + 0.8, 3)
+# ثبات كارت النهاية بعد آخر كلمة: قاعدة AGENTS.md «≥ ١٫٩ ث». كان ٠٫٨ ث،
+# وريل ٣١ ديسمبر طلع بثبات ٠٫٨٦ ث (اتعتمد بالنص كده، والباقي من هنا ورايح ١٫٩).
+END_CARD_HOLD = 1.9
+TOTAL = round(WT[-1]['end'] + END_CARD_HOLD, 3)
 NCARDS = 5
 CUTS = [max(0.0, round(CARD_FIRST[i + 1] - LEAD, 3)) for i in range(NCARDS)] + [TOTAL]
 def _widx(n):

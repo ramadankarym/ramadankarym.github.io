@@ -2143,6 +2143,70 @@ CAPTION_MIN = 150
 CAPTION_MIN_FROM = "2026-12-27"
 
 
+END_CARD_HOLD_MIN = 1.9   # AGENTS.md: كارت النهاية يثبت ≥ ١٫٩ ث بعد آخر كلمة
+END_CARD_HOLD_TOL = 0.05  # تسامح تقريب المدة (ffprobe بيرجّع كسور)
+
+
+def media_seconds(path):
+    """مدة أي ملف وسائط بالثواني من ffprobe."""
+    return float(ffprobe_json(str(path))["format"]["duration"])
+
+
+def end_card_hold(last_word_end, duration):
+    """الثبات بعد آخر كلمة = مدة الريل − نهاية آخر سطر منطوق (ثانية)."""
+    return round(float(duration) - float(last_word_end), 3)
+
+
+def check_endhold(pkg, manifest, duration=None):
+    """كارت النهاية لازم يثبت ≥ ١٫٩ ث بعد آخر كلمة.
+
+    العيب اللي بيمنعه: ريل بيقفل على الكارت فورًا بعد آخر كلمة، فالمشاهد مش
+    بيلحق يقرا الدعوة واللينك. المولّد `reel/anim.py` كان بيحط ٠٫٨ ث بس
+    (ريل ٣١ ديسمبر: آخر كلمة ١٦٫٧٤ والريل ١٧٫٦ = ٠٫٨٦ ث).
+    """
+    voice = manifest.get("voice") or {}
+    ends = []
+    for ln in voice.get("lines") or []:
+        if isinstance(ln, (list, tuple)) and len(ln) >= 2:
+            try:
+                ends.append(float(ln[1]))
+            except (TypeError, ValueError):
+                pass
+    if not ends:
+        return Result("endhold", "ثبات كارت النهاية (≥ ١٫٩ ث)", True,
+                      ["مفيش voice.lines في المانيفست — الفحص مش منطبق"], fatal=False)
+
+    last_end = max(ends)
+    videos = [str(f.get("path")) for f in manifest.get("files") or []
+              if isinstance(f, dict) and str(f.get("kind") or "").lower() == "video"]
+    if not videos:
+        return Result("endhold", "ثبات كارت النهاية (≥ ١٫٩ ث)", True,
+                      ["مفيش ريل في الباقة — الفحص مش منطبق"], fatal=False)
+    reel = next((v for v in videos if Path(v).name == "reel.mp4"), sorted(videos)[0])
+
+    if duration is None:
+        path = Path(pkg) / reel
+        if not path.exists():
+            return Result("endhold", "ثبات كارت النهاية (≥ ١٫٩ ث)", False,
+                          [f"{reel}: مش موجود في الباقة — مش قادر أقيس الثبات"],
+                          fix="اتأكد إن الريل النهائي جوّه الباقة قبل التسليم")
+        try:
+            duration = media_seconds(path)
+        except Exception as e:
+            return Result("endhold", "ثبات كارت النهاية (≥ ١٫٩ ث)", False,
+                          [f"{reel}: ffprobe مش قادر يقيس المدة ({e})"],
+                          fix="اتأكد إن ffmpeg متاح وإن الملف سليم")
+
+    hold = end_card_hold(last_end, duration)
+    ok = hold + END_CARD_HOLD_TOL >= END_CARD_HOLD_MIN
+    details = [f"{reel}: المدة {float(duration):.2f} ث · آخر كلمة عند {last_end:.2f} ث "
+               f"· الثبات بعدها {hold:.2f} ث"]
+    details.append(f"الثبات ≥ {END_CARD_HOLD_MIN} ث ✓" if ok
+                   else f"الثبات أقل من {END_CARD_HOLD_MIN} ث — الكارت بيقفل قبل ما المشاهد يقراه")
+    return Result("endhold", "ثبات كارت النهاية (≥ ١٫٩ ث)", ok, details,
+                  fix="طوّل نهاية الريل: TOTAL في reel/anim.py = آخر كلمة + ١٫٩ ث على الأقل، وأعد الرندر")
+
+
 def check_reel_caption(pkg, manifest, opts):
     """كابشن كل ريل في schedule/posts.json ≥ ١٥٠ حرف."""
     root = Path(pkg).resolve().parent.parent
@@ -2720,6 +2784,7 @@ INTRODUCED = {
     "screen_text": "2026-12-30",
     "pkgdate": "2026-12-30",
     "pkgshape": "2026-12-30",
+    "endhold": "2026-12-31",
 }
 
 # فحوصات مستثناة من قاعدة التاريخ: بتشتغل على أي باقة مهما كان تاريخها.
@@ -2742,7 +2807,7 @@ ASSETS = ("reel", "story", "card", "counter", "audio")
 
 # الفحص محتاج الأصل ده. لو الأصل مش معلن في الباقة، الفحص «مش منطبق» مش أحمر.
 ASSET_REQUIRED = {
-    "reel": ("script_rules", "text_lead", "format_rules", "end_link", "reelcaption", "pace", "sync"),
+    "reel": ("script_rules", "text_lead", "format_rules", "end_link", "reelcaption", "pace", "sync", "endhold"),
     "audio": ("audio", "voicesign"),
     "counter": ("numbers", "refnums"),
     "story": (),
@@ -3109,6 +3174,7 @@ def main(argv=None):
         ("voicesign", lambda: check_voicesign(pkg, manifest)),
         ("refnums", lambda: check_refnums(pkg, manifest, all_caption_text)),
         ("reelcaption", lambda: check_reel_caption(pkg, manifest, opts)),
+        ("endhold", lambda: check_endhold(pkg, manifest)),
         ("errorlog", lambda: check_errorlog(opts.log, opts.min_coverage)[0]),
     ]
 
