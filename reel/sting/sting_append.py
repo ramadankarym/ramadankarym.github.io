@@ -106,11 +106,26 @@ def build_seam_sting(sting_path, reel_path, cut, out_path, size, n=SEAM):
     w, h = size
     tmp = tempfile.mkdtemp(prefix='seam-')
     last_png = os.path.join(tmp, 'last.png')
-    t_last = max(0.0, cut - 1.0 / 30.0)
-    run([FFMPEG, '-v', 'error', '-y', '-ss', '%.4f' % t_last, '-i', reel_path,
-         '-frames:v', '1', last_png], 'سحب آخر فريم من الريل')
+    # ffmpeg بيرجع 0 من غير ما يكتب فريم لو الـseek وقع على آخر فريم بالظبط،
+    # فبنجرّب نقط أقرب للخلف لحد ما الفريم يطلع فعلًا.
+    got = False
+    for t_last in (max(0.0, cut - 1.0 / 30.0), max(0.0, cut - 0.2), max(0.0, cut - 0.5)):
+        if os.path.exists(last_png):
+            os.remove(last_png)
+        run([FFMPEG, '-v', 'error', '-y', '-ss', '%.4f' % t_last, '-i', reel_path,
+             '-frames:v', '1', last_png], 'سحب آخر فريم من الريل عند %.2f ث' % t_last)
+        if os.path.exists(last_png):
+            got = True
+            break
+    if not got:
+        raise StingError('مش قادر أسحب فريم من الريل عند %.2f ث — اتأكد إن الملف سليم '
+                         'وإن نقطة القص جوّه الريل' % cut)
     run([FFMPEG, '-v', 'error', '-y', '-i', sting_path, '-frames:v', str(n),
          os.path.join(tmp, 'h%04d.png')], 'سحب أول فريمات الفنش')
+    for i in range(1, n + 1):
+        if not os.path.exists(os.path.join(tmp, 'h%04d.png' % i)):
+            raise StingError('الفنش قصير أوي: مش قادر أسحب %d فريم منه — لازم %d فريم على الأقل'
+                             % (i, n))
     last = Image.open(last_png).convert('RGB')
     for i in range(1, n + 1):
         f = Image.open(os.path.join(tmp, 'h%04d.png' % i)).convert('RGB')
