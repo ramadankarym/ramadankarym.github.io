@@ -23,7 +23,9 @@ name: Verify Facebook posts published
 # rest.
 on:
   schedule:
+    # 17:40 UTC = 19:40 Cairo — the 19:00 story
     - cron: "40 17 * * *"
+    # 19:45 UTC = 21:45 Cairo — the 20:45 reel and the 21:20 card
     - cron: "45 19 * * *"
   workflow_dispatch:
     inputs:
