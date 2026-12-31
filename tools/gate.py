@@ -1457,7 +1457,7 @@ LABEL_WORDS = ["سورة", "الإسراء", "البخاري", "مسلم", "ال
 
 
 def check_voice_labels(pkg, manifest, opts):
-    """التسميات والكريدت كتابة على الشاشة بس (reel/script-rules.md بند ٥ — حمادة ٢٩ ديسمبر ٧:٤١ م):
+    """التسميات والكريدت كتابة على الشاشة بس (reel/script-rules.md بند ٦ — حمادة ٢٩ ديسمبر ٧:٤١ م):
     اسم السورة/الراوي/الكريدت ممنوع يتقال في الفويس."""
     script = ((manifest.get("voice") or {}).get("script") or "").strip()
     if not script:
