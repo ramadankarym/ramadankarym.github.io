@@ -1045,24 +1045,21 @@ case("أرضية عمر الباقة: باقة عمرها ٦٠ يوم تفشل �
 
 case("pkgage مستثنى من التخطي بقاعدة التاريخ", True, lambda: "pkgage" in gate.ALWAYS_ON)
 
-def _pkgdate_blocks_when_publish_at_late():
-    """الملف الوهمي: publish_at بعد اسم المجلد بـ٦ شهور. لازم check_pkg_date يقع،
-    وpkgdate نفسه مايتخطاش بقاعدة التاريخ."""
+def _pkgdate_fails_when_publish_at_far_from_folder():
+    """publish_at بعد اسم المجلد بـ٦ شهور: check_pkg_date لازم يقع، والفحص مايتخطاش
+    بقاعدة التاريخ (check_applicable لازم يرجّع True، مش False)."""
     pkg, manifest = _pkg_named("2026-12-30-daily", "2027-06-30T21:20:00+02:00")
     r = gate.check_pkg_date(pkg, manifest)
-    if r.ok:
-        return False
-    # والتخطي بقاعدة التاريخ ميقدرش يشيله
-    res = gate.check_package(pkg, manifest) if hasattr(gate, "check_package") else None
-    return True
+    not_skipped = gate.check_applicable("pkgdate", gate.package_date(pkg, manifest), manifest) is True
+    return (r.ok is False) and not_skipped
 
 
 case("تاريخ الباقة = الأقدم من اسم المجلد وpublish_at", True,
      lambda: gate.package_date(*_pkg_named("2026-12-20-daily", "2026-12-30T21:20:00+02:00"))
      == gate.datetime(2026, 12, 20).date())
 
-case("publish_at متأخر ٦ شهور عن اسم المجلد = الفحص بيفشل (مش بيتخطى)", True,
-     lambda: _pkgdate_blocks_when_publish_at_late())
+case("publish_at متأخر ٦ شهور عن اسم المجلد = check_pkg_date بيفشل والفحص مايتخطاش", True,
+     lambda: _pkgdate_fails_when_publish_at_far_from_folder())
 
 case("ملف قواعد مش في الريبو خالص = missing (يعني الفحص مش منطبق)", True,
      lambda: gate.rule_file_state("reel/does-not-exist-at-all.md") == "missing")

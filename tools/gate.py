@@ -3174,9 +3174,6 @@ def main(argv=None):
     pdate = package_date(pkg, manifest)
 
     def _not_applicable(code, intro):
-        # pkgdate هو اللي بيحدد التاريخ، فمينفعش يتخطى نفسه (وهو اللي بيكشف publish_at المتلاعب بيه)
-        if code == "pkgdate":
-            return check_pkg_date(pkg, manifest)
         return Result(code, "فحص مش منطبق على الباقة", True,
                       [f"الفحص دخل العمل {intro} والباقة تاريخها {pdate.isoformat()} — "
                        "مش منطبق عليها، ومش بيتحسب أحمر"], fatal=False)
