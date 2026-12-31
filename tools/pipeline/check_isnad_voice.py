@@ -68,6 +68,11 @@ def lines_of(d):
         out = [x.strip() for x in re.split(r'[.،\n]', d['script']) if x.strip()]
     return out
 
+if not sys.argv[1:]:
+    print('ERROR: مفيش مانيفست — مرّر مسار ملف أو أكتر: python3 check_isnad_voice.py <manifest.json>')
+    print('RESULT FAIL 1')
+    sys.exit(2)
+
 bad = 0
 for path in sys.argv[1:]:
     try:

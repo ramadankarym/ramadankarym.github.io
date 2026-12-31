@@ -62,6 +62,10 @@ def speech_inside(wav, a, b):
 
 
 def main():
+    if len(sys.argv) < 5:
+        sys.stdout.write(__doc__)
+        sys.stderr.write('خطأ: محتاج ٤ وسائط: <wav> <script.txt> <out.json> <spans.json>\n')
+        sys.exit(2)
     wav, out = sys.argv[1], sys.argv[3]
     script = open(sys.argv[2], encoding="utf-8").read()
     sents = [x.strip() for x in re.split(r'(?<=[.!؟])\s+', script.strip()) if x.strip()]

@@ -56,6 +56,10 @@ def merge_to(segs, target):
 
 
 def main():
+    if len(sys.argv) < 3:
+        sys.stdout.write(__doc__)
+        sys.stderr.write('خطأ: محتاج وسيطين على الأقل: <wav> <out.json> [n_lines]\n')
+        sys.exit(2)
     wav, out = sys.argv[1], sys.argv[2]
     n_lines = int(sys.argv[3]) if len(sys.argv) > 3 else 5
     segs = speech_segments(wav)

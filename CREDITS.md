@@ -12,6 +12,7 @@
 All fonts are self-hosted in this repo (files copied from Google Fonts) and licensed under the SIL Open Font License 1.1 (https://openfontlicense.org/):
 
 - **Amiri**, **Cairo**, **Tajawal**: Arabic text (page and video).
+- **Noto Naskh Arabic** (Bold): hadith and ayah text on the reel cards. Self-hosted twice: the variable font under `tools/episode-frames/fonts/NotoNaskhArabic/`, and the Bold cut the daily reel generator uses at `reel/assets/fonts/NotoNaskhArabic-Bold.ttf`. Source: https://fonts.google.com/noto/specimen/Noto+Naskh+Arabic
 - **Amiri Quran**: the Quran text on the mushaf page, self-hosted as `amiri-quran-ar.woff2`.
 - **Aref Ruqaa** (bold) and **Reem Kufi** (variable 400-900): Arabic display faces for the greeting-card generator, self-hosted as `card-arefruqaa-bold.woff2` and `card-reemkufi.woff2`.
 - **Plus Jakarta Sans** (variable 200-800, latin subset): Latin text of the Indonesian edition under `/id/`, self-hosted as `fonts/plusjakartasans/plus-jakarta-sans-latin.woff2` (licence: `fonts/plusjakartasans/OFL.txt`). «رمضان كريم» keeps Lalezar in the same pages.
@@ -72,6 +73,13 @@ Please check updates at: http://tanzil.net/updates/
   - Official source: https://misrquran.gov.eg/
   - License: none is published on the official site, so none is claimed. This is source attribution only. Rights belong to their owners, and this site is not affiliated with the radio.
   - No audio from the radio is stored in this repo.
+
+## Reel assets
+
+- `reel/assets/bg_card.png` · `bg_card45.png` · `bg_end.png` · `bg_end45.png` — the reel card and end-card backgrounds (1080×1920 and 1080×1350), drawn in-house for this project. No third-party artwork.
+- `reel/assets/rain.mp3` — a 60-second excerpt of «Gentle Rain 01» by DRAGON-STUDIO, downloaded from https://pixabay.com/sound-effects/nature-gentle-rain-01-437305/ under the Pixabay Content License (free for commercial use). The full 10-minute original is not in the repo.
+- `reel/assets/signoff_ramadan_kareem.wav` — the project's own fixed recording of «رمضان كريم» (Achird voice), used in every reel ending.
+- `reel/video-in-video/plate.png` — the clean card plate for the video-in-video template, drawn in-house.
 
 ## Brand type
 

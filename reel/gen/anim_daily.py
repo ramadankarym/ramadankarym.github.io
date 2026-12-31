@@ -44,6 +44,11 @@ SCENES = json.load(open(SCENES_PATH, encoding='utf-8'))
 if isinstance(SCENES, dict):
     SCENES = SCENES['scenes']
 NCARDS = len(SCENES)
+_missing = [i + 1 for i in range(NCARDS) if (i + 1) not in CARD_FIRST]
+if _missing:
+    raise SystemExit('خطأ: عدد المشاهد (%d) أكبر من عدد كروت الكلام في word-timings (%d) — '
+                     'مشهد %d مالوش كلام. طابق الاتنين.'
+                     % (NCARDS, len(CARD_FIRST), _missing[0]))
 # CUTS = [بداية مشهد ٠، بداية مشهد ١، …، نهاية الريل] — بداية كل مشهد = أول كلمة
 # في الكارت المقابل ناقص LEAD، عشان النص يظهر قبل النطق بشويّة.
 CUTS = [max(0.0, round(CARD_FIRST[i + 1] - LEAD, 3)) for i in range(NCARDS)] + [TOTAL]

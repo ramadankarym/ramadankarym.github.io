@@ -1361,6 +1361,28 @@ def check_text_lead(pkg, manifest, opts):
         return Result("text_lead", "المكتوب يسبق المنطوق", False,
                       ["مفيش ريل ٩:١٦ في files[]"], fix="أعلن reel.mp4 في المانيفست")
     path = str((pkg / reel).resolve())
+    # منطقة النص بتتقرا من القالب (reel/template-lock.md) مش من مستطيل ثابت:
+    # في قالب «فيديو جوّه فيديو» المستطيل القديم واقع على الموبايل وفوانيسه الدهبية،
+    # فالفحص كان بيلاقي «نص» في كل لحظة. قرار Main ١ يناير ٢٠٢٧: منطقة من القالب،
+    # ولو القالب مش معرّف الفحص يفشل — فحص مش شايف حاجة أسوأ من مفيش فحص.
+    root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+    lock_p = _os.path.join(root, "reel", "template-lock.md")
+    tpl = str((manifest.get("format") or {}).get("template") or "cards")
+    try:
+        _txt = open(lock_p, encoding="utf-8").read()
+        _m = re.search(r"```json\n(.*?)```", _txt, re.S)
+        _regions = json.loads(_m.group(1)).get("text_regions") or {}
+    except Exception as e:
+        return Result("text_lead", "المكتوب يسبق المنطوق", False,
+                      ["مش قادر أقرا منطقة النص من reel/template-lock.md: %s" % e],
+                      fix="اتأكد إن بلوك JSON في reel/template-lock.md فيه text_regions")
+    _reg = _regions.get(tpl)
+    if not _reg or len(_reg) != 4:
+        return Result("text_lead", "المكتوب يسبق المنطوق", False,
+                      ["القالب «%s» مش معرّف له منطقة نص في reel/template-lock.md — "
+                       "الفحص مش قادر يقيس ظهور النص" % tpl],
+                      fix="ضيف text_regions.<اسم القالب> = [y0, y1, x0, x1] في reel/template-lock.md")
+    ry0, ry1, rx0, rx1 = [int(v) for v in _reg]
     tmp = _tf.mkdtemp(prefix="gate_lead_")
     def gold(ts):
         out = _os.path.join(tmp, "f.png")
@@ -1369,7 +1391,7 @@ def check_text_lead(pkg, manifest, opts):
         try:
             from PIL import Image
             import numpy as _np
-            a = _np.array(Image.open(out).convert("RGB"))[600:1250, 200:880, :]
+            a = _np.array(Image.open(out).convert("RGB"))[ry0:ry1, rx0:rx1, :]
             m = (a[:, :, 0] > 170) & (a[:, :, 1] > 140) & (a[:, :, 2] < 170)
             return int(m.sum())
         except Exception:
