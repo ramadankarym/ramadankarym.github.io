@@ -115,6 +115,11 @@ export function classify(posts, state, now, tz, opts = {}) {
   return { alerts, rescue, manual };
 }
 
+// اليدوي اللي لسه ما اتبلغش — البلاغ مرة واحدة لكل سلوت
+function newManual(manual, reported) {
+  return (manual || []).filter((m) => !(reported || {})[m.id]);
+}
+
 export function dispatchInputs(workflow, id) {
   const inputs = { dry_run: 'false', publish_now: 'true' };
   if (workflow === 'schedule-facebook-posts.yml' || workflow === 'instagram-posts.yml') inputs.only = id;
@@ -171,13 +176,13 @@ export async function readStateFromBranch() {
 async function readGuardState() {
   const f = await readBranchFile(GUARD_PATH);
   const j = f.json || {};
-  return { dispatched: j.dispatched || {}, sha: f.sha };
+  return { dispatched: j.dispatched || {}, manual: j.manual || {}, sha: f.sha };
 }
 
 async function writeGuardState(state, sha) {
   const body = JSON.stringify(state, null, 1) + '\n';
   const payload = {
-    message: `slot-guard: علامة dispatch (${Object.keys(state.dispatched || {}).length} سطر)`,
+    message: `slot-guard: علامة dispatch (${Object.keys(state.dispatched || {}).length} سطر، ${Object.keys(state.manual || {}).length} يدوي)`,
     content: Buffer.from(body, 'utf8').toString('base64'),
     branch: STATE_BRANCH,
   };
@@ -185,12 +190,20 @@ async function writeGuardState(state, sha) {
   await api(`/contents/${GUARD_PATH}`, { method: 'PUT', body: JSON.stringify(payload) });
 }
 
-async function openIssue(title, body) {
+// عنوان ثابت + كومنت على الـissue المفتوح بدل فتح واحد جديد كل ٥ دقايق
+async function reportIssue(title, body) {
   try {
-    const issue = await api('/issues', { method: 'POST', body: JSON.stringify({ title, body }) });
-    if (issue?.html_url) console.log(`ISSUE ${issue.html_url}`);
+    const open = await api('/issues?state=open&per_page=100');
+    const found = Array.isArray(open) ? open.find((i) => String(i.title || '').startsWith(title)) : null;
+    if (found) {
+      await api(`/issues/${found.number}/comments`, { method: 'POST', body: JSON.stringify({ body }) });
+      console.log(`ISSUE-COMMENT ${found.html_url}`);
+    } else {
+      const issue = await api('/issues', { method: 'POST', body: JSON.stringify({ title, body }) });
+      if (issue?.html_url) console.log(`ISSUE ${issue.html_url}`);
+    }
   } catch (e) {
-    console.log(`فتح الـIssue فشل: ${e.message} — البلاغ في اللوج بس`);
+    console.log(`البلاغ على الـIssue فشل: ${e.message} — البلاغ في اللوج بس`);
   }
 }
 
@@ -229,12 +242,18 @@ async function main() {
     exitCode = 2;
   }
 
+  // اليدوي بيتبلغ مرة واحدة لكل سلوت — مش كل ٥ دقايق للأبد
+  const manualNew = newManual(manual, guard.manual);
   for (const m of manual) {
     const line = `${m.id} | ${m.when} | ${m.kind} | ${m.note} — ${m.reason}`;
-    console.log(`MANUAL ${line}`);
-    lines.push(`يدوي: ${line}`);
-    if (!exitCode) exitCode = 2;
+    const seen = guard.manual[m.id] ? ` (اتبلغ قبل كده: ${guard.manual[m.id].at || '?'})` : '';
+    console.log(`MANUAL ${line}${seen}`);
+    if (!guard.manual[m.id]) {
+      lines.push(`يدوي: ${line}`);
+      if (!exitCode) exitCode = 2;
+    }
   }
+  if (manual.length && !manualNew.length) console.log(`MANUAL ${manual.length} سطر — كلهم اتبلغوا قبل كده، مش هكرر البلاغ`);
 
   if (rescue.length) {
     console.log(`LATE ${rescue.length} سلوت فات وقته ولسه مش منشور — بنبعت dispatch:`);
@@ -260,18 +279,6 @@ async function main() {
         done.push({ ...r, ok: false, error: e.message });
         lines.push(`فات: ${r.id} — dispatch فشل: ${e.message}`);
         exitCode = 3;
-      }
-    }
-
-    // ٢) العلامة تتكتب قبل الانتظار — لو التشغيل اتقطع، السطر مش هيتكرر
-    if (DRY) {
-      console.log('DRY: مفيش كتابة علامة ومفيش انتظار');
-    } else {
-      try {
-        await writeGuardState({ dispatched: guard.dispatched, updated_at: new Date(now * 1000).toISOString() }, guard.sha);
-        console.log(`MARK ${Object.keys(guard.dispatched).length} سطر في ${GUARD_PATH}`);
-      } catch (e) {
-        console.log(`تحذير: كتابة علامة الحارس فشلت (${e.message}) — ممكن يتكرر dispatch`);
       }
     }
 
@@ -303,12 +310,30 @@ async function main() {
     }
   }
 
+  // العلامة تتكتب قبل الانتظار — لو التشغيل اتقطع، السطر مش هيتكرر
+  if (DRY) {
+    if (rescue.length || manualNew.length) console.log('DRY: مفيش كتابة علامة ومفيش انتظار');
+  } else if (rescue.length || manualNew.length) {
+    try {
+      for (const m of manualNew) {
+        guard.manual[m.id] = { at: new Date(now * 1000).toISOString(), reason: m.reason };
+      }
+      await writeGuardState(
+        { dispatched: guard.dispatched, manual: guard.manual, updated_at: new Date(now * 1000).toISOString() },
+        guard.sha,
+      );
+      console.log(`MARK ${Object.keys(guard.dispatched).length} dispatch · ${Object.keys(guard.manual).length} يدوي في ${GUARD_PATH}`);
+    } catch (e) {
+      console.log(`تحذير: كتابة علامة الحارس فشلت (${e.message}) — ممكن يتكرر البلاغ`);
+    }
+  }
+
   const out = process.env.GITHUB_OUTPUT;
   if (out) appendFileSync(out, `alerts<<EOF\n${lines.join('\n')}\nEOF\n`);
 
-  if (lines.length && wantIssue) {
-    await openIssue(
-      `حارس السلوت: ${rescue.length ? 'dispatch تلقائي' : 'سلوت محتاج تدخل'} — ${new Date(now * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC`,
+  if (lines.length && wantIssue && !DRY) {
+    await reportIssue(
+      'حارس السلوت: سلوت محتاج تدخل أو dispatch',
       [
         'الحارس لقى سطور محتاجة تصرف:',
         '',
@@ -379,6 +404,12 @@ function selfTest() {
   const r5 = classify([{ id: 's', when: '2026-12-31T19:00', kind: 'reel', status: 'pending' }],
     { s: { status: 'scheduled', post_id: '1' } }, now, tz);
   t('سجل scheduled → مش rescue', r5.rescue.length === 0);
+
+  // البلاغ اليدوي مرة واحدة لكل سلوت
+  const man = [{ id: 'a' }, { id: 'b' }];
+  t('يدوي جديد كله = ٢ بلاغ', newManual(man, {}).length === 2);
+  t('يدوي مبلغ قبل كده = صفر بلاغ', newManual(man, { a: { at: 'x' }, b: { at: 'x' } }).length === 0);
+  t('يدوي نصه مبلغ = ١ بلاغ', newManual(man, { a: { at: 'x' } }).map((m) => m.id).join() === 'b');
 
   let failed = 0;
   for (const [name, ok] of cases) {
