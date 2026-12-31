@@ -48,18 +48,20 @@ def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
         v_at = int(float(voice_at or 0.0) * 1000)
         v_chain = (f"[1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
                    f"volume={VOICE_GAIN}," + (f"adelay={v_at}|{v_at}," if v_at else "") + "apad[v];")
+        # فرع المطر ووصلة الخلط بيتبنوا حسب --no-rain: من غير مطر بنشيل سلسلة
+        # [2:a]...→[r] خالص وبنوصّل [vm] على طول، وإلا [vm] و[r] بيفضلوا
+        # مش متوصلين وffmpeg بيرفض الفلترجراف.
+        rain_chain = (f"[2:a]volume={rain},atrim=0:{total:.3f},aresample=48000,"
+                      f"aformat=sample_fmts=fltp:channel_layouts=stereo[r];") if use_rain else ""
+        mix_link = ("[vm][r]amix=inputs=2:duration=longest:normalize=0,"
+                    if use_rain else "[vm]")
         fc = (v_chain +
               f"[3:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
               f"adelay={int(t_at*1000)}|{int(t_at*1000)}[t];"
               f"[v][t]amix=inputs=2:duration=longest:normalize=0,atrim=0:{total:.3f}[vm];"
-              f"[2:a]volume={rain},atrim=0:{total:.3f},aresample=48000,"
-              f"aformat=sample_fmts=fltp:channel_layouts=stereo[r];"
-              f"[vm][r]amix=inputs=2:duration=longest:normalize=0,"
+              + rain_chain + mix_link +
               f"{LOUDNORM},atrim=0:{total:.3f},afade=t=out:st={FO:.3f}:d={FADE_END}[a]")
         rf = rain_file or os.environ.get('RAIN_FILE') or RAIN
-        if not use_rain:
-            fc = fc.replace('[vm][r]amix=inputs=2:duration=longest:normalize=0,', '')
-            fc = fc.replace('[2:a]volume=', '[2:a]anull,volume=')
         if not os.path.exists(rf):
             raise SystemExit('خطأ: ملف المطر مش موجود: %s' % rf)
         cmd = ['ffmpeg', '-y', '-i', video, '-i', voice, '-stream_loop', '-1', '-i', rf,
