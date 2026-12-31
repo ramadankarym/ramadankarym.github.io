@@ -225,7 +225,10 @@ if (!PAGES_ONLY) {
   if (!mainXml) details.push('sitemaps/main.xml مش موجود');
   else if (mainXml !== read(sitemapPath)) details.push('sitemaps/main.xml مختلف عن sitemap.xml — شغّل node tools/sitemap/sync.mjs');
   const robots = read(path.join(ROOT, 'robots.txt'));
-  if (!/^Sitemap: https:\/\/ramadankarym\.github\.io\/sitemap-index\.xml$/m.test(robots)) details.push('robots.txt مش بيشاور على sitemap-index.xml');
+  for (const sm of ['sitemap.xml', 'sitemap-index.xml']) {
+    const re = new RegExp(`^Sitemap: https://ramadankarym\\.github\\.io/${sm.replace('.', '\\.')}$`, 'm');
+    if (!re.test(robots)) details.push(`robots.txt مش بيشاور على ${sm}`);
+  }
   if (/sitemap-test/.test(robots) || /sitemap-test\.xml/.test(indexXml)) details.push('في إشارة لـ sitemap-test.xml — الملف ده اتشال ومش المفروض يرجع');
   const strays = fs.readdirSync(ROOT).filter((f) => /^sitemap.*\.xml$/i.test(f) && !['sitemap.xml', 'sitemap-index.xml'].includes(f));
   if (strays.length) details.push(`ملفات sitemap زايدة في الجذر: ${strays.join(', ')} — شيلها، جوجل بيلاقيها ويدوّر عليها`);
