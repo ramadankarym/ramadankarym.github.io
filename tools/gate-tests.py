@@ -354,7 +354,7 @@ import contextlib
 import io
 import json as _json
 
-EXPECTED_CODES = ["files", "pkgdate", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
+EXPECTED_CODES = ["files", "pkgdate", "pkgshape", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
                   "refnums", "reelcaption", "errorlog"]
@@ -990,6 +990,55 @@ case("فحص محتوى زي captions لسه بيتقفل على باقة ٢٠ �
 
 case("كل فحص في ALWAYS_ON له تاريخ في INTRODUCED كمان", True,
      lambda: all(c in gate.INTRODUCED for c in gate.ALWAYS_ON))
+
+
+# ---- شكل الباقة: assets + pkgshape (بند ٦٥) ----
+
+def _shape(assets, files=None, extra=None):
+    m = {"files": files if files is not None else [], "screen_text": [], "screen_text_by_asset": {}}
+    if assets is not None:
+        m["assets"] = assets
+    if extra:
+        m.update(extra)
+    return gate.check_pkgshape(Path("."), m)
+
+
+CARD_ONLY = {"reel": False, "story": False, "card": True, "counter": False, "audio": False}
+FULL = {"reel": True, "story": True, "card": True, "counter": True, "audio": True}
+
+case("باقة كارت-بس معلنة صح = PASS", True,
+     lambda: _shape(CARD_ONLY, [{"kind": "image", "path": "c.png"}]).ok)
+
+case("مفيش assets خالص = FAIL", False, lambda: _shape(None, [{"kind": "image", "path": "c.png"}]).ok)
+
+case("فيه فيديو وassets.reel مش true = FAIL", False,
+     lambda: _shape(CARD_ONLY, [{"kind": "video", "path": "r.mp4"}, {"kind": "image", "path": "c.png"}]).ok)
+
+case("الباقة بتعلن ريل في caption_files وassets.reel مش true = FAIL", False,
+     lambda: _shape(CARD_ONLY, [{"kind": "image", "path": "c.png"}],
+                    {"caption_files": [{"file": "cap_2045_reel.txt", "platform": "facebook_reel"}]}).ok)
+
+case("assets.counter = true ومفيش counter.days = FAIL", False,
+     lambda: _shape(FULL, [{"kind": "image", "path": "c.png"}]).ok)
+
+case("باقة كاملة معلنة صح = PASS", True,
+     lambda: _shape(FULL, [{"kind": "video", "path": "r.mp4"}, {"kind": "image", "path": "c.png"},
+                           {"kind": "audio", "path": "v.wav"}],
+                    {"counter": {"days": 38},
+                     "caption_files": [{"file": "cap_2045_reel.txt", "platform": "facebook_reel"}],
+                     "platforms": ["facebook_page", "story"]}).ok)
+
+case("فحص الريل مش منطبق لما assets.reel = false", True,
+     lambda: not gate.check_applicable("end_link", None, {"assets": CARD_ONLY}))
+
+case("فحص الريل منطبق لما assets.reel = true", True,
+     lambda: gate.check_applicable("end_link", None, {"assets": FULL}))
+
+case("فحص العدّاد مش منطبق لما مفيش عدّاد", True,
+     lambda: not gate.check_applicable("numbers", None, {"assets": CARD_ONLY}))
+
+case("من غير assets الفحوصات كلها تفضل منطبقة (مفيش تخطي صامت)", True,
+     lambda: gate.check_applicable("end_link", None, {"files": []}))
 
 
 if __name__ == "__main__":
