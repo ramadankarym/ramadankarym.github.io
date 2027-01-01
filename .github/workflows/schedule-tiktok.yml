@@ -124,6 +124,20 @@ jobs:
           echo "ids=$ids" >> "$GITHUB_OUTPUT"
           echo "reel ids in this commit: ${ids:-none}"
 
+      - name: ffmpeg لـ cover-first
+        # tools/cover-first.py بينادي ffprobe/ffmpeg من الـPATH. صورة الـrunner
+        # (ubuntu-26.04، Python 3.14) مش فيها ffmpeg، فالأداة كانت بتقع بـ
+        # FileNotFoundError: 'ffprobe' والرفع كان بيكمل بالفيديو الأصلي —
+        # يعني الغلاف-فيرست ما اشتغلش ولا مرة على تيك توك.
+        run: |
+          set -euo pipefail
+          if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffprobe -version | head -1
+          ffmpeg -version | head -1
+
       - name: Schedule the TikTok post
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}

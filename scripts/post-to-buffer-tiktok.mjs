@@ -223,7 +223,10 @@ async function main() {
         uploadPath = outPath;
         console.log(`COVER_FIRST ${entry.id}: الغلاف ${entry.cover} بقى أول فريم — بنرفع ${outPath}`);
       } catch (e) {
-        console.log(`COVER_FIRST_FAIL ${entry.id}: ${e.message} — هنرفع الفيديو الأصلي`);
+        // stdio: inherit بيطلّع stderr الأداة في اللوج، بس رسالة الاستثناء نفسها
+        // مبتحملش السبب. بنطبع آخر سطر من stderr (لو موجود) عشان السبب يبقى في سطر واحد.
+        const why = String((e && e.stderr) || '').trim().split('\n').filter(Boolean).pop() || '';
+        console.log(`COVER_FIRST_FAIL ${entry.id}: ${e.message}${why ? ` | ${why}` : ''} — هنرفع الفيديو الأصلي`);
         uploadPath = entry.video;
       }
     }
