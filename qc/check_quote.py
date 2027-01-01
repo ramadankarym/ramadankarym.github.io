@@ -431,6 +431,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         result = check_package(pkg, args.model, args.lang, args.transcript)
     except Exception as exc:  # noqa: BLE001
+        # الرسالة لوحدها مش كفاية: ١ يناير ٢٠٢٧ قعدنا ندوّر على سبب
+        # «open() got an unexpected keyword argument» من غير traceback.
+        import traceback
+        traceback.print_exc()
         print(f"::error::البوابة مش قادرة تفحص: {exc}", file=sys.stderr)
         return 2
 
