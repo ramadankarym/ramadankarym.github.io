@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'dry_run = فحص التوكن والقناة · upload = رفع · delete = حذف'
+        description: 'dry_run = فحص التوكن والقناة · upload = رفع · delete = حذف · thumb = صورة مصغّرة'
         type: choice
-        options: [dry_run, upload, delete]
+        options: [dry_run, upload, delete, thumb]
         default: dry_run
       file:
         description: 'مسار الملف في الريبو (للرفع)'
@@ -40,7 +40,11 @@ on:
         required: false
         default: 'رمضان كريم'
       video_id:
-        description: 'معرّف الفيديو (للحذف بس)'
+        description: 'معرّف الفيديو (للحذف وللصورة المصغّرة)'
+        required: false
+        default: ''
+      thumb_file:
+        description: 'مسار صورة الغلاف في الريبو (jpg أو png، أقصى ٢ ميجا) — لوضع thumb'
         required: false
         default: ''
       confirm:
@@ -98,6 +102,17 @@ jobs:
             --title "${{ inputs.title }}" \
             --description "${{ inputs.description }}" \
             --privacy "${{ inputs.privacy }}" \
+            --expect-channel "${{ inputs.expect_channel }}"
+
+      - name: صورة مصغّرة
+        if: inputs.mode == 'thumb'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          node tools/youtube/upload.mjs --thumb "${{ inputs.video_id }}" \
+            --image "${{ inputs.thumb_file }}" \
             --expect-channel "${{ inputs.expect_channel }}"
 
       - name: حذف
