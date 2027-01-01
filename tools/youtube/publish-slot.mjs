@@ -20,7 +20,7 @@
 //   node tools/youtube/publish-slot.mjs --package deliveries/2027-01-02-daily
 //   node tools/youtube/publish-slot.mjs --package ... --privacy unlisted   (تجربة)
 //   node tools/youtube/publish-slot.mjs --self-test
-// أكواد الخروج: 0 اترفع/متخطى · 1 فشل رفع · 2 استخدام · 3 مرفوض · 4 اليوم اترفع قبل كده
+// أكواد الخروج: 0 اترفع/متخطى/لسه مش معتمدة · 1 فشل رفع · 2 استخدام · 3 مرفوض (بوابة/sha/قناة)
 
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -121,9 +121,18 @@ function main() {
   }
 
   const manifest = readManifest(dir);
+
+  // (١) الاعتماد شرط. «لسه مش معتمدة» مش فشل — الـworkflow بيعيد كل ساعة، وأول
+  // رن بعد الاعتماد هو اللي بيرفع. الفشل الأحمر محجوز للأخطاء الحقيقية، والسلوت
+  // الفايت ليه شبكة أمانه (youtube-slot بيفتح Issue لو مفيش فيديو الليلة).
+  if (manifest.approved !== true) {
+    console.log('الباقة لسه مش معتمدة — مفيش رفع في الرن ده. الـworkflow هيعيد لوحده.');
+    process.exit(0);
+  }
   const d = decide(manifest, dir);
   if (d.skip) { console.log(`متخطى: ${d.skip}`); process.exit(0); }
-  if (!d.ok) { console.error(`مرفوض: ${d.reason}`); process.exit(d.duplicate ? 4 : 3); }
+  if (d.duplicate) { console.log(`اترفع قبل كده: ${d.reason} — مفيش رفع تاني.`); process.exit(0); }
+  if (!d.ok) { console.error(`مرفوض: ${d.reason}`); process.exit(3); }
 
   const meta = buildMeta(manifest, dir);
   // يوم الباقة بتوقيت القاهرة — من publish_at، ولو مش موجود من تاريخ النهاردة.
