@@ -72,7 +72,7 @@ def run_all(pkg, only_existing=False):
         else:
             results.append(("text-diff", 1, "card-text.json مفيهوش source_file موجود في الباقة"))
     # التسليم: بيتوصّل لما مسار الباقة نفسه يطلع delivery-check.json
-    if (Path(pkg) / "delivery-check.json").exists():
+    if (Path(pkg) / "delivery-check.json").exists() or any(Path(pkg).glob("*.check.json")):
         deliverable_ext = {".txt", ".png", ".jpg", ".jpeg", ".webp", ".mp4", ".wav"}
         files = [p for p in sorted(Path(pkg).iterdir()) if p.suffix.lower() in deliverable_ext]
         missing = [t.name for t in files
@@ -114,6 +114,8 @@ def self_test():
         res = dict((n, rc) for n, rc, _ in run_all(pkg, only_existing=True))
         chk("سجل تسليم مش مطابق للملف بيفشل", res.get("delivery-evidence") == 1)
         (pkg / "delivery-check.json").unlink()
+        for f in Path(pkg).glob("*.check.json"):
+            f.unlink()
         res = dict((n, rc) for n, rc, _ in run_all(pkg, only_existing=True))
         chk("من غير سجل تسليم خالص: متخطّى مش واقف", res.get("delivery-evidence") == 0)
         im2 = Image.new("RGB", (540, 675), (10, 27, 23)); im2.save(card)
