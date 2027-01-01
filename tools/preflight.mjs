@@ -82,6 +82,11 @@ if (!PAGES_ONLY) {
   runGuard('share-wa', 'سطر زر واتساب في كل صفحة', process.execPath, ['tools/share/apply.mjs', '--check']);
   runGuard('countdown', 'رقم العدّاد المخبوز = المحسوب من countdown-core.js', process.execPath, ['tools/static/check-countdown.mjs']);
   runGuard('countdown-selftest', 'فحص العدّاد بيقرا كل شكل عدّاد وبيقع على الرقم القديم (fixture)', process.execPath, ['tools/static/check-countdown.mjs', '--self-test']);
+  // ١ يناير ٢٠٢٧: الغلاف طلع ٣٣ والريل ٣٦ والموقع ٣٧. الفحص ده بيقارن رقم
+  // العدّاد على كل أصل في الباقة بالمانيفست وباللي countdown-core.js بيحسبه
+  // للحظة النشر — فالاختلاف بين الأصول ما يعديش تاني.
+  runGuard('countdown-assets', 'رقم العدّاد على الغلاف = اللي على الريل = اللي العدّاد بيحسبه', process.execPath, ['tools/lib/countdown-assets.mjs']);
+  runGuard('countdown-assets-selftest', 'فحص رقم الغلاف/الريل بيمسك اختلاف الرقم (fixture)', process.execPath, ['tools/lib/countdown-assets-selftest.mjs']);
   runGuard('imsakiyya-guard', 'حارس الإمساكية', process.execPath, ['tools/imsakiyya/guard.mjs']);
   runGuard('render-coverage', 'كل صفحة فيها رقم عدّاد بيمشي عليها الرندر', process.execPath, ['tools/static/render-coverage.mjs']);
   runGuard('render-coverage-selftest', 'فحص تغطية الرندر بيمسك صفحة عدّاد برّه الرندر (fixture)', process.execPath, ['tools/static/render-coverage.mjs', '--self-test']);
