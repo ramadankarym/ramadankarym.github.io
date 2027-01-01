@@ -1914,6 +1914,57 @@ MANIFEST_EXEMPT_PREFIX = ("drawn_",)
 MANIFEST_REQUIRED = ("package_id", "publish_at", "counter", "files", "caption_file", "assets")
 
 
+def check_clip_sources(pkg, manifest):
+    """مصدر كل لقطة في الريل مسجّل — بالرخصة.
+
+    ١ يناير ٢٠٢٧: ريل ١ يناير فيه لقطة حارة مصدرها مش مسجّل في أي مكان في
+    الريبو، والكريدت اللي على الشاشة («المصدر: كانفا») كان **سطر ثابت** في
+    reel/video-in-video/viv.py بيترسم على كل ريل — مش بيانات عن الفيديو ده.
+    يعني كريدت بيدّعي مصدر مش مثبت، ومحتوى من غير ترخيص واضح.
+
+    القاعدة: كل لقطة ليها source وlicense. ولو الريل كله من كروت المشروع،
+    سجّل clip.sources: [] صريح — الإعلان الفاضي مقبول، الغياب مش مقبول.
+    """
+    videos = [f for f in manifest.get("files") or []
+              if isinstance(f, dict) and str(f.get("kind") or "").lower() == "video"]
+    if not videos:
+        return Result("clipsrc", "مصدر كل لقطة مسجّل", True,
+                      ["مفيش فيديو في الباقة — الفحص مش منطبق"], fatal=False)
+
+    clip = manifest.get("clip") or {}
+    sources = clip.get("sources")
+    if sources is None:
+        return Result("clipsrc", "مصدر كل لقطة مسجّل", False,
+                      ["مفيش clip.sources في المانيفست — الباقة فيها ريل ومصدر لقطاته مش مسجّل",
+                       "لو الريل كله من كروت المشروع، سجّل clip.sources: [] صريح"],
+                      fix="سجّل كل لقطة: source + license. اللقطة اللي مصدرها مش مثبت ما تتستخدمش")
+
+    if not isinstance(sources, list):
+        return Result("clipsrc", "مصدر كل لقطة مسجّل", False,
+                      [f"clip.sources لازم تكون قايمة — لقيت {type(sources).__name__}"],
+                      fix="clip.sources: [] أو [{source, license}, …]")
+
+    bad = []
+    for i, item in enumerate(sources, 1):
+        if not isinstance(item, dict):
+            bad.append(f"بند {to_int_ar(i)}: مش كائن")
+            continue
+        if not str(item.get("source") or "").strip():
+            bad.append(f"بند {to_int_ar(i)}: مفيش source")
+        if not str(item.get("license") or "").strip():
+            bad.append(f"بند {to_int_ar(i)}: مفيش license")
+
+    if bad:
+        return Result("clipsrc", "مصدر كل لقطة مسجّل", False, bad,
+                      fix="كل بند محتاج source (من فين) وlicense (بأي حق)")
+
+    if sources:
+        return Result("clipsrc", "مصدر كل لقطة مسجّل", True,
+                      [f"{to_int_ar(len(sources))} لقطة، كلها بمصدر ورخصة ✓"])
+    return Result("clipsrc", "مصدر كل لقطة مسجّل", True,
+                  ["clip.sources: [] — الريل كله من كروت المشروع، مفيش لقطات خارجية ✓"])
+
+
 def check_manifest(pkg, manifest, present=True):
     """الباقة لازم يكون فيها مانيفست كامل — من غيره مفيش فحص أصلًا.
 
@@ -3133,6 +3184,7 @@ def check_pace(pkg, manifest, opts):
 # الباقة اللي تاريخها أقدم من الفحص: الفحص «مش منطبق» عليها، ويتسجل بسببه، ومش بيتحسب أحمر.
 # قاعدة الكتابة: لو مش متأكد من تاريخ فحص، حطّ أقدم تاريخ تتأكد منه — الغلط في الاتجاه ده أرحم.
 INTRODUCED = {
+    "clipsrc": "2027-01-02",
     "manifest": "2027-01-02",
     "files": "2026-12-22",
     "numbers": "2026-12-22",
@@ -3267,6 +3319,7 @@ def write_gate_result(pkg, verdict, results, checked_at):
 LEDGER_STATE_DEFAULT = "docs/error-log.state.json"
 
 CODE_AREA = {
+    "clipsrc": "محتوى / ترخيص",
     "manifest": "تسليم",
     "files": "محتوى / تسليم",
     "script_rules": "محتوى",
@@ -3540,6 +3593,7 @@ def main(argv=None):
 
     checks = [
         ("manifest", lambda: check_manifest(pkg, manifest, manifest_present)),
+        ("clipsrc", lambda: check_clip_sources(pkg, manifest)),
     ]
     if manifest_present:
         checks += [

@@ -34,12 +34,12 @@
 | الهالة | دورة ٤ ث، ٠٫٧٨ ± ٠٫١٦ | نبض خفيف تحت الموبايل |
 | شريط النص | y ٤٤٣ → ٦٣٤ | ١٩١px فاضية تمامًا فوق الموبايل |
 | العدّاد | `باقي ٣٦ يوم` (أرقام هندية) بخط Lalezar | الأرقام الهندية بتتشكّل صح في Lalezar، وبتطلع مقلوبة في Tajawal |
-| سطر الحقوق | y ١٨١٢، تحت اللينك | «المصدر: كانفا · إنتاج رمضان كريم» |
+| سطر الحقوق | y ١٨١٢، تحت اللينك | من `--sources` بس — مصدر كل لقطة ورخصتها. من غير مصادر مفيش سطر خالص (شوف `reel/clip-sources.md`) |
 
 ## التشغيل
 
 ```bash
-python3 reel/video-in-video/viv.py --clip clip.mp4 --count 36 --out viv.mp4
+python3 reel/video-in-video/viv.py --clip clip.mp4 --count 36 --sources sources.json --out viv.mp4
 python3 reel/video-in-video/viv.py --clip clip.mp4 --count 36 --stills 0,120,239   # فحص سريع
 python3 reel/video-in-video/viv.py --clip clip.mp4 --count 36 --chunk 0 120 --work /tmp/viv
 ```
