@@ -1878,8 +1878,21 @@ def _detected(tags):
 case("props: قزازة معلنة (water bottle) = FAIL", False, lambda: not _declared("water bottle"))
 case("props: صب معلن = FAIL", False, lambda: not _declared("pouring jug"))
 case("props: تمر وطبق = PASS", True, lambda: not _declared("dates"))
-case("كاشف: قزازة لوحدها = block",
-     True, lambda: bool(_detected([{"label": "bottle", "score": 0.42}])))
+def _warned(tags):
+    return _props_mod().judge_detections(tags)[0]
+
+
+case("كاشف: قزازة لوحدها (مفيش كوب ولا شخص) = warn مش block",
+     True, lambda: bool(_warned([{"label": "bottle", "score": 0.42}])))
+case("كاشف: قزازة لوحدها مابتبقاش block",
+     False, lambda: bool(_detected([{"label": "bottle", "score": 0.42}])))
+case("كاشف: ديكانتر + كاسات = block (الحالة الحقيقية)",
+     True, lambda: bool(_detected([{"label": "bottle", "score": 0.67},
+                                   {"label": "cup", "score": 0.91}])))
+case("كاشف: إيد بتصب (قزازة + شخص) = block (الحالة الحقيقية)",
+     True, lambda: bool(_detected([{"label": "bottle", "score": 0.45},
+                                   {"label": "wine glass", "score": 0.60},
+                                   {"label": "person", "score": 0.72}])))
 case("كاشف: صب (قزازة فوق كوب) = block", True, lambda: bool(_detected([
     {"label": "bottle", "score": 0.24, "box": [0.40, 0.20, 0.08, 0.22]},
     {"label": "cup", "score": 0.31, "box": [0.41, 0.40, 0.10, 0.12]}])))

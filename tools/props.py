@@ -209,15 +209,25 @@ def judge_detections(tags, min_score=None):
         warnings.append(f"كاشف: «{pair['label']}» {scores[pair['label']]:.2f} "
                         f"+ «{pair['with']}» {scores[pair['with']]:.2f} "
                         "(ديكانتر مع كاسات) — بيتقري خمر، محتاج مراجعة")
-    # ---- قزازة / صب = block (قرار ٢ يناير ٢٠٢٧) ----
+    # ---- قزازة / صب (قرار ٢ يناير ٢٠٢٧، والإعفاء الضيّق ٢ يناير ٢٠٢٧) ----
+    # القزازة لوحدها block، **إلا** لو الكادر مفيهوش كوب ولا شخص: ساعتها warn.
+    # السبب: الكاشف بيمسك الشكل مش الحاجة — مطحنة فلفل سودة وطاجن مغربي وشمعة
+    # اتقروا قزايز، والقاعدة اللي بترفض مطحنة فلفل بتعلّم الناس يتجاهلوا الإنذار.
+    # الإعفاء بالسياق مش بالرقم: حدود القزازة زي ما هي، مفيش عيار.
     bottle = scores.get("bottle", 0.0)
-    if bottle >= DETECTOR_BOTTLE_BLOCK:
-        blocks.append(f"كاشف: «bottle» {bottle:.2f} — قزازة في الكادر، ممنوع حتى لو مية "
-                      "(قرار ٢ يناير ٢٠٢٧)")
     cup_label, cup_score = "", 0.0
     for lab in CUP_LABELS:
         if scores.get(lab, 0.0) > cup_score:
             cup_label, cup_score = lab, scores[lab]
+    person = scores.get("person", 0.0)
+    has_context = cup_score >= DETECTOR_CUP_SIGNAL or person >= DETECTOR_PERSON_SIGNAL
+    if bottle >= DETECTOR_BOTTLE_BLOCK:
+        if has_context:
+            blocks.append(f"كاشف: «bottle» {bottle:.2f} — قزازة في الكادر مع "
+                          f"«{cup_label or 'person'}»، ممنوع حتى لو مية (قرار ٢ يناير ٢٠٢٧)")
+        else:
+            warnings.append(f"كاشف: «bottle» {bottle:.2f} — شكل قزازة ومفيش كوب ولا شخص "
+                            "في الكادر: مراجعة بشرية مش رفض (إعفاء ضيّق ٢ يناير ٢٠٢٧)")
     if bottle >= DETECTOR_BOTTLE_SIGNAL and cup_score >= DETECTOR_CUP_SIGNAL:
         if _is_pouring(boxes.get("bottle"), boxes.get(cup_label)):
             blocks.append(f"كاشف: صب — «bottle» {bottle:.2f} فوق «{cup_label}» {cup_score:.2f} "
