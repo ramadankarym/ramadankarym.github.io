@@ -833,8 +833,16 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       document.head.appendChild(sc);
     }
     function start(){ setState('loading'); ensureHls(startNow); }
-    function startNow(){
-      setState('loading');
+    /* مسار المنصة (native HLS) الأول: النظام هو اللي بيشغّل الصوت، فبيفضل شغال
+       والشاشة مقفولة. MSE بيشتغل جوه التاب، وأندرويد بيفريزه في الخلفية —
+       فبنجرّبه بس لو المنصة مش بتعرف HLS أو فشل خلال ٣.٥ ثانية. */
+    function nativePlayable(){
+      try{
+        return !!(audio.canPlayType('application/vnd.apple.mpegurl') || audio.canPlayType('application/x-mpegURL'));
+      }catch(e){ return false; }
+    }
+    function msePath(){
+      cancelNative();
       if(window.Hls && Hls.isSupported()){
         if(!hls){
           hls=new Hls({enableWorker:true});
@@ -843,12 +851,47 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
         }
         var go=function(){ audio.play().catch(function(){setState('idle');}); };
         if(audio.readyState>=2) go(); else audio.addEventListener('canplay',go,{once:true});
-      } else if(audio.canPlayType('application/vnd.apple.mpegurl')){
-        audio.src=URL;
-        audio.play().catch(function(){setState('idle');});
       } else { setState('idle'); }
     }
+    // حالة مسار المنصة على مستوى اللاعب — عشان «إيقاف» يقدر يلغي المؤقت.
+    // لو المؤقت فضل جوّه nativePath، دوسة إيقاف بعد تشغيل كانت بتسيب المؤقت
+    // يكمّل ويرجّع MSE بعد الإيقاف، والصوت يرجع لوحده (FAIL ١ يناير).
+    var nativeTimer=null, nativeOnPlay=null, nativeSettled=true;
+    function cancelNative(){
+      if(nativeTimer){ clearTimeout(nativeTimer); nativeTimer=null; }
+      if(nativeOnPlay){ audio.removeEventListener('playing',nativeOnPlay); nativeOnPlay=null; }
+      nativeSettled=true;
+    }
+    function nativePath(){
+      cancelNative();
+      nativeSettled=false;
+      nativeOnPlay=function(){
+        if(nativeSettled) return;
+        nativeSettled=true;
+        if(nativeTimer){ clearTimeout(nativeTimer); nativeTimer=null; }
+        audio.removeEventListener('playing',nativeOnPlay); nativeOnPlay=null;
+      };
+      audio.addEventListener('playing',nativeOnPlay);
+      // مهلة قصيرة: لو المنصة قبلت الرابط بس ما شغّلتش، بنرجع لـMSE بأمان
+      nativeTimer=setTimeout(function(){
+        nativeTimer=null;
+        if(nativeSettled) return;
+        nativeSettled=true;
+        if(nativeOnPlay){ audio.removeEventListener('playing',nativeOnPlay); nativeOnPlay=null; }
+        try{ audio.pause(); }catch(e){}
+        try{ audio.removeAttribute('src'); audio.load(); }catch(e){}
+        if(state==='idle') return; // اتوقف قبل المهلة — مفيش fallback
+        msePath();
+      },3500);
+      try{ audio.src=URL; audio.load(); }catch(e){ cancelNative(); msePath(); return; }
+      audio.play().catch(function(){ /* المؤقت هو اللي هيقرر */ });
+    }
+    function startNow(){
+      setState('loading');
+      if(nativePlayable()) nativePath(); else msePath();
+    }
     function stop(){
+      cancelNative();          // يلغي مؤقت مسار المنصة — مش يسيب fallback يشتغل بعد الإيقاف
       try{ audio.pause(); }catch(e){}
       if(hls){ try{ hls.stopLoad(); }catch(e){} }
       setState('idle');
