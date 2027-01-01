@@ -175,6 +175,8 @@ The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reel
 - Ordinary, generic people are allowed in images and video, with every tool and style available to us.
 - Two things are forbidden: depicting or imitating a real, identifiable person, and any figure that reads as a religious figure (a prophet, a companion, a man of religion marked as one), or any visual hint of one.
 - Anyone who appears is an ordinary, unspecified person, with no religious marker.
+- **أي صورة فيها ست أو بنت: الحجاب على الرأس. مفيش شعر ظاهر في أي صورة نستخدمها. لو مفيش صورة بالشرط، نشيل الست من الكادر.** (قاعدة حمادة، ١ يناير ٢٠٢٧ — بعد صور نزلت بشعر مكشوف، وكانت متفق عليها قبل كده؛ اتكتبت هنا عشان متتكررش.)
+- القاعدة دي على **أي صورة**، في أي مكان: الموقع، الكروت، الأغلفة، الريلز، الستوريز، بوستات السوشيال، والصور الجاهزة من مكتبات الستوك. صورة مش مطابقة = تترفض، مش تتعدّل بإيد.
 
 ## Money
 
