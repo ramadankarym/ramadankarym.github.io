@@ -92,6 +92,12 @@ jobs:
           PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
         run: node scripts/fb-recent-posts.mjs 10
 
+      - name: الباقة اليومية على main
+        # بوابة التسليم بتحمي بس لما باقة توصل الريبو، والخطوة اللي بتوصّلها كانت
+        # يدوية فوقفت: ٢٩ و٣١ ديسمبر و١ يناير عدّوا من غير باقة (قرار Main
+        # ١ يناير ٢٠٢٧: «مفيش يوم يعدي من غير باقة، بأي طريقة»).
+        # من ٢ يناير ٢٠٢٧: تاريخ ملوش deliveries/<date>-daily/manifest.json = مفيش نشر.
+        run: node tools/delivery/require-package.mjs
       - name: Schedule posts
         env:
           PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
