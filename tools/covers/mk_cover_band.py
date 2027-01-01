@@ -1,13 +1,18 @@
 # -*- coding: utf-8 -*-
-"""غلاف يوتيوب ١٢٨٠×٧٢٠ — المولّد الوحيد للأغلفة (قاعدة في AGENTS.md).
+"""أغلفة «رمضان كريم» — المولّد الوحيد للأغلفة (قاعدة في AGENTS.md).
 
-كادر دهبي مدوّر مزدوج + زوايا · باند عمودي في النص ٩:١٦ بالظبط شايل كل المحتوى.
-قص الباند (360×640) وترميه ١٠٨٠×١٩٢٠ = فريم الشورت بالظبط.
+تصميم واحد، تلات مقاسات من نفس الكود:
+  · ١٢٨٠×٧٢٠  — غلاف يوتيوب: كادر دهبي مزدوج + باند ٩:١٦ في النص شايل كل المحتوى.
+  · ١٠٨٠×١٩٢٠ — غلاف الريل والشورت والتيك توك: نفس الباند مقصوص ومكبّر (فريم الشورت بالظبط).
+  · ١٠٨٠×١٠٨٠ — البوست المربّع: نفس الكادر ونفس المحتوى على عمود أوسع.
 
 الاستخدام:
   python3 tools/covers/mk_cover_band.py "<هوك سطر ١>" "<هوك سطر ٢>" "<نص الحديث أو السطر>" "<المصدر>" "<العدّاد>" "<على رمضان ٢٠٢٧>" <اسم الملف بدون امتداد>
 
-بيطلع ملفين: <اسم الملف>_1280x720.png و<اسم الملف>_1080x1920.png
+بيطلع تلات ملفات: <الاسم>_1280x720.png و<الاسم>_1080x1920.png و<الاسم>_1080x1080.png
+
+المسافات محسوبة على ارتفاع الحبر الفعلي لكل سطر (مش على مقاس الخط)،
+فالفراغات بين البلوكات متساوية ومحسوبة، والباقي بيتوزّع بالنِسَب في gap_w.
 
 الخطوط واللوجو من الريبو نفسه، وينفع تغيّرها بمتغيرات البيئة
 COVER_TAJ / COVER_NASKH / COVER_LOGO.
@@ -32,17 +37,47 @@ BAND_BG = (6, 48, 38)
 GOLD = (228, 199, 131)
 GOLD_TX = (246, 211, 127)
 CREAM = (255, 249, 233)
+LINK_COL = (226, 233, 229)
+LINK = 'ramadankarym.github.io'
+
+# شكل واحد لكل المقاسات: المقاسات الرقمية هنا بالمقاس الأصلي للباند (٣٦٠×٦٤٠)،
+# وأي مقاس تاني بيضربها في معامل s.
+STYLE = dict(
+    logo=156, hook=37, had=25, src=20, num=54, on=24, link=19,
+    content_w=300,
+    pad_top=32, pad_bottom=30,
+    # أوزان الفراغات بين البلوكات. الباقي من ارتفاع الباند بيتوزّع بالنسب دي،
+    # فالسطر الزيادة في الحديث بياخد وزنه وبيقلّل الفراغات كلها بنفس النسبة.
+    gap_w=dict(logo_hook=1.15, hook_hook=0.22, hook_had=0.95,
+               had_had=0.30, had_src=0.30, src_num=1.40, num_on=0.58, on_link=1.10),
+)
 
 if len(sys.argv) < 8:
     raise SystemExit(__doc__)
 HOOK1, HOOK2, HADITH, SOURCE, NUM, ON, OUT = sys.argv[1:8]
 
 
-def rtl(d, text, ft, cx, cy, fill):
-    tw = d.textlength(text, font=ft, direction='rtl', language='ar')
-    x, y = cx - tw / 2, cy - ft.size * 0.62
-    d.text((x + 2, y + 3), text, font=ft, fill=(0, 0, 0, 130), direction='rtl', language='ar')
+def ink(d, text, ft):
+    return d.textbbox((0, 0), text, font=ft, direction='rtl', language='ar')
+
+
+def draw_center(d, text, ft, cx, cy, fill, shadow=True):
+    """يرسم النص متوسّطًا على مركز حبره بالظبط (مش على صندوق الخط)."""
+    bb = ink(d, text, ft)
+    x, y = cx - (bb[0] + bb[2]) / 2, cy - (bb[1] + bb[3]) / 2
+    if shadow:
+        d.text((x + 2, y + 3), text, font=ft, fill=(0, 0, 0, 130), direction='rtl', language='ar')
     d.text((x, y), text, font=ft, fill=fill, direction='rtl', language='ar')
+
+
+def fit(d, text, path, size, maxw, floor=10):
+    """أصغر مقاس لخط سطر واحد يدخل في العرض المتاح (الهوك والعدّاد واللينك)."""
+    while size > floor:
+        ft = ImageFont.truetype(path, size)
+        if d.textlength(text, font=ft, direction='rtl', language='ar') <= maxw:
+            return ft
+        size -= 1
+    return ImageFont.truetype(path, floor)
 
 
 def wrap(d, text, ft, maxw):
@@ -60,47 +95,108 @@ def wrap(d, text, ft, maxw):
     return lines
 
 
-im = Image.new('RGB', (W, H), BG)
-d = ImageDraw.Draw(im, 'RGBA')
+def column(im, d, cx, top, height, s):
+    """يرصّ عمود المحتوى كله بين top و top+height، ويرجّع آخر y."""
+    st = STYLE
+    fs = lambda path, size: ImageFont.truetype(path, max(8, round(size * s)))
+    maxw = st['content_w'] * s
+    f_had, f_src = fs(NASKH, st['had']), fs(NASKH, st['src'])
+    # الهوك والعدّاد واللينك سطر واحد: بنصغّر الخط لو السطر أوسع من العمود.
+    f_hook = fit(d, HOOK2, TAJ, round(st['hook'] * s), maxw)
+    f_hook = fit(d, HOOK1, TAJ, f_hook.size, maxw)
+    f_num = fit(d, NUM, TAJ, round(st['num'] * s), maxw)
+    f_on = fit(d, ON, TAJ, round(st['on'] * s), maxw)
+    f_link = fit(d, LINK, TAJ, round(st['link'] * s), maxw)
+    lines = wrap(d, HADITH, f_had, maxw)
+    logo_s = round(st['logo'] * s)
 
-d.rounded_rectangle((28, 28, W - 29, H - 29), radius=34, outline=GOLD, width=3)
-d.rounded_rectangle((42, 40, W - 43, H - 41), radius=24, outline=GOLD, width=2)
-for cx0, cy0 in ((75, 75), (W - 76, 75), (75, H - 76), (W - 76, H - 76)):
-    d.regular_polygon((cx0, cy0, 6), n_sides=4, rotation=45, fill=GOLD)
-for x in (BX - 70, BX + BW + 70):
-    d.line([(x, BY + 128), (x, BY + BH - 128)], fill=GOLD, width=2)
+    seq = [('logo', logo_s, None, None)]
+    seq.append(('txt', ink(d, HOOK1, f_hook), HOOK1, f_hook, GOLD_TX))
+    seq.append(('txt', ink(d, HOOK2, f_hook), HOOK2, f_hook, GOLD_TX))
+    for ln in lines:
+        seq.append(('txt', ink(d, ln, f_had), ln, f_had, CREAM))
+    seq.append(('txt', ink(d, SOURCE, f_src), SOURCE, f_src, GOLD))
+    seq.append(('txt', ink(d, NUM, f_num), NUM, f_num, GOLD_TX))
+    seq.append(('txt', ink(d, ON, f_on), ON, f_on, GOLD))
+    seq.append(('txt', ink(d, LINK, f_link), LINK, f_link, LINK_COL))
 
-d.rounded_rectangle((BX, BY, BX + BW - 1, BY + BH - 1), radius=18, fill=BAND_BG,
-                    outline=GOLD, width=2)
+    def h_of(b):
+        return b[1] if b[0] == 'logo' else b[1][3] - b[1][1]
 
-cx = BX + BW / 2
+    heights = [h_of(b) for b in seq]
+    gw = st['gap_w']
+    weights = [gw['logo_hook'], gw['hook_hook'], gw['hook_had']]
+    weights += [gw['had_had']] * (len(lines) - 1)
+    weights += [gw['had_src'], gw['src_num'], gw['num_on'], gw['on_link']]
+    assert len(weights) == len(seq) - 1, (len(weights), len(seq) - 1)
 
-ls = 124
-lg = Image.open(LOGO).convert('RGBA').resize((ls, ls), Image.LANCZOS)
-m = Image.new('L', (ls, ls), 0)
-ImageDraw.Draw(m).ellipse((0, 0, ls - 1, ls - 1), fill=255)
-im.paste(lg, (int(cx - ls / 2), int(BY + 46)), m)
+    fixed = sum(heights)
+    # لو المحتوى أطول من المساحة (يوم فيه سطرين حديث مثلًا) بنصغّر اللوجو الأول
+    # وبعد كده الفراغات، عشان مفيش حاجة تخرج برّه الباند.
+    if fixed > height:
+        over = fixed - height
+        new_logo = max(round(logo_s * 0.62), logo_s - over)
+        heights[0] = new_logo
+        fixed = sum(heights)
+    left = max(0.0, height - fixed)
+    gaps = [left * w / sum(weights) for w in weights]
 
-rtl(d, HOOK1, ImageFont.truetype(TAJ, 42), cx, BY + 214, GOLD_TX)
-rtl(d, HOOK2, ImageFont.truetype(TAJ, 42), cx, BY + 262, GOLD_TX)
+    y = float(top)
+    for i, b in enumerate(seq):
+        if i > 0:
+            y += gaps[i - 1]
+        h = heights[i]
+        if b[0] == 'logo':
+            lg = Image.open(LOGO).convert('RGBA').resize((h, h), Image.LANCZOS)
+            m = Image.new('L', (h, h), 0)
+            ImageDraw.Draw(m).ellipse((0, 0, h - 1, h - 1), fill=255)
+            im.paste(lg, (int(cx - h / 2), int(y)), m)
+        else:
+            draw_center(d, b[2], b[3], cx, y + h / 2, b[4])
+        y += h
+    return y
 
-d.line([(cx - 112, BY + 292), (cx + 112, BY + 292)], fill=GOLD, width=2)
-d.ellipse((cx - 3, BY + 289, cx + 3, BY + 295), fill=GOLD)
 
-fh = ImageFont.truetype(NASKH, 26)
-lines = wrap(d, HADITH, fh, BW - 56)
-y = BY + 322
-for ln in lines:
-    rtl(d, ln, fh, cx, y, CREAM)
-    y += 33
+def frame(d, cw, ch):
+    """الكادر الدهبي المزدوج + معينات الأركان."""
+    d.rounded_rectangle((28, 28, cw - 29, ch - 29), radius=34, outline=GOLD, width=3)
+    d.rounded_rectangle((42, 40, cw - 43, ch - 41), radius=24, outline=GOLD, width=2)
+    for cx0, cy0 in ((75, 75), (cw - 76, 75), (75, ch - 76), (cw - 76, ch - 76)):
+        d.regular_polygon((cx0, cy0, 6), n_sides=4, rotation=45, fill=GOLD)
 
-rtl(d, SOURCE, ImageFont.truetype(NASKH, 22), cx, y + 12, GOLD)
 
-rtl(d, NUM, ImageFont.truetype(TAJ, 54), cx, BY + 500, GOLD_TX)
-rtl(d, ON, ImageFont.truetype(TAJ, 26), cx, BY + 548, GOLD)
+def wide():
+    im = Image.new('RGB', (W, H), BG)
+    d = ImageDraw.Draw(im, 'RGBA')
+    frame(d, W, H)
+    for x in (BX - 70, BX + BW + 70):
+        d.line([(x, BY + 128), (x, BY + BH - 128)], fill=GOLD, width=2)
+    d.rounded_rectangle((BX, BY, BX + BW - 1, BY + BH - 1), radius=18, fill=BAND_BG,
+                        outline=GOLD, width=2)
+    column(im, d, BX + BW / 2, BY + STYLE['pad_top'],
+           BH - STYLE['pad_top'] - STYLE['pad_bottom'], 1.0)
+    return im
 
-rtl(d, 'ramadankarym.github.io', ImageFont.truetype(TAJ, 21), cx, BY + 594, (226, 233, 229))
 
-im.save(OUT + '_1280x720.png')
-im.crop((BX, BY, BX + BW, BY + BH)).resize((1080, 1920), Image.LANCZOS).save(OUT + '_1080x1920.png')
-print('ok', OUT, 'hadith lines:', len(lines))
+def vertical(im):
+    return im.crop((BX, BY, BX + BW, BY + BH)).resize((1080, 1920), Image.LANCZOS)
+
+
+def square():
+    """البوست المربّع: نفس الكادر المزدوج، والمحتوى على عمود أوسط أوسع."""
+    S = 1080
+    s = 1.55
+    im = Image.new('RGB', (S, S), BG)
+    d = ImageDraw.Draw(im, 'RGBA')
+    frame(d, S, S)
+    pad = 86
+    column(im, d, S / 2, pad, S - 2 * pad, s)
+    return im
+
+
+im_wide = wide()
+im_wide.save(OUT + '_1280x720.png')
+vertical(im_wide).save(OUT + '_1080x1920.png')
+square().save(OUT + '_1080x1080.png')
+_d = ImageDraw.Draw(Image.new('RGB', (10, 10)))
+print('ok', OUT, 'hadith lines:', len(wrap(_d, HADITH, ImageFont.truetype(NASKH, STYLE['had']), STYLE['content_w'])))
