@@ -101,7 +101,8 @@
    "label": "بوست الجروب",
    "owner": "hamada",
    "caption_file": "cap_2000_group.txt",
-   "note": "سلوت ٨م — الكابشن مكانش في الباقة، اتضاف ١ يناير ٦:١٥م"
+   "note": "سلوت ٨م — الكابشن مكانش في الباقة، اتضاف ١ يناير ٦:١٥م",
+   "platform": "facebook_group"
   },
   {
    "n": 2,
@@ -110,7 +111,8 @@
    "label": "ريل فيسبوك",
    "owner": "auto",
    "caption_file": "cap_2045_reel.txt",
-   "note": ""
+   "note": "",
+   "platform": "facebook_page"
   },
   {
    "n": 3,
@@ -119,7 +121,8 @@
    "label": "ريل إنستجرام",
    "owner": "auto",
    "caption_file": "cap_2045_igreel.txt",
-   "note": ""
+   "note": "",
+   "platform": "instagram_reel"
   },
   {
    "n": 4,
@@ -128,7 +131,8 @@
    "label": "تيك توك",
    "owner": "auto",
    "caption_file": "cap_2200_tiktok.txt",
-   "note": "status=example في posts.json — مش بينشر من الـworkflow"
+   "note": "status=example في posts.json — مش بينشر من الـworkflow",
+   "platform": "tiktok"
   },
   {
    "n": 5,
@@ -137,7 +141,8 @@
    "label": "يوتيوب شورتس",
    "owner": "hamada",
    "caption_file": "m25_shorts_desc.txt",
-   "note": "العنوان في m25_shorts_title.txt (٧٩ حرف: فيه ٣٦ والهاشتاج) — اللينك و«تابعونا» في الوصف"
+   "note": "العنوان في m25_shorts_title.txt (٧٩ حرف: فيه ٣٦ والهاشتاج) — اللينك و«تابعونا» في الوصف",
+   "platform": "youtube_shorts"
   },
   {
    "n": 6,
@@ -146,7 +151,8 @@
    "label": "قناة واتساب",
    "owner": "hamada",
    "caption_file": "cap_wa_channel.txt",
-   "note": ""
+   "note": "",
+   "platform": "whatsapp_channel"
   }
  ],
  "revisions": [
