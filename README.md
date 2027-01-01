@@ -69,6 +69,8 @@
 - مجتمع واتساب: https://chat.whatsapp.com/BnFgo6SITL71IDhUFScol3
 - قناة تليجرام: https://t.me/ramadankarym_eg
 
+> الليستة دي للـREADME بس. بلوك لينكات الكابشنات مصدره الوحيد `tools/caption/link_block.py` — أي كابشن بيتكتب من هناك، مش من هنا.
+
 ## ✨ اللي في الموقع
 
 ### 🕐 العدّاد التنازلي

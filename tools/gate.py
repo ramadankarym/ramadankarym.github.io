@@ -2259,6 +2259,51 @@ def check_endhold(pkg, manifest, duration=None):
                   fix="طوّل نهاية الريل: TOTAL في reel/anim.py = آخر كلمة + ١٫٩ ث على الأقل، وأعد الرندر")
 
 
+# الرابط من المصدر الوحيد — مش نسخة تانية منه هنا (المراجع، ١ يناير ٢٠٢٧)
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent / "caption"))
+from link_block import BLOG as BLOG_URL  # noqa: E402
+
+
+def check_blog_link(pkg, manifest):
+    """سطر المدونة في بلوك اللينكات — وسط اللستة مش في الآخر.
+
+    قاعدة حمادة ١ يناير ٢٠٢٧ ٤:١٨ م: «المدونه ليها دور في وسط لينكات التواصل».
+    كابشن قناة واتساب مستثنى: قاعدته من ١٨ ديسمبر إنه لينك واحد بس (لينك الموقع).
+    """
+    pkg = Path(pkg)
+    details, ok, checked = [], True, 0
+    for cap in sorted(pkg.glob("cap_*.txt")):
+        if cap.name == "cap_wa_channel.txt":
+            continue
+        try:
+            text = cap.read_text(encoding="utf-8")
+        except Exception as e:
+            ok = False
+            details.append(f"{cap.name}: مش مقروء — {e}")
+            continue
+        if "http" not in text:
+            continue
+        checked += 1
+        lines = [ln for ln in text.splitlines() if "http" in ln]
+        blog_lines = [i for i, ln in enumerate(lines) if BLOG_URL in ln]
+        if not blog_lines:
+            ok = False
+            details.append(f"{cap.name}: مفيش سطر المدونة ({BLOG_URL}) في بلوك اللينكات")
+            continue
+        idx = blog_lines[0]
+        # «وسط اللستة» معناها حاجة قبله وحاجة بعده. لو الكابشن أصلاً فيه لينكين
+        # بس (الموقع والمدونة) مفيش وسط — بنقبل التاني.
+        if len(lines) >= 3 and idx == len(lines) - 1:
+            ok = False
+            details.append(f"{cap.name}: سطر المدونة آخر سطر في اللستة — لازم يبقى في وسطها")
+    if ok:
+        details.append(f"سطر المدونة موجود في وسط اللستة في {checked} كابشن" if checked
+                       else "مفيش كابشنات فيها لينكات — الفحص مش منطبق")
+    return Result("bloglink", "سطر المدونة في وسط بلوك اللينكات", ok, details,
+                  fix="ضيف «📖 المدونة: " + BLOG_URL + "» بعد المجموعة وقبل المجتمعات في بلوك اللينكات")
+
+
 def check_slot_captions(pkg, manifest):
     """كابشن الجروب (٨م) وكابشن قناة واتساب لازم يكونوا في الباقة.
 
@@ -3035,6 +3080,7 @@ INTRODUCED = {
     "endhold": "2026-12-31",
     "caplimit": "2026-12-31",
     "slotcaptions": "2027-01-02",
+    "bloglink": "2027-01-02",
 }
 
 # فحوصات مستثناة من قاعدة التاريخ: بتشتغل على أي باقة مهما كان تاريخها.
@@ -3429,6 +3475,7 @@ def main(argv=None):
         ("endhold", lambda: check_endhold(pkg, manifest)),
         ("caplimit", lambda: check_caption_limits(pkg, manifest, opts)),
         ("slotcaptions", lambda: check_slot_captions(pkg, manifest)),
+        ("bloglink", lambda: check_blog_link(pkg, manifest)),
         ("errorlog", lambda: check_errorlog(opts.log, opts.min_coverage)[0]),
     ]
 
