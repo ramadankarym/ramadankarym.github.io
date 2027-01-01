@@ -1,0 +1,90 @@
+name: YouTube — شورت الباقة اليومية
+
+# الشورت كان بيتعمل بإيد حمادة. الـworkflow ده بيرفعه لوحده **بعد** ما الباقة
+# تتعتمد وتعدّي البوابة — الاعتماد شرط، مش التوقيت.
+#
+# مش بيرفع حاجة لو:
+#   • الباقة مش معتمدة (`approved: true` + اسم وتاريخ).
+#   • `gate_verdict` مش PASS.
+#   • اليوم ده اترفع قبل كده (`youtube.json` موجود في الباقة).
+#   • الـsha256 بتاع الريل مش مطابق للمعلن في المانيٖست.
+#
+# ولو الرفع فشل، الـjob بيبان أحمر — مفيش تخطي صامت.
+
+on:
+  workflow_run:
+    workflows: ["Daily package — فحص باقة اليوم"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'تاريخ الباقة (YYYY-MM-DD). سيبها فاضية للنهاردة'
+        required: false
+        default: ''
+      privacy:
+        description: 'الخصوصية'
+        type: choice
+        options: [public, unlisted]
+        default: public
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: اختبار أداة النشر (سالب، من غير شبكة)
+        run: node tools/youtube/publish.mjs --self-test
+
+      - name: قرار النشر ورفع الشورت
+        id: pub
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_PRIVACY: ${{ inputs.privacy }}
+        run: |
+          set -uo pipefail
+          DATE="${INPUT_DATE:-$(TZ=Africa/Cairo date +%F)}"
+          PKG="deliveries/${DATE}-daily"
+          if [ ! -d "$PKG" ]; then
+            echo "::error::مفيش باقة بتاريخ ${DATE} — مفيش رفع."
+            exit 1
+          fi
+          node tools/youtube/publish.mjs --package "$PKG" --privacy "${INPUT_PRIVACY:-public}"
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+
+      # سجل الفيديو (youtube.json) بيتكتب في الباقة عشان منع التكرار يبقى دائم.
+      # الكوميت ده **باسم بوت مش GitHub**، فحارس main-push-guard بيشوفه دفع مباشر
+      # وبيتحقق من المسارات — و`deliveries/<date>-daily/` مسار مسموح للباقة اليومية.
+      - name: سجّل الفيديو في الباقة (لو اترفع)
+        if: success()
+        run: |
+          set -uo pipefail
+          DATE="${{ steps.pub.outputs.date }}"
+          PKG="deliveries/${DATE}-daily"
+          if [ -z "$(git status --porcelain -- "$PKG/youtube.json")" ]; then
+            echo "مفيش youtube.json جديد — مفيش حاجة تتسجل."
+            exit 0
+          fi
+          git config user.name "youtube-publish"
+          git config user.email "youtube-publish@ramadankareem.local"
+          git add "$PKG/youtube.json"
+          git commit -m "youtube: تسجيل فيديو شورت ${DATE} في الباقة"
+          git push

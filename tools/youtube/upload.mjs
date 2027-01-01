@@ -87,7 +87,7 @@ export function videoUrl(id) { return `https://www.youtube.com/watch?v=${id}`; }
 // ---------------------------------------------------------------------------
 // الشبكة
 // ---------------------------------------------------------------------------
-async function accessToken(env) {
+export async function accessToken(env) {
   const body = new URLSearchParams({
     client_id: env.YOUTUBE_CLIENT_ID || '',
     client_secret: env.YOUTUBE_CLIENT_SECRET || '',
@@ -113,13 +113,13 @@ async function apiGet(token, path) {
   return JSON.parse(text);
 }
 
-async function myChannel(token) {
+export async function myChannel(token) {
   const json = await apiGet(token, 'channels?part=snippet&mine=true');
   const item = (json.items || [])[0];
   return item ? { id: item.id, title: item.snippet?.title || '' } : null;
 }
 
-async function upload(token, opts) {
+export async function upload(token, opts) {
   const size = (await import('node:fs')).statSync(opts.file).size;
   const init = await fetch(UPLOAD_URL, {
     method: 'POST',
