@@ -64,6 +64,34 @@ python3 tools/gate.py --package deliveries/2026-12-23-reel --log docs/ERROR-LOG.
 
     python3 tools/props.py spec.json --images out/ --vision
 
+### طبقة الكاشف المحلي (`LocalYolo`)
+
+كاشف كائنات على ONNX Runtime — من غير torch في CI. الموديل في الريبو:
+`tools/images/models/yolov8n-1280.onnx` (yolov8n · imgsz 1280 · 13MB).
+
+القاعدة (لازم الاتنين مع بعض): **wine glass ≥ 0.30 أو bottle ≥ 0.28**.
+- «wine glass» لوحده بيمسك ١ من ٢ — الصورة المرفوضة الأولى الكاسات فيها اتسمّت
+  cup 0.84، واللي صادها الديكانتر (bottle).
+- person → **warn** مش رفض: صور معتمدة فيها شخصين person 0.85/0.83.
+
+الحكم دلوقتي **warn مش block**: بيتسجل في تفاصيل البوابة وفي
+`tools/images/samples/labels.jsonl`، ومش بيحجب. السبب أرقام العيّنة:
+
+| القياس | القيمة |
+|---|---|
+| العيّنة | ٢٧ صورة (٢٥ معتمدة · ٢ مرفوضة) |
+| المرفوض اللي اتكشف | ٢/٢ |
+| إنذارات كاذبة على المعتمد | ٤/٢٥ (bottle على شاي/ترابيزة: 0.60 · 0.57 · 0.40 · wine glass 0.41) |
+
+يعني الـrecall تمام والـprecision لسه مش جاهز للحجب — عشان كده warn، ولحد ما
+العيّنة تكبر ونحوّل الـblock بأرقام.
+
+جمع العيّنة:
+
+    python3 tools/images/samples.py add IMAGE --label accepted|rejected --note "..."
+    python3 tools/images/samples.py spec spec.json --label accepted
+    python3 tools/images/samples.py stats
+
 ## فحص وقت الصورة = وقت السطر (`timeofday`)
 
 قاعدة حمادة: «جو الفطار ساعة المغرب لازم صور المغرب تطابق والفجر تطابق»، وقال

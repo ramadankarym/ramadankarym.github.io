@@ -124,6 +124,140 @@ class AzureVision(BaseVision):
         return {"status": "ready", "provider": self.name, "tags": tags, "error": None}
 
 
+
+# ---------------------------------------------------------------------------
+# كاشف محلي (YOLOv8n على ONNX) — من غير torch في CI
+# ---------------------------------------------------------------------------
+# قرار ١ يناير ٢٠٢٧: yolov8n على imgsz=1280 (أسرع وأصغر وأنضف على الصور المقبولة
+# من 8s)، والحكم warn مش block لحد ما نجمع ٢٠-٣٠ صورة متسمّاة.
+# الموديل: tools/images/models/yolov8n-1280.onnx (أو YOLO_ONNX_PATH).
+
+COCO = {
+    0: "person", 39: "bottle", 40: "wine glass", 41: "cup",
+    45: "bowl", 47: "apple", 48: "sandwich", 49: "orange",
+    55: "cake", 56: "chair", 57: "couch", 60: "dining table",
+}
+
+
+class LocalYolo(BaseVision):
+    """كاشف كائنات محلي على ONNX Runtime — بيرجّع تاجات بالثقة."""
+
+    name = "yolo"
+    kind = "detector"
+
+    def __init__(self, model_path, imgsz=1280, conf=0.15, iou=0.45):
+        self.model_path = str(model_path)
+        self.imgsz = imgsz
+        self.conf = conf
+        self.iou = iou
+        self._sess = None
+        self._np = None
+        self.status = "ready" if os.path.exists(self.model_path) else "unavailable"
+        self._error = None if self.status == "ready" else f"الموديل مش موجود: {self.model_path}"
+
+    def _load(self):
+        if self._sess is not None:
+            return True
+        try:
+            import numpy as np
+            import onnxruntime as ort
+        except ImportError as exc:
+            self.status, self._error = "unavailable", f"onnxruntime مش مثبت: {exc}"
+            return False
+        try:
+            self._sess = ort.InferenceSession(self.model_path,
+                                              providers=["CPUExecutionProvider"])
+            self._np = np
+            return True
+        except Exception as exc:
+            self.status, self._error = "error", f"فشل تحميل الموديل: {exc}"
+            return False
+
+    def _preprocess(self, path):
+        from PIL import Image
+        np = self._np
+        im = Image.open(path).convert("RGB")
+        w0, h0 = im.size
+        s = self.imgsz / max(w0, h0)
+        nw, nh = int(round(w0 * s)), int(round(h0 * s))
+        im = im.resize((nw, nh), Image.BILINEAR)
+        canvas = Image.new("RGB", (self.imgsz, self.imgsz), (114, 114, 114))
+        dx, dy = (self.imgsz - nw) // 2, (self.imgsz - nh) // 2
+        canvas.paste(im, (dx, dy))
+        arr = np.asarray(canvas, dtype=np.float32) / 255.0
+        return arr.transpose(2, 0, 1)[None], s, dx, dy
+
+    def analyze(self, path):
+        if not self._load():
+            return {"status": self.status, "provider": self.name, "tags": [],
+                    "error": self._error}
+        np = self._np
+        try:
+            inp, _s, _dx, _dy = self._preprocess(path)
+        except Exception as exc:
+            return {"status": "error", "provider": self.name, "tags": [], "error": str(exc)}
+        try:
+            name = self._sess.get_inputs()[0].name
+            out = self._sess.run(None, {name: inp})[0]
+        except Exception as exc:
+            return {"status": "error", "provider": self.name, "tags": [], "error": str(exc)}
+        pred = np.squeeze(out, 0)
+        if pred.shape[0] < pred.shape[1]:
+            pred = pred.transpose(1, 0)
+        boxes, scores, classes = [], [], []
+        for row in pred:
+            cls_scores = row[4:]
+            cid = int(cls_scores.argmax())
+            conf = float(cls_scores[cid])
+            if conf < self.conf:
+                continue
+            cx, cy, bw, bh = row[0], row[1], row[2], row[3]
+            boxes.append([float(cx - bw / 2), float(cy - bh / 2), float(bw), float(bh)])
+            scores.append(conf)
+            classes.append(cid)
+        keep = _nms(np, boxes, scores, self.iou) if boxes else []
+        tags = [{"label": COCO.get(classes[i], f"class{classes[i]}"),
+                 "score": round(float(scores[i]), 3)} for i in keep]
+        tags.sort(key=lambda t: -t["score"])
+        return {"status": "ready", "provider": self.name, "tags": tags, "error": None,
+                "kind": "detector"}
+
+
+def _nms(np, boxes, scores, iou_thr):
+    """NMS بسيط بالـnumpy."""
+    b = np.array(boxes, dtype=np.float32)
+    sc = np.array(scores, dtype=np.float32)
+    x1, y1 = b[:, 0], b[:, 1]
+    x2, y2 = b[:, 0] + b[:, 2], b[:, 1] + b[:, 3]
+    areas = (x2 - x1) * (y2 - y1)
+    order = sc.argsort()[::-1]
+    keep = []
+    while order.size:
+        i = order[0]
+        keep.append(int(i))
+        xx1 = np.maximum(x1[i], x1[order[1:]])
+        yy1 = np.maximum(y1[i], y1[order[1:]])
+        xx2 = np.minimum(x2[i], x2[order[1:]])
+        yy2 = np.minimum(y2[i], y2[order[1:]])
+        w = np.maximum(0.0, xx2 - xx1)
+        h = np.maximum(0.0, yy2 - yy1)
+        inter = w * h
+        ovr = inter / np.maximum(1e-6, areas[i] + areas[order[1:]] - inter)
+        order = order[1:][ovr <= iou_thr]
+    return keep
+
+
+def local_yolo(model_path=None):
+    """بيرجّع LocalYolo لو الموديل موجود، وإلا NullVision."""
+    path = model_path or os.environ.get("YOLO_ONNX_PATH", "").strip()
+    if not path:
+        here = os.path.dirname(os.path.abspath(__file__))
+        path = os.path.join(here, "images", "models", "yolov8n-1280.onnx")
+    if os.path.exists(path):
+        return LocalYolo(path)
+    return NullVision(f"موديل YOLO مش موجود: {path}")
+
+
 def _read_key():
     key = os.environ.get("AZURE_VISION_KEY", "").strip()
     if key:
@@ -138,13 +272,29 @@ def _read_key():
 
 
 def provider_from_env():
-    """مزوّد جاهز لو المفاتيح موجودة، وإلا NullVision (مش منطبق)."""
+    """بيرجّع أفضل مزوّد متاح.
+
+    الترتيب: VISION_PROVIDER (yolo|azure) لو محدد → كاشف YOLO المحلي لو الموديل
+    موجود → Azure لو المفاتيح موجودة → NullVision («مش منطبق»).
+    الكاشف المحلي أولًا: أسرع وأرخص ومش محتاج شبكة في CI.
+    """
+    want = os.environ.get("VISION_PROVIDER", "").strip().lower()
     endpoint = os.environ.get("AZURE_VISION_ENDPOINT", "").strip()
     key = _read_key()
-    if not (endpoint and key):
-        return NullVision("AZURE_VISION_ENDPOINT/AZURE_VISION_KEY مش مضبوطين")
-    api = os.environ.get("AZURE_VISION_API", "v3.2").strip() or "v3.2"
-    return AzureVision(endpoint, key, api=api)
+    if want == "azure":
+        if endpoint and key:
+            api = os.environ.get("AZURE_VISION_API", "v3.2").strip() or "v3.2"
+            return AzureVision(endpoint, key, api=api)
+        return NullVision("VISION_PROVIDER=azure بس المفاتيح ناقصة")
+    if want == "yolo":
+        return local_yolo()
+    yolo = local_yolo()
+    if yolo.status == "ready":
+        return yolo
+    if endpoint and key:
+        api = os.environ.get("AZURE_VISION_API", "v3.2").strip() or "v3.2"
+        return AzureVision(endpoint, key, api=api)
+    return NullVision("مفيش مزوّد رؤية: مفيش موديل YOLO ولا مفاتيح Azure")
 
 
 if __name__ == "__main__":

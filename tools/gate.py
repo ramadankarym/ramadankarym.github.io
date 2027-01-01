@@ -1964,6 +1964,7 @@ def check_props(pkg, manifest):
     مستني صورة تتولد عشان يمسك الغلطة.
     """
     problems = []
+    warnings = []
     checked = 0
     spec_path = None
     for name in ("spec.json", "slides.json"):
@@ -1984,7 +1985,11 @@ def check_props(pkg, manifest):
         vis = res["vision"]
         if vis["status"] == "ready":
             vision_line = (f"الرؤية شافت {vis['checked']} صورة "
-                           f"(مزوّد {vis['provider']}) — مفيش prop ممنوع")
+                           f"(مزوّد {vis['provider']})")
+            warns = vis.get("warnings") or []
+            if warns:
+                vision_line += f" · {len(warns)} ملاحظة (warn مش رفض)"
+                warnings = warns
         elif vis["status"] == "error":
             # المفتاح موجود والنداء فشل → فشل مغلق، مش تعدية صامتة.
             problems.append(f"طبقة الرؤية مفعّلة بس النداء فشل: {vis.get('error')}")
@@ -2006,6 +2011,7 @@ def check_props(pkg, manifest):
     details = [f"{checked} سطر مفيهوش prop ممنوع · المشروبات من القايمة المسموحة"]
     if vision_line:
         details.append(vision_line)
+    details += warnings[:12]
     return Result("props", "props الصورة (ممنوع الخمر)", True, details)
 
 

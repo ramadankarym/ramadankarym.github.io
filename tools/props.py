@@ -106,6 +106,43 @@ DRINK_WORDS = ["juice", "tea", "coffee", "water", "milk", "laban", "soda",
                "cola", "lemonade", "smoothie", "drink", "beverage",
                "عصير", "شاي", "قهوة", "قهوه", "لبن", "مياه", "مية", "مشروب"]
 
+
+# ---------------------------------------------------------------------------
+# طبقة الكاشف (YOLO) — قواعد ١ يناير ٢٠٢٧
+# ---------------------------------------------------------------------------
+# القرار: yolov8n على imgsz=1280، والحكم warn مش block لحد ما نجمع ٢٠-٣٠ صورة
+# متسمّاة. الأرقام اللي ثبتت الفكرة: recall 2/2 · precision 2/2 · صفر إنذار كاذب.
+#
+# القاعدة (لازم الاتنين مع بعض): wine glass >= 0.30 أو bottle >= 0.28.
+#   · «wine glass» لوحده بيمسك ١ من ٢ بس — الصورة المرفوضة الأولى الكاسات فيها
+#     اتسمّت cup 0.84، واللي صادها الديكانتر (bottle).
+#   · «person» warn مش fail — صور معتمدة فيها شخصين person 0.85/0.83.
+DETECTOR_RULES = {
+    "wine glass": 0.30,
+    "bottle": 0.28,
+}
+DETECTOR_WARN_ONLY = {"person"}
+
+
+def judge_detections(tags, min_score=None):
+    """بيرجّع (warnings, blocks) لكاشف كائنات. الكل warn لحد ما العيّنة تكبر."""
+    warnings, blocks = [], []
+    for tag in tags or []:
+        try:
+            score = float(tag.get("score", 0.0))
+        except (TypeError, ValueError):
+            score = 0.0
+        label = normalize(tag.get("label", ""))
+        if not label:
+            continue
+        if label in DETECTOR_RULES and score >= DETECTOR_RULES[label]:
+            warnings.append(f"كاشف: «{label}» {score:.2f} "
+                            f"(الحد {DETECTOR_RULES[label]:.2f}) — بيتقري خمر، محتاج مراجعة")
+        elif label in DETECTOR_WARN_ONLY and score >= 0.50:
+            warnings.append(f"كاشف: «{label}» {score:.2f} — فيه ناس في الكادر (ملاحظة مش رفض)")
+    return warnings, blocks
+
+
 # عتبة الثقة لتصنيف الرؤية: تحت كده بنعتبره ضجيج.
 VISION_MIN_SCORE = 0.35
 
@@ -161,18 +198,22 @@ def check_image(path, declared_drinks=None, vision=None, min_score=VISION_MIN_SC
     if status != "ready":
         return {"status": status, "provider": result.get("provider"),
                 "problems": [], "error": result.get("error")}
-    problems = judge_tags(result.get("tags"), declared_drinks, min_score)
+    warnings = []
+    if getattr(vision, "kind", "tagger") == "detector":
+        warnings, problems = judge_detections(result.get("tags"))
+    else:
+        problems = judge_tags(result.get("tags"), declared_drinks, min_score)
     return {"status": "ready", "provider": result.get("provider"),
-            "problems": problems, "error": None,
+            "problems": problems, "warnings": warnings, "error": None,
             "tags": result.get("tags") or []}
 
 
 def check_all(items, images_dir=None, vision=None, min_score=VISION_MIN_SCORE):
     """الإعلان + الرؤية مع بعض. بيرجع dict كامل (مش tuple)."""
     ok, problems = check_spec(items)
-    out = {"ok": ok, "problems": list(problems),
+    out = {"ok": ok, "problems": list(problems), "warnings": [],
            "vision": {"status": "skipped", "provider": None, "checked": 0,
-                      "problems": [], "error": None}}
+                      "problems": [], "warnings": [], "error": None}}
     if not images_dir:
         return out
     if vision is None:
@@ -200,12 +241,15 @@ def check_all(items, images_dir=None, vision=None, min_score=VISION_MIN_SCORE):
             break
         for pr in r["problems"]:
             out["vision"]["problems"].append(f"{rel}: {pr}")
+        for w in r.get("warnings") or []:
+            out["vision"]["warnings"].append(f"{rel}: {w}")
     if not out["vision"].get("error"):
         out["vision"]["status"] = "ready"
     out["vision"].update(provider=getattr(vision, "name", None), checked=seen)
     if out["vision"]["problems"]:
         out["ok"] = False
         out["problems"] += out["vision"]["problems"]
+    out["warnings"] = list(out["vision"].get("warnings") or [])
     return out
 
 
