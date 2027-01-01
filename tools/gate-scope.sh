@@ -50,17 +50,11 @@ try:
     m=json.load(open(sys.argv[1],encoding="utf-8"))
 except Exception:
     print("")
-    print("")
-    print("")
     raise SystemExit
 print(m.get("publish_at") or "")
-print("1" if m.get("delivered_before_gate") is True else "")
-print("1" if str(m.get("delivered_before_gate_reason") or "").strip() else "")
 PYEOF
 )"
     pa="$(printf '%s\n' "${pa_flag}" | sed -n '1p')"
-    dbg_flag="$(printf '%s\n' "${pa_flag}" | sed -n '2p')"
-    dbg_reason="$(printf '%s\n' "${pa_flag}" | sed -n '3p')"
 
     # سجل تاريخي: المنطق في مكان واحد — tools/delivery/history-exempt.py
     # (نفس الدالة اللي main-push-guard بيستخدمها، فالنسختين مستحيل يختلفوا).
