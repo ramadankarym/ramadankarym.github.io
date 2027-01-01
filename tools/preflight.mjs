@@ -88,6 +88,7 @@ if (!PAGES_ONLY) {
   runGuard('errorlog-summary', 'ملخص ERROR-LOG مطابق لبنوده (مش رقم مكتوب بإيد)', process.execPath, ['tools/errorlog/summary.mjs', '--check']);
   runGuard('errorlog-summary-selftest', 'مولّد ملخص ERROR-LOG بيمسك العدّ الغلط (fixture)', process.execPath, ['tools/errorlog/summary.mjs', '--self-test']);
   runGuard('sitemap-lastmod', 'lastmod كل لينك = تاريخ آخر كوميت للملف', process.execPath, ['tools/sitemap/lastmod.mjs', '--check']);
+  runGuard('youtube-slot-selftest', 'حارس سلوت يوتيوب بيفحص ليلة السلوت مش تاريخ الرن (fixture)', process.execPath, ['tools/youtube/slot-check.mjs', '--self-test']);
   runGuard('sitemap-html', 'خريطة HTML فيها كل لينك في sitemap.xml', process.execPath, ['tools/sitemap/html.mjs', '--check']);
   runGuard('sitemap-lastmod-selftest', 'مولّد lastmod بياخد تواريخ git الحقيقية (fixture)', process.execPath, ['tools/sitemap/lastmod.mjs', '--self-test']);
   runGuard('ru-pages', 'فحص صفحات روسيا', process.execPath, ['tools/ru/check.mjs']);

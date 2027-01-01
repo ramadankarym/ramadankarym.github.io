@@ -10,12 +10,16 @@
    ومش بيتفحص بعد الموعد. الفحص ده بيسدّ الفجوة دي.
 
    الاستخدام:
-     node tools/youtube/slot-check.mjs                  فحص النهاردة (توقيت القاهرة)
+     node tools/youtube/slot-check.mjs                  فحص ليلة السلوت الحالية (توقيت القاهرة)
+     node tools/youtube/slot-check.mjs --self-test      اختبار سالب لحساب ليلة السلوت
      node tools/youtube/slot-check.mjs --date 2026-12-27  فحص تاريخ معيّن
      node tools/youtube/slot-check.mjs --dry            من غير ما يفتح Issue
      node tools/youtube/slot-check.mjs --json           مخرجات للقراءة بالكود
 
-   لو مفيش فيديو بتاريخ اليوم: بيفتح Issue (محتاج GH_TOKEN) وبيرجع بكود 1.
+   لو مفيش فيديو في ليلة السلوت: بيفتح Issue (محتاج GH_TOKEN) وبيرجع بكود 1.
+
+   «ليلة السلوت» = لو الرن قبل ٩ م القاهرة، بيتكلم عن ليلة امبارح. السبب: رن اتأخر
+   بعد نص الليل كان بيسأل عن شورت اليوم الجديد اللي لسه ما معادهوش (١ يناير ٢٠٢٧).
 */
 import { fileURLToPath } from 'node:url';
 
@@ -41,7 +45,44 @@ const cairoDate = (d = new Date()) =>
 const cairoTime = (d) =>
   new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
 
-const target = DATE || cairoDate();
+/* السلوت ٩ م بتوقيت القاهرة. الفحص بيتكلم عن «ليلة السلوت» مش عن تاريخ الرن:
+   رن اتأخر بعد نص الليل (زي ٣:٥٩ ص) كان بيسأل عن شورت اليوم الجديد اللي لسه
+   ما معادهوش، فكان بيفشل كل ليلة لسبب مالهوش علاقة بالنشر (١ يناير ٢٠٢٧). */
+const SLOT_HOUR = 21;
+const NOW = argVal('--now') ? new Date(argVal('--now')) : new Date();
+
+function cairoHour(d) {
+  return Number(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hour12: false }).format(d));
+}
+
+export function slotDate(now) {
+  const today = cairoDate(now);
+  if (cairoHour(now) >= SLOT_HOUR) return today;
+  // قبل السلوت = لسه بنتكلم عن ليلة امبارح
+  const d = new Date(now.getTime() - 24 * 3600 * 1000);
+  return cairoDate(d);
+}
+
+/* اختبار سالب: الرن اللي اتأخر بعد نص الليل لازم يفحص ليلة امبارح،
+   والرن بعد السلوت يفحص نفس الليلة. لو المنطق رجع يتاريخ الرن، ده بيفشل. */
+if (args.includes('--self-test')) {
+  const cases = [
+    ['2027-01-01T01:59:59Z', '2026-12-31', 'رن ٣:٥٩ ص القاهرة — لازم يفحص ليلة ٣١ ديسمبر'],
+    ['2027-01-01T21:30:00+02:00', '2027-01-01', 'رن ٩:٣٠ م القاهرة — نفس الليلة'],
+    ['2027-01-01T23:59:00+02:00', '2027-01-01', 'رن ١١:٥٩ م — لسه نفس الليلة'],
+    ['2027-01-02T00:05:00+02:00', '2027-01-01', 'رن بعد نص الليل بخمس دقايق — ليلة ١ يناير'],
+  ];
+  let bad = 0;
+  for (const [iso, want, why] of cases) {
+    const got = slotDate(new Date(iso));
+    if (got !== want) { bad++; console.log(`✗ ${why}: متوقع ${want} — طلع ${got}`); }
+    else console.log(`✓ ${why} → ${got}`);
+  }
+  console.log(bad ? `فشل ${bad} من ${cases.length}` : `كل الحالات عدّت (${cases.length})`);
+  process.exit(bad ? 1 : 0);
+}
+
+const target = DATE || slotDate(NOW);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(target)) {
   console.error(`✗ تاريخ غلط: ${target} — المطلوب YYYY-MM-DD`);
   process.exit(2);
@@ -101,12 +142,20 @@ async function openIssue(issueTitle, body) {
   return true;
 }
 
-const res = await fetch(FEED_URL, { headers: { 'user-agent': 'ramadankarym-slot-check' } });
-if (!res.ok) {
-  console.error(`✗ الـfeed رجّع HTTP ${res.status} — ${FEED_URL}`);
-  process.exit(2);
+const FEED_FILE = argVal('--feed-file');
+let xml;
+if (FEED_FILE) {
+  // fixture للاختبار: يوتيوب بيرجّع 503 على IP الساندبوكس
+  const fs = await import('node:fs');
+  xml = fs.readFileSync(FEED_FILE, 'utf8');
+} else {
+  const res = await fetch(FEED_URL, { headers: { 'user-agent': 'ramadankarym-slot-check' } });
+  if (!res.ok) {
+    console.error(`✗ الـfeed رجّع HTTP ${res.status} — ${FEED_URL}`);
+    process.exit(2);
+  }
+  xml = await res.text();
 }
-const xml = await res.text();
 const entries = parseEntries(xml);
 if (!entries.length) {
   console.error('✗ الـfeed مفيش فيه أي <entry> — شكل الرد اتغيّر أو القناة اتقفلت');
