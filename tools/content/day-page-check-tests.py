@@ -99,6 +99,11 @@ def main():
     def missing_page(items, pages):
         pages[10] = ""
     case("صفحة فاضية", True, missing_page)
+    # 8) نص فيه جملة متكررة (حشو) — لازم يترفض
+    def repeated(items, pages):
+        items[4]["note_ar"] = items[4]["note_ar"] + " " + items[4]["note_ar"]
+        pages[5] = page(items[4]["note_ar"])
+    case("نص مكرر (حشو)", True, repeated)
     # 7) يوم ناقص من البيانات
     def missing_day(items, pages):
         items.pop()

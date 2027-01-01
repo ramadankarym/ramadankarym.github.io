@@ -23,6 +23,7 @@ from pathlib import Path
 MIN_WORDS = 200          # أرضية منع الصفحات الفاضية
 MIN_NOTE_CHARS = 80      # نص اليوم لازم يكون نص فعلي مش سطر
 MIN_STEP_CHARS = 15
+SHINGLE = 6               # أي ٦ كلمات بتتكرر جوه نفس النص = حشو
 ALLOWED_HOSTS = ("dar-alifta.org",)
 
 
@@ -66,6 +67,16 @@ def check(root):
         note = (item.get("note_ar") or "").strip()
         if len(note) < MIN_NOTE_CHARS:
             errors.append("%s: نص عربي ناقص (%d حرف)" % (tag, len(note)))
+
+        words = note.split()
+        repeats = set()
+        for i in range(len(words) - SHINGLE + 1):
+            sh = " ".join(words[i:i + SHINGLE])
+            if note.count(sh) > 1:
+                repeats.add(sh)
+        if repeats:
+            errors.append("%s: جملة متكررة في النص (حشو): %s"
+                          % (tag, next(iter(sorted(repeats)))))
 
         steps = item.get("steps_ar") or []
         if not isinstance(steps, list) or len(steps) != 3:
