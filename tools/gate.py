@@ -2043,7 +2043,22 @@ def check_props(pkg, manifest):
             return Result("props", "props الصورة (ممنوع الخمر)", False,
                           [f"{spec_path.name} مش JSON سليم: {exc}"])
         items = data.get("slides") if isinstance(data, dict) else data
-        checked += len(items or [])
+        if not isinstance(items, list) or not items:
+            # spec فاضي = نفس «مفيش spec»: ملف فاضي مش تهرّب.
+            return Result("props", "props الصورة (ممنوع الخمر)", False,
+                          [f"{spec_path.name} موجود بس فاضي — مفيش ولا سطر متفحص"],
+                          fix="اكتب سطر لكل سلايد: key + time_of_day + props + drinks")
+        pkg_imgs = package_images(pkg, manifest)
+        if declares_slides(manifest) and not pkg_imgs:
+            return Result("props", "props الصورة (ممنوع الخمر)", False,
+                          ["الباقة بتعلن سلايدات (assets.slides) ومفيها ولا صورة"],
+                          fix="ضيف صور السلايدات أو شيل إعلان السلايدات")
+        if pkg_imgs and len(items) != len(pkg_imgs):
+            return Result("props", "props الصورة (ممنوع الخمر)", False,
+                          [f"الـspec معلن {len(items)} سلايد والباقة فيها {len(pkg_imgs)} صورة — "
+                           "كل صورة لازم يكون لها سطر"],
+                          fix="طابق الـspec مع صور الباقة (سطر لكل صورة)")
+        checked += len(items)
         # طبقة الإعلان + طبقة الرؤية (لو مفتاح الرؤية مضبوط في البيئة).
         res = propscheck.check_all(items, images_dir=str(pkg))
         problems = list(res["problems"])
@@ -2142,8 +2157,9 @@ def check_timeofday(pkg, manifest):
     if isinstance(spec, dict):
         spec = spec.get("slides") or []
     if not isinstance(spec, list) or not spec:
-        return Result("timeofday", "وقت الصورة = وقت السطر", True,
-                      ["الـspec فاضي — الفحص مش منطبق"], fatal=False)
+        return Result("timeofday", "وقت الصورة = وقت السطر", False,
+                      [f"{spec_path.name} موجود بس فاضي — مفيش ولا سطر متفحص"],
+                      fix="اكتب سطر لكل سلايد: key + time_of_day")
 
     details, bad, passed, na, missing = [], [], 0, 0, []
     for item in spec:

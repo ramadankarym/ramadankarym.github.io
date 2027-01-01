@@ -176,6 +176,34 @@ case("الرؤية: الافتراضي (من غير VISION_PROVIDER) والمك�
      _vision_default_fail_closed)
 case("وقت اليوم: قيمة برّه القايمة المقفولة = FAIL", False, _timeofday_closed_vocab)
 case("باقة سلايدات من غير spec.json = FAIL (مفيش فحص على العمياني)", False, _no_spec_is_red)
+
+def _empty_spec_is_red():
+    """spec.json فاضي = أحمر (ملف فاضي مش تهرّب)."""
+    import json
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    (tmp / "spec.json").write_text("[]", encoding="utf-8")
+    (tmp / "a.png").write_bytes(b"not-a-real-image")
+    m = {"assets": {"slides": True}, "files": [{"path": "a.png"}]}
+    return gate.check_props(tmp, m).ok or gate.check_timeofday(tmp, m).ok
+
+
+def _spec_count_mismatch_is_red():
+    """الـspec معلن ٥ سلايدات والباقة فيها ٢ صور = أحمر."""
+    import json
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    for i in range(2):
+        (tmp / f"a{i}.png").write_bytes(b"not-a-real-image" + bytes([i]))
+    items = [{"key": f"a{i}", "time_of_day": "maghrib",
+              "props": ["table"], "drinks": []} for i in range(5)]
+    (tmp / "spec.json").write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
+    m = {"assets": {"slides": True}, "files": [{"path": "a0.png"}, {"path": "a1.png"}]}
+    return gate.check_props(tmp, m).ok
+
+
+case("spec.json فاضي = FAIL (ملف فاضي مش تهرّب)", False, _empty_spec_is_red)
+case("عدد السلايدات المعلنة ≠ عدد الصور = FAIL", False, _spec_count_mismatch_is_red)
 case("صورة من غير حكم props في المكتبة = FAIL (مش تحذير)", False, _image_without_verdict_is_red)
 case("صورة لها حكم clean مسجّل = PASS", True, _image_with_clean_verdict_passes)
 
