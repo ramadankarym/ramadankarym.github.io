@@ -62,12 +62,14 @@
  *       3 a check could not be completed (nothing written for it)
  */
 import fs from 'node:fs';
+import { slotDate } from '../tools/lib/slot-date.mjs';
 
 const FILE = 'schedule/post_ids_state.json';
 const TOKEN = (process.env.PAGE_TOKEN || '').trim();
 const PAGE_ID = (process.env.PAGE_ID || '').trim();
 const VERSION = (process.env.GRAPH_VERSION || 'v27.0').trim();
 const TZ_NAME = process.env.TZ_NAME || 'Africa/Cairo';
+const SLOT_HOUR = Number(process.env.SLOT_HOUR || 21); // ٩ م القاهرة — موعد نشر اليوم
 const TIMEOUT_MS = Number(process.env.GRAPH_TIMEOUT_MS || 20000);
 
 if (!TOKEN) {
@@ -79,8 +81,10 @@ if (!PAGE_ID) {
   process.exit(1);
 }
 
+/* التاريخ من «ليلة السلوت» مش من ساعة الرن: الكرون بيتأخر ساعات، ورن بعد
+   نص الليل كان بيفحص يوم لسه ما بدأش (نفس عيب حارس يوتيوب، ١ يناير ٢٠٢٧). */
 const today = process.env.ONLY_DAY
-  || new Date().toLocaleDateString('en-CA', { timeZone: TZ_NAME }); // YYYY-MM-DD
+  || slotDate(new Date(), SLOT_HOUR); // YYYY-MM-DD
 const now = Date.now();
 
 if (!fs.existsSync(FILE)) {

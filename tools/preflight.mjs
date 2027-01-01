@@ -88,6 +88,9 @@ if (!PAGES_ONLY) {
   runGuard('errorlog-summary', 'ملخص ERROR-LOG مطابق لبنوده (مش رقم مكتوب بإيد)', process.execPath, ['tools/errorlog/summary.mjs', '--check']);
   runGuard('errorlog-summary-selftest', 'مولّد ملخص ERROR-LOG بيمسك العدّ الغلط (fixture)', process.execPath, ['tools/errorlog/summary.mjs', '--self-test']);
   runGuard('sitemap-lastmod', 'lastmod كل لينك = تاريخ آخر كوميت للملف', process.execPath, ['tools/sitemap/lastmod.mjs', '--check']);
+  runGuard('slot-date-selftest', 'حساب «ليلة السلوت» بيمسك الرن اللي بعد نص الليل (fixture)', process.execPath, ['tools/lib/slot-date.mjs', '--self-test']);
+  runGuard('clock-date-guard', 'مفيش سكربت بيحسب تاريخ سلوت من ساعة الرن', process.execPath, ['tools/workflows/clock-date-guard.mjs', '--check']);
+  runGuard('clock-date-guard-selftest', 'حارس التاريخ بيمسك السكربت الغلط وبيسمح بالمعلّم (fixture)', process.execPath, ['tools/workflows/clock-date-guard.mjs', '--self-test']);
   runGuard('sitemap-html', 'خريطة HTML فيها كل لينك في sitemap.xml', process.execPath, ['tools/sitemap/html.mjs', '--check']);
   runGuard('sitemap-lastmod-selftest', 'مولّد lastmod بياخد تواريخ git الحقيقية (fixture)', process.execPath, ['tools/sitemap/lastmod.mjs', '--self-test']);
   runGuard('ru-pages', 'فحص صفحات روسيا', process.execPath, ['tools/ru/check.mjs']);
@@ -276,7 +279,7 @@ if (!PAGES_ONLY) {
 const NOW_MIN = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', hour12: false,
-}).format(new Date()).replace(' ', 'T');
+}).format(new Date()).replace(' ', 'T'); // clock-date-ok: الساعة الحالية لمقارنة مواعيد posts.json، مش تاريخ سلوت
 {
   const details = [];
   let posts = [];

@@ -20,7 +20,21 @@ const OUT = arg('--out', '');
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 const REPO = process.env.REPO || 'ramadankarym/ramadankarym.github.io';
 
-const since = new Date(Date.now() - DAYS * 86400_000);
+/* نهاية التقرير = آخر سلوت جمعة ٩ م القاهرة اللي فات، مش ساعة الرن.
+   الكرون بيتأخر ساعات (رن ١ يناير طلع ١٢:٥٢ ص السبت) — والتقرير لازم يفضل
+   «تقرير الجمعة» مهما اتأخر، مش يتحول لتقرير السبت. */
+function lastFridaySlot(now = new Date()) { // clock-date-ok: المرساة محسوبة من اليوم لآخر جمعة، مش تاريخ سلوت
+  const CAIRO_MS = 2 * 3600_000; // مصر من غير توقيت صيفي في الفترة دي
+  const cairo = new Date(now.getTime() + CAIRO_MS);
+  const day = cairo.getUTCDay();           // 0=الأحد … 5=الجمعة
+  let back = (day - 5 + 7) % 7;
+  const slotToday = new Date(Date.UTC(cairo.getUTCFullYear(), cairo.getUTCMonth(), cairo.getUTCDate(), 21, 0, 0));
+  if (back === 0 && cairo.getTime() < slotToday.getTime()) back = 7;
+  const end = new Date(Date.UTC(cairo.getUTCFullYear(), cairo.getUTCMonth(), cairo.getUTCDate() - back, 21, 0, 0) - CAIRO_MS);
+  return end;
+}
+const UNTIL = arg('--until', '') ? new Date(arg('--until')) : lastFridaySlot();
+const since = new Date(UNTIL.getTime() - DAYS * 86400_000);
 /* التواريخ بتتعرض بتوقيت القاهرة (مصر من غير توقيت صيفي) */
 const cairo = (d) => new Date(d.getTime() + 2 * 3600_000);
 const iso = (d) => cairo(d).toISOString().slice(0, 10);
@@ -70,7 +84,7 @@ if (TOKEN) {
 
 /* ---------- التقرير ---------- */
 const lines = [];
-lines.push(`# تقرير أخطاء الأسبوع — من ${arDate(since)} لـ ${arDate(new Date())}`);
+lines.push(`# تقرير أخطاء الأسبوع — من ${arDate(since)} لـ ${arDate(UNTIL)}`);
 lines.push('');
 if (!incidents.length) {
   lines.push('مفيش غلط وصل لحمادة الأسبوع ده. لو ده مش حقيقي، يعني الغلط مش بيتسجل — وده أكبر غلط.');

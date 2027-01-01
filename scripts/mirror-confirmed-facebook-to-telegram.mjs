@@ -33,7 +33,7 @@ function facebookPermalink(path) {
 }
 async function json(response) { try { return await response.json(); } catch { return {}; } }
 
-export async function run({ env, data, ids = {}, switchOn = true, fetcher = fetch, now = new Date(), log = warning }) {
+export async function run({ env, data, ids = {}, switchOn = true, fetcher = fetch, now = new Date(), log = warning }) { // clock-date-ok: الساعة بتتمرر كبارامتر للاختبار، مفيش تاريخ سلوت هنا
  let http;
  const opts = (extra = {}) => ({ signal: AbortSignal.timeout(12000), redirect: 'error', ...extra });
  if (env.GITHUB_REF !== 'refs/heads/main') return log('non-main ref; no send');
