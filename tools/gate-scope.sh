@@ -28,7 +28,53 @@ scope() {
     echo "gate-scope: الـPR مسّهش أي manifest باقة — مفيش فحص أرشيف النهاردة" >&2
     return 0
   fi
-  printf '%s\n' "${pkgs}"
+
+  # باقة اتسلّمت خلاص (publish_at قبل النهاردة) مش بنعيد نصحّحها.
+  #
+  # السبب (١ يناير ٢٠٢٧): أي تعديل في مانيفست باقة قديمة — زي ما نعلن فيه
+  # "assets" بعد ما القاعدة اتضافت — كان بيرجّع البوابة تفحص الباقة القديمة كلها
+  # بقواعد اتولدت بعد ما الباقة خرجت للناس (شكل الباقة · عمر الباقة · سرعة الصوت ·
+  # لوجو واحد في كل فريم)، فالباقة المستحيل تتصلح بتوقّع الـPR وmain يفضل أحمر
+  # للأبد. الباقة اللي عدّت على البوابة وخرجت مالهاش إعادة تصحيح بأثر رجعي.
+  #
+  # اللي بيتخطى هو الباقة القديمة بس: باقة جديدة (publish_at النهاردة أو بعدها)
+  # بتتفحص عادي، ومانيفست من غير publish_at بيفضل في النطاق عشان ما يهربش بصمت.
+  local keep="" pj pa day today
+  today="$(TZ=Africa/Cairo date +%F)"
+  while IFS= read -r d; do
+    [ -n "${d}" ] || continue
+    pj="${d}/manifest.json"
+    pa="$(python3 - "${pj}" <<'PYEOF' 2>/dev/null
+import json,sys
+try:
+    m=json.load(open(sys.argv[1],encoding="utf-8"))
+except Exception:
+    print(""); raise SystemExit
+print(m.get("publish_at") or "")
+PYEOF
+)"
+    if [ -z "${pa}" ]; then
+      keep="${keep}${d}"$'\n'
+      continue
+    fi
+    day="$(TZ=Africa/Cairo date -d "${pa}" +%F 2>/dev/null || echo "")"
+    if [ -z "${day}" ]; then
+      keep="${keep}${d}"$'\n'
+      continue
+    fi
+    if [ "${day}" \< "${today}" ]; then
+      echo "gate-scope: ${d} باقة اتسلّمت (${day}) — مش بنعيد تصحيحها" >&2
+      continue
+    fi
+    keep="${keep}${d}"$'\n'
+  done <<< "${pkgs}"
+
+  keep="$(printf '%s' "${keep}" | sed '/^$/d')"
+  if [ -z "${keep}" ]; then
+    echo "gate-scope: كل الباقات المتغيّرة اتسلّمت خلاص — مفيش باقة تتفحص" >&2
+    return 0
+  fi
+  printf '%s\n' "${keep}"
   return 0
 }
 
@@ -59,6 +105,32 @@ self_test() {
 
   bash "${here}" "${base}" deadbeefdeadbeef >/dev/null 2>&1; rc=$?
   if [ "${rc}" -ne 2 ]; then echo "FAIL: sha غلط — rc=${rc}"; fail=1; fi
+
+  # باقة اتسلّمت (publish_at في الماضي) بتتخطى — وباقة لسه هتطلع (المستقبل) ما تتخطاش.
+  mkdir -p deliveries/2026-12-01-old deliveries/2030-01-01-new
+  cat > deliveries/2026-12-01-old/manifest.json <<'JSON'
+{"package_id":"old","publish_at":"2026-12-01T21:20:00+02:00","assets":{"reel":true,"story":true,"card":true,"counter":true,"audio":true}}
+JSON
+  cat > deliveries/2030-01-01-new/manifest.json <<'JSON'
+{"package_id":"new","publish_at":"2030-01-01T21:20:00+02:00","assets":{"reel":true,"story":true,"card":true,"counter":true,"audio":true}}
+JSON
+  git add -A; git commit -qm old-and-new
+  base3="$(git rev-parse HEAD)"
+  printf '%s\n' '{"package_id":"old","publish_at":"2026-12-01T21:20:00+02:00","x":2}' > deliveries/2026-12-01-old/manifest.json
+  printf '%s\n' '{"package_id":"new","publish_at":"2030-01-01T21:20:00+02:00","x":2}' > deliveries/2030-01-01-new/manifest.json
+  git add -A; git commit -qm touch-both
+  out="$(bash "${here}" "${base3}" HEAD 2>/dev/null)"
+  if [ "${out}" != "deliveries/2030-01-01-new" ]; then echo "FAIL: الباقة القديمة لازم تتخطى والجديدة لأ — طلع «${out}»"; fail=1; fi
+
+  # مانيفست من غير publish_at ما يهربش: لازم يفضل في النطاق.
+  mkdir -p deliveries/2026-12-03-nopub
+  echo '{"package_id":"nopub"}' > deliveries/2026-12-03-nopub/manifest.json
+  git add -A; git commit -qm nopub
+  base4="$(git rev-parse HEAD)"
+  printf '%s\n' '{"package_id":"nopub","x":3}' > deliveries/2026-12-03-nopub/manifest.json
+  git add -A; git commit -qm touch-nopub
+  out="$(bash "${here}" "${base4}" HEAD 2>/dev/null)"
+  if [ "${out}" != "deliveries/2026-12-03-nopub" ]; then echo "FAIL: باقة من غير publish_at لازم تتفحص — طلع «${out}»"; fail=1; fi
 
   cd /; rm -rf "${tmp}"
   if [ "${fail}" -ne 0 ]; then echo "gate-scope self-test: FAIL"; return 1; fi
