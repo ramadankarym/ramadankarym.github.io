@@ -111,6 +111,7 @@ if (!PAGES_ONLY) {
   // يوم يعدي من غير بوابة: مجمّع المانيفست، وحارس «مفيش باقة = مفيش نشر».
   runGuard('package-assemble-selftest', 'مجمّع الباقة بيكتب مانيفست مقروء و--check بيمسك الفرق (fixture)', process.execPath, ['tools/delivery/assemble.mjs', '--self-test']);
   runGuard('require-package-selftest', 'حارس الباقة بيمسك اليوم اللي ملوش باقة وبيسمح بقبل تاريخ الإلزام (fixture)', process.execPath, ['tools/delivery/require-package.mjs', '--self-test']);
+  runGuard('slot-number-selftest', 'رقم السلوت بيفرّق بين وقت البناء ووقت النشر وبيسمك الرقم الغلط (fixture)', process.execPath, ['tools/delivery/slot-number.mjs', '--self-test']);
   runGuard('verify-live-selftest', 'فحص ما بعد النشر بيمسك ٤٠٤ وnoindex وفشل الشبكة (fixture)', process.execPath, ['tools/deploy/verify-live.mjs', '--self-test']);
   runGuard('ayah-meta', 'بيانات كارت الآية (مكان النزول) مطابقة لمولّدها', process.execPath, ['tools/quran/build-ayah-meta.mjs', '--check']);
   runGuard('ayah-place-complete', 'ملف مكان النزول فيه ١١٤ سورة بلا نقص ولا زيادة (fixture)', process.execPath, ['tools/quran/build-ayah-meta.mjs', '--self-test']);

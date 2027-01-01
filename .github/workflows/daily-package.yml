@@ -1,0 +1,110 @@
+name: Daily package — فحص باقة اليوم
+
+# قرار Main ١ يناير ٢٠٢٧ (١:٣٠ م): التشغيل التلقائي ٠٩:٠٠ القاهرة بعد بناء
+# ٠٨:٠٠، والوكيل بيتنادى بس لما فحص يقع أو توقيع ناقص.
+#
+# الـworkflow ده **بيفحص مش بيبني**: المحتوى بيتولّد في بناء ٠٨:٠٠ (وكيل)،
+# والمانيفست بيتجمّع بـ`tools/delivery/assemble.mjs`. الـworkflow بيعيد نفس
+# الحساب بـ`--check` ويتأكد إن اللي على main متزامن مع الملفات فعلًا — مش بس
+# إن حد قال إنه جمّعه. بعدها البوابة، بعدها حارس الباقة اللي بيمنع النشر.
+#
+# ليه مفيش push هنا: main عليه ruleset «Protect main branch»، وبوت الـActions
+# push ليه بيترفض (GH013). فالدفع بيحصل من الوكيل بعد التوقيعين، والـworkflow
+# دوره يمنع أي يوم يعدي من غير باقة — لو اللي على main ناقص أو مش متزامن، الرن
+# بيطلع أحمر بالفحص اللي وقع، والحارس بيمنع كل سلوت في اليوم ده.
+
+on:
+  schedule:
+    # 09:00 Cairo (EET, UTC+2) = 07:00 UTC — بعد بناء ٠٨:٠٠
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "تاريخ الباقة (YYYY-MM-DD) — افتراضي: ليلة السلوت النهاردة"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-package
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: تثبيت المتطلبات
+        run: |
+          python -m pip install --quiet numpy pillow
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: تاريخ الباقة
+        id: date
+        run: |
+          set -euo pipefail
+          d="${{ inputs.date }}"
+          if [ -z "${d}" ]; then
+            # نفس الدالة اللي الحارس بيستخدمها — مش slotDate(.., 20, 45):
+            # في رن ٠٩:٠٠ دي كانت بترجّع امبارح، فالفحص اليومي كان بيطمّن على
+            # باقة ١ يناير والحارس بيطالب بباقة ٢ يناير.
+            d=$(node -e "import('./tools/delivery/require-package.mjs').then((m) => process.stdout.write(m.todayPackageDate()))")
+          fi
+          echo "date=${d}" >> "$GITHUB_OUTPUT"
+          echo "باقة ${d}"
+
+      - name: الباقة موجودة في الريبو؟
+        run: |
+          set -euo pipefail
+          d="${{ steps.date.outputs.date }}"
+          if [ ! -d "deliveries/${d}-daily" ]; then
+            echo "::error::مفيش مجلد deliveries/${d}-daily على main — البناء ما دفعش الباقة. مفيش فحص على العمياني، ومفيش نشر لليوم ده."
+            exit 1
+          fi
+
+      - name: المانيفست متزامن مع الملفات؟
+        # بيحسب من الملفات نفسها ويقارن — مش بيثق في مانيفست مكتوب بالإيد
+        run: node tools/delivery/assemble.mjs --package "deliveries/${{ steps.date.outputs.date }}-daily" --check
+
+      - name: رقم العدّاد لوقت السلوت
+        # الرقم على الغلاف والريل لازم يكون رقم ٢٠:٤٥ مش رقم ٠٨:٠٠ — العدّاد
+        # بيقلب عند مغرب القاهرة. ٢ يناير ٢٠٢٧: ٠٨:٠٠ = ٣٦ · ٢٠:٤٥ = ٣٥.
+        run: node tools/delivery/slot-number.mjs --package "deliveries/${{ steps.date.outputs.date }}-daily"
+
+      - name: بوابة التسليم
+        env:
+          TZ: Africa/Cairo
+        run: python3 tools/gate.py --package "deliveries/${{ steps.date.outputs.date }}-daily" --log docs/ERROR-LOG.md
+
+      - name: حارس الباقة
+        run: node tools/delivery/require-package.mjs --date "${{ steps.date.outputs.date }}"
+
+      - name: سطر التقرير
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          PKG_DATE: ${{ steps.date.outputs.date }}
+        run: |
+          set -uo pipefail
+          if [ "${JOB_STATUS}" = "success" ]; then
+            line="باقة ${PKG_DATE} عدّت البوابة وموجودة على main — النشر ماشي."
+          else
+            line="باقة ${PKG_DATE} واقفة — شوف الفحص اللي وقع فوق. الحارس بيمنع النشر لحد ما تتصلح."
+          fi
+          echo "${line}"
+          echo "### ${line}" >> "$GITHUB_STEP_SUMMARY"
