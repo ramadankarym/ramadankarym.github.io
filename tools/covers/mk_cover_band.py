@@ -241,6 +241,87 @@ def square():
 # المقاسات الأربعة في مكان واحد — ده مصدر الحقيقة الوحيد.
 # أي مقاس جديد بيتضاف هنا بس، والكتابة تحت بتمشي على القايمة، فمستحيل يتعمل
 # ملف مقاس مش موجود فيها، ومستحيل مقاس يطلع لوحده.
+
+# ---------------------------------------------------------------------------
+# ضربة المدفع (قاعدة حمادة، ١ يناير ٢٠٢٧: «مش المدفع بيضرب»).
+# المدفع في اللوجو ساكن، والفلاش بيتولد هنا في المولّد نفسه — مش صورة جاهزة
+# ومش تعديل على ملف اللوجو. بيرسم هالة + أشعة + حلقة صدمة عند فم الماسورة،
+# ودخان خفيف بيتصاعد، كله على طبقة منفصلة مدموجة فوق الرندر.
+# الفلاش عند فم المدفع على محور الماسورة (٢٠٨°)، فمش بيغطّي «رمضان كريم»
+# ولا الهلال ولا الجامع، واللوجو بكامل مدفعه وعجله زي ما هو.
+# COVER_MUZZLE_FX=off بيطفي الفلاش — الاختبار السلبي في preflight بيعتمد عليه.
+# ---------------------------------------------------------------------------
+def muzzle_fx(im, box):
+    """يرسم ضربة المدفع عند فم الماسورة. box = صندوق اللوجو (x,y,w,h)."""
+    import math
+    from PIL import ImageFilter
+
+    _mode = (os.environ.get('COVER_MUZZLE_FX') or 'full').lower()
+    if _mode in ('off', '0', 'no'):
+        return im
+    k = 0.62 if _mode == 'light' else 1.0
+
+    x, y, w, h = box
+    L = float(w)
+    mx, my = x + w * 0.703, y + h * 0.766
+    axis = math.radians(208)
+
+    fx = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(fx)
+
+    for i in range(24, 0, -1):
+        r = L * 0.215 * i / 24
+        a = int((1 - i / 24) ** 1.4 * 205 * k)
+        d.ellipse((mx - r, my - r, mx + r, my + r), fill=(255, 198, 108, a))
+    for i in range(16, 0, -1):
+        r = L * 0.125 * i / 16
+        a = int((1 - i / 16) * 255 * k)
+        d.ellipse((mx - r, my - r, mx + r, my + r), fill=(255, 228, 162, a))
+    for j in range(7):
+        ang = axis + math.radians((j - 3) * 13)
+        ln = L * (0.16 + 0.09 * ((j % 3) / 2)) * (0.72 if _mode == 'light' else 1.0)
+        wd = max(3.0, L * 0.023)
+        x2, y2 = mx + math.cos(ang) * ln, my + math.sin(ang) * ln
+        px, py = -math.sin(ang) * wd, math.cos(ang) * wd
+        d.polygon([(mx + px, my + py), (mx - px, my - py), (x2, y2)],
+                  fill=(255, 244, 205, int(235 * k)))
+    rr = L * 0.145
+    d.ellipse((mx - rr, my - rr, mx + rr, my + rr),
+              outline=(255, 240, 200, int(150 * k)), width=max(2, int(L * 0.013)))
+    cr = L * 0.062 * (0.8 if _mode == 'light' else 1.0)
+    d.ellipse((mx - cr, my - cr, mx + cr, my + cr), fill=(255, 253, 245, 255))
+    d.ellipse((mx - cr * 1.55, my - cr * 1.55, mx + cr * 1.55, my + cr * 1.55),
+              fill=(255, 232, 172, int(165 * k)))
+    fx = fx.filter(ImageFilter.GaussianBlur(radius=max(1.0, L * 0.006)))
+
+    # دخان خفيف: بقعة عند الفم + خيط قصير بيتصاعد لفوق-يمين، ما يفارقش الحلقة.
+    sm = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sm)
+    r = L * 0.075 * k
+    sd.ellipse((mx - r, my - r * 0.9, mx + r, my + r * 0.9), fill=(208, 205, 196, int(70 * k)))
+    for i, (px, py) in enumerate(((mx + L * 0.02, my - L * 0.03),
+                                  (mx + L * 0.09, my - L * 0.13),
+                                  (mx + L * 0.16, my - L * 0.25))):
+        rr2 = L * (0.055 + 0.018 * i)
+        sd.ellipse((px - rr2, py - rr2, px + rr2, py + rr2),
+                   fill=(206, 204, 198, max(0, int((64 - i * 14) * k))))
+    sm = sm.filter(ImageFilter.GaussianBlur(radius=max(2.4, L * 0.026)))
+
+    out = im.convert('RGBA')
+    out.alpha_composite(fx)
+    out.alpha_composite(sm)
+    return out.convert('RGB')
+
+
+# إحداثيات فم المدفع جوه صندوق اللوجو — مصدر واحد للرسم وللفحص.
+MUZZLE_AT = (0.703, 0.766)
+
+
+def muzzle_point(box):
+    x, y, w, h = box
+    return x + w * MUZZLE_AT[0], y + h * MUZZLE_AT[1]
+
+
 SIZES = (
     ('1280x720', (1280, 720)),
     ('1080x1920', (1080, 1920)),
@@ -262,6 +343,8 @@ _outputs = {
 for _name, _size in SIZES:
     _im = _outputs[_name]
     assert _im.size == _size, f'{_name}: المقاس اللي اتولد {_im.size} مش {_size}'
+    _im = muzzle_fx(_im, LOGO_BOX[_name])
+    _outputs[_name] = _im
     _im.save(OUT + f'_{_name}.png')
     _bx, _by, _bw, _bh = LOGO_BOX[_name]
     print(f'logo {OUT}_{_name}.png {_bx},{_by},{_bw},{_bh}')

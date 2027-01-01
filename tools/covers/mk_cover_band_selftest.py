@@ -8,6 +8,7 @@
 
     python3 tools/covers/mk_cover_band_selftest.py
 """
+import os
 import subprocess
 import sys
 import tempfile
@@ -147,6 +148,70 @@ with tempfile.TemporaryDirectory(prefix="cover_geom_") as gtmp:
             if edge_hit:
                 print(f"✗ فيه حبر على حدود الصورة في {name} — عنصر طالع برّه الإطار")
                 fail = 1
+
+
+# ---- ضربة المدفع: الفلاش لازم يبان عند فم الماسورة، والفحص لازم يمسك غيابه ----
+# القاعدة (حمادة، ١ يناير ٢٠٢٧): «مش المدفع بيضرب». الفلاش بيتولد في المولّد،
+# والفحص بيقيس اللمعان عند فم الماسورة جوّه دايرة ٠.١٠×عرض اللوجو.
+# الفرق مقيس: بالفلاش متوسط اللمعان ~١٧١، وبدونه ~٨٤ (المدفع الدهبي نفسه فيه
+# بريق فاتح، فالمقاس على المتوسط مش على أقصى بكسل). الحد ١٣٠ في النص.
+FLASH_MIN_MEAN = 130.0
+MUZZLE = (0.703, 0.766)
+
+
+def _flash_mean(im, box):
+    x, y, w, h = box
+    L = float(w)
+    mx, my = x + w * MUZZLE[0], y + h * MUZZLE[1]
+    r = 0.10 * L
+    tot = n = 0
+    for py in range(int(my - r), int(my + r) + 1):
+        for px in range(int(mx - r), int(mx + r) + 1):
+            if not (0 <= px < im.width and 0 <= py < im.height):
+                continue
+            if (px - mx) ** 2 + (py - my) ** 2 > r * r:
+                continue
+            cr, cg, cb = im.getpixel((px, py))[:3]
+            tot += 0.2126 * cr + 0.7152 * cg + 0.0722 * cb
+            n += 1
+    return (tot / n) if n else 0.0
+
+
+with tempfile.TemporaryDirectory(prefix="cover_flash_") as ftmp:
+    for mode, want_pass in (("full", True), ("off", False)):
+        base = Path(ftmp) / mode
+        env = dict(os.environ)
+        env["COVER_MUZZLE_FX"] = mode
+        r = subprocess.run([sys.executable, str(GEN), *GOOD[:2], GOOD[2], "",
+                            "باقي ٣٦ يوم", ON, str(base)],
+                           capture_output=True, text=True, env=env)
+        if r.returncode != 0:
+            print(f"✗ رندر وضع {mode} فشل: {r.stderr.strip()[:160]}")
+            fail = 1
+            continue
+        boxes = {}
+        for line in r.stdout.splitlines():
+            m = _re.match(r"logo (\S+) (\d+),(\d+),(\d+),(\d+)$", line.strip())
+            if m:
+                boxes[Path(m.group(1)).name] = tuple(int(m.group(i)) for i in (2, 3, 4, 5))
+        for name in EXPECT:
+            f = Path(f"{base}_{name}.png")
+            box = boxes.get(f.name)
+            if not f.exists() or not box:
+                print(f"✗ {mode}/{name}: ملف أو صندوق لوجو ناقص")
+                fail = 1
+                continue
+            mean = _flash_mean(_Image.open(f).convert("RGB"), box)
+            got = mean >= FLASH_MIN_MEAN
+            if got != want_pass:
+                if want_pass:
+                    print(f"✗ {name}: مفيش ضربة مدفع في الرندر (لمعان الفم {mean:.1f} < {FLASH_MIN_MEAN})")
+                else:
+                    print(f"✗ {name}: الفحص مش بيمسك غياب الضربة (لمعان {mean:.1f} وده بيعدّي)")
+                fail = 1
+            else:
+                tag = "الضربة موجودة" if want_pass else "الفحص بيمسك غياب الضربة"
+                print(f"✓ {mode}/{name}: {tag} (لمعان الفم {mean:.1f})")
 
 if fail:
     print("mk_cover_band self-test: FAIL")
