@@ -62,23 +62,11 @@ PYEOF
     dbg_flag="$(printf '%s\n' "${pa_flag}" | sed -n '2p')"
     dbg_reason="$(printf '%s\n' "${pa_flag}" | sed -n '3p')"
 
-    # سجل تاريخي: باقة نزلت فعلًا قبل ما البوابة تتوصل بمسار البناء، واتحفظت
-    # بحكمها الحقيقي (FAIL) عشان يبان.
-    #
-    # ده استثناء ضيّق مش باب خلفي (Main، ١ يناير ٢٠٢٧ ٥:٢٢ م):
-    #   - لازم سبب مكتوب: delivered_before_gate_reason.
-    #   - ولازم الباقة تكون من ١ يناير ٢٠٢٧ أو قبله. أي باقة بعد كده بتتفحص
-    #     عادي مهما كان العلم — العلم مش تصريح دائم بالتخطي.
-    if [ "${dbg_flag}" = "1" ]; then
-      day="$(TZ=Africa/Cairo date -d "${pa}" +%F 2>/dev/null || echo "")"
-      if [ -z "${dbg_reason}" ]; then
-        echo "gate-scope: ${d} فيه delivered_before_gate من غير سبب مكتوب — هتتفحص عادي" >&2
-      elif [ -z "${day}" ] || [ "${day}" \> "2027-01-01" ]; then
-        echo "gate-scope: ${d} العلم مسموح لباقة ١ يناير ٢٠٢٧ أو قبله بس (${day:-بلا تاريخ}) — هتتفحص عادي" >&2
-      else
-        echo "gate-scope: ${d} سجل تاريخي (${day} · بسبب مكتوب) — مش بنعيد فحصه" >&2
-        continue
-      fi
+    # سجل تاريخي: المنطق في مكان واحد — tools/delivery/history-exempt.py
+    # (نفس الدالة اللي main-push-guard بيستخدمها، فالنسختين مستحيل يختلفوا).
+    if python3 "$(cd "$(dirname "$0")" && pwd)/delivery/history-exempt.py" "${d}" 2>/dev/null; then
+      echo "gate-scope: ${d} سجل تاريخي (سبب مكتوب · ١ يناير ٢٠٢٧ أو قبله) — مش بنعيد فحصه" >&2
+      continue
     fi
     if [ -z "${pa}" ]; then
       keep="${keep}${d}"$'\n'

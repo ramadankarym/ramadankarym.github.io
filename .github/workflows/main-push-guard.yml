@@ -97,6 +97,12 @@ jobs:
             fi
             verdict="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("verdict",""))' "$f" 2>/dev/null)"
             echo "$d → verdict=${verdict:-مقروءش}"
+            # سجل تاريخي: نفس منطق tools/gate-scope.sh بالحرف — من ملف واحد
+            # (tools/delivery/history-exempt.py)، مش نسخة تانية هنا.
+            if [ "$verdict" != "PASS" ] && python3 tools/delivery/history-exempt.py "deliveries/$d" 2>/dev/null; then
+              echo "::notice::$d سجل تاريخي (سبب مكتوب · ١ يناير ٢٠٢٧ أو قبله) — مش بنرفضه على نتيجة بوابة قديمة."
+              continue
+            fi
             if [ "$verdict" != "PASS" ]; then
               echo "::error::الباقة $d دخلت main ونتيجة البوابة \"${verdict:-مقروءش}\" — مفيش رفعة لباقة فاشلة."
               rc=1
