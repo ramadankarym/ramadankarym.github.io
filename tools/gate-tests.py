@@ -448,7 +448,7 @@ import contextlib
 import io
 import json as _json
 
-EXPECTED_CODES = ["files", "pkgdate", "pkgage", "pkgshape", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
+EXPECTED_CODES = ["manifest", "files", "pkgdate", "pkgage", "pkgshape", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
                   "refnums", "reelcaption", "endhold", "caplimit", "slotcaptions", "bloglink", "errorlog"]
@@ -1184,7 +1184,7 @@ case("باقة ٢٨ ديسمبر: files وpace منطبقين (كانوا موج
 
 case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة (ما عدا اللي دخل بعدها)", True,
      lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 30).date())
-                 for c in EXPECTED_CODES if c not in ("endhold", "caplimit", "slotcaptions", "bloglink")))
+                 for c in EXPECTED_CODES if c not in ("endhold", "caplimit", "slotcaptions", "bloglink", "manifest")))
 
 case("ثبات كارت النهاية مش منطبق على باقة ٣٠ ديسمبر", True,
      lambda: not gate.check_applicable("endhold", gate.datetime(2026, 12, 30).date()))
@@ -1325,6 +1325,90 @@ case("فحص العدّاد مش منطبق لما مفيش عدّاد", True,
 
 case("من غير assets الفحوصات كلها تفضل منطبقة (مفيش تخطي صامت)", True,
      lambda: gate.check_applicable("end_link", None, {"files": []}))
+
+
+# ---- المانيفست الكامل: باقة بلا مانيفست مش باقة، وملف مش معلن بيفشل ----
+# ١ يناير ٢٠٢٧: باقة ١ يناير اتبنت من غير manifest.json، ففحص الإسناد
+# (check_isnad_voice.py) ما اشتغلش خالص، وملف على القرص ومش معلن كان بيمر.
+
+def _mkpkg(files=None, manifest=None):
+    import tempfile, json as _json
+    from pathlib import Path as _P
+    root = _P(tempfile.mkdtemp())
+    pkg = root / "2027-01-02-daily"
+    pkg.mkdir()
+    for name, content in (files or {}).items():
+        target = pkg / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content if isinstance(content, bytes) else content.encode("utf-8"))
+    if manifest is not None:
+        (pkg / "manifest.json").write_text(_json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+    return pkg
+
+
+GOOD_MANIFEST = {
+    "package_id": "daily-2027-01-02",
+    "publish_at": "2027-01-02T21:20:00+02:00",
+    "counter": {"days": 35, "publish_at": "2027-01-02T21:20:00+02:00"},
+    "caption_file": "cap_2045_reel.txt",
+    "caption_files": {"cap_2045_reel.txt": "x", "cap_2000_group.txt": "y"},
+    "assets": {"reel": True, "card": True},
+    "files": [
+        {"path": "reel.mp4", "kind": "video", "sha256": "a"},
+        {"path": "card.png", "kind": "image", "sha256": "b"},
+    ],
+}
+
+
+def _manifest_case(files, manifest, present=True):
+    pkg = _mkpkg(files, manifest)
+    return gate.check_manifest(pkg, manifest or {}, present)
+
+
+case("مانيفست ناقص خالص = FAIL (مش «استخدام غلط» يتخطى)",
+     False, lambda: _manifest_case({"reel.mp4": b"z"}, None, False).ok)
+
+case("باقة كاملة وكل ملفاتها معلنة = PASS",
+     True, lambda: _manifest_case(
+         {"reel.mp4": b"z", "card.png": b"q", "cap_2045_reel.txt": "a", "cap_2000_group.txt": "b"},
+         GOOD_MANIFEST).ok)
+
+case("ملف على القرص ومش معلن في المانيفست = FAIL",
+     False, lambda: _manifest_case(
+         {"reel.mp4": b"z", "card.png": b"q", "cap_2045_reel.txt": "a", "cap_2000_group.txt": "b",
+          "reel_extra.mp4": b"z"}, GOOD_MANIFEST).ok)
+
+case("الملف المش معلن بيتسمّى في السبب (مش فشل صامت)",
+     True, lambda: any("reel_extra.mp4" in d for d in _manifest_case(
+         {"reel.mp4": b"z", "card.png": b"q", "cap_2045_reel.txt": "a", "cap_2000_group.txt": "b",
+          "reel_extra.mp4": b"z"}, GOOD_MANIFEST).details))
+
+case("وسائط على القرص و files[] فاضية = FAIL",
+     False, lambda: _manifest_case(
+         {"reel.mp4": b"z", "cap_2045_reel.txt": "a"},
+         {**GOOD_MANIFEST, "files": []}).ok)
+
+case("حقل إلزامي ناقص (counter) = FAIL",
+     False, lambda: _manifest_case(
+         {"reel.mp4": b"z", "card.png": b"q", "cap_2045_reel.txt": "a", "cap_2000_group.txt": "b"},
+         {k: v for k, v in GOOD_MANIFEST.items() if k != "counter"}).ok)
+
+case("caption_file نفسه محسوب معلن (مش ملف شارد)",
+     True, lambda: _manifest_case(
+         {"reel.mp4": b"z", "card.png": b"q", "cap_2045_reel.txt": "a"},
+         {**GOOD_MANIFEST, "caption_files": {}}).ok)
+
+case("drawn_text.json و MAPPING.txt و gate_result.json مش لازم يتعلنوا",
+     True, lambda: _manifest_case(
+         {"reel.mp4": b"z", "card.png": b"q", "cap_2045_reel.txt": "a", "cap_2000_group.txt": "b",
+          "drawn_text.json": "{}", "MAPPING.txt": "x", "gate_result.json": "{}"},
+         GOOD_MANIFEST).ok)
+
+case("الفحص مسجّل بتاريخ إدخال (الباقات القديمة ما تتقلبش أحمر)",
+     True, lambda: gate.INTRODUCED.get("manifest") == "2027-01-02")
+
+case("الباقة القديمة (٣٠ ديسمبر) مش منطبق عليها الفحص",
+     True, lambda: not gate.check_applicable("manifest", gate.date(2026, 12, 30), None))
 
 
 if __name__ == "__main__":
