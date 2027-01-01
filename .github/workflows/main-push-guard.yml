@@ -33,6 +33,11 @@ jobs:
       - name: اختبار الفحص نفسه
         run: bash tools/delivery/push-scope.sh --self-test
 
+      # الخط الأنابيب اللي كان بيجمّع الباقات كان بيرجع 1 لما مفيش كوميت عادي،
+      # و`pipefail` كان بيقتل الخطوة كلها (شوف تعليق tools/delivery/entered-packages.sh).
+      - name: اختبار تجميع الباقات الداخلة
+        run: bash tools/delivery/entered-packages.sh --self-test
+
       - name: فحص مسارات الدفعة
         env:
           BEFORE: ${{ github.event.before }}
@@ -46,10 +51,13 @@ jobs:
           set -e
           cat /tmp/scope.out
 
-          # الباقات اللي دخلت من كوميتات عادية (مش من دمج PR)
-          for c in $(git rev-list --first-parent --no-merges --reverse "$BEFORE..$AFTER" 2>/dev/null); do
-            git diff --name-only "$c^" "$c" 2>/dev/null
-          done | grep -E '^deliveries/[0-9]{4}-[0-9]{2}-[0-9]{2}[A-Za-z0-9_-]*/' | cut -d/ -f2 | sort -u > /tmp/pkgs.txt
+          # الباقات اللي دخلت من كوميتات عادية (مش من دمج PR).
+          # المنطق ده كان خط أنابيب جوّه الخطوة دي، وكان بيرجع 1 لما مفيش كوميت
+          # عادي خالص (دفعة فيها دمج PR بس)، و`pipefail` + `set -e` كانوا بيقتلوا
+          # الخطوة — فالحارس بقى أحمر على main ورسالته نفسها بتقول «كله عدّى على
+          # المراجعة» (a43b2924، دمج #395/#394). بقى سكربت بيرجع 0 دايمًا،
+          # وليه اختبار سالب في الخطوة اللي فوق.
+          bash tools/delivery/entered-packages.sh "$BEFORE" "$AFTER" > /tmp/pkgs.txt
 
           plain="$(git rev-list --first-parent --no-merges --count "$BEFORE..$AFTER" 2>/dev/null || echo '?')"
           {
