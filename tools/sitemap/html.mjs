@@ -48,7 +48,7 @@ const AR_SECTIONS = [
     note: 'أذكار الصباح والمساء مكتوبة كاملة من حصن المسلم.' },
   { id: 'project', h: 'صفحات المشروع',
     note: 'مين اللي ورا المشروع، وإيه اللي اتبنى، والشروط والخصوصية.',
-    files: ['about/index.html', 'portfolio/index.html', 'sponsors/index.html', 'terms/index.html', 'privacy/index.html', 'sitemap/index.html'] },
+    files: ['about/index.html', 'portfolio/index.html', 'sponsors/index.html', 'terms/index.html', 'privacy/index.html', 'sitemap/index.html', 'rules/index.html'] },
   { id: 'en', h: 'النسخة الإنجليزية', prefix: 'en/',
     note: 'النسخة الإنجليزية من الموقع، بنفس الصفحات.' },
   { id: 'other', h: 'بلغات تانية', prefixes: ['ru/', 'id/'],
