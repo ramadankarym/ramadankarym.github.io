@@ -241,6 +241,57 @@ html.no-js .fx-lantern, html.no-js #sky { opacity: 1 !important; transform: none
 @keyframes logoSheen{0%{transform:translateX(-100%)}25%{transform:translateX(295%)}100%{transform:translateX(295%)}}
 @media (prefers-reduced-motion:reduce){.footer-logo-sheen::before{animation:none;opacity:0}}
 </style>
+<style id="cannon-fx">
+/* المدفع بيضرب لما حد يقرب من لوجو الفوتر. كله CSS + ملف صوت ١٧KB بيتحمّل عند أول تفاعل.
+   الفلاش بيطلع من فوهة المدفع (٦٧٪ × ٧٤٪ من مربع اللوجو) وعلى اتجاه الماسورة (فوق-شمال، ‎-١٣٦°). */
+.cannon-fx{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.cannon-fx i{position:absolute;display:block;opacity:0;will-change:transform,opacity}
+.cf-flash{left:53%;top:64%;width:60%;height:26%;border-radius:50%;
+  transform:translate(-50%,-50%) rotate(-136deg) scale(.2);
+  background:radial-gradient(ellipse 50% 50% at 50% 50%,#fffdf4 0%,#fff0bc 22%,#ffcb62 42%,rgba(255,150,45,.5) 64%,rgba(255,120,20,0) 86%)}
+.cf-core{left:67%;top:74%;width:16%;height:16%;border-radius:50%;transform:translate(-50%,-50%) scale(.4);
+  background:radial-gradient(circle,#ffffff 0%,#fff8de 52%,rgba(255,240,190,0) 100%)}
+.cf-ring{left:67%;top:74%;width:26%;height:26%;border-radius:50%;border:2px solid rgba(255,236,180,.85);
+  transform:translate(-50%,-50%) scale(.3);box-shadow:0 0 10px rgba(255,200,110,.6)}
+.cf-smoke{left:67%;top:74%;width:40%;height:40%;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(240,237,226,.85) 0%,rgba(212,207,192,.5) 46%,rgba(200,195,180,0) 74%);
+  filter:blur(2px)}
+.cf-smoke.s2{width:32%;height:32%}
+.is-firing .cf-flash{animation:cfFlash .46s cubic-bezier(.15,.75,.3,1) 1 both}
+.is-firing .cf-core{animation:cfCore .34s ease-out 1 both}
+.is-firing .cf-ring{animation:cfRing .5s ease-out 1 both}
+.is-firing .cf-smoke{animation:cfSmoke 1.05s ease-out .03s 1 both}
+.is-firing .cf-smoke.s2{animation-delay:.16s;animation-duration:1.15s}
+.is-firing .footer-logo{animation:cfShake .5s ease-out 1 both}
+@keyframes cfFlash{
+  0%{opacity:0;transform:translate(-50%,-50%) rotate(-136deg) scale(.2)}
+  12%{opacity:1;transform:translate(-50%,-50%) rotate(-136deg) scale(1)}
+  40%{opacity:.9;transform:translate(-50%,-50%) rotate(-136deg) scale(1.12)}
+  100%{opacity:0;transform:translate(-50%,-50%) rotate(-136deg) scale(1.35)}}
+@keyframes cfCore{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+  10%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.8)}}
+@keyframes cfRing{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+  12%{opacity:.9}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(2.1)}}
+@keyframes cfSmoke{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+  14%{opacity:.8}
+  55%{opacity:.55}
+  100%{opacity:0;transform:translate(-150%,-190%) scale(2.1)}}
+@keyframes cfShake{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  12%{transform:translate(-2.4px,1.6px) rotate(-1.1deg)}
+  28%{transform:translate(2.2px,-1.4px) rotate(.9deg)}
+  44%{transform:translate(-1.5px,1px) rotate(-.6deg)}
+  60%{transform:translate(1px,-.7px) rotate(.4deg)}
+  78%{transform:translate(-.5px,.4px) rotate(-.2deg)}}
+@media (prefers-reduced-motion:reduce){
+  .is-firing .cf-core,.is-firing .cf-flash,.is-firing .cf-ring,.is-firing .cf-smoke{animation:none!important;opacity:0!important}
+  .is-firing .footer-logo{animation:none!important;transform:none!important;filter:drop-shadow(0 0 9px rgba(255,206,120,.9))!important}}
+</style>
 <style id="hdr-fix">
 .topbar .brand-text{display:inline-flex;flex-direction:column;gap:1px;line-height:1.25;white-space:nowrap}
 .topbar .brand-text b{font-size:16px;font-weight:800;letter-spacing:0;color:#f6dfa6}
@@ -880,6 +931,7 @@ body.hc-locked{ overflow:hidden; }
       <div class="footer-logo-wrap">
         <img class="footer-logo" src="./2-logo-full-320.webp" srcset="./2-logo-full-320.webp 1x, ./3-logo-full-640.webp 2x" width="160" height="160" alt="شعار رمضان كريم" loading="lazy" decoding="async">
         <span class="footer-logo-sheen" aria-hidden="true"></span>
+        <span class="cannon-fx" aria-hidden="true"><i class="cf-flash"></i><i class="cf-ring"></i><i class="cf-core"></i><i class="cf-smoke"></i><i class="cf-smoke s2"></i></span>
       </div>
       <div class="qr-scan">
         <img src="./brand/qr-site-tile-320.png" width="112" height="112" alt="" loading="lazy" decoding="async">
@@ -1275,5 +1327,46 @@ if(document.readyState==='complete')go();else addEventListener('load',go,{once:t
 </script>
   <script src="./install.js?v=1" defer></script>
   <script type="module" src="./card-teaser.js?v=5"></script>
+<script>
+/* مدفع الفوتر: فلاش + دخان + ارتجاج، وصوت بيتحمّل عند أول تفاعل بس.
+   الصوت بيسكت خالص لو إذاعة القرآن أو أي مشغّل صوت شغال. */
+(function(){
+  var wrap=document.querySelector('.footer-logo-wrap');
+  if(!wrap) return;
+  var last=0, audio=null, timer=0;
+  function audioBusy(){
+    var q=document.getElementById('quran-radio');
+    if(q && (q.classList.contains('is-playing') || q.getAttribute('aria-pressed')==='true')) return true;
+    var els=document.querySelectorAll('audio,video');
+    for(var i=0;i<els.length;i++){var el=els[i]; if(!el.paused && !el.ended && el.currentTime>0) return true;}
+    try{ if(navigator.mediaSession && navigator.mediaSession.playbackState==='playing') return true; }catch(e){}
+    return false;
+  }
+  function fire(){
+    var now=Date.now();
+    if(now-last>=1100){
+      last=now;
+      clearTimeout(timer);
+      wrap.classList.remove('is-firing');
+      void wrap.offsetWidth;
+      wrap.classList.add('is-firing');
+      timer=setTimeout(function(){ wrap.classList.remove('is-firing'); }, 1250);
+    }
+    if(audioBusy()) return;
+    try{
+      if(!audio){ audio=new Audio('././cannon-fire.mp3'); audio.preload='auto'; audio.volume=0.5; }
+      if(!audio.paused) return;
+      audio.currentTime=0;
+      var p=audio.play();
+      if(p && p.catch) p.catch(function(){});
+    }catch(e){}
+  }
+  wrap.addEventListener('pointerenter', function(e){
+    if(!e.pointerType || e.pointerType==='mouse' || e.pointerType==='pen') fire();
+  });
+  wrap.addEventListener('touchstart', fire, {passive:true});
+  wrap.addEventListener('click', fire);
+})();
+</script>
 </body>
 </html>
