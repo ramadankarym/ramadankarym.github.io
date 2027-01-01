@@ -21,6 +21,20 @@ on:
       - "deliveries/**"
       - "qc/**"
       - ".github/workflows/quote-gate.yml"
+  # البوابة كانت مكتوبة على الورق بس: الكرون اليومي ما اشتغلش ولا مرة على main
+  # (٥ رنات كلها pull_request، صفر schedule). الباقة اليومية بتوصل main ككوميت
+  # push، فالربط ده بيخلّي البوابة تشتغل على صوت كل باقة أول ما تنزل.
+  push:
+    branches: [main]
+    paths:
+      - "deliveries/**"
+  # عشان أي وركفلو تاني يقدر يناديها كخطوة (workflow_call).
+  workflow_call:
+    inputs:
+      package:
+        description: "مجلد الباقة — سيبها فاضية لأحدث باقة"
+        required: false
+        type: string
   workflow_dispatch:
     inputs:
       package:
@@ -55,6 +69,15 @@ jobs:
       - name: تثبيت faster-whisper
         run: python -m pip install --quiet -r qc/requirements.txt
 
+      - name: بصمة النسخ المثبّتة
+        run: |
+          python - <<'PYV'
+          import av, faster_whisper, huggingface_hub
+          print("av", av.__version__)
+          print("faster_whisper", faster_whisper.__version__)
+          print("huggingface_hub", huggingface_hub.__version__)
+          PYV
+
       - name: اختبار المقارنة نفسه (بيوقّع على تغيير كلمة)
         run: python3 qc/check_quote.py --self-test
 
@@ -64,11 +87,14 @@ jobs:
           # github.event.inputs للـworkflow_dispatch، وinputs للـworkflow_call — من غير كده
           # اللي بينادي الـworkflow من workflow تاني بيوصله فاضي والبوابة تنزل على «أحدث باقة».
           INPUT_PACKAGE: ${{ github.event.inputs.package || inputs.package }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          # pull_request → base الـPR · push → الكوميت اللي قبله (عشان نعرف الباقات اللي اتغيّرت)
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.sha }}
         run: |
           set -uo pipefail
           : > /tmp/pkgs.txt
+          # push أول مرة (before = كل أصفار) مالوش كوميت سابق — نروح لأحدث باقة
+          case "${BASE_SHA}" in 0000000000000000000000000000000000000000|"") BASE_SHA="" ;; esac
           if [ -n "${INPUT_PACKAGE}" ]; then
             printf '%s\n' "${INPUT_PACKAGE}" > /tmp/pkgs.txt
             echo "manual: ${INPUT_PACKAGE}"
