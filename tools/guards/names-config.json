@@ -1,0 +1,6 @@
+{
+  "owner": {
+    "variants": ["حمادة زكريا", "حمادة زكريا داود", "Hamada Zakaria", "Hamada Zakaria Dawood", "Hamada Dawood"],
+    "allowed_files": ["about/index.html", "about/en/index.html", "en/about/index.html"]
+  }
+}
