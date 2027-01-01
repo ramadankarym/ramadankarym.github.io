@@ -26,7 +26,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const HOLD_MIN = 1.9;
 export const HOLD_TOL = 0.05;
@@ -198,23 +198,37 @@ function selfTest() {
   return 0;
 }
 
-const args = process.argv.slice(2);
-if (args.includes('--self-test')) {
+// الملف ده بيتستورد كمان (scripts/schedule-posts.mjs بياخد checkHold منه).
+// قبل كده الكود اللي تحت كان بيشتغل عند الاستيراد، فكان بيطبع سطر الاستخدام
+// ويخرج بكود ٢ — والجدولة كلها كانت بتقع (١ يناير ٢٠٢٧). دلوقتي بيشتغل بس
+// لما الملف يكون هو اللي اتنفّذ من سطر الأوامر.
+const isEntry = (() => {
+  try {
+    return !!process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url;
+  } catch {
+    return false;
+  }
+})();
+
+const args = isEntry ? process.argv.slice(2) : [];
+if (isEntry && args.includes('--self-test')) {
   process.exit(selfTest());
 }
 const argOf = (n) => {
   const i = args.indexOf(n);
   return i > -1 ? args[i + 1] : null;
 };
-const video = argOf('--video');
-if (!video) {
-  console.error('الاستخدام: node tools/delivery/reel-hold.mjs --video <path> [--json]');
-  process.exit(2);
+if (isEntry) {
+  const video = argOf('--video');
+  if (!video) {
+    console.error('الاستخدام: node tools/delivery/reel-hold.mjs --video <path> [--json]');
+    process.exit(2);
+  }
+  const result = checkHold({ video, root: argOf('--root') || ROOT });
+  if (args.includes('--json')) {
+    console.log(JSON.stringify(result, null, 2));
+  } else {
+    console.log(result.why);
+  }
+  process.exit(result.ok ? 0 : 1);
 }
-const result = checkHold({ video, root: argOf('--root') || ROOT });
-if (args.includes('--json')) {
-  console.log(JSON.stringify(result, null, 2));
-} else {
-  console.log(result.why);
-}
-process.exit(result.ok ? 0 : 1);
