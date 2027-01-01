@@ -23,6 +23,7 @@ import { isInstagramKind } from './post-state-platform.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { slotDate } from '../tools/lib/slot-date.mjs';
+import { checkHold } from '../tools/delivery/reel-hold.mjs';
 
 const FILE = 'schedule/posts.json';
 // Ids confirmed live against the Graph API, keyed by entry id. The bot's
@@ -69,6 +70,15 @@ function queueCommit() {
  if (!files.includes('schedule/posts.json')) return { ok: false, why: 'commit does not touch schedule/posts.json' };
  const stray = files.filter((f) => !/^(schedule\/posts\.json|schedule-images\/|schedule-videos\/)/.test(f));
  if (stray.length) return { ok: false, why: `commit also changes ${stray.join(', ')}` };
+ // حارس ثبات كارت النهاية (Main، ١ يناير ٢٠٢٧): «أي ريل ثباته < ١٫٩ ث ما يتجدولش».
+ // البوابة بتفحص، بس الجدولة بتقرا من schedule-videos/ وما بتسألهاش — فريل
+ // بثبات ٠٫٨٦ ث عدّى ونزل ٣١ ديسمبر. الحارس هنا بيمنع الجدولة نفسها، وبيرفض
+ // أي فيديو مش معلن ببصمته في مانيفست باقة على main.
+ const queuedVideos = files.filter((f) => /^schedule-videos\/.+\.(mp4|mov)$/i.test(f));
+ for (const v of queuedVideos) {
+ const hold = checkHold({ video: v, root: process.cwd() });
+ if (!hold.ok) return { ok: false, why: `حارس ثبات كارت النهاية — ${hold.why}` };
+ }
  return { ok: true, why: msg };
  } catch (e) {
  return { ok: false, why: `git unavailable: ${e.message}` };

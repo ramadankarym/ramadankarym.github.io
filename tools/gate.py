@@ -1901,6 +1901,84 @@ def check_end_link(pkg, manifest, opts):
                   fix="ارسم اللينك بلون GOLD وحجم أوضح تحت سطر الختام مباشرة")
 
 
+# ملفات الباقة اللي مش لازم تتعلن في المانيفست: المانيفست نفسه، نتيجة البوابة،
+# ملف النص اللي المولّد كتبه (sidecar)، وخريطة التسليم.
+MANIFEST_EXEMPT = {"manifest.json", "manifest.src.json", "gate_result.json", "MAPPING.txt"}
+MANIFEST_EXEMPT_PREFIX = ("drawn_",)
+MANIFEST_REQUIRED = ("package_id", "publish_at", "counter", "files", "caption_file", "assets")
+
+
+def check_manifest(pkg, manifest, present=True):
+    """الباقة لازم يكون فيها مانيفست كامل — من غيره مفيش فحص أصلًا.
+
+    ليه (١ يناير ٢٠٢٧): باقة ١ يناير اتبنت بالإيد من غير `manifest.json`،
+    و`tools/pipeline/check_isnad_voice.py` بياخد المانيفست كمدخل — فما اشتغلش
+    خالص، وفحص الإسناد (ممنوع رقم يتنطق) اتعطّل من غير ما حد ياخد باله.
+    وكمان `check_files` كان بيعدّي على «الباقة نص بس» لما `files[]` فاضية،
+    فالملف اللي على القرص ومش معلن كان بيمر من غير بصمة ولا مراجعة.
+
+    الفحص بيقفل الاتنين:
+      ١) المانيفست موجود، JSON سليم، وفيه الحقول الإلزامية.
+      ٢) كل ملف في مجلد الباقة معلن في `files[]` أو `caption_files` — مفيش
+         ملف بيتسلّم من غير ما يكون مذكور (وبالتالي من غير بصمة).
+    """
+    if not present:
+        return Result("manifest", "الباقة فيها مانيفست كامل", False,
+                      [f"مفيش {pkg.name}/manifest.json — الباقة مش باقة",
+                       "من غير المانيفست: بصمات الملفات · التوقيعات · فحص الإسناد · الكابشنات المعلنة — كلهم بيتعطّلوا"],
+                      fix="جمّع المانيفست: node tools/delivery/assemble.mjs --package <dir>")
+
+    details = []
+    ok = True
+
+    missing = [k for k in MANIFEST_REQUIRED if not manifest.get(k)]
+    if missing:
+        ok = False
+        details.append("ناقص في المانيفست: " + " · ".join(missing))
+    else:
+        details.append("الحقول الإلزامية موجودة ✓")
+
+    declared = set()
+    for item in manifest.get("files") or []:
+        rel = str(item.get("path") or "").strip()
+        if rel:
+            declared.add(rel)
+    main_cap = str(manifest.get("caption_file") or "").strip()
+    if main_cap:
+        declared.add(main_cap)
+    cap_files = manifest.get("caption_files") or {}
+    if isinstance(cap_files, dict):
+        declared.update(str(k).strip() for k in cap_files)
+    elif isinstance(cap_files, list):
+        declared.update(str(x).strip() for x in cap_files)
+
+    undeclared = []
+    for path in sorted(pkg.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(pkg).as_posix()
+        if rel in MANIFEST_EXEMPT:
+            continue
+        if any(rel.startswith(pre) for pre in MANIFEST_EXEMPT_PREFIX):
+            continue
+        if rel not in declared:
+            undeclared.append(rel)
+    if undeclared:
+        ok = False
+        details.append("ملفات في الباقة ومش معلنة في المانيفست: " + " · ".join(undeclared))
+    else:
+        details.append(f"كل ملفات الباقة معلنة ({len(declared)} بند) ✓")
+
+    if not (manifest.get("files") or []) and any(
+            p.suffix.lower() in (".mp4", ".mov", ".wav", ".mp3", ".png", ".jpg", ".jpeg", ".webp")
+            for p in pkg.rglob("*") if p.is_file()):
+        ok = False
+        details.append("الباقة فيها وسائط و`files[]` فاضية — مفيش بصمة على أي ملف")
+
+    return Result("manifest", "الباقة فيها مانيفست كامل", ok, details,
+                  fix="جمّع المانيفست بـassemble.mjs (بيحسب البصمات من الملفات نفسها) وعلن كل ملف في الباقة")
+
+
 def check_files(pkg, manifest):
     """سلامة الملفات: موجودة وبصمتها مطابقة."""
     details = []
@@ -3049,6 +3127,7 @@ def check_pace(pkg, manifest, opts):
 # الباقة اللي تاريخها أقدم من الفحص: الفحص «مش منطبق» عليها، ويتسجل بسببه، ومش بيتحسب أحمر.
 # قاعدة الكتابة: لو مش متأكد من تاريخ فحص، حطّ أقدم تاريخ تتأكد منه — الغلط في الاتجاه ده أرحم.
 INTRODUCED = {
+    "manifest": "2027-01-02",
     "files": "2026-12-22",
     "numbers": "2026-12-22",
     "dates": "2026-12-22",
@@ -3182,6 +3261,7 @@ def write_gate_result(pkg, verdict, results, checked_at):
 LEDGER_STATE_DEFAULT = "docs/error-log.state.json"
 
 CODE_AREA = {
+    "manifest": "تسليم",
     "files": "محتوى / تسليم",
     "script_rules": "محتوى",
     "text_lead": "محتوى",
@@ -3422,17 +3502,25 @@ def main(argv=None):
 
     pkg = Path(opts.package).resolve()
     mpath = pkg / opts.manifest
-    if not mpath.exists():
-        log(f"مفيش manifest: {mpath}")
-        return EXIT_USAGE
-
-    manifest = json.loads(mpath.read_text(encoding="utf-8"))
-    cap_rel = manifest.get("caption_file") or "caption.txt"
-    cpath = pkg / cap_rel
-    if not cpath.exists():
-        log(f"مفيش كابشن: {cpath}")
-        return EXIT_USAGE
-    caption = cpath.read_text(encoding="utf-8")
+    # المانيفست الناقص مش «استخدام غلط» — ده باقة مش باقة. لازم يطلع FAIL
+    # ويتسجل في gate_result.json، عشان أي حد (أو workflow) يقرا النتيجة
+    # يشوف الفشل بدل ما يشوف مفيش نتيجة خالص.
+    manifest_present = mpath.exists()
+    manifest = {}
+    caption = ""
+    if manifest_present:
+        try:
+            manifest = json.loads(mpath.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            log(f"المانيفست مش JSON سليم: {exc}")
+            manifest, manifest_present = {}, False
+    if manifest_present:
+        cap_rel = manifest.get("caption_file") or "caption.txt"
+        cpath = pkg / cap_rel
+        if not cpath.exists():
+            log(f"مفيش كابشن: {cpath}")
+            return EXIT_USAGE
+        caption = cpath.read_text(encoding="utf-8")
 
     caps = caption_texts(pkg, manifest)
     all_caption_text = "\n".join(t for _n, t in caps if t)
@@ -3445,6 +3533,10 @@ def main(argv=None):
                        "مش منطبق عليها، ومش بيتحسب أحمر"], fatal=False)
 
     checks = [
+        ("manifest", lambda: check_manifest(pkg, manifest, manifest_present)),
+    ]
+    if manifest_present:
+        checks += [
         ("files", lambda: check_files(pkg, manifest)),
         ("pkgdate", lambda: check_pkg_date(pkg, manifest)),
         ("pkgage", lambda: check_pkg_age(pkg, manifest)),
@@ -3477,7 +3569,7 @@ def main(argv=None):
         ("slotcaptions", lambda: check_slot_captions(pkg, manifest)),
         ("bloglink", lambda: check_blog_link(pkg, manifest)),
         ("errorlog", lambda: check_errorlog(opts.log, opts.min_coverage)[0]),
-    ]
+        ]
 
     results = []
     for code, fn in checks:

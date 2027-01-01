@@ -89,7 +89,7 @@ jobs:
       - name: بوابة التسليم
         env:
           TZ: Africa/Cairo
-        run: python3 tools/gate.py --package "deliveries/${{ steps.date.outputs.date }}-daily" --log docs/ERROR-LOG.md
+        run: python3 tools/gate.py --package "deliveries/${{ steps.date.outputs.date }}-daily" --log docs/ERROR-LOG.md --record
 
       - name: حارس الباقة
         run: node tools/delivery/require-package.mjs --date "${{ steps.date.outputs.date }}"

@@ -117,6 +117,9 @@ if (!PAGES_ONLY) {
   // الفحص ده هو المرجع الوحيد للمسارات، والاختبار بيثبت إنه بيلقط الدفع المباشر
   // بكود وبيعدّي دمج PR (ريبو git مؤقت، مش قايمة مسارات مكتوبة).
   runGuard('push-scope-selftest', 'نطاق الرفع على main بيمسك الكود في الدفع المباشر وبيعدّي دمج PR (fixture)', 'bash', ['tools/delivery/push-scope.sh', '--self-test']);
+  // ١ يناير ٢٠٢٧: ريل بثبات ٠٫٨٦ ث اتجدول ونزل، لأن البوابة بتفحص والجدولة ما بتسألهاش.
+  // الحارس ده بيمنع الجدولة نفسها، وبيرفض أي فيديو مش معلن ببصمته في مانيفست باقة.
+  runGuard('reel-hold-selftest', 'حارس ثبات كارت النهاية بيمنع الريل القصير والريل المش معلن (fixture)', process.execPath, ['tools/delivery/reel-hold.mjs', '--self-test']);
   runGuard('verify-live-selftest', 'فحص ما بعد النشر بيمسك ٤٠٤ وnoindex وفشل الشبكة (fixture)', process.execPath, ['tools/deploy/verify-live.mjs', '--self-test']);
   runGuard('ayah-meta', 'بيانات كارت الآية (مكان النزول) مطابقة لمولّدها', process.execPath, ['tools/quran/build-ayah-meta.mjs', '--check']);
   runGuard('ayah-place-complete', 'ملف مكان النزول فيه ١١٤ سورة بلا نقص ولا زيادة (fixture)', process.execPath, ['tools/quran/build-ayah-meta.mjs', '--self-test']);
