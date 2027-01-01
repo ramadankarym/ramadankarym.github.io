@@ -3,7 +3,12 @@ name: YouTube — شورت الباقة اليومية
 # الشورت كان بيتعمل بإيد حمادة. الـworkflow ده بيرفعه لوحده **بعد** ما الباقة
 # تتعتمد وتعدّي البوابة — الاعتماد شرط، مش التوقيت.
 #
-# التوقيت: الرفع بيحصل مع فحص الباقة (٩ الصبح القاهرة)، والسلوت ٩ بالليل. فالفيديو
+# التوقيت: الاعتماد بييجي في أي وقت النهار، والفحص بيشتغل ٩ الصبح. عشان كده
+# الـworkflow بيعيد **كل ساعة** من ٨ الصبح لـ١٠ بالليل: أول رن بعد الاعتماد هو
+# اللي بيرفع. الرن اللي الباقة فيه مش معتمدة بيكمل عادي (مش أحمر) — الفشل الأحمر
+# محجوز للأخطاء الحقيقية، وشبكة أمان السلوت الفايت هي `youtube-slot` (Issue).
+#
+# الفيديو
 # بيرفع `private` ومجدول عند **يوتيوب** نفسه بـ`status.publishAt` = ٩م القاهرة،
 # وينشر بالثانية في ميعاده مهما كان وقت الرفع (الكرون في الريبو ده بيتأخر ساعات).
 # ولو الرفع اتأخر بعد ٩م، بينشر على طول — مش يفضل مكتوم.
@@ -22,6 +27,10 @@ on:
   workflow_run:
     workflows: ["Daily package — فحص باقة اليوم"]
     types: [completed]
+  schedule:
+    # كل ساعة من ٠٦:٠٠ لـ٢٠:٠٠ UTC = ٠٨:٠٠–٢٢:٠٠ القاهرة (شتاءً).
+    # الدقيقة مش مستديرة عن قصد: جيت هب بيأخّر الجدولة في الدقايق المستديرة.
+    - cron: "7 6-20 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -35,7 +44,8 @@ on:
         default: auto
 
 permissions:
-  contents: write
+  # قراءة بس: مفيش أي دفع من الـworkflow (main بيرفض دفع البوت — GH013).
+  contents: read
 
 concurrency:
   group: youtube-publish
@@ -74,6 +84,12 @@ jobs:
           DATE="${INPUT_DATE:-$(TZ=Africa/Cairo date +%F)}"
           PKG="deliveries/${DATE}-daily"
           if [ ! -d "$PKG" ]; then
+            # على الرن المجدول الباقة لسه بتتبني (٨ الصبح) — هستنى الرن الجاي.
+            # النداء اليدوي بتاريخ غلط يفضل خطأ واضح.
+            if [ "${GITHUB_EVENT_NAME}" = "schedule" ]; then
+              echo "مفيش باقة بتاريخ ${DATE} لسه — هستنى الرن الجاي."
+              exit 0
+            fi
             echo "::error::مفيش باقة بتاريخ ${DATE} — مفيش رفع."
             exit 1
           fi
@@ -85,21 +101,25 @@ jobs:
           fi
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
 
-      # سجل الفيديو (youtube.json) بيتكتب في الباقة عشان منع التكرار يبقى دائم.
-      # الكوميت ده **باسم بوت مش GitHub**، فحارس main-push-guard بيشوفه دفع مباشر
-      # وبيتحقق من المسارات — و`deliveries/<date>-daily/` مسار مسموح للباقة اليومية.
-      - name: سجّل الفيديو في الباقة (لو اترفع)
+      # ليه مفيش كوميت هنا؟ main عليه ruleset «Protect main» بيطلب التشيكات
+      # (preflight + review) على أي دفع، فدفع بوت الـActions بيترفض GH013 — نفس
+      # اللي حصل مع schedule-facebook-posts (اتحلّت هناك بفرع state منفصل).
+      # ومنع التكرار مش محتاج ماركر في الريبو: `publish-slot` بيقرا آخر فيديوهات
+      # القناة بنفسه (recentTitles + isSamePackage) فمستحيل يرفع نفس الباقة مرتين
+      # حتى لو الرن اتكرر كل ساعة. النتيجة بتتسجل في ملخص الرن عشان تفضل مرئية.
+      - name: سجّل نتيجة الرفع في ملخص الرن
         if: success()
         run: |
           set -uo pipefail
           DATE="${{ steps.pub.outputs.date }}"
           PKG="deliveries/${DATE}-daily"
-          if [ -z "$(git status --porcelain -- "$PKG/youtube.json")" ]; then
-            echo "مفيش youtube.json جديد — مفيش حاجة تتسجل."
-            exit 0
-          fi
-          git config user.name "youtube-publish"
-          git config user.email "youtube-publish@ramadankareem.local"
-          git add "$PKG/youtube.json"
-          git commit -m "youtube: تسجيل فيديو شورت ${DATE} في الباقة"
-          git push
+          {
+            echo "### يوتيوب — شورت ${DATE}"
+            if [ -f "$PKG/youtube.json" ]; then
+              echo '```json'
+              cat "$PKG/youtube.json"
+              echo '```'
+            else
+              echo "مفيش رفع في الرن ده (الباقة لسه مش معتمدة، أو اليوم اترفع قبل كده، أو مش مطلوب يوتيوب)."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
