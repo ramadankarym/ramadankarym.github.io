@@ -51,18 +51,34 @@ try:
 except Exception:
     print("")
     print("")
+    print("")
     raise SystemExit
 print(m.get("publish_at") or "")
 print("1" if m.get("delivered_before_gate") is True else "")
+print("1" if str(m.get("delivered_before_gate_reason") or "").strip() else "")
 PYEOF
 )"
     pa="$(printf '%s\n' "${pa_flag}" | sed -n '1p')"
+    dbg_flag="$(printf '%s\n' "${pa_flag}" | sed -n '2p')"
+    dbg_reason="$(printf '%s\n' "${pa_flag}" | sed -n '3p')"
+
     # سجل تاريخي: باقة نزلت فعلًا قبل ما البوابة تتوصل بمسار البناء، واتحفظت
-    # بحكمها الحقيقي (FAIL) عشان يبان. مش بنعيد فحصها — لأن البند اللي كان
-    # «اتصلح» هيتقلب مفتوح على باقة عمرها انتهى، وده مش عطل في النهاردة.
-    if [ "$(printf '%s\n' "${pa_flag}" | sed -n '2p')" = "1" ]; then
-      echo "gate-scope: ${d} سجل تاريخي (delivered_before_gate) — مش بنعيد فحصه" >&2
-      continue
+    # بحكمها الحقيقي (FAIL) عشان يبان.
+    #
+    # ده استثناء ضيّق مش باب خلفي (Main، ١ يناير ٢٠٢٧ ٥:٢٢ م):
+    #   - لازم سبب مكتوب: delivered_before_gate_reason.
+    #   - ولازم الباقة تكون من ١ يناير ٢٠٢٧ أو قبله. أي باقة بعد كده بتتفحص
+    #     عادي مهما كان العلم — العلم مش تصريح دائم بالتخطي.
+    if [ "${dbg_flag}" = "1" ]; then
+      day="$(TZ=Africa/Cairo date -d "${pa}" +%F 2>/dev/null || echo "")"
+      if [ -z "${dbg_reason}" ]; then
+        echo "gate-scope: ${d} فيه delivered_before_gate من غير سبب مكتوب — هتتفحص عادي" >&2
+      elif [ -z "${day}" ] || [ "${day}" \> "2027-01-01" ]; then
+        echo "gate-scope: ${d} العلم مسموح لباقة ١ يناير ٢٠٢٧ أو قبله بس (${day:-بلا تاريخ}) — هتتفحص عادي" >&2
+      else
+        echo "gate-scope: ${d} سجل تاريخي (${day} · بسبب مكتوب) — مش بنعيد فحصه" >&2
+        continue
+      fi
     fi
     if [ -z "${pa}" ]; then
       keep="${keep}${d}"$'\n'
@@ -153,35 +169,35 @@ JSON
   out="$(bash "${here}" "${base4}" HEAD 2>/dev/null)"
   if [ "${out}" != "deliveries/2026-12-03-nopub" ]; then echo "FAIL: باقة من غير publish_at لازم تتفحص — طلع «${out}»"; fail=1; fi
 
-  # سجل تاريخي (delivered_before_gate): باقة نزلت قبل البوابة واتحفظت بحكمها
-  # الحقيقي — ما تتفحصش تاني، وإلا البند اللي «اتصلح» هيتقلب مفتوح على باقة خلصت.
-  mkdir -p deliveries/2026-12-06-history
-  printf '%s\n' '{"package_id":"history","publish_at":"2026-12-06T21:20:00+02:00","delivered_before_gate":true,"assets":{"reel":true,"story":true,"card":true,"counter":true,"audio":true}}' > deliveries/2026-12-06-history/manifest.json
-  git add -A; git commit -qm history
-  base7="$(git rev-parse HEAD)"
-  printf '%s\n' '{"package_id":"history","publish_at":"2026-12-06T21:20:00+02:00","delivered_before_gate":true,"x":9}' > deliveries/2026-12-06-history/manifest.json
-  git add -A; git commit -qm touch-history
-  out="$(bash "${here}" "${base7}" HEAD 2>/dev/null)"
-  if [ -n "${out}" ]; then echo "FAIL: السجل التاريخي لازم يتخطى — طلع «${out}»"; fail=1; fi
+  # سجل تاريخي: استثناء ضيّق — لازم سبب مكتوب + باقة ١ يناير ٢٠٢٧ أو قبله.
+  mkdir -p deliveries/2027-01-01-hist
+  printf '%s\n' '{"package_id":"hist","publish_at":"2027-01-01T20:45:00+02:00","delivered_before_gate":true,"delivered_before_gate_reason":"اتنشرت قبل ما البوابة تتوصل بالمسار","assets":{"reel":true,"story":true,"card":true,"counter":true,"audio":true}}' > deliveries/2027-01-01-hist/manifest.json
+  git add -A; git commit -qm hist
+  h1="$(git rev-parse HEAD)"
+  printf '%s\n' '{"package_id":"hist","publish_at":"2027-01-01T20:45:00+02:00","delivered_before_gate":true,"delivered_before_gate_reason":"اتنشرت قبل ما البوابة تتوصل بالمسار","x":1}' > deliveries/2027-01-01-hist/manifest.json
+  git add -A; git commit -qm touch-hist
+  out="$(bash "${here}" "${h1}" HEAD 2>/dev/null)"
+  if [ -n "${out}" ]; then echo "FAIL: ١ يناير بسبب مكتوب لازم يتخطى — طلع «${out}»"; fail=1; fi
 
-  # العلم لوحده بيسكّت حتى باقة بتاريخ مستقبل — ومن غير العلم الباقة تفضل
-  # في النطاق (مفيش تخطي صامت بالتاريخ).
+  # نفس العلم على باقة بعد ١ يناير = ما يتخطاش (ده اللي بيسدّ الباب الخلفي).
   mkdir -p deliveries/2030-01-01-hist2
-  printf '%s\n' '{"package_id":"hist2","publish_at":"2030-01-01T21:20:00+02:00","delivered_before_gate":true,"assets":{"reel":true,"story":true,"card":true,"counter":true,"audio":true}}' > deliveries/2030-01-01-hist2/manifest.json
+  printf '%s\n' '{"package_id":"hist2","publish_at":"2030-01-01T20:45:00+02:00","delivered_before_gate":true,"delivered_before_gate_reason":"سبب","assets":{"reel":true,"story":true,"card":true,"counter":true,"audio":true}}' > deliveries/2030-01-01-hist2/manifest.json
   git add -A; git commit -qm hist2
-  base8="$(git rev-parse HEAD)"
-  printf '%s\n' '{"package_id":"hist2","publish_at":"2030-01-01T21:20:00+02:00","delivered_before_gate":true,"x":11}' > deliveries/2030-01-01-hist2/manifest.json
+  h2="$(git rev-parse HEAD)"
+  printf '%s\n' '{"package_id":"hist2","publish_at":"2030-01-01T20:45:00+02:00","delivered_before_gate":true,"delivered_before_gate_reason":"سبب","x":2}' > deliveries/2030-01-01-hist2/manifest.json
   git add -A; git commit -qm touch-hist2
-  out="$(bash "${here}" "${base8}" HEAD 2>/dev/null)"
-  if [ -n "${out}" ]; then echo "FAIL: العلم لوحده لازم يسكّت — طلع «${out}»"; fail=1; fi
+  out="$(bash "${here}" "${h2}" HEAD 2>/dev/null)"
+  if [ "${out}" != "deliveries/2030-01-01-hist2" ]; then echo "FAIL: العلم بعد ١ يناير لازم يتفحص — طلع «${out}»"; fail=1; fi
 
-  printf '%s\n' '{"package_id":"hist2","publish_at":"2030-01-01T21:20:00+02:00","assets":{"reel":true,"story":true,"card":true,"counter":true,"audio":true}}' > deliveries/2030-01-01-hist2/manifest.json
-  git add -A; git commit -qm unflag-hist2
-  base9="$(git rev-parse HEAD)"
-  printf '%s\n' '{"package_id":"hist2","publish_at":"2030-01-01T21:20:00+02:00","x":12}' > deliveries/2030-01-01-hist2/manifest.json
-  git add -A; git commit -qm touch-unflagged2
-  out="$(bash "${here}" "${base9}" HEAD 2>/dev/null)"
-  if [ "${out}" != "deliveries/2030-01-01-hist2" ]; then echo "FAIL: من غير العلم لازم تتفحص — طلع «${out}»"; fail=1; fi
+  # ومن غير سبب مكتوب = ما يتخطاش حتى لو التاريخ ١ يناير.
+  mkdir -p deliveries/2027-01-01-hist3
+  printf '%s\n' '{"package_id":"hist3","publish_at":"2027-01-01T20:45:00+02:00","delivered_before_gate":true,"assets":{"reel":true,"story":true,"card":true,"counter":true,"audio":true}}' > deliveries/2027-01-01-hist3/manifest.json
+  git add -A; git commit -qm hist3
+  h3="$(git rev-parse HEAD)"
+  printf '%s\n' '{"package_id":"hist3","publish_at":"2027-01-01T20:45:00+02:00","delivered_before_gate":true,"x":3}' > deliveries/2027-01-01-hist3/manifest.json
+  git add -A; git commit -qm touch-hist3
+  out="$(bash "${here}" "${h3}" HEAD 2>/dev/null)"
+  if [ "${out}" != "deliveries/2027-01-01-hist3" ]; then echo "FAIL: العلم من غير سبب لازم يتفحص — طلع «${out}»"; fail=1; fi
 
   cd /; rm -rf "${tmp}"
   if [ "${fail}" -ne 0 ]; then echo "gate-scope self-test: FAIL"; return 1; fi
