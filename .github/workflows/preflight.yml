@@ -39,6 +39,12 @@ jobs:
       # من غير كده الحارس بيسقط بـModuleNotFoundError على CI بس، مش محليًا.
       - name: تثبيت Pillow وnumpy (مولّد اللوجو + اختبارات البوابة)
         run: python3 -m pip install --quiet "pillow==12.3.0" numpy
+      # ffprobe مش موجود على الـrunner افتراضيًا، واختبارات كارت الآية بتقيس مدة
+      # الـwav بيه. من غير السطر ده الاختبارات بتسقط بـ
+      # `[Errno 2] No such file or directory: 'ffprobe'` — وده فشل بيئة مش فشل كود
+      # (١ يناير ٢٠٢٧، بعد ريباس #228). delivery-gate.yml بينزّله قبل نفس الاختبارات.
+      - name: تثبيت ffmpeg (ffprobe لاختبارات مدة الصوت)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: فحص الموقع كله
         run: node tools/preflight.mjs
       # طور القمر بقى معلومة على الصفحة، فلازم يطابق المصدر الفلكي مش التقويم الهجري.
