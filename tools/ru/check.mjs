@@ -36,12 +36,13 @@ const CITIES = [
    أي عربي تاني = نص عربي فاضل من نسخة تانية. */
 const AR_OK = ['رمضان كريم', 'العربية'];
 
-/* شريط السوشيال: ٧ أزرار بالترتيب ده، ومن غير Pi */
+/* شريط السوشيال: ٨ أزرار بالترتيب ده، ومن غير Pi */
 const SOCIAL = [
   'https://www.facebook.com/RamadanKarym1448',
   'https://www.facebook.com/groups/ramadankarem1',
   'https://chat.whatsapp.com/BnFgo6SITL71IDhUFScol3',
   'https://t.me/ramadankarym_eg',
+  'https://ramadankareem2027.blogspot.com/',
   'https://www.tiktok.com/@ramadankarym',
   'https://www.youtube.com/@ramadankareem_eg',
   'https://www.instagram.com/ramadankarym2027/'
