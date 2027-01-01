@@ -448,7 +448,7 @@ import contextlib
 import io
 import json as _json
 
-EXPECTED_CODES = ["manifest", "files", "pkgdate", "pkgage", "pkgshape", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
+EXPECTED_CODES = ["manifest", "clipsrc", "files", "pkgdate", "pkgage", "pkgshape", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
                   "refnums", "reelcaption", "endhold", "caplimit", "slotcaptions", "bloglink", "errorlog"]
@@ -1184,7 +1184,7 @@ case("باقة ٢٨ ديسمبر: files وpace منطبقين (كانوا موج
 
 case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة (ما عدا اللي دخل بعدها)", True,
      lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 30).date())
-                 for c in EXPECTED_CODES if c not in ("endhold", "caplimit", "slotcaptions", "bloglink", "manifest")))
+                 for c in EXPECTED_CODES if c not in ("endhold", "caplimit", "slotcaptions", "bloglink", "manifest", "clipsrc")))
 
 case("ثبات كارت النهاية مش منطبق على باقة ٣٠ ديسمبر", True,
      lambda: not gate.check_applicable("endhold", gate.datetime(2026, 12, 30).date()))
@@ -1461,6 +1461,31 @@ media_case("مدقق اللوجو بيشوف اللوجو الكبير في كا
 
 media_case("مدقق اللوجو مابيقولش لوجو موجود في فريم فيه أشكال ذهبي بس",
            True, lambda: not _logo_detects(0, gold_shapes=12))
+
+
+# ---- مصدر اللقطات: الغياب مش مقبول، والإعلان الفاضي مقبول ----
+CLIP_BASE = {**GOOD_MANIFEST}
+
+
+def _clipsrc_case(clip):
+    m = {**CLIP_BASE}
+    if clip is not None:
+        m["clip"] = clip
+    return gate.check_clip_sources(Path("."), m)
+
+
+case("مفيش clip.sources والريل موجود = FAIL", False, lambda: _clipsrc_case(None).ok)
+case("clip.sources: [] = PASS (الريل كله من كروت المشروع)",
+     True, lambda: _clipsrc_case({"sources": []}).ok)
+case("لقطة بمصدر ورخصة = PASS",
+     True, lambda: _clipsrc_case({"sources": [{"source": "تصوير داخلي", "license": "مملوك"}]}).ok)
+case("لقطة من غير رخصة = FAIL",
+     False, lambda: _clipsrc_case({"sources": [{"source": "مكتبة"}]}).ok)
+case("لقطة من غير مصدر = FAIL",
+     False, lambda: _clipsrc_case({"sources": [{"license": "CC0"}]}).ok)
+case("clip.sources مش قايمة = FAIL", False, lambda: _clipsrc_case({"sources": "x"}).ok)
+case("الباقة من غير فيديو = مش منطبق (مش أحمر)",
+     True, lambda: gate.check_clip_sources(Path("."), {**GOOD_MANIFEST, "files": [{"path": "card.png", "kind": "image"}]}).ok)
 
 
 if __name__ == "__main__":

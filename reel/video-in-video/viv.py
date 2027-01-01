@@ -50,7 +50,28 @@ ZOOM = LOCK["zoom"]
 PAD = 26
 TW, TH = PH_W + 2 * PAD, PH_H + 2 * PAD
 
-CREDIT = "المصدر: كانفا  ·  إنتاج رمضان كريم"
+# سطر الحقوق مش مكتوب في الكود. بيتقرا من `--sources` (ملف JSON فيه مصدر كل
+# لقطة ورخصتها)، ولو مفيش مصدر مسجّل **مفيش سطر خالص**.
+#
+# ١ يناير ٢٠٢٧: كان هنا ثابت `CREDIT = "المصدر: كانفا  ·  إنتاج رمضان كريم"`
+# بيترسم على كل ريل من القالب ده. الكريدت اللي بيتكتب بالإيد جوه الكود بيدّعي
+# مصدر مش مثبت، وبيسمّي أداة ممنوعة عند حمادة، وبيتكرر كل يوم من غير ما حد ياخد
+# باله. الكريدت الصح بيجي من بيانات المصدر، مش من سطر في السكربت.
+CREDIT = ""
+
+
+def credit_line(sources):
+    """«المصدر: أ · ب» من قايمة المصادر — أو سلسلة فاضية لو مفيش مصدر مسجّل."""
+    names = []
+    for item in sources or []:
+        if not isinstance(item, dict):
+            continue
+        src = str(item.get("source") or "").strip()
+        if src and src not in names:
+            names.append(src)
+    if not names:
+        return ""
+    return "المصدر: " + " · ".join(names)
 
 
 def ar(n):
@@ -89,8 +110,10 @@ def build_static(plate, logo, count, font_badge, font_num):
     d.rounded_rectangle([x2, LOCK['counter_y'] - ph2 // 2, x2 + pw2, LOCK['counter_y'] + ph2 // 2],
                         radius=ph2 // 2, fill=(9, 38, 26, 215), outline=GOLD + (200,), width=2)
     bg.alpha_composite(t2, (x2 + 39, LOCK['counter_y'] - t2.height // 2))
-    t3 = txt(CREDIT, fnt(font_num, 24), (250, 224, 160), alpha=225)
-    bg.alpha_composite(t3, ((W - t3.width) // 2, LOCK['credit_y'] - t3.height // 2))
+    # مفيش مصدر مسجّل = مفيش سطر. كريدت غلط أسوأ من مفيش كريدت.
+    if CREDIT:
+        t3 = txt(CREDIT, fnt(font_num, 24), (250, 224, 160), alpha=225)
+        bg.alpha_composite(t3, ((W - t3.width) // 2, LOCK['credit_y'] - t3.height // 2))
     return bg
 
 
@@ -253,7 +276,22 @@ def main():
     ap.add_argument('--work', default=None)
     ap.add_argument('--stills', default=None, help='أرقام فريمات للفحص السريع')
     ap.add_argument('--chunk', nargs=2, type=int, default=None)
+    ap.add_argument('--sources', default=None,
+                    help='ملف JSON فيه مصدر كل لقطة ورخصتها — من غيره مفيش سطر حقوق')
     a = ap.parse_args()
+
+    # سطر الحقوق من بيانات المصدر — ومن غيرها مفيش سطر خالص.
+    global CREDIT
+    if a.sources:
+        with open(a.sources, encoding='utf-8') as fh:
+            data = json.load(fh)
+        items = data.get('sources') if isinstance(data, dict) else data
+        CREDIT = credit_line(items)
+        if not CREDIT:
+            print('تحذير: ملف المصادر موجود ومفيهوش ولا مصدر — مفيش سطر حقوق', file=sys.stderr)
+    else:
+        print('تحذير: مفيش --sources — مفيش سطر حقوق على الريل', file=sys.stderr)
+
     work = a.work or tempfile.mkdtemp(prefix='viv-')
     R = Renderer(a.clip, a.count, a.plate, a.logo, work, a.font_badge, a.font_num)
     if a.stills:
