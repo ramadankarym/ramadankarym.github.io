@@ -43,7 +43,8 @@ jobs:
                    -H "Authorization: Bearer ${PAGE_TOKEN}" \
                    "${api}?fields=created_time,is_published,permalink_url" || echo 000)
           code=$(printf '%s' "$code" | tr -d '\n')
-          sed -i "s|${PAGE_TOKEN}|***|g" /tmp/fb.json 2>/dev/null || true
+          # التنظيف والتحقق في سكربت واحد: لو التوكن لسه موجود بعد المسح، بنقف.
+          FB_TOKEN="$PAGE_TOKEN" python3 tools/fb/scrub.py /tmp/fb.json
 
           if [ "$code" != "200" ]; then
             err=$(jq -r '.error | "\(.code): \(.message) (type=\(.type))"' /tmp/fb.json 2>/dev/null || echo 'رد مش JSON')
