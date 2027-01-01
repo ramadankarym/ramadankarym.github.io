@@ -353,8 +353,10 @@ def main():
                 continue
             files[path] = sha(open(disk, "rb").read())
         os.makedirs(os.path.join(ROOT, "tools", "logo"), exist_ok=True)
-        json.dump({"note": "بصمات المشتقات المعتمدة. الفحص بيفشل لو أي ملف اتغيّر من غير اعتماد جديد.",
-                   "approved": "2027-01-01", "files": files},
+        json.dump({"note": "بصمات المشتقات المعتمدة. الفحص بيفشل لو أي ملف اتغيّر من غير اعتماد جديد، أو لو الماستر اتغيّر.",
+                   "approved": "2027-01-01",
+                   "master_sha256": sha(open(MASTER, "rb").read()),
+                   "files": files},
                   open(os.path.join(ROOT, APPROVED), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("اتعتمد %d مشتق" % len(files))
         return 0
@@ -365,25 +367,46 @@ def main():
             print("مفيش كتابة. الملفات المعتمدة على main هي المرجع (قرار ١ يناير).")
             print("لو عايز تعيد التوليد فعلًا: --regen (وبعده --approve عشان تعتمد الجديد).")
             return 0
+        only = [a for a in sys.argv[sys.argv.index("--regen") + 1:] if not a.startswith("-")]
+        only = {os.path.basename(x) for x in only}
+        wrote = 0
         for path, data in sorted(exp.items()):
+            if only and os.path.basename(path) not in only:
+                continue
             abs_path = os.path.join(ROOT, path)
             os.makedirs(os.path.dirname(abs_path) or ROOT, exist_ok=True)
             with open(abs_path, "wb") as fh:
                 fh.write(data)
-        print("اتولّد %d مشتق من الماستر — اعتمدهم بـ--approve" % len(exp))
+            wrote += 1
+        print("اتولّد %d ملف من الماستر — اعتمدهم بـ--approve" % wrote)
         return 0
     if check:
         problems = list(check_approved(ROOT))
         m = master()
         problems += tonality_problems(exp, m)
+        # الماستر نفسه: لو اتغيّر والمشتقات معتمدة على القديم، الفحص لازم يقع
+        appr_master = (load_approved(ROOT) or {}).get("master_sha256")
+        if appr_master and appr_master != sha(open(MASTER, "rb").read()):
+            problems.append("الماستر اتغيّر والمشتقات لسه على القديم — شغّل --regen ثم --approve")
+        # قواعد الإدراج بتتقاس على الملف اللي على القرص مش على بايتات المولّد:
+        # المولّد بيعمل الإدراج بنفسه فقياسه على نفسه مستحيل يفشل (FAIL ١ يناير).
+        def disk_margin(path):
+            full = os.path.join(ROOT, path)
+            if not os.path.isfile(full):
+                return None
+            return safe_margin_bytes(open(full, "rb").read())
         for size, path in MASKABLE:
-            m = safe_margin_bytes(exp[path])
-            if m < 0.20:
-                problems.append("%s: إدراج أمان %d%% بس (الحد الأدنى ٢٠%%) — المدفع هيتقص" % (path, round(m * 100)))
+            dm = disk_margin(path)
+            if dm is None:
+                problems.append("%s: مش موجود — الأيقونة دي متسربة" % path)
+            elif dm < 0.20:
+                problems.append("%s: إدراج أمان %d%% بس (الحد الأدنى ٢٠%%) — المدفع هيتقص" % (path, round(dm * 100)))
         for path, size in APPLE:
-            m = safe_margin_bytes(exp[path])
-            if m < 0.05:
-                problems.append("%s: مفيش إدراج كفاية (%d%%)" % (path, round(m * 100)))
+            dm = disk_margin(path)
+            if dm is None:
+                problems.append("%s: مش موجود" % path)
+            elif dm < 0.05:
+                problems.append("%s: مفيش إدراج كفاية (%d%%)" % (path, round(dm * 100)))
         if problems:
             print("اللوجو: %d مشكلة في المشتقات" % len(problems))
             for p in problems[:40]:
