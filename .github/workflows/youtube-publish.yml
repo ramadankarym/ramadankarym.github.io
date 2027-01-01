@@ -1,0 +1,125 @@
+name: YouTube — شورت الباقة اليومية
+
+# الشورت كان بيتعمل بإيد حمادة. الـworkflow ده بيرفعه لوحده **بعد** ما الباقة
+# تتعتمد وتعدّي البوابة — الاعتماد شرط، مش التوقيت.
+#
+# التوقيت: الاعتماد بييجي في أي وقت النهار، والفحص بيشتغل ٩ الصبح. عشان كده
+# الـworkflow بيعيد **كل ساعة** من ٨ الصبح لـ١٠ بالليل: أول رن بعد الاعتماد هو
+# اللي بيرفع. الرن اللي الباقة فيه مش معتمدة بيكمل عادي (مش أحمر) — الفشل الأحمر
+# محجوز للأخطاء الحقيقية، وشبكة أمان السلوت الفايت هي `youtube-slot` (Issue).
+#
+# الفيديو
+# بيرفع `private` ومجدول عند **يوتيوب** نفسه بـ`status.publishAt` = ٩م القاهرة،
+# وينشر بالثانية في ميعاده مهما كان وقت الرفع (الكرون في الريبو ده بيتأخر ساعات).
+# ولو الرفع اتأخر بعد ٩م، بينشر على طول — مش يفضل مكتوم.
+# القرار ده كله في `tools/youtube/publish-slot.mjs` (والحراس في `publish.mjs`).
+#
+# مش بيرفع حاجة لو:
+#   • الباقة مش معتمدة (`approved: true` + اسم وتاريخ).
+#   • `gate_verdict` مش PASS.
+#   • اليوم ده اترفع قبل كده (`youtube.json` موجود في الباقة).
+#   • الـsha256 بتاع الريل مش مطابق للمعلن في المانيٖست.
+#   • القناة مش «رمضان كريم».
+#
+# ولو الرفع فشل، الـjob بيبان أحمر — مفيش تخطي صامت.
+
+on:
+  workflow_run:
+    workflows: ["Daily package — فحص باقة اليوم"]
+    types: [completed]
+  schedule:
+    # كل ساعة من ٠٦:٠٠ لـ٢٠:٠٠ UTC = ٠٨:٠٠–٢٢:٠٠ القاهرة (شتاءً).
+    # الدقيقة مش مستديرة عن قصد: جيت هب بيأخّر الجدولة في الدقايق المستديرة.
+    - cron: "7 6-20 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'تاريخ الباقة (YYYY-MM-DD). سيبها فاضية للنهاردة'
+        required: false
+        default: ''
+      privacy:
+        description: 'auto = جدولة ٩م القاهرة (الافتراضي). unlisted/public = رفع فوري للتجربة'
+        type: choice
+        options: [auto, unlisted, public]
+        default: auto
+
+permissions:
+  # قراءة بس: مفيش أي دفع من الـworkflow (main بيرفض دفع البوت — GH013).
+  contents: read
+
+concurrency:
+  group: youtube-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: اختبار أدوات النشر (سالب، من غير شبكة)
+        run: |
+          node tools/youtube/publish.mjs --self-test
+          node tools/youtube/publish-slot.mjs --self-test
+          node tools/youtube/upload.mjs --self-test
+
+      - name: قرار النشر ورفع الشورت
+        id: pub
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_PRIVACY: ${{ inputs.privacy }}
+        run: |
+          set -uo pipefail
+          DATE="${INPUT_DATE:-$(TZ=Africa/Cairo date +%F)}"
+          PKG="deliveries/${DATE}-daily"
+          if [ ! -d "$PKG" ]; then
+            # على الرن المجدول الباقة لسه بتتبني (٨ الصبح) — هستنى الرن الجاي.
+            # النداء اليدوي بتاريخ غلط يفضل خطأ واضح.
+            if [ "${GITHUB_EVENT_NAME}" = "schedule" ]; then
+              echo "مفيش باقة بتاريخ ${DATE} لسه — هستنى الرن الجاي."
+              exit 0
+            fi
+            echo "::error::مفيش باقة بتاريخ ${DATE} — مفيش رفع."
+            exit 1
+          fi
+          # auto (أو مفيش إدخال) = جدولة ٩م. أي قيمة تانية = تجاوز صريح للتجربة.
+          if [ -n "${INPUT_PRIVACY:-}" ] && [ "${INPUT_PRIVACY}" != "auto" ]; then
+            node tools/youtube/publish-slot.mjs --package "$PKG" --privacy "${INPUT_PRIVACY}"
+          else
+            node tools/youtube/publish-slot.mjs --package "$PKG"
+          fi
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+
+      # ليه مفيش كوميت هنا؟ main عليه ruleset «Protect main» بيطلب التشيكات
+      # (preflight + review) على أي دفع، فدفع بوت الـActions بيترفض GH013 — نفس
+      # اللي حصل مع schedule-facebook-posts (اتحلّت هناك بفرع state منفصل).
+      # ومنع التكرار مش محتاج ماركر في الريبو: `publish-slot` بيقرا آخر فيديوهات
+      # القناة بنفسه (recentTitles + isSamePackage) فمستحيل يرفع نفس الباقة مرتين
+      # حتى لو الرن اتكرر كل ساعة. النتيجة بتتسجل في ملخص الرن عشان تفضل مرئية.
+      - name: سجّل نتيجة الرفع في ملخص الرن
+        if: success()
+        run: |
+          set -uo pipefail
+          DATE="${{ steps.pub.outputs.date }}"
+          PKG="deliveries/${DATE}-daily"
+          {
+            echo "### يوتيوب — شورت ${DATE}"
+            if [ -f "$PKG/youtube.json" ]; then
+              echo '```json'
+              cat "$PKG/youtube.json"
+              echo '```'
+            else
+              echo "مفيش رفع في الرن ده (الباقة لسه مش معتمدة، أو اليوم اترفع قبل كده، أو مش مطلوب يوتيوب)."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -99,10 +99,15 @@ export function classifyAuthError(text) {
   return '';
 }
 
-export function buildMetadata({ title, description, privacy, tags }) {
+export function buildMetadata({ title, description, privacy, tags, publishAt }) {
   return {
     snippet: { title, description: description || '', tags: tags || [], categoryId: '22' },
-    status: { privacyStatus: privacy || 'unlisted', selfDeclaredMadeForKids: false },
+    status: {
+      privacyStatus: privacy || 'unlisted',
+      selfDeclaredMadeForKids: false,
+      // جدولة عند يوتيوب نفسه: الفيديو private لحد publishAt وبعدها بينشر لوحده.
+      ...(publishAt ? { publishAt } : {}),
+    },
   };
 }
 
@@ -117,7 +122,7 @@ export function videoUrl(id) { return `https://www.youtube.com/watch?v=${id}`; }
 // ---------------------------------------------------------------------------
 // الشبكة
 // ---------------------------------------------------------------------------
-async function accessToken(env) {
+export async function accessToken(env) {
   const body = new URLSearchParams({
     client_id: env.YOUTUBE_CLIENT_ID || '',
     client_secret: env.YOUTUBE_CLIENT_SECRET || '',
@@ -143,13 +148,13 @@ async function apiGet(token, path) {
   return JSON.parse(text);
 }
 
-async function myChannel(token) {
+export async function myChannel(token) {
   const json = await apiGet(token, 'channels?part=snippet&mine=true');
   const item = (json.items || [])[0];
   return item ? { id: item.id, title: item.snippet?.title || '' } : null;
 }
 
-async function upload(token, opts) {
+export async function upload(token, opts) {
   const size = (await import('node:fs')).statSync(opts.file).size;
   const init = await fetch(UPLOAD_URL, {
     method: 'POST',
@@ -177,9 +182,21 @@ async function upload(token, opts) {
   return JSON.parse(putText);
 }
 
+// اسم القناة من الصفحة العامة للفيديو — من غير أي صلاحية قراءة.
+export async function publicOwner(id) {
+  try {
+    const res = await fetch(`https://www.youtube.com/watch?v=${encodeURIComponent(id)}`, {
+      headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ar' },
+    });
+    const html = await res.text();
+    const m = html.match(/"ownerChannelName":"([^"]+)"/);
+    return m ? m[1] : '';
+  } catch { return ''; }
+}
+
 // رفع الصورة المصغّرة. ترتيب يوتيوب: الفيديو لازم يكون خلّص معالجة،
 // وبعدين thumbnails.set، وبعدها نقرا الفيديو تاني ونجيب لينك الصورة اللي يوتيوب شايفها.
-async function setThumbnail(token, opts) {
+export async function setThumbnail(token, opts) {
   const fs = await import('node:fs');
   const { basename } = await import('node:path');
   const bytes = fs.readFileSync(opts.image);
@@ -223,7 +240,7 @@ async function setThumbnail(token, opts) {
   return { url };
 }
 
-async function removeVideo(token, id) {
+export async function removeVideo(token, id) {
   const res = await fetch(`${API}/videos?id=${encodeURIComponent(id)}`, {
     method: 'DELETE', headers: { Authorization: `Bearer ${token}` },
   });
@@ -256,6 +273,9 @@ function selfTest() {
   const md = buildMetadata({ title: 't', privacy: 'unlisted' });
   ok('الميتاداتا unlisted افتراضي', md.status.privacyStatus === 'unlisted');
   ok('الميتاداتا مفيش أطفال', md.status.selfDeclaredMadeForKids === false);
+  const sched = buildMetadata({ title: 't', privacy: 'private', publishAt: '2027-01-02T19:00:00.000Z' });
+  ok('publishAt بيتحط في status', sched.status.publishAt === '2027-01-02T19:00:00.000Z' && sched.status.privacyStatus === 'private');
+  ok('من غير publishAt مفيش المفتاح', !('publishAt' in md.status));
   ok('لينك الفيديو', videoUrl('abc123') === 'https://www.youtube.com/watch?v=abc123');
   ok('--thumb بيقبل صورة', parseArgs(['--thumb', 'TLEOWwCw-bA', '--image', 'c.jpg']).mode === 'thumb');
   throws('--thumb من غير صورة مرفوض', () => parseArgs(['--thumb', 'TLEOWwCw-bA']));
