@@ -949,6 +949,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       }catch(e){ return false; }
     }
     function msePath(){
+      cancelNative();
       if(window.Hls && Hls.isSupported()){
         if(!hls){
           hls=new Hls({enableWorker:true});
@@ -959,20 +960,37 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
         if(audio.readyState>=2) go(); else audio.addEventListener('canplay',go,{once:true});
       } else { setState('idle'); }
     }
+    // حالة مسار المنصة على مستوى اللاعب — عشان «إيقاف» يقدر يلغي المؤقت.
+    // لو المؤقت فضل جوّه nativePath، دوسة إيقاف بعد تشغيل كانت بتسيب المؤقت
+    // يكمّل ويرجّع MSE بعد الإيقاف، والصوت يرجع لوحده (FAIL ١ يناير).
+    var nativeTimer=null, nativeOnPlay=null, nativeSettled=true;
+    function cancelNative(){
+      if(nativeTimer){ clearTimeout(nativeTimer); nativeTimer=null; }
+      if(nativeOnPlay){ audio.removeEventListener('playing',nativeOnPlay); nativeOnPlay=null; }
+      nativeSettled=true;
+    }
     function nativePath(){
-      var settled=false, timer=null;
-      function done(ok){
-        if(settled) return;
-        settled=true;
-        audio.removeEventListener('playing',onPlay);
-        if(timer) clearTimeout(timer);
-        if(!ok){ try{ audio.pause(); }catch(e){} try{ audio.removeAttribute('src'); audio.load(); }catch(e){} msePath(); }
-      }
-      var onPlay=function(){ done(true); };
-      audio.addEventListener('playing',onPlay);
+      cancelNative();
+      nativeSettled=false;
+      nativeOnPlay=function(){
+        if(nativeSettled) return;
+        nativeSettled=true;
+        if(nativeTimer){ clearTimeout(nativeTimer); nativeTimer=null; }
+        audio.removeEventListener('playing',nativeOnPlay); nativeOnPlay=null;
+      };
+      audio.addEventListener('playing',nativeOnPlay);
       // مهلة قصيرة: لو المنصة قبلت الرابط بس ما شغّلتش، بنرجع لـMSE بأمان
-      timer=setTimeout(function(){ done(false); },3500);
-      try{ audio.src=URL; audio.load(); }catch(e){ done(false); return; }
+      nativeTimer=setTimeout(function(){
+        nativeTimer=null;
+        if(nativeSettled) return;
+        nativeSettled=true;
+        if(nativeOnPlay){ audio.removeEventListener('playing',nativeOnPlay); nativeOnPlay=null; }
+        try{ audio.pause(); }catch(e){}
+        try{ audio.removeAttribute('src'); audio.load(); }catch(e){}
+        if(state==='idle') return; // اتوقف قبل المهلة — مفيش fallback
+        msePath();
+      },3500);
+      try{ audio.src=URL; audio.load(); }catch(e){ cancelNative(); msePath(); return; }
       audio.play().catch(function(){ /* المؤقت هو اللي هيقرر */ });
     }
     function startNow(){
@@ -980,6 +998,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       if(nativePlayable()) nativePath(); else msePath();
     }
     function stop(){
+      cancelNative();          // يلغي مؤقت مسار المنصة — مش يسيب fallback يشتغل بعد الإيقاف
       try{ audio.pause(); }catch(e){}
       if(hls){ try{ hls.stopLoad(); }catch(e){} }
       setState('idle');
