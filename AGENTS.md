@@ -23,7 +23,10 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 ## Brand
 
 - The name is «رمضان كريم» / "Ramadan Kareem". Never a personal name, never "Ramadan1448", never a variant spelling.
-- No personal name anywhere in the project: not in page text, design, images, videos, posts, visible metadata, structured data (JSON-LD), the «من نحن» / About page, the repo, or the commits. The project signs itself «رمضان كريم» and nothing else, and the copyright line is "جميع الحقوق محفوظة رمضان كريم" / "All rights reserved Ramadan Kareem". A rule that would put his name back in front of a visitor, or into a machine-readable tag, is a defect.
+- The owner's name is allowed in exactly three places: the About page («من نحن»), GitHub commit authorship, and domain registration. (His decision, 16 Dec 2026: «شغال خليني مالك المشروع» و«صاحب مشروع تمام»; re-checked by him 20 Dec 2026 and confirmed: About page · GitHub commits · domain registration. No history rewrite, no display-name change.)
+- The owner's name is forbidden everywhere the audience reads: page text, design, images, videos, posts, captions, visible metadata, and structured data (JSON-LD).
+- Phone number, address and home location are forbidden everywhere, always, with no exception.
+- The project signs itself «رمضان كريم» and nothing else, and the copyright line is "جميع الحقوق محفوظة رمضان كريم" / "All rights reserved Ramadan Kareem". Removing his name from the About page or from the `owner`/`founder` entity without his request is a defect too: the name stays where he put it.
 - The logo is his original drawing: brass cannon and wheels sitting outside the gold ring. Never redraw it, extend the barrel, crop the ring, or recolour it. Only the favicon and the share image use the circle-cropped version.
 - 3D is allowed on the logo (his decision, 27 Dec 2026: «عايز الثري دي يبان في تصميماتنا», and again 1 Jan 2027: «اللوجو ثري دي»). Depth and lighting on the same pixels: the shape, the cannon and the wheels stay exactly as the master. A 3D render that redraws the shape is a different logo, and that is a defect.
 - The wordmark «رمضان كريم» sits on two lines — «رمضان» over «كريم» — at 80%, on cards, covers and posters (his rule, 18 Dec 2026). A one-line wordmark on a card is a defect, not a style choice.
