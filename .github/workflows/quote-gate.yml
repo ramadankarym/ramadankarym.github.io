@@ -84,9 +84,10 @@ jobs:
             fi
           fi
           if [ ! -s /tmp/pkgs.txt ]; then
-            latest="$(python3 qc/check_quote.py --print-latest 2>/dev/null || true)"
+            # stderr بيفضل ظاهر في اللوج: فيه الباقات اللي اتخطّت وسبب التخطّي.
+            latest="$(python3 qc/check_quote.py --print-latest || true)"
             if [ -z "${latest}" ]; then
-              echo "::error::مفيش باقة فيها نص مقتبس وصوت — البوابة مش لاقية حاجة تفحصها"
+              echo "::error::مفيش باقة مانيفستها سليم — البوابة مش لاقية حاجة تفحصها"
               exit 1
             fi
             printf '%s\n' "${latest}" > /tmp/pkgs.txt
