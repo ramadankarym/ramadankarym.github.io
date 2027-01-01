@@ -259,7 +259,7 @@ def judge_detections(tags, min_score=None):
                           f"«{cup_label or 'person'}»، ممنوع حتى لو مية (قرار ٢ يناير ٢٠٢٧)")
         else:
             warnings.append(f"كاشف: «bottle» {bottle:.2f} — شكل قزازة ومفيش كوب ولا شخص "
-                            "في الكادر: مراجعة بشرية مش رفض (إعفاء ضيّق ٢ يناير ٢٠٢٧)")
+                            "جنبها: مراجعة بشرية مش رفض (إعفاء ضيّق ٢ يناير ٢٠٢٧)")
     if bottle >= DETECTOR_BOTTLE_SIGNAL and cup_score >= DETECTOR_CUP_SIGNAL:
         if _is_pouring(boxes.get("bottle"), boxes.get(cup_label)):
             blocks.append(f"كاشف: صب — «bottle» {bottle:.2f} فوق «{cup_label}» {cup_score:.2f} "

@@ -609,19 +609,11 @@
         },
         {
           "text": "قزازة في `props.py` = block بأي ثقة، وقزازة مع شخص في الكادر = block كمان: الكاشف بيقرا الإيد اللي بتصب كإشارة مش الجسم بس.",
-<<<<<<< HEAD
           "source": "People in images",
           "enforced_by": {
             "gate": "gate:check_props",
             "mode": "blocks"
           }
-=======
-          "source": "People in images"
-        },
-        {
-          "text": "حكم آلي على صورة ممكن يتعفي بمراجعة بشرية بشرط توثيق كامل في `library.json`: `human_review.by` · `.at` · `.reason` · `.evidence`. مفيش إعفاء مجهول، وبيظهر في لوج البوابة كل رن، ومربوط ببصمة الصورة — لو الصورة اتغيّرت الإعفاء بيسقط.",
-          "source": "People in images"
->>>>>>> 1680ab14 (images: إعفاء بشري موثّق (human_review) على السلايدتين اللي الكاشف غلط فيهم)
         }
       ]
     },
