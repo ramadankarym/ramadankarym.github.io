@@ -81,6 +81,11 @@ jobs:
         # بيحسب من الملفات نفسها ويقارن — مش بيثق في مانيفست مكتوب بالإيد
         run: node tools/delivery/assemble.mjs --package "deliveries/${{ steps.date.outputs.date }}-daily" --check
 
+      - name: رقم العدّاد لوقت السلوت
+        # الرقم على الغلاف والريل لازم يكون رقم ٢٠:٤٥ مش رقم ٠٨:٠٠ — العدّاد
+        # بيقلب عند مغرب القاهرة. ٢ يناير ٢٠٢٧: ٠٨:٠٠ = ٣٦ · ٢٠:٤٥ = ٣٥.
+        run: node tools/delivery/slot-number.mjs --package "deliveries/${{ steps.date.outputs.date }}-daily"
+
       - name: بوابة التسليم
         env:
           TZ: Africa/Cairo
