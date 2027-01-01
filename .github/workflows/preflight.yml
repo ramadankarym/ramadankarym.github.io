@@ -38,7 +38,7 @@ jobs:
       # PIL لازم قبل أي فحص بيستدعي مولّد اللوجو (حارس المولّد اتضاف ١ يناير).
       # من غير كده الحارس بيسقط بـModuleNotFoundError على CI بس، مش محليًا.
       - name: تثبيت Pillow وnumpy (مولّد اللوجو + اختبارات البوابة)
-        run: python3 -m pip install --quiet "pillow==12.3.0" numpy
+        run: python3 -m pip install --quiet "pillow==12.3.0" numpy onnxruntime
       # ffprobe مش موجود على الـrunner افتراضيًا، واختبارات كارت الآية بتقيس مدة
       # الـwav بيه. من غير السطر ده الاختبارات بتسقط بـ
       # `[Errno 2] No such file or directory: 'ffprobe'` — وده فشل بيئة مش فشل كود

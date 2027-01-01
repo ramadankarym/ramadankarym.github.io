@@ -82,7 +82,7 @@ jobs:
       # حارس مولّد اللوجو (اتضاف ١ يناير) محتاج Pillow. من غيره النشر بيقع
       # بـModuleNotFoundError وكل الموقع بيقف على آخر نسخة ناجحة.
       - name: تثبيت Pillow (حارس مولّد اللوجو)
-        run: python3 -m pip install --quiet "pillow==12.3.0"
+        run: python3 -m pip install --quiet "pillow==12.3.0" onnxruntime
 
       - name: Preflight before publishing anything
         run: node tools/preflight.mjs
