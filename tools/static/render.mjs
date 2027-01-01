@@ -26,6 +26,11 @@ const left = days > 0 ? Math.max(0, flipAt.getTime() - NOW.getTime()) : 0;
 const secs = Math.floor(left / 1000);
 const parts = {days, hours: Math.floor((secs % 86400) / 3600), minutes: Math.floor((secs % 3600) / 60)};
 
+/* طابع الرندر: مصدر الحقيقة الوحيد للرقم المخبوز. الفحص بيقارن رقم كل صفحة
+   بالرقم اللي هنا، مش بلحظة الكوميت — عشان مفيش رقمين يتناقضوا. */
+fs.writeFileSync(path.join(ROOT, '.render-stamp.json'),
+  JSON.stringify({rendered_at: NOW.toISOString(), days}, null, 2) + '\n');
+
 function num(n, lang) { return new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'ar-EG', {useGrouping: false}).format(n); }
 function pad2(n, lang) { const s = num(n, lang); return s.length >= 2 ? s : (lang === 'en' ? '0' : AR[0]) + s; }
 
