@@ -43,6 +43,39 @@ def load():
     return json.loads(DATA.read_text(encoding="utf-8"))
 
 
+def section_texts(md):
+    """نص كل قسم من AGENTS.md — من عنوانه لحد العنوان اللي بعده."""
+    out, cur, buf = {}, None, []
+    for line in md.splitlines():
+        m = HEADING.match(line)
+        if m:
+            if cur is not None:
+                out[cur] = "\n".join(buf).strip()
+            cur, buf = m.group(1).strip(), []
+        elif cur is not None:
+            buf.append(line)
+    if cur is not None:
+        out[cur] = "\n".join(buf).strip()
+    return out
+
+
+def section_hashes(md):
+    import hashlib
+    return {k: hashlib.sha256(v.encode("utf-8")).hexdigest() for k, v in section_texts(md).items()}
+
+
+def stamp():
+    """يكتب بصمة نص كل قسم في rules.json — الصفحة بقت مربوطة بالنص مش بالعنوان بس."""
+    data = load()
+    md = AGENTS.read_text(encoding="utf-8")
+    used = {r.get("source", "").strip() for g in data.get("groups", []) for r in g.get("rules", [])}
+    hashes = section_hashes(md)
+    data["source_sha256"] = {k: hashes[k] for k in sorted(used) if k in hashes}
+    DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"✓ بصمة {len(data['source_sha256'])} قسم اتكتبت في rules.json")
+    return 0
+
+
 def problems(data, md):
     """كل اللي يخلي الصفحة تكدب على AGENTS.md."""
     errs = []
@@ -65,6 +98,14 @@ def problems(data, md):
                 covered.add(src)
             if not (r.get("text") or "").strip():
                 errs.append("قاعدة من غير نص")
+    # نص القاعدة: بصمة كل قسم لازم تطابق النص الحالي — مش العنوان بس
+    hashes = section_hashes(md)
+    stored = data.get("source_sha256") or {}
+    for sec in sorted(covered):
+        if sec not in stored:
+            errs.append(f"قسم من غير بصمة نص: «{sec}» — شغّل --stamp")
+        elif sec in hashes and stored[sec] != hashes[sec]:
+            errs.append(f"نص القسم «{sec}» اتغير في AGENTS.md والصفحة لسه بالنص القديم — حدّث rules.json وبعدها --stamp")
     missing = [h for h in have if h not in covered]
     if missing:
         errs.append("أقسام في AGENTS.md مش ممثلة في الصفحة: " + " · ".join(missing))
@@ -125,8 +166,11 @@ def self_test():
         print(("✓ " if cond else "✗ ") + name)
         ok = ok and cond
     md = "## ألف\n- قاعدة\n\n## باء\n- قاعدة تانية\n"
+    import hashlib
+    def h(t): return hashlib.sha256(t.encode("utf-8")).hexdigest()
     good = {"groups": [{"title": "ج١", "rules": [{"text": "ق", "source": "ألف"}]},
-                       {"title": "ج٢", "rules": [{"text": "ق٢", "source": "باء"}]}]}
+                       {"title": "ج٢", "rules": [{"text": "ق٢", "source": "باء"}]}],
+            "source_sha256": {"ألف": h("- قاعدة"), "باء": h("- قاعدة تانية")}}
     chk("تغطية كاملة بتعدي", problems(good, md) == [])
     miss = {"groups": [{"title": "ج١", "rules": [{"text": "ق", "source": "ألف"}]}]}
     chk("قسم مش ممثل بيتمسك", any("مش ممثلة" in e for e in problems(miss, md)))
@@ -134,6 +178,10 @@ def self_test():
     chk("مصدر مش موجود بيتمسك", any("مش موجود" in e for e in problems(ghost, md)))
     empty = {"groups": [{"title": "ج", "rules": [{"text": "", "source": "ألف"}]}]}
     chk("قاعدة فاضية بتتمسك", any("من غير نص" in e for e in problems(empty, md)))
+    changed = "## ألف\n- قاعدة\n- سطر جديد\n\n## باء\n- قاعدة تانية\n"
+    chk("نص القسم اتغير والصفحة لأ بيتمسك", any("اتغير" in e for e in problems(good, changed)))
+    nohash = {"groups": good["groups"]}
+    chk("قسم من غير بصمة بيتمسك", any("من غير بصمة" in e for e in problems(nohash, md)))
     out = render(good)
     chk("الصفحة فيها المجموعتين", "ج١" in out and "ج٢" in out)
     chk("الصفحة RTL بالعربي", 'dir="rtl"' in out and 'lang="ar"' in out)
@@ -145,9 +193,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--stamp", action="store_true")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
+    if a.stamp:
+        return stamp()
     md = AGENTS.read_text(encoding="utf-8")
     data = load()
     errs = problems(data, md)
