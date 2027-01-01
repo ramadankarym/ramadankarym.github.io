@@ -1,0 +1,67 @@
+name: Facebook — حالة بوست (قراءة بس)
+
+# حارس السلوتات بيسأل: البوست اتنشر ولا لأ؟ وكان بيوقف لأنه مش لاقي توكن.
+# الـPAGE_TOKEN موجود كـsecret في الريبو، فالتحقق بيحصل هنا جوه الـworkflow.
+#
+# قراءة بس: مفيش أي كتابة على فيسبوك. التوكن متقنّع (::add-mask::) ومبيطبعش
+# ولا بيظهر في أي رسالة خطأ — بنطبع بس كود الخطأ ورسالته، من غير الـURL.
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: 'معرّف البوست على فيسبوك (post_id)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: حالة البوست
+        env:
+          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
+          POST_ID: ${{ inputs.post_id }}
+        run: |
+          set -uo pipefail
+          if [ -z "${PAGE_TOKEN:-}" ]; then
+            echo "::error::الـPAGE_TOKEN مش موجود في secrets الريبو"
+            exit 1
+          fi
+          echo "::add-mask::${PAGE_TOKEN}"
+
+          if ! printf '%s' "$POST_ID" | grep -Eq '^[0-9]+(_[0-9]+)?$'; then
+            echo "::error::post_id لازم يكون أرقام (مثال: 1234567890 أو 1234567890_9876543210)"
+            exit 1
+          fi
+
+          api="https://graph.facebook.com/v21.0/${POST_ID}"
+          code=$(curl -sS -o /tmp/fb.json -w '%{http_code}' \
+                   -H "Authorization: Bearer ${PAGE_TOKEN}" \
+                   "${api}?fields=created_time,is_published,permalink_url" || echo 000)
+          code=$(printf '%s' "$code" | tr -d '\n')
+          # التنظيف والتحقق في سكربت واحد: لو التوكن لسه موجود بعد المسح، بنقف.
+          FB_TOKEN="$PAGE_TOKEN" python3 tools/fb/scrub.py /tmp/fb.json
+
+          if [ "$code" != "200" ]; then
+            err=$(jq -r '.error | "\(.code): \(.message) (type=\(.type))"' /tmp/fb.json 2>/dev/null || echo 'رد مش JSON')
+            echo "::error::فيسبوك رد $code — $err"
+            printf '### فيسبوك رد %s\n\n%s\n' "$code" "$err" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          published=$(jq -r '.is_published // "مش مذكور"' /tmp/fb.json)
+          created=$(jq -r '.created_time // "مش مذكور"' /tmp/fb.json)
+          link=$(jq -r '.permalink_url // "مش مذكور"' /tmp/fb.json)
+
+          echo "published=${published} created_time=${created} permalink=${link}"
+          {
+            echo "### حالة البوست"
+            echo ""
+            echo "- **published**: ${published}"
+            echo "- **created_time**: ${created}"
+            echo "- **permalink**: ${link}"
+          } >> "$GITHUB_STEP_SUMMARY"
