@@ -24,7 +24,7 @@
 
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { decide, buildMeta, recentTitles, isSamePackage, cairoDay, readManifest } from './publish.mjs';
+import { decide, buildMeta, recentUploads, isSamePackage, cairoDay, readManifest } from './publish.mjs';
 import { accessToken, myChannel, upload, channelMatches, publicOwner, removeVideo, PRIVACY } from './upload.mjs';
 
 export const SLOT_HOUR = 21; // ٩م
@@ -163,13 +163,13 @@ function main() {
     // سباق الماركر: لو الرفع الأول نجح والكوميت وقع، الفيديو موجود بالفعل.
     let recent = [];
     try {
-      recent = await recentTitles(token, ch.id, 10);
+      recent = await recentUploads(token, ch.id, 10);
     } catch (e) {
       console.error(`مفيش رفع: مش قادر أقرا آخر فيديوهات القناة (${String(e.message || e).slice(0, 120)}).`);
       process.exit(3);
     }
-    const today = cairoDay(new Date().toISOString());
-    const already = recent.find((v) => isSamePackage(v, meta.title, today));
+    // المقارنة على يوم الباقة (مش «النهاردة»): نشر متأخر بعد نص الليل لسه نفس الباقة.
+    const already = recent.find((v) => isSamePackage(v, meta.title, day));
     if (already) {
       writeFileSync(path.join(dir, 'youtube.json'), JSON.stringify({
         videoId: already.id, url: `https://www.youtube.com/watch?v=${already.id}`,
