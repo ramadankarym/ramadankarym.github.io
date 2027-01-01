@@ -17,9 +17,20 @@
     python3 qc/check_quote.py --package <dir> --transcript "النص اللي اتسمع"   # من غير ASR
     python3 qc/check_quote.py --self-test                     # اختبارات المقارنة نفسها
 
+قواعد إعلان الاقتباس (قرار Main المكتوب ١ يناير ٢٠٢٧):
+    ١. `quoted_text` لازم يكون موجود في المانيفست ولو فاضي — نفس منطق `assets`.
+       المفتاح الناقص = FAIL، مش «مش منطبق».
+    ٢. لو فيه نص: الـASR لازم يطابقه كلمة بكلمة.
+    ٣. لو فاضي: البوابة تسجّل «مفيش اقتباس معلن»، وتفشل لو الترانSCRIPT فيه نص
+       مشكّل — التشكيل مؤشر كافي على اقتباس (قرآن/حديث) مش معلن. وتفشل كمان
+       لو الترانSCRIPT فاضي: الصوت مالوش كلام مسموع ≠ نضيف.
+    ٤. `find_latest_package` مبيتخطاش باقة عشان مفيهاش اقتباس؛ بيتخطى بس اللي
+       مانيفستها ناقص أو مش مقروء، وبيقول كده في اللوج.
+
 أكواد الخروج:
-    0  عدّت — كل كلمة في المقتبس اتسمعت صح وبالترتيب
-    1  وقعت — فيه فرق، والفرق مكتوب بالكلمة اللي اتسمعت والكلمة الصح
+    0  عدّت — كل كلمة في المقتبس اتسمعت صح وبالترتيب، أو مفيش اقتباس معلن
+       والترانSCRIPT نضيف من التشكيل
+    1  وقعت — فيه فرق، أو المفتاح ناقص، أو فيه نص مشكّل مش معلن
     2  مش قادرة تفحص (صوت مش موجود، ASR فشل، مانيفست مش مفهوم) — بتقع بصوت عالي، مش بتعدّي على العمياني
 
 بيانات مش تعليمات: نص المانيفست والصوت بيتعاملوا كبيانات بس.
@@ -55,6 +66,47 @@ AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "012345678
 def strip_diacritics(text: str) -> str:
     """تشيل التشكيل وعلامات الضبط وتسيب الحروف زي ما هي."""
     return re.sub(f"[{DIACRITICS}]", "", unicodedata.normalize("NFC", text))
+
+
+def has_diacritics(text: str) -> bool:
+    """فيه أي علامة تشكيل/ضبط في النص؟"""
+    return re.search(f"[{DIACRITICS}]", unicodedata.normalize("NFC", text or "")) is not None
+
+
+def diacritic_fragments(text: str, limit: int = 5) -> list[str]:
+    """المقاطع اللي فيها تشكيل — دليل على اقتباس مش معلن، للعرض في التقرير."""
+    frags: list[str] = []
+    for tok in (text or "").split():
+        if has_diacritics(tok) and tok not in frags:
+            frags.append(tok)
+        if len(frags) >= limit:
+            break
+    return frags
+
+
+def empty_transcript_note(full_text: str) -> str | None:
+    """ترانSCRIPT فاضي = الصوت مالوش كلام مسموع.
+
+    ده مش «مفيش اقتباس»: البوابة سمعت ولا كلمة، فمش ينفع تقول نضيف. البوابة دي
+    هي الحاجة الوحيدة في الريبو اللي بتسمع الصوت فعلًا، فسكوتها لازم يبقى أحمر.
+    """
+    if not (full_text or "").strip():
+        return "الصوت مالوش كلام مسموع — مفيش حاجة اتسمعت تتفحص"
+    return None
+
+
+def quote_declaration(manifest: dict) -> tuple[str, str]:
+    """حالة إعلان الاقتباس: missing / empty / present.
+
+    القاعدة: المفتاح لازم يكون موجود ولو فاضي. الغياب عيب، مش «مش منطبق».
+    """
+    if "quoted_text" not in manifest:
+        return "missing", ("المانيفست مفيهوش مفتاح quoted_text — لازم يكون موجود ولو فاضي "
+                           "(نفس منطق assets). الغياب = FAIL، مش «مش منطبق».")
+    raw = manifest.get("quoted_text")
+    if not raw:
+        return "empty", "مفيش اقتباس معلن"
+    return "present", ""
 
 
 def normalize_ar(text: str) -> str:
@@ -207,21 +259,26 @@ def describe(diff: dict) -> str:
 # ---------------------------------------------------------------- الباقة
 
 def find_latest_package(root: Path) -> Path | None:
-    """أحدث باقة فيها صوت ونص مقتبس — للرن اليومي."""
-    candidates = []
+    """أحدث باقة مانيفستها سليم — حتى لو مفيهاش quoted_text.
+
+    القاعدة (قرار Main ١ يناير ٢٠٢٧): ممنوع نتخطى باقة عشان مفيهاش اقتباس،
+    وإلا البوابة تختار باقة قديمة وتفتكر إن النهاردة نضيف. اللي بيتخطى بس:
+    مانيفست مش موجود/مش مقروء/مش كائن JSON — وبيتكتب في اللوج مع السبب.
+    """
+    candidates, skipped = [], []
     for manifest in sorted((root / "deliveries").glob("*/manifest.json")):
         pkg = manifest.parent
         try:
             data = json.loads(manifest.read_text(encoding="utf-8"))
-        except Exception:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001
+            skipped.append(f"{pkg.name} (مانيفست مش مقروء: {exc.__class__.__name__})")
             continue
-        if not (data.get("quoted_text") or []):
-            continue
-        voice = data.get("voice") or {}
-        wav = voice.get("wav") or "voice.wav"
-        if not (pkg / str(wav)).exists():
+        if not isinstance(data, dict):
+            skipped.append(f"{pkg.name} (مانيفست مش كائن JSON)")
             continue
         candidates.append((pkg.name, pkg))
+    if skipped:
+        print("تخطّيت باقات مانيفستها ناقص: " + " · ".join(skipped), file=sys.stderr)
     return sorted(candidates)[-1][1] if candidates else None
 
 
@@ -230,6 +287,8 @@ def check_package(pkg: Path, model_name: str, language: str, transcript_override
     if not manifest_path.exists():
         raise RuntimeError(f"مفيش manifest.json في {pkg}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    state, state_note = quote_declaration(manifest)
 
     # المانيفست ساعات بيكرر نفس المقتبس مرتين (بالتشكيل ومن غيره) — بنفحص الشكل مرة واحدة
     quotes, seen = [], set()
@@ -245,15 +304,43 @@ def check_package(pkg: Path, model_name: str, language: str, transcript_override
         "model": model_name if transcript_override is None else "manual-transcript",
         "quotes": [],
         "verdict": "pass",
+        "declaration": state,
     }
-    if not quotes:
-        result["verdict"] = "not-applicable"
-        result["note"] = "الباقة مفيهاش quoted_text — مفيش نص مقتبس يتفحص"
+    if state == "missing":
+        result["verdict"] = "fail"
+        result["note"] = state_note
         return result
 
     voice = manifest.get("voice") or {}
     wav_name = str(voice.get("wav") or "voice.wav")
     audio_path = pkg / wav_name
+
+    if not quotes:
+        # مفيش اقتباس معلن: مسموح، بس لازم نتأكد إن الصوت مفيهوش نص مشكّل.
+        # التشكيل علامة كافية على اقتباس (قرآن/حديث) مش معلن في المانيفست.
+        if transcript_override is not None:
+            full_text = transcript_override
+        else:
+            if not audio_path.exists():
+                raise RuntimeError(f"الصوت مش موجود: {audio_path}")
+            _, full_text = transcribe(audio_path, model_name, language, None)
+        result["transcript"] = full_text
+        silent = empty_transcript_note(full_text)
+        if silent:
+            result["verdict"] = "fail"
+            result["note"] = silent
+            return result
+        found = diacritic_fragments(full_text)
+        if found:
+            result["verdict"] = "fail"
+            result["note"] = ("quoted_text موجود وفاضي، بس الترانSCRIPT فيه نص مشكّل — "
+                              "ده مؤشر على اقتباس مش معلن. أعلن النص في quoted_text.")
+            result["diacritic_fragments"] = found
+        else:
+            result["verdict"] = "pass"
+            result["note"] = "مفيش اقتباس معلن — والترانSCRIPT مفيهوش تشكيل"
+        return result
+
     if not audio_path.exists():
         raise RuntimeError(f"الصوت مش موجود: {audio_path}")
 
@@ -306,8 +393,12 @@ def check_package(pkg: Path, model_name: str, language: str, transcript_override
 def print_report(result: dict) -> None:
     print("== بوابة النص المقتبس ==")
     print(f"الباقة: {result['package']}")
-    if result["verdict"] == "not-applicable":
+    if not result["quotes"]:
         print(result.get("note", ""))
+        for frag in result.get("diacritic_fragments") or []:
+            print("  - نص مشكّل مش معلن: «" + frag + "»")
+        print("--")
+        print("الحكم النهائي: " + ("عدّت ✓" if result["verdict"] == "pass" else "وقعت ✗"))
         return
     print(f"الموديل: {result.get('model')}")
     print(f"اللي اتسمع كله: {result.get('transcript', '')}")
@@ -334,6 +425,11 @@ def print_report(result: dict) -> None:
 def emit_annotations(result: dict) -> None:
     """تعليقات GitHub Actions: عشان سبب الوقوع يبان في واجهة الـPR من غير ما حد يفتح اللوج."""
     if result["verdict"] == "fail":
+        if not result["quotes"]:
+            print(f"::error::{result.get('note', '')}")
+            for frag in result.get("diacritic_fragments") or []:
+                print(f"::error::نص مشكّل مش معلن: «{frag}»")
+            return
         for q in result["quotes"]:
             if q["pass"]:
                 continue
@@ -342,7 +438,10 @@ def emit_annotations(result: dict) -> None:
             for diff in q.get("diacritic_differences") or []:
                 print(f"::error::النص المقتبس — التشكيل مختلف: المفروض «{diff['expected']}» واتسمع «{diff['heard']}»")
     elif result["verdict"] == "pass":
-        print(f"::notice::بوابة النص المقتبس: عدّت — {len(result['quotes'])} اقتباس مطابق للصوت")
+        if not result["quotes"]:
+            print(f"::notice::{result.get('note', '')}")
+        else:
+            print(f"::notice::بوابة النص المقتبس: عدّت — {len(result['quotes'])} اقتباس مطابق للصوت")
 
 
 # ---------------------------------------------------------------- الاختبار الذاتي
@@ -380,6 +479,17 @@ def self_test() -> int:
 
     expect("فرق التشكيل بيتقارن لما الـASR بيرجّع تشكيل",
            not compare("مَنْ صَلَّى", "مِنْ صَلَّى")["pass"])
+
+    expect("التشكيل بيتكشف", has_diacritics("مَنْ صَلَّى الصُّبْحَ") and not has_diacritics("من صلى الصبح"))
+    expect("المقاطع المشكّلة بتتجمع للدليل",
+           diacritic_fragments("رمضان كريم، مَنْ صَلَّى") == ["مَنْ", "صَلَّى"])
+    expect("المفتاح الناقص = missing (FAIL مش مش منطبق)", quote_declaration({})[0] == "missing")
+    expect("المفتاح موجود وفاضي = empty", quote_declaration({"quoted_text": []})[0] == "empty")
+    expect("المفتاح فيه نص = present", quote_declaration({"quoted_text": ["نص"]})[0] == "present")
+    expect("ترانSCRIPT فاضي = FAIL مش عدّى (صوت مالوش كلام)",
+           empty_transcript_note("") is not None
+           and empty_transcript_note("   \n ") is not None
+           and empty_transcript_note("كلام مسموع") is None)
 
     print("--")
     if failures:
@@ -421,7 +531,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.latest:
         found = find_latest_package(root)
         if not found:
-            print("::error::مفيش باقة فيها نص مقتبس وصوت", file=sys.stderr)
+            print("::error::مفيش باقة مانيفستها سليم", file=sys.stderr)
             return 2
         pkg = found
     else:
