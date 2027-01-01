@@ -2293,6 +2293,80 @@ def check_reel_caption(pkg, manifest, opts):
                   fix="النص الكامل في post.text وdescription احتياطي بس — شيل أي description قصير")
 
 
+# ---------------------------------------------------------------- حدود الكابشن حسب المنصة
+
+# حدود المنصات الفعلية (أحرف). البوابة هي المرجع، وأي أداة كابشن تانية تتبعها:
+#   فيسبوك ٦٣٢٠٦ · إنستجرام ٢٢٠٠ · تيك توك ٢٢٠٠ · وصف يوتيوب ٥٠٠٠ · واتساب ٦٥٥٣٦.
+# الحد الأضيق اللي بيحكم علينا فعلًا هو ٢٢٠٠ (إنستجرام/تيك توك).
+PLATFORM_CAPTION_MAX = {
+    "facebook": 63206,
+    "instagram": 2200,
+    "tiktok": 2200,
+    "youtube": 5000,
+    "whatsapp": 65536,
+}
+
+KIND_PLATFORM = {
+    "reel": "facebook", "photo": "facebook", "story": "facebook", "link": "facebook",
+    "feed": "facebook", "post": "facebook",
+    "ig_reel": "instagram", "ig_post": "instagram", "ig_card": "instagram",
+    "tiktok": "tiktok", "shorts": "youtube",
+}
+
+CAPTION_MAX_FROM = "2026-12-31"
+
+
+def caption_limit_for(kind):
+    """حد أحرف الكابشن لبند في الطابور حسب نوعه، أو None لو النوع مش معروف."""
+    plat = KIND_PLATFORM.get(str(kind or "").lower())
+    return PLATFORM_CAPTION_MAX.get(plat) if plat else None
+
+
+def check_caption_limits(pkg, manifest, opts):
+    """كل كابشن مجدول لازم يقع جوّه حد منصته.
+
+    كان فيه أداة قديمة بحد ٦٠٠ حرف، والبوابة مفيش فيها حد أعلى خالص — يعني كابشن
+    ٩١١ حرف بيعدّي البوابة ويقع في الأداة. المرجع بقى هنا: حد المنصة الحقيقي.
+    """
+    root = Path(pkg).resolve().parent.parent
+    path = root / "schedule" / "posts.json"
+    if not path.exists():
+        return Result("caplimit", "حد طول الكابشن حسب المنصة", True,
+                      ["مفيش schedule/posts.json جانب الباقة — الفحص مش منطبق"], fatal=False)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as e:
+        return Result("caplimit", "حد طول الكابشن حسب المنصة", False,
+                      [f"posts.json مش مقروء: {e}"], fix="صلّح JSON في posts.json")
+
+    details, ok, checked = [], True, 0
+    for p in data.get("posts", []):
+        when = str(p.get("when", ""))
+        if when[:10] < CAPTION_MAX_FROM:
+            continue
+        kind = str(p.get("kind") or "").lower()
+        limit = caption_limit_for(kind)
+        cap = str(p.get("text") or p.get("description") or "").strip()
+        checked += 1
+        # النوع المجهول بيفشل — الفحص مش بيعدّي على العمياني. نوع جديد أو مكتوب
+        # غلط كان بياخد `continue` ويعني «مفيش حد» بدل «مش عارف الحد».
+        if limit is None:
+            ok = False
+            details.append(f"{p.get('id')} ({when}): النوع «{kind or 'فاضي'}» مش في جدول "
+                           f"المنصات — مفيش حد أقدر أطبقه، والفحص مش هيعدّيه")
+            continue
+        if len(cap) > limit:
+            ok = False
+            details.append(f"{p.get('id')} ({when}): {len(cap)} حرف — فوق حد "
+                           f"{KIND_PLATFORM[str(p.get('kind')).lower()]} ({limit})")
+    if checked == 0:
+        details.append(f"مفيش كابشن مجدول بعد {CAPTION_MAX_FROM} — الفحص مش منطبق")
+    elif ok:
+        details.append(f"{to_int_ar(checked)} كابشن — كلهم جوّه حد منصتهم ✓")
+    return Result("caplimit", "حد طول الكابشن حسب المنصة", ok, details,
+                  fix="قصّر الكابشن لحد منصته، أو غيّر النوع لو الحد مش هو الصح")
+
+
 def check_errorlog(log_path, min_coverage):
     data = parse_error_log(log_path)
     if data is None:
@@ -2921,6 +2995,7 @@ INTRODUCED = {
     "pkgdate": "2026-12-30",
     "pkgshape": "2026-12-30",
     "endhold": "2026-12-31",
+    "caplimit": "2026-12-31",
 }
 
 # فحوصات مستثناة من قاعدة التاريخ: بتشتغل على أي باقة مهما كان تاريخها.
@@ -3313,6 +3388,7 @@ def main(argv=None):
         ("refnums", lambda: check_refnums(pkg, manifest, all_caption_text)),
         ("reelcaption", lambda: check_reel_caption(pkg, manifest, opts)),
         ("endhold", lambda: check_endhold(pkg, manifest)),
+        ("caplimit", lambda: check_caption_limits(pkg, manifest, opts)),
         ("errorlog", lambda: check_errorlog(opts.log, opts.min_coverage)[0]),
     ]
 
