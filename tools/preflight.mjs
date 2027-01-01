@@ -152,6 +152,8 @@ if (!PAGES_ONLY) {
   runGuard('card-render-selftest', 'بوابة رندر الكارت بتمسك المقاس الغلط والحرف المقطوع وسجل المعاينة الناقص (fixture)', 'python3', ['tools/guards/card-render.py', '--self-test']);
   runGuard('text-diff-selftest', 'مقارنة النص الظاهر بالمصدر بتمسك الحرف والتشكيل والترقيم (fixture)', 'python3', ['tools/guards/text-diff.py', '--self-test']);
   runGuard('delivery-evidence-selftest', 'بوابة التسليم بتمسك السجل الناقص والبصمة الغلط والملف اللي اتغير (fixture)', 'python3', ['tools/guards/delivery-evidence.py', '--self-test']);
+  runGuard('mapping-hashes-selftest', 'فحص بصمات MAPPING بيمسك البصمة الغلط والملف المفقود (fixture)', 'python3', ['tools/delivery/mapping-check.py', '--self-test']);
+  runGuard('mapping-hashes', 'بصمات MAPPING.txt في كل باقة مطابقة للملفات فعلًا', 'python3', ['tools/delivery/mapping-check.py', '--check-all']);
   runGuard('cannon-signoff-selftest', 'ضربة المدفع بتظهر عند الفم وبتختفي بعد وقتها واللوجو في الأركان (fixture)', 'python3', ['tools/reel/cannon_signoff.py', '--self-test']);
   runGuard('image-license', 'ترخيص الصور: ImageObject مستقل بالحقول الأربعة لكل صورة أساسية', process.execPath, ['tools/seo/image-license.mjs', '--check']);
 }
