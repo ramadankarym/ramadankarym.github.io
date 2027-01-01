@@ -20,6 +20,10 @@ on:
 
 permissions:
   contents: read
+  # الاستثناء بقى بيسأل GitHub API: هل الكوميت ده PR مدموج وموقّع؟
+  # من غير الصلاحيتين دول الطلب بيترفض، والحارس بيرجع للحكم القديم (يرفض).
+  pull-requests: read
+  statuses: read
 
 jobs:
   scope:
@@ -38,10 +42,18 @@ jobs:
       - name: اختبار تجميع الباقات الداخلة
         run: bash tools/delivery/entered-packages.sh --self-test
 
+      # حمادة بيدمج Squash، فالكوميت بيبان كأنه دفع مباشر. الاستثناء بيسأل GitHub
+      # API (مدموج؟ مطابق؟ موقّع؟) بدل ما يقرا نص الرسالة — والاختبار بيغطي
+      # الحالات اللي لازم تترفض.
+      - name: اختبار استثناء PR المدموج
+        run: bash tools/delivery/pr-exempt-selftest.sh
+
       - name: فحص مسارات الدفعة
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           : > /tmp/pkgs.txt

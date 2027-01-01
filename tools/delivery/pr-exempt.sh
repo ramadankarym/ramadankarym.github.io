@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# استثناء كوميت مباشر لأنه PR مدموج وموقّع — التحقق من GitHub API، مش من نص الرسالة.
+#
+# القاعدة (قرار Main، ١ يناير ٢٠٢٧ ٦:٣٦ م): حمادة بيدمج Squash and merge، فالكوميت
+# اللي بيوصل main بيبان للحارس كأنه دفع مباشر (committer = <id>+<user>@users.noreply.github.com
+# مش noreply@github.com). الحل مش تخفيف الحارس ولا فتح المسارات، الحل إن الحارس
+# يسأل GitHub نفسه بدل ما يقرا الرسالة.
+#
+# الاستثناء بيتقبل بس لو التلاتة أيوه:
+#   ١) الكوميت رسالته فيها رقم PR — «(#397)».
+#   ٢) الـAPI بيقول PR ده merged: true، والكوميت اللي على main هو merge_commit_sha
+#      بتاعه (حالة الـsquash) أو head.sha بتاعه (حالة الـmerge commit).
+#   ٣) الـcommit status على head الـPR فيه context اسمه review وحالته success.
+#
+# لو أي واحدة لأ: يرفض، ويقول بالظبط الناقص. ومفيش أي حالة «تقريبًا».
+#
+# الاستخدام: pr-exempt.sh <commit> [--repo owner/name]
+# أكواد الخروج: 0 = متخطى · 1 = مش متخطى · 2 = استخدام غلط
+# GH_CMD: الأمر البديل لـgh (بيستخدمه الاختبار بمُقلّد، وبيسقط على gh في CI).
+
+set -uo pipefail
+
+commit="${1:-}"
+repo="${REPO:-}"
+shift || true
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --repo) repo="${2:-}"; shift 2 ;;
+    *) echo "وسيط غير معروف: $1" >&2; exit 2 ;;
+  esac
+done
+[ -n "$commit" ] || { echo "الاستخدام: pr-exempt.sh <commit> [--repo owner/name]" >&2; exit 2; }
+
+ghcmd="${GH_CMD:-gh}"
+short="$(git log -1 --format=%h "$commit" 2>/dev/null || echo "$commit")"
+subject="$(git log -1 --format=%s "$commit" 2>/dev/null || echo '')"
+full="$(git rev-parse "$commit" 2>/dev/null || echo "$commit")"
+
+say() { printf '%s\n' "$*"; }
+no()  { say "push-scope: $short مش متخطى — $1"; return 1; }
+
+pr="$(printf '%s' "$subject" | grep -oE '\(#[0-9]+\)' | tail -1 | tr -dc '0-9')"
+if [ -z "$pr" ]; then
+  # الرسالة مفيهاش رقم (حصل مع squash #397: الكوميت وصل main من غير «(#397)»).
+  # بنسأل GitHub: أنهي PR مرتبط بالكوميت ده؟ لو مفيش، يرفض.
+  pr="$("$ghcmd" api "repos/$repo/commits/$full/pulls" --jq '.[0].number // ""' 2>/dev/null)"
+  [ -n "$pr" ] || { no "مفيش رقم PR في رسالة الكوميت، والـAPI مالاقاش PR مرتبط بيه"; exit 1; }
+  say "push-scope: $short رسالته مفيهاش رقم PR — الـAPI ربطه بـPR #$pr"
+fi
+
+[ -n "$repo" ] || { no "اسم الريبو مش معروف (REPO فاضي)"; exit 1; }
+
+api_get() { "$ghcmd" api "repos/$repo/pulls/$pr" --jq "$1" 2>/dev/null; }
+merged="$(api_get '.merged // false')"
+mcs="$(api_get '.merge_commit_sha // ""')"
+headsha="$(api_get '.head.sha // ""')"
+if [ -z "$merged" ] && [ -z "$mcs" ] && [ -z "$headsha" ]; then
+  no "PR #$pr مش موجود على GitHub أو الـAPI رفض الطلب"
+  exit 1
+fi
+
+[ "$merged" = "true" ] || { no "PR #$pr موجود بس مش مدموج"; exit 1; }
+
+if [ "$mcs" != "$full" ] && [ "$headsha" != "$full" ]; then
+  no "PR #$pr مدموج، بس الكوميت اللي على main ($short) مش هو merge_commit_sha ولا head.sha"
+  exit 1
+fi
+
+[ -n "$headsha" ] || { no "PR #$pr من غير head sha"; exit 1; }
+
+state="$("$ghcmd" api "repos/$repo/commits/$headsha/status" \
+         --jq '[.statuses[]? | select(.context=="review") | .state] | last // ""' 2>/dev/null)"
+if [ "$state" != "success" ]; then
+  no "PR #$pr مدموج، بس الـreview على الهيد بتاعه حالته «${state:-مفيش}» مش success"
+  exit 1
+fi
+
+if [ "$mcs" = "$full" ]; then how="الـsquash commit"; else how="الـhead sha"; fi
+say "push-scope: $short متخطى — PR #$pr مدموج وموقّع (review: success)، والكوميت هو $how"
+exit 0
