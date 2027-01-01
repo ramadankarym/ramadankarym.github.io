@@ -2259,7 +2259,10 @@ def check_endhold(pkg, manifest, duration=None):
                   fix="طوّل نهاية الريل: TOTAL في reel/anim.py = آخر كلمة + ١٫٩ ث على الأقل، وأعد الرندر")
 
 
-BLOG_URL = "https://ramadankareem2027.blogspot.com/"
+# الرابط من المصدر الوحيد — مش نسخة تانية منه هنا (المراجع، ١ يناير ٢٠٢٧)
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent / "caption"))
+from link_block import BLOG as BLOG_URL  # noqa: E402
 
 
 def check_blog_link(pkg, manifest):
