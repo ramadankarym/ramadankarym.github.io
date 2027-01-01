@@ -182,8 +182,40 @@ if (process.argv.includes('--self-test')) {
   console.log(`${good === 0 ? '✓' : '✗'} رقم مطابق لوقت الكوميت بيعدّي (exit ${good})`);
   if (good !== 0) process.exit(1);
   ok++;
+  /* fixture: نسخة shallow لازم توقف برسالة واضحة، مش بلاغ كاذب بـ١٢٤ صفحة مخالفة.
+     بنعمل كوميت تاني مالوش علاقة بالصفحة، فالـclone --depth 1 بياخد تاريخه هو لكل ملف. */
+  fs.writeFileSync(path.join(tmp, 'README.md'), 'x');
+  gitC('add', '-A'); gitC('commit', '-qm', 'p3');
+  const shallowParent = fs.mkdtempSync(path.join(os.tmpdir(), 'cdshallow-'));
+  execFileSync('git', ['clone', '-q', '--depth', '1', `file://${tmp}`, path.join(shallowParent, 'repo')],
+    {encoding: 'utf8'});
+  let shallowCode = 0, shallowOut = '';
+  try {
+    execFileSync(process.execPath, [path.join(ROOT, 'tools/static/check-countdown.mjs')],
+      {cwd: ROOT, encoding: 'utf8', env: {...process.env, SITE_ROOT: path.join(shallowParent, 'repo')}});
+  } catch (e) { shallowCode = e.status || 1; shallowOut = String(e.stdout || '') + String(e.stderr || ''); }
+  const shallowClear = shallowCode === 1 && /shallow/.test(shallowOut) && !/صفحة مخالفة/.test(shallowOut);
+  console.log(`${shallowClear ? '✓' : '✗'} نسخة shallow بتوقف برسالة واضحة مش بلاغ كاذب (exit ${shallowCode})`);
+  if (!shallowClear) process.exit(1);
+  ok++;
   console.log(`كل حالات الاختبار الذاتي (${ok}) عدّت`);
   process.exit(0);
+}
+
+/* نسخة shallow: تاريخ آخر كوميت لكل ملف مش متاح — كل الملفات بتاخد تاريخ الكوميت
+   الأخير للريبو، فالفحص بيقارن رقم كل صفحة بلحظة غلط ويبلّغ صفحات مخالفة كذابة.
+   (١ يناير ٢٠٢٧: بلاغ كاذب على main من نسخة depth 1.) */
+function repoIsShallow(root) {
+  try {
+    return execFileSync('git', ['rev-parse', '--is-shallow-repository'],
+      {cwd: root, encoding: 'utf8'}).trim() === 'true';
+  } catch (e) { return false; }
+}
+
+if (repoIsShallow(ROOT)) {
+  console.error('✗ المستودع shallow: تاريخ آخر كوميت لكل ملف مش متاح (كل الملفات بتاخد تاريخ الكوميت الأخير)، ' +
+    'فالفحص كان هيبلّغ صفحات مخالفة كذابة. شغّل git fetch --unshallow (أو fetch-depth: 0 في الـworkflow) وشغّل الفحص تاني.');
+  process.exit(1);
 }
 
 const rows = [];

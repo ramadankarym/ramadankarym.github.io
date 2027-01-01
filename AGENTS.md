@@ -144,6 +144,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - Quran text is Tanzil Uthmani, stored unaltered with its notice. Never retype, edit or reorder it.
 - Religious text is copied, never typed: a hadith or ayah is pasted from the approved source we already store (dorar.net / sunnah.com / Tanzil) with its tashkeel exactly as it is there, then compared character by character against that source. Hand-written tashkeel on a hadith or an ayah is a defect even when it reads correctly (his rule, 28 Dec 2026: «التشكيل مش منسوخ من نصنا المعتمد»).
 - Our own words carry no tashkeel at all. Diacritics belong to quoted text only, and the quote goes in `manifest.quoted_text` so the gate can tell the two apart.
+- **مفيش نسبة على نص مش متحقق.** اسم المصدر مش دليل: أي نص جنبه «صحيح مسلم» أو «رواه البخاري» أو بين ﴿﴾ لازم يكون النص المقتبس نفسه معلن في `manifest.quoted_text`، ومصدره ووقت التحقق مسجلين في `script_rules.quote_source` و`script_rules.quote_verified_at`. السبب: ١ يناير ٢٠٢٧ عيّنة اتبعتت لصاحب المشروع فيها سطر «صحيح مسلم» تحت نص مؤقت كتبه المهندس لقياس المسافات — فالسطر كان بيبان حديث وهو مش حديث. التطبيق: عيّنة أو معاينة تتبعت لصاحب المشروع بتاخد نفس المسار — `python3 tools/gate.py --package <dir>` قبل الإرسال، والعيّنة مش استثناء. الفحص: `gate.py: attribution` (من ٢ يناير ٢٠٢٧).
 
 ## Numbers
 

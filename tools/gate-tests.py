@@ -218,6 +218,52 @@ case("باقة من غير صوت = مش منطبق (مش FAIL)", True, lambda: 
     Path("."), {"files": [{"kind": "photo", "path": "x.jpg"}], "counter": {"days": 45}}, CAPTION))
 
 
+# ---- النسبة الدينية: مفيش نسبة على نص مش متحقق (بند ٧٢) ----
+
+case("اسم مصدر تحت نص مؤقت (نص عيّنة) = FAIL", False, lambda: gate.check_attribution(
+    Path("."), {"screen_text": ["نص تجريبي لقياس المسافات", "صحيح مسلم"]}, ""))
+
+case("نسبة مع نص مقتبس معلن ومصدره متحقق = PASS", True, lambda: gate.check_attribution(
+    Path("."), {"screen_text": ["إنما الأعمال بالنيات — رواه البخاري"],
+                "quoted_text": ["إنما الأعمال بالنيات"],
+                "script_rules": {"quote_source": "صحيح البخاري، حديث ١",
+                                 "quote_verified_at": "2027-01-02T10:00:00+02:00"}}, ""))
+
+case("نص مقتبس معلن من غير مصدر ولا وقت تحقق = FAIL", False, lambda: gate.check_attribution(
+    Path("."), {"screen_text": ["إنما الأعمال بالنيات — رواه البخاري"],
+                "quoted_text": ["إنما الأعمال بالنيات"]}, ""))
+
+case("نص من غير أي نسبة = PASS (مفيش إيجابية كاذبة)", True, lambda: gate.check_attribution(
+    Path("."), {"screen_text": ["باقي ٣٦ يوم على رمضان"]}, "باقي ٣٦ يوم على رمضان"))
+
+case("آية بين ﴿﴾ من غير إعلان = FAIL", False, lambda: gate.check_attribution(
+    Path("."), {"screen_text": ["﴿ إنا أعطيناك الكوثر ﴾"]}, ""))
+
+case("اسم المصدر لوحده في quoted_text مايتحسبش اقتباس = FAIL", False, lambda: gate.check_attribution(
+    Path("."), {"screen_text": ["صحيح مسلم تحت نص مؤقت"],
+                "quoted_text": ["صحيح مسلم"],
+                "script_rules": {"quote_source": "صحيح مسلم", "quote_verified_at": "2027-01-02T10:00:00+02:00"}}, ""))
+
+case("نسبة في سكربت الصوت من غير نص مقتبس = FAIL", False, lambda: gate.check_attribution(
+    Path("."), {"voice": {"script": "قال رسول الله صلى الله عليه وسلم ورواه البخاري"}}, ""))
+
+case("نسبة في voice.lines من غير نص مقتبس = FAIL", False, lambda: gate.check_attribution(
+    Path("."), {"voice": {"lines": [{"text": "متفق عليه", "start": 0, "end": 2}]}}, ""))
+
+case("اقتباسين واحد منهم من غير مصدره = FAIL", False, lambda: gate.check_attribution(
+    Path("."), {"screen_text": ["إنما الأعمال بالنيات — رواه البخاري"],
+                "quoted_text": [{"text": "إنما الأعمال بالنيات", "source": "صحيح البخاري ١",
+                                 "verified_at": "2027-01-02T10:00:00+02:00"},
+                                {"text": "واتقوا الله"}]}, ""))
+
+case("اقتباسين كل واحد بمصدره = PASS", True, lambda: gate.check_attribution(
+    Path("."), {"screen_text": ["إنما الأعمال بالنيات — رواه البخاري"],
+                "quoted_text": [{"text": "إنما الأعمال بالنيات", "source": "صحيح البخاري ١",
+                                 "verified_at": "2027-01-02T10:00:00+02:00"},
+                                {"text": "واتقوا الله", "source": "سورة البقرة ١٩٤",
+                                 "verified_at": "2027-01-02T10:00:00+02:00"}]}, ""))
+
+
 # ---- الحروف الممنوعة ----
 
 case("كابشن فيه ھ = FAIL", False, lambda: gate.check_charset(
@@ -451,7 +497,7 @@ import json as _json
 EXPECTED_CODES = ["manifest", "clipsrc", "files", "pkgdate", "pkgage", "pkgshape", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
-                  "refnums", "reelcaption", "endhold", "caplimit", "slotcaptions", "bloglink", "errorlog"]
+                  "refnums", "attribution", "reelcaption", "endhold", "caplimit", "slotcaptions", "bloglink", "errorlog"]
 
 
 def _runner_codes():
@@ -1187,7 +1233,7 @@ case("باقة ٢٨ ديسمبر: files منطبق وpace مش منطبق (ال�
 # نفس القرار: الفحوص اللي إعلاناتها بقت إلزامية من ٢٠٢٧-٠١-٠٢ مش منطبقة على ٣٠ ديسمبر.
 LATE_DECLARATION_CODES = ("pkgshape", "script_rules", "text_lead", "format_rules", "coverage",
                           "numbers", "logo", "audio", "signoff", "captions", "pace",
-                          "voicesign", "refnums")
+                          "voicesign", "refnums", "attribution")
 case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة (ما عدا اللي دخل بعدها واللي إعلانه بقى إلزامي)", True,
      lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 30).date())
                  for c in EXPECTED_CODES

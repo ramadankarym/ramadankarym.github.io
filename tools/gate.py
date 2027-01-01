@@ -764,6 +764,137 @@ def check_refnums(pkg, manifest, caption):
                       "غير رقم العدّاد سجّله في voice.allowed_numbers بسبب مكتوب")
 
 
+# ---- النسبة الدينية: مفيش نسبة على نص مش متحقق (بند ٧٢ — ١ يناير ٢٠٢٧) ----
+#
+# العيب اللي بيمنعه: عيّنة اتبعتت لصاحب المشروع وفيها سطر «صحيح مسلم» تحت نص
+# مؤقت كتبه المهندس لقياس المسافات. السطر كان بيبان حديث وهو مش حديث. السبب إن
+# النسبة كانت حرة: أي حد يكتب اسم مصدر تحت أي كلام. الفحص بيقفل ده: أي نسبة
+# لازم النص المقتبس نفسه يكون معلن في quoted_text، ومصدره ووقت التحقق مسجلين.
+ATTRIBUTION_MARKERS = (
+    "صحيح مسلم", "صحيح البخاري", "رواه", "متفق عليه", "أخرجه",
+    "البخاري", "الترمذي", "النسائي", "ابن ماجه", "أبو داود",
+    "قال تعالى", "قال رسول الله", "﴿", "﴾",
+)
+
+
+def _attr_norm(text):
+    return _norm_ar(str(text))
+
+
+# كلمات بتتشال من الاقتباس قبل الحكم عليه: أسماء المصادر وأرقام الإسناد.
+# سبب وجودها: «صحيح مسلم» أو «صحيح مسلم حديث ١» مش نص مقتبس — دي علامة نسبة.
+QUOTE_STRIP = tuple(ATTRIBUTION_MARKERS) + (
+    "حديث", "الحديث", "رقم", "آية", "ايه", "الآية", "الايه", "سورة", "سوره",
+)
+
+
+def _quote_body(text):
+    """الاقتباس من غير أسماء المصادر والأرقام — اللي يفضل هو النص اللي بيتحقق منه."""
+    n = _attr_norm(text)
+    for w in sorted(QUOTE_STRIP, key=len, reverse=True):
+        n = n.replace(_attr_norm(w), " ")
+    return " ".join(n.split())
+
+
+def _declared_quotes(manifest):
+    """quoted_text: نص (الشكل القديم) أو {text, source, verified_at}."""
+    out = []
+    for q in manifest.get("quoted_text") or []:
+        if isinstance(q, dict):
+            out.append({"text": str(q.get("text") or ""),
+                        "source": str(q.get("source") or ""),
+                        "at": str(q.get("verified_at") or q.get("at") or "")})
+        elif str(q).strip():
+            out.append({"text": str(q), "source": "", "at": ""})
+    return out
+
+
+def check_attribution(pkg, manifest, caption):
+    """أي نسبة لحديث أو آية لازم نص مقتبس معلن (مش اسم المصدر) ومصدره متحقق.
+
+    تلات حفر اتقفلت بعد مراجعة ١ يناير ٢٠٢٧:
+    - اسم المصدر لوحده كان بيعدّي كاقتباس («صحيح مسلم» في quoted_text).
+    - نص الصوت (voice.script / voice.lines) مكانش بيتفحص خالص.
+    - مصدر واحد لكل باقة كان بيغطي كل الاقتباسات، حتى لو اتنين بمصدرين.
+    """
+    texts = []
+    if caption:
+        texts.append(("الكابشن", caption))
+    for i, t in enumerate(manifest.get("screen_text") or []):
+        if str(t).strip():
+            texts.append((f"screen_text[{i}]", str(t)))
+    by_asset = manifest.get("screen_text_by_asset") or {}
+    if isinstance(by_asset, dict):
+        for asset, value in by_asset.items():
+            vals = value if isinstance(value, list) else [value]
+            for j, t in enumerate(vals):
+                if str(t).strip():
+                    texts.append((f"screen_text_by_asset[{asset}][{j}]", str(t)))
+    voice = manifest.get("voice") or {}
+    if isinstance(voice, dict):
+        if str(voice.get("script") or "").strip():
+            texts.append(("voice.script", str(voice["script"])))
+        for i, line in enumerate(voice.get("lines") or []):
+            t = line.get("text") if isinstance(line, dict) else line
+            if str(t or "").strip():
+                texts.append((f"voice.lines[{i}]", str(t)))
+
+    hits = []
+    for where, text in texts:
+        norm = _attr_norm(text)
+        marks = [m for m in ATTRIBUTION_MARKERS if _attr_norm(m) in norm]
+        if marks:
+            hits.append((where, marks, text, norm))
+
+    if not hits:
+        return Result("attribution", "نسبة دينية على نص متحقق", True,
+                      ["مفيش نسبة لحديث ولا آية في نص الباقة — مفيش حاجة تتحقق"])
+
+    details = [f"{where}: نسبة ({'، '.join(marks)})" for where, marks, _t, _n in hits]
+
+    quotes = _declared_quotes(manifest)
+    usable = []
+    for q in quotes:
+        body = _quote_body(q["text"])
+        if len(body.split()) >= 2:      # كلمة واحدة أو اسم مصدر = مش اقتباس
+            usable.append((q, body))
+
+    bare = [(w, m, t) for w, m, t, n in hits if not any(b in n for _q, b in usable)]
+    if bare:
+        for where, marks, text in bare:
+            snippet = " ".join(str(text).split())[:70]
+            details.append(f"{where}: النسبة ({'، '.join(marks)}) من غير نص مقتبس معلن — «{snippet}»")
+        details.append("اسم المصدر مش اقتباس: لازم النص المقتبس نفسه يكون في quoted_text "
+                       "(اسم المصدر لوحده مايتحسبش)، أو شيل النسبة")
+        return Result("attribution", "نسبة دينية على نص متحقق", False, details,
+                      fix="حط نص الحديث/الآية بالحرف في quoted_text (مش اسم المصدر)، أو شيل النسبة")
+
+    sr = manifest.get("script_rules") or {}
+    fallback = (str(sr.get("quote_source") or "").strip(),
+                str(sr.get("quote_verified_at") or "").strip())
+
+    if len(quotes) > 1:
+        missing = [q for q in quotes if not (q["source"] and q["at"])]
+        if missing:
+            for q in missing[:5]:
+                details.append("اقتباس من غير مصدره: «%s»" % " ".join(q["text"].split())[:50])
+            details.append("أكتر من اقتباس في الباقة: كل اقتباس لازم source وverified_at بتاعه "
+                           "جوه quoted_text — مصدر واحد مايغطيش التاني")
+            return Result("attribution", "نسبة دينية على نص متحقق", False, details,
+                          fix="حوّل كل اقتباس في quoted_text لـ{text, source, verified_at}")
+    elif quotes:
+        q = quotes[0]
+        if not ((q["source"] and q["at"]) or (fallback[0] and fallback[1])):
+            details.append("الاقتباس معلن بس مفيش مصدر ولا وقت تحقق "
+                           "(لا في quoted_text ولا في script_rules)")
+            return Result("attribution", "نسبة دينية على نص متحقق", False, details,
+                          fix="سجّل source وverified_at لكل اقتباس في quoted_text، "
+                              "أو script_rules لو الاقتباس واحد")
+
+    details.append("كل نسبة ليها نص مقتبس معلن (مش اسم المصدر) ومصدره متحقق ✓")
+    return Result("attribution", "نسبة دينية على نص متحقق", True, details)
+
+
 def check_dates(pkg, manifest, caption):
     """٢) الشهور: هجري الأول وميلادي بين قوسين."""
     details = []
@@ -3282,6 +3413,7 @@ INTRODUCED = {
     "coverage": "2027-01-02",
     "charset": "2026-12-24",
     "refnums": "2027-01-02",
+    "attribution": "2027-01-02",
     "captiondecl": "2026-12-27",
     "pkgconfig": "2026-12-27",
     "reelcaption": "2026-12-28",
@@ -3425,6 +3557,7 @@ CODE_AREA = {
     "signoff": "نشر",
     "voicesign": "صوت",
     "refnums": "محتوى",
+    "attribution": "محتوى",
     "reelcaption": "نشر",
     "errorlog": "أتمتة",
 }
@@ -3705,6 +3838,7 @@ def main(argv=None):
         ("signoff", lambda: check_signoff(pkg, manifest, caption)),
         ("voicesign", lambda: check_voicesign(pkg, manifest)),
         ("refnums", lambda: check_refnums(pkg, manifest, all_caption_text)),
+        ("attribution", lambda: check_attribution(pkg, manifest, all_caption_text)),
         ("reelcaption", lambda: check_reel_caption(pkg, manifest, opts)),
         ("endhold", lambda: check_endhold(pkg, manifest)),
         ("caplimit", lambda: check_caption_limits(pkg, manifest, opts)),
