@@ -16,7 +16,8 @@
   if (window.__cannonScrollFx) return;
   window.__cannonScrollFx = 1;
 
-  var LOGO = 'img[src*="logo-full"], img[srcset*="logo-full"]';
+  // نفس أنماط tools/cannon-fx/logo-patterns.json — wire.py --check بيتأكد إنهم متطابقين.
+  var LOGO = 'img[src*="logo"], img[srcset*="logo"]';
   var SS_KEY = 'cannon-fx-fired';
   var HOLD_MS = 260;
   var THRESHOLD = 0.85;

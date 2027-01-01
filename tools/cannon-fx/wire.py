@@ -12,13 +12,19 @@
 
 الفحص ده هو الحارس: لو حد ضاف صفحة جديدة بلوجو ونسي السكربت، preflight بيفشل.
 """
+import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SKIP_DIRS = {'.git', 'node_modules', 'vendor', 'dist', 'build'}
-LOGO_RE = re.compile(r'<img\b[^>]*\b(?:src|srcset)\s*=\s*["\'][^"\']*logo-full', re.I)
+PATTERNS = json.loads((Path(__file__).resolve().parent / 'logo-patterns.json').read_text(encoding='utf-8'))
+_SUBS = PATTERNS['img_substrings']
+# أي <img> مساره أو srcset بتاعه فيه واحد من الأنماط = لوجو. القايمة واحدة ومشتركة.
+LOGO_RE = re.compile(
+    r'<img\b[^>]*\b(?:src|srcset)\s*=\s*["\'][^"\']*(?:' + '|'.join(map(re.escape, _SUBS)) + r')',
+    re.I)
 TAG_RE = re.compile(r'<script\b[^>]*\bsrc\s*=\s*["\'][^"\']*cannon-fx\.js[^"\']*["\']', re.I)
 BODY_END = re.compile(r'</body\s*>', re.I)
 
@@ -35,8 +41,22 @@ def rel_src(page: Path) -> str:
     return (up / 'cannon-fx.js').as_posix() if str(up) != '.' else 'cannon-fx.js'
 
 
+def js_selector() -> str:
+    js = (ROOT / 'cannon-fx.js').read_text(encoding='utf-8')
+    m = re.search(r"var LOGO = '([^']+)'", js)
+    return m.group(1) if m else ''
+
+
 def main() -> int:
     check = '--check' in sys.argv
+
+    # الحارس على الحارس: نفس الأنماط في الاتنين، وإلا واحد منهم أعمى.
+    sel = js_selector()
+    missing = [x for x in _SUBS if x not in sel]
+    if not sel or missing:
+        print(f'cannon-fx: الـJS مش متطابق مع logo-patterns.json — ناقص {missing or "السلكتور كله"}')
+        print('cannon-fx wire: FAIL')
+        return 1
     wired = missing = 0
     gaps = []
     for page in pages():
