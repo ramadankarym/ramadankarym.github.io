@@ -18,6 +18,7 @@
 الخطوط واللوجو من الريبو نفسه، وينفع تغيّرها بمتغيرات البيئة
 COVER_TAJ / COVER_NASKH / COVER_LOGO.
 """
+import json
 import os
 import re
 import sys
@@ -57,6 +58,45 @@ STYLE = dict(
 if len(sys.argv) < 8:
     raise SystemExit(__doc__)
 HOOK1, HOOK2, HADITH, SOURCE, NUM, ON, OUT = sys.argv[1:8]
+
+# ---------------------------------------------------------------------------
+# حارس سطر النسبة: مفيش سطر نسبة (حديث/آية) إلا بنص مطابق لنص موثّق.
+# القاعدة مكتوبة في AGENTS.md، والحارس ده هو اللي بيفرضها فعلًا: أي نص أو مصدر
+# مش موجودين في tools/covers/verified-texts.json = رفض قبل ما يطلع أي ملف.
+# حمادة لقط الغلطة دي بنفسه (١ يناير ٢٠٢٧): نص حديث من تأليفنا تحت «صحيح مسلم».
+# COVER_VERIFIED_TEXTS بيغيّر مسار الملف للاختبارات بس.
+# ---------------------------------------------------------------------------
+def _verified_texts():
+    path = os.environ.get('COVER_VERIFIED_TEXTS') or str(ROOT / 'tools' / 'covers' / 'verified-texts.json')
+    try:
+        with open(path, encoding='utf-8') as fh:
+            return json.load(fh).get('texts', [])
+    except FileNotFoundError:
+        sys.exit(f'✗ ملف النصوص الموثّقة مش موجود: {path} — مفيش سطر نسبة من غير نص موثّق.')
+
+
+def _norm(t):
+    return ' '.join((t or '').split())
+
+
+def check_source_rule(text, source):
+    """يرفض أي سطر نسبة مش موثّق. نص بلا مصدر أو مصدر بلا نص = رفض كمان."""
+    text, source = _norm(text), _norm(source)
+    if not text and not source:
+        return
+    if not text:
+        sys.exit('✗ في سطر مصدر من غير نص نسبة — مفيش سطر مصدر لوحده.')
+    if not source:
+        sys.exit('✗ في نص نسبة من غير مصدر — كل نص نسبة لازم معاه مصدره.')
+    for item in _verified_texts():
+        if _norm(item.get('text')) == text and _norm(item.get('source')) == source:
+            return
+    sys.exit('✗ نص النسبة مش موثّق في tools/covers/verified-texts.json بنفس المصدر — '
+             'ممنوع ينزل غلاف بيه (قاعدة AGENTS.md).')
+
+
+check_source_rule(HADITH, SOURCE)
+
 
 # العدّاد لازم يبقى الجملة كاملة «باقي ٣٦ يوم» — كلمة «باقي» + رقم + «يوم».
 # ١ يناير ٢٠٢٧: عيّنة اتعملت بـ"٣٦" فطلعت من غير «باقي» و«يوم»، وبعدها حارس
@@ -107,7 +147,7 @@ def wrap(d, text, ft, maxw):
     return lines
 
 
-def column(im, d, cx, top, height, s):
+def column(im, d, cx, top, height, s, key=None):
     """يرصّ عمود المحتوى كله بين top و top+height، ويرجّع آخر y."""
     st = STYLE
     fs = lambda path, size: ImageFont.truetype(path, max(8, round(size * s)))
@@ -119,7 +159,9 @@ def column(im, d, cx, top, height, s):
     f_num = fit(d, NUM, TAJ, round(st['num'] * s), maxw)
     f_on = fit(d, ON, TAJ, round(st['on'] * s), maxw)
     f_link = fit(d, LINK, TAJ, round(st['link'] * s), maxw)
-    lines = wrap(d, HADITH, f_had, maxw)
+    # غلاف من غير نص نسبة سليم (AGENTS.md: فيديو من غير آية أو حديث): بلوك النص
+    # وسطر المصدر بيتشالوا خالص، والمساحات بتتوزّع على الباقي — مش سطر فاضي.
+    lines = wrap(d, HADITH, f_had, maxw) if HADITH else []
     logo_s = round(st['logo'] * s)
 
     seq = [('logo', logo_s, None, None)]
@@ -127,7 +169,8 @@ def column(im, d, cx, top, height, s):
     seq.append(('txt', ink(d, HOOK2, f_hook), HOOK2, f_hook, GOLD_TX))
     for ln in lines:
         seq.append(('txt', ink(d, ln, f_had), ln, f_had, CREAM))
-    seq.append(('txt', ink(d, SOURCE, f_src), SOURCE, f_src, GOLD))
+    if SOURCE:
+        seq.append(('txt', ink(d, SOURCE, f_src), SOURCE, f_src, GOLD))
     seq.append(('txt', ink(d, NUM, f_num), NUM, f_num, GOLD_TX))
     seq.append(('txt', ink(d, ON, f_on), ON, f_on, GOLD))
     seq.append(('txt', ink(d, LINK, f_link), LINK, f_link, LINK_COL))
@@ -137,9 +180,15 @@ def column(im, d, cx, top, height, s):
 
     heights = [h_of(b) for b in seq]
     gw = st['gap_w']
-    weights = [gw['logo_hook'], gw['hook_hook'], gw['hook_had']]
-    weights += [gw['had_had']] * (len(lines) - 1)
-    weights += [gw['had_src'], gw['src_num'], gw['num_on'], gw['on_link']]
+    weights = [gw['logo_hook'], gw['hook_hook']]
+    if lines:
+        weights.append(gw['hook_had'])
+        weights += [gw['had_had']] * (len(lines) - 1)
+        weights.append(gw['had_src'])
+        weights.append(gw['src_num'])
+    else:
+        weights.append(gw['hook_had'])  # مكان بلوك النص: فراغ واحد بنفس الوزن
+    weights += [gw['num_on'], gw['on_link']]
     assert len(weights) == len(seq) - 1, (len(weights), len(seq) - 1)
 
     fixed = sum(heights)
@@ -168,7 +217,11 @@ def column(im, d, cx, top, height, s):
             lw, lh = lg.size
             k = min(h / lw, h / lh)
             lg = lg.resize((max(1, round(lw * k)), max(1, round(lh * k))), Image.LANCZOS)
-            im.paste(lg, (int(cx - lg.width / 2), int(y + (h - lg.height) / 2)), lg)
+            _px = int(cx - lg.width / 2)
+            _py = int(y + (h - lg.height) / 2)
+            im.paste(lg, (_px, _py), lg)
+            if key:
+                LOGO_BOX[key] = (_px, _py, lg.width, lg.height)
         else:
             draw_center(d, b[2], b[3], cx, y + h / 2, b[4])
         y += h
@@ -192,12 +245,18 @@ def wide():
     d.rounded_rectangle((BX, BY, BX + BW - 1, BY + BH - 1), radius=18, fill=BAND_BG,
                         outline=GOLD, width=2)
     column(im, d, BX + BW / 2, BY + STYLE['pad_top'],
-           BH - STYLE['pad_top'] - STYLE['pad_bottom'], 1.0)
+           BH - STYLE['pad_top'] - STYLE['pad_bottom'], 1.0, key='1280x720')
     return im
 
 
 def vertical(im):
-    return im.crop((BX, BY, BX + BW, BY + BH)).resize((1080, 1920), Image.LANCZOS)
+    out = im.crop((BX, BY, BX + BW, BY + BH)).resize((1080, 1920), Image.LANCZOS)
+    # اللوجو في الواسع جوّه الباند — بنحوّل صندوقه لإحداثيات المقصوص.
+    bx, by, bw, bh = LOGO_BOX['1280x720']
+    kx, ky = 1080 / BW, 1920 / BH
+    LOGO_BOX['1080x1920'] = (round((bx - BX) * kx), round((by - BY) * ky),
+                             round(bw * kx), round(bh * ky))
+    return out
 
 
 def post():
@@ -212,7 +271,7 @@ def post():
     d = ImageDraw.Draw(im, 'RGBA')
     frame(d, 1080, S)
     pad = 96
-    column(im, d, 1080 / 2, pad, S - 2 * pad, s)
+    column(im, d, 1080 / 2, pad, S - 2 * pad, s, key='1080x1350')
     return im
 
 
@@ -224,14 +283,121 @@ def square():
     d = ImageDraw.Draw(im, 'RGBA')
     frame(d, S, S)
     pad = 86
-    column(im, d, S / 2, pad, S - 2 * pad, s)
+    column(im, d, S / 2, pad, S - 2 * pad, s, key='1080x1080')
     return im
 
 
+# المقاسات الأربعة في مكان واحد — ده مصدر الحقيقة الوحيد.
+# أي مقاس جديد بيتضاف هنا بس، والكتابة تحت بتمشي على القايمة، فمستحيل يتعمل
+# ملف مقاس مش موجود فيها، ومستحيل مقاس يطلع لوحده.
+
+# ---------------------------------------------------------------------------
+# ضربة المدفع (قاعدة حمادة، ١ يناير ٢٠٢٧: «مش المدفع بيضرب»).
+# المدفع في اللوجو ساكن، والفلاش بيتولد هنا في المولّد نفسه — مش صورة جاهزة
+# ومش تعديل على ملف اللوجو. بيرسم هالة + أشعة + حلقة صدمة عند فم الماسورة،
+# ودخان خفيف بيتصاعد، كله على طبقة منفصلة مدموجة فوق الرندر.
+# الفلاش عند فم المدفع على محور الماسورة (٢٠٨°)، فمش بيغطّي «رمضان كريم»
+# ولا الهلال ولا الجامع، واللوجو بكامل مدفعه وعجله زي ما هو.
+# COVER_MUZZLE_FX=off بيطفي الفلاش — الاختبار السلبي في preflight بيعتمد عليه.
+# ---------------------------------------------------------------------------
+def muzzle_fx(im, box):
+    """يرسم ضربة المدفع عند فم الماسورة. box = صندوق اللوجو (x,y,w,h)."""
+    import math
+    from PIL import ImageFilter
+
+    # الافتراضي هو الفلاش الخفيف اللي حمادة اختاره (١ يناير ٢٠٢٧: «هاديه» ثم «احسن»).
+    # مفيش خيار تاني في الكود: مفيش نسخة أقوى ومفيش بارامتر للشكل.
+    # COVER_MUZZLE_FX=off موجود للاختبار السلبي في preflight بس — مش خيار تصميم.
+    if (os.environ.get('COVER_MUZZLE_FX') or '').lower() in ('off', '0', 'no'):
+        return im
+    k = 0.62
+
+    x, y, w, h = box
+    L = float(w)
+    mx, my = x + w * 0.703, y + h * 0.766
+    axis = math.radians(208)
+
+    fx = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(fx)
+
+    for i in range(24, 0, -1):
+        r = L * 0.215 * i / 24
+        a = int((1 - i / 24) ** 1.4 * 205 * k)
+        d.ellipse((mx - r, my - r, mx + r, my + r), fill=(255, 198, 108, a))
+    for i in range(16, 0, -1):
+        r = L * 0.125 * i / 16
+        a = int((1 - i / 16) * 255 * k)
+        d.ellipse((mx - r, my - r, mx + r, my + r), fill=(255, 228, 162, a))
+    for j in range(7):
+        ang = axis + math.radians((j - 3) * 13)
+        ln = L * (0.16 + 0.09 * ((j % 3) / 2)) * 0.72
+        wd = max(3.0, L * 0.023)
+        x2, y2 = mx + math.cos(ang) * ln, my + math.sin(ang) * ln
+        px, py = -math.sin(ang) * wd, math.cos(ang) * wd
+        d.polygon([(mx + px, my + py), (mx - px, my - py), (x2, y2)],
+                  fill=(255, 244, 205, int(235 * k)))
+    rr = L * 0.145
+    d.ellipse((mx - rr, my - rr, mx + rr, my + rr),
+              outline=(255, 240, 200, int(150 * k)), width=max(2, int(L * 0.013)))
+    cr = L * 0.062 * 0.8
+    d.ellipse((mx - cr, my - cr, mx + cr, my + cr), fill=(255, 253, 245, 255))
+    d.ellipse((mx - cr * 1.55, my - cr * 1.55, mx + cr * 1.55, my + cr * 1.55),
+              fill=(255, 232, 172, int(165 * k)))
+    fx = fx.filter(ImageFilter.GaussianBlur(radius=max(1.0, L * 0.006)))
+
+    # دخان خفيف: بقعة عند الفم + خيط قصير بيتصاعد لفوق-يمين، ما يفارقش الحلقة.
+    sm = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sm)
+    r = L * 0.075 * k
+    sd.ellipse((mx - r, my - r * 0.9, mx + r, my + r * 0.9), fill=(208, 205, 196, int(70 * k)))
+    for i, (px, py) in enumerate(((mx + L * 0.02, my - L * 0.03),
+                                  (mx + L * 0.09, my - L * 0.13),
+                                  (mx + L * 0.16, my - L * 0.25))):
+        rr2 = L * (0.055 + 0.018 * i)
+        sd.ellipse((px - rr2, py - rr2, px + rr2, py + rr2),
+                   fill=(206, 204, 198, max(0, int((64 - i * 14) * k))))
+    sm = sm.filter(ImageFilter.GaussianBlur(radius=max(2.4, L * 0.026)))
+
+    out = im.convert('RGBA')
+    out.alpha_composite(fx)
+    out.alpha_composite(sm)
+    return out.convert('RGB')
+
+
+# إحداثيات فم المدفع جوه صندوق اللوجو — مصدر واحد للرسم وللفحص.
+MUZZLE_AT = (0.703, 0.766)
+
+
+def muzzle_point(box):
+    x, y, w, h = box
+    return x + w * MUZZLE_AT[0], y + h * MUZZLE_AT[1]
+
+
+SIZES = (
+    ('1280x720', (1280, 720)),
+    ('1080x1920', (1080, 1920)),
+    ('1080x1350', (1080, 1350)),
+    ('1080x1080', (1080, 1080)),
+)
+
+# صندوق اللوجو في كل صورة — بيتطبع عشان اختبارات preflight تتأكد إن المدفع
+# (اللي برّه الدايرة، تحت-يمين) مرسوم فعلًا وإن اللوجو جوّه الكادر.
+LOGO_BOX = {}
+
 im_wide = wide()
-im_wide.save(OUT + '_1280x720.png')
-vertical(im_wide).save(OUT + '_1080x1920.png')
-post().save(OUT + '_1080x1350.png')
-square().save(OUT + '_1080x1080.png')
+_outputs = {
+    '1280x720': im_wide,
+    '1080x1920': vertical(im_wide),
+    '1080x1350': post(),
+    '1080x1080': square(),
+}
+for _name, _size in SIZES:
+    _im = _outputs[_name]
+    assert _im.size == _size, f'{_name}: المقاس اللي اتولد {_im.size} مش {_size}'
+    _im = muzzle_fx(_im, LOGO_BOX[_name])
+    _outputs[_name] = _im
+    _im.save(OUT + f'_{_name}.png')
+    _bx, _by, _bw, _bh = LOGO_BOX[_name]
+    print(f'logo {OUT}_{_name}.png {_bx},{_by},{_bw},{_bh}')
 _d = ImageDraw.Draw(Image.new('RGB', (10, 10)))
 print('ok', OUT, 'hadith lines:', len(wrap(_d, HADITH, ImageFont.truetype(NASKH, STYLE['had']), STYLE['content_w'])))

@@ -51,13 +51,17 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 
 ## Covers — one generator (tools/covers/mk_cover_band.py)
 
-كل المقاسات من نفس التصميم (الكادر الدهبي والباند) ومن نفس المولّد:
-
-- ١٢٨٠×٧٢٠ — غلاف يوتيوب.
-- ١٠٨٠×١٩٢٠ — غلاف الريل والستوري والتيك توك والشورتس.
-- ١٠٨٠×١٣٥٠ — كارت الصفحة وبوستاتها (٤:٥).
-- ١٠٨٠×١٠٨٠ — المربّع (الجروبات وواتساب).
-- أي غلاف جديد لازم يطلع من المولّد ده، وممنوع تصميم جديد أو تعديل على غلاف معتمد.
+- أي تصميم أو غلاف بيطلع مننا بيطلع بأربع مقاسات، من نفس المولّد (`tools/covers/mk_cover_band.py`)، ونفس التصميم في الأربعة — نفس الترتيب ونفس أوزان المسافات، ومقاس الخط بيتظبط على مساحة كل مقاس:
+  - ١٢٨٠×٧٢٠ — غلاف يوتيوب.
+  - ١٠٨٠×١٩٢٠ — ريلز / ستوري / تيك توك / شورتس.
+  - ١٠٨٠×١٣٥٠ — كارت صفحة فيسبوك (٤:٥).
+  - ١٠٨٠×١٠٨٠ — مربّع (جروبات وواتساب).
+- ممنوع أي مقاس يتعمل برّه المولّد، وممنوع مقاس يطلع لوحده: التوليد بيطلع الأربعة مع بعض أو مفيش.
+- اللوجو هو ملفه الأصلي بنسبته، بالمدفع والعجل برّه الحلقة — ممنوع قص، ممنوع ماسك، وممنوع إعادة رسم.
+- مفيش سطر نسبة (حديث/آية) إلا بنص مطابق لنص موثّق في `tools/covers/verified-texts.json` بنفس المصدر. مفيش نص موثّق = مفيش سطر نسبة. الحارس في المولّد بيفرضها: نص مش في الملف أو مصدر مختلف أو نص بلا مصدر أو مصدر بلا نص = رفض قبل ما يطلع أي ملف، والاختبار السلبي في preflight بيثبت الرفض.
+- العدّاد لازم يبقى الجملة كاملة: «باقي ٣٦ يوم» — «باقي» + رقم + «يوم».
+- **المدفع بيضرب في كل غلاف** (قاعدته، ١ يناير ٢٠٢٧: «مش المدفع بيضرب»). المدفع في اللوجو ساكن، فالمولّد بيرسم ضربة عند فم الماسورة: هالة + أشعة + حلقة صدمة + دخان خفيف بيتصاعد، على محور الماسورة (٢٠٨°)، حوالين اللوجو مش فوقه ومش جوّاه. الفلاش بيتولد في المولّد نفسه — ممنوع صورة جاهزة، وممنوع تعديل على ملف اللوجو، وممنوع لوجو من غير ضربة. **الشكل المعتمد هو الفلاش الخفيف** (اختياره، ١ يناير ٢٠٢٧: «هاديه» ثم «احسن» على `cover-37-light`): هالة وأشعة قصيرة ودخان خفيف، مفيش حلقة صدمة ساطعة. مفيش خيار تاني في الكود: لا نسخة أقوى ولا بارامتر للشكل، و`COVER_MUZZLE_FX=off` موجود للاختبار السلبي بس. الفحص بيقيس لمعان الفم بالبكسل في الأربع مقاسات (الخفيف ~١٣٣، من غير ضربة ~٨٤، الحد ١١٠).
+- رقم أي عيّنة بتتعرض عليه = رقم الشاشة في اللحظة اللي بتتعرض فيها. رقم أي غلاف رايح لسلوت نشر = رقم السلوت (مغرب القاهرة). الاتنين صح، وكل واحد في وقته — والفرق بينهم يوم واحد بيتحسب، مش بيتخمّن.
 
 ## Language
 
@@ -104,7 +108,9 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 
 ## Covers
 
-- Every cover is 1280×720: a rounded gold frame with diamond corners, and the whole content sits inside a vertical 9:16 band (360×640) in the middle of the frame.
+- Every cover comes in four sizes from the one generator, never one size on its own: 1280×720 (YouTube), 1080×1920 (reels / Shorts / TikTok / story), 1080×1350 (Facebook page card, 4:5), and 1080×1080 (square, groups and WhatsApp). Same design in all four, and a size made outside the generator is a defect.
+- The cannon fires in every cover: the generator draws a muzzle flash on the barrel axis, around the logo and not over it. The approved look is the light flash he picked on 1 Jan 2027 (halo, short rays, faint smoke, no bright shock ring), and the code carries no second option. The flash comes from the generator itself, never from a pasted image and never from editing the logo file, and a render without it fails the pixel check in preflight.
+- A sample shown to him carries the number on screen at that moment; a cover headed for a publish slot carries that slot's number (Cairo maghrib). Both are right, each at its own time.
 - Inside the band, top to bottom: the logo, the hook on two lines, a gold divider, the ayah or hadith with full diacritics from the source, the source line, «X يوم على رمضان ٢٠٢٧», and the link.
 - The same file cropped to the band and scaled to 1080×1920 is the vertical Short frame. The band is exactly 9:16, so that crop is exact and the frame is not drawn twice.
 - The number is not the design; the hook and the quoted text carry it. A counter-only cover is a defect.
