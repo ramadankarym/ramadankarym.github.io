@@ -78,6 +78,18 @@ function runGuard(id, title, cmd, args) {
   }
 }
 
+// حارس «لازم يفشل»: بيتأكد إن الفحص بيمسك العيب فعلًا، مش إنه بيرجع 0 بس.
+function runGuardExpectFail(id, title, cmd, args) {
+  try {
+    execFileSync(cmd, args, { cwd: ROOT, stdio: 'pipe', encoding: 'utf8' });
+    add(id, title, false, ['الفحص طلع أخضر على حالة مكسورة — يعني مش بيمسك العيب']);
+  } catch (e) {
+    const out = `${e.stdout || ''}${e.stderr || ''}`.trim();
+    if (e.status === 1) add(id, title, true);
+    else add(id, title, false, out.split('\n').filter(Boolean).slice(0, 12));
+  }
+}
+
 if (!PAGES_ONLY) {
   runGuard('share-wa', 'سطر زر واتساب في كل صفحة', process.execPath, ['tools/share/apply.mjs', '--check']);
   runGuard('countdown', 'رقم العدّاد المخبوز = المحسوب من countdown-core.js', process.execPath, ['tools/static/check-countdown.mjs']);
@@ -109,8 +121,21 @@ if (!PAGES_ONLY) {
   // قاعدة حمادة ١ يناير ٢٠٢٧: الدليل قبل الكلام. الفحص بيمسك كلمة «شغال/تمام/خلص»
   // في سطر من غير لينك أو رقم تشغيل أو sha أو مسار سكرين، وبيتأكد إن سطر
   // [evidence] في وصف الـPR فيه دليل حقيقي مش كلمة.
-  runGuard('claim-check-selftest', 'فحص الدليل قبل الكلام (ادعاء من غير دليل)', process.execPath,
+  // الـself-test لوحده مش كفاية: العيب اللي عدّى في #402 كان `require` جوه ESM،
+  // والـself-test بيرجع قبل السطر اللي فيه require. فالحارس بيشغّل **استدعاء
+  // حقيقي** على fixture، وحالة مكسورة لازم تفشل، وحالة سليمة لازم تعدّي.
+  runGuard('claim-check-selftest', 'فحص الدليل قبل الكلام (اختبار الوحدات)', process.execPath,
     ['tools/reports/claim-check.mjs', '--self-test']);
+  runGuard('claim-check-real-ok', 'claim-check: ملف فيه دليل بيعدّي (استدعاء حقيقي)', process.execPath,
+    ['tools/reports/claim-check.mjs', 'tools/reports/fixtures/claim-ok.md']);
+  runGuardExpectFail('claim-check-real-bad', 'claim-check: ادعاء من غير دليل بيتمسك (استدعاء حقيقي)',
+    process.execPath, ['tools/reports/claim-check.mjs', 'tools/reports/fixtures/claim-bad.md']);
+  runGuardExpectFail('claim-check-evidence-section', 'claim-check: [evidence] تحت مش بيغطي ادعاءً فوقه',
+    process.execPath, ['tools/reports/claim-check.mjs', 'tools/reports/fixtures/claim-bad-but-evidence-section.md']);
+  runGuard('claim-check-pr-ok', 'claim-check: وصف PR فيه [evidence] بدليل بيعدّي', process.execPath,
+    ['tools/reports/claim-check.mjs', '--pr-body', 'tools/reports/fixtures/pr-body-ok.md']);
+  runGuardExpectFail('claim-check-pr-bad', 'claim-check: [evidence] من غير دليل بيتمسك', process.execPath,
+    ['tools/reports/claim-check.mjs', '--pr-body', 'tools/reports/fixtures/pr-body-no-evidence.md']);
   runGuard('errorlog-summary', 'ملخص ERROR-LOG مطابق لبنوده (مش رقم مكتوب بإيد)', process.execPath, ['tools/errorlog/summary.mjs', '--check']);
   runGuard('errorlog-summary-selftest', 'مولّد ملخص ERROR-LOG بيمسك العدّ الغلط (fixture)', process.execPath, ['tools/errorlog/summary.mjs', '--self-test']);
   runGuard('slot-date-selftest', 'حساب «ليلة السلوت» بيمسك الرن اللي بعد نص الليل (fixture)', process.execPath, ['tools/lib/slot-date.mjs', '--self-test']);

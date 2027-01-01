@@ -3,6 +3,9 @@
 // «اللي يوصل لحمادة يا إما قرار مش ليه بديل، يا إما حاجة خلصت وجاهزة.
 //  أي مشكلة بنصلحها بنفسنا مبتوصلوش.» والسبب: «إحنا كل يوم بنلاقي مشاكل».
 //
+// قرار (١ يناير ٢٠٢٧): الدليل لازم يكون **في نفس سطر الادعاء**. سطر [evidence]
+// في آخر الوصف مش بيغطي ادعاءً فوقه — الحارس بيتأكد من الاتنين كل واحد لوحده.
+//
 // الفحص ده بيمسك الحالة اللي زعّلته بالظبط: كلمة «شغال» أو «تمام» أو «خلص»
 // في سطر من غير دليل (لينك، رقم تشغيل، مسار سكرين، أو sha). مفيش فحص يقدر
 // يحكم «ده قرار ولا مشكلة» — الحكم ده إنساني — بس الدليل ميكانيكي وبيتفحص.
@@ -12,6 +15,8 @@
 //   node tools/reports/claim-check.mjs --pr-body <file>  وصف PR (بيتأكد من [evidence])
 //   node tools/reports/claim-check.mjs --self-test
 // كود الخروج: 0 سليم · 1 فيه ادعاء من غير دليل
+
+import { readFileSync } from 'node:fs';
 
 const CLAIMS = ['شغال', 'تمام', 'خلص', 'خلصت', 'اتعمل', 'اتصلح', 'نجح', 'نجحت', 'بيمسك', 'مظبوط', 'زي الفل'];
 const EVIDENCE = [
@@ -67,8 +72,7 @@ function main() {
   const prBody = args[0] === '--pr-body';
   const file = prBody ? args[1] : args[0];
   if (!file) { console.error('الاستخدام: claim-check.mjs <file> | --pr-body <file> | --self-test'); process.exit(2); }
-  const fs = require('node:fs');
-  const text = fs.readFileSync(file, 'utf8');
+  const text = readFileSync(file, 'utf8');
 
   let bad = 0;
   if (prBody) {
