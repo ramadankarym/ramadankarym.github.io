@@ -268,7 +268,7 @@ function selfTest() {
   ok('خطأ تاني مش توثيق', classifyAuthError('quota exceeded') === '');
   ok('القناة المطابقة بتعدي', channelMatches('رمضان كريم', 'رمضان كريم'));
   ok('اختلاف التشكيل بيتجاهل', channelMatches('رمضان كريم', 'رَمَضَان كريم'));
-  ok('قناة تانية بتترفض', !channelMatches('رمضان كريم', 'Hamada Zakaria'));
+  ok('قناة تانية بتترفض', !channelMatches('رمضان كريم', 'قناة تانية'));
   ok('من غير قناة متوقعة مفيش تحقق', channelMatches('', 'أي حاجة'));
   const md = buildMetadata({ title: 't', privacy: 'unlisted' });
   ok('الميتاداتا unlisted افتراضي', md.status.privacyStatus === 'unlisted');
