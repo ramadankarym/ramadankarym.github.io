@@ -264,11 +264,73 @@ def check_license(p):
 
 LIBRARY = ROOT / "tools/images/library.json"
 
+# قرار ١ يناير ٢٠٢٧: props/الرؤية **warn** لحد ما المكتبة توصل ٢٠ صورة مفحوصة،
+# وبعدها **block** أوتوماتيك. مفيش «warn أسبوع» ومفيش «ارفض كل حاجة».
+PROPS_BLOCK_MIN_IMAGES = 20
+
+sys.path.insert(0, str(ROOT / "tools"))
+import props as propscheck      # noqa: E402
+import vision as visionmod      # noqa: E402
+
+
+def props_gate(p, declared_props=None, declared_drinks=None):
+    """بيفحص الصورة بالرؤية + الإعلان لو موجود. بيرجّع dict يتسجل في المكتبة."""
+    problems = []
+    if declared_props is not None:
+        problems += propscheck.check_slide(
+            {"key": Path(p).name, "props": declared_props,
+             "drinks": declared_drinks if declared_drinks is not None else []})
+    if problems:
+        return {"verdict": "block", "problems": problems, "warnings": [],
+                "provider": None, "detections": []}
+    v = visionmod.provider_from_env()
+    if getattr(v, "status", "unavailable") == "missing_dependency":
+        return {"verdict": "block", "problems": ["طبقة الرؤية متوقّعة بس مش قادرة تشتغل: "
+                                                + str(getattr(v, "_error", ""))],
+                "warnings": [], "provider": getattr(v, "name", None), "detections": []}
+    if getattr(v, "status", "unavailable") != "ready":
+        return {"verdict": "unchecked", "problems": [],
+                "warnings": ["مفيش مزوّد رؤية — الصورة متسجلتش بالحكم الآلي"],
+                "provider": None, "detections": []}
+    res = propscheck.check_image(p, declared_drinks or [], v)
+    if res["status"] != "ready":
+        return {"verdict": "unchecked", "problems": [],
+                "warnings": [f"الرؤية ما اشتغلتش: {res.get('error')}"],
+                "provider": res.get("provider"), "detections": []}
+    verdict = "block" if res["problems"] else ("warn" if res["warnings"] else "clean")
+    return {"verdict": verdict, "problems": res["problems"],
+            "warnings": res["warnings"], "provider": res.get("provider"),
+            "detections": [{"label": t["label"], "score": t["score"]}
+                           for t in (res.get("tags") or [])[:12]]}
+
+
+def props_verdict_errors(entry, library_size):
+    """حكم props لصورة في المكتبة: block دايمًا، وwarn بقى block بعد ٢٠ صورة."""
+    pg = (entry or {}).get("props") or {}
+    verdict = pg.get("verdict")
+    if verdict == "block":
+        return list(pg.get("problems") or ["props مرفوضة"])
+    if verdict == "warn" and library_size >= PROPS_BLOCK_MIN_IMAGES:
+        return [f"props warn واتحوّل block (المكتبة {library_size} صورة ≥ {PROPS_BLOCK_MIN_IMAGES}): "
+                + " · ".join(pg.get("warnings") or [])]
+    return []
+
 
 def load_library():
+    """المكتبة ممكن تكون فاضية (ملف ٠ بايت) — ده مش خطأ، دي مكتبة لسه ما اتملتش."""
     if not LIBRARY.exists():
         return {"images": {}}
-    return json.loads(LIBRARY.read_text(encoding="utf-8"))
+    raw = LIBRARY.read_text(encoding="utf-8").strip()
+    if not raw:
+        return {"images": {}}
+    try:
+        lib = json.loads(raw)
+    except json.JSONDecodeError:
+        return {"images": {}}
+    if not isinstance(lib, dict):
+        return {"images": {}}
+    lib.setdefault("images", {})
+    return lib
 
 
 def check_in_library(p):
@@ -376,9 +438,62 @@ def self_test():
     return 0 if not fail else 1
 
 
+def main_intake_one(p, master, a):
+    """يدخل صورة واحدة المكتبة — نفس المنطق للفردي وللمجلد."""
+    errs = []
+    if not str(a.source or "").strip():
+        errs.append("--source مطلوب (مصدر الصورة)")
+    if not str(a.license or "").strip():
+        errs.append("--license مطلوب (رخصة الصورة)")
+    if not str(a.checked_by or "").strip():
+        errs.append("--checked-by مطلوب (مين فحص الصورة)")
+    try:
+        img = Image.open(p)
+    except Exception as exc:
+        print(f"✗ {p.name}: مش مقروءة ({exc})")
+        return 1
+    logo_errs, score, box = check_logo(img, master)
+    errs += logo_errs
+    if box and not logo_errs:
+        errs += check_margins(img, box)
+    if errs:
+        print(f"✗ {p.name} — مرفوضة ومش هتدخل المكتبة:")
+        for e in errs:
+            print(f"   - {e}")
+        return 1
+    lib = load_library()
+    h = sha256(p)
+    src_json = p.with_suffix(p.suffix + ".src.json")
+    declared = {}
+    if src_json.exists():
+        try:
+            declared = json.loads(src_json.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            declared = {}
+    pg = props_gate(p, declared.get("props"), declared.get("drinks"))
+    if pg["verdict"] == "block":
+        print(f"✗ {p.name} — props مرفوضة ومش هتدخل المكتبة:")
+        for e in pg["problems"]:
+            print(f"   - {e}")
+        return 1
+    lib.setdefault("images", {})[h] = {
+        "file": p.name, "source": a.source, "license": a.license,
+        "checked_by": a.checked_by, "checked_at": __import__("datetime").date.today().isoformat(),
+        "checks": ["logo_full_with_cannon", "logo_aspect", "margins", "props_vision"],
+        "props": pg,
+        "people": "لا يوجد أشخاص" if True else "",
+    }
+    LIBRARY.write_text(json.dumps(lib, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"✓ {p.name} دخلت المكتبة (بصمة {h[:12]}) — تطابق اللوجو {score:.2f}")
+    return 0
+
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--intake")
+    ap.add_argument("--intake-dir", help="يدخل كل صور مجلد (باقة) المكتبة مرة واحدة")
     ap.add_argument("--verify")
     ap.add_argument("--source")
     ap.add_argument("--license")
@@ -389,46 +504,56 @@ def main():
         return self_test()
     master = Image.open(MASTER)
 
+    if a.intake_dir:
+        # قرار ١ يناير ٢٠٢٧: المكتبة بتتملي لوحدها من كل باقة داخلة — مش بالإيد.
+        if not str(a.source or "").strip() or not str(a.license or "").strip() \
+                or not str(a.checked_by or "").strip():
+            print("✗ --intake-dir محتاج --source و--license و--checked-by", file=sys.stderr)
+            return 2
+        targets = [q for q in sorted(Path(a.intake_dir).rglob("*"))
+                   if q.suffix.lower() in IMG_EXT]
+        entered = skipped = rejected = 0
+        for q in targets:
+            lib = load_library()
+            if sha256(q) in lib.get("images", {}):
+                skipped += 1
+                continue
+            a.intake = str(q)
+            rc = main_intake_one(q, master, a)
+            if rc == 0:
+                entered += 1
+            else:
+                rejected += 1
+        print(f"intake: {entered} دخلوا · {skipped} كانوا موجودين · {rejected} مرفوضين "
+              f"(المكتبة {len(load_library().get('images', {}))} صورة)")
+        return 0 if rejected == 0 else 1
+
     if a.intake:
-        p = Path(a.intake)
-        errs = []
-        if not str(a.source or "").strip():
-            errs.append("--source مطلوب (مصدر الصورة)")
-        if not str(a.license or "").strip():
-            errs.append("--license مطلوب (رخصة الصورة)")
-        if not str(a.checked_by or "").strip():
-            errs.append("--checked-by مطلوب (مين فحص الصورة)")
-        try:
-            img = Image.open(p)
-        except Exception as exc:
-            print(f"✗ {p.name}: مش مقروءة ({exc})")
-            return 1
-        logo_errs, score, box = check_logo(img, master)
-        errs += logo_errs
-        if box and not logo_errs:
-            errs += check_margins(img, box)
-        if errs:
-            print(f"✗ {p.name} — مرفوضة ومش هتدخل المكتبة:")
-            for e in errs:
-                print(f"   - {e}")
-            return 1
-        lib = load_library()
-        h = sha256(p)
-        lib.setdefault("images", {})[h] = {
-            "file": p.name, "source": a.source, "license": a.license,
-            "checked_by": a.checked_by, "checked_at": __import__("datetime").date.today().isoformat(),
-            "checks": ["logo_full_with_cannon", "logo_aspect", "margins"],
-            "people": "لا يوجد أشخاص" if True else "",
-        }
-        LIBRARY.write_text(json.dumps(lib, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"✓ {p.name} دخلت المكتبة (بصمة {h[:12]}) — تطابق اللوجو {score:.2f}")
-        return 0
+        return main_intake_one(Path(a.intake), master, a)
 
     if a.verify:
         targets = [q for q in sorted(Path(a.verify).rglob("*")) if q.suffix.lower() in IMG_EXT]
+        lib = load_library().get("images", {})
+        lib_size = len(lib)
         bad = 0
+        warned = 0
         for q in targets:
             errs = check_in_library(q)
+            entry = lib.get(sha256(q))
+            if errs and lib_size < PROPS_BLOCK_MIN_IMAGES:
+                # المكتبة لسه صغيرة: الصورة اللي مش مسجّلة = تحذير، مش رفض.
+                # بعد ٢٠ صورة بقى الرفض هو القاعدة.
+                warned += 1
+                print(f"⚠ {q.name}: مش مسجّلة في المكتبة (المكتبة {lib_size} صورة — "
+                      f"warn لحد {PROPS_BLOCK_MIN_IMAGES})")
+                errs = []
+            if not errs:
+                errs = props_verdict_errors(entry, lib_size)
+            pg = (entry or {}).get("props") or {}
+            if not errs and pg.get("verdict") == "warn":
+                warned += 1
+                print(f"⚠ {q.name}: props warn (المكتبة {lib_size} صورة — warn لحد "
+                      f"{PROPS_BLOCK_MIN_IMAGES})")
             if errs:
                 bad += 1
                 print(f"✗ {q.name}")
@@ -436,7 +561,8 @@ def main():
                     print(f"   - {e}")
             else:
                 print(f"✓ {q.name}")
-        print(f"بوابة الصور: {len(targets) - bad}/{len(targets)} من مكتبة الصور المفحوصة")
+        print(f"بوابة الصور: {len(targets) - bad}/{len(targets)} من مكتبة الصور المفحوصة "
+              f"(المكتبة {lib_size} صورة · {warned} تحذير props)")
         return 0 if bad == 0 else 1
 
     print("الاستخدام: --intake <img> --source .. --license .. --checked-by .. | --verify <dir> | --self-test", file=sys.stderr)
