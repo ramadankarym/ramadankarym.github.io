@@ -119,6 +119,8 @@ if (!PAGES_ONLY) {
   runGuard('logo-presentation-selftest', 'حارس عرض اللوجو بيمسك القص والرابط المطلق (fixture)', process.execPath, ['tools/logo/presentation.mjs', '--self-test']);
   runGuard('logo-generator', 'مولّد اللوجو: كل مشتق معتمد مطابق لبصمته ومش أفتح من الماستر', 'python3', ['tools/logo/build.py', '--check']);
   runGuard('logo-generator-selftest', 'مولّد اللوجو بيمسك المشتق المختلف والأيقونة بلا إدراج (fixture)', 'python3', ['tools/logo/build.py', '--self-test']);
+  // قاعدة حمادة ١ يناير ٢٠٢٧: اللوجو في الأركان + ضربة المدفع مع «رمضان كريم».
+  runGuard('cannon-signoff-selftest', 'ضربة المدفع بتظهر عند الفم وبتختفي بعد وقتها واللوجو في الأركان (fixture)', 'python3', ['tools/reel/cannon_signoff.py', '--self-test']);
   runGuard('image-license', 'ترخيص الصور: ImageObject مستقل بالحقول الأربعة لكل صورة أساسية', process.execPath, ['tools/seo/image-license.mjs', '--check']);
 }
 
