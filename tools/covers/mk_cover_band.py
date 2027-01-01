@@ -256,10 +256,12 @@ def muzzle_fx(im, box):
     import math
     from PIL import ImageFilter
 
-    _mode = (os.environ.get('COVER_MUZZLE_FX') or 'full').lower()
-    if _mode in ('off', '0', 'no'):
+    # الافتراضي هو الفلاش الخفيف اللي حمادة اختاره (١ يناير ٢٠٢٧: «هاديه» ثم «احسن»).
+    # مفيش خيار تاني في الكود: مفيش نسخة أقوى ومفيش بارامتر للشكل.
+    # COVER_MUZZLE_FX=off موجود للاختبار السلبي في preflight بس — مش خيار تصميم.
+    if (os.environ.get('COVER_MUZZLE_FX') or '').lower() in ('off', '0', 'no'):
         return im
-    k = 0.62 if _mode == 'light' else 1.0
+    k = 0.62
 
     x, y, w, h = box
     L = float(w)
@@ -279,7 +281,7 @@ def muzzle_fx(im, box):
         d.ellipse((mx - r, my - r, mx + r, my + r), fill=(255, 228, 162, a))
     for j in range(7):
         ang = axis + math.radians((j - 3) * 13)
-        ln = L * (0.16 + 0.09 * ((j % 3) / 2)) * (0.72 if _mode == 'light' else 1.0)
+        ln = L * (0.16 + 0.09 * ((j % 3) / 2)) * 0.72
         wd = max(3.0, L * 0.023)
         x2, y2 = mx + math.cos(ang) * ln, my + math.sin(ang) * ln
         px, py = -math.sin(ang) * wd, math.cos(ang) * wd
@@ -288,7 +290,7 @@ def muzzle_fx(im, box):
     rr = L * 0.145
     d.ellipse((mx - rr, my - rr, mx + rr, my + rr),
               outline=(255, 240, 200, int(150 * k)), width=max(2, int(L * 0.013)))
-    cr = L * 0.062 * (0.8 if _mode == 'light' else 1.0)
+    cr = L * 0.062 * 0.8
     d.ellipse((mx - cr, my - cr, mx + cr, my + cr), fill=(255, 253, 245, 255))
     d.ellipse((mx - cr * 1.55, my - cr * 1.55, mx + cr * 1.55, my + cr * 1.55),
               fill=(255, 232, 172, int(165 * k)))

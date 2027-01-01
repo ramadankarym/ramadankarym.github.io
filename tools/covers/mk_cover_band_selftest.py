@@ -153,9 +153,10 @@ with tempfile.TemporaryDirectory(prefix="cover_geom_") as gtmp:
 # ---- ضربة المدفع: الفلاش لازم يبان عند فم الماسورة، والفحص لازم يمسك غيابه ----
 # القاعدة (حمادة، ١ يناير ٢٠٢٧): «مش المدفع بيضرب». الفلاش بيتولد في المولّد،
 # والفحص بيقيس اللمعان عند فم الماسورة جوّه دايرة ٠.١٠×عرض اللوجو.
-# الفرق مقيس: بالفلاش متوسط اللمعان ~١٧١، وبدونه ~٨٤ (المدفع الدهبي نفسه فيه
-# بريق فاتح، فالمقاس على المتوسط مش على أقصى بكسل). الحد ١٣٠ في النص.
-FLASH_MIN_MEAN = 130.0
+# الفرق مقيس: بالفلاش الخفيف متوسط اللمعان ~١٣٣، وبدونه ~٨٤ (المدفع الدهبي نفسه
+# فيه بريق فاتح، فالمقاس على المتوسط مش على أقصى بكسل). الحد ١١٠ في النص،
+# فبينه وبين الحالتين مسافة متساوية تقريبًا.
+FLASH_MIN_MEAN = 110.0
 MUZZLE = (0.703, 0.766)
 
 
@@ -178,10 +179,13 @@ def _flash_mean(im, box):
 
 
 with tempfile.TemporaryDirectory(prefix="cover_flash_") as ftmp:
-    for mode, want_pass in (("full", True), ("off", False)):
+    # "default" = الرندر العادي من غير أي متغير، "off" = الاختبار السلبي.
+    for mode, want_pass in (("default", True), ("off", False)):
         base = Path(ftmp) / mode
         env = dict(os.environ)
-        env["COVER_MUZZLE_FX"] = mode
+        env.pop("COVER_MUZZLE_FX", None)
+        if mode == "off":
+            env["COVER_MUZZLE_FX"] = "off"
         r = subprocess.run([sys.executable, str(GEN), *GOOD[:2], GOOD[2], "",
                             "باقي ٣٦ يوم", ON, str(base)],
                            capture_output=True, text=True, env=env)

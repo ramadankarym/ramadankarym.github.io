@@ -60,7 +60,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - اللوجو هو ملفه الأصلي بنسبته، بالمدفع والعجل برّه الحلقة — ممنوع قص، ممنوع ماسك، وممنوع إعادة رسم.
 - مفيش سطر نسبة (حديث/آية) إلا بنص مطابق لنص موثّق في `tools/covers/verified-texts.json` بنفس المصدر. مفيش نص موثّق = مفيش سطر نسبة.
 - العدّاد لازم يبقى الجملة كاملة: «باقي ٣٦ يوم» — «باقي» + رقم + «يوم».
-- **المدفع بيضرب في كل غلاف** (قاعدته، ١ يناير ٢٠٢٧: «مش المدفع بيضرب»). المدفع في اللوجو ساكن، فالمولّد بيرسم ضربة عند فم الماسورة: هالة + أشعة + حلقة صدمة + دخان خفيف بيتصاعد، على محور الماسورة (٢٠٨°)، حوالين اللوجو مش فوقه ومش جوّاه. الفلاش بيتولد في المولّد نفسه — ممنوع صورة جاهزة، وممنوع تعديل على ملف اللوجو، وممنوع لوجو من غير ضربة. الفحص بيقيس لمعان الفم بالبكسل في الأربع مقاسات، و`COVER_MUZZLE_FX=off` لازم يخلّيه يفشل.
+- **المدفع بيضرب في كل غلاف** (قاعدته، ١ يناير ٢٠٢٧: «مش المدفع بيضرب»). المدفع في اللوجو ساكن، فالمولّد بيرسم ضربة عند فم الماسورة: هالة + أشعة + حلقة صدمة + دخان خفيف بيتصاعد، على محور الماسورة (٢٠٨°)، حوالين اللوجو مش فوقه ومش جوّاه. الفلاش بيتولد في المولّد نفسه — ممنوع صورة جاهزة، وممنوع تعديل على ملف اللوجو، وممنوع لوجو من غير ضربة. **الشكل المعتمد هو الفلاش الخفيف** (اختياره، ١ يناير ٢٠٢٧: «هاديه» ثم «احسن» على `cover-37-light`): هالة وأشعة قصيرة ودخان خفيف، مفيش حلقة صدمة ساطعة. مفيش خيار تاني في الكود: لا نسخة أقوى ولا بارامتر للشكل، و`COVER_MUZZLE_FX=off` موجود للاختبار السلبي بس. الفحص بيقيس لمعان الفم بالبكسل في الأربع مقاسات (الخفيف ~١٣٣، من غير ضربة ~٨٤، الحد ١١٠).
 - رقم أي عيّنة بتتعرض عليه = رقم الشاشة في اللحظة اللي بتتعرض فيها. رقم أي غلاف رايح لسلوت نشر = رقم السلوت (مغرب القاهرة). الاتنين صح، وكل واحد في وقته — والفرق بينهم يوم واحد بيتحسب، مش بيتخمّن.
 
 ## Language
@@ -109,7 +109,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 ## Covers
 
 - Every cover comes in four sizes from the one generator, never one size on its own: 1280×720 (YouTube), 1080×1920 (reels / Shorts / TikTok / story), 1080×1350 (Facebook page card, 4:5), and 1080×1080 (square, groups and WhatsApp). Same design in all four, and a size made outside the generator is a defect.
-- The cannon fires in every cover: the generator draws a muzzle flash (halo, rays, shock ring, light rising smoke) on the barrel axis, around the logo and not over it. The flash comes from the generator itself, never from a pasted image and never from editing the logo file, and a render without it fails the pixel check in preflight.
+- The cannon fires in every cover: the generator draws a muzzle flash on the barrel axis, around the logo and not over it. The approved look is the light flash he picked on 1 Jan 2027 (halo, short rays, faint smoke, no bright shock ring), and the code carries no second option. The flash comes from the generator itself, never from a pasted image and never from editing the logo file, and a render without it fails the pixel check in preflight.
 - A sample shown to him carries the number on screen at that moment; a cover headed for a publish slot carries that slot's number (Cairo maghrib). Both are right, each at its own time.
 - Inside the band, top to bottom: the logo, the hook on two lines, a gold divider, the ayah or hadith with full diacritics from the source, the source line, «X يوم على رمضان ٢٠٢٧», and the link.
 - The same file cropped to the band and scaled to 1080×1920 is the vertical Short frame. The band is exactly 9:16, so that crop is exact and the frame is not drawn twice.
