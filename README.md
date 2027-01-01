@@ -222,7 +222,7 @@
 
 خط إنتاج الريل اليومي **بايثون** في `reel/gen/` (مولّد الكروت) و`tools/pipeline/` (توقيتات الكلام من الصوت، خلط المطر، فحص الإسناد)، وقواعده في `reel/rules/`. مشروع **Remotion** اللي في ريبو البنية التحتية نموذج مرجعي، مش اللي بيشتغل.
 
-[الموقع](https://ramadankarym.github.io/) · [يوتيوب](https://www.youtube.com/@ramadankareem_eg) · [فيسبوك](https://www.facebook.com/RamadanKarym1448) · [المجموعة](https://www.facebook.com/groups/ramadankarem1) · [واتساب](https://chat.whatsapp.com/BnFgo6SITL71IDhUFScol3) · [تليجرام](https://t.me/ramadankarym_eg) · [تيك توك](https://www.tiktok.com/@ramadankarym) · [إنستجرام](https://www.instagram.com/ramadankarym2027/)
+[الموقع](https://ramadankarym.github.io/) · [يوتيوب](https://www.youtube.com/@ramadankareem_eg) · [فيسبوك](https://www.facebook.com/RamadanKarym1448) · [المجموعة](https://www.facebook.com/groups/ramadankarem1) · [واتساب](https://chat.whatsapp.com/BnFgo6SITL71IDhUFScol3) · [تليجرام](https://t.me/ramadankarym_eg) · [تيك توك](https://www.tiktok.com/@ramadankarym) · [إنستجرام](https://www.instagram.com/ramadankarym2027/) · [المدونة](https://ramadankareem2027.blogspot.com/)
 
 بعد أي تغيير في بنية الريبو: `node tools/readme-map.mjs` وبعدها كوميت لـ`docs/repo-map.svg` — التعديل بيتعمل في السكربت، مش في ملف الـSVG.
 
