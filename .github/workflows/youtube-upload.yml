@@ -1,0 +1,109 @@
+name: YouTube — فحص التوكن / رفع / حذف
+
+# الرفع على يوتيوب كان يدوي، والشورت بتاع ٢٧ ديسمبر ٢٠٢٦ ما اترفعش والفجوة كسرت
+# توزيع خلاصة Shorts. الـworkflow ده هو المسار الوحيد للرفع: بيتحقق من التوكن
+# واسم القناة الأول، وبيرفع **unlisted** افتراضيًا، وبيحذف بمعرّف الفيديو.
+#
+# الأمان:
+#   • `dry_run` افتراضي — مابيرفعش حاجة، بس بيتأكد من التوكن والقناة.
+#   • أي رفع أو حذف محتاج `confirm = yes` صريح، وإلا الـjob بيفشل.
+#   • التوكن بييجي من repo secrets، ومابيتطبعش في أي خطوة.
+#   • الحذف بيتحقق بعده إن الفيديو اختفى فعلًا.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry_run = فحص التوكن والقناة · upload = رفع · delete = حذف'
+        type: choice
+        options: [dry_run, upload, delete]
+        default: dry_run
+      file:
+        description: 'مسار الملف في الريبو (للرفع)'
+        required: false
+        default: 'reel/sting/cannon_sting_v3.mp4'
+      title:
+        description: 'عنوان الفيديو'
+        required: false
+        default: 'اختبار رفع — رمضان كريم'
+      description:
+        description: 'وصف الفيديو'
+        required: false
+        default: 'اختبار تقني للتوكن. هيتمسح بعد التأكد.'
+      privacy:
+        description: 'الخصوصية — الافتراضي unlisted'
+        type: choice
+        options: [unlisted, private, public]
+        default: unlisted
+      expect_channel:
+        description: 'اسم القناة المتوقع — لو مختلف، الرفع بيقف'
+        required: false
+        default: 'رمضان كريم'
+      video_id:
+        description: 'معرّف الفيديو (للحذف بس)'
+        required: false
+        default: ''
+      confirm:
+        description: 'اكتب yes لتأكيد أي رفع أو حذف'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: youtube-upload
+  cancel-in-progress: false
+
+jobs:
+  youtube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: اختبار الأداة (سالب، من غير شبكة)
+        run: node tools/youtube/upload.mjs --self-test
+
+      - name: تأكيد صريح لأي رفع أو حذف
+        if: inputs.mode != 'dry_run'
+        run: |
+          if [ "${{ inputs.confirm }}" != "yes" ]; then
+            echo "::error::mode=${{ inputs.mode }} محتاج confirm=yes — مفيش حاجة اتعملت."
+            exit 1
+          fi
+          echo "التأكيد موجود: ${{ inputs.mode }}"
+
+      - name: فحص التوكن والقناة (dry_run)
+        if: inputs.mode == 'dry_run'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: node tools/youtube/upload.mjs --dry-run --expect-channel "${{ inputs.expect_channel }}"
+
+      - name: رفع
+        if: inputs.mode == 'upload'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          node tools/youtube/upload.mjs --upload "${{ inputs.file }}" \
+            --title "${{ inputs.title }}" \
+            --description "${{ inputs.description }}" \
+            --privacy "${{ inputs.privacy }}" \
+            --expect-channel "${{ inputs.expect_channel }}"
+
+      - name: حذف
+        if: inputs.mode == 'delete'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: node tools/youtube/upload.mjs --delete "${{ inputs.video_id }}"
