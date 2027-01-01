@@ -208,6 +208,23 @@ class LogoDetector:
         self.tw, self.th = t.size
         self.tpl = Image.fromarray((_gold_map(t) * 255).astype("uint8"))
 
+    REFINE_STEPS = (-14, -12, -10, -8, -6, -4, -3, -2, 2, 3, 4, 6, 8, 10, 12, 14)
+
+    def _refine_scale(self, gm, cand, H, W):
+        """أعلى درجة حوالين مقياس مرشح (±١٤٪) — بتفرّق بين لوجو صغير ومفيش لوجو."""
+        _v, _x, _y, tw0 = cand
+        s0 = tw0 / float(self.tw)
+        best = 0.0
+        for k in self.REFINE_STEPS:
+            tw, th = int(self.tw * s0 * (1 + k / 100.0)), int(self.th * s0 * (1 + k / 100.0))
+            if tw < 20 or th >= H or tw >= W:
+                continue
+            t = np_asarray_resize(self.tpl, (tw, th))
+            if float(t.std()) < 0.05:
+                continue
+            best = max(best, float(_ncc_map(gm, t).max()))
+        return best
+
     def detect(self, frame_path):
         Image = self._Image
         im = Image.open(frame_path).convert("RGB")
@@ -239,6 +256,12 @@ class LogoDetector:
                 keep.append((v, x, y, tw))
 
         primary = keep[0][0]
+        # تدقيق المقياس: الشبكة الخشنة بتقفز من ٠٫٢٨ لـ٠٫٤، ومقياس اللوجو الحقيقي
+        # ممكن يقع بينهم. كوفر ١ يناير الرأسي (١٠٨٠×١٩٢٠) طلع ٠٫٣٩٩ عند ٠٫٤
+        # و٠٫٩١٤ عند ٠٫٣٦٤ — يعني اللوجو موجود والمدقق كان بيقوله «مفيش».
+        # التدقيق بيشتغل بس لما الدرجة تبقى قريبة من الحد، مش على كل فريم.
+        if self.PRESENT - 0.15 <= primary < self.PRESENT:
+            primary = max(primary, self._refine_scale(gm, keep[0], H, W))
         if primary < self.PRESENT:
             return 0, primary, keep[:3]
         dup_thr = max(self.DUP_ABS, self.DUP_REL * primary)
@@ -2445,6 +2468,11 @@ def check_slot_captions(pkg, manifest):
     حمادة بينشر الجروب بنفسه، فالنص لازم يوصله مع الباقة زي أي كابشن تاني.
     باقة ١ يناير ٢٠٢٧ وصلت من غير كابشن جروب، ومحدش خد باله غير قبل ميعاده
     بساعتين — والفحص ده بيمنع تكرارها.
+
+    وكمان: كل منصة معلنة في platforms لازم يكون ليها سلوت في delivery_items
+    بكابشن موجود ومش فاضي. الجروب وواتساب شرط ثابت بالاسم لأنهم سلوتات بإيد
+    حمادة وسهل ينسوا؛ وباقي المنصات بتتفحص من إعلان الباقة نفسها — فلو باقة
+    نهار معلنة إنستجرام ومفيهاش كابشن، بتفشل.
     """
     pkg = Path(pkg)
     details, ok = [], True
@@ -2471,10 +2499,48 @@ def check_slot_captions(pkg, manifest):
         if not text:
             ok = False
             details.append(f"{found[0].name}: فاضي — كابشن {label} مفيش فيه نص")
+    # كل منصة معلنة في الباقة لازم يكون ليها سلوت بكابشن حقيقي
+    platforms = [str(x) for x in (manifest.get("platforms") or [])]
+    items = manifest.get("delivery_items")
+    if platforms and items is None:
+        ok = False
+        details.append("الباقة معلنة منصات (" + "، ".join(platforms) + ") ومفيش delivery_items — "
+                       "مفيش سلوت معلن لكل منصة، فمفيش كابشن نتحقق منه")
+    elif platforms:
+        covered = {}
+        for it in items or []:
+            key = str(it.get("platform") or it.get("slot") or "").strip()
+            cf = it.get("caption_file")
+            if key and cf:
+                covered[key] = str(cf)
+        for pf in platforms:
+            cf = covered.get(pf)
+            if not cf:
+                ok = False
+                details.append(f"المنصة {pf} معلنة في الباقة ومفيش ليها سلوت بكابشن في delivery_items")
+                continue
+            f = pkg / cf
+            if not f.exists():
+                ok = False
+                details.append(f"{pf}: الكابشن المعلن {cf} مش موجود في الباقة")
+                continue
+            try:
+                txt = f.read_text(encoding="utf-8").strip()
+            except Exception as e:
+                ok = False
+                details.append(f"{pf}: {cf} مش مقروء — {e}")
+                continue
+            if not txt:
+                ok = False
+                details.append(f"{pf}: {cf} فاضي")
+        if ok:
+            details.append("كل منصة معلنة ليها كابشن موجود وفيه نص: " + "، ".join(platforms))
+
     if ok:
         details.append("كابشن الجروب وكابشن قناة واتساب موجودين وفيهم نص")
-    return Result("slotcaptions", "كابشن الجروب وقناة واتساب موجودين", ok, details,
-                  fix="اكتب الكابشنين في الباقة قبل التسليم: cap_2000_group.txt و cap_wa_channel.txt")
+    return Result("slotcaptions", "كابشن لكل سلوت معلن (الجروب وواتساب + كل منصة)", ok, details,
+                  fix="اكتب كابشن لكل سلوت معلن قبل التسليم: cap_2000_group.txt و cap_wa_channel.txt، "
+                      "وكل منصة في platforms لازم ليها سلوت في delivery_items بكابشن موجود")
 
 
 def check_reel_caption(pkg, manifest, opts):

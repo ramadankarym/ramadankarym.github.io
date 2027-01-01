@@ -1488,5 +1488,44 @@ case("الباقة من غير فيديو = مش منطبق (مش أحمر)",
      True, lambda: gate.check_clip_sources(Path("."), {**GOOD_MANIFEST, "files": [{"path": "card.png", "kind": "image"}]}).ok)
 
 
+# ---- كابشن لكل سلوت معلن: الجروب وواتساب ثابتين + كل منصة معلنة ----
+import tempfile as _tempfile
+
+_GRP, _WA = "cap_2000_group.txt", "cap_wa_channel.txt"
+
+
+def _slot_pkg(files, platforms, items):
+    d = Path(_tempfile.mkdtemp(prefix="gate_slot_"))
+    for name, text in files.items():
+        (d / name).write_text(text, encoding="utf-8")
+    m = {"platforms": platforms}
+    if items is not None:
+        m["delivery_items"] = items
+    return gate.check_slot_captions(d, m)
+
+
+_BOTH = {_GRP: "بوست الجروب", _WA: "قناة واتساب"}
+
+case("جروب + واتساب موجودين = PASS", True, lambda: _slot_pkg(_BOTH, [], None).ok)
+case("كابشن الجروب ناقص = FAIL", False, lambda: _slot_pkg({_WA: "قناة"}, [], None).ok)
+case("كابشن الجروب فاضي = FAIL", False, lambda: _slot_pkg({_GRP: "  ", _WA: "قناة"}, [], None).ok)
+case("كل منصة معلنة ليها سلوت بكابشن = PASS",
+     True, lambda: _slot_pkg({**_BOTH, "cap_ig.txt": "إنستجرام"},
+                             ["facebook_group", "instagram_reel"],
+                             [{"platform": "facebook_group", "caption_file": _GRP},
+                              {"platform": "instagram_reel", "caption_file": "cap_ig.txt"}]).ok)
+case("منصة معلنة من غير سلوت = FAIL",
+     False, lambda: _slot_pkg(_BOTH, ["facebook_group", "tiktok"],
+                              [{"platform": "facebook_group", "caption_file": _GRP}]).ok)
+case("منصات معلنة من غير delivery_items = FAIL",
+     False, lambda: _slot_pkg(_BOTH, ["facebook_group"], None).ok)
+case("سلوت بيشاور على كابشن مش موجود = FAIL",
+     False, lambda: _slot_pkg(_BOTH, ["tiktok"],
+                              [{"platform": "tiktok", "caption_file": "cap_missing.txt"}]).ok)
+case("slot بدل platform بيتقبل = PASS",
+     True, lambda: _slot_pkg({**_BOTH, "cap_tt.txt": "تيك توك"}, ["tiktok"],
+                             [{"slot": "tiktok", "caption_file": "cap_tt.txt"}]).ok)
+
+
 if __name__ == "__main__":
     sys.exit(main())
