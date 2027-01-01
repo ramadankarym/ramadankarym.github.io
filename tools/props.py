@@ -264,9 +264,22 @@ def judge_detections(tags, min_score=None):
         if _is_pouring(boxes.get("bottle"), boxes.get(cup_label)):
             blocks.append(f"كاشف: صب — «bottle» {bottle:.2f} فوق «{cup_label}» {cup_score:.2f} "
                           "(قزازة بتصب في كوب) — ممنوع في أي صورة، مهما كان المشروب")
+    # القزازة مع الشخص: نفس منطق المسافة (ملاحظة المراجع ٢ يناير) — الشخص بعيد
+    # في الكادر مش دليل صب. لو جنبها أو متداخل معاها = إيد ممكن تكون بتصب.
     if bottle >= DETECTOR_BOTTLE_SIGNAL and scores.get("person", 0.0) >= DETECTOR_PERSON_SIGNAL:
-        blocks.append(f"كاشف: «bottle» {bottle:.2f} مع «person» "
-                      f"{scores['person']:.2f} — إيد ممكن تكون بتصب، ممنوع")
+        near_person = False
+        if boxes.get("bottle"):
+            bw = float(boxes["bottle"][2])
+            for box in boxes_all.get("person", []):
+                gap = _box_gap(boxes["bottle"], box)
+                if gap is not None and (gap <= 0 or gap < bw):
+                    near_person = True
+                    break
+        else:
+            near_person = True
+        if near_person:
+            blocks.append(f"كاشف: «bottle» {bottle:.2f} مع «person» "
+                          f"{scores['person']:.2f} جنبها — إيد ممكن تكون بتصب، ممنوع")
     info = []
     if scores.get("person", 0.0) >= 0.50:
         # الناس ملاحظة مش تحذير: صور معتمدة فيها شخصين person 0.85/0.83.
