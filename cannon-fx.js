@@ -175,8 +175,19 @@
     }
   }
 
+  function canScroll() {
+    return document.documentElement.scrollHeight > window.innerHeight + 4;
+  }
+
   function onFirstScroll() {
     if (scrolled) return;
+    // صفحة قصيرة مفيش فيها سكرول أصلًا (404، الخصوصية، الشروط): مفيش «سكرول ويقف»،
+    // فاللوجو اللي في الشاشة الأولى بيضرب بعد نفس الوقفة — وإلا عمره ما هيضرب.
+    if (!canScroll()) {
+      scrolled = true;
+      start();
+      return;
+    }
     if (window.pageYOffset <= 0 && document.documentElement.scrollTop <= 0) return;
     scrolled = true;
     window.removeEventListener('scroll', onFirstScroll);
