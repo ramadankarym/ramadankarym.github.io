@@ -1912,5 +1912,31 @@ case("كاشف: تمر وكوب من غير قزازة = سليم", False, lambd
     {"label": "dates", "score": 0.5},
     {"label": "cup", "score": 0.7, "box": [0.3, 0.5, 0.1, 0.1]}])))
 
+
+# ---- الإعفاء البشري (قرار ٢ يناير ٢٠٢٧) ----
+def _hr_entry(**kw):
+    e = {"props": {"verdict": "block", "problems": ["كاشف: «bottle» 0.55"]}}
+    e["human_review"] = kw
+    return gate.library_verdict_errors(e, 310)
+
+
+_FULL = dict(by="Instinct (main) بمراجعة حمادة", at="2027-01-02",
+             reason="أغطية طواجن اتقروت bottle", evidence="مراجعة بصرية")
+
+case("إعفاء بشري كامل على صورة block = تعدّي", True, lambda: not _hr_entry(**_FULL))
+case("إعفاء بشري من غير اسم المراجع = أحمر",
+     False, lambda: not _hr_entry(**{**_FULL, "by": ""}))
+case("إعفاء بشري من غير سبب = أحمر",
+     False, lambda: not _hr_entry(**{**_FULL, "reason": " "}))
+case("إعفاء بشري من غير دليل = أحمر",
+     False, lambda: not _hr_entry(**{**_FULL, "evidence": ""}))
+case("إعفاء بشري على صورة تانية (بصمة تانية) ما بيسريش",
+     False, lambda: not gate.library_verdict_errors(
+         {"props": {"verdict": "block", "problems": ["x"]}}, 310))
+case("إعفاء بشري ما بيلغيش رفض الصورة نفسها لو الحكم block وفيه إعفاء كامل بس ناقص حقل",
+     False, lambda: not gate.library_verdict_errors(
+         {"props": {"verdict": "block", "problems": ["x"]},
+          "human_review": {"by": "x", "at": "2027-01-02"}}, 310))
+
 if __name__ == "__main__":
     sys.exit(main())

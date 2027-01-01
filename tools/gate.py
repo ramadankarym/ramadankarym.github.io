@@ -2179,10 +2179,37 @@ def library_verdict(lib, path):
     return lib.get(h)
 
 
+HUMAN_REVIEW_FIELDS = ("by", "at", "reason", "evidence")
+
+
+def human_review(entry):
+    """الإعفاء البشري المسجّل على الصورة، أو None.
+
+    قرار ٢ يناير ٢٠٢٧: الكاشف بيمسك الشكل مش الحاجة (مطحنة فلفل · أغطية طواجن
+    اتقروا قزايز)، فالعين اللي شافت الصورة تقدر تعفيها — **بشرط توثيق كامل**:
+    by (اسم المراجع) · at (التاريخ) · reason · evidence. مفيش إعفاء مجهول،
+    والإعفاء مربوط بالبصمة: الصورة لو اتغيّرت بتبقى بصمة تانية ومدخل تاني،
+    فالإعفاء بيسقط لوحده — الإعفاء للصورة مش للمسار.
+    """
+    hr = entry.get("human_review") if isinstance(entry, dict) else None
+    if not isinstance(hr, dict):
+        return None
+    if any(not str(hr.get(k) or "").strip() for k in HUMAN_REVIEW_FIELDS):
+        return None
+    return hr
+
+
 def library_verdict_errors(entry, lib_size):
     """block دايمًا · warn تحت ٢٠ صورة · من ٢٠ بقى block · مفيش حكم = أحمر."""
     if not entry:
         return ["مفيش حكم props مسجّل في المكتبة"]
+    hr = entry.get("human_review")
+    if isinstance(hr, dict):
+        missing = [k for k in HUMAN_REVIEW_FIELDS if not str(hr.get(k) or "").strip()]
+        if missing:
+            return ["إعفاء بشري ناقص (" + " · ".join(missing) + ") — مفيش إعفاء مجهول"]
+        if human_review(entry):
+            return []
     pg = entry.get("props") or {}
     verdict = pg.get("verdict")
     if verdict == "block":
@@ -2318,8 +2345,16 @@ def check_props(pkg, manifest):
         if problems:
             return Result("props", "props الصورة (ممنوع الخمر)", False, problems,
                           fix="بدّل الصورة أو ارفع حكمها في المكتبة")
-        return Result("props", "props الصورة (ممنوع الخمر)", True,
-                      [f"{len(imgs)} صورة في الباقة، كلها لها حكم props في المكتبة"])
+        exempt = []
+        for rel in imgs:
+            hr = human_review(library_verdict(lib, pkg / rel))
+            if hr:
+                exempt.append(f"{rel} — إعفاء بشري: {hr.get('by')} · {hr.get('reason')}")
+        details = [f"{len(imgs)} صورة في الباقة، كلها لها حكم props في المكتبة"]
+        if exempt:
+            details.append(f"إعفاء بشري مستخدم: {len(exempt)} صورة")
+            details += exempt
+        return Result("props", "props الصورة (ممنوع الخمر)", True, details)
     if problems:
         return Result("props", "props الصورة (ممنوع الخمر)", False, problems,
                       fix="شيل الـprop أو بدّل الصورة، والمشروب من القايمة المسموحة")

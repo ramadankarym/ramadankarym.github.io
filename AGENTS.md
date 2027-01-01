@@ -214,6 +214,7 @@ The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reel
 - No decorative or neutral picture. The image carries the meaning of the line it sits with: if the words say iftar, the picture shows sunset; if they say suhoor, the picture shows dawn. A pretty picture that says nothing about the line is a defect, and if no image carries the idea, the line changes, not the picture.
 - No bottle, and no pouring, whatever the drink. Pouring from a bottle into a glass reads as serving alcohol in any context, and so does a bottle standing beside a glass: the scene carries the meaning, not the object. Water and dates go on a warm home table, or in a glass that is already full. A plastic bottle with a brand label is banned on its own, because it is branding and it is not a table. (His rule, 2 Jan 2027.)
 - A bottle is a block in `props.py` at any confidence, and so is a bottle with a person in the frame: the detector reads the pouring hand as a signal, not just the object. (2 Jan 2027.)
+- A machine verdict can be overridden by a human who actually looked, but only with a full record in `library.json`: `human_review.by`, `.at`, `.reason`, `.evidence`. No anonymous exemption, and it shows in the gate log on every run. The exemption is tied to the image's hash, so a changed image loses it. (2 Jan 2027.)
 - The same image never appears in two different posts. A repeated picture is a repeat even when the words are new.
 
 ## Money
