@@ -104,6 +104,8 @@ if (!PAGES_ONLY) {
   runGuard('card-meta-slot', 'سطر مكان النزول في مكانه الثابت على الكارت', process.execPath, ['tools/quran/card-meta-test.mjs']);
   runGuard('logo-presentation', 'اللوجو: مفيش قص دايرة ومفيش صورة من رابط مطلق', process.execPath, ['tools/logo/presentation.mjs', '--check']);
   runGuard('logo-presentation-selftest', 'حارس عرض اللوجو بيمسك القص والرابط المطلق (fixture)', process.execPath, ['tools/logo/presentation.mjs', '--self-test']);
+  runGuard('logo-generator', 'مولّد اللوجو: كل مشتق معتمد مطابق لبصمته ومش أفتح من الماستر', 'python3', ['tools/logo/build.py', '--check']);
+  runGuard('logo-generator-selftest', 'مولّد اللوجو بيمسك المشتق المختلف والأيقونة بلا إدراج (fixture)', 'python3', ['tools/logo/build.py', '--self-test']);
   runGuard('image-license', 'ترخيص الصور: ImageObject مستقل بالحقول الأربعة لكل صورة أساسية', process.execPath, ['tools/seo/image-license.mjs', '--check']);
 }
 

@@ -195,7 +195,7 @@
   }
 
   /* ---------- اللوجو: قص دايري حقيقي على الصورة نفسها (cover)، من غير أي حدود ---------- */
-  function logoCircle(ctx, T, cx, cy, D, img, cut) {
+  function logoCircle(ctx, T, cx, cy, D, img, cut, full) {
     if (!img) {
       var R = D * 0.3;
       ctx.save();
@@ -206,10 +206,12 @@
     }
     var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
     if (!iw || !ih) return;
-    var k = Math.max(D / iw, D / ih);
+    /* full = لوجو البراند: بيتـرسم كامل بنسبة أبعاده، مفيش قص دايرة ولا cover
+       (الماسورة والعجل برة الدايرة). الأيقونات التانية بتفضل مقصوصة دايرة. */
+    var k = full ? Math.min(D / iw, D / ih) : Math.max(D / iw, D / ih);
     var dw = iw * k, dh = ih * k;
     ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, D / 2, 0, Math.PI * 2); ctx.clip();
+    if (!full) { ctx.beginPath(); ctx.arc(cx, cy, D / 2, 0, Math.PI * 2); ctx.clip(); }
     ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
     ctx.restore();
   }
@@ -403,7 +405,7 @@
     });
 
     // الهيدر: اللوجو، ثم لافتة المحل بمقاس الاسم نفسه، ثم المحافظة، ثم العنوان
-    logoCircle(ctx, T, cx, 200, 142, opt.logo || opt.brand, T.paper);
+    logoCircle(ctx, T, cx, 200, 142, opt.logo || opt.brand, T.paper, !opt.logo);
 
     // لافتة المحل: عرضها على مقاس الاسم عشان مفيش هواء حواليه
     var cityLine = placeLine(opt, X);
@@ -492,7 +494,7 @@
     ctx.beginPath(); ctx.moveTo(x0, 142); ctx.lineTo(x1, 142); ctx.stroke();
     ctx.restore();
 
-    logoCircle(ctx, T, cx, 208, 150, opt.logo || opt.brand, T.paper);
+    logoCircle(ctx, T, cx, 208, 150, opt.logo || opt.brand, T.paper, !opt.logo);
 
     brandName(ctx, opt.name || '', cx, 420, total - 30, T.ink, 208);
 
@@ -546,7 +548,7 @@
     // لوجو يمين، الاسم على شماله
     var logoSize = 224;
     var logoCx = W - EDGE - 84 - logoSize / 2;
-    logoCircle(ctx, T, logoCx, blockTop + blockH / 2, logoSize, opt.logo || opt.brand, T.green);
+    logoCircle(ctx, T, logoCx, blockTop + blockH / 2, logoSize, opt.logo || opt.brand, T.green, !opt.logo);
 
     var nameRight = logoCx - logoSize / 2 - 64;
     var nameMax = nameRight - (EDGE + 470);

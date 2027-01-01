@@ -1,7 +1,7 @@
 {
  "note": "نسخ مطابقة بايت-بايت من نسخ اللوجو اللي على الموقع. الأصل بيفضل في مكانه على الموقع، والكيت نسخة مقفولة للوكلاء. الماستر `master-2048.png` هو مصدر كل الأصول — أي تعديل على اللوجو يبدأ منه ويعيد توليد الباقي. لو اللوجو اتغير على الموقع، شغّل brand/check.py --logos — هيفشل لحد ما النسخ تتحدّث في نفس الـPR.",
  "logo_rule": "رسمة حمادة الأصلية: المدفع النحاسي والعجل برة الحلقة الذهبية. تُستخدم زي ما هي: ممنوع إعادة رسم، ثري دي، مد الماسورة، قص الحلقة، أو تلوين.",
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "files": [
   {
    "brand_path": "brand/assets/logo/master-2048.png",
@@ -87,8 +87,8 @@
    "brand_path": "brand/assets/logo/icon-logo-maskable-512.png",
    "source_path": "icon-logo-maskable-512.png",
    "role": "أيقونة maskable ٥١٢ بكسل (أندرويد)",
-   "bytes": 275364,
-   "sha256": "f0b9c55c6ad4657d4013f72ff163866ffb3235b1c5918cbc4878bc88055a72eb",
+   "bytes": 143795,
+   "sha256": "01267777e32fac2c9bc390ff4062e4a3ea8e9a31f6a664c55943324536645ed5",
    "width": 512,
    "height": 512
   },
@@ -96,8 +96,8 @@
    "brand_path": "brand/assets/logo/apple-touch-logo.png",
    "source_path": "apple-touch-logo.png",
    "role": "apple-touch-icon ١٨٠ بكسل",
-   "bytes": 67171,
-   "sha256": "cc7b9456cc48ea8c6ae24a07a0c062c6d1a0139143852d5cd94dd5158bcbb5f6",
+   "bytes": 41763,
+   "sha256": "59c5d511ee63bd6f850583f32162bf7b7c0bd0b195b7d4af1798b51bcc2a3aaf",
    "width": 180,
    "height": 180
   },

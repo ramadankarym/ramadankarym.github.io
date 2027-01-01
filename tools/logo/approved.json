@@ -1,0 +1,33 @@
+{
+ "note": "بصمات المشتقات المعتمدة. الفحص بيفشل لو أي ملف اتغيّر من غير اعتماد جديد، أو لو الماستر اتغيّر.",
+ "approved": "2027-01-01",
+ "master_sha256": "bae7f6e23d70422285aca0539fa006779ffe334026aef1f8920e4e93dc258f45",
+ "files": {
+  "1-logo-full-96.webp": "f412461ac025652f4dd68e732fa98aa64d3c5ac57f2ed78f665636f4f38a3b4e",
+  "2-logo-full-320.webp": "52c3e05ee718d65b4cfb6d5d9794587e8c5f29c250e2772f97db06bd7a7be27a",
+  "3-logo-full-640.webp": "25a579d4f327fef95ca78f6f63fb271b04762165184080ae11c8525dd551a60c",
+  "apple-touch-icon.png": "305c68269d791a41d40dc63f6a30c5a1ce2a31220dd8a398012ea3f29bdc8ef1",
+  "apple-touch-logo.png": "59c5d511ee63bd6f850583f32162bf7b7c0bd0b195b7d4af1798b51bcc2a3aaf",
+  "brand/assets/logo/1-logo-full-96.webp": "f412461ac025652f4dd68e732fa98aa64d3c5ac57f2ed78f665636f4f38a3b4e",
+  "brand/assets/logo/2-logo-full-320.webp": "52c3e05ee718d65b4cfb6d5d9794587e8c5f29c250e2772f97db06bd7a7be27a",
+  "brand/assets/logo/3-logo-full-640.webp": "25a579d4f327fef95ca78f6f63fb271b04762165184080ae11c8525dd551a60c",
+  "brand/assets/logo/apple-touch-logo.png": "59c5d511ee63bd6f850583f32162bf7b7c0bd0b195b7d4af1798b51bcc2a3aaf",
+  "brand/assets/logo/icon-logo-192.png": "9f2605ecd9f83e9cdeea15ca1f9c22b2e5c95072880bdd09be96727d52c23616",
+  "brand/assets/logo/icon-logo-32.png": "8e758c9bf5f6e94d350997a68e2f1fe05a9d712c243d76b8aae1715eead8b86e",
+  "brand/assets/logo/icon-logo-512.png": "32bb1723ede956755375dde23fa6d444a6a69e7e237688a747b9360df490fe0a",
+  "brand/assets/logo/icon-logo-maskable-192.png": "515252a1ecc8bb9fb5c8029c2e041b8f79a1ccfe5ef23c5f375406dcde9fcb3e",
+  "brand/assets/logo/icon-logo-maskable-512.png": "01267777e32fac2c9bc390ff4062e4a3ea8e9a31f6a664c55943324536645ed5",
+  "brand/assets/logo/logo-256.webp": "5a8aadd0d727d9da2ae29e6e18702f31197719c89b431ec025c3929298e85426",
+  "icon-192.png": "90e0d1963b09f9ce8f5df14e110ae1406ebbfcf2837e52046828ccc565f28f3c",
+  "icon-512.png": "129fb2c79b01a4b1d2e452fec4e7e876622d3f4598ef7c087db0ceded81b1fe9",
+  "icon-logo-192.png": "9f2605ecd9f83e9cdeea15ca1f9c22b2e5c95072880bdd09be96727d52c23616",
+  "icon-logo-32.png": "8e758c9bf5f6e94d350997a68e2f1fe05a9d712c243d76b8aae1715eead8b86e",
+  "icon-logo-512.png": "32bb1723ede956755375dde23fa6d444a6a69e7e237688a747b9360df490fe0a",
+  "icon-logo-maskable-192.png": "515252a1ecc8bb9fb5c8029c2e041b8f79a1ccfe5ef23c5f375406dcde9fcb3e",
+  "icon-logo-maskable-512.png": "01267777e32fac2c9bc390ff4062e4a3ea8e9a31f6a664c55943324536645ed5",
+  "icon-maskable-512.png": "e12da1efb8d7f19e2abe4a605d503efff3d5e671f60eac7d5a83b4c8d6cd64f4",
+  "logo-256.webp": "5a8aadd0d727d9da2ae29e6e18702f31197719c89b431ec025c3929298e85426",
+  "logo-96.webp": "4413e1107fde036221a5d3068c3a096ffeac759a5f5e3b767903ea86c0553459",
+  "tools/episode-frames/logo320.png": "5752a80104f1150e4c67e04e9cf6c0cdb34f9480d3e571606e1c6aadb8af4a51"
+ }
+}
