@@ -22,6 +22,7 @@ import { statusRefused, verdictFromPagePosts, reelCaption } from './reel-status.
 import { isInstagramKind } from './post-state-platform.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { slotDate } from '../tools/lib/slot-date.mjs';
 
 const FILE = 'schedule/posts.json';
 // Ids confirmed live against the Graph API, keyed by entry id. The bot's
@@ -515,7 +516,8 @@ async function diagnoseInstagram(pageId) {
 }
 
 async function checkToday(all, pageId, tz, now) {
- const today = cairoDate(now, tz);
+ // «ليلة السلوت»: رن بعد نص الليل بيفحص امبارح مش يوم لسه ما بدأش
+ const today = slotDate(new Date(now), 21);
  let bad = 0;
  for (const post of all) {
  if (!post || !post.when) continue;
