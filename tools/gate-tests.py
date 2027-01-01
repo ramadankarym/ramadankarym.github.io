@@ -451,7 +451,7 @@ import json as _json
 EXPECTED_CODES = ["files", "pkgdate", "pkgage", "pkgshape", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
-                  "refnums", "reelcaption", "endhold", "caplimit", "errorlog"]
+                  "refnums", "reelcaption", "endhold", "caplimit", "slotcaptions", "errorlog"]
 
 
 def _runner_codes():
@@ -1184,7 +1184,7 @@ case("باقة ٢٨ ديسمبر: files وpace منطبقين (كانوا موج
 
 case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة (ما عدا اللي دخل بعدها)", True,
      lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 30).date())
-                 for c in EXPECTED_CODES if c not in ("endhold", "caplimit")))
+                 for c in EXPECTED_CODES if c not in ("endhold", "caplimit", "slotcaptions")))
 
 case("ثبات كارت النهاية مش منطبق على باقة ٣٠ ديسمبر", True,
      lambda: not gate.check_applicable("endhold", gate.datetime(2026, 12, 30).date()))
