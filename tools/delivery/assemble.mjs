@@ -210,6 +210,10 @@ const out = {
   screen_text: screenText,
   screen_text_by_asset: drawnByAsset,
   screen_text_source: 'drawn_*.json — كل سطر اتسجل من نفس دالة الرسم اللي رسمته',
+  /* الاعتماد (قرار Main ١ يناير ٢٠٢٧ ٦:٢٥م): البناء بيكتب false دايمًا.
+     مفيش طريق تبقى true غير tools/delivery/approve.mjs بأثر كلمة حمادة.
+     أي إعادة بناء = محتوى جديد = اعتماد جديد. */
+  approved: false,
   counter: {
     ...(base.counter || {}),
     publish_at: publishAt,
@@ -217,6 +221,9 @@ const out = {
     rule: 'countdown-core.js: يوم القاهرة + لو عدّى مغربها يزوّد يوم، ثم يطرح من ٧ فبراير ٢٠٢٧',
   },
 };
+
+/* حقول الاعتماد مش من البناء — بتتمسح عشان إعادة البناء ما تورّثش اعتماد قديم */
+for (const k of ['approved_by', 'approved_at', 'approval_message_id', 'approval_quote']) delete out[k];
 
 if (CHECK) {
   const current = readJson(manPath, null);

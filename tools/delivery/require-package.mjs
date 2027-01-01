@@ -60,6 +60,18 @@ export function checkPackage({ root = ROOT, date, enforceFrom = ENFORCE_FROM }) 
   if (!Number.isInteger(doc.counter?.days)) errors.push(`${date}: مفيش counter.days في المانيفست`);
   if (!Array.isArray(doc.files) || !doc.files.length) errors.push(`${date}: مفيش files[] في المانيفست`);
   if (!Array.isArray(doc.screen_text) || !doc.screen_text.length) errors.push(`${date}: مفيش screen_text — مفيش نص مسجّل من الرسم`);
+
+  /* الاعتماد (قرار Main ١ يناير ٢٠٢٧ ٦:٢٥م): حمادة هو اللي بيعتمد المحتوى،
+     والمنظومة كانت بتنشر من غير ما تسأل. من ٢ يناير: approved لازم true.
+     **فشل مغلق** — الحقل الناقص مرفوض، مش مقبول. البناء بيكتب false دايمًا،
+     والوحيد اللي بيقلبه true هو tools/delivery/approve.mjs بأثر كلمة حمادة. */
+  if (doc.approved !== true) {
+    errors.push(`${date}: الباقة مش معتمدة — approved لازم true (لقيته ${JSON.stringify(doc.approved ?? null)})`);
+  } else {
+    if (!doc.approved_by) errors.push(`${date}: approved_by ناقص — مين اللي اعتمد؟`);
+    if (!doc.approved_at) errors.push(`${date}: approved_at ناقص`);
+    if (!doc.approval_message_id) errors.push(`${date}: approval_message_id ناقص — مفيش أثر لكلمة الاعتماد`);
+  }
   return errors;
 }
 
@@ -81,7 +93,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       if (doc) fs.writeFileSync(path.join(d, 'manifest.json'), JSON.stringify(doc));
       return d;
     };
-    const good = { publish_at: '2027-01-02T21:20:00+02:00', counter: { days: 36 }, files: [{ path: 'a.png' }], screen_text: ['x'] };
+    const approved = { approved: true, approved_by: 'hamada', approved_at: '2027-01-02T09:00:00+02:00', approval_message_id: 'agentmsg-x' };
+    const good = { publish_at: '2027-01-02T21:20:00+02:00', counter: { days: 36 }, files: [{ path: 'a.png' }], screen_text: ['x'], ...approved };
     mk('2027-01-02', good);
     ok(checkPackage({ root: tmp, date: '2027-01-02' }).length === 0, 'باقة سليمة = مفيش أخطاء');
     ok(checkPackage({ root: tmp, date: '2027-01-03' }).length === 1, 'مفيش باقة لليوم = خطأ واحد');
@@ -95,6 +108,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     mk('2027-01-07', null);
     fs.writeFileSync(path.join(tmp, 'deliveries', '2027-01-07-daily', 'manifest.json'), '{not json');
     ok(checkPackage({ root: tmp, date: '2027-01-07' }).some((e) => /مش JSON سليم/.test(e)), 'مانيفست مكسور = خطأ');
+    mk('2027-01-08', { ...good, approved: undefined });
+    ok(checkPackage({ root: tmp, date: '2027-01-08' }).some((e) => /approved/.test(e)), 'approved ناقص = مرفوض (فشل مغلق)');
+    mk('2027-01-09', { ...good, approved: false });
+    ok(checkPackage({ root: tmp, date: '2027-01-09' }).some((e) => /مش معتمدة/.test(e)), 'approved=false = مرفوض');
+    mk('2027-01-10', { ...good, approved: 'true' });
+    ok(checkPackage({ root: tmp, date: '2027-01-10' }).some((e) => /مش معتمدة/.test(e)), 'approved="true" نص = مرفوض (مش boolean)');
+    mk('2027-01-11', { ...good, approval_message_id: undefined });
+    ok(checkPackage({ root: tmp, date: '2027-01-11' }).some((e) => /approval_message_id/.test(e)), 'approved=true من غير أثر الكلمة = مرفوض');
     fs.rmSync(tmp, { recursive: true, force: true });
     console.log(fail ? 'فيه اختبار فشل' : 'كل الاختبارات عدّت');
     process.exit(fail);
