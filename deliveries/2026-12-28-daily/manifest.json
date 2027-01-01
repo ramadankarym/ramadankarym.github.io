@@ -1,5 +1,12 @@
 {
  "package_id": "daily-2026-12-28",
+  "assets": {
+   "reel": true,
+   "story": true,
+   "card": true,
+   "counter": true,
+   "audio": true
+  },
  "arc": {
   "phase": "نزرع",
   "day_in_phase": 3,
