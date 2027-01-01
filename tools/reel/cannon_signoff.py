@@ -202,10 +202,13 @@ def process_video(src, out_path, at, muzzle=None, logo=None,
 
 
 def _self_test():
-    """الاختبار بيقارن مكان الضربة بمكان الفم **المقاس** مش بإن البكسل فتح.
+    """الاختبار بيقيس الرقم المسجّل نفسه، مش بيراجع نفسه.
 
-    الفخ اللي المراجع مسكه: الاختبار القديم كان بيرسم على كانفس فاضي ويسأل
-    «البكسل بقى أفتح؟» — ده بيثبت إن الأداة بترسم، مش إن الإحداثي هو الفم.
+    الفخ اللي المراجع مسكه (مرتين): النسخة القديمة كانت بتحسب «الفم الحقيقي»
+    من إزاحة لزق القص، فاللزق بيتبع الرقم المسجّل — يعني لو الرقم غلط الاختبار
+    يفضل أخضر. الحل: القص متقاس مرة واحدة (fixture_muzzle جوه القص)، والسجل
+    لازم يطابقه، والضربة بتترسم على النقطة المشتقة من السجل — فأي رقم غلط في
+    السجل بيبعد الضربة عن فتحة الماسورة الحقيقية في الصورة.
     """
     ok = True
     reg = load_registry()
@@ -213,76 +216,81 @@ def _self_test():
     if key not in reg:
         print(f'✗ القالب {key} مش مسجّل')
         return 1
-    entry = reg[key]
+    e = reg[key]
     root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-    fixture = os.path.join(root, entry['fixture'])
-    if not os.path.exists(fixture):
-        print(f'✗ مفيش fixture: {fixture}')
+    fixture_path = os.path.join(root, e['fixture'])
+    if not os.path.exists(fixture_path):
+        print(f'✗ مفيش fixture: {fixture_path}')
         return 1
-    crop = Image.open(fixture).convert('RGBA')
-    fx, fy = entry['fixture_muzzle']
 
-    # فريم حقيقي: القص محطوط في مكان معروف، فالفم الحقيقي معروف بالحساب
+    ox, oy = 300, 500                      # لزق القص في مكان ثابت
+    fx, fy = e['fixture_muzzle']           # الفم جوه القص — قياس مستقل
+    crop_origin = e['fixture_crop_origin']
+    real_in_frame = (ox + fx, oy + fy)     # الفم الحقيقي في الفريم بعد اللزق
+
+    # ١) السجل متسق مع القص: أصل القص + الفم جوه القص = الرقم المسجّل
+    derived = (crop_origin[0] + fx, crop_origin[1] + fy)
+    if derived == tuple(e['muzzle']):
+        print(f'✓ السجل متسق مع القص: {crop_origin}+{(fx, fy)} = {tuple(e["muzzle"])}')
+    else:
+        print(f'✗ السجل مش متسق مع القص: {crop_origin}+{(fx, fy)} = {derived} ≠ {tuple(e["muzzle"])}')
+        ok = False
+
+    crop = Image.open(fixture_path).convert('RGBA')
     frame = Image.new('RGB', (1080, 1920), (5, 36, 27))
-    ox, oy = 300, 500
     frame.paste(crop, (ox, oy))
-    true_muzzle = (ox + fx, oy + fy)
 
-    # ١) الفم المسجّل للقالب = الفم اللي في الصورة
-    registered = muzzle_for(key, reg)
-    if registered == tuple(entry['muzzle']):
-        print('✓ الفم المسجّل بيتقرا من السجل')
-    else:
-        print(f'✗ الفم المسجّل رجع {registered}')
-        ok = False
-
-    # ٢) الإحداثي المسجّل ده فعلًا فتحة الماسورة: أغمق من البرميل حواليه
+    # ٢) النقطة دي فعلًا فتحة ماسورة: أغمق من البرميل حوالينها
     a = frame.convert('L')
-    at_muzzle = a.getpixel(true_muzzle)
-    around = sum(a.getpixel((true_muzzle[0] + dx, true_muzzle[1] + dy))
+    at = a.getpixel(real_in_frame)
+    around = sum(a.getpixel((real_in_frame[0] + dx, real_in_frame[1] + dy))
                  for dx, dy in ((-18, 0), (18, 0), (0, -18), (0, 18))) / 4
-    if at_muzzle < around - 12:
-        print(f'✓ النقطة المسجّلة هي فتحة الماسورة (أغمق من البرميل: {at_muzzle:.0f} مقابل {around:.0f})')
+    if at < around - 12:
+        print(f'✓ النقطة المقاسة هي فتحة الماسورة (أغمق من البرميل: {at:.0f} مقابل {around:.0f})')
     else:
-        print(f'✗ النقطة المسجّلة مش فتحة الماسورة: {at_muzzle:.0f} مقابل {around:.0f}')
+        print(f'✗ النقطة المقاسة مش فتحة ماسورة: {at:.0f} مقابل {around:.0f}')
         ok = False
 
-    # ٣) الضربة بتقع على الفم (±٤px) — بنقيس مركز التغيير الفعلي
+    # ٣) الضربة بتترسم على النقطة المشتقة من السجل — لازم تطابق الفم الحقيقي
+    drawn_at = (ox + e['muzzle'][0] - crop_origin[0], oy + e['muzzle'][1] - crop_origin[1])
     base = frame.copy()
-    shot = draw_flash(frame, true_muzzle, 0.0)
-    diff = [(x, y) for x in range(true_muzzle[0] - 60, true_muzzle[0] + 61)
-            for y in range(true_muzzle[1] - 60, true_muzzle[1] + 61)
+    shot = draw_flash(frame, drawn_at, 0.0)
+    diff = [(x, y) for x in range(drawn_at[0] - 70, drawn_at[0] + 71)
+            for y in range(drawn_at[1] - 70, drawn_at[1] + 71)
             if abs(sum(shot.getpixel((x, y))) - sum(base.getpixel((x, y)))) > 120]
     if not diff:
-        print('✗ الضربة مش بترسم أي فرق حوالين الفم')
+        print('✗ الضربة مش بترسم حاجة')
         ok = False
     else:
-        cx = sum(p[0] for p in diff) / len(diff)
-        cy = sum(p[1] for p in diff) / len(diff)
-        dist = ((cx - true_muzzle[0]) ** 2 + (cy - true_muzzle[1]) ** 2) ** 0.5
+        cx = sum(q[0] for q in diff) / len(diff)
+        cy = sum(q[1] for q in diff) / len(diff)
+        dist = ((cx - real_in_frame[0]) ** 2 + (cy - real_in_frame[1]) ** 2) ** 0.5
         if dist <= 4:
-            print(f'✓ الضربة على الفم (مركزها بعيد {dist:.1f}px)')
+            print(f'✓ الضربة على فتحة الماسورة الحقيقية (بعيدة {dist:.1f}px)')
         else:
-            print(f'✗ الضربة بعيدة عن الفم بـ{dist:.1f}px')
+            print(f'✗ الضربة بعيدة عن فتحة الماسورة الحقيقية بـ{dist:.1f}px')
             ok = False
 
-    # ٤) الاختبار بيمسك الغلط: إحداثي بعيد ٦٠px لازم يبان
-    wrong = (true_muzzle[0] + 60, true_muzzle[1] - 60)
-    shot2 = draw_flash(frame, wrong, 0.0)
-    d2 = [(x, y) for x in range(wrong[0] - 60, wrong[0] + 61)
-          for y in range(wrong[1] - 60, wrong[1] + 61)
-          if abs(sum(shot2.getpixel((x, y))) - sum(base.getpixel((x, y)))) > 120]
-    if d2:
-        cx2 = sum(p[0] for p in d2) / len(d2)
-        cy2 = sum(p[1] for p in d2) / len(d2)
-        dist2 = ((cx2 - true_muzzle[0]) ** 2 + (cy2 - true_muzzle[1]) ** 2) ** 0.5
-        if dist2 > 30:
-            print(f'✓ إحداثي غلط بيتكشف (الضربة بتبعد {dist2:.1f}px عن الفم الحقيقي)')
-        else:
-            print(f'✗ إحداثي غلط مش بيتكشف ({dist2:.1f}px)')
-            ok = False
+    # ٤) الحالة السلبية: رقم غلط في السجل لازم يوقّع الاختبار
+    bad = dict(e)
+    bad['muzzle'] = [612, 742]           # الرقم المخمّن القديم
+    bad_derived = (crop_origin[0] + fx, crop_origin[1] + fy)
+    consistent = bad_derived == tuple(bad['muzzle'])
+    drawn_bad = (ox + bad['muzzle'][0] - crop_origin[0], oy + bad['muzzle'][1] - crop_origin[1])
+    shot_bad = draw_flash(frame, drawn_bad, 0.0)
+    diff_bad = [(x, y) for x in range(drawn_bad[0] - 70, drawn_bad[0] + 71)
+                for y in range(drawn_bad[1] - 70, drawn_bad[1] + 71)
+                if abs(sum(shot_bad.getpixel((x, y))) - sum(base.getpixel((x, y)))) > 120]
+    dist_bad = None
+    if diff_bad:
+        bx = sum(q[0] for q in diff_bad) / len(diff_bad)
+        by = sum(q[1] for q in diff_bad) / len(diff_bad)
+        dist_bad = ((bx - real_in_frame[0]) ** 2 + (by - real_in_frame[1]) ** 2) ** 0.5
+    if (not consistent) and (dist_bad is None or dist_bad > 30):
+        print(f'✓ الرقم الغلط بيتكشف (مش متسق مع القص، والضربة تبعد {dist_bad:.1f}px)' if dist_bad
+              else '✓ الرقم الغلط بيتكشف (مش متسق مع القص)')
     else:
-        print('✗ إحداثي غلط مش بيرسم حاجة')
+        print(f'✗ الرقم الغلط مش بيتكشف (متسق={consistent} · بعد={dist_bad})')
         ok = False
 
     # ٥) قالب مش مسجّل = رفض صريح
@@ -293,7 +301,7 @@ def _self_test():
     except SystemExit:
         print('✓ قالب مش مسجّل = رفض صريح (مفيش إحداثي افتراضي)')
 
-    # ٦) اللوجو في الأركان + الرجوع لحالة الفريم بعد الضربة
+    # ٦) اللوجو في الأركان + الرجوع لحالة الفريم بعد وقت الضربة
     tmp = tempfile.mkdtemp(prefix='cannonfx-test-')
     try:
         logo = os.path.join(tmp, 'logo.png')
@@ -301,7 +309,7 @@ def _self_test():
         ImageDraw.Draw(lg).ellipse((2, 2, 62, 62), fill=GOLD + (255,))
         lg.save(logo)
         out = os.path.join(tmp, 'corners.png')
-        process_still(fixture, out, at=0, logo=logo, corners=True, flash=False)
+        process_still(fixture_path, out, at=0, logo=logo, corners=True, flash=False)
         im = Image.open(out).convert('RGB')
         cx0, cy0 = int(CORNER_CENTERS[0][0] * im.size[0]), int(CORNER_CENTERS[0][1] * im.size[1])
         if im.getpixel((cx0, cy0))[0] > 150:
@@ -310,8 +318,9 @@ def _self_test():
             print(f'✗ لوجو الأركان مش في الركن: {im.getpixel((cx0, cy0))}')
             ok = False
         out = os.path.join(tmp, 'after.png')
-        process_still(fixture, out, at=SMOKE_SECONDS + 0.2, muzzle=true_muzzle, logo=None, corners=False, flash=True)
-        if Image.open(out).convert('RGB').tobytes() == Image.open(fixture).convert('RGB').tobytes():
+        process_still(fixture_path, out, at=SMOKE_SECONDS + 0.2, muzzle=tuple(e['muzzle']),
+                      logo=None, corners=False, flash=True)
+        if Image.open(out).convert('RGB').tobytes() == Image.open(fixture_path).convert('RGB').tobytes():
             print('✓ بعد ما وقت الضربة يخلص الفريم بيرجع زي ما هو')
         else:
             print('✗ الضربة فاضلة بعد وقتها')
