@@ -59,12 +59,12 @@
   {
    "path": "yt_cover_0101_1080x1920.png",
    "kind": "image",
-   "sha256": "8b4e62d30175cf3b02a99f03338d7b7802728aa77d239ae19e2f74fe7a581a4f"
+   "sha256": "209ca9e8e9badc74779c4853dda6ce47254812b0476552039636040bcfc2944f"
   },
   {
    "path": "yt_cover_0101_1280x720.png",
    "kind": "image",
-   "sha256": "07db5bfc4d0f0befd82600677fe47f7ff21e53e90829a7fcaf4f30e7df79daf5"
+   "sha256": "c9d216b6e0281ebd37504614679ce7c7f63ce0d3c94bf712fc756467bd7a3293"
   }
  ],
  "caption_files": {
