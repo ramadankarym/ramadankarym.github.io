@@ -60,7 +60,10 @@ jobs:
           set -euo pipefail
           d="${{ inputs.date }}"
           if [ -z "${d}" ]; then
-            d=$(node -e "import('./tools/lib/slot-date.mjs').then((m) => process.stdout.write(m.slotDate(new Date(), 20, 45)))")
+            # نفس الدالة اللي الحارس بيستخدمها — مش slotDate(.., 20, 45):
+            # في رن ٠٩:٠٠ دي كانت بترجّع امبارح، فالفحص اليومي كان بيطمّن على
+            # باقة ١ يناير والحارس بيطالب بباقة ٢ يناير.
+            d=$(node -e "import('./tools/delivery/require-package.mjs').then((m) => process.stdout.write(m.todayPackageDate()))")
           fi
           echo "date=${d}" >> "$GITHUB_OUTPUT"
           echo "باقة ${d}"
@@ -81,7 +84,7 @@ jobs:
       - name: بوابة التسليم
         env:
           TZ: Africa/Cairo
-        run: python3 tools/gate.py --package "deliveries/${{ steps.date.outputs.date }}-daily" --log ERROR-LOG.md
+        run: python3 tools/gate.py --package "deliveries/${{ steps.date.outputs.date }}-daily" --log docs/ERROR-LOG.md
 
       - name: حارس الباقة
         run: node tools/delivery/require-package.mjs --date "${{ steps.date.outputs.date }}"
