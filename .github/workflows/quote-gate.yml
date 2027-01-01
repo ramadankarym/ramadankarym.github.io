@@ -116,8 +116,21 @@ jobs:
               echo "::error::مفيش باقة مانيفستها سليم — البوابة مش لاقية حاجة تفحصها"
               exit 1
             fi
+            # ١ يناير ٢٠٢٧: رن مجدول فحص باقة ٣٠ ديسمبر وكانت ١ يناير موجودة على main
+            # — بس الشجرة اللي اشتغل عليها مكانتش فيها. النتيجة إن الفحص «عدّى» وهو
+            # بيطمّن على يوم مش يومه. الاختيار نفسه سليم؛ الحارس هنا: الباقة المختارة
+            # لازم تكون باقة تاريخ النشر النهاردة، وإلا الرن يقع بصوت عالي.
+            expected="$(node -e "import('./tools/delivery/require-package.mjs').then((m) => process.stdout.write(m.todayPackageDate()))")"
+            if [ -z "${expected}" ]; then
+              echo "::error::مش عارف أحدد تاريخ باقة النهاردة — مش بمرر بوابة على العمياني"
+              exit 1
+            fi
+            if [ "$(basename "${latest}")" != "${expected}-daily" ]; then
+              echo "::error::الفحص المجدول اختار ${latest} بدل باقة النهاردة (${expected}-daily) — الشجرة اللي بيشتغل عليها مش شجرة main الحالية. مش بنطمّن على يوم مش يومه."
+              exit 1
+            fi
             printf '%s\n' "${latest}" > /tmp/pkgs.txt
-            echo "::notice::مفيش باقة في نطاق الـPR — بنفحص أحدث باقة: ${latest}"
+            echo "::notice::مفيش باقة في نطاق الـPR — بنفحص باقة النهاردة: ${latest}"
           fi
           cat /tmp/pkgs.txt
 
