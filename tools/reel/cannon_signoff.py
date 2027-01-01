@@ -33,9 +33,12 @@ GOLD = (232, 196, 106)
 GOLD_HOT = (255, 236, 190)
 WHITE = (255, 252, 240)
 
-# فم المدفع على كارت النهاية ١٠٨٠×١٩٢٠ (اتقاس بالعين على فريم الريل:
-# برميل المدفع في اللوجو بيفتح ناحية الشمال-فوق).
-DEFAULT_MUZZLE = (612, 742)  # فم المدفع + شوية في اتجاه الضرب (فوق-شمال، في السما فوق الجامع)
+# مفيش إحداثي افتراضي مخمّن. فم المدفع بيتقاس على فريم حقيقي مرة واحدة لكل
+# قالب وبيتخزن في tools/reel/templates/logo-muzzle.json — القوالب مختلفة
+# (كارت نهاية الستينج ≈668,790 · anim_daily ≈626,681)، فالرقم الواحد بيفشل
+# على التاني. القالب اللي مش مسجّل = الأداة بترفض تشتغل عليه.
+REGISTRY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             'templates', 'logo-muzzle.json')
 FLASH_SECONDS = 0.55
 SMOKE_SECONDS = 1.10
 CORNER = 112          # مقاس لوجو الركن
@@ -43,6 +46,24 @@ CORNER_MARGIN = 34
 # مراكز اللوجو في الأركان كنسبة من الفريم — على ميداليات الأركان اللي في
 # قالب النهاية بالظبط، فاللوجو بياخد مكان النجمة بدل ما يتعارك معاها.
 CORNER_CENTERS = [(0.099, 0.056), (0.901, 0.056), (0.099, 0.944), (0.901, 0.944)]
+
+
+def load_registry(path=REGISTRY_PATH):
+    import json
+    with open(path, encoding='utf-8') as f:
+        data = json.load(f)
+    return {k: v for k, v in data.items() if not k.startswith('_')}
+
+
+def muzzle_for(template, registry=None):
+    """فم المدفع المسجّل للقالب ده. قالب مش مسجّل = استثناء، مش تخمين."""
+    reg = registry if registry is not None else load_registry()
+    if template not in reg:
+        raise SystemExit(
+            f'القالب «{template}» مش مسجّل في {REGISTRY_PATH} — '
+            'اقيس فم المدفع على فريم حقيقي مرة واحدة وسجّله، أو مرّر --muzzle x,y. '
+            f'المسجّل: {", ".join(sorted(reg)) or "مفيش"}')
+    return tuple(reg[template]['muzzle'])
 
 
 def _burst(size, color, softness=0.55):
@@ -144,8 +165,10 @@ def corner_logos(frame, logo_path, size=CORNER, margin=CORNER_MARGIN, opacity=0.
     return out
 
 
-def process_still(src, out_path, at=0.0, muzzle=DEFAULT_MUZZLE, logo=None,
+def process_still(src, out_path, at=0.0, muzzle=None, logo=None,
                   corners=True, flash=True):
+    if flash and muzzle is None:
+        raise SystemExit('مفيش فم مدفع — مرّر --template أو --muzzle')
     frame = Image.open(src).convert('RGBA')
     if corners and logo:
         frame = corner_logos(frame, logo)
@@ -155,7 +178,7 @@ def process_still(src, out_path, at=0.0, muzzle=DEFAULT_MUZZLE, logo=None,
     return out_path
 
 
-def process_video(src, out_path, at, muzzle=DEFAULT_MUZZLE, logo=None,
+def process_video(src, out_path, at, muzzle=None, logo=None,
                   fps=30, corners=True, flash=True):
     tmp = tempfile.mkdtemp(prefix='cannonfx-')
     try:
@@ -179,61 +202,123 @@ def process_video(src, out_path, at, muzzle=DEFAULT_MUZZLE, logo=None,
 
 
 def _self_test():
+    """الاختبار بيقارن مكان الضربة بمكان الفم **المقاس** مش بإن البكسل فتح.
+
+    الفخ اللي المراجع مسكه: الاختبار القديم كان بيرسم على كانفس فاضي ويسأل
+    «البكسل بقى أفتح؟» — ده بيثبت إن الأداة بترسم، مش إن الإحداثي هو الفم.
+    """
     ok = True
+    reg = load_registry()
+    key = 'sting-endcard-1080x1920'
+    if key not in reg:
+        print(f'✗ القالب {key} مش مسجّل')
+        return 1
+    entry = reg[key]
+    root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    fixture = os.path.join(root, entry['fixture'])
+    if not os.path.exists(fixture):
+        print(f'✗ مفيش fixture: {fixture}')
+        return 1
+    crop = Image.open(fixture).convert('RGBA')
+    fx, fy = entry['fixture_muzzle']
+
+    # فريم حقيقي: القص محطوط في مكان معروف، فالفم الحقيقي معروف بالحساب
+    frame = Image.new('RGB', (1080, 1920), (5, 36, 27))
+    ox, oy = 300, 500
+    frame.paste(crop, (ox, oy))
+    true_muzzle = (ox + fx, oy + fy)
+
+    # ١) الفم المسجّل للقالب = الفم اللي في الصورة
+    registered = muzzle_for(key, reg)
+    if registered == tuple(entry['muzzle']):
+        print('✓ الفم المسجّل بيتقرا من السجل')
+    else:
+        print(f'✗ الفم المسجّل رجع {registered}')
+        ok = False
+
+    # ٢) الإحداثي المسجّل ده فعلًا فتحة الماسورة: أغمق من البرميل حواليه
+    a = frame.convert('L')
+    at_muzzle = a.getpixel(true_muzzle)
+    around = sum(a.getpixel((true_muzzle[0] + dx, true_muzzle[1] + dy))
+                 for dx, dy in ((-18, 0), (18, 0), (0, -18), (0, 18))) / 4
+    if at_muzzle < around - 12:
+        print(f'✓ النقطة المسجّلة هي فتحة الماسورة (أغمق من البرميل: {at_muzzle:.0f} مقابل {around:.0f})')
+    else:
+        print(f'✗ النقطة المسجّلة مش فتحة الماسورة: {at_muzzle:.0f} مقابل {around:.0f}')
+        ok = False
+
+    # ٣) الضربة بتقع على الفم (±٤px) — بنقيس مركز التغيير الفعلي
+    base = frame.copy()
+    shot = draw_flash(frame, true_muzzle, 0.0)
+    diff = [(x, y) for x in range(true_muzzle[0] - 60, true_muzzle[0] + 61)
+            for y in range(true_muzzle[1] - 60, true_muzzle[1] + 61)
+            if abs(sum(shot.getpixel((x, y))) - sum(base.getpixel((x, y)))) > 120]
+    if not diff:
+        print('✗ الضربة مش بترسم أي فرق حوالين الفم')
+        ok = False
+    else:
+        cx = sum(p[0] for p in diff) / len(diff)
+        cy = sum(p[1] for p in diff) / len(diff)
+        dist = ((cx - true_muzzle[0]) ** 2 + (cy - true_muzzle[1]) ** 2) ** 0.5
+        if dist <= 4:
+            print(f'✓ الضربة على الفم (مركزها بعيد {dist:.1f}px)')
+        else:
+            print(f'✗ الضربة بعيدة عن الفم بـ{dist:.1f}px')
+            ok = False
+
+    # ٤) الاختبار بيمسك الغلط: إحداثي بعيد ٦٠px لازم يبان
+    wrong = (true_muzzle[0] + 60, true_muzzle[1] - 60)
+    shot2 = draw_flash(frame, wrong, 0.0)
+    d2 = [(x, y) for x in range(wrong[0] - 60, wrong[0] + 61)
+          for y in range(wrong[1] - 60, wrong[1] + 61)
+          if abs(sum(shot2.getpixel((x, y))) - sum(base.getpixel((x, y)))) > 120]
+    if d2:
+        cx2 = sum(p[0] for p in d2) / len(d2)
+        cy2 = sum(p[1] for p in d2) / len(d2)
+        dist2 = ((cx2 - true_muzzle[0]) ** 2 + (cy2 - true_muzzle[1]) ** 2) ** 0.5
+        if dist2 > 30:
+            print(f'✓ إحداثي غلط بيتكشف (الضربة بتبعد {dist2:.1f}px عن الفم الحقيقي)')
+        else:
+            print(f'✗ إحداثي غلط مش بيتكشف ({dist2:.1f}px)')
+            ok = False
+    else:
+        print('✗ إحداثي غلط مش بيرسم حاجة')
+        ok = False
+
+    # ٥) قالب مش مسجّل = رفض صريح
+    try:
+        muzzle_for('template-مش-موجود', reg)
+        print('✗ قالب مش مسجّل عدّى من غير رفض')
+        ok = False
+    except SystemExit:
+        print('✓ قالب مش مسجّل = رفض صريح (مفيش إحداثي افتراضي)')
+
+    # ٦) اللوجو في الأركان + الرجوع لحالة الفريم بعد الضربة
     tmp = tempfile.mkdtemp(prefix='cannonfx-test-')
     try:
-        base = Image.new('RGB', (1080, 1920), (5, 36, 27))
-        src = os.path.join(tmp, 'frame.png')
-        base.save(src)
         logo = os.path.join(tmp, 'logo.png')
         lg = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
         ImageDraw.Draw(lg).ellipse((2, 2, 62, 62), fill=GOLD + (255,))
         lg.save(logo)
-
-        out = os.path.join(tmp, 'plain.png')
-        process_still(src, out, at=0, muzzle=DEFAULT_MUZZLE, logo=None,
-                      corners=False, flash=False)
-        a = Image.open(src).convert('RGB')
-        b = Image.open(out).convert('RGB')
-        if a.tobytes() != b.tobytes():
-            print('✗ من غير لوجو ولا ضربة: الفريم لازم يفضل زي ما هو')
-            ok = False
-        else:
-            print('✓ من غير لوجو ولا ضربة: الفريم زي ما هو')
-
         out = os.path.join(tmp, 'corners.png')
-        process_still(src, out, at=0, logo=logo, corners=True, flash=False)
+        process_still(fixture, out, at=0, logo=logo, corners=True, flash=False)
         im = Image.open(out).convert('RGB')
-        cx, cy = int(CORNER_CENTERS[0][0] * im.size[0]), int(CORNER_CENTERS[0][1] * im.size[1])
-        px = im.getpixel((cx, cy))
-        if px[0] > 150:
-            print('✓ لوجو الأركان اتحط في الركن (بكسل دهبي)')
+        cx0, cy0 = int(CORNER_CENTERS[0][0] * im.size[0]), int(CORNER_CENTERS[0][1] * im.size[1])
+        if im.getpixel((cx0, cy0))[0] > 150:
+            print('✓ لوجو الأركان اتحط في الركن')
         else:
-            print(f'✗ لوجو الأركان مش في الركن: {px}')
+            print(f'✗ لوجو الأركان مش في الركن: {im.getpixel((cx0, cy0))}')
             ok = False
-
-        out = os.path.join(tmp, 'flash.png')
-        process_still(src, out, at=0, logo=None, corners=False, flash=True)
-        im = Image.open(out).convert('RGB')
-        mx, my = DEFAULT_MUZZLE
-        near = im.getpixel((mx, my))
-        far = im.getpixel((60, 1800))
-        if sum(near) > sum(far) + 90:
-            print('✓ الضربة بتنوّر عند فم المدفع')
-        else:
-            print(f'✗ الضربة مش ظاهرة عند الفم: {near} مقابل {far}')
-            ok = False
-
         out = os.path.join(tmp, 'after.png')
-        process_still(src, out, at=SMOKE_SECONDS + 0.2, logo=None, corners=False, flash=True)
-        im = Image.open(out).convert('RGB')
-        if im.getpixel((mx, my)) == (5, 36, 27):
-            print('✓ بعد ما الضربة تخلص الفريم بيرجع زي ما هو')
+        process_still(fixture, out, at=SMOKE_SECONDS + 0.2, muzzle=true_muzzle, logo=None, corners=False, flash=True)
+        if Image.open(out).convert('RGB').tobytes() == Image.open(fixture).convert('RGB').tobytes():
+            print('✓ بعد ما وقت الضربة يخلص الفريم بيرجع زي ما هو')
         else:
             print('✗ الضربة فاضلة بعد وقتها')
             ok = False
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
     print('كل الاختبارات عدّت' if ok else 'فيه اختبار فشل')
     return 0 if ok else 1
 
@@ -243,9 +328,14 @@ if __name__ == '__main__':
     if '--self-test' in args:
         sys.exit(_self_test())
     arg = lambda n, d=None: (args[args.index(n) + 1] if n in args else d)
-    muzzle = DEFAULT_MUZZLE
     if arg('--muzzle'):
         muzzle = tuple(int(v) for v in arg('--muzzle').split(','))
+    elif arg('--template'):
+        muzzle = muzzle_for(arg('--template'))
+    else:
+        print('لازم --template <اسم القالب المسجّل> أو --muzzle x,y — مفيش إحداثي افتراضي.')
+        print('المسجّل:', ', '.join(sorted(load_registry())))
+        sys.exit(2)
     logo = arg('--logo')
     if arg('--video'):
         print(process_video(arg('--video'), arg('--out'), float(arg('--at', '0')),
