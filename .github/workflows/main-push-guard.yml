@@ -1,0 +1,116 @@
+name: main-push-guard — حارس مسارات الدفع على main
+
+# قرار Main ١ يناير ٢٠٢٧ ٤:٣٨ م (بعد قرار حمادة «الأصلح والأنفع للمشروع»):
+# الطريق مسارين.
+#   ١. كود وقواعد وفحوص  →  فرع + PR + توقيع المراجع + دمج حمادة. مفيش استثناء.
+#   ٢. الباقة اليومية    →  دفع مباشر على main، بمسارات محدودة، والبوابة عدّت الأول.
+#
+# الـworkflow ده بيسجّل كل دفعة على main: الملفات، هل هي في المسارات المسموحة،
+# والباقات اللي دخلت ونتيجة بوابتها. المنع الحقيقي في .githooks/pre-push،
+# والفحص هنا هو السجل اللي بيثبت إن كل دفعة كانت مسموحة.
+#
+# ليه --direct: الريبو بيتدمج بطريقتين (merge commit زي #342 وsquash زي #383)،
+# والاتنين بيتعملوا من GitHub فبيتسجل committer = GitHub <noreply@github.com>.
+# الدفع المباشر بالتوكن بيتسجل باسم صاحب التوكن. فالفحص بيقيس الـcommitter
+# وبيتخطى كل كوميت عمله GitHub — لأنه PR عدّى على المراجعة والدمج.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: اختبار الفحص نفسه
+        run: bash tools/delivery/push-scope.sh --self-test
+
+      - name: فحص مسارات الدفعة
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -uo pipefail
+          : > /tmp/pkgs.txt
+          set +e
+          bash tools/delivery/push-scope.sh --base "$BEFORE" --head "$AFTER" --direct > /tmp/scope.out 2>&1
+          rc=$?
+          set -e
+          cat /tmp/scope.out
+
+          # الباقات اللي دخلت من كوميتات عادية (مش من دمج PR)
+          for c in $(git rev-list --first-parent --no-merges --reverse "$BEFORE..$AFTER" 2>/dev/null); do
+            git diff --name-only "$c^" "$c" 2>/dev/null
+          done | grep -E '^deliveries/[0-9]{4}-[0-9]{2}-[0-9]{2}[A-Za-z0-9_-]*/' | cut -d/ -f2 | sort -u > /tmp/pkgs.txt
+
+          plain="$(git rev-list --first-parent --no-merges --count "$BEFORE..$AFTER" 2>/dev/null || echo '?')"
+          {
+            echo "## دفعة على main — \`$AFTER\`"
+            echo ""
+            echo "- الوقت (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- المدى: \`$BEFORE..$AFTER\`"
+            echo "- كوميتات عادية على خط الوالد الأول: $plain"
+            echo "- نتيجة فحص المسارات: rc=$rc"
+            echo "- باقات دخلت: $(tr '\n' ' ' < /tmp/pkgs.txt)"
+            echo ""
+            echo '```'
+            cat /tmp/scope.out
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          case "$rc" in
+            0) exit 0 ;;
+            5)
+              echo "::warning::مرجع الدفعة مش معروف (أول دفع للفرع) — مفيش فحص مسارات لهذه الدفعة."
+              exit 0 ;;
+            *)
+              echo "::error::دفعة على main فيها ملفات برّه المسارات المسموحة (rc=$rc) — شوف السجل فوق."
+              exit 1 ;;
+          esac
+
+      - name: البوابة عدّت الأول
+        if: always()
+        env:
+          TZ: Africa/Cairo
+        run: |
+          set -uo pipefail
+          if [ ! -s /tmp/pkgs.txt ]; then
+            echo "::notice::الدفعة مسّهاش باقة — مفيش نتيجة بوابة تتأكد."
+            exit 0
+          fi
+          rc=0
+          while IFS= read -r d; do
+            [ -n "$d" ] || continue
+            f="deliveries/$d/gate_result.json"
+            if [ ! -f "$f" ]; then
+              echo "::error::$f مش موجود — الباقة دخلت main من غير نتيجة بوابة."
+              rc=1
+              continue
+            fi
+            verdict="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("verdict",""))' "$f" 2>/dev/null)"
+            echo "$d → verdict=${verdict:-مقروءش}"
+            if [ "$verdict" != "PASS" ]; then
+              echo "::error::الباقة $d دخلت main ونتيجة البوابة \"${verdict:-مقروءش}\" — مفيش رفعة لباقة فاشلة."
+              rc=1
+            fi
+          done < /tmp/pkgs.txt
+          exit "$rc"
+
+      - name: رفع سجل الدفعة
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: main-push-log-${{ github.sha }}
+          path: |
+            /tmp/scope.out
+            /tmp/pkgs.txt
+          if-no-files-found: ignore
+          retention-days: 90

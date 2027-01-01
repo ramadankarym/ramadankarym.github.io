@@ -230,10 +230,17 @@ Every change passes one command before anyone hears «خلصت»: `node tools/pr
 - ١٣ ديسمبر ٢٠٢٦ — رقم حديث طلع معكوس (٣٢٠٦ بدل ٦٠٢٣) في شورت منشور. القاعدة: كل رقم إسناد يتشاف على الشاشة قبل النشر، ومفيش نشر من غير مراجعة وتدقيق.
 ## الدفع على `main`
 
-مفيش دفع مباشر على `main` — كل حاجة من فرع وPR. الحاجز التقني `.githooks/pre-push` بيرفض أي دفع لـ`refs/heads/main`. فعّله في أي بيئة جديدة:
+مسارين (قرار Main ١ يناير ٢٠٢٧ ٤:٣٨ م، بعد قرار حمادة «الأصلح والأنفع للمشروع»):
+
+- **كود وقواعد وفحوص** → فرع + PR + توقيع المراجع + دمج حمادة. مفيش استثناء.
+- **الباقة اليومية** → رفع مباشر مسموح، بمسارات محدودة بس: `schedule-videos/` · `schedule-images/` · `schedule/posts.json` · `deliveries/<التاريخ>/` · `state/`.
+
+المرجع الوحيد للليستة `tools/delivery/push-scope.sh`. الحاجز التقني `.githooks/pre-push` بيفحص المسارات ويرفض أي دفعة لـ`refs/heads/main` فيها ملف برّاها. فعّله في أي بيئة جديدة:
 
 ```
 git config core.hooksPath .githooks
 ```
 
-الاستثناء الوحيد عن قصد: `ALLOW_MAIN_PUSH=1 git push ...` — وميتعملش غير بقرار صريح ومسجّل في `docs/ERROR-LOG.md`.
+الـworkflow `main-push-guard` بيسجّل كل دفعة على main: الملفات، والباقات اللي دخلت ونتيجة بوابتها.
+
+الاستثناء اليدوي `ALLOW_MAIN_PUSH=1 git push ...` لسه موجود — وميتعملش غير بقرار صريح ومسجّل في `docs/ERROR-LOG.md`.

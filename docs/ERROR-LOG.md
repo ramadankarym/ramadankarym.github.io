@@ -802,7 +802,7 @@
 - **المنطقة:** أتمتة
 - **إيه اللي حصل:** أمر واحد فيه `git add && commit && push` اتنفّذ والشجرة واقفة على `main`، فالـcommit `49c5d38` طلع على `main` مباشرة، وجيت هَب قال `Bypassed rule violations — 2 of 2 required status checks are expected`. مفيش مراجعة ومفيش فحوصات.
 - **السبب الحقيقي:** مفيش حاجز تقني يمنع الدفع على `main`؛ القاعدة كانت مكتوبة في المحادثة بس.
-- **الإصلاح:** `.githooks/pre-push` بيرفض أي دفع لـ`refs/heads/main` إلا بـ`ALLOW_MAIN_PUSH=1`، والتفعيل `git config core.hooksPath .githooks` متوثّق في `AGENTS.md`.
+- **الإصلاح:** `.githooks/pre-push` بيرفض الدفع لـ`refs/heads/main` إلا بـ`ALLOW_MAIN_PUSH=1`، والتفعيل `git config core.hooksPath .githooks` متوثّق في `AGENTS.md`. (١ يناير ٢٠٢٧: القرار بقى مسارين — الحاجز بيفحص المسارات من `tools/delivery/push-scope.sh` وبيسمح برفعة الباقة على المسارات المحدودة بس؛ الكود والقواعد لسه PR.)
 - **الحالة:** اتصلح.
 - **الفحص:** `.githooks/pre-push`
 - **مين لاقاه:** المهندس (بنفسه)
