@@ -66,6 +66,22 @@ export function buildMeta(manifest, dir) {
   return { title, description };
 }
 
+// يوم القاهرة من طابع ISO — نفس أساس حساب الباقة.
+export function cairoDay(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+}
+
+// «نفس الباقة» = نفس العنوان **ونفس يوم النشر بالقاهرة**. العنوان لوحده مش كفاية:
+// عنوان الشورت بيتكرر (نفس صيغة «باقي N يوم») فممكن يتصادم مع يوم تاني، وساعتها
+// لازم الرفع يكمل مش يتخطى.
+export function isSamePackage(video, title, today) {
+  return String(video?.title || '').trim() === String(title || '').trim()
+    && cairoDay(video?.publishedAt) === today;
+}
+
 // آخر فيديوهات القناة — بيمنع رفع نسخة تانية لو الرفع الأول نجح والماركر ما اتحفظش.
 export async function recentTitles(token, channelId, max = 10) {
   const r = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${encodeURIComponent(channelId)}`,
@@ -76,7 +92,9 @@ export async function recentTitles(token, channelId, max = 10) {
   const p = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=${max}&playlistId=${encodeURIComponent(uploads)}`,
     { headers: { Authorization: `Bearer ${token}` } });
   if (!p.ok) throw new Error(`قراءة آخر الفيديوهات فشلت: HTTP ${p.status}`);
-  return (await p.json()).items?.map((i) => ({ id: i.snippet?.resourceId?.videoId, title: i.snippet?.title })) || [];
+  return (await p.json()).items?.map((i) => ({
+    id: i.snippet?.resourceId?.videoId, title: i.snippet?.title, publishedAt: i.snippet?.publishedAt,
+  })) || [];
 }
 
 function selfTest() {
@@ -120,6 +138,11 @@ function selfTest() {
   const meta = buildMeta(base(d1), d1);
   ok('العنوان من ملف الشورت مش من المهمة', meta.title.includes('#رمضان_كريم') && !meta.title.includes('عنوان المهمة'));
   ok('الوصف يبدأ بلينك الموقع', meta.description.startsWith('🔗 https://ramadankarym.github.io/'));
+  // سباق الماركر: نفس العنوان بس يوم تاني = مش نفس الباقة، والرفع يكمل.
+  ok('نفس العنوان ونفس اليوم = نفس الباقة', isSamePackage({ title: 'عنوان', publishedAt: '2027-01-02T18:00:00Z' }, 'عنوان', '2027-01-02'));
+  ok('نفس العنوان ويوم تاني = مش نفس الباقة', !isSamePackage({ title: 'عنوان', publishedAt: '2027-01-01T18:00:00Z' }, 'عنوان', '2027-01-02'));
+  ok('عنوان مختلف = مش نفس الباقة', !isSamePackage({ title: 'حاجة تانية', publishedAt: '2027-01-02T18:00:00Z' }, 'عنوان', '2027-01-02'));
+  ok('من غير تاريخ نشر = مش نفس الباقة', !isSamePackage({ title: 'عنوان' }, 'عنوان', '2027-01-02'));
   ok('العنوان محدود بـ١٠٠', buildMeta({}, (() => { const d = mk(); writeFileSync(path.join(d, TITLE_FILE), 'x'.repeat(300)); return d; })()).title.length === MAX_TITLE);
 
   console.log(fail ? `youtube-publish self-test: FAIL (${fail})` : 'youtube-publish self-test: PASS');
@@ -167,7 +190,8 @@ function main() {
       console.error(`مفيش رفع: مش قادر أقرا آخر فيديوهات القناة (${String(e.message || e).slice(0, 120)}).`);
       process.exit(3);
     }
-    const already = recent.find((v) => v.title && v.title.trim() === meta.title.trim());
+    const today = cairoDay(new Date().toISOString());
+    const already = recent.find((v) => isSamePackage(v, meta.title, today));
     if (already) {
       writeFileSync(path.join(dir, 'youtube.json'), JSON.stringify({
         videoId: already.id, url: `https://www.youtube.com/watch?v=${already.id}`, privacy,
