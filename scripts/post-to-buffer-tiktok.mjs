@@ -11,7 +11,7 @@
 //   TIKTOK_CHANNEL_ID     required (repo variable; the Buffer channel id)
 //   BUFFER_ORG_ID         optional; read from the API when missing
 //   DRY_RUN=1             build and print the payload, post nothing
-//   ONLY_ID               optional post id, e.g. 2026-12-23-2045-reel
+//   ONLY_ID               required post id, e.g. 2026-12-23-2045-reel (مفيش افتراضي)
 //   POST_TIME=22:00       Cairo wall-clock publish time (default 22:00)
 //   THUMB_OFFSET_MS=0     TikTok cover = this frame of the video
 //   TZ_NAME=Africa/Cairo  timezone for the slot
@@ -21,7 +21,6 @@ import { createReadStream, existsSync, mkdtempSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { slotDate } from '../tools/lib/slot-date.mjs';
 
 const API = "https://api.buffer.com";
 const UPLOADS = "https://uploads.buffer.com/uploads";
@@ -29,7 +28,6 @@ const KEY = process.env.BUFFER_API_KEY || "";
 const CHANNEL = process.env.TIKTOK_CHANNEL_ID || "";
 const DRY = /^(1|true|yes)$/i.test(process.env.DRY_RUN || "");
 const ONLY = (process.env.ONLY_ID || "").trim();
-const EVENT = (process.env.EVENT_NAME || "").trim();
 const POST_TIME = process.env.POST_TIME || "22:00";
 const THUMB_OFFSET_MS = Number(process.env.THUMB_OFFSET_MS || 0);
 const TZ_NAME = process.env.TZ_NAME || "Africa/Cairo";
@@ -156,26 +154,19 @@ const CREATE_POST = `mutation CreatePost($input: CreatePostInput!) {
 async function main() {
   const raw = JSON.parse(await readFile(POSTS_PATH, "utf8"));
   const posts = Array.isArray(raw) ? raw : raw.posts || [];
-  // التايمر مش موثوق في الريبو ده (بيوصل متأخر ساعات)، فلو الـrun جه من
-  // schedule من غير id صريح بنخرج نجاح مش فشل — مفيش حاجة نعملها.
-  if (!ONLY && EVENT === "schedule") {
-    console.log("no ONLY_ID in a schedule run — the queue commit (push) is the trigger. Nothing to do.");
-    return;
+  // مفيش اختيار سطر بالافتراضي. ١ يناير ٢٠٢٧: run من غير ONLY_ID كان بياخد
+  // `<يوم>-2045-reel` من نفسه وعمل بوست تيك توك تاني على نفس دقيقة البوست
+  // المقصود — ومحدش عرف بيه غير لما اتقرا state/tiktok بالإيد. السطر اللي
+  // بيتصرف من غير ما حد يقصده أخطر من run أحمر، فبقى رفض صريح.
+  if (!ONLY) {
+    fail("ONLY_ID مطلوب — السكريبت مش بيختار سطر بنفسه. مرّر ONLY_ID=<post id> "
+      + "(زي 2027-01-01-2200-tiktok). من غير id مفيش بوست بيتعمل.");
   }
-  // «ليلة السلوت» (٢٠:٤٥) مش ساعة الرن — الكرون بيتأخر ساعات وبيعدي نص الليل
-  const today = slotDate(new Date(), 20, 45); // YYYY-MM-DD — سلوت ٢٠:٤٥
-  const wanted = ONLY || `${today}-2045-reel`;
+  const wanted = ONLY;
 
   const entry = posts.find((p) => p.id === wanted);
-  if (!entry) {
-    // A scheduled run (no ONLY_ID) on a day whose package has not landed yet is
-    // not an error: there is simply nothing to schedule yet. Exit 0 with a clear
-    // line so the day shows as a skip instead of a red run. An explicit ONLY_ID
-    // that is missing is a real mistake and still fails loudly.
-    if (ONLY) fail(`no entry ${wanted} in ${POSTS_PATH}`);
-    console.log(`no entry ${wanted} in ${POSTS_PATH} — nothing to schedule for ${today}, skipping.`);
-    return;
-  }
+  // ONLY_ID صريح ومش موجود في الطابور = غلطة في الـid نفسه، مش «مفيش حاجة النهاردة».
+  if (!entry) fail(`no entry ${wanted} in ${POSTS_PATH}`);
   if (entry.kind !== "reel") fail(`${wanted} is a ${entry.kind}, not a reel`);
   if (!entry.video) fail(`${wanted} has no video path`);
   await stat(entry.video);
