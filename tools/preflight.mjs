@@ -141,6 +141,8 @@ if (!PAGES_ONLY) {
   runGuard('image-gate-selftest', 'بوابة الصور بتمسك اللوجو المقصوص والمدفع الغلط والصورة اللي مش في المكتبة (fixture)', 'python3', ['tools/images/gate.py', '--self-test']);
   runGuard('no-names-selftest', 'بوابة الأسماء بتمسك الاسم بره About وبتسمح بيه جوه About (fixture)', 'python3', ['tools/guards/no-names.py', '--self-test']);
   runGuard('no-names', 'مفيش اسم شخص في أي ملف بره استثناء About', 'python3', ['tools/guards/no-names.py']);
+  runGuard('rules-page-selftest', 'مولّد صفحة القواعد بيمسك قسم مش ممثل ومصدر مش موجود (fixture)', 'python3', ['tools/rules/build.py', '--self-test']);
+  runGuard('rules-page-sync', 'صفحة /rules/ متزامنة مع AGENTS.md وكل قسم ممثل فيها', 'python3', ['tools/rules/build.py', '--check']);
   runGuard('cannon-signoff-selftest', 'ضربة المدفع بتظهر عند الفم وبتختفي بعد وقتها واللوجو في الأركان (fixture)', 'python3', ['tools/reel/cannon_signoff.py', '--self-test']);
   runGuard('image-license', 'ترخيص الصور: ImageObject مستقل بالحقول الأربعة لكل صورة أساسية', process.execPath, ['tools/seo/image-license.mjs', '--check']);
 }

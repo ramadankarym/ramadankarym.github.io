@@ -11,6 +11,8 @@ This file is also the single source of truth for the project's brand, voice, lan
 ## القواعد نفسها
 
 - أي قاعدة في الملف لازم تبقى تعليمات كاملة — إيه، وليه، وإزاي تتنفذ صح — مش عنوان من سطر. القاعدة اللي مش معاها تفاصيل تنفيذ تعتبر ناقصة.
+- صفحة `/rules/` بتتولد من الملف ده، وأي قاعدة جديدة لازم تدخل الصفحة في نفس الـPR: المولّد بيفشل لو قسم في الملف مش ممثل في الصفحة، أو لو الصفحة اتعدلت بالإيد. (قاعدة حمادة، ١ يناير ٢٠٢٧: «قواعد» · «مش كلام».)
+- الفحص مربوط بـ**نص** القسم مش بعنوانه: `rules/rules.json` بيشيل بصمة نص كل قسم، و`build.py --check` بيفشل لو النص اتغير في الملف والصفحة لسه بالنص القديم. بعد أي تعديل على نص قسم: حدّث القواعد في `rules.json` وشغّل `python3 tools/rules/build.py --stamp` وبعده `python3 tools/rules/build.py`. (قرار Main، ١ يناير ٢٠٢٧: صفحة بتقرا قاعدة قديمة أسوأ من صفحة ناقصة، لأن الغلط مش باين.)
 
 ## What this project is
 
@@ -21,9 +23,15 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 ## Brand
 
 - The name is «رمضان كريم» / "Ramadan Kareem". Never a personal name, never "Ramadan1448", never a variant spelling.
-- No personal name anywhere in the project: not in page text, design, images, videos, posts, visible metadata, structured data (JSON-LD), the «من نحن» / About page, the repo, or the commits. The project signs itself «رمضان كريم» and nothing else, and the copyright line is "جميع الحقوق محفوظة رمضان كريم" / "All rights reserved Ramadan Kareem". A rule that would put his name back in front of a visitor, or into a machine-readable tag, is a defect.
-- The logo is his original drawing: brass cannon and wheels sitting outside the gold ring. Use the file as it is. Never redraw it, restyle it in 3D, extend the barrel, crop the ring, or recolour it. Only the favicon and the share image use the circle-cropped version.
+- The owner's name is allowed in exactly three places: the About page («من نحن»), GitHub commit authorship, and domain registration. (His decision, 16 Dec 2026: «شغال خليني مالك المشروع» و«صاحب مشروع تمام»; re-checked by him 20 Dec 2026 and confirmed: About page · GitHub commits · domain registration. No history rewrite, no display-name change.)
+- The owner's name is forbidden everywhere the audience reads: page text, design, images, videos, posts, captions, visible metadata, and structured data (JSON-LD).
+- Phone number, address and home location are forbidden everywhere, always, with no exception.
+- The project signs itself «رمضان كريم» and nothing else, and the copyright line is "جميع الحقوق محفوظة رمضان كريم" / "All rights reserved Ramadan Kareem". Removing his name from the About page or from the `owner`/`founder` entity without his request is a defect too: the name stays where he put it.
+- The logo is his original drawing: brass cannon and wheels sitting outside the gold ring. Never redraw it, extend the barrel, crop the ring, or recolour it. Only the favicon and the share image use the circle-cropped version.
+- 3D is allowed on the logo (his decision, 27 Dec 2026: «عايز الثري دي يبان في تصميماتنا», and again 1 Jan 2027: «اللوجو ثري دي»). Depth and lighting on the same pixels: the shape, the cannon and the wheels stay exactly as the master. A 3D render that redraws the shape is a different logo, and that is a defect.
 - The wordmark «رمضان كريم» sits on two lines — «رمضان» over «كريم» — at 80%, on cards, covers and posters (his rule, 18 Dec 2026). A one-line wordmark on a card is a defect, not a style choice.
+- The cannon is the iftar cannon of the original drawing, firing: the same barrel, the same wheels, the same shape as the master file. Any other cannon, or anything that merely looks like a cannon, is a defect even when a logo is present. (His rule, 1 Jan 2027.)
+- The logo is complete wherever it appears — site, cover, card, video frame, icon, share image — with the cannon and the wheels outside the ring. The covers rule is not a covers-only rule: a cropped logo anywhere else is the same defect. (His rule, 1 Jan 2027.)
 - The repo deliberately has no code license. Do not add one.
 
 ## Look
@@ -124,6 +132,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - ﷺ does not go into card text: no Arabic font we ship has the glyph. Write «صلى الله عليه وسلم».
 - Noto Kufi's shadda reads as a shin and its ٥ reads as a ٠ at card size. Any line with diacritics, and any source line with a number, is drawn in Noto Naskh Arabic Bold.
 - No YouTube icon or wordmark on any card, cover or frame.
+- The time inside the picture matches the time the words describe: fajr, afternoon, maghrib, night — never daylight over a maghrib line. Iftar is maghrib with the sun going down; suhoor is fajr, before the light. A picture whose light contradicts the line is a defect, and the gate checks it automatically on the sky colour, the light and the shadows. (His rule, 1 Jan 2027.)
 - Every card is rendered at full size and looked at with the eye before it is sent. Coordinates and a passing script are not a check.
 
 ## Religion and facts
@@ -175,6 +184,9 @@ The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reel
 - Ordinary, generic people are allowed in images and video, with every tool and style available to us.
 - Two things are forbidden: depicting or imitating a real, identifiable person, and any figure that reads as a religious figure (a prophet, a companion, a man of religion marked as one), or any visual hint of one.
 - Anyone who appears is an ordinary, unspecified person, with no religious marker.
+- Any woman or girl in an image wears the hijab: no visible hair in any image we use. If no image meets the condition, take the woman out of the frame. (His rule, 1 Jan 2027.)
+- No decorative or neutral picture. The image carries the meaning of the line it sits with: if the words say iftar, the picture shows sunset; if they say suhoor, the picture shows dawn. A pretty picture that says nothing about the line is a defect, and if no image carries the idea, the line changes, not the picture.
+- The same image never appears in two different posts. A repeated picture is a repeat even when the words are new.
 
 ## Money
 
