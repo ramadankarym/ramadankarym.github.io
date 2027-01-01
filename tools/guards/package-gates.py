@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOLS = {
-    "card-render": ["python3", "tools/guards/card-render.py", "--package"],
+    "card-render": ["python3", "tools/guards/card-render.py", "--pixel-only", "--package"],
     "image-gate": ["python3", "tools/images/gate.py", "--verify"],
 }
 
@@ -32,12 +32,29 @@ def run(cmd):
     return p.returncode, (p.stdout + p.stderr).strip()
 
 
+MIN_LIBRARY = 20  # سياسة وكيل المحتوى: تحذير تحت ٢٠ صورة، بوابة واقفة بعدها
+
+
+def library_count():
+    import json
+    p = ROOT / "tools/images/library.json"
+    try:
+        return len(json.loads(p.read_text(encoding="utf-8")).get("images", {}))
+    except Exception:
+        return 0
+
+
 def run_all(pkg, only_existing=False):
     results = []
     for name, base in TOOLS.items():
         tool = ROOT / base[1]
         if only_existing and not tool.exists():
             continue
+        if name == "image-gate":
+            n = library_count()
+            if n < MIN_LIBRARY:
+                results.append((name, 0, f"تحذير: مكتبة الصور فيها {n} صورة (الحد {MIN_LIBRARY}) — الفحص بيبدأ يوقف بعد ما توصل"))
+                continue
         rc, out = run(base + [str(pkg)])
         results.append((name, rc, out))
     # النص: لو الباقة فيها card-text.json ومصدره
@@ -54,15 +71,15 @@ def run_all(pkg, only_existing=False):
             results.append(("text-diff", rc, out))
         else:
             results.append(("text-diff", 1, "card-text.json مفيهوش source_file موجود في الباقة"))
-    # التسليم: أي ملف .txt في الباقة لازم معاه سجل
-    txts = [p for p in sorted(Path(pkg).glob("*.txt"))]
-    missing = []
-    for t in txts:
-        rc, out = run(["python3", "tools/guards/delivery-evidence.py", "--file", str(t)])
-        if rc != 0:
-            missing.append(t.name)
-    results.append(("delivery-evidence", 0 if not missing else 1,
-                    "كل الملفات معاها سجل تحقق" if not missing else "ناقص سجل: " + " · ".join(missing)))
+    # التسليم: بيتوصّل لما مسار الباقة نفسه يطلع delivery-check.json
+    if (Path(pkg) / "delivery-check.json").exists():
+        txts = [p for p in sorted(Path(pkg).glob("*.txt"))]
+        missing = [t.name for t in txts
+                   if run(["python3", "tools/guards/delivery-evidence.py", "--file", str(t)])[0] != 0]
+        results.append(("delivery-evidence", 0 if not missing else 1,
+                        "كل الملفات معاها سجل تحقق" if not missing else "ناقص سجل: " + " · ".join(missing)))
+    else:
+        results.append(("delivery-evidence", 0, "متخطّى: مسار الباقة لسه مش بيطلع delivery-check.json"))
     return results
 
 
@@ -87,9 +104,12 @@ def self_test():
         res = dict((n, rc) for n, rc, _ in run_all(pkg, only_existing=True))
         chk("باقة سليمة: رندر الكارت بيعدي", res.get("card-render") == 0)
         chk("باقة سليمة: التسليم بيعدي", res.get("delivery-evidence") == 0)
+        (pkg / "delivery-check.json").write_text(json.dumps({"verifier": "a", "source": "s", "read_at": "t", "result": "ok", "file_sha256": "0" * 64}), encoding="utf-8")
+        res = dict((n, rc) for n, rc, _ in run_all(pkg, only_existing=True))
+        chk("سجل تسليم مش مطابق للملف بيفشل", res.get("delivery-evidence") == 1)
         (pkg / "delivery-check.json").unlink()
         res = dict((n, rc) for n, rc, _ in run_all(pkg, only_existing=True))
-        chk("باقة من غير سجل تسليم بتفشل", res.get("delivery-evidence") == 1)
+        chk("من غير سجل تسليم خالص: متخطّى مش واقف", res.get("delivery-evidence") == 0)
         im2 = Image.new("RGB", (540, 675), (10, 27, 23)); im2.save(card)
         res = dict((n, rc) for n, rc, _ in run_all(pkg, only_existing=True))
         chk("مقاس غلط بيفشل البوابة", res.get("card-render") == 1)

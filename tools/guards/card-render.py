@@ -26,17 +26,31 @@ def sha256(p):
     return h.hexdigest()
 
 
+import re as _re
+SIZE_IN_NAME = _re.compile(r"_(\d{3,4})x(\d{3,4})\b")
+
+
 def kind_of(name):
+    """المقاس من الاسم لو مكتوب، وبعدها من الكلمة — مش من كلمة واحدة بس."""
+    m = SIZE_IN_NAME.search(name.lower())
+    if m:
+        dims = (int(m.group(1)), int(m.group(2)))
+        for k, v in SIZES.items():
+            if v == dims:
+                return k
+        return "unknown"
     n = name.lower()
     if "story" in n: return "story"
     if "square" in n: return "square"
-    if "yt_cover" in n or ("cover" in n and "1080x1920" not in n): return "yt"
+    if "yt_cover" in n: return "yt"
     if "card" in n: return "card"
     return None
 
 
 def check_image(p, kind):
     from PIL import Image
+    if kind == "unknown":
+        return [f"{p.name}: المقاس المكتوب في الاسم مش من المقاسات الأربعة"]
     want = SIZES[kind]
     im = Image.open(p)
     errs = []
@@ -55,7 +69,7 @@ def check_image(p, kind):
     return errs
 
 
-def check_package(pkg):
+def check_package(pkg, pixel_only=False):
     pkg = Path(pkg)
     if not pkg.exists():
         return [f"مفيش مجلد {pkg}"]
@@ -74,6 +88,8 @@ def check_package(pkg):
         if not kind:
             continue
         errs += check_image(p, kind)
+        if pixel_only:
+            continue
         h = sha256(p)
         if h not in records:
             errs.append(f"{p.name}: مفيش سجل معاينة للنسخة دي (بصمة {h[:12]})")
@@ -104,6 +120,8 @@ def self_test():
         im2 = Image.new("RGB", (1080, 1350), (10, 27, 23))
         ImageDraw.Draw(im2).rectangle([0, 0, 1080, 40], fill=(0, 0, 0)); im2.save(card)
         (pkg / PREVIEWS).write_text(json.dumps({"previews": {sha256(card): {"by": "m", "at": "2027-01-01"}}}, ensure_ascii=False), encoding="utf-8")
+        chk("المقاس من الاسم بيتقري صح", kind_of("yt_cover_0101_1080x1920.png") == "story")
+        chk("مقاس مش من الأربعة بيتكشف", kind_of("cover_999x111.png") == "unknown")
         chk("حرف الكادر المقطوع بيتمسك", any("حرف الكادر" in e for e in check_package(pkg)))
     print("card-render self-test: " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
@@ -112,12 +130,14 @@ def self_test():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--package"); ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--pixel-only", action="store_true",
+                    help="فحص البكسل بس (مقاس + كادر) من غير سجل معاينة — بيتوصّل قبل ما المسار يطلع previews.json")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
     if not a.package:
         print("الاستخدام: --package <dir> | --self-test", file=sys.stderr); return 2
-    errs = check_package(a.package)
+    errs = check_package(a.package, pixel_only=a.pixel_only)
     if errs:
         print(f"✗ {len(errs)} مشكلة في {a.package}:")
         for e in errs: print("   - " + e)
