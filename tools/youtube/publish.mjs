@@ -77,13 +77,21 @@ export function cairoDay(iso) {
 // «نفس الباقة» = نفس العنوان **ونفس يوم النشر بالقاهرة**. العنوان لوحده مش كفاية:
 // عنوان الشورت بيتكرر (نفس صيغة «باقي N يوم») فممكن يتصادم مع يوم تاني، وساعتها
 // لازم الرفع يكمل مش يتخطى.
-export function isSamePackage(video, title, today) {
-  return String(video?.title || '').trim() === String(title || '').trim()
-    && cairoDay(video?.publishedAt) === today;
+// المقارنة على **يوم الباقة** مش على «النهاردة»: عنوان الشورت بيتكرر كل يوم
+// («باقي N يوم») فالمعيار لازم يكون اليوم اللي بنرفع له.
+// وبنقارن `status.publishAt` كمان مش `snippet.publishedAt` لوحده: الفيديو
+// المجدول بيترفع `private` و`publishAt` بيبقى بكرة، فلو يوتيوب غيّر معنى
+// `publishedAt` (وقت الرفع ← وقت النشر) في أي وقت، الفحص يفضل ماسك التكرار
+// بدل ما يرفع نسخة تانية كل ساعة.
+export function isSamePackage(video, title, day) {
+  if (String(video?.title || '').trim() !== String(title || '').trim()) return false;
+  return cairoDay(video?.publishAt) === day || cairoDay(video?.publishedAt) === day;
 }
 
 // آخر فيديوهات القناة — بيمنع رفع نسخة تانية لو الرفع الأول نجح والماركر ما اتحفظش.
-export async function recentTitles(token, channelId, max = 10) {
+// بيرجع `publishAt` كمان (محتاج `videos?part=snippet,status`): الفيديو المجدول
+// `snippet.publishedAt` بتاعه = وقت الرفع، و`status.publishAt` = ميعاد النشر.
+export async function recentUploads(token, channelId, max = 10) {
   const r = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${encodeURIComponent(channelId)}`,
     { headers: { Authorization: `Bearer ${token}` } });
   if (!r.ok) throw new Error(`قراءة القناة فشلت: HTTP ${r.status}`);
@@ -92,9 +100,24 @@ export async function recentTitles(token, channelId, max = 10) {
   const p = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=${max}&playlistId=${encodeURIComponent(uploads)}`,
     { headers: { Authorization: `Bearer ${token}` } });
   if (!p.ok) throw new Error(`قراءة آخر الفيديوهات فشلت: HTTP ${p.status}`);
-  return (await p.json()).items?.map((i) => ({
-    id: i.snippet?.resourceId?.videoId, title: i.snippet?.title, publishedAt: i.snippet?.publishedAt,
-  })) || [];
+  const items = (await p.json()).items || [];
+  const ids = items.map((i) => i.snippet?.resourceId?.videoId).filter(Boolean);
+  const byId = new Map();
+  if (ids.length) {
+    const d = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id=${encodeURIComponent(ids.join(','))}`,
+      { headers: { Authorization: `Bearer ${token}` } });
+    if (!d.ok) throw new Error(`قراءة حالة الفيديوهات فشلت: HTTP ${d.status}`);
+    for (const v of (await d.json()).items || []) byId.set(v.id, v);
+  }
+  return ids.map((id) => {
+    const v = byId.get(id);
+    return {
+      id,
+      title: v?.snippet?.title || items.find((i) => i.snippet?.resourceId?.videoId === id)?.snippet?.title || '',
+      publishedAt: v?.snippet?.publishedAt || '',
+      publishAt: v?.status?.publishAt || '',
+    };
+  });
 }
 
 function selfTest() {
@@ -143,6 +166,14 @@ function selfTest() {
   ok('نفس العنوان ويوم تاني = مش نفس الباقة', !isSamePackage({ title: 'عنوان', publishedAt: '2027-01-01T18:00:00Z' }, 'عنوان', '2027-01-02'));
   ok('عنوان مختلف = مش نفس الباقة', !isSamePackage({ title: 'حاجة تانية', publishedAt: '2027-01-02T18:00:00Z' }, 'عنوان', '2027-01-02'));
   ok('من غير تاريخ نشر = مش نفس الباقة', !isSamePackage({ title: 'عنوان' }, 'عنوان', '2027-01-02'));
+  // الفيديو المجدول: publishedAt = وقت الرفع، publishAt = ميعاد النشر. أي واحد
+  // فيهم على يوم الباقة = تكرار (الحالتين متغطيين عشان ما نعتمدش على معنى واحد).
+  ok('مجدول: publishAt يوم الباقة وpublishedAt يوم تاني = تكرار',
+    isSamePackage({ title: 'عنوان', publishedAt: '2027-01-03T18:00:00Z', publishAt: '2027-01-02T19:00:00Z' }, 'عنوان', '2027-01-02'));
+  ok('مجدول: publishedAt يوم الباقة وpublishAt يوم تاني = تكرار',
+    isSamePackage({ title: 'عنوان', publishedAt: '2027-01-02T09:00:00Z', publishAt: '2027-01-04T19:00:00Z' }, 'عنوان', '2027-01-02'));
+  ok('مجدول: الاتنين برّه يوم الباقة = مش تكرار',
+    !isSamePackage({ title: 'عنوان', publishedAt: '2027-01-03T18:00:00Z', publishAt: '2027-01-04T19:00:00Z' }, 'عنوان', '2027-01-02'));
   ok('العنوان محدود بـ١٠٠', buildMeta({}, (() => { const d = mk(); writeFileSync(path.join(d, TITLE_FILE), 'x'.repeat(300)); return d; })()).title.length === MAX_TITLE);
 
   console.log(fail ? `youtube-publish self-test: FAIL (${fail})` : 'youtube-publish self-test: PASS');
@@ -185,13 +216,13 @@ function main() {
     // على القناة بنفس العنوان. بنلاقيه ونسجّله بدل ما نرفع نسخة تانية.
     let recent = [];
     try {
-      recent = await recentTitles(token, ch.id, 10);
+      recent = await recentUploads(token, ch.id, 10);
     } catch (e) {
       console.error(`مفيش رفع: مش قادر أقرا آخر فيديوهات القناة (${String(e.message || e).slice(0, 120)}).`);
       process.exit(3);
     }
-    const today = cairoDay(new Date().toISOString());
-    const already = recent.find((v) => isSamePackage(v, meta.title, today));
+    const day = cairoDay(manifest.publish_at) || cairoDay(new Date().toISOString());
+    const already = recent.find((v) => isSamePackage(v, meta.title, day));
     if (already) {
       writeFileSync(path.join(dir, 'youtube.json'), JSON.stringify({
         videoId: already.id, url: `https://www.youtube.com/watch?v=${already.id}`, privacy,
