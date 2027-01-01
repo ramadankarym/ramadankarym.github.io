@@ -69,10 +69,15 @@ export function classifyAuthError(text) {
   return '';
 }
 
-export function buildMetadata({ title, description, privacy, tags }) {
+export function buildMetadata({ title, description, privacy, tags, publishAt }) {
   return {
     snippet: { title, description: description || '', tags: tags || [], categoryId: '22' },
-    status: { privacyStatus: privacy || 'unlisted', selfDeclaredMadeForKids: false },
+    status: {
+      privacyStatus: privacy || 'unlisted',
+      selfDeclaredMadeForKids: false,
+      // جدولة عند يوتيوب نفسه: الفيديو private لحد publishAt وبعدها بينشر لوحده.
+      ...(publishAt ? { publishAt } : {}),
+    },
   };
 }
 
@@ -192,6 +197,9 @@ function selfTest() {
   const md = buildMetadata({ title: 't', privacy: 'unlisted' });
   ok('الميتاداتا unlisted افتراضي', md.status.privacyStatus === 'unlisted');
   ok('الميتاداتا مفيش أطفال', md.status.selfDeclaredMadeForKids === false);
+  const sched = buildMetadata({ title: 't', privacy: 'private', publishAt: '2027-01-02T19:00:00.000Z' });
+  ok('publishAt بيتحط في status', sched.status.publishAt === '2027-01-02T19:00:00.000Z' && sched.status.privacyStatus === 'private');
+  ok('من غير publishAt مفيش المفتاح', !('publishAt' in md.status));
   ok('لينك الفيديو', videoUrl('abc123') === 'https://www.youtube.com/watch?v=abc123');
 
   console.log(fail ? `youtube-upload self-test: FAIL (${fail})` : 'youtube-upload self-test: PASS');
