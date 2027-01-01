@@ -88,6 +88,64 @@ def _vision_fail_closed():
 case("الرؤية: onnxruntime ناقص = فشل مغلق (مش تعدية)", False, _vision_fail_closed)
 
 
+def _vision_default_fail_closed():
+    """الافتراضي «افحص»: من غير VISION_PROVIDER، والموديل موجود، والمكتبة ناقصة → أحمر."""
+    import builtins
+    import json
+    import os
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    (tmp / "spec.json").write_text(
+        json.dumps([{"key": "a", "time_of_day": "maghrib",
+                     "props": ["table"], "drinks": []}], ensure_ascii=False),
+        encoding="utf-8")
+    (tmp / "a.png").write_bytes(b"not-a-real-image")
+    real_import = builtins.__import__
+
+    def fake_import(name, *a, **k):
+        if name == "onnxruntime":
+            raise ImportError("محاكاة: onnxruntime مش مثبت")
+        return real_import(name, *a, **k)
+
+    saved = {k: os.environ.pop(k, None) for k in
+             ("AZURE_VISION_ENDPOINT", "AZURE_VISION_KEY", "AZURE_VISION_KEY_FILE",
+              "YOLO_ONNX_PATH", "VISION_PROVIDER")}
+    builtins.__import__ = fake_import
+    try:
+        res = gate.check_props(tmp, {})
+    finally:
+        builtins.__import__ = real_import
+        for k, v in saved.items():
+            if v is not None:
+                os.environ[k] = v
+    return res.ok
+
+
+def _timeofday_closed_vocab():
+    """وقت برّه القايمة المقفولة = أحمر، مش «مش منطبق»."""
+    import json
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    (tmp / "spec.json").write_text(
+        json.dumps([{"key": "a", "time_of_day": "magrib"}], ensure_ascii=False),
+        encoding="utf-8")
+    (tmp / "a.png").write_bytes(b"not-a-real-image")
+    return gate.check_timeofday(tmp, {}).ok
+
+
+def _no_spec_is_red():
+    """باقة من غير spec.json = أحمر (مفيش تعدية على العمياني)."""
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    return gate.check_props(tmp, {}).ok or gate.check_timeofday(tmp, {}).ok
+
+
+case("الرؤية: الافتراضي (من غير VISION_PROVIDER) والمكتبة ناقصة = فشل مغلق", False,
+     _vision_default_fail_closed)
+case("وقت اليوم: قيمة برّه القايمة المقفولة = FAIL", False, _timeofday_closed_vocab)
+case("باقة من غير spec.json = FAIL (مفيش فحص على العمياني)", False, _no_spec_is_red)
+
+
 def with_voice(**voice):
     manifest = dict(BASE)
     manifest["voice"] = voice

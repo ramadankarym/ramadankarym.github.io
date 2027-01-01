@@ -35,9 +35,9 @@ python3 tools/gate.py --package deliveries/2026-12-23-reel --log docs/ERROR-LOG.
 - `props` و`drinks` إجباريين (اكتب `[]` لو مفيش مشروب) — سطر مش معلن = أحمر.
 - فيه كوب/كأس في props ومفيش مشروب معلن → أحمر.
 
-الفحص بيشتغل في مكانين: في `build_collection.py` قبل ما أي صورة تتولد
-(`python3 tools/props.py spec.json` كمان)، وفي البوابة على `spec.json` جوه
-الباقة. يعني الغلطة بتتمسك قبل الصورة، مش بعد ما حد يبصلها بعينه.
+الفحص بيشتغل في مكانين: في `tools/images/precheck.py` قبل ما أي صورة تتولد
+(`python3 tools/images/precheck.py spec.json --images <مجلد>`)، وفي البوابة
+على `spec.json` جوه الباقة. يعني الغلطة بتتمسك قبل الصورة، مش بعد ما حد يبصلها بعينه.
 
 ### طبقة الرؤية (اختيارية، بتتفعّل بالمفتاح)
 
@@ -91,6 +91,20 @@ python3 tools/gate.py --package deliveries/2026-12-23-reel --log docs/ERROR-LOG.
     python3 tools/images/samples.py add IMAGE --label accepted|rejected --note "..."
     python3 tools/images/samples.py spec spec.json --label accepted
     python3 tools/images/samples.py stats
+
+
+### قواعد صارمة (بعد مراجعة ١ يناير ٢٠٢٧)
+
+- **باقة من غير `spec.json` = أحمر.** مفيش «مش منطبق» لباقة بتنشر — الباقة اللي
+  صورها مش متفحصة ما تعديش.
+- **`time_of_day` قايمة مقفولة:** `fajr` · `dhuhr` · `asr` · `maghrib` · `isha` ·
+  `night` · `day`. أي قيمة برّاها (غلطة إملائية زي `magrib`) = **أحمر**، مش
+  «مش منطبق».
+- **الفشل المغلق هو الافتراضي:** الموديل موجود في الريبو ⇒ الفحص متوقّع. لو
+  الرندر مش قادر يشتغل (`onnxruntime` ناقص) → **أحمر**، مهما كان `VISION_PROVIDER`.
+  `unavailable` مسموحة بس لما الفحص مش متوقّع أصلًا (مفيش موديل ولا مزوّد).
+- **المدخل الرسمي قبل التوليد:** `python3 tools/images/precheck.py spec.json --images <dir>`
+  — بيشغّل props + وقت اليوم + الرؤية، وبيقف قبل ما أي صورة تتعمل.
 
 ## فحص وقت الصورة = وقت السطر (`timeofday`)
 

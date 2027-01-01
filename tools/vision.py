@@ -253,6 +253,12 @@ def _nms(np, boxes, scores, iou_thr):
     return keep
 
 
+def _model_in_repo():
+    """الموديل موجود في الريبو؟ (يعني الفحص متوقّع، مش اختياري)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    return os.path.exists(os.path.join(here, "images", "models", "yolov8n-1280.onnx"))
+
+
 def local_yolo(model_path=None):
     """بيرجّع LocalYolo لو الموديل موجود، وإلا NullVision."""
     path = model_path or os.environ.get("YOLO_ONNX_PATH", "").strip()
@@ -298,6 +304,10 @@ def provider_from_env():
         return local_yolo()
     yolo = local_yolo()
     if yolo.status == "ready":
+        return yolo
+    if yolo.status == "missing_dependency" and _model_in_repo():
+        # الموديل بيتشحن في الريبو، يعني الفحص متوقّع. الحالة تفضل «ناقص تبعية»
+        # عشان البوابة تفشل — ممنوع تتحول «مش منطبق» وتعدّي.
         return yolo
     if endpoint and key:
         api = os.environ.get("AZURE_VISION_API", "v3.2").strip() or "v3.2"

@@ -31,7 +31,10 @@
 """
 from PIL import Image
 
-BAND = (0.18, 0.66)   # تحت شريط النص وفوق السكريم السفلي
+BAND = (0.18, 0.66)
+
+# القايمة المقفولة الوحيدة المسموحة. أي قيمة برّاها = أحمر.
+ALLOWED_TIMES = ("fajr", "dhuhr", "asr", "maghrib", "isha", "night", "day")   # تحت شريط النص وفوق السكريم السفلي
 
 
 def metrics(path):
@@ -74,7 +77,7 @@ def contradicts(m, time_of_day):
     """بيرجع (True, سبب) لو الضو يناقض الوقت، (False, سبب) لو مطابق،
     (None, سبب) لو الفحص مش قادر يحكم."""
     t = (time_of_day or '').strip().lower()
-    if t in ('maghrib', 'iftar', 'sunset'):
+    if t in ('maghrib',):
         if m['bright'] >= 150:
             return True, f"سطوع {m['bright']} = نهار صريح على سطر مغرب"
         if m['bright'] <= 30:
@@ -83,7 +86,7 @@ def contradicts(m, time_of_day):
             return True, f"بكسلات محروقة {m['hi']} = شمس نهار على سطر مغرب"
         return False, (f"سطوع {m['bright']} جوه مدى المغرب (30-150) · "
                        f"المحروق {m['hi']} تحت 0.30")
-    if t in ('night', 'isha', 'tahajjud'):
+    if t in ('night', 'isha'):
         if m['bright'] >= 150:
             return True, f"سطوع {m['bright']} = نهار على سطر ليل"
         if m['mid_warm'] >= 55 and m['warm_frac'] >= 0.60:
@@ -91,18 +94,21 @@ def contradicts(m, time_of_day):
                           " على سطر ليل")
         return False, (f"سطوع {m['bright']} جوه مدى الليل · "
                        f"دافية الضو {m['mid_warm']} مش غروب")
-    if t in ('fajr', 'suhur', 'dawn'):
+    if t in ('fajr',):
         if m['bright'] >= 150:
             return True, f"سطوع {m['bright']} = نهار على سطر فجر"
         if m['mid_warm'] >= 40 and m['warm_frac'] >= 0.50:
             return True, (f"دافية غروب (mid_warm {m['mid_warm']} · warm {m['warm_frac']})"
                           " على سطر فجر")
         return False, f"مفيش دافية غروب ولا نهار ساطع — مناسب للفجر ({m['bright']})"
-    if t in ('asr', 'day', 'duha'):
+    if t in ('asr', 'day', 'duha', 'dhuhr', 'zuhr'):
         if m['bright'] <= 30:
             return True, f"سطوع {m['bright']} = عتمة ليل على سطر نهار"
         return False, f"سطوع {m['bright']} = نهار (المدى المطلوب > 30)"
-    return None, f"وقت غير معروف: {time_of_day}"
+    # وقت برّه القايمة المقفولة = أحمر، مش «مش منطبق». غلطة إملائية واحدة
+    # (magrib) كانت بتلغي الفحص وتسيب البوابة خضرا.
+    return True, (f"وقت غير معروف «{time_of_day}» — القايمة المقفولة: "
+                  "fajr · dhuhr · asr · maghrib · isha · night · day")
 
 
 def check(path, time_of_day):

@@ -2003,8 +2003,11 @@ def check_props(pkg, manifest):
                                             "drinks": mdrinks if mdrinks is not None else []})
         checked += 1
     if spec_path is None and mprops is None:
-        return Result("props", "props الصورة (ممنوع الخمر)", True,
-                      ["مفيش spec ولا props في المانيفست — الفحص مش منطبق"], fatal=False)
+        # باقة بتنشر من غير spec = مفيش فحص. «مش منطبق» هنا معناها تعدية على العمياني.
+        return Result("props", "props الصورة (ممنوع الخمر)", False,
+                      ["مفيش spec.json ولا props في المانيفست — الباقة دي بتنشر "
+                       "وصورها مش متفحصة"],
+                      fix="ضيف spec.json فيه key + time_of_day + props + drinks لكل سلايد")
     if problems:
         return Result("props", "props الصورة (ممنوع الخمر)", False, problems,
                       fix="شيل الـprop أو بدّل الصورة، والمشروب من القايمة المسموحة")
@@ -2037,8 +2040,9 @@ def check_timeofday(pkg, manifest):
             spec_path = pkg / name
             break
     if spec_path is None:
-        return Result("timeofday", "وقت الصورة = وقت السطر", True,
-                      ["مفيش spec.json في الباقة — الفحص مش منطبق"], fatal=False)
+        return Result("timeofday", "وقت الصورة = وقت السطر", False,
+                      ["مفيش spec.json في الباقة — صور الباقة مش متفحصة لوقت اليوم"],
+                      fix="ضيف spec.json فيه key + time_of_day لكل سلايد")
     try:
         spec = json.loads(spec_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
@@ -2058,6 +2062,10 @@ def check_timeofday(pkg, manifest):
         tod_value = (item.get("time_of_day") or "").strip()
         if not tod_value:
             missing.append(key or "(سطر من غير اسم)")
+            continue
+        if tod_value.lower() not in tod.ALLOWED_TIMES:
+            bad.append(f"{key}: وقت غير معروف «{tod_value}» — القايمة المقفولة: "
+                       + " · ".join(tod.ALLOWED_TIMES))
             continue
         rel = item.get("out") or (key + ".png")
         fpath = pkg / rel
