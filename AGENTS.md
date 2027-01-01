@@ -23,8 +23,8 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 ## Brand
 
 - The name is «رمضان كريم» / "Ramadan Kareem". Never a personal name, never "Ramadan1448", never a variant spelling.
-- The owner's name is allowed in exactly five places: the About page («من نحن»), GitHub commit authorship, domain registration, the Terms page, and the Portfolio page. (His decision, 16 Dec 2026: «شغال خليني مالك المشروع» و«صاحب مشروع تمام»; re-checked by him 20 Dec 2026 and confirmed: About page · GitHub commits · domain registration. No history rewrite, no display-name change.)
-- The owner's name is forbidden everywhere the audience reads: page text, design, images, videos, posts, captions, visible metadata, and structured data (JSON-LD).
+- The owner's name is allowed in exactly five places: the About page («من نحن»), GitHub commit authorship, domain registration, the Terms page, and the Portfolio page. (His decision, 16 Dec 2026 and again 20 Dec 2026; the Terms and Portfolio pages added 2 Jan 2027.) (His decision, 16 Dec 2026: «شغال خليني مالك المشروع» و«صاحب مشروع تمام»; re-checked by him 20 Dec 2026 and confirmed: About page · GitHub commits · domain registration. No history rewrite, no display-name change.)
+- The owner's name is forbidden everywhere the audience reads — other than the five places above: page text, design, images, videos, posts, captions, visible metadata, and structured data (JSON-LD) on any page other than those five.
 - Phone number, address and home location are forbidden everywhere, always, with no exception.
 - The project signs itself «رمضان كريم» and nothing else, and the copyright line is "جميع الحقوق محفوظة رمضان كريم" / "All rights reserved Ramadan Kareem". Removing his name from the About page or from the `owner`/`founder` entity without his request is a defect too: the name stays where he put it.
 - The logo is his original drawing: brass cannon and wheels sitting outside the gold ring. Never redraw it, extend the barrel, crop the ring, or recolour it. Only the favicon and the share image use the circle-cropped version.
