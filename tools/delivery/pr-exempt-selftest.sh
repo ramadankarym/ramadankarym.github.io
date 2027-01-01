@@ -21,13 +21,18 @@ path="$2"; expr="${4:-}"
 case "$path" in
   */pulls/397)
     case "$expr" in
+      *merged_at*)       printf '%s\n' "${FAKE_MERGED_AT:-2027-01-01T10:00:00Z}" ;;
       *merged*)          printf '%s\n' "${FAKE_397_MERGED:-true}" ;;
       *merge_commit_sha*) printf '%s\n' "${FAKE_397_MCS:-}" ;;
       *head*)            printf '%s\n' "${FAKE_397_HEAD:-1111111111111111111111111111111111111111}" ;;
       *) exit 1 ;;
     esac ;;
   */pulls/999) exit 1 ;;
-  */commits/*/status) printf '%s\n' "${FAKE_REVIEW:-success}" ;;
+  */commits/*/status)
+    case "$expr" in
+      *created_at*) printf '%s\n' "${FAKE_REVIEW_AT:-2027-01-01T09:00:00Z}" ;;
+      *)            printf '%s\n' "${FAKE_REVIEW:-success}" ;;
+    esac ;;
   */commits/*/pulls)  printf '%s\n' "${FAKE_ASSOC:-}" ;;
   *) exit 1 ;;
 esac
@@ -50,6 +55,8 @@ run "PR مش موجود على GitHub" "$C999" 1
 run "PR مدموج بس مش موقّع" "$C" 1 FAKE_REVIEW=pending
 run "PR موجود بس مش مدموج" "$C" 1 FAKE_397_MERGED=false
 run "PR مدموج بس الكوميت مش مطابق" "$C" 1 FAKE_397_MCS=0000000000000000000000000000000000000000
+run "توقيع بعد الدمج لكوميت مش في القائمة" "$C" 1 FAKE_REVIEW_AT=2027-01-01T12:00:00Z
+run "توقيع بعد الدمج لكوميت في القائمة المؤقتة" "$C" 0 FAKE_REVIEW_AT=2027-01-01T12:00:00Z PR_LATE_SIGN_ALLOW="$C"
 run "رسالة من غير رقم PR والـAPI مالاقاش" "$CNO" 1
 run "رسالة من غير رقم PR بس الـAPI لاقى PR مدموج مطابق" "$CNO" 0 FAKE_ASSOC=397 FAKE_397_MCS="$CNO"
 

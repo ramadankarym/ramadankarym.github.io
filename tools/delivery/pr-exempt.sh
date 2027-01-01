@@ -20,6 +20,15 @@
 
 set -uo pipefail
 
+# ---------------------------------------------------------------------------
+# استثناء مؤقت بالـSHA — قرار Main ١ يناير ٢٠٢٧ ٦:٣٨ م.
+# الكوميتين دول اتدمجوا **قبل** ما قاعدة «التوقيع يسبق الدمج» تتطبق، والمراجع
+# راجعهم بعدها. الاستثناء عن **الترتيب** بس، مش عن المراجعة: التوقيع لسه شرط.
+# يتشال من الكود أول push بعد يوم أو اتنين — مش استثناء دائم.
+# مفيش أي SHA تاني هنا، وأي كوميت جديد بتوقيع بعد الدمج = رفض.
+# ---------------------------------------------------------------------------
+LATE_SIGN_ALLOW_DEFAULT="59a737aa3da8da8ffb9a9bd972ce462ec0ffe16c 3b13ca5928fa075803e6def6d3600f9b2fef081b"
+
 commit="${1:-}"
 repo="${REPO:-}"
 shift || true
@@ -76,5 +85,23 @@ if [ "$state" != "success" ]; then
 fi
 
 if [ "$mcs" = "$full" ]; then how="الـsquash commit"; else how="الـhead sha"; fi
+# الترتيب: التوقيع لازم يسبق الدمج (قرار Main). التوقيع البعد-الدمج = رفض،
+# إلا لو الكوميت في قائمة الـSHA المؤقتة اللي فوق.
+review_at="$("$ghcmd" api "repos/$repo/commits/$headsha/status" \
+             --jq '[.statuses[]? | select(.context=="review" and .state=="success") | .created_at] | last // ""' 2>/dev/null)"
+merged_at="$("$ghcmd" api "repos/$repo/pulls/$pr" --jq '.merged_at // ""' 2>/dev/null)"
+late_ok=0
+if [ -n "$review_at" ] && [ -n "$merged_at" ] && [[ "$review_at" > "$merged_at" ]]; then
+  for a in ${PR_LATE_SIGN_ALLOW-$LATE_SIGN_ALLOW_DEFAULT}; do
+    [ "$a" = "$full" ] && late_ok=1
+  done
+  if [ "$late_ok" -eq 0 ]; then
+    no "PR #$pr اتدمج في $merged_at والتوقيع جه بعده في $review_at — الترتيب اتكسر"
+    exit 1
+  fi
+  say "push-scope: $short متخطى — استثناء مؤقت بالـSHA: اتدمج قبل التوقيع ($merged_at ← $review_at)، والقرار مكتوب في pr-exempt.sh"
+  exit 0
+fi
+
 say "push-scope: $short متخطى — PR #$pr مدموج وموقّع (review: success)، والكوميت هو $how"
 exit 0
