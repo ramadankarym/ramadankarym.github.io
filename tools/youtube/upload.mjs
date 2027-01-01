@@ -9,6 +9,10 @@
 //   • الافتراضي دايمًا `unlisted`. الـpublic محتاج --privacy public صريح.
 //   • `--dry-run` بيتحقق من التوكن واسم القناة **قبل** أي رفع. لو القناة مش
 //     اللي متوقعة، بيقف بكود 3 — مش بيرفع حاجة.
+//   • لو التوكن مالوش صلاحية قراءة (`youtube.readonly`)، `channels.list` بترجع
+//     403. ساعتها بنكمل من غير قراءة القناة، وبنأكد اسم القناة **بعد** الرفع من
+//     الصفحة العامة للفيديو (`ownerChannelName`). لو مش متطابقة، بنوقف بكود 3
+//     وقولنا لازم يتحذف فورًا.
 //   • مفيش أي سر بيتطبع. التوكن بيتبدّل بـaccess token وخلاص.
 //   • الحذف بـ--delete <videoId> وبيتأكد بعدها إن الفيديو اختفى.
 //
@@ -147,6 +151,18 @@ async function upload(token, opts) {
   return JSON.parse(putText);
 }
 
+// اسم القناة من الصفحة العامة للفيديو — من غير أي صلاحية قراءة.
+export async function publicOwner(id) {
+  try {
+    const res = await fetch(`https://www.youtube.com/watch?v=${encodeURIComponent(id)}`, {
+      headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ar' },
+    });
+    const html = await res.text();
+    const m = html.match(/"ownerChannelName":"([^"]+)"/);
+    return m ? m[1] : '';
+  } catch { return ''; }
+}
+
 async function removeVideo(token, id) {
   const res = await fetch(`${API}/videos?id=${encodeURIComponent(id)}`, {
     method: 'DELETE', headers: { Authorization: `Bearer ${token}` },
@@ -197,11 +213,26 @@ async function main() {
     process.exit(1);
   }
   const token = await accessToken(env);
-  const channel = await myChannel(token);
-  if (!channel) { console.error('التوكن مش مربوط بقناة يوتيوب'); process.exit(1); }
-  console.log(`القناة: ${channel.title} (${channel.id})`);
+  let channel = null;
+  let canRead = true;
+  try {
+    channel = await myChannel(token);
+  } catch (e) {
+    if (/403|insufficient|PERMISSION_DENIED/i.test(String(e.message || e))) {
+      canRead = false;
+      console.log('التوكن مالوش صلاحية قراءة القناة (youtube.readonly) — هنتأكد من اسم القناة من صفحة الفيديو بعد الرفع.');
+    } else {
+      throw e;
+    }
+  }
+  if (canRead && !channel) { console.error('التوكن مش مربوط بقناة يوتيوب'); process.exit(1); }
+  if (channel) console.log(`القناة: ${channel.title} (${channel.id})`);
 
   if (opts.mode === 'dry') {
+    if (!channel) {
+      console.error('dry-run محتاج صلاحية قراءة القناة (youtube.readonly) — التوكن الحالي للرفع بس.');
+      process.exit(3);
+    }
     if (!channelMatches(opts.expectChannel, channel.title)) {
       console.error(`القناة مش متوقعة: «${channel.title}» ≠ «${opts.expectChannel}» — مفيش رفع.`);
       process.exit(3);
@@ -210,12 +241,22 @@ async function main() {
     return;
   }
   if (opts.mode === 'upload') {
-    if (!channelMatches(opts.expectChannel, channel.title)) {
+    if (channel && !channelMatches(opts.expectChannel, channel.title)) {
       console.error(`القناة مش متوقعة: «${channel.title}» ≠ «${opts.expectChannel}» — مفيش رفع.`);
       process.exit(3);
     }
     const res = await upload(token, opts);
     console.log(`اترفع: ${videoUrl(res.id)} · الخصوصية: ${res.status?.privacyStatus || opts.privacy}`);
+    if (!channel && opts.expectChannel) {
+      const owner = await publicOwner(res.id);
+      if (!owner) { console.error(`مش قادر أتأكد من القناة من صفحة الفيديو. راجع ${videoUrl(res.id)} بسرعة وامسحه لو مش «${opts.expectChannel}».`); process.exit(3); }
+      console.log(`القناة (من صفحة الفيديو): ${owner}`);
+      if (!channelMatches(opts.expectChannel, owner)) {
+        console.error(`الفيديو طلع على «${owner}» مش «${opts.expectChannel}» — امسحه فورًا: node tools/youtube/upload.mjs --delete ${res.id}`);
+        process.exit(3);
+      }
+      console.log(`القناة مطابقة: «${owner}».`);
+    }
     return;
   }
   if (opts.mode === 'delete') {
