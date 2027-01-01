@@ -1,0 +1,23 @@
+name: Blog — أحدث بوست ظاهر على صفحة المدونة
+
+# الفحص اليومي لصفحة المدونة: أحدث بوست لازم يكون ظاهر على الرئيسية، ومفيش
+# حالة فاضية. السبب: الصفحة عرضت آخر بوست بتاريخ ٣٠ ديسمبر مرة، ومرة تانية
+# ظهرت فاضية (١ يناير ٢٠٢٧).
+
+on:
+  schedule:
+    # ٢١:٠٠ القاهرة = 19:00 UTC في الشتاء (مصر UTC+2). في الصيف UTC+3 فالوقت
+    # بيتأخر ساعة، وده متوقع ومكتوب زي باقي الكرونات في الريبو.
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  blog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: فحص صفحة المدونة
+        run: python3 tools/guards/blog-latest.py

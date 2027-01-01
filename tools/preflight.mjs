@@ -143,6 +143,11 @@ if (!PAGES_ONLY) {
   runGuard('no-names', 'مفيش اسم شخص في أي ملف بره استثناء About', 'python3', ['tools/guards/no-names.py']);
   runGuard('rules-page-selftest', 'مولّد صفحة القواعد بيمسك قسم مش ممثل ومصدر مش موجود (fixture)', 'python3', ['tools/rules/build.py', '--self-test']);
   runGuard('rules-page-sync', 'صفحة /rules/ متزامنة مع AGENTS.md وكل قسم ممثل فيها', 'python3', ['tools/rules/build.py', '--check']);
+  runGuard('blog-latest-selftest', 'فحص المدونة بيمسك الأحدث المش ظاهر والحالة الفاضية (fixture)', 'python3', ['tools/guards/blog-latest.py', '--self-test']);
+  runGuard('package-gates-selftest', 'بوابات الباقة بتمسك الباقة اللي ناقصة سجل تسليم أو مقاسها غلط (fixture)', 'python3', ['tools/guards/package-gates.py', '--self-test']);
+  runGuard('card-render-selftest', 'بوابة رندر الكارت بتمسك المقاس الغلط والحرف المقطوع وسجل المعاينة الناقص (fixture)', 'python3', ['tools/guards/card-render.py', '--self-test']);
+  runGuard('text-diff-selftest', 'مقارنة النص الظاهر بالمصدر بتمسك الحرف والتشكيل والترقيم (fixture)', 'python3', ['tools/guards/text-diff.py', '--self-test']);
+  runGuard('delivery-evidence-selftest', 'بوابة التسليم بتمسك السجل الناقص والبصمة الغلط والملف اللي اتغير (fixture)', 'python3', ['tools/guards/delivery-evidence.py', '--self-test']);
   runGuard('cannon-signoff-selftest', 'ضربة المدفع بتظهر عند الفم وبتختفي بعد وقتها واللوجو في الأركان (fixture)', 'python3', ['tools/reel/cannon_signoff.py', '--self-test']);
   runGuard('image-license', 'ترخيص الصور: ImageObject مستقل بالحقول الأربعة لكل صورة أساسية', process.execPath, ['tools/seo/image-license.mjs', '--check']);
 }
