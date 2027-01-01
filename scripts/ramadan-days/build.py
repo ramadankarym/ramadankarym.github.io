@@ -130,7 +130,11 @@ def daypage(d,ar):
     if n>1: nav.append(f'<a rel="prev" href="../{n-1:02d}/">{"اليوم السابق" if ar else "Previous day"}</a>')
     nav.append(f'<a href="../">{"كل الأيام" if ar else "All days"}</a>')
     if n<60: nav.append(f'<a rel="next" href="../{n+1:02d}/">{"اليوم التالي" if ar else "Next day"}</a>')
-    heading=(f'اليوم {nloc} · {h}' if ar else f'Day {nloc} · {h}')
+    if ar:
+        ref_short = f'سورة {SUR[d["surah"]][0]}' if d['kind']=='ayah' else COL[d['collection']][0]
+        heading = f'اليوم {nloc} من ٦٠ — {axis} | {ref_short}'
+    else:
+        heading = f'Day {nloc} · {h}'
     desc=f'{axis}. {action}'
     sequence=f'<p class="kicker">{(f"اليوم {nloc} من السلسلة" if ar else f"Day {nloc} of the series")}</p>'
     # شريط المرحلة (نزرع/نروي/نحصد) — عربي بس، وبيظهر من اليوم ١٧ زي الصفحات المنشورة
@@ -140,13 +144,32 @@ def daypage(d,ar):
     question=''
     if ar and d.get('question_ar'):
         question=f'<section class="panel"><p class="kicker">سؤال النهارده</p><h2>{attr(d["question_ar"])}</h2></section>\n'
+    # شرح المحور — كلامنا إحنا عن محور اليوم، من content.json (مفيش نص ديني جديد)
+    explain=''
+    if ar and d.get('note_ar'):
+        explain=f'<section class="panel"><p class="kicker">شرح المحور</p><p>{attr(d["note_ar"])}</p></section>\n'
+    # خطوات النهارده — أكتر من خطوة، من content.json
+    steps=''
+    if ar and d.get('steps_ar'):
+        items=''.join(f'<li>{attr(x)}</li>' for x in d['steps_ar'])
+        steps=f'<ul class="list steps">{items}</ul>'
+    # لينكات داخلية — مسارات حقيقية بتتأكد في الفحص
+    inside=''
+    if ar:
+        inside=('<nav class="nav" aria-label="لينكات مرتبطة">'
+                f'<a href="{home}">عدّاد رمضان</a>'
+                f'<a href="{up}imsakiyya/cairo/">إمساكية القاهرة</a>'
+                f'<a href="{up}muallem/">المصحف</a>'
+                f'<a href="{up}sitemap/">خريطة الموقع</a>'
+                '</nav>')
     body=f'''{header(up,h,date_label,sequence)}
 <p class="count" hidden><span>{'باقي على رمضان الآن' if ar else 'Live Ramadan countdown'}</span><b data-days-left></b><span>{'يوم' if ar else 'days left'}</span></p>
 <p class="note" data-clock-fallback><a href="{home}">{'شوف عداد رمضان على الرئيسية' if ar else 'Open the live Ramadan countdown'}</a></p>
 <section class="panel"><p class="kicker">{'محور اليوم' if ar else 'Today’s theme'}</p><h2>{attr(axis)}</h2></section>
 <figure class="item panel"><figcaption class="kicker">{kind}</figcaption>{text}<p class="ref">{ref}</p><p class="ref source">{source}</p>{credit}</figure>
-{question}<section class="action"><h2 class="kicker">{'خطوة النهارده' if ar else 'One thing to do today'}</h2><p>{attr(action)}</p></section>
-<nav class="nav" aria-label="{'أيام السلسلة' if ar else 'Series navigation'}">{''.join(nav)}</nav>'''
+{explain}{question}<section class="action"><h2 class="kicker">{'خطوة النهارده' if ar else 'One thing to do today'}</h2><p>{attr(action)}</p>{steps}</section>
+<nav class="nav" aria-label="{'أيام السلسلة' if ar else 'Series navigation'}">{''.join(nav)}</nav>
+{inside}'''
     return frame(n,ar,heading,desc,body,cite)
 
 def index(ar):
