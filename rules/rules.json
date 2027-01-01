@@ -470,6 +470,10 @@
         {
           "text": "أي غلطة توصل حمادة بتتسجل نفس الليلة في INCIDENTS: اللي اتقال، والحقيقة، والسبب، والقاعدة أو الفحص اللي اتغير.",
           "source": "Definition of done"
+        },
+        {
+          "text": "بوابات الملفات اللي بتطلع لحمادة متوصّلة في الباقة اليومية: `card-render` (مقاس البكسل وحرف الكادر) · `text-diff` (النص الظاهر = المصدر) · `delivery-evidence` (سجل تحقق من وكيل تاني لكل ملف) · `no-names` · و`image-gate` بتحذير لحد ما المكتبة توصل ٢٠ صورة. أي بوابة متخطّاة بتتطبع بشرطة «—» مش علامة صح.",
+          "source": "Definition of done"
         }
       ]
     },
@@ -604,7 +608,7 @@
     "Cards": "c17a6fe4f3c94aa8b2c25b899b151a39884c71645ee32f269cd063bbb491de38",
     "Covers": "84afef0d77804d02a3a1e7c347e0f072593e072fa5e775fa5aa81b71ffb788aa",
     "Covers — one generator (tools/covers/mk_cover_band.py)": "4085bb59200874ae2316204624c71cd6f760df6b66aaa4deb6bca1c29a6322c4",
-    "Definition of done": "e4f39d36f87f85550d942d95714f4c7c7a0070de7aaa7462ec88a4f5f3d5b8a8",
+    "Definition of done": "fcecd53509b8fb5cdb3312982a6da79e116c10b17dcfea639223b9443e05bda3",
     "Language": "dca47a33f35f5c723ed413e01d35265313042a52144de143c84b734c9e607606",
     "Look": "13cac8f6efbcb0d5fa3e0345d06f3ad0bd724e0ffd6d6127e2a67b6550b5720d",
     "Money": "eeb82faf1ab2f3e9d54339e33c65f1b829735086051a9e30ca79a1fc4c3dd0ed",
