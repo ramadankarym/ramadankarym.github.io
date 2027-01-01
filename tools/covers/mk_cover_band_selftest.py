@@ -59,6 +59,95 @@ with tempfile.TemporaryDirectory(prefix="cover_selftest_") as tmp:
         else:
             print(f"✓ عدّاد سليم وطلّع الأربع مقاسات: {num!r}")
 
+# ---- المقاسات واللوجو والإطار: كل ده بالبكسل مش بالاسم ----
+import re as _re
+from PIL import Image as _Image
+
+EXPECT = {"1280x720": (1280, 720), "1080x1920": (1080, 1920),
+          "1080x1350": (1080, 1350), "1080x1080": (1080, 1080)}
+
+
+def _bg(im):
+    return im.getpixel((3, 3))
+
+
+def _ink_near(im, box, corner):
+    """فيه حبر (مختلف عن الخلفية) في ركن من صندوق اللوجو؟ المدفع في تحت-يمين."""
+    x, y, w, h = box
+    cw, ch = max(2, w // 4), max(2, h // 4)
+    left, top = (x, y) if 'l' in corner else (x + w - cw, y)
+    if 'b' in corner:
+        top = y + h - ch
+    bg = _bg(im)
+    for px in range(left, left + cw, 2):
+        for py in range(top, top + ch, 2):
+            if 0 <= px < im.width and 0 <= py < im.height:
+                p = im.getpixel((px, py))
+                if sum(abs(a - b) for a, b in zip(p[:3], bg[:3])) > 40:
+                    return True
+    return False
+
+
+with tempfile.TemporaryDirectory(prefix="cover_geom_") as gtmp:
+    base = Path(gtmp) / "g"
+    r = subprocess.run([sys.executable, str(GEN), *GOOD[:2], GOOD[2], "",
+                        "باقي ٣٦ يوم", ON, str(base)],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        print(f"✗ الرندر فشل: {r.stderr.strip()[:160]}")
+        fail = 1
+    else:
+        boxes = {}
+        for line in r.stdout.splitlines():
+            m = _re.match(r"logo (\S+) (\d+),(\d+),(\d+),(\d+)$", line.strip())
+            if m:
+                boxes[Path(m.group(1)).name] = tuple(int(m.group(i)) for i in (2, 3, 4, 5))
+        for name, want in EXPECT.items():
+            f = Path(f"{base}_{name}.png")
+            if not f.exists():
+                print(f"✗ المقاس مش موجود: {name}")
+                fail = 1
+                continue
+            im = _Image.open(f).convert("RGB")
+            if im.size != want:
+                print(f"✗ مقاس غلط: {name} -> {im.size} (المطلوب {want})")
+                fail = 1
+                continue
+            box = boxes.get(f.name)
+            if not box:
+                print(f"✗ مفيش صندوق لوجو في مخرجات {name}")
+                fail = 1
+                continue
+            x, y, w, h = box
+            if x < 0 or y < 0 or x + w > im.width or y + h > im.height:
+                print(f"✗ اللوجو طالع برّه الكادر في {name}: {box} على {im.size}")
+                fail = 1
+            elif not _ink_near(im, box, "rb"):
+                print(f"✗ ركن اللوجو تحت-يمين فاضي في {name} — المدفع مش مرسوم")
+                fail = 1
+            else:
+                print(f"✓ {name}: المقاس صح واللوجو كامل والمدفع مرسوم")
+            # مفيش حبر على حدود الصورة — يعني مفيش عنصر طالع برّه الإطار.
+            # استثناء مقصود: ١٠٨٠×١٩٢٠ هو الباند نفسه مقصوص ومكبّر، فحدود
+            # الباند الدهبية بتبقى على حدّ الصورة بالتصميم — مش عنصر طالع برّه.
+            if name == "1080x1920":
+                continue
+            bg = _bg(im)
+            edge_hit = False
+            for px in range(im.width):
+                for py in (0, 1, im.height - 2, im.height - 1):
+                    p = im.getpixel((px, py))
+                    if sum(abs(a - b) for a, b in zip(p[:3], bg[:3])) > 40:
+                        edge_hit = True
+            for py in range(im.height):
+                for px in (0, 1, im.width - 2, im.width - 1):
+                    p = im.getpixel((px, py))
+                    if sum(abs(a - b) for a, b in zip(p[:3], bg[:3])) > 40:
+                        edge_hit = True
+            if edge_hit:
+                print(f"✗ فيه حبر على حدود الصورة في {name} — عنصر طالع برّه الإطار")
+                fail = 1
+
 if fail:
     print("mk_cover_band self-test: FAIL")
     raise SystemExit(1)

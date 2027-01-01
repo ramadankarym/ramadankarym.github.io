@@ -107,7 +107,7 @@ def wrap(d, text, ft, maxw):
     return lines
 
 
-def column(im, d, cx, top, height, s):
+def column(im, d, cx, top, height, s, key=None):
     """يرصّ عمود المحتوى كله بين top و top+height، ويرجّع آخر y."""
     st = STYLE
     fs = lambda path, size: ImageFont.truetype(path, max(8, round(size * s)))
@@ -168,7 +168,11 @@ def column(im, d, cx, top, height, s):
             lw, lh = lg.size
             k = min(h / lw, h / lh)
             lg = lg.resize((max(1, round(lw * k)), max(1, round(lh * k))), Image.LANCZOS)
-            im.paste(lg, (int(cx - lg.width / 2), int(y + (h - lg.height) / 2)), lg)
+            _px = int(cx - lg.width / 2)
+            _py = int(y + (h - lg.height) / 2)
+            im.paste(lg, (_px, _py), lg)
+            if key:
+                LOGO_BOX[key] = (_px, _py, lg.width, lg.height)
         else:
             draw_center(d, b[2], b[3], cx, y + h / 2, b[4])
         y += h
@@ -192,12 +196,18 @@ def wide():
     d.rounded_rectangle((BX, BY, BX + BW - 1, BY + BH - 1), radius=18, fill=BAND_BG,
                         outline=GOLD, width=2)
     column(im, d, BX + BW / 2, BY + STYLE['pad_top'],
-           BH - STYLE['pad_top'] - STYLE['pad_bottom'], 1.0)
+           BH - STYLE['pad_top'] - STYLE['pad_bottom'], 1.0, key='1280x720')
     return im
 
 
 def vertical(im):
-    return im.crop((BX, BY, BX + BW, BY + BH)).resize((1080, 1920), Image.LANCZOS)
+    out = im.crop((BX, BY, BX + BW, BY + BH)).resize((1080, 1920), Image.LANCZOS)
+    # اللوجو في الواسع جوّه الباند — بنحوّل صندوقه لإحداثيات المقصوص.
+    bx, by, bw, bh = LOGO_BOX['1280x720']
+    kx, ky = 1080 / BW, 1920 / BH
+    LOGO_BOX['1080x1920'] = (round((bx - BX) * kx), round((by - BY) * ky),
+                             round(bw * kx), round(bh * ky))
+    return out
 
 
 def post():
@@ -212,7 +222,7 @@ def post():
     d = ImageDraw.Draw(im, 'RGBA')
     frame(d, 1080, S)
     pad = 96
-    column(im, d, 1080 / 2, pad, S - 2 * pad, s)
+    column(im, d, 1080 / 2, pad, S - 2 * pad, s, key='1080x1350')
     return im
 
 
@@ -224,14 +234,36 @@ def square():
     d = ImageDraw.Draw(im, 'RGBA')
     frame(d, S, S)
     pad = 86
-    column(im, d, S / 2, pad, S - 2 * pad, s)
+    column(im, d, S / 2, pad, S - 2 * pad, s, key='1080x1080')
     return im
 
 
+# المقاسات الأربعة في مكان واحد — ده مصدر الحقيقة الوحيد.
+# أي مقاس جديد بيتضاف هنا بس، والكتابة تحت بتمشي على القايمة، فمستحيل يتعمل
+# ملف مقاس مش موجود فيها، ومستحيل مقاس يطلع لوحده.
+SIZES = (
+    ('1280x720', (1280, 720)),
+    ('1080x1920', (1080, 1920)),
+    ('1080x1350', (1080, 1350)),
+    ('1080x1080', (1080, 1080)),
+)
+
+# صندوق اللوجو في كل صورة — بيتطبع عشان اختبارات preflight تتأكد إن المدفع
+# (اللي برّه الدايرة، تحت-يمين) مرسوم فعلًا وإن اللوجو جوّه الكادر.
+LOGO_BOX = {}
+
 im_wide = wide()
-im_wide.save(OUT + '_1280x720.png')
-vertical(im_wide).save(OUT + '_1080x1920.png')
-post().save(OUT + '_1080x1350.png')
-square().save(OUT + '_1080x1080.png')
+_outputs = {
+    '1280x720': im_wide,
+    '1080x1920': vertical(im_wide),
+    '1080x1350': post(),
+    '1080x1080': square(),
+}
+for _name, _size in SIZES:
+    _im = _outputs[_name]
+    assert _im.size == _size, f'{_name}: المقاس اللي اتولد {_im.size} مش {_size}'
+    _im.save(OUT + f'_{_name}.png')
+    _bx, _by, _bw, _bh = LOGO_BOX[_name]
+    print(f'logo {OUT}_{_name}.png {_bx},{_by},{_bw},{_bh}')
 _d = ImageDraw.Draw(Image.new('RGB', (10, 10)))
 print('ok', OUT, 'hadith lines:', len(wrap(_d, HADITH, ImageFont.truetype(NASKH, STYLE['had']), STYLE['content_w'])))
