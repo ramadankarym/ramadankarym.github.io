@@ -12,9 +12,10 @@
 #
 # الاستخدام:
 #   tools/delivery/push-scope.sh --base <sha> --head <sha>            ملفات المدى كله
-#   tools/delivery/push-scope.sh --base <sha> --head <sha> --direct   الكوميتات العادية
-#                                                                     على خط الوالد الأول بس
-#                                                                     (بيتخطى كوميتات الدمج)
+#   tools/delivery/push-scope.sh --base <sha> --head <sha> --direct   الدفع المباشر بس:
+#                                                                     الكوميتات على خط الوالد
+#                                                                     الأول اللي GitHub مش
+#                                                                     هو اللي عملها
 #   tools/delivery/push-scope.sh --files <ملف>                        مسارات، واحد في كل سطر
 #   tools/delivery/push-scope.sh --stdin                              نفس الحاجة من stdin
 #   tools/delivery/push-scope.sh --self-test
@@ -89,26 +90,42 @@ usage() {
   return 4
 }
 
-# --- وضع الدفع المباشر: بنمشي على خط الوالد الأول من head لـbase،
-#     وبنفحص الكوميتات العادية بس. كوميت الدمج معناه PR مدموج على GitHub،
-#     وده عدّى على المراجعة والدمج أصلًا.
+# --- وضع الدفع المباشر: بنمشي على خط الوالد الأول من head لـbase، وبنفحص
+#     الكوميتات اللي مش GitHub هو اللي عملها.
+#
+#     ليه الـcommitter مش شكل الكوميت: الريبو بيتدمج بطريقتين (merge commit
+#     زي #342 وsquash زي #383)، والاتنين بيتعملوا من GitHub فبيتسجل
+#     committer = GitHub <noreply@github.com>. الدفع المباشر بالتوكن بيتسجل
+#     باسم صاحب التوكن. القياس على ١ يناير ٢٠٢٧:
+#       457d24df (squash #383)  → committer GitHub
+#       386af0a0 (merge #379)   → committer GitHub
+#       522af4e1 (queue مباشر)  → committer Hamada Zakaria Dawood
+#     فالحكم على الـcommitter بيمسك الدفع المباشر مهما كانت طريقة الدمج.
 direct_scan() {
-  local base="$1" head="$2" commits c rc=0 found=0
-  if ! commits="$(git rev-list --first-parent --no-merges --reverse "${base}..${head}" 2>/dev/null)"; then
+  local base="$1" head="$2" commits c ce rc=0 found=0 skipped=0
+  if ! commits="$(git rev-list --first-parent --reverse "${base}..${head}" 2>/dev/null)"; then
     echo "push-scope: git rev-list فشل بين ${base} و${head}" >&2
     return 2
   fi
-  if [ -z "$commits" ]; then
-    echo "push-scope: مفيش كوميت عادي على خط الوالد الأول في المدى — كله دمج PR" >&2
-    return 0
-  fi
   for c in $commits; do
+    ce="$(git log -1 --format=%ce "$c" 2>/dev/null)"
+    if [ "$ce" = "noreply@github.com" ]; then
+      skipped=$((skipped + 1))
+      printf -- '-- متخطى %s (%s) — عمله GitHub، يعني PR عدّى على المراجعة والدمج\n' \
+        "$(git log -1 --format=%h "$c")" "$(git log -1 --format=%s "$c")"
+      continue
+    fi
     found=$((found + 1))
-    printf -- '-- كوميت %s (%s)\n' "$(git log -1 --format=%h "$c")" "$(git log -1 --format=%s "$c")"
+    printf -- '-- كوميت مباشر %s (%s) — committer: %s\n' \
+      "$(git log -1 --format=%h "$c")" "$(git log -1 --format=%s "$c")" "$ce"
     git diff --name-only "${c}^" "${c}" | report || rc=1
   done
+  if [ "$found" -eq 0 ]; then
+    printf 'push-scope: مفيش دفع مباشر في المدى (%d كوميت من GitHub) — كله عدّى على المراجعة.\n' "$skipped"
+    return 0
+  fi
   if [ "$rc" -eq 0 ]; then
-    printf 'push-scope: %d كوميت عادي، كلهم في المسارات المسموحة.\n' "$found"
+    printf 'push-scope: %d كوميت مباشر، كلهم في المسارات المسموحة.\n' "$found"
   fi
   return "$rc"
 }
@@ -193,21 +210,44 @@ self_test() {
     bash "$SELF" --base "$base2" --head HEAD --direct >/dev/null 2>&1
     echo "direct_forbidden=$?"
 
+    # دمج PR على GitHub: كوميت الدمج بيتعمل بـcommitter بتاع GitHub
     base3="$(git rev-parse HEAD)"
     git checkout -q -b feat
     echo 'y' >> tools/gate.py
     git add -A && git commit -qm code-on-branch
     git checkout -q main
-    git merge -q --no-ff -m "Merge pull request #1" feat
+    git -c user.name=GitHub -c user.email=noreply@github.com merge -q --no-ff -m "Merge pull request #1 from x/feat" feat
     bash "$SELF" --base "$base3" --head HEAD --direct >/dev/null 2>&1
     echo "merge_pr=$?"
+
+    # squash merge على GitHub: كوميت واحد عادي، بس committer بتاع GitHub
+    base4="$(git rev-parse HEAD)"
+    git checkout -q -b sq
+    echo 'z' >> tools/gate.py
+    git add -A && git commit -qm "code squashed"
+    git checkout -q main
+    git merge -q --squash sq >/dev/null 2>&1
+    git -c user.name=GitHub -c user.email=noreply@github.com commit -qm "code squashed (#99)"
+    bash "$SELF" --base "$base4" --head HEAD --direct >/dev/null 2>&1
+    echo "squash_pr=$?"
+
+    # دفع مباشر بميديا بعد كل ده — لازم يفضل مسموح
+    base5="$(git rev-parse HEAD)"
+    echo c > schedule-videos/c.mp4
+    git add -A && git commit -qm "queue: media"
+    bash "$SELF" --base "$base5" --head HEAD --direct >/dev/null 2>&1
+    echo "direct_after=$?"
   ) > "$out" 2>&1
   got_allowed="$(sed -n 's/^direct_allowed=//p' "$out")"
   got_forbidden="$(sed -n 's/^direct_forbidden=//p' "$out")"
   got_merge="$(sed -n 's/^merge_pr=//p' "$out")"
+  got_squash="$(sed -n 's/^squash_pr=//p' "$out")"
+  got_after="$(sed -n 's/^direct_after=//p' "$out")"
   if [ "$got_allowed" = "0" ]; then echo "✓ git: دفع مباشر بميديا بس → rc=0"; else echo "✗ git: دفع مباشر بميديا رجع rc=${got_allowed:-?} (المفروض 0)"; fail=$((fail + 1)); fi
   if [ "$got_forbidden" = "1" ]; then echo "✓ git: دفع مباشر بكود → rc=1"; else echo "✗ git: دفع مباشر بكود رجع rc=${got_forbidden:-?} (المفروض 1)"; fail=$((fail + 1)); fi
   if [ "$got_merge" = "0" ]; then echo "✓ git: دمج PR فيه كود → rc=0 (عدّى على المراجعة)"; else echo "✗ git: دمج PR رجع rc=${got_merge:-?} (المفروض 0)"; fail=$((fail + 1)); fi
+  if [ "$got_squash" = "0" ]; then echo "✓ git: squash merge فيه كود → rc=0 (عدّى على المراجعة)"; else echo "✗ git: squash merge رجع rc=${got_squash:-?} (المفروض 0)"; fail=$((fail + 1)); fi
+  if [ "$got_after" = "0" ]; then echo "✓ git: دفع مباشر بميديا بعد الدمج → rc=0"; else echo "✗ git: دفع مباشر بميديا رجع rc=${got_after:-?} (المفروض 0)"; fail=$((fail + 1)); fi
   rm -rf "$d" "$out"
 
   if [ "$fail" -gt 0 ]; then
