@@ -1411,5 +1411,57 @@ case("الباقة القديمة (٣٠ ديسمبر) مش منطبق عليها
      True, lambda: not gate.check_applicable("manifest", gate.date(2026, 12, 30), None))
 
 
+# ---- مدقق اللوجو: لازم يشوف اللوجو الصغير، ومايشوفش اللي مش موجود ----
+# ١ يناير ٢٠٢٧: أصغر مقياس كان ٠٫٤ (= ٢٠٥ بكسل للتيمبليت ٥١٢) واللوجو اللي فوق
+# النص عرضه ~٥٠ بكسل عند عرض العمل ٥٤٠، فـ١٦ فريم من ٢٧ في ريل ١ يناير اتقروا
+# «مفيش لوجو» واللوجو فيهم. التصليح: السلّم بقى يبدأ من ٠٫١٠.
+
+def media_case(name, expected_ok, fn):
+    CASES.append((name, expected_ok, fn, "bool", True))
+
+
+def _logo_canvas(logo_px, gold_shapes=0):
+    import tempfile, random
+    from pathlib import Path as _P
+    from PIL import Image, ImageDraw
+    canvas = Image.new("RGB", (1080, 1920), (14, 66, 41))
+    if gold_shapes:
+        d = ImageDraw.Draw(canvas)
+        rnd = random.Random(7)
+        for _ in range(gold_shapes):
+            x, y = rnd.randint(60, 900), rnd.randint(120, 1700)
+            w, h = rnd.randint(40, 220), rnd.randint(30, 160)
+            d.rectangle([x, y, x + w, y + h], fill=(212, 175, 55))
+    if logo_px:
+        tpl = Image.open(HERE.parent / "assets" / "logo_template.png").convert("RGBA")
+        tpl = tpl.resize((logo_px, logo_px), Image.LANCZOS)
+        canvas.paste(tpl, ((1080 - logo_px) // 2, 80), tpl)
+    p = _P(tempfile.mkdtemp()) / "frame.png"
+    canvas.save(p)
+    return p
+
+
+def _logo_detects(logo_px, gold_shapes=0):
+    det = gate.LogoDetector(str(HERE.parent / "assets" / "logo_template.png"))
+    n, _score, _peaks = det.detect(str(_logo_canvas(logo_px, gold_shapes)))
+    return n >= 1
+
+
+# ١٠٠ بكسل في فريم ١٠٨٠ = ٥٠ بكسل عند عرض العمل ٥٤٠ — ده مقاس اللوجو اللي فوق
+# النص في ريل ١ يناير بالظبط. أصغر من كده (أقل من ~٥١ بكسل عند عرض العمل) لسه
+# مش بيتشاف، لأن ٠٫١٠ هو أصغر مقياس في السلّم.
+media_case("مدقق اللوجو بيشوف لوجو ١٠٠ بكسل فوق النص (كان بيقوله مش موجود)",
+           True, lambda: _logo_detects(100))
+
+media_case("مدقق اللوجو لسه مابيشوفش لوجو أصغر من حد السلّم (٤٠ بكسل)",
+           True, lambda: not _logo_detects(40))
+
+media_case("مدقق اللوجو بيشوف اللوجو الكبير في كارت النهاية",
+           True, lambda: _logo_detects(420))
+
+media_case("مدقق اللوجو مابيقولش لوجو موجود في فريم فيه أشكال ذهبي بس",
+           True, lambda: not _logo_detects(0, gold_shapes=12))
+
+
 if __name__ == "__main__":
     sys.exit(main())
