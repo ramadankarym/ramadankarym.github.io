@@ -234,28 +234,30 @@ def check_silent(path):
     return errors, stats
 
 
-def check_brand():
-    """مفيش خط في المسار اليدوي من برّه brand/tokens.json."""
+def check_brand(extra_files=None):
+    """مفيش خط في المسار اليدوي من برّه brand/tokens.json — أي مسار، مش /downloads بس."""
     errors = []
     fonts = brand_fonts()
     if not fonts:
         return ['brand/tokens.json مفيهوش بلوك "reel" — الخطوط مش معرّفة.']
     allowed = {p.resolve() for p in fonts.values()}
-    for script in sorted((ROOT / 'tools' / 'pipeline').glob('*.py')) + [ROOT / 'reel' / 'anim.py']:
-        if not script.exists():
+    scripts = sorted((ROOT / 'tools' / 'pipeline').glob('*.py')) + [ROOT / 'reel' / 'anim.py']
+    for script in list(scripts) + [Path(f) for f in (extra_files or [])]:
+        if not script.exists() or script.resolve() == Path(__file__).resolve():
             continue
-        for line in script.read_text(encoding='utf-8').splitlines():
+        for num, line in enumerate(script.read_text(encoding='utf-8').splitlines(), 1):
             if '.ttf' not in line and '.otf' not in line:
                 continue
             if line.strip().startswith('#'):
                 continue
-            for token in line.replace('"', ' ').replace("'", ' ').split():
-                if token.endswith(('.ttf', '.otf')):
-                    candidate = (ROOT / token.lstrip('./')).resolve()
-                    if candidate not in allowed and not token.startswith('/downloads'):
-                        continue
-                    if candidate not in allowed:
-                        errors.append('%s: خط من برّه brand/tokens.json: %s' % (script.relative_to(ROOT), token))
+            for token in line.replace('"', ' ').replace("'", ' ').replace(',', ' ').replace(')', ' ').replace('(', ' ').split():
+                if not token.endswith(('.ttf', '.otf')) or token in ('.ttf', '.otf'):
+                    continue
+                # أي مسار — نسبي للريبو أو مطلق — لازم يوصل لملف معرّف في tokens
+                candidate = Path(token) if token.startswith('/') else (ROOT / token.lstrip('./'))
+                if candidate.resolve() not in allowed:
+                    errors.append('%s:%d: خط من برّه brand/tokens.json: %s'
+                                  % (script.relative_to(ROOT) if ROOT in script.resolve().parents else script.name, num, token))
     return errors
 
 
@@ -299,6 +301,40 @@ def self_test():
             problems.append('بوابة الكابشن رفضت ﷺ في Naskh وهو موجود فيه: %s' % errors)
     finally:
         os.unlink(tmp)
+    # اختبار سلبي لكل بوابة: نولّد ملف بايظ ونتأكد إن البوابة بترفضه
+    import subprocess as sp
+    import tempfile
+    work = tempfile.mkdtemp(prefix='gates-test-')
+    def gen(name, args):
+        path = os.path.join(work, name)
+        r = sp.run(['ffmpeg', '-y', '-v', 'error'] + args + [path], capture_output=True, text=True)
+        return path if r.returncode == 0 else None
+    try:
+        # فيديو ٦٤٠×٤٨٠ بصوت ساكت تمامًا
+        small = gen('small.mp4', ['-f', 'lavfi', '-i', 'color=c=black:s=640x480:r=25:d=2',
+                                  '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-shortest',
+                                  '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac'])
+        if small:
+            if not check_video(small):
+                problems.append('بوابة المخرج ما رفضتش 640×480 h264/aac 44.1k')
+            silent_errors, _ = check_silent(small)
+            if not silent_errors:
+                problems.append('بوابة الصوت الساكت ما رفضتش ملف بصوت ساكت')
+        # ملف صوته عالي جدًا (نغمة كاملة) — بوابة الجهارة لازم ترفضه
+        loud = gen('loud.m4a', ['-f', 'lavfi', '-i', 'sine=frequency=440:duration=2',
+                                '-af', 'volume=0dB', '-c:a', 'aac'])
+        if loud:
+            errors, _ = check_loudness(loud)
+            if not errors:
+                problems.append('بوابة الجهارة ما رفضتش ملف مش مطبّع (نغمة كاملة)')
+        # بوابة الخطوط: أي مسار خط مش في tokens
+        bad = os.path.join(work, 'bad.py')
+        open(bad, 'w', encoding='utf-8').write('a = "/tmp/somefont.ttf"\nb = "reel/assets/fonts/SomeOther.ttf"\n')
+        if len(check_brand(extra_files=[bad])) < 2:
+            problems.append('بوابة الخطوط ما مسكتش مسارين برّه brand/tokens.json')
+    finally:
+        import shutil
+        shutil.rmtree(work, ignore_errors=True)
     return problems
 
 

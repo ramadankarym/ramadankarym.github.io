@@ -26,7 +26,7 @@ RAIN = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.absp
                     'reel', 'assets', 'rain.mp3')
 VOICE_GAIN = 0.84
 RAIN_GAIN = 0.06
-LOUDNORM = 'loudnorm=I=-14:TP=-1.5:LRA=11'
+LUFS_TARGET = -14
 
 
 def duration(path):
@@ -61,7 +61,7 @@ def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
               f"adelay={int(t_at*1000)}|{int(t_at*1000)}[t];"
               f"[v][t]amix=inputs=2:duration=longest:normalize=0,atrim=0:{total:.3f}[vm];"
               + rain_chain + mix_link +
-              f"{LOUDNORM},atrim=0:{total:.3f},afade=t=out:st={FO:.3f}:d={FADE_END}[a]")
+              f"atrim=0:{total:.3f},afade=t=out:st={FO:.3f}:d={FADE_END}[a]")
         rf = rain_file or os.environ.get('RAIN_FILE') or RAIN
         if not os.path.exists(rf):
             raise SystemExit('خطأ: ملف المطر مش موجود: %s' % rf)
@@ -88,7 +88,7 @@ def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
         fc = (f"[1:a]volume={VOICE_GAIN},apad[v];"
               f"[2:a]volume={rain},atrim=0:{total:.3f}[r];"
               f"[v][r]amix=inputs=2:duration=longest:normalize=0,"
-              f"{LOUDNORM},atrim=0:{total:.3f},afade=t=out:st={FO:.3f}:d={FADE_END}[a]")
+              f"atrim=0:{total:.3f},afade=t=out:st={FO:.3f}:d={FADE_END}[a]")
         rf = rain_file or os.environ.get('RAIN_FILE') or RAIN
         if not os.path.exists(rf):
             raise SystemExit('خطأ: ملف المطر مش موجود: %s — حطّه أو مرّر RAIN_FILE' % rf)
@@ -97,7 +97,7 @@ def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
                '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
                '-ar', '48000', '-ac', '2', '-t', f'{total:.3f}', out]
     else:
-        fc = (f"[1:a]apad,{LOUDNORM},atrim=0:{total:.3f},afade=t=out:st={FO:.3f}:d={FADE_END}[a]")
+        fc = (f"[1:a]apad,atrim=0:{total:.3f},afade=t=out:st={FO:.3f}:d={FADE_END}[a]")
         cmd = ['ffmpeg', '-y', '-i', video, '-i', voice,
                '-filter_complex', fc, '-map', '0:v', '-map', '[a]',
                '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
@@ -106,6 +106,7 @@ def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
     if r.returncode:
         print(r.stderr[-1500:])
         raise SystemExit('mix failed')
+    normalize(out)
     # تحقق على الملف الناتج نفسه: أرضية الضجيج لازم تبقى مسموعة (مفيش صمت رقمي)
     stats = subprocess.run(['ffmpeg', '-i', out, '-af',
                             'astats=measure_perchannel=none:measure_overall=Noise_floor+RMS_level',
@@ -116,6 +117,37 @@ def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
            'rms_db': rms[-1] if rms else None}
     print(json.dumps(res, ensure_ascii=False))
     return res
+
+
+def measure(path, target=LUFS_TARGET):
+    """قياس loudnorm على الملف كله — الباس الأولى من التطبيع على مرحلتين."""
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af',
+                        'loudnorm=I=%s:TP=-1.5:LRA=11:print_format=json' % target, '-f', 'null', '-'],
+                       capture_output=True, text=True)
+    text = r.stderr
+    start, end = text.rfind('{'), text.rfind('}')
+    if start < 0 or end < 0:
+        raise SystemExit('loudnorm مارجّعش قياس: %s' % text[-400:])
+    return json.loads(text[start:end + 1])
+
+
+def normalize(path, target=LUFS_TARGET):
+    """تطبيع على مرحلتين (قياس ثم linear=true) — الباس الواحدة بتقدّر غلط بـ١+ dB."""
+    m = measure(path, target)
+    tmp = path + '.norm.mp4'
+    af = ('loudnorm=I=%s:TP=-1.5:LRA=11:measured_I=%s:measured_TP=%s:measured_LRA=%s:'
+          'measured_thresh=%s:offset=%s:linear=true'
+          % (target, m['input_i'], m['input_tp'], m['input_lra'], m['input_thresh'], m['target_offset']))
+    r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', path, '-map', '0:v', '-map', '0:a',
+                        '-c:v', 'copy', '-af', af, '-ar', '48000', '-ac', '2',
+                        '-c:a', 'aac', '-b:a', '192k', tmp], capture_output=True, text=True)
+    if r.returncode:
+        print(r.stderr[-800:])
+        raise SystemExit('التطبيع على مرحلتين فشل')
+    os.replace(tmp, path)
+    after = measure(path, target)
+    print('تطبيع: %s → %s LUFS (ذروة %s dBTP)' % (m['input_i'], after['input_i'], after['input_tp']))
+    return after
 
 
 def verify(out):

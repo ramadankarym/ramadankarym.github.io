@@ -99,7 +99,7 @@ def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--a', required=True, help='المرجع')
     ap.add_argument('--b', required=True, help='المرشّح')
-    ap.add_argument('--min-ssim', type=float, default=0.90)
+    ap.add_argument('--min-ssim', type=float, default=0.97)
     ap.add_argument('--max-cut-shift', type=float, default=0.10, help='ثانية')
     ap.add_argument('--max-audio-shift-ms', type=float, default=80.0)
     ap.add_argument('--json', action='store_true')
@@ -113,10 +113,15 @@ def main(argv):
     errors = []
     if score < args.min_ssim:
         errors.append('SSIM %.3f أقل من %.3f على %d فريم' % (score, args.min_ssim, frames))
-    if shifts['count_b'] != shifts['count_a']:
-        errors.append('عدد القطعات مختلف: المرجع %d والمرشّح %d' % (shifts['count_a'], shifts['count_b']))
-    if shifts['max_shift_s'] is not None and shifts['max_shift_s'] > args.max_cut_shift:
-        errors.append('قطعة متأخرة %.3f ث عن المرجع (الحد %.3f)' % (shifts['max_shift_s'], args.max_cut_shift))
+    # بوابة القطعات: لو المرجع نفسه مفيهوش قطعات (ريل كارت واحد) البوابة **بتتخطى
+    # وتقول كده** — مش بتعدّي بصمت. ريل فيه كروت متعددة لازم يتقاس.
+    if shifts['count_a'] == 0 and shifts['count_b'] == 0:
+        shifts['skipped'] = 'المرجع مفيهوش قطعات — بوابة القطعات متخطّاة (مفيش حاجة تتقاس)'
+    else:
+        if shifts['count_b'] != shifts['count_a']:
+            errors.append('عدد القطعات مختلف: المرجع %d والمرشّح %d' % (shifts['count_a'], shifts['count_b']))
+        if shifts['max_shift_s'] is not None and shifts['max_shift_s'] > args.max_cut_shift:
+            errors.append('قطعة متأخرة %.3f ث عن المرجع (الحد %.3f)' % (shifts['max_shift_s'], args.max_cut_shift))
     if audio is None:
         errors.append('مقدرتش أقيس إزاحة الصوت — واحد من الملفين مفيهوش صوت كفاية')
     elif abs(audio['shift_ms']) > args.max_audio_shift_ms:
@@ -129,6 +134,8 @@ def main(argv):
         print('SSIM %.4f على %d فريم · قطعات %d/%d · أقصى فرق قطعة %s ث · إزاحة صوت %s مللي' % (
             score, frames, shifts['count_b'], shifts['count_a'],
             shifts['max_shift_s'], (audio or {}).get('shift_ms')))
+        if shifts.get('skipped'):
+            print('! %s' % shifts['skipped'])
         for e in errors:
             print('✗ %s' % e, file=sys.stderr)
     return 1 if errors else 0
