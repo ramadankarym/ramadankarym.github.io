@@ -113,6 +113,16 @@ def check(root):
         if note[:25] not in html:
             errors.append("%s: الصفحة مش فيها نص اليوم من البيانات" % tag)
 
+    # خطوات اليوم لازم تخص اليوم: ممنوع يومين بنفس التلات خطوات
+    by_steps = {}
+    for item in days:
+        key = tuple(item.get("steps_ar") or [])
+        if len(key) == 3:
+            by_steps.setdefault(key, []).append(item.get("day"))
+    for key, ds in by_steps.items():
+        if len(ds) > 1:
+            errors.append("أيام بنفس الخطوات: %s" % ", ".join(map(str, sorted(ds))))
+
     missing = sorted(set(range(1, 61)) - seen)
     if missing:
         errors.append("أيام ناقصة من البيانات: %s" % ", ".join(map(str, missing)))

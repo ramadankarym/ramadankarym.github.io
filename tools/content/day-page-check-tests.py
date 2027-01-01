@@ -27,7 +27,7 @@ def day(n, **over):
     d = {"day": n, "axis": 1, "kind": "hadith", "text": "نص الحديث للاختبار",
          "source_url": "https://www.dar-alifta.org/ar/fatwa/details/1/x",
          "source_title": "عنوان", "note_ar": ("نص اليوم %d: " % n) + GOOD_NOTE,
-         "steps_ar": list(GOOD_STEPS)}
+         "steps_ar": [f"خطوة {i} لليوم {n} — اقرا المصدر وطبّق." for i in range(1, 4)]}
     d.update(over)
     return d
 
@@ -85,7 +85,7 @@ def main():
     case("نص فاضي", True, empty_note)
     # 3) خطوتين بدل تلاتة
     def two_steps(items, pages):
-        items[22]["steps_ar"] = GOOD_STEPS[:2]
+        items[22]["steps_ar"] = items[22]["steps_ar"][:2]
     case("خطوتين", True, two_steps)
     # 4) مصدر مش موثّق
     def bad_source(items, pages):
@@ -99,6 +99,10 @@ def main():
     def missing_page(items, pages):
         pages[10] = ""
     case("صفحة فاضية", True, missing_page)
+    # 9) يومين بنفس الخطوات — لازم يترفض
+    def same_steps(items, pages):
+        items[8]["steps_ar"] = list(items[7]["steps_ar"])
+    case("يومين بنفس الخطوات", True, same_steps)
     # 8) نص فيه جملة متكررة (حشو) — لازم يترفض
     def repeated(items, pages):
         items[4]["note_ar"] = items[4]["note_ar"] + " " + items[4]["note_ar"]

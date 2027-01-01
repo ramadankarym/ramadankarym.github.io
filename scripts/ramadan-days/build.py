@@ -153,6 +153,14 @@ def daypage(d,ar):
     if ar and d.get('steps_ar'):
         items=''.join(f'<li>{attr(x)}</li>' for x in d['steps_ar'])
         steps=f'<ol class="steps">{items}</ol>'
+    # أيام نفس المحور — لينكات داخلية حقيقية بين أيام المحور الواحد
+    same=''
+    if ar:
+        peers=[x['day'] for x in data['days'] if x['axis']==ax and x['day']!=n]
+        if peers:
+            links=''.join(f'<a href="../{q:02d}/">اليوم {a(q)}</a>' for q in peers)
+            same=(f'<section class="panel"><p class="kicker">أيام في نفس المحور</p>'
+                  f'<nav class="nav" aria-label="أيام نفس المحور">{links}</nav></section>\n')
     # لينكات داخلية — مسارات حقيقية بتتأكد في الفحص
     inside=''
     if ar:
@@ -168,7 +176,7 @@ def daypage(d,ar):
 <section class="panel"><p class="kicker">{'محور اليوم' if ar else 'Today’s theme'}</p><h2>{attr(axis)}</h2></section>
 <figure class="item panel"><figcaption class="kicker">{kind}</figcaption>{text}<p class="ref">{ref}</p><p class="ref source">{source}</p>{credit}</figure>
 {explain}{question}<section class="action"><h2 class="kicker">{'خطوة النهارده' if ar else 'One thing to do today'}</h2><p>{attr(action)}</p>{steps}</section>
-<nav class="nav" aria-label="{'أيام السلسلة' if ar else 'Series navigation'}">{''.join(nav)}</nav>
+{same}<nav class="nav" aria-label="{'أيام السلسلة' if ar else 'Series navigation'}">{''.join(nav)}</nav>
 {inside}'''
     return frame(n,ar,heading,desc,body,cite)
 
