@@ -87,6 +87,11 @@ if (!PAGES_ONLY) {
   // للحظة النشر — فالاختلاف بين الأصول ما يعديش تاني.
   runGuard('countdown-assets', 'رقم العدّاد على الغلاف = اللي على الريل = اللي العدّاد بيحسبه', process.execPath, ['tools/lib/countdown-assets.mjs']);
   runGuard('countdown-assets-selftest', 'فحص رقم الغلاف/الريل بيمسك اختلاف الرقم (fixture)', process.execPath, ['tools/lib/countdown-assets-selftest.mjs']);
+  // ٢ يناير ٢٠٢٧: المولّدات كانت متأخرة عن المخرَج الملتزم — إعادة التوليد كانت
+  // بتمسح gtag.js و cannon-fx.js ولينك المدونة من صفحات اللغات. الحارس ده بيشغّل
+  // المولّدات على نسخة نضيفة ويقارن، فأي فرق بيمنع الدمج بدل ما يمسح حاجة شغالة.
+  runGuard('generator-sync', 'المولّدات بتعيد إنتاج المخرَج الملتزم بالحرف', 'python3', ['tools/guards/generator-sync.py']);
+  runGuard('generator-sync-selftest', 'حارس المولّدات بيمسك الفرق المزروع والملف الناقص (fixture)', 'python3', ['tools/guards/generator-sync.py', '--self-test']);
   runGuard('imsakiyya-guard', 'حارس الإمساكية', process.execPath, ['tools/imsakiyya/guard.mjs']);
   runGuard('render-coverage', 'كل صفحة فيها رقم عدّاد بيمشي عليها الرندر', process.execPath, ['tools/static/render-coverage.mjs']);
   runGuard('render-coverage-selftest', 'فحص تغطية الرندر بيمسك صفحة عدّاد برّه الرندر (fixture)', process.execPath, ['tools/static/render-coverage.mjs', '--self-test']);

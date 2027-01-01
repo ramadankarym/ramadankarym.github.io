@@ -99,7 +99,7 @@ const TOP = (home, selfPath) => `<div class="top">
 const SKY = (root) => `<div class="stars" aria-hidden="true"></div>
 <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="sky-art" aria-hidden="true">
-  <img class="crescent" src="${root}brand/assets/crescent/crescent.svg" width="92" height="92" alt="">
+  <img class="crescent" src="${root}brand/assets/crescent/crescent.svg" width="92" height="92" alt="" aria-hidden="true">
   <div class="lantern lantern-left"><span class="lantern-cap"></span><span class="lantern-glass"></span><span class="lantern-base"></span></div>
   <div class="lantern lantern-right"><span class="lantern-cap"></span><span class="lantern-glass"></span><span class="lantern-base"></span></div>
 </div>`;
@@ -136,7 +136,7 @@ const ORNAMENTS = `<span class="orn orn-a" aria-hidden="true"><svg viewBox="0 0 
 
 const FOOTER = `<footer>
   <p>© <span class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</span> · Ramadan Kareem</p>
-  <p>Gratis, tanpa akun dan tanpa iklan. <a href="/en/privacy/">Privasi</a> · <a href="/en/terms/">Ketentuan</a> · <a href="/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/" hreflang="en" lang="en">English</a></p>
+  <p>Gratis, tanpa akun dan tanpa iklan. <a href="/en/privacy/">Privasi</a> · <a href="/en/terms/">Ketentuan</a> &middot; <a href="https://ramadankareem2027.blogspot.com/" target="_blank" rel="noopener">Blog</a> · <a href="/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/" hreflang="en" lang="en">English</a></p>
 </footer>`;
 
 function bodyAttrs(city) {
@@ -169,6 +169,7 @@ function hubPage() {
 <html lang="id" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark"><style>html{background:#071b17;color-scheme:dark}body{background:#071b17}</style>
 ${GA}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b17">
@@ -228,6 +229,7 @@ ${FOOTER}
 <script src="id-page.js?v=${V}" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
 ${GOAT}
+<script src="../cannon-fx.js" defer></script>
 </body>
 </html>
 `;
@@ -264,6 +266,7 @@ function cityPage(city) {
 <html lang="id" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark"><style>html{background:#071b17;color-scheme:dark}body{background:#071b17}</style>
 ${GA}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b17">
@@ -338,6 +341,7 @@ ${FOOTER}
 <script src="../id-page.js?v=${V}" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
 ${GOAT}
+<script src="../../cannon-fx.js" defer></script>
 </body>
 </html>
 `;

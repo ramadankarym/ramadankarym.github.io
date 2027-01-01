@@ -227,8 +227,7 @@ background:radial-gradient(ellipse at 50% 4%,rgba(32,81,62,.34),transparent 38re
 main{max-width:860px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold-soft)}
-/* اللوجو بلا قص دايرة (قاعدة حمادة): المدفع والعجل برّه الحلقة، فأي border-radius بيقصّهم. */
-.brand img{width:46px;height:46px;border-radius:0}
+.brand img{width:auto;height:46px;max-height:46px;border-radius:0}
 .brand b{font-size:16px}
 .lang-switch{position:relative;display:inline-flex}
 .lang-switch .globe{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;margin-inline-end:6px}
@@ -297,11 +296,24 @@ const LANGSWITCH = (cur) => {
     + GLOBE + '<span>' + label + '</span></button><span class="lang-menu" role="menu" hidden>' + links + '</span></span>';
 };
 
-const head = (L, code, canon, title, desc, up, home) => `<!doctype html>
+const GTAG = `<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QSDY2V3R1E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-QSDY2V3R1E');
+</script>
+`;
+/* قاعدة حمادة: اللوجو بلا قص دايرة — المدفع والعجل برّه الحلقة، فأي border-radius بيقصّهم.
+   و width:auto + max-height عشان اللوجو ما يتسحقش في الهيدر. */
+const head = (L, code, canon, title, desc, up, home, withGtag) => `<!doctype html>
 <html lang="${L.htmlLang}" dir="${L.dir}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><style>html{background:#071b17;color-scheme:dark}body{background:#071b17}</style>
+${withGtag ? GTAG : ''}<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b17">
 <title>${title}</title>
 <meta name="description" content="${desc}">
@@ -349,12 +361,13 @@ const qrRow = (L, up) => `<div class="qr-scan">
 `;
 const foot = (L, up) => `${followRow(L)}${qrRow(L, up)}<footer>
   <p>${L.rights} <a href="${up}"><span class="rk-wordmark">${L.brand}</span></a></p>
-  <p><a href="${up}terms/">Terms</a> · <a href="${up}privacy/">Privacy</a></p>
+  <p><a href="${up}terms/">Terms</a> · <a href="${up}privacy/">Privacy</a> &middot; <a href="https://ramadankareem2027.blogspot.com/" target="_blank" rel="noopener">Blog</a></p>
 </footer>
 </main>
 <script src="${up}lang-switch.js?v=1" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
-<script src="/gc.js?v=1" defer></script>
+  <script src="/gc.js?v=1" defer></script>
+<script src="${up}cannon-fx.js" defer></script>
 </body>
 </html>`;
 
@@ -394,7 +407,7 @@ for (const [code, L] of Object.entries(LANGS)) {
       ? '<h2>' + L.faqTitle + '</h2>\n' + L.faq.map(([q, a]) => '<h3>' + q + '</h3>\n<p>' + a + '</p>').join('\n') + '\n'
       : ''
   ].join('');
-  const home = head(L, code, homeCanon, L.title, L.desc, upHome, true) + `
+  const home = head(L, code, homeCanon, L.title, L.desc, upHome, true, true) + `
 <h1>${L.h1}</h1>
 <p class="lead">${L.lead}</p>
 <div class="count">
@@ -439,7 +452,7 @@ ${foot(L, upHome)}
     const cityName = code === 'ur' ? g.city : (CITY[g.slug] || g.city);
     return '<a href="../../imsakiyya/' + g.slug + '/">' + govName + '<span>' + cityName + '</span></a>';
   }).join('\n    ');
-  const ims = head(L, code, imsCanon, L.imsak.title, L.imsak.desc, up) + `
+  const ims = head(L, code, imsCanon, L.imsak.title, L.imsak.desc, up, false, true) + `
 <h1>${L.imsak.h1}</h1>
 <p class="lead">${L.imsak.lead}</p>
 <p class="note">${L.imsak.note}</p>
@@ -454,7 +467,7 @@ ${foot(L, up)}`;
   const embCanon = base + code + '/embed/';
   const widgetSrc = 'https://ramadankarym.github.io/' + code + '/embed/counter/';
   const snippet = '<iframe src="' + widgetSrc + '" width="100%" height="330" style="border:0;border-radius:16px;max-width:460px" title="Ramadan 1448" loading="lazy"></iframe>';
-  const emb = head(L, code, embCanon, L.embed.title, L.embed.desc, up) + `
+  const emb = head(L, code, embCanon, L.embed.title, L.embed.desc, up, false, false) + `
 <h1>${L.embed.h1}</h1>
 <p class="lead">${L.embed.lead}</p>
 <h2>${L.embed.preview}</h2>
@@ -486,6 +499,7 @@ ${foot(L, up)}
 <html lang="${L.htmlLang}" dir="${L.dir}">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark"><style>html{background:#071b17;color-scheme:dark}body{background:#071b17}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ramadan 1448 — ${L.brand}</title>
 <meta name="robots" content="noindex,nofollow">
@@ -534,7 +548,6 @@ border-radius:999px;color:#f0d796;font-size:12.5px;font-weight:700;text-decorati
   paint(); setInterval(paint, 30000);
 })();
 </script>
-<script src="/gc.js?v=1" defer></script>
 </body>
 </html>`;
   write(code + '/embed/counter/index.html', widget);
