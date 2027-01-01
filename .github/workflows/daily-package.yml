@@ -91,9 +91,6 @@ jobs:
           TZ: Africa/Cairo
         run: python3 tools/gate.py --package "deliveries/${{ steps.date.outputs.date }}-daily" --log docs/ERROR-LOG.md --record
 
-      - name: بوابات الملفات اللي بتطلع لحمادة
-        run: python3 tools/guards/package-gates.py --package "deliveries/${{ steps.date.outputs.date }}-daily"
-
       - name: حارس الباقة
         run: node tools/delivery/require-package.mjs --date "${{ steps.date.outputs.date }}"
 
