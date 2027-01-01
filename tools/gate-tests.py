@@ -239,6 +239,30 @@ case("نص من غير أي نسبة = PASS (مفيش إيجابية كاذبة)
 case("آية بين ﴿﴾ من غير إعلان = FAIL", False, lambda: gate.check_attribution(
     Path("."), {"screen_text": ["﴿ إنا أعطيناك الكوثر ﴾"]}, ""))
 
+case("اسم المصدر لوحده في quoted_text مايتحسبش اقتباس = FAIL", False, lambda: gate.check_attribution(
+    Path("."), {"screen_text": ["صحيح مسلم تحت نص مؤقت"],
+                "quoted_text": ["صحيح مسلم"],
+                "script_rules": {"quote_source": "صحيح مسلم", "quote_verified_at": "2027-01-02T10:00:00+02:00"}}, ""))
+
+case("نسبة في سكربت الصوت من غير نص مقتبس = FAIL", False, lambda: gate.check_attribution(
+    Path("."), {"voice": {"script": "قال رسول الله صلى الله عليه وسلم ورواه البخاري"}}, ""))
+
+case("نسبة في voice.lines من غير نص مقتبس = FAIL", False, lambda: gate.check_attribution(
+    Path("."), {"voice": {"lines": [{"text": "متفق عليه", "start": 0, "end": 2}]}}, ""))
+
+case("اقتباسين واحد منهم من غير مصدره = FAIL", False, lambda: gate.check_attribution(
+    Path("."), {"screen_text": ["إنما الأعمال بالنيات — رواه البخاري"],
+                "quoted_text": [{"text": "إنما الأعمال بالنيات", "source": "صحيح البخاري ١",
+                                 "verified_at": "2027-01-02T10:00:00+02:00"},
+                                {"text": "واتقوا الله"}]}, ""))
+
+case("اقتباسين كل واحد بمصدره = PASS", True, lambda: gate.check_attribution(
+    Path("."), {"screen_text": ["إنما الأعمال بالنيات — رواه البخاري"],
+                "quoted_text": [{"text": "إنما الأعمال بالنيات", "source": "صحيح البخاري ١",
+                                 "verified_at": "2027-01-02T10:00:00+02:00"},
+                                {"text": "واتقوا الله", "source": "سورة البقرة ١٩٤",
+                                 "verified_at": "2027-01-02T10:00:00+02:00"}]}, ""))
+
 
 # ---- الحروف الممنوعة ----
 
