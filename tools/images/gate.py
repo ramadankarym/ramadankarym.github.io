@@ -268,6 +268,11 @@ LIBRARY = ROOT / "tools/images/library.json"
 # وبعدها **block** أوتوماتيك. مفيش «warn أسبوع» ومفيش «ارفض كل حاجة».
 PROPS_BLOCK_MIN_IMAGES = 20
 
+# قرار Main ١ يناير ٢٠٢٧ ١٠:٤٣م: فحص اللوجو بوابة **مستقلة**، ومطابقة اللوجو
+# في #411 فيها باج حقيقي (بتقيس ٢.٠٦ مقابل ١.٠٢ على الأغلفة الجاهزة). باج في
+# الماتشر مش سبب لرفض صورة — فحكمه **warn** لحد ما الماتشر يتصلح، مش block.
+LOGO_BLOCK = False
+
 sys.path.insert(0, str(ROOT / "tools"))
 import props as propscheck      # noqa: E402
 import vision as visionmod      # noqa: E402
@@ -453,14 +458,18 @@ def main_intake_one(p, master, a):
     except Exception as exc:
         print(f"✗ {p.name}: مش مقروءة ({exc})")
         return 1
+    # فحص اللوجو: بيشتغل وبيتسجل، بس حكمه warn مش رفض (LOGO_BLOCK=False).
     if getattr(a, "kind", "finished") == "source":
-        # صورة مصدر: مفيش لوجو عليها أصلًا — الفحص هنا props + مصدر + رخصة.
         logo_errs, score, box = [], 0.0, None
+        logo_state = "skipped: صورة مصدر من غير لوجو"
     else:
         logo_errs, score, box = check_logo(img, master)
-    errs += logo_errs
-    if box and not logo_errs:
-        errs += check_margins(img, box)
+        if box and not logo_errs:
+            logo_errs += check_margins(img, box)
+        logo_state = ("ok" if not logo_errs else
+                      "warn: " + " · ".join(logo_errs[:3]))
+        if logo_errs and LOGO_BLOCK:
+            errs += logo_errs
     if errs:
         print(f"✗ {p.name} — مرفوضة ومش هتدخل المكتبة:")
         for e in errs:
