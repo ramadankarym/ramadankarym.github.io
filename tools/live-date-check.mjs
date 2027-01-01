@@ -10,7 +10,6 @@
    بيطلع بكود ١ لو التاريخ مش مطابق، وبيكتب رسالة عربي في ملخص الـjob لو موجود. */
 import process from 'node:process';
 import fs from 'node:fs';
-import { slotDate } from './lib/slot-date.mjs';
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf('--' + name);
@@ -29,8 +28,12 @@ const PAGES = [
 
 function todayInCairo() {
   if (EXPECT) return EXPECT;
-  // الصفحة بتتعرض بتاريخ آخر ديبلوي (سلوت ٩ م)، مش بتاريخ الرن
-  return slotDate(new Date(), 21, 0); // YYYY-MM-DD
+  // تاريخ الساعة: الصفحة بتترندر بنفس الرن، فالفحص بيسأل «هل اللي على الموقع
+  // هو تاريخ الرندر؟» — مش «هل السلوت اللي فات اتنفذ؟». التاريخ من السلوت هنا
+  // كان بيخلّي كل ديبلوي مجدول يفشل، لأن كرونات النشر قبل ٩ م (١ يناير ٢٠٢٧).
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(new Date()); // clock-date-ok: الصفحة بتترندر بنفس الرن
 }
 
 function expectedLine(dateISO, locale, digits) {
