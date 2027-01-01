@@ -223,7 +223,7 @@ if (CHECK) {
   if (!current) { console.error(`✗ مفيش ${manPath} أقارن بيه`); process.exit(1); }
   const drift = [];
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  for (const key of ['package_id', 'publish_at', 'assets', 'files', 'caption_files', 'caption_file', 'screen_text', 'screen_text_by_asset']) {
+  for (const key of ['package_id', 'publish_at', 'assets', 'files', 'caption_files', 'caption_file', 'screen_text', 'screen_text_by_asset', 'platforms', 'delivery_items', 'credits']) {
     if (!same(current[key], out[key])) drift.push(key);
   }
   if (current.counter?.days !== days) drift.push(`counter.days (${current.counter?.days} ≠ ${days})`);
