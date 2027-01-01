@@ -495,6 +495,30 @@ def self_test() -> int:
     if failures:
         print(f"اختبارات فاشلة: {len(failures)}")
         return 1
+    # اختيار «أحدث باقة» — ١ يناير ٢٠٢٧: رن مجدول اختار باقة ٣٠ ديسمبر وهو مش
+    # عارف إنه على شجرة قديمة. الدالة نفسها سليمة (بتختار بالأحدث اسمًا)، فالاختبار
+    # ده بيثبت السلوك ويمنع أي تراجع، والحارس الحقيقي على التاريخ في الـworkflow.
+    import tempfile as _tf
+    import shutil as _sh
+    _root = Path(_tf.mkdtemp())
+    try:
+        for _n in ("2026-12-28-daily", "2026-12-30-daily", "2027-01-01-daily"):
+            _d = _root / "deliveries" / _n
+            _d.mkdir(parents=True)
+            (_d / "manifest.json").write_text(json.dumps({"package_id": _n}), encoding="utf-8")
+        expect("أحدث باقة بتختار الأحدث بالاسم مش الأول في القرص",
+               find_latest_package(_root).name == "2027-01-01-daily")
+        _bad = _root / "deliveries" / "2027-01-02-daily"
+        _bad.mkdir(parents=True)
+        (_bad / "manifest.json").write_text("{broken", encoding="utf-8")
+        expect("باقة مانيفستها مكسور بتتخطى مش بتوقف الاختيار",
+               find_latest_package(_root).name == "2027-01-01-daily")
+        (_root / "deliveries" / "2027-01-01-daily" / "manifest.json").unlink()
+        expect("باقة من غير مانيفست مش بتتحسب",
+               find_latest_package(_root).name == "2026-12-30-daily")
+    finally:
+        _sh.rmtree(_root, ignore_errors=True)
+
     print("كل الاختبارات عدّت ✓")
     return 0
 
