@@ -50,7 +50,7 @@ jobs:
 
       - name: تثبيت المتطلبات
         run: |
-          python -m pip install --quiet numpy pillow
+          python -m pip install --quiet numpy pillow onnxruntime
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
 
