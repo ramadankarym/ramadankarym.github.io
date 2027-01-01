@@ -218,14 +218,18 @@ async function main() {
       try {
         const dir = mkdtempSync(join(tmpdir(), 'tiktok-cover-'));
         const outPath = join(dir, `${entry.id}.mp4`);
-        execFileSync('python3', [join(process.cwd(), 'tools', 'cover-first.py'), uploadPath, coverPath, outPath], { stdio: 'inherit' });
+        // stderr على pipe مش inherit: مع inherit الأداة بتكتبه على طول بس e.stderr بيفضل
+        // null، فسطر السبب في الـcatch كان بيطلع فاضي — وده اللي ضيّع جولة تشخيص كاملة.
+        execFileSync('python3', [join(process.cwd(), 'tools', 'cover-first.py'), uploadPath, coverPath, outPath],
+          { stdio: ['ignore', 'inherit', 'pipe'] });
         if (!existsSync(outPath)) throw new Error('الأداة مارجّعتش ملف');
         uploadPath = outPath;
         console.log(`COVER_FIRST ${entry.id}: الغلاف ${entry.cover} بقى أول فريم — بنرفع ${outPath}`);
       } catch (e) {
         // stdio: inherit بيطلّع stderr الأداة في اللوج، بس رسالة الاستثناء نفسها
         // مبتحملش السبب. بنطبع آخر سطر من stderr (لو موجود) عشان السبب يبقى في سطر واحد.
-        const why = String((e && e.stderr) || '').trim().split('\n').filter(Boolean).pop() || '';
+        const whyFull = String((e && e.stderr) || '').trim().split('\n').filter(Boolean).pop() || '';
+        const why = whyFull.length > 220 ? '…' + whyFull.slice(-220) : whyFull;  // آخر ٢٢٠ حرف: السبب من غير سطر أوامر بطول اللوج
         console.log(`COVER_FIRST_FAIL ${entry.id}: ${e.message}${why ? ` | ${why}` : ''} — هنرفع الفيديو الأصلي`);
         uploadPath = entry.video;
       }
