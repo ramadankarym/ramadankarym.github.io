@@ -147,7 +147,19 @@ export async function upload(token, opts) {
   return JSON.parse(putText);
 }
 
-async function removeVideo(token, id) {
+// اسم القناة من الصفحة العامة للفيديو — من غير أي صلاحية قراءة.
+export async function publicOwner(id) {
+  try {
+    const res = await fetch(`https://www.youtube.com/watch?v=${encodeURIComponent(id)}`, {
+      headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ar' },
+    });
+    const html = await res.text();
+    const m = html.match(/"ownerChannelName":"([^"]+)"/);
+    return m ? m[1] : '';
+  } catch { return ''; }
+}
+
+export async function removeVideo(token, id) {
   const res = await fetch(`${API}/videos?id=${encodeURIComponent(id)}`, {
     method: 'DELETE', headers: { Authorization: `Bearer ${token}` },
   });

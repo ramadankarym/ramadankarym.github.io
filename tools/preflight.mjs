@@ -95,6 +95,11 @@ if (!PAGES_ONLY) {
   // مش متوقعة، وتصنيف أخطاء التوكن (invalid_grant/invalid_client) — من غير شبكة.
   runGuard('youtube-upload-selftest', 'أداة رفع يوتيوب: الافتراضي unlisted والقناة بتتحقق',
     process.execPath, ['tools/youtube/upload.mjs', '--self-test']);
+  // نشر الشورت على يوتيوب: الحارس هو الاعتماد. الاختبار السالب بيغطي منع الرفع
+  // قبل الاعتماد أو قبل PASS، ومنع التكرار، وإلزام sha256، وإن العنوان والوصف
+  // من ملفات الشورت مش من كابشن فيسبوك.
+  runGuard('youtube-publish-selftest', 'نشر الشورت: مفيش رفع قبل الاعتماد وPASS', process.execPath,
+    ['tools/youtube/publish.mjs', '--self-test']);
   runGuard('errorlog-summary', 'ملخص ERROR-LOG مطابق لبنوده (مش رقم مكتوب بإيد)', process.execPath, ['tools/errorlog/summary.mjs', '--check']);
   runGuard('errorlog-summary-selftest', 'مولّد ملخص ERROR-LOG بيمسك العدّ الغلط (fixture)', process.execPath, ['tools/errorlog/summary.mjs', '--self-test']);
   runGuard('sitemap-lastmod', 'lastmod كل لينك = تاريخ آخر كوميت للملف', process.execPath, ['tools/sitemap/lastmod.mjs', '--check']);

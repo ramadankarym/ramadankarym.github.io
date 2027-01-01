@@ -22,10 +22,10 @@ on:
         required: false
         default: ''
       privacy:
-        description: 'الخصوصية'
+        description: 'الخصوصية — الافتراضي unlisted زي upload.mjs، والعلني محتاج اختيار صريح'
         type: choice
-        options: [public, unlisted]
-        default: public
+        options: [unlisted, public]
+        default: unlisted
 
 permissions:
   contents: write
@@ -67,7 +67,7 @@ jobs:
             echo "::error::مفيش باقة بتاريخ ${DATE} — مفيش رفع."
             exit 1
           fi
-          node tools/youtube/publish.mjs --package "$PKG" --privacy "${INPUT_PRIVACY:-public}"
+          node tools/youtube/publish.mjs --package "$PKG" --privacy "${INPUT_PRIVACY:-unlisted}"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
 
       # سجل الفيديو (youtube.json) بيتكتب في الباقة عشان منع التكرار يبقى دائم.
