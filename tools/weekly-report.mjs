@@ -23,7 +23,7 @@ const REPO = process.env.REPO || 'ramadankarym/ramadankarym.github.io';
 /* نهاية التقرير = آخر سلوت جمعة ٩ م القاهرة اللي فات، مش ساعة الرن.
    الكرون بيتأخر ساعات (رن ١ يناير طلع ١٢:٥٢ ص السبت) — والتقرير لازم يفضل
    «تقرير الجمعة» مهما اتأخر، مش يتحول لتقرير السبت. */
-function lastFridaySlot(now = new Date()) {
+function lastFridaySlot(now = new Date()) { // clock-date-ok: المرساة محسوبة من اليوم لآخر جمعة، مش تاريخ سلوت
   const CAIRO_MS = 2 * 3600_000; // مصر من غير توقيت صيفي في الفترة دي
   const cairo = new Date(now.getTime() + CAIRO_MS);
   const day = cairo.getUTCDay();           // 0=الأحد … 5=الجمعة

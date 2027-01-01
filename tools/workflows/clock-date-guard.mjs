@@ -22,11 +22,18 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCAN = ['scripts', 'tools'];
 const SKIP_DIRS = new Set(['node_modules', '.git', '__pycache__']);
-// أنماط «تاريخ من الساعة»
+// أنماط «تاريخ من الساعة» — كل نمط بيتقارن على مستوى السطر، والتصريح لكل موضع
 const PATTERNS = [
-  /new Date\(\)\.toLocaleDateString\(\s*['"]en-CA['"]/,
-  /new Intl\.DateTimeFormat\(\s*['"]en-CA['"][^)]*\)\.format\(\s*new Date\(\)\s*\)/,
-  /toLocaleDateString\(\s*['"]en-CA['"][^)]*\)\s*;?\s*\/\/[^\n]*today/i,
+  // new Date().toLocaleDateString('en-CA', …)
+  /new Date\(\)\.toLocaleDateString\(/,
+  // new Intl.DateTimeFormat(…).format(new Date())
+  /new Intl\.DateTimeFormat\([^)]*\)\.format\(\s*new Date\(\s*\)\s*\)/,
+  // new Date().toISOString().slice(0, 10)
+  /new Date\(\)\.toISOString\(\)\.slice\(\s*0\s*,\s*10\s*\)/,
+  // cairoDate() بلا وسيط — بيرجّع تاريخ النهاردة من الساعة
+  /\bcairoDate\(\s*\)/,
+  // دالة محلية بارامترها الافتراضي new Date() وبترجّع تاريخ
+  /(function\s+\w+|const\s+\w+\s*=\s*)\([^)]*=\s*new Date\(\s*\)[^)]*\)/,
 ];
 
 function files(dir, out = []) {
@@ -44,15 +51,16 @@ export function scan(root) {
     if (!fs.existsSync(abs)) continue;
     for (const f of files(abs)) {
       const rel = path.relative(root, f).split(path.sep).join('/');
-      if (rel.includes('clock-date-guard')) continue;
-      const src = fs.readFileSync(f, 'utf8');
-      const usesHelper = /slot-date\.mjs/.test(src);
-      const lines = src.split('\n');
+      if (rel.includes('clock-date-guard') || rel.endsWith('tools/lib/slot-date.mjs')) continue;
+      const lines = fs.readFileSync(f, 'utf8').split('\n');
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
         if (!PATTERNS.some((re) => re.test(line))) continue;
-        if (usesHelper) continue;
-        if (/clock-date-ok:/.test(line) || /clock-date-ok:/.test(lines[Math.max(0, i - 1)])) continue;
+        // التصريح لكل موضع: السطر نفسه أو اللي قبله
+        const okHere = /clock-date-ok:/.test(line) || /clock-date-ok:/.test(lines[Math.max(0, i - 1)] || '');
+        // أو السطر نفسه بيستخدم slotDate (مش مجرد الملف بيستوردها)
+        const usesSlot = /slotDate\(/.test(line);
+        if (okHere || usesSlot) continue;
         bad.push(`${rel}:${i + 1}: تاريخ من ساعة الرن — استخدم tools/lib/slot-date.mjs أو علّم السطر بـclock-date-ok`);
       }
     }
@@ -70,19 +78,23 @@ if (SELFTEST) {
     // (أ) ملف بياخد التاريخ من الساعة → لازم يتمسك
     w('scripts/bad.mjs', "const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });\n");
     // (ب) نفس الحاجة بس بيستورد المكتبة → بيعدّي
-    w('scripts/good.mjs', "import { slotDate } from '../tools/lib/slot-date.mjs';\nconst today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });\n");
-    // (ج) سطر معلّم → بيعدّي
+    w('scripts/good.mjs', "import { slotDate } from '../tools/lib/slot-date.mjs';\nconst today = slotDate(new Date(), 21, 0);\n");
+    // (ج) ملف بيستورد المكتبة بس بيحسب تاريخ من الساعة في سطر تاني → لازم يتمسك
+    w('scripts/imports-only.mjs', "import { slotDate } from '../tools/lib/slot-date.mjs';\nconst target = cairoDate();\n");
+    // (د) سطر معلّم → بيعدّي
     w('scripts/marked.mjs', "const x = new Date().toLocaleDateString('en-CA'); // clock-date-ok: عرض بس مش تاريخ سلوت\n");
     const bad = scan(tmp);
     const caughtBad = bad.some((b) => b.startsWith('scripts/bad.mjs'));
     const letGood = !bad.some((b) => b.startsWith('scripts/good.mjs'));
     const letMarked = !bad.some((b) => b.startsWith('scripts/marked.mjs'));
+    const caughtImportsOnly = bad.some((b) => b.startsWith('scripts/imports-only.mjs'));
     let ok = true;
     const line = (name, pass) => { console.log(`${pass ? '✓' : '✗'} ${name}`); if (!pass) ok = false; };
     line('الملف اللي بياخد التاريخ من الساعة اتكشف', caughtBad);
     line('الملف اللي بيستورد slot-date عدّى', letGood);
+    line('ملف بيستورد slot-date وبرضه بيحسب من الساعة اتكشف', caughtImportsOnly);
     line('السطر المعلّم بـclock-date-ok عدّى', letMarked);
-    console.log(ok ? '\nكل الحالات عدّت (3)' : '\nالاختبار فشل');
+    console.log(ok ? '\nكل الحالات عدّت (4)' : '\nالاختبار فشل');
     process.exit(ok ? 0 : 1);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });

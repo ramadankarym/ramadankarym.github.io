@@ -163,7 +163,7 @@ async function main() {
     return;
   }
   // «ليلة السلوت» (٢٠:٤٥) مش ساعة الرن — الكرون بيتأخر ساعات وبيعدي نص الليل
-  const today = slotDate(new Date(), 20.75); // YYYY-MM-DD
+  const today = slotDate(new Date(), 20, 45); // YYYY-MM-DD — سلوت ٢٠:٤٥
   const wanted = ONLY || `${today}-2045-reel`;
 
   const entry = posts.find((p) => p.id === wanted);

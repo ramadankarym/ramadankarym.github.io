@@ -18,6 +18,7 @@
    لو مفيش فيديو بتاريخ اليوم: بيفتح Issue (محتاج GH_TOKEN) وبيرجع بكود 1.
 */
 import { fileURLToPath } from 'node:url';
+import { slotDate, cairoDate } from '../lib/slot-date.mjs';
 
 const CHANNEL_ID = 'UCMAVK6koSMALcGx_TtGr0Cw';
 const FEED = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
@@ -34,14 +35,15 @@ const JSON_OUT = args.includes('--json');
 const DATE = argVal('--date') || null;
 const FEED_URL = argVal('--feed') || FEED;
 
-/* تاريخ اليوم في القاهرة، مش بتوقيت الـrunner (UTC) */
-const cairoDate = (d = new Date()) =>
-  new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+/* التاريخ في القاهرة من المكتبة المشتركة (مش نسخة محلية) */
 
 const cairoTime = (d) =>
   new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
 
-const target = DATE || cairoDate();
+/* «ليلة السلوت» (٩ م القاهرة) مش تاريخ الرن — الكرون بيتأخر ساعات وبيعدي نص الليل */
+const SLOT_HOUR = 21;
+const SLOT_MINUTE = 0;
+const target = DATE || slotDate(new Date(), SLOT_HOUR, SLOT_MINUTE);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(target)) {
   console.error(`✗ تاريخ غلط: ${target} — المطلوب YYYY-MM-DD`);
   process.exit(2);
@@ -101,12 +103,19 @@ async function openIssue(issueTitle, body) {
   return true;
 }
 
-const res = await fetch(FEED_URL, { headers: { 'user-agent': 'ramadankarym-slot-check' } });
-if (!res.ok) {
-  console.error(`✗ الـfeed رجّع HTTP ${res.status} — ${FEED_URL}`);
-  process.exit(2);
+const FEED_FILE = argVal('--feed-file');
+let xml;
+if (FEED_FILE) {
+  const fs = await import('node:fs');
+  xml = fs.readFileSync(FEED_FILE, 'utf8');
+} else {
+  const res = await fetch(FEED_URL, { headers: { 'user-agent': 'ramadankarym-slot-check' } });
+  if (!res.ok) {
+    console.error(`✗ الـfeed رجّع HTTP ${res.status} — ${FEED_URL}`);
+    process.exit(2);
+  }
+  xml = await res.text();
 }
-const xml = await res.text();
 const entries = parseEntries(xml);
 if (!entries.length) {
   console.error('✗ الـfeed مفيش فيه أي <entry> — شكل الرد اتغيّر أو القناة اتقفلت');
