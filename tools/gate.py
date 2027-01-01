@@ -25,6 +25,9 @@ import tempfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import props as propscheck  # فحص الـprops: ممنوع كأس خمر/ديكانتر (شوف tools/props.py)
+import timeofday as tod  # فحص وقت الصورة = وقت السطر (شوف tools/timeofday.py)
+
 # ---------------------------------------------------------------- ثوابت المشروع
 
 CAIRO = timezone(timedelta(hours=2))          # EET — القاهرة
@@ -1946,6 +1949,139 @@ MANIFEST_EXEMPT_PREFIX = ("drawn_",)
 MANIFEST_REQUIRED = ("package_id", "publish_at", "counter", "files", "caption_file", "assets")
 
 
+def check_props(pkg, manifest):
+    """props الصورة — ممنوع أي حاجة بتتقري خمر.
+
+    حمادة (١ يناير ٢٠٢٧) على سلايد فيه كأسين بساق وديكانتر: «في سياق علامة دينية
+    رمضانية ده بيتقرا خمر، حتى لو هو عصير». فالفحص ده أوتوماتيك:
+
+      · أي prop فيه wine · stemware · wine glass · decanter · champagne · cocktail
+        (+ المقابلات العربي) → أحمر.
+      · المشروبات من قايمة مسموحة بس: water · juice · tea · coffee · qamar al-din · laban.
+      · `props` و`drinks` إجباريين في كل سطر — السطر اللي مش معلن مش بينتجه.
+
+    الفحص بيشتغل على الـspec (وقبل التوليد كمان في build_collection.py)، ومش
+    مستني صورة تتولد عشان يمسك الغلطة.
+    """
+    problems = []
+    checked = 0
+    spec_path = None
+    for name in ("spec.json", "slides.json"):
+        if (pkg / name).exists():
+            spec_path = pkg / name
+            break
+    if spec_path is not None:
+        try:
+            data = json.loads(spec_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            return Result("props", "props الصورة (ممنوع الخمر)", False,
+                          [f"{spec_path.name} مش JSON سليم: {exc}"])
+        items = data.get("slides") if isinstance(data, dict) else data
+        checked += len(items or [])
+        # طبقة الإعلان + طبقة الرؤية (لو مفتاح الرؤية مضبوط في البيئة).
+        res = propscheck.check_all(items, images_dir=str(pkg))
+        problems = list(res["problems"])
+        vis = res["vision"]
+        if vis["status"] == "ready":
+            vision_line = (f"الرؤية شافت {vis['checked']} صورة "
+                           f"(مزوّد {vis['provider']}) — مفيش prop ممنوع")
+        elif vis["status"] == "error":
+            # المفتاح موجود والنداء فشل → فشل مغلق، مش تعدية صامتة.
+            problems.append(f"طبقة الرؤية مفعّلة بس النداء فشل: {vis.get('error')}")
+            vision_line = ""
+        else:
+            vision_line = f"طبقة الرؤية مش منطبق ({vis.get('error') or 'مفيش مفتاح'})"
+    mprops = manifest.get("props") if isinstance(manifest, dict) else None
+    if mprops is not None:
+        mdrinks = manifest.get("drinks")
+        problems += propscheck.check_slide({"key": "manifest", "props": mprops,
+                                            "drinks": mdrinks if mdrinks is not None else []})
+        checked += 1
+    if spec_path is None and mprops is None:
+        return Result("props", "props الصورة (ممنوع الخمر)", True,
+                      ["مفيش spec ولا props في المانيفست — الفحص مش منطبق"], fatal=False)
+    if problems:
+        return Result("props", "props الصورة (ممنوع الخمر)", False, problems,
+                      fix="شيل الـprop أو بدّل الصورة، والمشروب من القايمة المسموحة")
+    details = [f"{checked} سطر مفيهوش prop ممنوع · المشروبات من القايمة المسموحة"]
+    if vision_line:
+        details.append(vision_line)
+    return Result("props", "props الصورة (ممنوع الخمر)", True, details)
+
+
+def check_timeofday(pkg, manifest):
+    """وقت الصورة = وقت السطر.
+
+    حمادة: «جو الفطار ساعة المغرب لازم صور المغرب تطابق والفجر تطابق»،
+    وقال «عينك مش كفايه» — يعني الفحص أوتوماتيك.
+
+    الباقة بتحمل `spec.json`: لستة السلايدات، كل واحد فيه `key` (اسم الملف)
+    و`time_of_day` (asr / maghrib / night / fajr). الفحص بيقيس ضو كل سلايد
+    من البكسلات (مش من الـspec) وبيقارنه بالوقت المعلن:
+      · مخالف  → أحمر، الباقة ما تعديش.
+      · مطابق  → الفحص عدّى للسلايد ده.
+      · مفيش دليل حاسم → «مش منطبق» للسلايد ده (مش أحمر ومش شهادة كدب).
+
+    لو الباقة مفيهاش spec، أو الـspec مفيهوش `time_of_day`، الفحص «مش منطبق»
+    — مش أخضر. والعمود نفسه إجباري في أي spec موجود: سطر من غير وقت = أحمر.
+    """
+    spec_path = None
+    for name in ("spec.json", "slides.json"):
+        if (pkg / name).exists():
+            spec_path = pkg / name
+            break
+    if spec_path is None:
+        return Result("timeofday", "وقت الصورة = وقت السطر", True,
+                      ["مفيش spec.json في الباقة — الفحص مش منطبق"], fatal=False)
+    try:
+        spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return Result("timeofday", "وقت الصورة = وقت السطر", False,
+                      [f"spec.json مش JSON سليم: {exc}"])
+    if isinstance(spec, dict):
+        spec = spec.get("slides") or []
+    if not isinstance(spec, list) or not spec:
+        return Result("timeofday", "وقت الصورة = وقت السطر", True,
+                      ["الـspec فاضي — الفحص مش منطبق"], fatal=False)
+
+    details, bad, passed, na, missing = [], [], 0, 0, []
+    for item in spec:
+        if not isinstance(item, dict):
+            continue
+        key = item.get("key") or item.get("out") or ""
+        tod_value = (item.get("time_of_day") or "").strip()
+        if not tod_value:
+            missing.append(key or "(سطر من غير اسم)")
+            continue
+        rel = item.get("out") or (key + ".png")
+        fpath = pkg / rel
+        if not fpath.exists():
+            bad.append(f"{rel}: الملف مش في الباقة")
+            continue
+        try:
+            r = tod.check(fpath, tod_value)
+        except Exception as exc:  # صورة تالفة = أحمر، مش تجاوز
+            bad.append(f"{rel}: مش قادر أقرا الصورة ({exc})")
+            continue
+        m = r["metrics"]
+        line = (f"{rel} [{tod_value}]: {r['reason']} · "
+                f"سطوع {m['bright']} · محروق {m['hi']} · دافية {m['mid_warm']}")
+        if r["verdict"] == "fail":
+            bad.append(line)
+        elif r["verdict"] == "pass":
+            passed += 1
+            details.append(line)
+        else:
+            na += 1
+            details.append("مش منطبق — " + line)
+    if missing:
+        bad.append("سطور من غير وقت يوم (time_of_day): " + " · ".join(missing))
+    summary = f"{passed} مطابق · {na} مش منطبق · {len(bad)} مخالف"
+    if bad:
+        return Result("timeofday", "وقت الصورة = وقت السطر", False,
+                      bad + details, fix="بدّل الصورة بصورة وقتها مطابق للسطر")
+    return Result("timeofday", "وقت الصورة = وقت السطر", True, [summary] + details)
+
 def check_clip_sources(pkg, manifest):
     """مصدر كل لقطة في الريل مسجّل — بالرخصة.
 
@@ -3298,6 +3434,8 @@ INTRODUCED = {
     "pkgshape": "2027-01-02",
     "endhold": "2026-12-31",
     "caplimit": "2026-12-31",
+    "props": "2027-01-02",
+    "timeofday": "2027-01-02",
     "slotcaptions": "2027-01-02",
     "bloglink": "2027-01-02",
 }
@@ -3684,6 +3822,8 @@ def main(argv=None):
         ("pkgage", lambda: check_pkg_age(pkg, manifest)),
         ("pkgshape", lambda: check_pkgshape(pkg, manifest)),
         ("screen_text", lambda: check_screen_text(pkg, manifest)),
+        ("props", lambda: check_props(pkg, manifest)),
+        ("timeofday", lambda: check_timeofday(pkg, manifest)),
         ("script_rules", lambda: check_script_rules(pkg, manifest, opts)),
         ("text_lead", lambda: check_text_lead(pkg, manifest, opts)),
         ("format_rules", lambda: check_format_rules(pkg, manifest, opts)),
