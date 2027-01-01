@@ -222,7 +222,8 @@ Every change passes one command before anyone hears «خلصت»: `node tools/pr
 - **Gates on what reaches him, and their state.** Written down so anyone reading knows a gate is off for a reason, not forgotten:
   `card-render` (pixel size + frame edge; needs the image only, wired into the daily package; the preview record `previews.json` is not produced by the pipeline yet, so it runs `--pixel-only`) ·
   `text-diff` (drawn text = source, character by character; needs `card-text.json` + `source_file`, runs when they exist) ·
-  `delivery-evidence` (needs `delivery-check.json` from a second agent; wired, and it stops delivery as soon as the pipeline produces the record — until then it is skipped, not silently passing) ·
+  `delivery-evidence` (needs a `<file>.check.json` or a package-level `delivery-check.json` from a second agent, and covers every delivered file — text, images and video, not only `.txt`; wired, and it stops delivery as soon as the pipeline produces the records — until then it is skipped and the log prints `—`, never a tick) ·
+  `no-names` (scans the whole repo; wired into the package gates too) ·
   `image-gate` (needs 20+ images in `tools/images/library.json`; warn below 20, blocking above, the content agent's policy) ·
   `blog-latest` (daily, 9 PM Cairo, independent of the package).
 - **Errors are logged the same night.** Every mistake that reaches him goes into `INCIDENTS.md`: what he was told, what was true, the cause, and the rule or check that changed. `node tools/weekly-report.mjs` builds the weekly report from it every Friday at 21:00 Cairo.

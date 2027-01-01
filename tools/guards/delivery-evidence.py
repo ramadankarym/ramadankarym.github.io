@@ -31,7 +31,10 @@ def check(file_path, rec_path=None):
     f = Path(file_path)
     if not f.exists():
         return [f"مفيش ملف {f}"]
-    rec_path = Path(rec_path) if rec_path else f.parent / "delivery-check.json"
+    if not rec_path:
+        own = f.parent / (f.name + ".check.json")
+        rec_path = own if own.exists() else f.parent / "delivery-check.json"
+    rec_path = Path(rec_path)
     if not rec_path.exists():
         return [f"مفيش سجل تحقق ({rec_path.name}) — التسليم بيتوقف"]
     try:

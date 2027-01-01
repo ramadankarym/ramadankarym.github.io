@@ -73,13 +73,18 @@ def run_all(pkg, only_existing=False):
             results.append(("text-diff", 1, "card-text.json مفيهوش source_file موجود في الباقة"))
     # التسليم: بيتوصّل لما مسار الباقة نفسه يطلع delivery-check.json
     if (Path(pkg) / "delivery-check.json").exists():
-        txts = [p for p in sorted(Path(pkg).glob("*.txt"))]
-        missing = [t.name for t in txts
+        deliverable_ext = {".txt", ".png", ".jpg", ".jpeg", ".webp", ".mp4", ".wav"}
+        files = [p for p in sorted(Path(pkg).iterdir()) if p.suffix.lower() in deliverable_ext]
+        missing = [t.name for t in files
                    if run(["python3", "tools/guards/delivery-evidence.py", "--file", str(t)])[0] != 0]
         results.append(("delivery-evidence", 0 if not missing else 1,
                         "كل الملفات معاها سجل تحقق" if not missing else "ناقص سجل: " + " · ".join(missing)))
     else:
         results.append(("delivery-evidence", 0, "متخطّى: مسار الباقة لسه مش بيطلع delivery-check.json"))
+
+    # الأسماء: الريبو كله
+    rc, out = run(["python3", "tools/guards/no-names.py"])
+    results.append(("no-names", rc, out.splitlines()[-1] if out else ""))
     return results
 
 
@@ -101,6 +106,7 @@ def self_test():
         (pkg / "previews.json").write_text(json.dumps({"previews": {sha(card): {"by": "m", "at": "t"}}}), encoding="utf-8")
         cap = pkg / "cap.txt"; cap.write_text("باقي ٣٦ يوم", encoding="utf-8")
         (pkg / "delivery-check.json").write_text(json.dumps({"verifier": "a", "source": "s", "read_at": "t", "result": "ok", "file_sha256": sha(cap)}), encoding="utf-8")
+        (pkg / "page_card.png.check.json").write_text(json.dumps({"verifier": "a", "source": "s", "read_at": "t", "result": "ok", "file_sha256": sha(card)}), encoding="utf-8")
         res = dict((n, rc) for n, rc, _ in run_all(pkg, only_existing=True))
         chk("باقة سليمة: رندر الكارت بيعدي", res.get("card-render") == 0)
         chk("باقة سليمة: التسليم بيعدي", res.get("delivery-evidence") == 0)
@@ -129,12 +135,20 @@ def main():
         return 2
     results = run_all(a.package)
     red = [n for n, rc, _ in results if rc != 0]
+    skipped = [n for n, rc, out in results if rc == 0 and out.startswith(("متخطّى", "تحذير"))]
     for name, rc, out in results:
-        print(("✓ " if rc == 0 else "✗ ") + name)
+        if rc != 0:
+            mark = "✗"
+        elif name in skipped:
+            mark = "—"
+        else:
+            mark = "✓"
+        print(f"{mark} {name}" + (f" — {out.splitlines()[0]}" if name in skipped and out else ""))
         if rc != 0:
             for line in out.splitlines()[:8]:
                 print("    " + line)
-    print(f"بوابات الباقة: {len(results) - len(red)}/{len(results)}")
+    passed = len(results) - len(red) - len(skipped)
+    print(f"بوابات الباقة: {passed} عدّوا · {len(skipped)} متخطّى · {len(red)} فشلوا")
     return 0 if not red else 1
 
 
