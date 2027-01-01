@@ -2259,6 +2259,44 @@ def check_endhold(pkg, manifest, duration=None):
                   fix="طوّل نهاية الريل: TOTAL في reel/anim.py = آخر كلمة + ١٫٩ ث على الأقل، وأعد الرندر")
 
 
+def check_slot_captions(pkg, manifest):
+    """كابشن الجروب (٨م) وكابشن قناة واتساب لازم يكونوا في الباقة.
+
+    حمادة بينشر الجروب بنفسه، فالنص لازم يوصله مع الباقة زي أي كابشن تاني.
+    باقة ١ يناير ٢٠٢٧ وصلت من غير كابشن جروب، ومحدش خد باله غير قبل ميعاده
+    بساعتين — والفحص ده بيمنع تكرارها.
+    """
+    pkg = Path(pkg)
+    details, ok = [], True
+    wanted = [
+        ("الجروب (٨م)", ("cap_2000_group.txt", "cap_group.txt"), "cap_2000_group.txt"),
+        ("قناة واتساب", ("cap_wa_channel.txt",), "cap_wa_channel.txt"),
+    ]
+    for label, names, canonical in wanted:
+        found = [pkg / n for n in names if (pkg / n).exists()]
+        if not found:
+            extra = sorted(x.name for x in pkg.glob("cap_*group*.txt")) if "group" in canonical else []
+            if extra:
+                found = [pkg / extra[0]]
+        if not found:
+            ok = False
+            details.append(f"مفيش كابشن {label} في الباقة — المتوقع {canonical}")
+            continue
+        try:
+            text = found[0].read_text(encoding="utf-8").strip()
+        except Exception as e:
+            ok = False
+            details.append(f"{found[0].name}: مش مقروء — {e}")
+            continue
+        if not text:
+            ok = False
+            details.append(f"{found[0].name}: فاضي — كابشن {label} مفيش فيه نص")
+    if ok:
+        details.append("كابشن الجروب وكابشن قناة واتساب موجودين وفيهم نص")
+    return Result("slotcaptions", "كابشن الجروب وقناة واتساب موجودين", ok, details,
+                  fix="اكتب الكابشنين في الباقة قبل التسليم: cap_2000_group.txt و cap_wa_channel.txt")
+
+
 def check_reel_caption(pkg, manifest, opts):
     """كابشن كل ريل في schedule/posts.json ≥ ١٥٠ حرف."""
     root = Path(pkg).resolve().parent.parent
@@ -2996,6 +3034,7 @@ INTRODUCED = {
     "pkgshape": "2026-12-30",
     "endhold": "2026-12-31",
     "caplimit": "2026-12-31",
+    "slotcaptions": "2027-01-02",
 }
 
 # فحوصات مستثناة من قاعدة التاريخ: بتشتغل على أي باقة مهما كان تاريخها.
@@ -3389,6 +3428,7 @@ def main(argv=None):
         ("reelcaption", lambda: check_reel_caption(pkg, manifest, opts)),
         ("endhold", lambda: check_endhold(pkg, manifest)),
         ("caplimit", lambda: check_caption_limits(pkg, manifest, opts)),
+        ("slotcaptions", lambda: check_slot_captions(pkg, manifest)),
         ("errorlog", lambda: check_errorlog(opts.log, opts.min_coverage)[0]),
     ]
 
