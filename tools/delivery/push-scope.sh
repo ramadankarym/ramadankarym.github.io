@@ -37,6 +37,7 @@
 #   3  الدفعة فاضية — مش طبيعي
 #   4  استخدام غلط
 #   5  مرجع الدفعة مش معروف (remote_sha كله أصفار)
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 set -uo pipefail
 
 # مسار السكربت نفسه بالكامل — الاختبار بيتنقّل لمجلد تاني، فالمسار النسبي مش هيلاقيه.
@@ -113,6 +114,12 @@ direct_scan() {
       skipped=$((skipped + 1))
       printf -- '-- متخطى %s (%s) — عمله GitHub، يعني PR عدّى على المراجعة والدمج\n' \
         "$(git log -1 --format=%h "$c")" "$(git log -1 --format=%s "$c")"
+      continue
+    fi
+    # دفع مباشر؟ مش بالضرورة: الـsquash merge بيبان كده. بنسأل GitHub API قبل أي حكم
+    # (tools/delivery/pr-exempt.sh) — الاستثناء بيتقبل بس لو PR مدموج وموقّع ومطابق.
+    if bash "$HERE/pr-exempt.sh" "$c" ${REPO:+--repo "$REPO"}; then
+      skipped=$((skipped + 1))
       continue
     fi
     found=$((found + 1))
