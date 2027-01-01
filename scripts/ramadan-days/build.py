@@ -152,7 +152,7 @@ def daypage(d,ar):
     steps=''
     if ar and d.get('steps_ar'):
         items=''.join(f'<li>{attr(x)}</li>' for x in d['steps_ar'])
-        steps=f'<ul class="list steps">{items}</ul>'
+        steps=f'<ol class="steps">{items}</ol>'
     # لينكات داخلية — مسارات حقيقية بتتأكد في الفحص
     inside=''
     if ar:

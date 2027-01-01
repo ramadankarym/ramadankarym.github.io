@@ -52,3 +52,6 @@ footer p{margin:4px 0}
 .stamp-btn[disabled]{opacity:.75;cursor:default;border-color:rgba(228,199,131,.7);background:rgba(228,199,131,.16)}
 .stamp-btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
 @media print{.stamp-card{display:none}}
+/* خطوات النهارده: قايمة مرقّمة عادية — مش شبكة أزرار زي .list */
+.steps{display:block;margin:10px 0 0;padding-inline-start:22px;list-style:decimal}
+.steps li{margin:6px 0;line-height:1.7}
