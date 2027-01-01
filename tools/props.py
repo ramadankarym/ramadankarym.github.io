@@ -184,10 +184,22 @@ def _is_pouring(box_bottle, box_cup):
     return by < cy and (by + bh) < (cy + ch)
 
 
+def _box_gap(a, b):
+    """المسافة بين صندوقين (٠ لو متداخلين). None لو الإحداثيات مش صالحة."""
+    try:
+        ax, ay, aw, ah = [float(v) for v in a]
+        bx, by, bw, bh = [float(v) for v in b]
+    except (TypeError, ValueError):
+        return None
+    dx = max(0.0, max(bx - (ax + aw), ax - (bx + bw)))
+    dy = max(0.0, max(by - (ay + ah), ay - (by + bh)))
+    return (dx * dx + dy * dy) ** 0.5
+
+
 def judge_detections(tags, min_score=None):
     """بيرجّع (warnings, blocks, info). blocks = رفض، warnings = مراجعة بشرية."""
     warnings, blocks = [], []
-    scores, boxes = {}, {}
+    scores, boxes, boxes_all = {}, {}, {}
     for tag in tags or []:
         try:
             score = float(tag.get("score", 0.0))
@@ -199,6 +211,8 @@ def judge_detections(tags, min_score=None):
                 scores[label] = score
                 if tag.get("box"):
                     boxes[label] = tag["box"]
+            if tag.get("box"):
+                boxes_all.setdefault(label, []).append(tag["box"])
     for label, thr in DETECTOR_RULES.items():
         if scores.get(label, 0.0) >= thr:
             warnings.append(f"كاشف: «{label}» {scores[label]:.2f} (الحد {thr:.2f}) — "
@@ -220,7 +234,25 @@ def judge_detections(tags, min_score=None):
         if scores.get(lab, 0.0) > cup_score:
             cup_label, cup_score = lab, scores[lab]
     person = scores.get("person", 0.0)
-    has_context = cup_score >= DETECTOR_CUP_SIGNAL or person >= DETECTOR_PERSON_SIGNAL
+    # «جنبها» مسافة مش كادر (قرار ٢ يناير ٢٠٢٧، اللفة التانية): الكادر كله فيه
+    # كوباية مية في أي سفرة، فالإعفاء بالكادر كان بيعاقب صور سليمة — مطحنة فلفل
+    # فوق شمال وكوبايات حقيقية تحت يمين. الفرق دلوقتي: القزازة بتحكم لو الكوب أو
+    # الشخص جنبها (المسافة أقل من عرض القزازة، أو فيه تداخل).
+    has_context = False
+    if bottle >= DETECTOR_BOTTLE_BLOCK and boxes.get("bottle"):
+        bw = float(boxes["bottle"][2])
+        near = []
+        for lab, thr in [(lab, DETECTOR_CUP_SIGNAL) for lab in CUP_LABELS] + \
+                        [("person", DETECTOR_PERSON_SIGNAL)]:
+            if scores.get(lab, 0.0) < thr:
+                continue
+            for box in boxes_all.get(lab, []):
+                gap = _box_gap(boxes["bottle"], box)
+                if gap is not None and (gap <= 0 or gap < bw):
+                    near.append((lab, gap))
+        has_context = bool(near)
+    elif bottle >= DETECTOR_BOTTLE_BLOCK:
+        has_context = cup_score >= DETECTOR_CUP_SIGNAL or person >= DETECTOR_PERSON_SIGNAL
     if bottle >= DETECTOR_BOTTLE_BLOCK:
         if has_context:
             blocks.append(f"كاشف: «bottle» {bottle:.2f} — قزازة في الكادر مع "

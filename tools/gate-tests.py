@@ -1886,6 +1886,12 @@ case("كاشف: قزازة لوحدها (مفيش كوب ولا شخص) = warn �
      True, lambda: bool(_warned([{"label": "bottle", "score": 0.42}])))
 case("كاشف: قزازة لوحدها مابتبقاش block",
      False, lambda: bool(_detected([{"label": "bottle", "score": 0.42}])))
+case("كاشف: قزازة + كوب بعيد في نفس الكادر = warn (مطحنة الفلفل)",
+     True, lambda: bool(_warned([{"label": "bottle", "score": 0.54, "box": [0.31, 0.08, 0.085, 0.19]},
+                                 {"label": "cup", "score": 0.53, "box": [0.50, 0.58, 0.11, 0.20]}])))
+case("كاشف: قزازة + كوب جنبها = block",
+     True, lambda: bool(_detected([{"label": "bottle", "score": 0.54, "box": [0.30, 0.10, 0.10, 0.20]},
+                                   {"label": "cup", "score": 0.53, "box": [0.31, 0.32, 0.11, 0.20]}])))
 case("كاشف: ديكانتر + كاسات = block (الحالة الحقيقية)",
      True, lambda: bool(_detected([{"label": "bottle", "score": 0.67},
                                    {"label": "cup", "score": 0.91}])))
