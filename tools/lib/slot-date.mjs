@@ -11,6 +11,9 @@
    السلوت بيتكتب ساعة ودقيقة منفصلين (٢١، ٠) أو (٢٠، ٤٥) — مش كسر عشري،
    لأن ٢٠٫٧٥ كانت بتقع في مقارنة الساعة الصحيحة وترجّع امبارح من ٢٠:٤٥ لـ٢٠:٥٩.
 */
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 export const TZ = 'Africa/Cairo';
 
 export const cairoDate = (d = new Date()) =>
@@ -42,7 +45,12 @@ export function lastSlot(now = new Date(), slotHour = 21, slotMinute = 0) {
   return { date, slot: `${date} ${hh}:${mm}` };
 }
 
-if (process.argv.includes('--self-test')) {
+// الاختبار بيشتغل بس لما الملف ده هو اللي بيتشغّل. قبل كده كان بيشتغل وقت
+// الاستيراد كمان: أي سكربت بيستورد المكتبة وبيتنادى بـ--self-test بتاعه كان
+// البروسيس بيخرج هنا قبل ما حالاته تشتغل — وpreflight كان بيقرا ده «أخضر»
+// وهو مش بيفحص حاجة (لقاها المراجع على require-package.mjs، ١ يناير ٢٠٢٧).
+const IS_ENTRY = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (IS_ENTRY && process.argv.includes('--self-test')) {
   const cases = [
     ['2027-01-01T01:59:59Z', 21, 0, '2026-12-31', 'رن ٣:٥٩ ص — ليلة امبارح'],
     ['2027-01-01T21:30:00+02:00', 21, 0, '2027-01-01', 'بعد السلوت — نفس الليلة'],
