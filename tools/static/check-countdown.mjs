@@ -29,6 +29,43 @@ if (!RK || typeof RK.daysLeft !== 'function') {
 }
 const expectedNow = RK.daysLeft(Date.now());
 
+/* طابع الرندر = المصدر الوحيد للرقم المخبوز.
+   قرار Main ١ يناير ٢٠٢٧: الرقم بيتحسب في مكان واحد (الرندر)، والفحص بيقارن
+   رقم الصفحة برقم لحظة الرندر — مش لحظة الكوميت. وأي صفحة اتكوميتت بعد آخر
+   رندر = صفحة اتكتبت برقم من لحظة تانية = فحص فاشل. */
+let stampFromGit = false;
+function readStamp() {
+  let txt = null;
+  try { txt = execFileSync('git', ['show', 'HEAD:.render-stamp.json'], {cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}); stampFromGit = true; } catch (e) {}
+  const p = path.join(ROOT, '.render-stamp.json');
+  if (txt === null && fs.existsSync(p)) txt = fs.readFileSync(p, 'utf8');
+  if (txt === null) return null;
+  let data;
+  try { data = JSON.parse(txt); } catch (e) { return {bad: 'طابع الرندر مش JSON صالح'}; }
+  let commitMs = null;
+  try {
+    const ct = execFileSync('git', ['log', '-1', '--format=%ct', '--', '.render-stamp.json'], {cwd: ROOT, encoding: 'utf8'}).trim();
+    commitMs = ct ? Number(ct) * 1000 : null;
+  } catch (e) {}
+  return {...data, commitMs};
+}
+
+const stamp = readStamp();
+let expected = expectedNow;
+if (stamp && stamp.bad) { console.error('✗ ' + stamp.bad); process.exit(1); }
+if (stamp) {
+  if (typeof stamp.days !== 'number' || !stamp.rendered_at) {
+    console.error('✗ طابع الرندر ناقص فيه days أو rendered_at');
+    process.exit(1);
+  }
+  const fromStamp = RK.daysLeft(Date.parse(stamp.rendered_at));
+  if (fromStamp !== stamp.days) {
+    console.error(`✗ طابع الرندر متناقض: مكتوب ${stamp.days} واللحظة ${stamp.rendered_at} بتحسب ${fromStamp}`);
+    process.exit(1);
+  }
+  expected = stamp.days;
+}
+
 /* المحتوى الملتزم + وقت الكوميت، من git نفسه. */
 function committed(rel) {
   try {
@@ -115,6 +152,12 @@ if (process.argv.includes('--self-test')) {
   const g = (args) => execFileSync('git', args, {cwd: tmp, encoding: 'utf8'});
   const gitC = (...a) => g(['-c', 'user.name=t', '-c', 'user.email=t@t', ...a]);
   g(['init', '-q']); gitC('add', '-A'); gitC('commit', '-qm', 'p');
+  /* طابع الرندر بيتكومت مع الصفحات: الرقم المخبوز = رقم لحظة الرندر. */
+  const commitMs1 = Number(g(['log', '-1', '--format=%ct']).trim()) * 1000;
+  const daysAtCommit = RK.daysLeft(commitMs1);
+  fs.writeFileSync(path.join(tmp, '.render-stamp.json'),
+    JSON.stringify({rendered_at: new Date(commitMs1).toISOString(), days: daysAtCommit}));
+  gitC('add', '-A'); gitC('commit', '-qm', 'stamp');
   const run = () => {
     try { execFileSync(process.execPath, [path.join(ROOT, 'tools/static/check-countdown.mjs')],
       {cwd: ROOT, encoding: 'utf8', env: {...process.env, SITE_ROOT: tmp}}); return 0; } catch (e) { return e.status || 1; }
@@ -130,7 +173,9 @@ if (process.argv.includes('--self-test')) {
   if (afterTreeEdit !== 1) process.exit(1);
   ok++;
   const ct = Number(g(['log', '-1', '--format=%ct']).trim()) * 1000;
-  fs.writeFileSync(path.join(tmp, 'days/01/index.html'), page(String(RK.daysLeft(ct))));
+  const d2 = RK.daysLeft(ct);
+  fs.writeFileSync(path.join(tmp, 'days/01/index.html'), page(String(d2)));
+  fs.writeFileSync(path.join(tmp, '.render-stamp.json'), JSON.stringify({rendered_at: new Date(ct).toISOString(), days: d2}));
   gitC('add', '-A'); gitC('commit', '-qm', 'p2');
   const good = run();
   console.log(`${good === 0 ? '✓' : '✗'} رقم مطابق لوقت الكوميت بيعدّي (exit ${good})`);
@@ -145,7 +190,9 @@ const shapes = new Set();
 const unknown = [];
 for (const f of walk(ROOT)) {
   const rel = path.relative(ROOT, f).split(path.sep).join('/');
-  const fromGit = committed(rel);
+  /* لو الطابع جاي من الشجرة (رندر جديد لسه ما اتكوميتش — زي وقت النشر)
+     بنقارن صفحات الشجرة المرندرة. لو الطابع متكومت، بنقارن الحالة الملتزمة. */
+  const fromGit = (stampFromGit || !stamp) ? committed(rel) : null;
   const h = fromGit ? fromGit.html : fs.readFileSync(f, 'utf8');
   const commitMs = fromGit ? fromGit.commitMs : null;
   const {found, unknown: unk} = extractCounters(h);
@@ -154,8 +201,9 @@ for (const f of walk(ROOT)) {
     if (item.empty) continue;
     const n = digits(item.raw);
     shapes.add(item.shape);
-    const expect = commitMs === null ? expectedNow : RK.daysLeft(commitMs);
-    rows.push({rel, raw: item.raw, n: n === '' ? null : Number(n), shape: item.shape, commitMs, expect});
+    const expect = expected;
+    const newerThanRender = stamp && stamp.commitMs && commitMs && commitMs > stamp.commitMs;
+    rows.push({rel, raw: item.raw, n: n === '' ? null : Number(n), shape: item.shape, commitMs, expect, newerThanRender});
   }
   for (const u of unk) unknown.push({rel, attrs: `${u.shape} → «${u.text}»`});
 }
@@ -171,11 +219,11 @@ if (!rows.length) {
   process.exit(1);
 }
 
-const bad = rows.filter((r) => r.n === null || Math.abs(r.n - r.expect) > TOL);
+const bad = rows.filter((r) => r.n === null || Math.abs(r.n - r.expect) > TOL || r.newerThanRender);
 const values = rows.map((r) => r.n).filter((n) => n !== null);
 const expects = [...new Set(rows.map((r) => r.expect))].sort((a, b) => a - b);
 const pages = new Set(rows.map((r) => r.rel));
-console.log(`العدّاد: المتوقع حسب وقت الكوميت ${expects.join('/')} (دلوقتي ${expectedNow}) · الصفحات ${pages.size} · عناصر ${rows.length} · الأشكال ${[...shapes].join(' · ')} · المدى ${Math.min(...values)}–${Math.max(...values)} · تسامح ${TOL} يوم`);
+console.log(`العدّاد: المتوقع من الرندر ${expects.join('/')} (دلوقتي ${expectedNow}) · الصفحات ${pages.size} · عناصر ${rows.length} · الأشكال ${[...shapes].join(' · ')} · المدى ${Math.min(...values)}–${Math.max(...values)} · تسامح ${TOL} يوم`);
 
 if (bad.length) {
   console.log(`✗ ${bad.length} صفحة مخالفة:`);
@@ -183,4 +231,4 @@ if (bad.length) {
   if (bad.length > 10) console.log(`    … و${bad.length - 10} كمان`);
   process.exit(1);
 }
-console.log('✓ كل أرقام العدّاد المخبوزة مطابقة لحساب لحظة كوميتها (من git، مش من الشجرة)');
+console.log(`✓ كل أرقام العدّاد المخبوزة مطابقة لطابع الرندر${stamp ? ` (${stamp.rendered_at} → ${stamp.days})` : ' — مفيش طابع، اتقارنت بساعة الرن'}`);
