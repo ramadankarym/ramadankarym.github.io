@@ -1095,12 +1095,21 @@ def declared_caption_names(manifest):
                             break
                 elif isinstance(k, str) and ("/" in k or k.endswith((".txt", ".md"))):
                     names.append(k)
-    return names
+    # عنوان الشورت مش كابشن — سقفه ١٠٠ حرف ومفيش مكان فيه للينك ولا «تابعونا»،
+    # ولو اتحسب كابشن البوابة بتفشل الباقة كل يوم. بيتعلن في المانيفست (عشان
+    # ميبقاش ملف مخفي) بس بيتشال من عدّ الكابشنات ومن فحصها مع بعض.
+    return [n for n in names if not TITLE_FILE_RE.match(str(n))]
 
 
 def declared_caption_names_unique(manifest):
     """نفس القائمة بعد شيل التكرار — للفحوص اللي بتلف على الملفات فعلًا."""
     return list(dict.fromkeys(declared_caption_names(manifest)))
+
+
+# عنوان الشورت مش كابشن: سقفه ١٠٠ حرف ومفيش مكان فيه للينك ولا «تابعونا»،
+# وفحص الكابشن لو شافه بيطالب بيهم ويفشل الباقة كل يوم. بيتعلن في المانيفست
+# عادي (عشان ميبقاش ملف مخفي)، بس بيتشال قبل فحص الكابشنات.
+TITLE_FILE_RE = re.compile(r"^m25_.*title.*\.txt$", re.I)
 
 
 def caption_texts(pkg, manifest):
