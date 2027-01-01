@@ -299,7 +299,8 @@ def props_gate(p, declared_props=None, declared_drinks=None):
                 "provider": res.get("provider"), "detections": []}
     verdict = "block" if res["problems"] else ("warn" if res["warnings"] else "clean")
     return {"verdict": verdict, "problems": res["problems"],
-            "warnings": res["warnings"], "provider": res.get("provider"),
+            "warnings": res["warnings"], "info": res.get("info") or [],
+            "provider": res.get("provider"),
             "detections": [{"label": t["label"], "score": t["score"]}
                            for t in (res.get("tags") or [])[:12]]}
 

@@ -130,7 +130,7 @@ DETECTOR_WARN_ONLY = {"person"}
 
 
 def judge_detections(tags, min_score=None):
-    """بيرجّع (warnings, blocks) لكاشف كائنات. الكل warn لحد ما العيّنة تكبر."""
+    """بيرجّع (warnings, blocks, info). التحذيرات الجوهرية بس اللي بتتحول block."""
     warnings, blocks = [], []
     scores = {}
     for tag in tags or []:
@@ -151,10 +151,11 @@ def judge_detections(tags, min_score=None):
         warnings.append(f"كاشف: «{pair['label']}» {scores[pair['label']]:.2f} "
                         f"+ «{pair['with']}» {scores[pair['with']]:.2f} "
                         "(ديكانتر مع كاسات) — بيتقري خمر، محتاج مراجعة")
+    info = []
     if scores.get("person", 0.0) >= 0.50:
-        warnings.append(f"كاشف: «person» {scores['person']:.2f} — فيه ناس في الكادر "
-                        "(ملاحظة مش رفض)")
-    return warnings, blocks
+        # الناس ملاحظة مش تحذير: صور معتمدة فيها شخصين person 0.85/0.83.
+        info.append(f"كاشف: «person» {scores['person']:.2f} — فيه ناس في الكادر")
+    return warnings, blocks, info
 
 
 # عتبة الثقة لتصنيف الرؤية: تحت كده بنعتبره ضجيج.
@@ -212,13 +213,13 @@ def check_image(path, declared_drinks=None, vision=None, min_score=VISION_MIN_SC
     if status != "ready":
         return {"status": status, "provider": result.get("provider"),
                 "problems": [], "error": result.get("error")}
-    warnings = []
+    warnings, info = [], []
     if getattr(vision, "kind", "tagger") == "detector":
-        warnings, problems = judge_detections(result.get("tags"))
+        warnings, problems, info = judge_detections(result.get("tags"))
     else:
         problems = judge_tags(result.get("tags"), declared_drinks, min_score)
     return {"status": "ready", "provider": result.get("provider"),
-            "problems": problems, "warnings": warnings, "error": None,
+            "problems": problems, "warnings": warnings, "info": info, "error": None,
             "tags": result.get("tags") or []}
 
 
@@ -263,6 +264,8 @@ def check_all(items, images_dir=None, vision=None, min_score=VISION_MIN_SCORE):
             out["vision"]["problems"].append(f"{rel}: {pr}")
         for w in r.get("warnings") or []:
             out["vision"]["warnings"].append(f"{rel}: {w}")
+        for i in r.get("info") or []:
+            out["vision"].setdefault("info", []).append(f"{rel}: {i}")
     if not out["vision"].get("error"):
         out["vision"]["status"] = "ready"
     out["vision"].update(provider=getattr(vision, "name", None), checked=seen)
