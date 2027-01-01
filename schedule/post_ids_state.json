@@ -1,6 +1,4 @@
 {
-  "updated_at": "2026-12-20T19:10:00+02:00",
-  "note": "Post ids confirmed live against the Graph API. This file is the source of truth for ids when posts.json still says pending: the run on 2026-12-20 could not push its id write-back because GitHub rejected the bot push (GH013, required status checks).",
   "items": {
     "2026-12-20-1900-story": {
       "post_id": "1411560904222178",
@@ -479,6 +477,16 @@
       "status": "scheduled",
       "scheduled_for_utc": "2027-01-01T18:45:00.000Z",
       "recorded_at": "2027-01-01T14:26:39.650Z"
+    },
+    "2027-01-01-2045-igreel": {
+      "post_id": "18365154481171966",
+      "platform": "instagram",
+      "kind": "ig_reel",
+      "status": "published",
+      "published_at": "2027-01-01T18:36:23.116Z",
+      "container_id": "17949923976406063",
+      "recorded_at": "2027-01-01T18:36:23.117Z"
     }
-  }
+  },
+  "updated_at": "2027-01-01T18:36:23.117Z"
 }
