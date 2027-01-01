@@ -16,7 +16,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 GEN = HERE / "mk_cover_band.py"
-GOOD = ["قبل المغرب", "الحارة كلها بتقوم", "فوأنيس وتمر، من إيد لإيد", "صحيح مسلم"]
+# من غير سطر نسبة: ملف النصوص الموثّقة فاضي، فأي نص نسبة بيترفض (شوف قسم حارس النسبة تحت).
+GOOD = ["قبل المغرب", "الحارة كلها بتقوم", "", ""]
 ON = "على رمضان ٢٠٢٧"
 
 # أي عدّاد من دول لازم يترفض: ناقص «باقي» أو ناقص «يوم» أو ناقص الرقم نفسه.
@@ -216,6 +217,59 @@ with tempfile.TemporaryDirectory(prefix="cover_flash_") as ftmp:
             else:
                 tag = "الضربة موجودة" if want_pass else "الفحص بيمسك غياب الضربة"
                 print(f"✓ {mode}/{name}: {tag} (لمعان الفم {mean:.1f})")
+
+
+# ---- حارس سطر النسبة: نص أو مصدر مش موثّق = رفض، والنص الموثّق = عدّى ----
+# العيب اللي المراجع لقطه (١ يناير ٢٠٢٧): القاعدة كانت مكتوبة في AGENTS.md
+# والملف مش موجود ومفيش كود بيقراه. القسم ده بيثبت إنها مفروضة فعلًا.
+import json as _json
+
+with tempfile.TemporaryDirectory(prefix="cover_src_") as stmp:
+    corpus = Path(stmp) / "verified.json"
+    corpus.write_text(_json.dumps({"texts": [
+        {"text": "نص تجريبي للفحص", "source": "مصدر تجريبي"}
+    ]}, ensure_ascii=False), encoding='utf-8')
+
+    def run_src(text, source, out, use_corpus=True):
+        env = dict(os.environ)
+        env.pop("COVER_VERIFIED_TEXTS", None)
+        if use_corpus:
+            env["COVER_VERIFIED_TEXTS"] = str(corpus)
+        return subprocess.run([sys.executable, str(GEN), GOOD[0], GOOD[1], text, source,
+                               "باقي ٣٦ يوم", ON, str(out)],
+                              capture_output=True, text=True, env=env)
+
+    cases = [
+        # (نص، مصدر، المفروض يعدّي؟، الوصف)
+        ("نص تجريبي للفحص", "مصدر تجريبي", True, "نص موثّق بنفس المصدر"),
+        ("نص تجريبي للفحص", "مصدر تاني", False, "نفس النص بمصدر مختلف"),
+        ("نص مش موثّق خالص", "مصدر تجريبي", False, "نص مش في الملف"),
+        ("نص تجريبي للفحص", "", False, "نص نسبة من غير مصدر"),
+        ("", "مصدر تجريبي", False, "سطر مصدر من غير نص"),
+    ]
+    for i, (text, source, ok, label) in enumerate(cases):
+        out = Path(stmp) / f"src{i}"
+        r = run_src(text, source, out)
+        made = list(Path(stmp).glob(f"src{i}*.png"))
+        if ok and (r.returncode != 0 or not made):
+            print(f"✗ المفروض يعدّي وما عدّاش: {label} — {r.stderr.strip()[:120]}")
+            fail = 1
+        elif not ok and (r.returncode == 0 or made):
+            print(f"✗ المفروض يترفض وعدّى: {label}")
+            fail = 1
+        else:
+            print(f"✓ {'عدّى' if ok else 'مرفوض'}: {label}")
+
+    # وملف النصوص نفسه: لو اتشال، المولّد لازم يقف مش يعدّي.
+    r = subprocess.run([sys.executable, str(GEN), GOOD[0], GOOD[1], "نص تجريبي للفحص",
+                        "مصدر تجريبي", "باقي ٣٦ يوم", ON, str(Path(stmp) / "nocorpus")],
+                       capture_output=True, text=True,
+                       env={**os.environ, "COVER_VERIFIED_TEXTS": str(Path(stmp) / "missing.json")})
+    if r.returncode == 0:
+        print("✗ ملف النصوص الموثّقة مش موجود والمولّد عدّى")
+        fail = 1
+    else:
+        print("✓ ملف النصوص الموثّقة مش موجود = رفض")
 
 if fail:
     print("mk_cover_band self-test: FAIL")

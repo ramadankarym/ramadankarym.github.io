@@ -18,6 +18,7 @@
 الخطوط واللوجو من الريبو نفسه، وينفع تغيّرها بمتغيرات البيئة
 COVER_TAJ / COVER_NASKH / COVER_LOGO.
 """
+import json
 import os
 import re
 import sys
@@ -57,6 +58,45 @@ STYLE = dict(
 if len(sys.argv) < 8:
     raise SystemExit(__doc__)
 HOOK1, HOOK2, HADITH, SOURCE, NUM, ON, OUT = sys.argv[1:8]
+
+# ---------------------------------------------------------------------------
+# حارس سطر النسبة: مفيش سطر نسبة (حديث/آية) إلا بنص مطابق لنص موثّق.
+# القاعدة مكتوبة في AGENTS.md، والحارس ده هو اللي بيفرضها فعلًا: أي نص أو مصدر
+# مش موجودين في tools/covers/verified-texts.json = رفض قبل ما يطلع أي ملف.
+# حمادة لقط الغلطة دي بنفسه (١ يناير ٢٠٢٧): نص حديث من تأليفنا تحت «صحيح مسلم».
+# COVER_VERIFIED_TEXTS بيغيّر مسار الملف للاختبارات بس.
+# ---------------------------------------------------------------------------
+def _verified_texts():
+    path = os.environ.get('COVER_VERIFIED_TEXTS') or str(ROOT / 'tools' / 'covers' / 'verified-texts.json')
+    try:
+        with open(path, encoding='utf-8') as fh:
+            return json.load(fh).get('texts', [])
+    except FileNotFoundError:
+        sys.exit(f'✗ ملف النصوص الموثّقة مش موجود: {path} — مفيش سطر نسبة من غير نص موثّق.')
+
+
+def _norm(t):
+    return ' '.join((t or '').split())
+
+
+def check_source_rule(text, source):
+    """يرفض أي سطر نسبة مش موثّق. نص بلا مصدر أو مصدر بلا نص = رفض كمان."""
+    text, source = _norm(text), _norm(source)
+    if not text and not source:
+        return
+    if not text:
+        sys.exit('✗ في سطر مصدر من غير نص نسبة — مفيش سطر مصدر لوحده.')
+    if not source:
+        sys.exit('✗ في نص نسبة من غير مصدر — كل نص نسبة لازم معاه مصدره.')
+    for item in _verified_texts():
+        if _norm(item.get('text')) == text and _norm(item.get('source')) == source:
+            return
+    sys.exit('✗ نص النسبة مش موثّق في tools/covers/verified-texts.json بنفس المصدر — '
+             'ممنوع ينزل غلاف بيه (قاعدة AGENTS.md).')
+
+
+check_source_rule(HADITH, SOURCE)
+
 
 # العدّاد لازم يبقى الجملة كاملة «باقي ٣٦ يوم» — كلمة «باقي» + رقم + «يوم».
 # ١ يناير ٢٠٢٧: عيّنة اتعملت بـ"٣٦" فطلعت من غير «باقي» و«يوم»، وبعدها حارس
@@ -119,7 +159,9 @@ def column(im, d, cx, top, height, s, key=None):
     f_num = fit(d, NUM, TAJ, round(st['num'] * s), maxw)
     f_on = fit(d, ON, TAJ, round(st['on'] * s), maxw)
     f_link = fit(d, LINK, TAJ, round(st['link'] * s), maxw)
-    lines = wrap(d, HADITH, f_had, maxw)
+    # غلاف من غير نص نسبة سليم (AGENTS.md: فيديو من غير آية أو حديث): بلوك النص
+    # وسطر المصدر بيتشالوا خالص، والمساحات بتتوزّع على الباقي — مش سطر فاضي.
+    lines = wrap(d, HADITH, f_had, maxw) if HADITH else []
     logo_s = round(st['logo'] * s)
 
     seq = [('logo', logo_s, None, None)]
@@ -127,7 +169,8 @@ def column(im, d, cx, top, height, s, key=None):
     seq.append(('txt', ink(d, HOOK2, f_hook), HOOK2, f_hook, GOLD_TX))
     for ln in lines:
         seq.append(('txt', ink(d, ln, f_had), ln, f_had, CREAM))
-    seq.append(('txt', ink(d, SOURCE, f_src), SOURCE, f_src, GOLD))
+    if SOURCE:
+        seq.append(('txt', ink(d, SOURCE, f_src), SOURCE, f_src, GOLD))
     seq.append(('txt', ink(d, NUM, f_num), NUM, f_num, GOLD_TX))
     seq.append(('txt', ink(d, ON, f_on), ON, f_on, GOLD))
     seq.append(('txt', ink(d, LINK, f_link), LINK, f_link, LINK_COL))
@@ -137,9 +180,15 @@ def column(im, d, cx, top, height, s, key=None):
 
     heights = [h_of(b) for b in seq]
     gw = st['gap_w']
-    weights = [gw['logo_hook'], gw['hook_hook'], gw['hook_had']]
-    weights += [gw['had_had']] * (len(lines) - 1)
-    weights += [gw['had_src'], gw['src_num'], gw['num_on'], gw['on_link']]
+    weights = [gw['logo_hook'], gw['hook_hook']]
+    if lines:
+        weights.append(gw['hook_had'])
+        weights += [gw['had_had']] * (len(lines) - 1)
+        weights.append(gw['had_src'])
+        weights.append(gw['src_num'])
+    else:
+        weights.append(gw['hook_had'])  # مكان بلوك النص: فراغ واحد بنفس الوزن
+    weights += [gw['num_on'], gw['on_link']]
     assert len(weights) == len(seq) - 1, (len(weights), len(seq) - 1)
 
     fixed = sum(heights)
