@@ -940,8 +940,15 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
       document.head.appendChild(sc);
     }
     function start(){ setState('loading'); ensureHls(startNow); }
-    function startNow(){
-      setState('loading');
+    /* مسار المنصة (native HLS) الأول: النظام هو اللي بيشغّل الصوت، فبيفضل شغال
+       والشاشة مقفولة. MSE بيشتغل جوه التاب، وأندرويد بيفريزه في الخلفية —
+       فبنجرّبه بس لو المنصة مش بتعرف HLS أو فشل خلال ٣.٥ ثانية. */
+    function nativePlayable(){
+      try{
+        return !!(audio.canPlayType('application/vnd.apple.mpegurl') || audio.canPlayType('application/x-mpegURL'));
+      }catch(e){ return false; }
+    }
+    function msePath(){
       if(window.Hls && Hls.isSupported()){
         if(!hls){
           hls=new Hls({enableWorker:true});
@@ -950,10 +957,27 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
         }
         var go=function(){ audio.play().catch(function(){setState('idle');}); };
         if(audio.readyState>=2) go(); else audio.addEventListener('canplay',go,{once:true});
-      } else if(audio.canPlayType('application/vnd.apple.mpegurl')){
-        audio.src=URL;
-        audio.play().catch(function(){setState('idle');});
       } else { setState('idle'); }
+    }
+    function nativePath(){
+      var settled=false, timer=null;
+      function done(ok){
+        if(settled) return;
+        settled=true;
+        audio.removeEventListener('playing',onPlay);
+        if(timer) clearTimeout(timer);
+        if(!ok){ try{ audio.pause(); }catch(e){} try{ audio.removeAttribute('src'); audio.load(); }catch(e){} msePath(); }
+      }
+      var onPlay=function(){ done(true); };
+      audio.addEventListener('playing',onPlay);
+      // مهلة قصيرة: لو المنصة قبلت الرابط بس ما شغّلتش، بنرجع لـMSE بأمان
+      timer=setTimeout(function(){ done(false); },3500);
+      try{ audio.src=URL; audio.load(); }catch(e){ done(false); return; }
+      audio.play().catch(function(){ /* المؤقت هو اللي هيقرر */ });
+    }
+    function startNow(){
+      setState('loading');
+      if(nativePlayable()) nativePath(); else msePath();
     }
     function stop(){
       try{ audio.pause(); }catch(e){}
