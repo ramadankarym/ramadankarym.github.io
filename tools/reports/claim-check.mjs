@@ -31,8 +31,15 @@ export function hasEvidence(line) { return EVIDENCE.some((re) => re.test(line));
 
 export function claimLines(text) {
   const out = [];
+  let fenced = false;
   for (const raw of String(text || '').split('\n')) {
-    const line = raw.trim();
+    const line0 = raw.trim();
+    // الكتل المقتبسة مش ادعاء: بلوك كود أو اقتباس بيوصف القاعدة نفسها
+    if (/^```/.test(line0)) { fenced = !fenced; continue; }
+    if (fenced) continue;
+    if (line0.startsWith('>') || line0.startsWith('|')) continue;
+    // الكود المضمّن (`شغال`) اقتباس لكلمة، مش ادعاء
+    const line = line0.replace(/`[^`]*`/g, ' ');
     if (!line || line.startsWith('#')) continue;
     const hit = CLAIMS.find((w) => line.includes(w));
     if (!hit) continue;
@@ -43,9 +50,10 @@ export function claimLines(text) {
   return out;
 }
 
+// سطر [evidence] المقصود هو بند في التشيك ليست، مش كلمة في نص.
 export function evidenceSection(text) {
-  const m = String(text || '').match(/\[evidence\][^\n]*/);
-  return m ? m[0] : '';
+  const m = String(text || '').match(/^[ \t]*-[ \t]*\[[ xX]\][ \t]*\[evidence\][^\n]*/m);
+  return m ? m[0].trim() : '';
 }
 
 function selfTest() {
@@ -59,6 +67,9 @@ function selfTest() {
   ok('النفي مش ادعاء', claimLines('الحارس مش شغال').length === 0);
   ok('«لسه ما اشتغلتش» مش ادعاء', claimLines('الكتابة لسه ما اشتغلتش').length === 0);
   ok('سطر عنوان بيتجاهل', claimLines('## شغال').length === 0);
+  ok('كلمة في كود مضمّن مش ادعاء', claimLines('القاعدة بتمنع كلمة `شغال` من غير دليل').length === 0);
+  ok('بلوك كود بيتجاهل', claimLines('```\nالرفع شغال\n```').length === 0);
+  ok('سطر مقتبس بيتجاهل', claimLines('> الرفع شغال').length === 0);
   ok('سطرين: واحد بدليل وواحد من غيره', claimLines('التقرير تمام\nالرفع شغال — run 12345678').length === 1);
   ok('قسم evidence موجود', evidenceSection('- [x] [evidence] الاختبار ١٦/١٦').includes('[evidence]'));
   ok('قسم evidence غايب', evidenceSection('مفيش حاجة') === '');
