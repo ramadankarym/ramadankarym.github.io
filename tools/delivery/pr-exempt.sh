@@ -82,8 +82,14 @@ fi
 
 [ -n "$headsha" ] || { no "PR #$pr من غير head sha"; exit 1; }
 
-state="$("$ghcmd" api "repos/$repo/commits/$headsha/status" \
-         --jq '[.statuses[]? | select(.context=="review") | .state] | last // ""' 2>/dev/null)"
+# ترتيب statuses مش مضمون من GitHub (توثيقهم بيقول الأحدث الأول، والقياس على
+# rails/rails طلع الأقدم الأول). عشان كده بنرتّب بـcreated_at قبل ما ناخد الأخير —
+# من غير كده توقيع failure جديد بعد success قديم بيتقرا success وبيعدّي.
+rev="$("$ghcmd" api "repos/$repo/commits/$headsha/status" \
+        --jq '[.statuses[]? | select(.context=="review")] | sort_by(.created_at) | last | "\(.state // "")\t\(.created_at // "")"' 2>/dev/null)"
+state="${rev%%$'\t'*}"
+review_at="${rev#*$'\t'}"
+[ "$review_at" = "$rev" ] && review_at=""
 if [ "$state" != "success" ]; then
   no "PR #$pr مدموج، بس الـreview على الهيد بتاعه حالته «${state:-مفيش}» مش success"
   exit 1
@@ -92,8 +98,6 @@ fi
 if [ "$mcs" = "$full" ]; then how="الـsquash commit"; else how="الـhead sha"; fi
 # الترتيب: التوقيع لازم يسبق الدمج (قرار Main). التوقيع البعد-الدمج = رفض،
 # إلا لو الكوميت في قائمة الـSHA المؤقتة اللي فوق.
-review_at="$("$ghcmd" api "repos/$repo/commits/$headsha/status" \
-             --jq '[.statuses[]? | select(.context=="review" and .state=="success") | .created_at] | last // ""' 2>/dev/null)"
 merged_at="$("$ghcmd" api "repos/$repo/pulls/$pr" --jq '.merged_at // ""' 2>/dev/null)"
 late_ok=0
 if [ -n "$review_at" ] && [ -n "$merged_at" ] && [[ "$review_at" > "$merged_at" ]]; then
