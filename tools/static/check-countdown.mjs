@@ -172,10 +172,11 @@ if (process.argv.includes('--self-test')) {
   console.log(`${afterTreeEdit === 1 ? '✓' : '✗'} تعديل الشجرة من غير كوميت مايصلّحش الفحص (exit ${afterTreeEdit})`);
   if (afterTreeEdit !== 1) process.exit(1);
   ok++;
-  const ct = Number(g(['log', '-1', '--format=%ct']).trim()) * 1000;
-  const d2 = RK.daysLeft(ct);
+  /* الحالة الموجبة: صفحة وطابع من نفس اللحظة، متكومتين مع بعض */
+  const t2 = Date.now();
+  const d2 = RK.daysLeft(t2);
   fs.writeFileSync(path.join(tmp, 'days/01/index.html'), page(String(d2)));
-  fs.writeFileSync(path.join(tmp, '.render-stamp.json'), JSON.stringify({rendered_at: new Date(ct).toISOString(), days: d2}));
+  fs.writeFileSync(path.join(tmp, '.render-stamp.json'), JSON.stringify({rendered_at: new Date(t2).toISOString(), days: d2}));
   gitC('add', '-A'); gitC('commit', '-qm', 'p2');
   const good = run();
   console.log(`${good === 0 ? '✓' : '✗'} رقم مطابق لوقت الكوميت بيعدّي (exit ${good})`);
