@@ -764,6 +764,71 @@ def check_refnums(pkg, manifest, caption):
                       "غير رقم العدّاد سجّله في voice.allowed_numbers بسبب مكتوب")
 
 
+# ---- النسبة الدينية: مفيش نسبة على نص مش متحقق (بند ٧٢ — ١ يناير ٢٠٢٧) ----
+#
+# العيب اللي بيمنعه: عيّنة اتبعتت لصاحب المشروع وفيها سطر «صحيح مسلم» تحت نص
+# مؤقت كتبه المهندس لقياس المسافات. السطر كان بيبان حديث وهو مش حديث. السبب إن
+# النسبة كانت حرة: أي حد يكتب اسم مصدر تحت أي كلام. الفحص بيقفل ده: أي نسبة
+# لازم النص المقتبس نفسه يكون معلن في quoted_text، ومصدره ووقت التحقق مسجلين.
+ATTRIBUTION_MARKERS = (
+    "صحيح مسلم", "صحيح البخاري", "رواه", "متفق عليه", "أخرجه",
+    "البخاري", "الترمذي", "النسائي", "ابن ماجه", "أبو داود",
+    "قال تعالى", "قال رسول الله", "﴿", "﴾",
+)
+
+
+def check_attribution(pkg, manifest, caption):
+    """أي نسبة لحديث أو آية لازم نص مقتبس معلن ومصدره متحقق."""
+    texts = []
+    if caption:
+        texts.append(("الكابشن", caption))
+    for i, t in enumerate(manifest.get("screen_text") or []):
+        if str(t).strip():
+            texts.append((f"screen_text[{i}]", str(t)))
+    by_asset = manifest.get("screen_text_by_asset") or {}
+    if isinstance(by_asset, dict):
+        for asset, value in by_asset.items():
+            vals = value if isinstance(value, list) else [value]
+            for j, t in enumerate(vals):
+                if str(t).strip():
+                    texts.append((f"screen_text_by_asset[{asset}][{j}]", str(t)))
+
+    quoted = [_norm_ar(str(q)) for q in (manifest.get("quoted_text") or []) if str(q).strip()]
+    sr = manifest.get("script_rules") or {}
+
+    hits, bare = [], []
+    for where, text in texts:
+        norm = _norm_ar(text)
+        marks = [m for m in ATTRIBUTION_MARKERS if _norm_ar(m) in norm]
+        if not marks:
+            continue
+        hits.append((where, marks, text))
+        if not any(q in norm for q in quoted):
+            bare.append((where, marks, text))
+
+    if not hits:
+        return Result("attribution", "نسبة دينية على نص متحقق", True,
+                      ["مفيش نسبة لحديث ولا آية في نص الباقة — مفيش حاجة تتحقق"])
+
+    details = [f"{where}: نسبة ({'، '.join(marks)})" for where, marks, _t in hits]
+    if bare:
+        for where, marks, text in bare:
+            snippet = " ".join(str(text).split())[:70]
+            details.append(f"{where}: النسبة ({'، '.join(marks)}) على نص مش في quoted_text — "
+                           f"«{snippet}»")
+        details.append("القاعدة: اسم المصدر مش دليل. أي نسبة لحديث/آية لازم النص المقتبس نفسه "
+                       "يكون معلن في quoted_text — النص المؤقت ممنوع يتنسب لحديث")
+        return Result("attribution", "نسبة دينية على نص متحقق", False, details,
+                      fix="حط نص الحديث/الآية بالحرف في quoted_text، أو شيل اسم المصدر من النص")
+    if not str(sr.get("quote_source") or "").strip() or \
+            not str(sr.get("quote_verified_at") or "").strip():
+        details.append("النص المقتبس معلن بس مفيش script_rules.quote_source / quote_verified_at")
+        return Result("attribution", "نسبة دينية على نص متحقق", False, details,
+                      fix="سجّل مصدر النص ووقت التحقق في script_rules")
+    details.append("كل نسبة ليها نص مقتبس معلن ومصدره متحقق ✓")
+    return Result("attribution", "نسبة دينية على نص متحقق", True, details)
+
+
 def check_dates(pkg, manifest, caption):
     """٢) الشهور: هجري الأول وميلادي بين قوسين."""
     details = []
@@ -3282,6 +3347,7 @@ INTRODUCED = {
     "coverage": "2027-01-02",
     "charset": "2026-12-24",
     "refnums": "2027-01-02",
+    "attribution": "2027-01-02",
     "captiondecl": "2026-12-27",
     "pkgconfig": "2026-12-27",
     "reelcaption": "2026-12-28",
@@ -3425,6 +3491,7 @@ CODE_AREA = {
     "signoff": "نشر",
     "voicesign": "صوت",
     "refnums": "محتوى",
+    "attribution": "محتوى",
     "reelcaption": "نشر",
     "errorlog": "أتمتة",
 }
@@ -3705,6 +3772,7 @@ def main(argv=None):
         ("signoff", lambda: check_signoff(pkg, manifest, caption)),
         ("voicesign", lambda: check_voicesign(pkg, manifest)),
         ("refnums", lambda: check_refnums(pkg, manifest, all_caption_text)),
+        ("attribution", lambda: check_attribution(pkg, manifest, all_caption_text)),
         ("reelcaption", lambda: check_reel_caption(pkg, manifest, opts)),
         ("endhold", lambda: check_endhold(pkg, manifest)),
         ("caplimit", lambda: check_caption_limits(pkg, manifest, opts)),
