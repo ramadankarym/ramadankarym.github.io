@@ -452,7 +452,11 @@ def main_intake_one(p, master, a):
     except Exception as exc:
         print(f"✗ {p.name}: مش مقروءة ({exc})")
         return 1
-    logo_errs, score, box = check_logo(img, master)
+    if getattr(a, "kind", "finished") == "source":
+        # صورة مصدر: مفيش لوجو عليها أصلًا — الفحص هنا props + مصدر + رخصة.
+        logo_errs, score, box = [], 0.0, None
+    else:
+        logo_errs, score, box = check_logo(img, master)
     errs += logo_errs
     if box and not logo_errs:
         errs += check_margins(img, box)
@@ -494,6 +498,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--intake")
     ap.add_argument("--intake-dir", help="يدخل كل صور مجلد (باقة) المكتبة مرة واحدة")
+    ap.add_argument("--kind", choices=["finished", "source"], default="finished",
+                    help="finished = أصل جاهز فيه اللوجو (فحص اللوجو إجباري) · "
+                         "source = صورة مصدر مش عليها لوجو (فحص props بس)")
     ap.add_argument("--verify")
     ap.add_argument("--source")
     ap.add_argument("--license")
