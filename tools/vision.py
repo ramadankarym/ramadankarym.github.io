@@ -222,8 +222,15 @@ class LocalYolo(BaseVision):
             scores.append(conf)
             classes.append(cid)
         keep = _nms(np, boxes, scores, self.iou) if boxes else []
-        tags = [{"label": COCO.get(classes[i], f"class{classes[i]}"),
-                 "score": round(float(scores[i]), 3)} for i in keep]
+        # الصندوق لازم: قاعدة الصب (٢ يناير ٢٠٢٧) بتقرا العلاقة بين القزازة
+        # والكوب — مين أعلى من مين — مش الوجود لوحده. إحداثيات ٠..١ على الكانفس.
+        tags = []
+        for i in keep:
+            bx, by, bw, bh = boxes[i]
+            tags.append({"label": COCO.get(classes[i], f"class{classes[i]}"),
+                         "score": round(float(scores[i]), 3),
+                         "box": [round(bx / self.imgsz, 4), round(by / self.imgsz, 4),
+                                 round(bw / self.imgsz, 4), round(bh / self.imgsz, 4)]})
         tags.sort(key=lambda t: -t["score"])
         return {"status": "ready", "provider": self.name, "tags": tags, "error": None,
                 "kind": "detector"}

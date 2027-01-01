@@ -212,6 +212,8 @@ The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reel
 - Anyone who appears is an ordinary, unspecified person, with no religious marker.
 - Any woman or girl in an image wears the hijab: no visible hair in any image we use. If no image meets the condition, take the woman out of the frame. (His rule, 1 Jan 2027.)
 - No decorative or neutral picture. The image carries the meaning of the line it sits with: if the words say iftar, the picture shows sunset; if they say suhoor, the picture shows dawn. A pretty picture that says nothing about the line is a defect, and if no image carries the idea, the line changes, not the picture.
+- No bottle, and no pouring, whatever the drink. Pouring from a bottle into a glass reads as serving alcohol in any context, and so does a bottle standing beside a glass: the scene carries the meaning, not the object. Water and dates go on a warm home table, or in a glass that is already full. A plastic bottle with a brand label is banned on its own, because it is branding and it is not a table. (His rule, 2 Jan 2027.)
+- A bottle is a block in `props.py` at any confidence, and so is a bottle with a person in the frame: the detector reads the pouring hand as a signal, not just the object. (2 Jan 2027.)
 - The same image never appears in two different posts. A repeated picture is a repeat even when the words are new.
 
 ## Money

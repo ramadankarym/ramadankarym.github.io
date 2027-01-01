@@ -1857,6 +1857,41 @@ case("باقة صور من غير ريل = مش منطبق",
      True, lambda: gate.check_screen_text(
          _reel_pkg(files=("card.png",)),
          {"files": [{"path": "card.png", "kind": "image"}]}).ok)
+# ---- قزازة / صب = block (قرار حمادة ٢ يناير ٢٠٢٧) ----
+# «دي خمره» على صب من قزازة في كوب، وبعدها «ليه فيه زجاجات مياه واضحه».
+def _props_mod():
+    import importlib.util as _iu
+    _spec = _iu.spec_from_file_location("props_pour", HERE / "props.py")
+    m = _iu.module_from_spec(_spec)
+    _spec.loader.exec_module(m)
+    return m
+
+
+def _declared(prop):
+    return bool(_props_mod().check_slide({"key": "s", "props": [prop], "drinks": []}))
+
+
+def _detected(tags):
+    return _props_mod().judge_detections(tags)[1]
+
+
+case("props: قزازة معلنة (water bottle) = FAIL", False, lambda: not _declared("water bottle"))
+case("props: صب معلن = FAIL", False, lambda: not _declared("pouring jug"))
+case("props: تمر وطبق = PASS", True, lambda: not _declared("dates"))
+case("كاشف: قزازة لوحدها = block",
+     True, lambda: bool(_detected([{"label": "bottle", "score": 0.42}])))
+case("كاشف: صب (قزازة فوق كوب) = block", True, lambda: bool(_detected([
+    {"label": "bottle", "score": 0.24, "box": [0.40, 0.20, 0.08, 0.22]},
+    {"label": "cup", "score": 0.31, "box": [0.41, 0.40, 0.10, 0.12]}])))
+case("كاشف: قزازة + شخص = block", True, lambda: bool(_detected([
+    {"label": "bottle", "score": 0.25, "box": [0.1, 0.1, 0.1, 0.2]},
+    {"label": "person", "score": 0.40, "box": [0.2, 0.1, 0.4, 0.6]}])))
+case("كاشف: قزازة بعيدة عن الكوب = مش صب", False, lambda: bool(_detected([
+    {"label": "bottle", "score": 0.19, "box": [0.05, 0.10, 0.05, 0.20]},
+    {"label": "cup", "score": 0.30, "box": [0.70, 0.70, 0.10, 0.10]}])))
+case("كاشف: تمر وكوب من غير قزازة = سليم", False, lambda: bool(_detected([
+    {"label": "dates", "score": 0.5},
+    {"label": "cup", "score": 0.7, "box": [0.3, 0.5, 0.1, 0.1]}])))
 
 if __name__ == "__main__":
     sys.exit(main())

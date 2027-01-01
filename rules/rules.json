@@ -598,6 +598,22 @@
           "text": "نفس الصورة مبتتكررش في تجمعتين مختلفتين. الصورة المتكررة تبقى تكرار حتى لو الكلام جديد.",
           "source": "People in images",
           "enforced_by": null
+        },
+        {
+          "text": "ممنوع قزازة وممنوع صب في أي صورة، مهما كان المشروب: الصب من قزازة في كوب بيتقري خدمة خمر في أي سياق، وقزازة جنب كوب كمان — المشهد هو اللي بيتقري مش الشيء. المية والتمر على سفرة بيت دافية أو كوب مليان أصلًا. وقزازة بلاستيك بلزقة ماركة ممنوعة لوحدها: دي براندنج ومش سفرة.",
+          "source": "People in images",
+          "enforced_by": {
+            "gate": "gate:check_props",
+            "mode": "blocks"
+          }
+        },
+        {
+          "text": "قزازة في `props.py` = block بأي ثقة، وقزازة مع شخص في الكادر = block كمان: الكاشف بيقرا الإيد اللي بتصب كإشارة مش الجسم بس.",
+          "source": "People in images",
+          "enforced_by": {
+            "gate": "gate:check_props",
+            "mode": "blocks"
+          }
         }
       ]
     },
@@ -922,7 +938,7 @@
     "Look": "13cac8f6efbcb0d5fa3e0345d06f3ad0bd724e0ffd6d6127e2a67b6550b5720d",
     "Money": "eeb82faf1ab2f3e9d54339e33c65f1b829735086051a9e30ca79a1fc4c3dd0ed",
     "Numbers": "9f115a1f75ba3813690c9fba8a1425e614990ada75056e225e4faa42858ae985",
-    "People in images": "6e28656acbf95995a83a241631b30438305dfbcd17ebd5183122d4436d1f1797",
+    "People in images": "e3d275494c8634241dcdadd6b73c124260076e12cdeacac8ba39b5812785515e",
     "Posts and captions": "0618a4b609c20b01ace20fcf392ecc72772fcbc4fdd236c404eeaa08f8caf4b0",
     "Privacy": "39f689c1fd447c10a3a2967409b2c37eb11843c1110de95c36934613771b5483",
     "Publishing ownership": "f5929e69ba80a000caea8768cddda61949dde6ac0fb84e5896e4e404712e9e2a",

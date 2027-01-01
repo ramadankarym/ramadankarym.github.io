@@ -2226,6 +2226,8 @@ def check_props(pkg, manifest):
       · أي prop فيه wine · stemware · wine glass · decanter · champagne · cocktail
         (+ المقابلات العربي) → أحمر.
       · المشروبات من قايمة مسموحة بس: water · juice · tea · coffee · qamar al-din · laban.
+      · قزازة أو صب (٢ يناير ٢٠٢٧) → أحمر: قزازة في الكادر بأي ثقة، وقزازة مع كوب
+        أو مع شخص، ومهما كان المشروب. المشهد بيتقري مش الشيء.
       · `props` و`drinks` إجباريين في كل سطر — السطر اللي مش معلن مش بينتجه.
 
     الفحص بيشتغل على الـspec (وقبل التوليد كمان في build_collection.py)، ومش
