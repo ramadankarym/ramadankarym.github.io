@@ -32,6 +32,8 @@ const PATTERNS = [
   /new Date\(\)\.toISOString\(\)\.slice\(\s*0\s*,\s*10\s*\)/,
   // cairoDate() بلا وسيط — بيرجّع تاريخ النهاردة من الساعة
   /\bcairoDate\(\s*\)/,
+  // .format(new Date()) على أي سطر — بيغطي الاستدعاء المتعدد السطور
+  /\.format\(\s*new Date\(\s*\)\s*\)/,
   // دالة محلية بارامترها الافتراضي new Date() وبترجّع تاريخ
   /(function\s+\w+|const\s+\w+\s*=\s*)\([^)]*=\s*new Date\(\s*\)[^)]*\)/,
 ];
@@ -81,20 +83,24 @@ if (SELFTEST) {
     w('scripts/good.mjs', "import { slotDate } from '../tools/lib/slot-date.mjs';\nconst today = slotDate(new Date(), 21, 0);\n");
     // (ج) ملف بيستورد المكتبة بس بيحسب تاريخ من الساعة في سطر تاني → لازم يتمسك
     w('scripts/imports-only.mjs', "import { slotDate } from '../tools/lib/slot-date.mjs';\nconst target = cairoDate();\n");
-    // (د) سطر معلّم → بيعدّي
+    // (د) استدعاء متعدد السطور: .format(new Date()) على سطر لوحده → لازم يتمسك
+    w('scripts/multiline.mjs', "const today = new Intl.DateTimeFormat('en-CA', {\n  timeZone: 'Africa/Cairo',\n}).format(new Date());\n");
+    // (هـ) سطر معلّم → بيعدّي
     w('scripts/marked.mjs', "const x = new Date().toLocaleDateString('en-CA'); // clock-date-ok: عرض بس مش تاريخ سلوت\n");
     const bad = scan(tmp);
     const caughtBad = bad.some((b) => b.startsWith('scripts/bad.mjs'));
     const letGood = !bad.some((b) => b.startsWith('scripts/good.mjs'));
     const letMarked = !bad.some((b) => b.startsWith('scripts/marked.mjs'));
+    const caughtMultiline = bad.some((b) => b.startsWith('scripts/multiline.mjs'));
     const caughtImportsOnly = bad.some((b) => b.startsWith('scripts/imports-only.mjs'));
     let ok = true;
     const line = (name, pass) => { console.log(`${pass ? '✓' : '✗'} ${name}`); if (!pass) ok = false; };
     line('الملف اللي بياخد التاريخ من الساعة اتكشف', caughtBad);
     line('الملف اللي بيستورد slot-date عدّى', letGood);
     line('ملف بيستورد slot-date وبرضه بيحسب من الساعة اتكشف', caughtImportsOnly);
+    line('الاستدعاء المتعدد السطور اتكشف', caughtMultiline);
     line('السطر المعلّم بـclock-date-ok عدّى', letMarked);
-    console.log(ok ? '\nكل الحالات عدّت (4)' : '\nالاختبار فشل');
+    console.log(ok ? '\nكل الحالات عدّت (5)' : '\nالاختبار فشل');
     process.exit(ok ? 0 : 1);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });

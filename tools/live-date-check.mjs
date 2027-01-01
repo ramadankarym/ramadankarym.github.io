@@ -10,6 +10,7 @@
    بيطلع بكود ١ لو التاريخ مش مطابق، وبيكتب رسالة عربي في ملخص الـjob لو موجود. */
 import process from 'node:process';
 import fs from 'node:fs';
+import { slotDate } from './lib/slot-date.mjs';
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf('--' + name);
@@ -28,10 +29,8 @@ const PAGES = [
 
 function todayInCairo() {
   if (EXPECT) return EXPECT;
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
-  }).format(new Date());
-  return parts; // YYYY-MM-DD
+  // الصفحة بتتعرض بتاريخ آخر ديبلوي (سلوت ٩ م)، مش بتاريخ الرن
+  return slotDate(new Date(), 21, 0); // YYYY-MM-DD
 }
 
 function expectedLine(dateISO, locale, digits) {

@@ -279,7 +279,7 @@ if (!PAGES_ONLY) {
 const NOW_MIN = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', hour12: false,
-}).format(new Date()).replace(' ', 'T');
+}).format(new Date()).replace(' ', 'T'); // clock-date-ok: الساعة الحالية لمقارنة مواعيد posts.json، مش تاريخ سلوت
 {
   const details = [];
   let posts = [];

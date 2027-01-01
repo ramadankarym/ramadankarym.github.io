@@ -12,6 +12,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { slotDate } from '../tools/lib/slot-date.mjs';
 
 const ROOT = process.env.SITE_ROOT || process.cwd();
 const HOST = 'ramadankarym.github.io';
@@ -59,9 +60,10 @@ function urlsForFiles(list) {
 
 function urlsChangedToday() {
   const xml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-  const today = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
-  }).format(new Date());
+  // «آخر يوم نشر» مش تاريخ الرن: الـlastmod بيتكتب في ديبلوي الساعة ٩ م،
+  // ورن ٥:٢٥ ص بيدوّر على لينكات اتغيّرت امبارح. لو أخد التاريخ من الساعة
+  // بيفضل يبعت صفر لينكات (نفس عيب حارس يوتيوب، ١ يناير ٢٠٢٧).
+  const today = slotDate(new Date(), 21, 0);
   const out = [];
   for (const block of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     const loc = block[1].match(/<loc>([^<]+)<\/loc>/);
