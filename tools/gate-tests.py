@@ -134,16 +134,50 @@ def _timeofday_closed_vocab():
 
 
 def _no_spec_is_red():
-    """باقة من غير spec.json = أحمر (مفيش تعدية على العمياني)."""
+    """باقة بتعلن سلايدات ومن غير spec.json = أحمر (props + وقت اليوم)."""
     import tempfile
     tmp = Path(tempfile.mkdtemp())
-    return gate.check_props(tmp, {}).ok or gate.check_timeofday(tmp, {}).ok
+    (tmp / "a.png").write_bytes(b"not-a-real-image")
+    m = {"assets": {"slides": True}, "files": [{"path": "a.png"}]}
+    return gate.check_props(tmp, m).ok or gate.check_timeofday(tmp, m).ok
+
+
+def _image_without_verdict_is_red():
+    """باقة مش سلايدات: صورة من غير حكم props في المكتبة = أحمر، مش تحذير."""
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    (tmp / "a.png").write_bytes(b"not-a-real-image")
+    m = {"assets": {"slides": False}, "files": [{"path": "a.png"}]}
+    saved = gate.image_library
+    gate.image_library = lambda: {}
+    try:
+        return gate.check_props(tmp, m).ok
+    finally:
+        gate.image_library = saved
+
+
+def _image_with_clean_verdict_passes():
+    """نفس الباقة لما الصورة لها حكم clean مسجّل → أخضر."""
+    import hashlib
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    (tmp / "a.png").write_bytes(b"not-a-real-image")
+    m = {"assets": {"slides": False}, "files": [{"path": "a.png"}]}
+    h = hashlib.sha256(b"not-a-real-image").hexdigest()
+    saved = gate.image_library
+    gate.image_library = lambda: {h: {"props": {"verdict": "clean"}}}
+    try:
+        return gate.check_props(tmp, m).ok
+    finally:
+        gate.image_library = saved
 
 
 case("الرؤية: الافتراضي (من غير VISION_PROVIDER) والمكتبة ناقصة = فشل مغلق", False,
      _vision_default_fail_closed)
 case("وقت اليوم: قيمة برّه القايمة المقفولة = FAIL", False, _timeofday_closed_vocab)
-case("باقة من غير spec.json = FAIL (مفيش فحص على العمياني)", False, _no_spec_is_red)
+case("باقة سلايدات من غير spec.json = FAIL (مفيش فحص على العمياني)", False, _no_spec_is_red)
+case("صورة من غير حكم props في المكتبة = FAIL (مش تحذير)", False, _image_without_verdict_is_red)
+case("صورة لها حكم clean مسجّل = PASS", True, _image_with_clean_verdict_passes)
 
 
 def with_voice(**voice):

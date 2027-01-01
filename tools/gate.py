@@ -1949,6 +1949,71 @@ MANIFEST_EXEMPT_PREFIX = ("drawn_",)
 MANIFEST_REQUIRED = ("package_id", "publish_at", "counter", "files", "caption_file", "assets")
 
 
+IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
+
+
+def declares_slides(manifest):
+    """الباقة بتعلن سلايدات؟ (assets.slides = true)"""
+    a = manifest.get("assets") if isinstance(manifest, dict) else None
+    return bool(isinstance(a, dict) and a.get("slides") is True)
+
+
+def package_images(pkg, manifest):
+    """كل صور الباقة: من files[] في المانيفست + أي صورة في المجلد."""
+    rels = []
+    for f in (manifest.get("files") or []) if isinstance(manifest, dict) else []:
+        rel = (f or {}).get("path")
+        if rel and Path(rel).suffix.lower() in IMAGE_EXT:
+            rels.append(rel)
+    for q in sorted(pkg.rglob("*")):
+        if q.is_file() and q.suffix.lower() in IMAGE_EXT:
+            rel = str(q.relative_to(pkg))
+            if rel not in rels:
+                rels.append(rel)
+    return rels
+
+
+def image_library():
+    """مكتبة الصور المفحوصة (tools/images/library.json) — فاضية لو مش موجودة."""
+    path = Path(__file__).resolve().parent / "images" / "library.json"
+    if not path.exists():
+        return {}
+    try:
+        raw = path.read_text(encoding="utf-8").strip()
+        if not raw:
+            return {}
+        return (json.loads(raw) or {}).get("images") or {}
+    except (json.JSONDecodeError, OSError):
+        return {}
+
+
+def library_verdict(lib, path):
+    """حكم props المسجّل للصورة بالبصمة، أو None لو مش مسجّلة."""
+    try:
+        h = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    except OSError:
+        return None
+    return lib.get(h)
+
+
+def library_verdict_errors(entry, lib_size):
+    """block دايمًا · warn تحت ٢٠ صورة · من ٢٠ بقى block · مفيش حكم = أحمر."""
+    if not entry:
+        return ["مفيش حكم props مسجّل في المكتبة"]
+    pg = entry.get("props") or {}
+    verdict = pg.get("verdict")
+    if verdict == "block":
+        return list(pg.get("problems") or ["props مرفوضة"])
+    if verdict == "warn":
+        if lib_size >= 20:
+            return ["props warn واتحوّل block (المكتبة "
+                    f"{lib_size} صورة ≥ 20): " + " · ".join(pg.get("warnings") or [])]
+        return []
+    if verdict in ("clean",):
+        return []
+    return [f"حكم props مش معروف «{verdict}» — اعتبره غير مفحوص"]
+
+
 def check_props(pkg, manifest):
     """props الصورة — ممنوع أي حاجة بتتقري خمر.
 
@@ -2003,11 +2068,33 @@ def check_props(pkg, manifest):
                                             "drinks": mdrinks if mdrinks is not None else []})
         checked += 1
     if spec_path is None and mprops is None:
-        # باقة بتنشر من غير spec = مفيش فحص. «مش منطبق» هنا معناها تعدية على العمياني.
-        return Result("props", "props الصورة (ممنوع الخمر)", False,
-                      ["مفيش spec.json ولا props في المانيفست — الباقة دي بتنشر "
-                       "وصورها مش متفحصة"],
-                      fix="ضيف spec.json فيه key + time_of_day + props + drinks لكل سلايد")
+        # مفيش spec: لو الباقة بتعلن سلايدات → أحمر (لازم spec).
+        # غير كده: كل صورة في الباقة لازم يكون لها حكم props مسجّل في المكتبة.
+        if declares_slides(manifest):
+            return Result("props", "props الصورة (ممنوع الخمر)", False,
+                          ["الباقة بتعلن سلايدات ومفيهاش spec.json — الصور مش متفحصة"],
+                          fix="ضيف spec.json فيه key + time_of_day + props + drinks لكل سلايد")
+        imgs = package_images(pkg, manifest)
+        if not imgs:
+            return Result("props", "props الصورة (ممنوع الخمر)", False,
+                          ["مفيش spec.json ومفيش صور في الباقة — مفيش حاجة اتفحصت"])
+        lib = image_library()
+        missing = [rel for rel in imgs if not library_verdict(lib, pkg / rel)]
+        if missing:
+            return Result("props", "props الصورة (ممنوع الخمر)", False,
+                          ["صور من غير حكم props مسجّل في مكتبة الصور: "
+                           + " · ".join(missing[:10])],
+                          fix="python3 tools/images/gate.py --intake-dir <مجلد الباقة> "
+                              "--source .. --license .. --checked-by ..")
+        problems, warnings = [], []
+        for rel in imgs:
+            problems += [f"{rel}: {e}" for e in
+                         library_verdict_errors(library_verdict(lib, pkg / rel), len(lib))]
+        if problems:
+            return Result("props", "props الصورة (ممنوع الخمر)", False, problems,
+                          fix="بدّل الصورة أو ارفع حكمها في المكتبة")
+        return Result("props", "props الصورة (ممنوع الخمر)", True,
+                      [f"{len(imgs)} صورة في الباقة، كلها لها حكم props في المكتبة"])
     if problems:
         return Result("props", "props الصورة (ممنوع الخمر)", False, problems,
                       fix="شيل الـprop أو بدّل الصورة، والمشروب من القايمة المسموحة")
@@ -2040,9 +2127,13 @@ def check_timeofday(pkg, manifest):
             spec_path = pkg / name
             break
     if spec_path is None:
-        return Result("timeofday", "وقت الصورة = وقت السطر", False,
-                      ["مفيش spec.json في الباقة — صور الباقة مش متفحصة لوقت اليوم"],
-                      fix="ضيف spec.json فيه key + time_of_day لكل سلايد")
+        if declares_slides(manifest):
+            return Result("timeofday", "وقت الصورة = وقت السطر", False,
+                          ["الباقة بتعلن سلايدات ومفيهاش spec.json — وقت الصور مش متفحص"],
+                          fix="ضيف spec.json فيه key + time_of_day لكل سلايد")
+        return Result("timeofday", "وقت الصورة = وقت السطر", True,
+                      ["باقة مش سلايدات — فحص وقت اليوم مش منطبق (الصور بتتفحص "
+                       "بمكتبة الصور)"], fatal=False)
     try:
         spec = json.loads(spec_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
