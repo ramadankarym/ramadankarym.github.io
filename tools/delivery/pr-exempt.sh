@@ -53,7 +53,10 @@ full="$(git rev-parse "$commit" 2>/dev/null || echo "$commit")"
 say() { printf '%s\n' "$*"; }
 no()  { say "push-scope: $short مش متخطى — $1"; return 1; }
 
-pr="$(printf '%s' "$subject" | grep -oE '\(#[0-9]+\)' | tail -1 | tr -dc '0-9')"
+# رقم الـPR لازم يكون في آخر الرسالة (GitHub بيضيفه هناك). أي «(#N)» في وسط
+# الرسالة ممكن يكون إشارة لـPR تاني — حصل فعلًا: كوميت رسالته «a43b2924 (#395)
+# في قائمة الاستثناء» اتربط بـ#395 وهو من #398.
+pr="$(printf '%s' "$subject" | grep -oE '\(#[0-9]+\)$' | tail -1 | tr -dc '0-9')"
 if [ -z "$pr" ]; then
   # الرسالة مفيهاش رقم (حصل مع squash #397: الكوميت وصل main من غير «(#397)»).
   # بنسأل GitHub: أنهي PR مرتبط بالكوميت ده؟ لو مفيش، يرفض.
@@ -76,8 +79,16 @@ fi
 [ "$merged" = "true" ] || { no "PR #$pr موجود بس مش مدموج"; exit 1; }
 
 if [ "$mcs" != "$full" ] && [ "$headsha" != "$full" ]; then
-  no "PR #$pr مدموج، بس الكوميت اللي على main ($short) مش هو merge_commit_sha ولا head.sha"
-  exit 1
+  # مش merge commit ومش squash: ممكن يكون rebase-and-merge — الكوميتات بتتكتب من
+  # جديد فمفيش أي sha بيتطابق (حصل مع #398). الدليل هنا إن GitHub نفسه بيربط
+  # الكوميت بالـPR: commits/<sha>/pulls لازم يرجع رقم الـPR ده.
+  member="$("$ghcmd" api "repos/$repo/commits/$full/pulls" \
+            --jq "[.[] | select(.number==$pr)] | length" 2>/dev/null)"
+  if [ "${member:-0}" = "0" ]; then
+    no "PR #$pr مدموج، بس الكوميت ($short) مش هو merge_commit_sha ولا head.sha، والـAPI مش بيربطه بالـPR"
+    exit 1
+  fi
+  how="عضو في الـPR — rebase merge، والـAPI بيربط الكوميت بالـPR"
 fi
 
 [ -n "$headsha" ] || { no "PR #$pr من غير head sha"; exit 1; }
@@ -95,7 +106,7 @@ if [ "$state" != "success" ]; then
   exit 1
 fi
 
-if [ "$mcs" = "$full" ]; then how="الـsquash commit"; else how="الـhead sha"; fi
+[ -n "${how:-}" ] || { if [ "$mcs" = "$full" ]; then how="الـsquash commit"; else how="الـhead sha"; fi; }
 # الترتيب: التوقيع لازم يسبق الدمج (قرار Main). التوقيع البعد-الدمج = رفض،
 # إلا لو الكوميت في قائمة الـSHA المؤقتة اللي فوق.
 merged_at="$("$ghcmd" api "repos/$repo/pulls/$pr" --jq '.merged_at // ""' 2>/dev/null)"

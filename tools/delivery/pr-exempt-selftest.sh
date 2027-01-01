@@ -56,9 +56,17 @@ run "PR موجود بس مش مدموج" "$C" 1 \
     FAKE_PR_JSON="$(pr_json false "$C" 1111111111111111111111111111111111111111 2027-01-01T10:00:00Z)" \
     FAKE_STATUS_JSON="$OK_STATUS"
 
-run "PR مدموج بس الكوميت مش مطابق" "$C" 1 \
+run "PR مدموج والكوميت مش مطابق والـAPI مش بيربطه" "$C" 1 \
     FAKE_PR_JSON="$(pr_json true 0000000000000000000000000000000000000000 2222222222222222222222222222222222222222 2027-01-01T10:00:00Z)" \
-    FAKE_STATUS_JSON="$OK_STATUS"
+    FAKE_STATUS_JSON="$OK_STATUS" \
+    FAKE_PULLS_JSON='[]'
+
+# rebase-and-merge: الكوميتات بتتكتب من جديد، فمفيش sha بيتطابق — العبرة بربط الـAPI
+run "rebase merge: الـAPI بيربط الكوميت بالـPR" "$C" 0 \
+    FAKE_PR_JSON="$(pr_json true 0000000000000000000000000000000000000000 2222222222222222222222222222222222222222 2027-01-01T10:00:00Z)" \
+    FAKE_STATUS_JSON="$OK_STATUS" \
+    FAKE_PULLS_JSON='[{"number":397}]' \
+    PR_LATE_SIGN_ALLOW=""
 
 # العيب اللي المراجع لقاه: ترتيب statuses مش مضمون. النتيجة العبرة بالأحدث.
 run "success قديم + failure جديد → مرفوض" "$C" 1 \
