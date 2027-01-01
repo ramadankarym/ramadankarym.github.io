@@ -11,7 +11,8 @@ usage: python3 mix_reel.py <video.mp4> <voice.wav> <out.mp4> [--rain 0.06] [--no
 قواعد ثابتة:
 - المطر بيتحط على الريل النهائي بس. `voice.wav` اللي البوابة بتقيس السرعة عليه
   يفضل من غير مطر (زي ٢٤/٢٥ ديسمبر) عشان القياس ما يتلوّثش.
-- loudnorm=I=-15:TP=-1.5 زي كل ريلات المشروع.
+- loudnorm=I=-14:TP=-1.5:LRA=11 زي كل ريلات المشروع (كان −١٥ — اتوحّد مع المولّد).
+- بعد الخلط بيتشغّل gates.py على الملف الناتج (جهارة + مقاس/ترميز + صوت ساكت).
 """
 import json
 import os
@@ -25,7 +26,7 @@ RAIN = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.absp
                     'reel', 'assets', 'rain.mp3')
 VOICE_GAIN = 0.84
 RAIN_GAIN = 0.06
-LOUDNORM = 'loudnorm=I=-15:TP=-1.5'
+LOUDNORM = 'loudnorm=I=-14:TP=-1.5:LRA=11'
 
 
 def duration(path):
@@ -117,6 +118,20 @@ def mix(video, voice, out, rain=RAIN_GAIN, use_rain=True, rain_file=None,
     return res
 
 
+def verify(out):
+    """بوابات gates.py على الملف الناتج — الخلط مش بيسلّم ملف مش عدّى."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('gates', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gates.py'))
+    gates = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gates)
+    errors = gates.check_video(out) + gates.check_loudness(out)[0] + gates.check_silent(out)[0]
+    if errors:
+        for e in errors:
+            print('✗ %s' % e, file=sys.stderr)
+        raise SystemExit('الملف الناتج ما عدّاش البوابات (%d خطأ) — متسلّمهوش.' % len(errors))
+    return True
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) < 3:
@@ -137,4 +152,7 @@ if __name__ == '__main__':
             i = a.index(flag)
             kw[key] = cast(a[i + 1])
             del a[i:i + 2]
-    mix(a[0], a[1], a[2], rain=rain, use_rain=use_rain, **kw)
+    res = mix(a[0], a[1], a[2], rain=rain, use_rain=use_rain, **kw)
+    if '--no-verify' not in a:
+        verify(a[2])
+        print('✓ عدّى بوابات gates.py')
