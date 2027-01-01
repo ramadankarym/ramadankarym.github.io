@@ -159,10 +159,16 @@ def column(im, d, cx, top, height, s):
             y += gaps[i - 1]
         h = heights[i]
         if b[0] == 'logo':
-            lg = Image.open(LOGO).convert('RGBA').resize((h, h), Image.LANCZOS)
-            m = Image.new('L', (h, h), 0)
-            ImageDraw.Draw(m).ellipse((0, 0, h - 1, h - 1), fill=255)
-            im.paste(lg, (int(cx - h / 2), int(y)), m)
+            # اللوجو هو ملفه الأصلي زي ما هو: contain جوّه المربّع (نسبة محفوظة)
+            # وبألفا الملف نفسه — **مش** بقناع دايرة.
+            # ١ يناير ٢٠٢٧: القناع الدايري كان بيقصّ المدفع والعجل اللي برّه
+            # الحلقة الذهبية، وسؤال حمادة كان «ليه اللوجو من غير مدفع ثري دي».
+            # ممنوع قص اللوجو وممنوع إعادة رسمه.
+            lg = Image.open(LOGO).convert('RGBA')
+            lw, lh = lg.size
+            k = min(h / lw, h / lh)
+            lg = lg.resize((max(1, round(lw * k)), max(1, round(lh * k))), Image.LANCZOS)
+            im.paste(lg, (int(cx - lg.width / 2), int(y + (h - lg.height) / 2)), lg)
         else:
             draw_center(d, b[2], b[3], cx, y + h / 2, b[4])
         y += h
