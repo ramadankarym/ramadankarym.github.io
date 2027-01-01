@@ -22,7 +22,8 @@
        المفتاح الناقص = FAIL، مش «مش منطبق».
     ٢. لو فيه نص: الـASR لازم يطابقه كلمة بكلمة.
     ٣. لو فاضي: البوابة تسجّل «مفيش اقتباس معلن»، وتفشل لو الترانSCRIPT فيه نص
-       مشكّل — التشكيل مؤشر كافي على اقتباس (قرآن/حديث) مش معلن.
+       مشكّل — التشكيل مؤشر كافي على اقتباس (قرآن/حديث) مش معلن. وتفشل كمان
+       لو الترانSCRIPT فاضي: الصوت مالوش كلام مسموع ≠ نضيف.
     ٤. `find_latest_package` مبيتخطاش باقة عشان مفيهاش اقتباس؛ بيتخطى بس اللي
        مانيفستها ناقص أو مش مقروء، وبيقول كده في اللوج.
 
@@ -81,6 +82,17 @@ def diacritic_fragments(text: str, limit: int = 5) -> list[str]:
         if len(frags) >= limit:
             break
     return frags
+
+
+def empty_transcript_note(full_text: str) -> str | None:
+    """ترانSCRIPT فاضي = الصوت مالوش كلام مسموع.
+
+    ده مش «مفيش اقتباس»: البوابة سمعت ولا كلمة، فمش ينفع تقول نضيف. البوابة دي
+    هي الحاجة الوحيدة في الريبو اللي بتسمع الصوت فعلًا، فسكوتها لازم يبقى أحمر.
+    """
+    if not (full_text or "").strip():
+        return "الصوت مالوش كلام مسموع — مفيش حاجة اتسمعت تتفحص"
+    return None
 
 
 def quote_declaration(manifest: dict) -> tuple[str, str]:
@@ -313,6 +325,11 @@ def check_package(pkg: Path, model_name: str, language: str, transcript_override
                 raise RuntimeError(f"الصوت مش موجود: {audio_path}")
             _, full_text = transcribe(audio_path, model_name, language, None)
         result["transcript"] = full_text
+        silent = empty_transcript_note(full_text)
+        if silent:
+            result["verdict"] = "fail"
+            result["note"] = silent
+            return result
         found = diacritic_fragments(full_text)
         if found:
             result["verdict"] = "fail"
@@ -469,6 +486,10 @@ def self_test() -> int:
     expect("المفتاح الناقص = missing (FAIL مش مش منطبق)", quote_declaration({})[0] == "missing")
     expect("المفتاح موجود وفاضي = empty", quote_declaration({"quoted_text": []})[0] == "empty")
     expect("المفتاح فيه نص = present", quote_declaration({"quoted_text": ["نص"]})[0] == "present")
+    expect("ترانSCRIPT فاضي = FAIL مش عدّى (صوت مالوش كلام)",
+           empty_transcript_note("") is not None
+           and empty_transcript_note("   \n ") is not None
+           and empty_transcript_note("كلام مسموع") is None)
 
     print("--")
     if failures:
