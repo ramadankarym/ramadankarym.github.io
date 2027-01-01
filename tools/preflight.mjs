@@ -16,6 +16,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validatePublished } from './sitemap/check-published.mjs';
+import { checkReelCovers } from './lib/reel-cover.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'vendor']);
@@ -284,20 +285,10 @@ const NOW_MIN = new Intl.DateTimeFormat('sv-SE', {
   hour: '2-digit', minute: '2-digit', hour12: false,
 }).format(new Date()).replace(' ', 'T'); // clock-date-ok: الساعة الحالية لمقارنة مواعيد posts.json، مش تاريخ سلوت
 {
-  const details = [];
   let posts = [];
   try { const q = JSON.parse(read('schedule/posts.json')); posts = Array.isArray(q) ? q : (q.posts || []); } catch (e) { /* الفحص اللي فوق بيبلّغ عنه */ }
-  const needCover = posts
-    .filter((e) => e && (e.kind === 'reel' || e.kind === 'ig_reel'))
-    .filter((e) => !['published', 'cancelled', 'canceled', 'example'].includes(String(e.status || 'pending')))
-    // السطور القديمة اللي عدّت خلاص مش بنطالبها بغلاف — القاعدة للسطور الجاية
-    .filter((e) => String(e.when || '') >= NOW_MIN)
-    .filter((e) => !e.cover);
-  if (needCover.length) details.push(`ريل من غير cover (الغلاف المعتمد): ${needCover.slice(0, 10).map((e) => e.id).join(', ')}`);
-  for (const e of posts.filter((x) => x && (x.kind === 'reel' || x.kind === 'ig_reel') && x.cover).slice(0, 30)) {
-    const rel = String(e.cover).replace(/^https?:\/\/[^/]+\//, '');
-    if (!existsSync(join(ROOT, rel))) details.push(`${e.id}: ملف الغلاف مش موجود — ${e.cover}`);
-  }
+  // المنطق في tools/lib/reel-cover.mjs عشان الاختبارات تشغّله قبل ما يوصل main.
+  const details = checkReelCovers(posts, { root: ROOT, nowMin: NOW_MIN });
   add('reel-cover', 'كل ريل لسه ما اتنشرش عنده غلاف معتمد موجود', details.length === 0, details);
 }
 

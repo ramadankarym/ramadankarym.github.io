@@ -64,6 +64,12 @@ jobs:
       # حالاتها (حصل مع تعديل عدّ الكابشنات ٣١ ديسمبر). بقت جزء من الفحص.
       - name: اختبارات البوابة (gate-tests)
         run: python3 tools/gate-tests.py
+      # فحص غلاف الريل كان جوّه preflight وبينده existsSync من غير استيراد،
+      # فوقع على main بـReferenceError أول ما دخل ريل بغلاف في الطابور (١ يناير
+      # ٢٠٢٧) — الفرع ده عمره ما اتشغّل في CI قبل كده. الاختبار بيدّي غلاف موجود
+      # وغلاف مش موجود، فالفرع بيتشغّل هنا في كل PR.
+      - name: اختبارات غلاف الريل (reel-cover)
+        run: node tools/lib/reel-cover-selftest.mjs
       - name: كومنتات المراجعة وتوقيت آخر كوميت
         if: github.event_name == 'pull_request'
         env:
