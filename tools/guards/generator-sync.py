@@ -24,11 +24,12 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # المولّدات اللي بتكتب صفحات، والمجلدات اللي بتتحكم فيها.
-GENERATORS = ['tools/lang/build.mjs', 'tools/id/build.mjs', 'tools/ru/build.mjs']
+GENERATORS = ['tools/lang/build.mjs', 'tools/id/build.mjs', 'tools/ru/build.mjs', 'tools/sitemap/build.mjs']
 OUTPUT_DIRS = ['fr', 'tr', 'ur', 'id', 'ru']
-# sitemap.xml بيكتبه أكتر من مولّد، وكل واحد بيكتب روابطه هو بس — ملف مشترك
-# بيتولّد من tools/sitemap، فمش داخل المقارنة هنا (عيب قائم منفصل).
-SKIP = {os.path.join('sitemap.xml')}
+# الخريطة بقى بيولّدها tools/sitemap/build.mjs لوحده (٢ يناير ٢٠٢٧)، فالتلاتة
+# ملفات دي بقت جزء من المقارنة: sitemap.xml و sitemaps/main.xml و sitemap-index.xml.
+SKIP = set()
+MAP_FILES = ['sitemap.xml', os.path.join('sitemaps', 'main.xml'), 'sitemap-index.xml']
 IGNORE_DIRS = {'.git', 'node_modules', '_site', 'parked'}
 
 
@@ -70,6 +71,15 @@ def compare(tree, root):
                     continue
                 if not filecmp.cmp(full, other, shallow=False):
                     diffs.append((rel, first_diff(full, other)))
+    for rel in MAP_FILES:
+        full = os.path.join(root, rel)
+        other = os.path.join(tree, rel)
+        if not os.path.exists(full):
+            continue
+        if not os.path.exists(other):
+            diffs.append((rel, 'المولّد مش بيكتب الملف ده خالص'))
+        elif not filecmp.cmp(full, other, shallow=False):
+            diffs.append((rel, first_diff(full, other)))
     return diffs
 
 
@@ -144,6 +154,15 @@ def self_test():
         caught2 = any(rel == os.path.join('id', 'index.html') for rel, _ in diffs)
         print(f'{f"✓" if caught2 else "✗"} ملف ناقص من المولّد اتكشف')
         if not caught2:
+            return 1
+        ok += 1
+        # (٤) الخريطة: لو مولّد الخريطة ما اشتغلش، sitemap.xml هيفضل زي ما هو —
+        # فبنحذف main.xml من النسخة ونشوف هل الحارس بيمسك إن مولّد الخريطة مش بيكتبه
+        os.remove(os.path.join(tree, 'sitemaps', 'main.xml'))
+        diffs = compare(tree, ROOT)
+        caught3 = any(rel == os.path.join('sitemaps', 'main.xml') for rel, _ in diffs)
+        print(f'{f"✓" if caught3 else "✗"} خريطة ناقصة (sitemaps/main.xml) اتكشفت')
+        if not caught3:
             return 1
         ok += 1
         print(f'كل حالات الاختبار الذاتي ({ok}) عدّت')

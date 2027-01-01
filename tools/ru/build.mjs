@@ -358,14 +358,4 @@ console.log('русские страницы:');
 write('ru/index.html', hubPage());
 for (const c of CITIES) write(`ru/${c.slug}/index.html`, cityPage(c));
 
-/* ---------- sitemap: блок /ru/ ---------- */
-const smPath = path.join(ROOT, 'sitemap.xml');
-let sm = fs.readFileSync(smPath, 'utf8');
-const urls = ['/ru/', ...CITIES.map((c) => `/ru/${c.slug}/`)];
-sm = sm.replace(/\n  <url>\n    <loc>https:\/\/ramadankarym\.github\.io\/ru\/[\s\S]*?<\/url>/g, '');
-const block = urls.map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${LAST_MOD}</lastmod>\n  </url>`).join('\n');
-if (!sm.includes('</urlset>')) throw new Error('sitemap.xml неполный');
-sm = sm.replace('</urlset>', block + '\n</urlset>');
-fs.writeFileSync(smPath, sm);
-console.log(`sitemap: ${urls.length} адресов /ru/ записано`);
 console.log(`Рамадан: ${FIRST.d} ${MON[FIRST.m - 1]} ${FIRST.y} (${DOW[FIRST.dow]}) – ${LAST.d} ${MON[LAST.m - 1]} ${LAST.y}`);

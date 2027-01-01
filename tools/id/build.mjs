@@ -359,14 +359,4 @@ console.log('halaman Indonesia:');
 write('id/index.html', hubPage());
 for (const c of CITIES) write(`id/${c.slug}/index.html`, cityPage(c));
 
-/* ---------- sitemap: ganti blok /id/ ---------- */
-const smPath = path.join(ROOT, 'sitemap.xml');
-let sm = fs.readFileSync(smPath, 'utf8');
-const urls = ['/id/', ...LIVE.map((c) => `/id/${c.slug}/`)];
-sm = sm.replace(/\n  <url>\n    <loc>https:\/\/ramadankarym\.github\.io\/id\/[\s\S]*?<\/url>/g, '');
-const block = urls.map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${LAST_MOD}</lastmod>\n  </url>`).join('\n');
-if (!sm.includes('</urlset>')) throw new Error('sitemap.xml tidak lengkap');
-sm = sm.replace('</urlset>', block + '\n</urlset>');
-fs.writeFileSync(smPath, sm);
-console.log(`sitemap: ${urls.length} URL /id/ ditulis`);
 console.log(`Ramadan: ${FIRST.d} ${BULAN[FIRST.m - 1]} ${FIRST.y} (${HARI[FIRST.dow]}) – ${LAST.d} ${BULAN[LAST.m - 1]} ${LAST.y}`);

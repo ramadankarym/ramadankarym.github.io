@@ -61,7 +61,7 @@ jobs:
           node-version: '22'
 
       - name: Refresh sitemap lastmod from git history
-        run: node tools/sitemap/lastmod.mjs && node tools/sitemap/sync.mjs
+        run: node tools/sitemap/lastmod.mjs && node tools/sitemap/build.mjs
 
       - name: Render today's numbers into the HTML
         env:
