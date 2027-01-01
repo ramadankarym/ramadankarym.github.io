@@ -57,6 +57,14 @@ if len(sys.argv) < 8:
     raise SystemExit(__doc__)
 HOOK1, HOOK2, HADITH, SOURCE, NUM, ON, OUT = sys.argv[1:8]
 
+# العدّاد لازم يبقى الجملة كاملة «باقي ٣٦ يوم» — مش الرقم لوحده.
+# ١ يناير ٢٠٢٧: عيّنة اتعملت بـ"٣٦" فطلعت من غير «باقي» و«يوم» في مقاس،
+# والغلط كان في المدخل مش في الرسم — فبنمسكه هنا بدل ما يوصل لغلاف منشور.
+if 'باقي' not in NUM or 'يوم' not in NUM:
+    raise SystemExit(
+        'العدّاد لازم يبقى الجملة كاملة: "باقي ٣٦ يوم" — مش رقم لوحده.\n'
+        f'اللي وصلني: {NUM!r}')
+
 
 def ink(d, text, ft):
     return d.textbbox((0, 0), text, font=ft, direction='rtl', language='ar')
