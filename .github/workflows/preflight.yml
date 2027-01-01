@@ -74,6 +74,9 @@ jobs:
       # بتتأكد من الكلمتين بس، فـ«باقي يوم» كان بيطلّع أغلفة من غير رقم.
       - name: اختبارات مولّد الأغلفة (عدّاد كامل)
         run: python3 tools/covers/mk_cover_band_selftest.py
+
+      - name: مدفع السكرول موصّل في كل صفحة فيها لوجو
+        run: python3 tools/cannon-fx/wire.py --check
       - name: كومنتات المراجعة وتوقيت آخر كوميت
         if: github.event_name == 'pull_request'
         env:

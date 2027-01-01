@@ -207,6 +207,9 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 </script>`;
 
 const SHARE_WA = '<script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>';
+// مدفع السكرول: نفس السطر اللي wire.py بيحطه، وإلا توليد الخريطة بيشيله والحارس بيفشل.
+// المسار من depth الصفحة: /sitemap/ واحد لفوق، و/en/sitemap/ اتنين.
+const CANNON_FX = (pre) => `<script src="${pre}cannon-fx.js" defer></script>`;
 
 function sectionHtml(s) {
   const items = s.items.slice().sort((a, b) => a.href.localeCompare(b.href, 'en'));
@@ -288,6 +291,7 @@ ${extraLinks || ''}
 </main>
 ${GOAT}
 ${SHARE_WA}
+${CANNON_FX(pre)}
 </body>
 </html>
 `;

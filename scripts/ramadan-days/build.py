@@ -97,6 +97,7 @@ def frame(n,ar,title,desc,body,cite=None):
 </main>
 {f'<script src="{up}countdown-core.js" defer></script><script src="{up}days/live.js" defer></script>' if n else ''}
 <script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
+<script src="{up}cannon-fx.js" defer></script>
 </body>
 </html>
 '''
