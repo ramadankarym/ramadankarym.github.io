@@ -21,6 +21,7 @@ import { createReadStream, existsSync, mkdtempSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
+import { slotDate } from '../tools/lib/slot-date.mjs';
 
 const API = "https://api.buffer.com";
 const UPLOADS = "https://uploads.buffer.com/uploads";
@@ -161,7 +162,8 @@ async function main() {
     console.log("no ONLY_ID in a schedule run — the queue commit (push) is the trigger. Nothing to do.");
     return;
   }
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: TZ_NAME }); // YYYY-MM-DD
+  // «ليلة السلوت» (٢٠:٤٥) مش ساعة الرن — الكرون بيتأخر ساعات وبيعدي نص الليل
+  const today = slotDate(new Date(), 20, 45); // YYYY-MM-DD — سلوت ٢٠:٤٥
   const wanted = ONLY || `${today}-2045-reel`;
 
   const entry = posts.find((p) => p.id === wanted);

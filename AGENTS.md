@@ -140,6 +140,18 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - A caption that carries recitation puts the audio source next to the reciter's name: «المصدر: MP3Quran» or «المصدر: Quran Foundation (quran.com)».
 - Nothing is published or posted without his explicit approval. Deliver the file and the caption, show a preview, and wait for his yes.
 
+## الساعات والكرونات — التاريخ بيتحسب من السلوت، مش من ساعة الرن
+
+جيتهاب بيتأخر في تسليم الـcron: في الريبو ده التأخير وصل **٢–٦ ساعات** (رن مكتوب له ٢١:٣٠ وصل ٠١:٥٩Z، ورن ٢١:٠٠ وصل ١٢:٥٢ ص السبت). وده مش هيتصلح بكود عندنا.
+
+**القاعدة:** أي فحص أو جدولة بتعتمد على «النهاردة» بتحسبه من **السلوت اللي بتتحقق منه**، مش من ساعة الرن. قبل السلوت = ليلة امبارح، بعده = ليلة النهاردة. الحساب في `tools/lib/slot-date.mjs` (`slotDate`)، وأي سكربت جديد بيحتاجه يستوردها.
+
+**ليه:** ١ يناير ٢٠٢٧ حارس سلوت يوتيوب اشتغل ٣:٥٩ ص القاهرة، سأل «فيه شورت النهاردة؟»، والنهاردة لسه ما بدأش — ففشل كل ليلة لسبب مالهوش علاقة بالنشر، وفتح Issue كاذب. نفس النمط كان في `verify-post-status` و`schedule-posts` و`post-to-buffer-tiktok`.
+
+**الحارس:** `tools/workflows/clock-date-guard.mjs` بيفشل لو أي سكربت بياخد تاريخ من `new Date()` من غير ما يستورد `slot-date.mjs` أو يعلّم السطر بـ`clock-date-ok: <السبب>`. متوصل بالـpreflight.
+
+**الكرونات:** UTC صريح من غير مفتاح `timezone` (مفيش دليل إن جيتهاب بيقراه)، وكل سطر وراه تعليق بالوقت المقابل بالقاهرة. في الصيف مصر UTC+3 فالوقت بيبقى متأخر ساعة — ده متوقع ومكتوب في كل ملف.
+
 ## Publishing ownership
 The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reels and the Telegram mirror, calling the Graph API and the bot API with tokens held in repo secrets. TikTok is the one exception: it is published through Buffer (free plan, one TikTok channel, OAuth connection, API key in repo secrets) because TikTok's Content Posting API publishes publicly only for audited apps and its audit rejects single-account tools. No paid tool, plan or credit may be used for publishing; every route must run on a free tier, and no platform may be reached by logging in with a password, only OAuth, API keys or repo secrets. If a provider closes its free tier, throttles, or a token/key expires, the owning workflow must fail loudly (never silently skip), the fallback is the platform's own scheduler with a manual upload, and the owner hears about it the same day.
 

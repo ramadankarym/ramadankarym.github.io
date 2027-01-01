@@ -19,7 +19,7 @@ if (!xml.includes('</urlset>')) throw new Error('sitemap.xml ناقص: مفيش 
 const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 if (!locs.length) throw new Error('sitemap.xml مفيش فيه <loc>');
 const dates = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]).sort();
-const lastmod = dates.length ? dates[dates.length - 1] : new Date().toISOString().slice(0, 10);
+const lastmod = dates.length ? dates[dates.length - 1] : new Date().toISOString().slice(0, 10); // clock-date-ok: fallback لآخر تاريخ في السايت ماب، مش تاريخ سلوت
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.writeFileSync(OUT, xml);

@@ -28,10 +28,12 @@ const PAGES = [
 
 function todayInCairo() {
   if (EXPECT) return EXPECT;
-  const parts = new Intl.DateTimeFormat('en-CA', {
+  // تاريخ الساعة: الصفحة بتترندر بنفس الرن، فالفحص بيسأل «هل اللي على الموقع
+  // هو تاريخ الرندر؟» — مش «هل السلوت اللي فات اتنفذ؟». التاريخ من السلوت هنا
+  // كان بيخلّي كل ديبلوي مجدول يفشل، لأن كرونات النشر قبل ٩ م (١ يناير ٢٠٢٧).
+  return new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit',
-  }).format(new Date());
-  return parts; // YYYY-MM-DD
+  }).format(new Date()); // clock-date-ok: الصفحة بتترندر بنفس الرن
 }
 
 function expectedLine(dateISO, locale, digits) {

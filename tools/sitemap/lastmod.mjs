@@ -141,7 +141,7 @@ if (CHECK) {
   if (missing.length) problems.push(`${missing.length} لينك من غير lastmod خالص`);
   // «النهاردة» بتوقيت القاهرة مش UTC: تواريخ الكوميتات بتتكتب بتوقيت القاهرة،
   // فبين ١٢ بالليل و٢ الصبح (UTC لسه اليوم اللي فات) كل كوميت جديد كان بيطلع «في المستقبل».
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date()); // clock-date-ok: لفحص تاريخ مستقبلي بس، مش تاريخ سلوت
   const future = dates.filter((d) => d > today);
   if (future.length) problems.push(`${future.length} لينك lastmod بتاعه في المستقبل (${future[0]})`);
 

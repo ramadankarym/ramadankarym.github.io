@@ -14,7 +14,7 @@ const START=Date.UTC(2027,1,8);   // 1 Ramadan 1448 (expected, Egypt)
 const RAMADAN_DAYS=30;   // 29 or 30: set after the sighting; the table is cut to this length
 const IMSAK_OFFSET_MIN=20;        // official ESA imsakiyya convention
 // The day the pages are rebuilt: the honest lastmod and dateModified for generated output.
-const BUILD_DATE=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const BUILD_DATE=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); // clock-date-ok: بصمة بناء مش تاريخ سلوت
 
 const govs=JSON.parse(fs.readFileSync(path.join(HERE,'governorates.json'),'utf8'));
 const checks=JSON.parse(fs.readFileSync(path.join(HERE,'checks.json'),'utf8'));
