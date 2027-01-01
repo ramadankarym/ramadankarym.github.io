@@ -323,7 +323,7 @@ ${code === 'ar' || code === 'en' ? '' : '<meta name="robots" content="noindex,no
 <body>
 <main>
 <div class="top">
-  <a class="brand" href="./"><img src="${up}2-logo-full-320.webp" width="46" height="46" alt=""><b class="rk-wordmark">${L.brand}</b></a>
+  <a class="brand" href="./"><img src="${up}2-logo-full-320.webp" width="46" height="46" alt="${L.brand}"><b class="rk-wordmark">${L.brand}</b></a>
   ${LANGSWITCH(code)}
 </div>`;
 
@@ -343,7 +343,7 @@ const followRow = (L) => `<nav class="follow" aria-label="${L.social[5]}">
 </nav>
 `;
 const qrRow = (L, up) => `<div class="qr-scan">
-  <img src="${up}brand/qr-site-320.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+  <img src="${up}brand/qr-site-320.png" width="112" height="112" alt="${L.qrTitle} — ${L.qrSub}" loading="lazy" decoding="async">
   <p><strong>${L.qrTitle}</strong><span>${L.qrSub}</span></p>
 </div>
 `;

@@ -65,7 +65,7 @@ const LAST = DAYS[DAYS.length - 1];
 const langMenu = (selfPath) => `<span class="lang-switch"><button class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Язык"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg><span>Русский</span></button><span class="lang-menu" role="menu" hidden><a role="menuitem" href="${selfPath}" hreflang="ru" lang="ru" aria-current="page">Русский</a><a role="menuitem" href="/" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="/en/" hreflang="en" lang="en">English</a><a role="menuitem" href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></span></span>`;
 
 const TOP = (home, selfPath) => `<div class="top">
-  <a class="brand" href="${home}"><img src="${home === './' ? '../' : '../../'}2-logo-full-320.webp" width="46" height="46" alt="" decoding="async"><b class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</b></a>
+  <a class="brand" href="${home}"><img src="${home === './' ? '../' : '../../'}2-logo-full-320.webp" width="46" height="46" alt="Ramadan Kareem" decoding="async"><b class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</b></a>
   ${langMenu(selfPath)}
 </div>`;
 
@@ -186,7 +186,7 @@ ${bodyAttrs(CITIES[0])}
 ${SKY('../')}
 ${TOP('./', '/ru/')}
 <div class="hero-inner">
-  <p class="eyebrow"><img class="moon-ico" src="../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">До Рамадана 1448 г. х.</p>
+  <p class="eyebrow"><img class="moon-ico" src="../brand/assets/crescent/crescent.svg" width="17" height="17" alt="" aria-hidden="true">До Рамадана 1448 г. х.</p>
   <h1>Сколько дней до Рамадана?</h1>
   <p class="sub">Счётчик, время намаза и расписание на месяц для вашего города.</p>
 ${TIMER}
@@ -275,7 +275,7 @@ ${bodyAttrs(city)}
 ${SKY('../../')}
 ${TOP('../', '/ru/' + city.slug + '/')}
 <div class="hero-inner">
-  <p class="eyebrow"><img class="moon-ico" src="../../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">Рамадан 2027 · ${city.name}</p>
+  <p class="eyebrow"><img class="moon-ico" src="../../brand/assets/crescent/crescent.svg" width="17" height="17" alt="" aria-hidden="true">Рамадан 2027 · ${city.name}</p>
   <h1>Расписание Рамадана 2027 в городе ${city.name}</h1>
   <p class="sub">Время намаза и все 30 дней месяца.</p>
 ${TIMER}

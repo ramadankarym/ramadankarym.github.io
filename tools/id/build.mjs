@@ -91,7 +91,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 const langMenu = (selfPath) => `<span class="lang-switch"><button class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Bahasa"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg><span>Bahasa Indonesia</span></button><span class="lang-menu" role="menu" hidden><a role="menuitem" href="${selfPath}" hreflang="id" lang="id" aria-current="page">Bahasa Indonesia</a><a role="menuitem" href="/" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="/en/" hreflang="en" lang="en">English</a><a role="menuitem" href="/ru/" hreflang="ru" lang="ru">Русский</a></span></span>`;
 
 const TOP = (home, selfPath) => `<div class="top">
-  <a class="brand" href="${home}"><img src="${home === './' ? '../' : '../../'}2-logo-full-320.webp" width="46" height="46" alt="" decoding="async"><b class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</b></a>
+  <a class="brand" href="${home}"><img src="${home === './' ? '../' : '../../'}2-logo-full-320.webp" width="46" height="46" alt="Ramadan Kareem" decoding="async"><b class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</b></a>
   ${langMenu(selfPath)}
 </div>`;
 
@@ -192,7 +192,7 @@ ${bodyAttrs(CITIES[0])}
 ${SKY('../')}
 ${TOP('./', '/id/')}
 <div class="hero-inner">
-  <p class="eyebrow"><img class="moon-ico" src="../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">Menuju Ramadan 1448 H</p>
+  <p class="eyebrow"><img class="moon-ico" src="../brand/assets/crescent/crescent.svg" width="17" height="17" alt="" aria-hidden="true">Menuju Ramadan 1448 H</p>
   <h1>Ramadan 2027 berapa hari lagi?</h1>
   <p class="sub">Hitung mundurnya, lalu lihat jadwal salat dan imsakiyah kotamu.</p>
 ${TIMER}
@@ -291,7 +291,7 @@ ${bodyAttrs(city)}
 ${SKY('../../')}
 ${TOP('../', '/id/' + city.slug + '/')}
 <div class="hero-inner">
-  <p class="eyebrow"><img class="moon-ico" src="../../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">Ramadan 2027 · ${city.name}</p>
+  <p class="eyebrow"><img class="moon-ico" src="../../brand/assets/crescent/crescent.svg" width="17" height="17" alt="" aria-hidden="true">Ramadan 2027 · ${city.name}</p>
   <h1>${city.hold ? `Jadwal Salat ${city.name} Belum Diterbitkan` : `Imsakiyah Ramadan 2027 di ${city.name}`}</h1>
 ${city.hold ? '<p class="sub">Jadwal salat dan imsakiyah kota ini belum diterbitkan.</p>' : `<p class="sub">Jadwal salat, imsak, dan iftar untuk 30 hari.</p>
 ${TIMER}
