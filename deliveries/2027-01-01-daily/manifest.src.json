@@ -1,0 +1,38 @@
+{
+  "package_id": "daily-2027-01-01",
+  "publish_at": "2027-01-01T20:45:00+02:00",
+  "caption_file": "cap_2045_reel.txt",
+  "platforms": [
+    "facebook_page",
+    "instagram_reel",
+    "tiktok",
+    "youtube_shorts",
+    "whatsapp_channel"
+  ],
+  "voice": {
+    "wav": "voice.wav",
+    "script": "قبل المغرب بشوية، الحارة كلها بتقوم. فوانيس بتنور، وتمر بيمشي من إيد لإيد. وساعة الأذان الكل على سفرة واحدة. باقي ٣٦ يوم على رمضان.",
+    "lines": [
+      [
+        0.0,
+        1.806
+      ],
+      [
+        2.99,
+        5.277
+      ],
+      [
+        5.919,
+        7.561
+      ]
+    ],
+    "note": "التوقيتات من word-timings-v2.json في build_0101 (تجميع الكلمات حسب الكارت)"
+  },
+  "quoted_text": [],
+  "task": {
+    "title": "قبل المغرب — الحارة بتقوم"
+  },
+  "delivered_before_gate": true,
+  "gate_verdict": "FAIL",
+  "gate_note": "الباقة دي نزلت ١ يناير ٢٠٢٧ قبل ما البوابة تتوصل بمسار البناء. السجل ده تاريخي — الحكم FAIL و١٣ فحص أحمر، ومخففناهاش ولا شلنا فحص عشان تعدّي."
+}

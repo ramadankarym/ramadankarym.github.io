@@ -1,0 +1,88 @@
+{
+  "package_id": "daily-2027-01-01",
+  "publish_at": "2027-01-01T20:45:00+02:00",
+  "caption_file": "cap_2045_reel.txt",
+  "platforms": [
+    "facebook_page",
+    "instagram_reel",
+    "tiktok",
+    "youtube_shorts",
+    "whatsapp_channel"
+  ],
+  "voice": {
+    "wav": "voice.wav",
+    "script": "قبل المغرب بشوية، الحارة كلها بتقوم. فوانيس بتنور، وتمر بيمشي من إيد لإيد. وساعة الأذان الكل على سفرة واحدة. باقي ٣٦ يوم على رمضان.",
+    "lines": [
+      [
+        0,
+        1.806
+      ],
+      [
+        2.99,
+        5.277
+      ],
+      [
+        5.919,
+        7.561
+      ]
+    ],
+    "note": "التوقيتات من word-timings-v2.json في build_0101 (تجميع الكلمات حسب الكارت)"
+  },
+  "quoted_text": [],
+  "task": {
+    "title": "قبل المغرب — الحارة بتقوم"
+  },
+  "assets": {
+    "reel": true,
+    "story": false,
+    "card": false,
+    "counter": true,
+    "audio": true
+  },
+  "files": [
+    {
+      "path": "reel.mp4",
+      "kind": "video",
+      "sha256": "89aed8a1c1ee56ff71d28df3932c1ffbee6b4019c808521b62d38b3df3b6cf4e"
+    },
+    {
+      "path": "reel_tiktok_coverfirst.mp4",
+      "kind": "video",
+      "sha256": "11feb7b2e09eb68a7e3867d692364896ad1b459f2a8e354bb7da717f2bbcd7be"
+    },
+    {
+      "path": "voice.wav",
+      "kind": "audio",
+      "sha256": "55c4cc0b406de35113c103f5cc7e1fd85f3bdfcc90c907690fd03c43088fa16d"
+    },
+    {
+      "path": "yt_cover_0101_1080x1920.png",
+      "kind": "image",
+      "sha256": "8b4e62d30175cf3b02a99f03338d7b7802728aa77d239ae19e2f74fe7a581a4f"
+    },
+    {
+      "path": "yt_cover_0101_1280x720.png",
+      "kind": "image",
+      "sha256": "07db5bfc4d0f0befd82600677fe47f7ff21e53e90829a7fcaf4f30e7df79daf5"
+    }
+  ],
+  "caption_files": {
+    "cap_2045_igreel.txt": "360582282ee4284ab4a1a76eaae9681ae83550f103d910b314fd3badde744aab",
+    "cap_2045_reel.txt": "e3b85fc2fed60ef93125a85eec4cb2038aeac3cba3c62d733f217181a7cb2d42",
+    "cap_2200_tiktok.txt": "a14ca86242bed94cf6f2c15a22bb2f7ffbca0ca5814fb3eecd430e586998f185",
+    "cap_wa_channel.txt": "93de07d91d289b3a411f40bbef1d0750f2a260499bcb08dd1c8857a2ea484c4a",
+    "m25_shorts_desc.txt": "05bdb77a9e19923f76f504a4241b75afcea3d18161988f8a64679fa283b5ec9b",
+    "m25_shorts_title.txt": "7cec6a5a69748fc2df770ca70eda11af5263a035f0695ba7168a801fe08dd314"
+  },
+  "screen_text": [],
+  "screen_text_by_asset": {},
+  "screen_text_source": "drawn_*.json — كل سطر اتسجل من نفس دالة الرسم اللي رسمته",
+  "counter": {
+    "publish_at": "2027-01-01T20:45:00+02:00",
+    "days": 36,
+    "rule": "countdown-core.js: يوم القاهرة + لو عدّى مغربها يزوّد يوم، ثم يطرح من ٧ فبراير ٢٠٢٧"
+  },
+  "delivered_before_gate": true,
+  "gate_verdict": "FAIL",
+  "gate_note": "الباقة دي نزلت ١ يناير ٢٠٢٧ قبل ما البوابة تتوصل بمسار البناء. السجل ده تاريخي — الحكم FAIL و١٣ فحص أحمر، ومخففناهاش ولا شلنا فحص عشان تعدّي."
+}

@@ -1,0 +1,182 @@
+{
+  "verdict": "FAIL",
+  "checked_at": "2027-01-01T17:07:18+02:00",
+  "gate_version": {
+    "sha256": "c26491bfc91c26c7",
+    "commit": "67d1bb01",
+    "label": "gate.py@67d1bb01+c26491bfc91c26c7"
+  },
+  "checks": 31,
+  "red": [
+    "pkgshape",
+    "script_rules",
+    "text_lead",
+    "format_rules",
+    "coverage",
+    "numbers",
+    "captions",
+    "logo",
+    "audio",
+    "pace",
+    "signoff",
+    "voicesign",
+    "refnums"
+  ],
+  "results": [
+    {
+      "code": "files",
+      "ok": true,
+      "title": "ملفات الباقة وبصماتها"
+    },
+    {
+      "code": "pkgdate",
+      "ok": true,
+      "title": "تاريخ الباقة من publish_at ومطابقته لاسم المجلد"
+    },
+    {
+      "code": "pkgage",
+      "ok": true,
+      "title": "عمر الباقة"
+    },
+    {
+      "code": "pkgshape",
+      "ok": false,
+      "title": "شكل الباقة المعلن ومطابقته للملفات"
+    },
+    {
+      "code": "screen_text",
+      "ok": true,
+      "title": "نص الشاشة مقابل الأصل"
+    },
+    {
+      "code": "script_rules",
+      "ok": false,
+      "title": "قواعد كتابة الريلز + البند ٦"
+    },
+    {
+      "code": "text_lead",
+      "ok": false,
+      "title": "المكتوب يسبق المنطوق"
+    },
+    {
+      "code": "format_rules",
+      "ok": false,
+      "title": "قواعد الفورمات (١٢–٢٠ ث · سطرين · حركة)"
+    },
+    {
+      "code": "voice_labels",
+      "ok": true,
+      "title": "التسميات والكريدت مش منطوقة"
+    },
+    {
+      "code": "group_rule",
+      "ok": true,
+      "title": "بوست الجروب نص من غير صورة"
+    },
+    {
+      "code": "design_link",
+      "ok": true,
+      "title": "فحص مش منطبق على الباقة"
+    },
+    {
+      "code": "end_link",
+      "ok": true,
+      "title": "لينك النهاية ذهبي تحت الختام"
+    },
+    {
+      "code": "coverage",
+      "ok": false,
+      "title": "تغطية التوقيع لكل ملف"
+    },
+    {
+      "code": "numbers",
+      "ok": false,
+      "title": "الأرقام والعدّاد"
+    },
+    {
+      "code": "dates",
+      "ok": true,
+      "title": "التواريخ"
+    },
+    {
+      "code": "captions",
+      "ok": false,
+      "title": "كابشنات الباقة (كل ملف)"
+    },
+    {
+      "code": "captiondecl",
+      "ok": true,
+      "title": "إعلان الكابشنات (شكل + تغطية)"
+    },
+    {
+      "code": "pkgconfig",
+      "ok": true,
+      "title": "مفيش إعدادات بوابة جوه الباقة"
+    },
+    {
+      "code": "charset",
+      "ok": true,
+      "title": "حروف عربية سليمة (مفيش فارسي/أوردو)"
+    },
+    {
+      "code": "logo",
+      "ok": false,
+      "title": "لوجو واحد في كل فريم"
+    },
+    {
+      "code": "audio",
+      "ok": false,
+      "title": "الصوت: مفيش موسيقى آلية + كل مصدر مرخّص"
+    },
+    {
+      "code": "pace",
+      "ok": false,
+      "title": "سرعة الصوت مقابل المرجع"
+    },
+    {
+      "code": "sync",
+      "ok": true,
+      "title": "تزامن الصوت مع الصورة"
+    },
+    {
+      "code": "signoff",
+      "ok": false,
+      "title": "توقيع التدقيق اللغوي/النطق"
+    },
+    {
+      "code": "voicesign",
+      "ok": false,
+      "title": "توقيع وكيل النطق (نطق + سرعة)"
+    },
+    {
+      "code": "refnums",
+      "ok": false,
+      "title": "أرقام الإسناد المنطوقة"
+    },
+    {
+      "code": "reelcaption",
+      "ok": true,
+      "title": "طول كابشن الريل (≥ ١٥٠ حرف)"
+    },
+    {
+      "code": "endhold",
+      "ok": true,
+      "title": "ثبات كارت النهاية (≥ ١٫٩ ث)"
+    },
+    {
+      "code": "caplimit",
+      "ok": true,
+      "title": "حد طول الكابشن حسب المنصة"
+    },
+    {
+      "code": "slotcaptions",
+      "ok": true,
+      "title": "فحص مش منطبق على الباقة"
+    },
+    {
+      "code": "errorlog",
+      "ok": true,
+      "title": "تغطية سجل الأخطاء"
+    }
+  ]
+}
