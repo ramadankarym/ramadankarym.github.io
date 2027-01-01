@@ -163,7 +163,7 @@ def daypage(d,ar):
                 f'<a href="{up}sitemap/">خريطة الموقع</a>'
                 '</nav>')
     body=f'''{header(up,h,date_label,sequence)}
-<p class="count" hidden><span>{'باقي على رمضان الآن' if ar else 'Live Ramadan countdown'}</span><b data-days-left></b><span>{'يوم' if ar else 'days left'}</span></p>
+<p class="count" hidden><span>{'باقي على رمضان' if ar else 'Live Ramadan countdown'}</span><b data-days-left></b><span>{'يوم' if ar else 'days left'}</span></p>
 <p class="note" data-clock-fallback><a href="{home}">{'شوف عداد رمضان على الرئيسية' if ar else 'Open the live Ramadan countdown'}</a></p>
 <section class="panel"><p class="kicker">{'محور اليوم' if ar else 'Today’s theme'}</p><h2>{attr(axis)}</h2></section>
 <figure class="item panel"><figcaption class="kicker">{kind}</figcaption>{text}<p class="ref">{ref}</p><p class="ref source">{source}</p>{credit}</figure>
