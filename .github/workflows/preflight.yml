@@ -70,6 +70,10 @@ jobs:
       # وغلاف مش موجود، فالفرع بيتشغّل هنا في كل PR.
       - name: اختبارات غلاف الريل (reel-cover)
         run: node tools/lib/reel-cover-selftest.mjs
+      # حارس العدّاد في مولّد الأغلفة: لازم «باقي» + رقم + «يوم». أول نسخة كانت
+      # بتتأكد من الكلمتين بس، فـ«باقي يوم» كان بيطلّع أغلفة من غير رقم.
+      - name: اختبارات مولّد الأغلفة (عدّاد كامل)
+        run: python3 tools/covers/mk_cover_band_selftest.py
       - name: كومنتات المراجعة وتوقيت آخر كوميت
         if: github.event_name == 'pull_request'
         env:
