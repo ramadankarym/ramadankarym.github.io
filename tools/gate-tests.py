@@ -1178,13 +1178,21 @@ case("باقة ٢٨ ديسمبر: screen_text وscript_rules مش منطبقين
      lambda: (not gate.check_applicable("screen_text", gate.datetime(2026, 12, 28).date())
               and not gate.check_applicable("script_rules", gate.datetime(2026, 12, 28).date())))
 
-case("باقة ٢٨ ديسمبر: files وpace منطبقين (كانوا موجودين وقتها)", True,
+# ١ يناير ٢٠٢٧ — قرار Main: الإعلانات اللي بقت إلزامية من ٢٠٢٧-٠١-٠٢ (منها pace)
+# مش بتتحاكم على الباقات الأقدم، لأنها مكانتش مطلوبة وقت بنائها. files فضل زي ما هو.
+case("باقة ٢٨ ديسمبر: files منطبق وpace مش منطبق (الإعلان بقى إلزامي من ٢ يناير)", True,
      lambda: (gate.check_applicable("files", gate.datetime(2026, 12, 28).date())
-              and gate.check_applicable("pace", gate.datetime(2026, 12, 28).date())))
+              and not gate.check_applicable("pace", gate.datetime(2026, 12, 28).date())))
 
-case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة (ما عدا اللي دخل بعدها)", True,
+# نفس القرار: الفحوص اللي إعلاناتها بقت إلزامية من ٢٠٢٧-٠١-٠٢ مش منطبقة على ٣٠ ديسمبر.
+LATE_DECLARATION_CODES = ("pkgshape", "script_rules", "text_lead", "format_rules", "coverage",
+                          "numbers", "logo", "audio", "signoff", "captions", "pace",
+                          "voicesign", "refnums")
+case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة (ما عدا اللي دخل بعدها واللي إعلانه بقى إلزامي)", True,
      lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 30).date())
-                 for c in EXPECTED_CODES if c not in ("endhold", "caplimit", "slotcaptions", "bloglink", "manifest", "clipsrc")))
+                 for c in EXPECTED_CODES
+                 if c not in ("endhold", "caplimit", "slotcaptions", "bloglink", "manifest", "clipsrc")
+                 and c not in LATE_DECLARATION_CODES))
 
 case("ثبات كارت النهاية مش منطبق على باقة ٣٠ ديسمبر", True,
      lambda: not gate.check_applicable("endhold", gate.datetime(2026, 12, 30).date()))
