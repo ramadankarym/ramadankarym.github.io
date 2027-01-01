@@ -23,7 +23,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 ## Brand
 
 - The name is «رمضان كريم» / "Ramadan Kareem". Never a personal name, never "Ramadan1448", never a variant spelling.
-- The owner's name is allowed in exactly three places: the About page («من نحن»), GitHub commit authorship, and domain registration. (His decision, 16 Dec 2026: «شغال خليني مالك المشروع» و«صاحب مشروع تمام»; re-checked by him 20 Dec 2026 and confirmed: About page · GitHub commits · domain registration. No history rewrite, no display-name change.)
+- The owner's name is allowed in exactly five places: the About page («من نحن»), GitHub commit authorship, domain registration, the Terms page, and the Portfolio page. (His decision, 16 Dec 2026: «شغال خليني مالك المشروع» و«صاحب مشروع تمام»; re-checked by him 20 Dec 2026 and confirmed: About page · GitHub commits · domain registration. No history rewrite, no display-name change.)
 - The owner's name is forbidden everywhere the audience reads: page text, design, images, videos, posts, captions, visible metadata, and structured data (JSON-LD).
 - Phone number, address and home location are forbidden everywhere, always, with no exception.
 - The project signs itself «رمضان كريم» and nothing else, and the copyright line is "جميع الحقوق محفوظة رمضان كريم" / "All rights reserved Ramadan Kareem". Removing his name from the About page or from the `owner`/`founder` entity without his request is a defect too: the name stays where he put it.
