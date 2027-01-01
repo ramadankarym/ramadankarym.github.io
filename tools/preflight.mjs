@@ -91,6 +91,10 @@ if (!PAGES_ONLY) {
   runGuard('render-coverage', 'كل صفحة فيها رقم عدّاد بيمشي عليها الرندر', process.execPath, ['tools/static/render-coverage.mjs']);
   runGuard('render-coverage-selftest', 'فحص تغطية الرندر بيمسك صفحة عدّاد برّه الرندر (fixture)', process.execPath, ['tools/static/render-coverage.mjs', '--self-test']);
   runGuard('review-signature-selftest', 'قراءة توقيع المراجع من الكومنت بتمسك التوقيع الغلط والقديم (fixture)', process.execPath, ['tools/review-signature.mjs', '--self-test']);
+  // أداة رفع يوتيوب: الاختبار السالب بيغطي منع الرفع العلني بالغلط، ورفض قناة
+  // مش متوقعة، وتصنيف أخطاء التوكن (invalid_grant/invalid_client) — من غير شبكة.
+  runGuard('youtube-upload-selftest', 'أداة رفع يوتيوب: الافتراضي unlisted والقناة بتتحقق',
+    process.execPath, ['tools/youtube/upload.mjs', '--self-test']);
   runGuard('errorlog-summary', 'ملخص ERROR-LOG مطابق لبنوده (مش رقم مكتوب بإيد)', process.execPath, ['tools/errorlog/summary.mjs', '--check']);
   runGuard('errorlog-summary-selftest', 'مولّد ملخص ERROR-LOG بيمسك العدّ الغلط (fixture)', process.execPath, ['tools/errorlog/summary.mjs', '--self-test']);
   runGuard('sitemap-lastmod', 'lastmod كل لينك = تاريخ آخر كوميت للملف', process.execPath, ['tools/sitemap/lastmod.mjs', '--check']);
