@@ -3,11 +3,18 @@ name: YouTube — شورت الباقة اليومية
 # الشورت كان بيتعمل بإيد حمادة. الـworkflow ده بيرفعه لوحده **بعد** ما الباقة
 # تتعتمد وتعدّي البوابة — الاعتماد شرط، مش التوقيت.
 #
+# التوقيت: الرفع بيحصل مع فحص الباقة (٩ الصبح القاهرة)، والسلوت ٩ بالليل. فالفيديو
+# بيرفع `private` ومجدول عند **يوتيوب** نفسه بـ`status.publishAt` = ٩م القاهرة،
+# وينشر بالثانية في ميعاده مهما كان وقت الرفع (الكرون في الريبو ده بيتأخر ساعات).
+# ولو الرفع اتأخر بعد ٩م، بينشر على طول — مش يفضل مكتوم.
+# القرار ده كله في `tools/youtube/publish-slot.mjs` (والحراس في `publish.mjs`).
+#
 # مش بيرفع حاجة لو:
 #   • الباقة مش معتمدة (`approved: true` + اسم وتاريخ).
 #   • `gate_verdict` مش PASS.
 #   • اليوم ده اترفع قبل كده (`youtube.json` موجود في الباقة).
 #   • الـsha256 بتاع الريل مش مطابق للمعلن في المانيٖست.
+#   • القناة مش «رمضان كريم».
 #
 # ولو الرفع فشل، الـjob بيبان أحمر — مفيش تخطي صامت.
 
@@ -22,10 +29,10 @@ on:
         required: false
         default: ''
       privacy:
-        description: 'الخصوصية — الافتراضي unlisted زي upload.mjs، والعلني محتاج اختيار صريح'
+        description: 'auto = جدولة ٩م القاهرة (الافتراضي). unlisted/public = رفع فوري للتجربة'
         type: choice
-        options: [unlisted, public]
-        default: unlisted
+        options: [auto, unlisted, public]
+        default: auto
 
 permissions:
   contents: write
@@ -48,8 +55,11 @@ jobs:
         with:
           node-version: '22'
 
-      - name: اختبار أداة النشر (سالب، من غير شبكة)
-        run: node tools/youtube/publish.mjs --self-test
+      - name: اختبار أدوات النشر (سالب، من غير شبكة)
+        run: |
+          node tools/youtube/publish.mjs --self-test
+          node tools/youtube/publish-slot.mjs --self-test
+          node tools/youtube/upload.mjs --self-test
 
       - name: قرار النشر ورفع الشورت
         id: pub
@@ -67,7 +77,12 @@ jobs:
             echo "::error::مفيش باقة بتاريخ ${DATE} — مفيش رفع."
             exit 1
           fi
-          node tools/youtube/publish.mjs --package "$PKG" --privacy "${INPUT_PRIVACY:-unlisted}"
+          # auto (أو مفيش إدخال) = جدولة ٩م. أي قيمة تانية = تجاوز صريح للتجربة.
+          if [ -n "${INPUT_PRIVACY:-}" ] && [ "${INPUT_PRIVACY}" != "auto" ]; then
+            node tools/youtube/publish-slot.mjs --package "$PKG" --privacy "${INPUT_PRIVACY}"
+          else
+            node tools/youtube/publish-slot.mjs --package "$PKG"
+          fi
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
 
       # سجل الفيديو (youtube.json) بيتكتب في الباقة عشان منع التكرار يبقى دائم.
