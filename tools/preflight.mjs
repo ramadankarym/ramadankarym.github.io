@@ -105,6 +105,12 @@ if (!PAGES_ONLY) {
   // من ملفات الشورت مش من كابشن فيسبوك.
   runGuard('youtube-publish-selftest', 'نشر الشورت: مفيش رفع قبل الاعتماد وPASS', process.execPath,
     ['tools/youtube/publish.mjs', '--self-test']);
+
+  // قاعدة حمادة ١ يناير ٢٠٢٧: الدليل قبل الكلام. الفحص بيمسك كلمة «شغال/تمام/خلص»
+  // في سطر من غير لينك أو رقم تشغيل أو sha أو مسار سكرين، وبيتأكد إن سطر
+  // [evidence] في وصف الـPR فيه دليل حقيقي مش كلمة.
+  runGuard('claim-check-selftest', 'فحص الدليل قبل الكلام (ادعاء من غير دليل)', process.execPath,
+    ['tools/reports/claim-check.mjs', '--self-test']);
   runGuard('errorlog-summary', 'ملخص ERROR-LOG مطابق لبنوده (مش رقم مكتوب بإيد)', process.execPath, ['tools/errorlog/summary.mjs', '--check']);
   runGuard('errorlog-summary-selftest', 'مولّد ملخص ERROR-LOG بيمسك العدّ الغلط (fixture)', process.execPath, ['tools/errorlog/summary.mjs', '--self-test']);
   runGuard('slot-date-selftest', 'حساب «ليلة السلوت» بيمسك الرن اللي بعد نص الليل (fixture)', process.execPath, ['tools/lib/slot-date.mjs', '--self-test']);
