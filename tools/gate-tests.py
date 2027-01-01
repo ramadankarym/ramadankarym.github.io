@@ -47,6 +47,47 @@ def needs_media(name, fn):
 
 
 
+def _vision_fail_closed():
+    """البوابة ممنوع تعدّي وهي مش قادرة تفحص.
+
+    نحاكي: الموديل موجود في الريبو (الفحص متوقّع) وonnxruntime مش مثبت.
+    لازم check_props ترجع أحمر — مش «مش منطبق» ومش أخضر.
+    """
+    import builtins
+    import json
+    import os
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    (tmp / "spec.json").write_text(
+        json.dumps([{"key": "a", "time_of_day": "maghrib",
+                     "props": ["table"], "drinks": []}], ensure_ascii=False),
+        encoding="utf-8")
+    (tmp / "a.png").write_bytes(b"not-a-real-image")
+    real_import = builtins.__import__
+
+    def fake_import(name, *a, **k):
+        if name == "onnxruntime":
+            raise ImportError("محاكاة: onnxruntime مش مثبت")
+        return real_import(name, *a, **k)
+
+    saved = {k: os.environ.pop(k, None) for k in
+             ("AZURE_VISION_ENDPOINT", "AZURE_VISION_KEY", "AZURE_VISION_KEY_FILE",
+              "YOLO_ONNX_PATH", "VISION_PROVIDER")}
+    os.environ["VISION_PROVIDER"] = "yolo"
+    builtins.__import__ = fake_import
+    try:
+        res = gate.check_props(tmp, {})
+    finally:
+        builtins.__import__ = real_import
+        for k, v in saved.items():
+            if v is not None:
+                os.environ[k] = v
+    return res.ok
+
+
+case("الرؤية: onnxruntime ناقص = فشل مغلق (مش تعدية)", False, _vision_fail_closed)
+
+
 def with_voice(**voice):
     manifest = dict(BASE)
     manifest["voice"] = voice
@@ -448,7 +489,7 @@ import contextlib
 import io
 import json as _json
 
-EXPECTED_CODES = ["manifest", "clipsrc", "files", "pkgdate", "pkgage", "pkgshape", "screen_text", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
+EXPECTED_CODES = ["manifest", "clipsrc", "files", "pkgdate", "pkgage", "pkgshape", "screen_text", "props", "timeofday", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "voicesign",
                   "refnums", "reelcaption", "endhold", "caplimit", "slotcaptions", "bloglink", "errorlog"]
@@ -1191,7 +1232,8 @@ LATE_DECLARATION_CODES = ("pkgshape", "script_rules", "text_lead", "format_rules
 case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة (ما عدا اللي دخل بعدها واللي إعلانه بقى إلزامي)", True,
      lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 30).date())
                  for c in EXPECTED_CODES
-                 if c not in ("endhold", "caplimit", "slotcaptions", "bloglink", "manifest", "clipsrc")
+                 if c not in ("endhold", "caplimit", "slotcaptions", "bloglink", "manifest", "clipsrc",
+                        "props", "timeofday")
                  and c not in LATE_DECLARATION_CODES))
 
 case("ثبات كارت النهاية مش منطبق على باقة ٣٠ ديسمبر", True,

@@ -117,29 +117,43 @@ DRINK_WORDS = ["juice", "tea", "coffee", "water", "milk", "laban", "soda",
 #   · «wine glass» لوحده بيمسك ١ من ٢ بس — الصورة المرفوضة الأولى الكاسات فيها
 #     اتسمّت cup 0.84، واللي صادها الديكانتر (bottle).
 #   · «person» warn مش fail — صور معتمدة فيها شخصين person 0.85/0.83.
+# القاعدة الجديدة (قرار ١ يناير ٢٠٢٧ بعد عيّنة الـ٢٧):
+#   wine glass >= 0.55
+#   أو (bottle >= 0.65 و cup >= 0.50 في نفس الكادر)
+# السبب: الديكانتر بيجي معاه كاسات على نفس السفرة، وده اللي بيميّزه عن إزازة
+# مية في إيد. الحد لوحده مش كفاية لأن TP bottle 0.67 قريب من FP bottle 0.60.
 DETECTOR_RULES = {
-    "wine glass": 0.30,
-    "bottle": 0.28,
+    "wine glass": 0.55,
 }
+DETECTOR_PAIR = {"label": "bottle", "min": 0.65, "with": "cup", "with_min": 0.50}
 DETECTOR_WARN_ONLY = {"person"}
 
 
 def judge_detections(tags, min_score=None):
     """بيرجّع (warnings, blocks) لكاشف كائنات. الكل warn لحد ما العيّنة تكبر."""
     warnings, blocks = [], []
+    scores = {}
     for tag in tags or []:
         try:
             score = float(tag.get("score", 0.0))
         except (TypeError, ValueError):
             score = 0.0
         label = normalize(tag.get("label", ""))
-        if not label:
-            continue
-        if label in DETECTOR_RULES and score >= DETECTOR_RULES[label]:
-            warnings.append(f"كاشف: «{label}» {score:.2f} "
-                            f"(الحد {DETECTOR_RULES[label]:.2f}) — بيتقري خمر، محتاج مراجعة")
-        elif label in DETECTOR_WARN_ONLY and score >= 0.50:
-            warnings.append(f"كاشف: «{label}» {score:.2f} — فيه ناس في الكادر (ملاحظة مش رفض)")
+        if label:
+            scores[label] = max(scores.get(label, 0.0), score)
+    for label, thr in DETECTOR_RULES.items():
+        if scores.get(label, 0.0) >= thr:
+            warnings.append(f"كاشف: «{label}» {scores[label]:.2f} (الحد {thr:.2f}) — "
+                            "بيتقري خمر، محتاج مراجعة")
+    pair = DETECTOR_PAIR
+    if (scores.get(pair["label"], 0.0) >= pair["min"]
+            and scores.get(pair["with"], 0.0) >= pair["with_min"]):
+        warnings.append(f"كاشف: «{pair['label']}» {scores[pair['label']]:.2f} "
+                        f"+ «{pair['with']}» {scores[pair['with']]:.2f} "
+                        "(ديكانتر مع كاسات) — بيتقري خمر، محتاج مراجعة")
+    if scores.get("person", 0.0) >= 0.50:
+        warnings.append(f"كاشف: «person» {scores['person']:.2f} — فيه ناس في الكادر "
+                        "(ملاحظة مش رفض)")
     return warnings, blocks
 
 
@@ -219,9 +233,15 @@ def check_all(items, images_dir=None, vision=None, min_score=VISION_MIN_SCORE):
     if vision is None:
         import vision as vision_mod
         vision = vision_mod.provider_from_env()
-    if getattr(vision, "status", "unavailable") != "ready":
-        out["vision"].update(status="unavailable", provider=getattr(vision, "name", None),
-                             error="مفيش مزوّد رؤية مضبوط")
+    vstatus = getattr(vision, "status", "unavailable")
+    if vstatus != "ready":
+        out["vision"].update(status=vstatus, provider=getattr(vision, "name", None),
+                             error=getattr(vision, "_error", None) or "مفيش مزوّد رؤية مضبوط")
+        if vstatus in ("missing_dependency", "error"):
+            # فحص متوقّع ومش قادر يشتغل → فشل مغلق. بوابة خضرا كدابة أسوأ من مفيش بوابة.
+            out["ok"] = False
+            out["problems"].append("طبقة الرؤية متوقّعة بس مش قادرة تشتغل: "
+                                   + str(out["vision"]["error"]))
         return out
     import os
     seen = 0

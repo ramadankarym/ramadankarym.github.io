@@ -1990,9 +1990,9 @@ def check_props(pkg, manifest):
             if warns:
                 vision_line += f" · {len(warns)} ملاحظة (warn مش رفض)"
                 warnings = warns
-        elif vis["status"] == "error":
-            # المفتاح موجود والنداء فشل → فشل مغلق، مش تعدية صامتة.
-            problems.append(f"طبقة الرؤية مفعّلة بس النداء فشل: {vis.get('error')}")
+        elif vis["status"] in ("error", "missing_dependency"):
+            # الفحص متوقّع ومش قادر يشتغل (مكتبة ناقصة / نداء فشل) → فشل مغلق.
+            problems.append(f"طبقة الرؤية متوقّعة بس مش قادرة تشتغل: {vis.get('error')}")
             vision_line = ""
         else:
             vision_line = f"طبقة الرؤية مش منطبق ({vis.get('error') or 'مفيش مفتاح'})"

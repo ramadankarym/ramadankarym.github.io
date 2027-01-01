@@ -36,13 +36,17 @@ class BaseVision:
 
 
 class NullVision(BaseVision):
-    """مفيش مزوّد — الفحص بيرجع «مش منطبق» بدل ما يعدّي."""
+    """مفيش مزوّد.
+
+    status="unavailable"        → محدش طالب الفحص (تشغيل محلي بدون مفاتيح): مش منطبق.
+    status="missing_dependency" → الفحص متوقّع ومش قادر (مكتبة/موديل ناقص) → فشل.
+    """
 
     name = "none"
-    status = "unavailable"
 
-    def __init__(self, reason="مفيش مفتاح رؤية مضبوط"):
+    def __init__(self, reason="مفيش مفتاح رؤية مضبوط", status="unavailable"):
         self.reason = reason
+        self.status = status
 
     def analyze(self, path):
         return {"status": "unavailable", "provider": self.name,
@@ -152,7 +156,7 @@ class LocalYolo(BaseVision):
         self.iou = iou
         self._sess = None
         self._np = None
-        self.status = "ready" if os.path.exists(self.model_path) else "unavailable"
+        self.status = "ready" if os.path.exists(self.model_path) else "missing_dependency"
         self._error = None if self.status == "ready" else f"الموديل مش موجود: {self.model_path}"
 
     def _load(self):
@@ -162,7 +166,9 @@ class LocalYolo(BaseVision):
             import numpy as np
             import onnxruntime as ort
         except ImportError as exc:
-            self.status, self._error = "unavailable", f"onnxruntime مش مثبت: {exc}"
+            # الموديل موجود في الريبو يعني الفحص متوقّع → نقص المكتبة = فشل، مش تعدية.
+            self.status = "missing_dependency"
+            self._error = f"onnxruntime مش مثبت والفحص متوقّع: {exc}"
             return False
         try:
             self._sess = ort.InferenceSession(self.model_path,
@@ -255,7 +261,8 @@ def local_yolo(model_path=None):
         path = os.path.join(here, "images", "models", "yolov8n-1280.onnx")
     if os.path.exists(path):
         return LocalYolo(path)
-    return NullVision(f"موديل YOLO مش موجود: {path}")
+    # الموديل بيتشحن في الريبو، فغيابه يعني تركيب مكسور — مش «مفيش فحص».
+    return NullVision(f"موديل YOLO مش موجود: {path}", status="missing_dependency")
 
 
 def _read_key():
@@ -285,7 +292,8 @@ def provider_from_env():
         if endpoint and key:
             api = os.environ.get("AZURE_VISION_API", "v3.2").strip() or "v3.2"
             return AzureVision(endpoint, key, api=api)
-        return NullVision("VISION_PROVIDER=azure بس المفاتيح ناقصة")
+        return NullVision("VISION_PROVIDER=azure بس المفاتيح ناقصة",
+                          status="missing_dependency")
     if want == "yolo":
         return local_yolo()
     yolo = local_yolo()
