@@ -138,6 +138,7 @@ if (!PAGES_ONLY) {
   runGuard('logo-generator', 'مولّد اللوجو: كل مشتق معتمد مطابق لبصمته ومش أفتح من الماستر', 'python3', ['tools/logo/build.py', '--check']);
   runGuard('logo-generator-selftest', 'مولّد اللوجو بيمسك المشتق المختلف والأيقونة بلا إدراج (fixture)', 'python3', ['tools/logo/build.py', '--self-test']);
   // قاعدة حمادة ١ يناير ٢٠٢٧: اللوجو في الأركان + ضربة المدفع مع «رمضان كريم».
+  runGuard('image-gate-selftest', 'بوابة الصور بتمسك اللوجو المقصوص والمدفع الغلط والصورة اللي مش في المكتبة (fixture)', 'python3', ['tools/images/gate.py', '--self-test']);
   runGuard('no-names-selftest', 'بوابة الأسماء بتمسك الاسم بره About وبتسمح بيه جوه About (fixture)', 'python3', ['tools/guards/no-names.py', '--self-test']);
   runGuard('no-names', 'مفيش اسم شخص في أي ملف بره استثناء About', 'python3', ['tools/guards/no-names.py']);
   runGuard('cannon-signoff-selftest', 'ضربة المدفع بتظهر عند الفم وبتختفي بعد وقتها واللوجو في الأركان (fixture)', 'python3', ['tools/reel/cannon_signoff.py', '--self-test']);
