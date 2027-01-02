@@ -35,7 +35,7 @@ const arNum = (n) => String(n).replace(/[0-9]/g, (d) => AR_DIGITS[+d]);
 const AR_SECTIONS = [
   { id: 'counter', h: 'العدّاد ومواعيد رمضان',
     note: 'العداد بيقل مع غروب الشمس بتوقيت القاهرة، والصفحات دي فيها الموعد والتاريخ الميلادي والكارت والفيديو.' ,
-    files: ['index.html', 'ramadan-2027/index.html', 'ramadan-2027-egypt/index.html', 'ramadan-1448-gregorian/index.html', 'card/index.html', 'embed/index.html'] },
+    files: ['index.html', 'ramadan-2027/index.html', 'how-many-days-until-ramadan/index.html', 'ramadan-2027-egypt/index.html', 'ramadan-1448-gregorian/index.html', 'card/index.html', 'embed/index.html'] },
   { id: 'imsakiyya', h: 'الإمساكية والمحافظات', prefix: 'imsakiyya/',
     note: 'لكل محافظة صفحتها بمواعيد الشهر كامل، بطريقة الهيئة المصرية العامة للمساحة.' },
   { id: 'days', h: '٦٠ يوم لرمضان', prefix: 'days/',
