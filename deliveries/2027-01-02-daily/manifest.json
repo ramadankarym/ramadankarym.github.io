@@ -180,7 +180,7 @@
   {
    "path": "reel.mp4",
    "kind": "video",
-   "sha256": "5bda0bb867920e6c1cf49b7dda34c8d54eec36ddb272a141a80ddb8d016d83d7"
+   "sha256": "d9875c969a5a635be75a9bb9bee62c289b4587b9b28ffbb4076ad4695d17914a"
   },
   {
    "path": "voice.wav",
@@ -223,7 +223,7 @@
   "يوم على رمضان",
   "رمضان كريم",
   "كل عام وأنتم بخير",
-  "ابعت الريل لحد تفتكره",
+  "ابعت الريل للي فكرت فيه",
   "ramadankarym.github.io"
  ],
  "screen_text_by_asset": {
@@ -240,7 +240,7 @@
    "يوم على رمضان",
    "رمضان كريم",
    "كل عام وأنتم بخير",
-   "ابعت الريل لحد تفتكره",
+   "ابعت الريل للي فكرت فيه",
    "ramadankarym.github.io"
   ]
  },
@@ -254,9 +254,9 @@
   "cannon_fired": true,
   "cannon_flash_sec": 8.83,
   "cannon_flash_at_sec": 8.83,
-  "brand_word_sec": 8.73,
+  "brand_word_sec": 8.8,
   "cannon_sound": "voice.wav",
-  "measured": "cannon_flash_sec = لحظة الضربة على reel.mp4 (٣٠ إطار/ث): البكسلات الساطعة عند فم المدفع (668,790) بتقفز من وسيط ٢٨ لـ٨٢٠+ عند ٨٫٨٣ث وترجع عند ٩٫٣٧ث. brand_word_sec من قياس Main على f0131 عند ١٥ إطار/ث. الفرق ٠٫١٠ث."
+  "measured": "أرقام وكيل الريل على reel_fixed10.mp4 (قالب cards): الضربة ٨٫٨٣ث · «رمضان كريم» ٨٫٨٠ث · الفرق ٠٫٠٣ث."
  },
  "deviations": [
   {
