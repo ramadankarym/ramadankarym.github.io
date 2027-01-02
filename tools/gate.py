@@ -2157,6 +2157,26 @@ def library_verdict_errors(entry, lib_size):
     return [f"حكم props مش معروف «{verdict}» — اعتبره غير مفحوص"]
 
 
+def _library_dirty():
+    """المكتبة معدّلة وغير متكومتة؟ (حارس ٢ يناير ٢٠٢٧).
+
+    الحكاية: `images/gate.py --intake-dir` بيكتب `tools/images/library.json` في
+    الشجرة، وأنا كومتت الباقة بس — فالبوابة عدّت عندي وفشلت على main برسالة
+    «صور من غير حكم props مسجّل». الفحص كان شغال صح؛ الشجرة هي اللي كانت بتكدب.
+    """
+    import subprocess as _sp
+    root = Path(__file__).resolve().parents[1]
+    lib = root / "tools" / "images" / "library.json"
+    if not lib.exists():
+        return False
+    try:
+        r = _sp.run(["git", "-C", str(root), "status", "--porcelain", "--",
+                     "tools/images/library.json"], capture_output=True, text=True, timeout=10)
+    except Exception:
+        return False
+    return bool(r.stdout.strip())
+
+
 def check_props(pkg, manifest):
     """props الصورة — ممنوع أي حاجة بتتقري خمر.
 
@@ -2171,6 +2191,11 @@ def check_props(pkg, manifest):
     الفحص بيشتغل على الـspec (وقبل التوليد كمان في build_collection.py)، ومش
     مستني صورة تتولد عشان يمسك الغلطة.
     """
+    if _library_dirty():
+        return Result("props", "props الصورة (ممنوع الخمر)", False,
+                      ["مكتبة الصور معدّلة وغير متكومتة — الحكم اللي شايفه مش موجود على main. "
+                       "كومت tools/images/library.json الأول (أو اعمله PR) وبعدين أعد البوابة."],
+                      fix="git add tools/images/library.json && git commit — أي حكم مش متكومت مش حكم")
     problems = []
     warnings = []
     checked = 0
