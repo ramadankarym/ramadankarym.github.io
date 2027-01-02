@@ -65,7 +65,7 @@ const LANGS = {
     social: ['Halaman Facebook', 'Grup Facebook', 'Komunitas WhatsApp', 'Saluran Telegram', 'TikTok', 'Ikuti kami', 'YouTube', 'Instagram'],
     blog: 'Blog',
     qrTitle: 'Pindai kode', qrSub: 'Buka Ramadan Kareem di ponsel Anda',
-    title: 'Awal Ramadan 2027 tanggal berapa? Hitung mundur dan imsakiyah',
+    title: 'Ramadan 2027: berapa hari lagi? Hitung mundur',
     desc: 'Ramadan 2027 (1448 H) diperkirakan mulai 8 Februari 2027. Sisa hari menuju Ramadan, jadwal imsak dan iftar, dan kartu ucapan gratis — tanpa akun, di ponsel Anda.',
     h1: 'Berapa hari lagi menuju Ramadan 1448?',
     lead: 'Halaman ini berjalan di ponsel Anda, tanpa akun dan tanpa mengirim data ke mana pun.',
@@ -191,7 +191,7 @@ const LANGS = {
     rights: 'Tous droits réservés',
     brand: 'Ramadan Kareem',
     imsak: {
-      title: 'Imsakiyya du Ramadan 1448 — gouvernorats d’Égypte | Ramadan Kareem',
+      title: 'Imsakiyya Ramadan 1448 en Égypte | Ramadan Kareem',
       desc: 'Horaires d’imsak et d’iftar du Ramadan 1448 dans les 27 gouvernorats d’Égypte, selon la méthode de l’Autorité égyptienne de topographie.',
       h1: 'Imsakiyya du Ramadan 1448',
       lead: 'Trente jours d’horaires pour chaque gouvernorat : imsak (vingt minutes avant l’aube) et iftar (maghreb).',
@@ -201,7 +201,7 @@ const LANGS = {
       calLink: 'Télécharger le fichier calendrier'
     },
     embed: {
-      title: 'Intégrez le compte à rebours du Ramadan à votre site | Ramadan Kareem',
+      title: 'Compte à rebours du Ramadan | Ramadan Kareem',
       desc: 'Une ligne de HTML place le compte à rebours du Ramadan 1448 sur votre site. Il se met à jour seul et ne collecte rien.',
       h1: 'Intégrez le compte à rebours à votre site',
       lead: 'Une ligne, et le compte à rebours du Ramadan 1448 apparaît sur votre site, dans le même vert et or.',

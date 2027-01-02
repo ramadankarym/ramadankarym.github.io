@@ -145,7 +145,7 @@ const ALTERNATES = `<link rel="alternate" hreflang="ru-RU" href="${SITE}/ru/">
 
 /* ---------- главная /ru/ ---------- */
 function hubPage() {
-  const title = 'Рамадан 2027: сколько дней осталось, время намаза и расписание';
+  const title = 'Рамадан 2027: сколько дней осталось';
   const desc = `Рамадан 1448 г. х. ожидается с ${DOW[FIRST.dow]}, ${FIRST.d} ${MON[FIRST.m - 1]} ${FIRST.y}. Счётчик дней до Рамадана, время намаза на сегодня и расписание на 30 дней для 12 городов России.`;
   const faq = [
     ['Когда начинается Рамадан в 2027 году?', `Ожидается ${DOW[FIRST.dow]}, ${FIRST.d} ${MON[FIRST.m - 1]} ${FIRST.y}. Точная дата зависит от объявления муфтиятов.`],
@@ -241,7 +241,7 @@ ${FOOTER}
 
 /* ---------- страница города ---------- */
 function cityPage(city) {
-  const title = `Время намаза и расписание Рамадана 2027 в городе ${city.name}`;
+  const title = `Намаз и Рамадан 2027: ${city.name}`;
   const desc = `Фаджр, восход, зухр, аср, магриб и иша на весь Рамадан 1448 г. х. в городе ${city.name} (${city.region}), с ${FIRST.d} ${MON[FIRST.m - 1]} по ${LAST.d} ${MON[LAST.m - 1]} ${LAST.y}. Расчёт по методу муфтиятов России.`;
   const rows = DAYS.map((day) => {
     const t = S.times(day.y, day.m, day.d, city.lat, city.lon, city.tz, S.METHODS[city.method]);

@@ -145,7 +145,7 @@ function bodyAttrs(city) {
 
 /* ---------- halaman utama /id/ ---------- */
 function hubPage() {
-  const title = 'Ramadan 2027 Berapa Hari Lagi? Hitung Mundur dan Jadwal Salat';
+  const title = 'Ramadan 2027: berapa hari lagi? Hitung mundur';
   const desc = `Ramadan 1448 H diperkirakan mulai ${HARI[FIRST.dow]}, ${FIRST.d} ${BULAN[FIRST.m - 1]} ${FIRST.y}. Hitung mundur menuju Ramadan, jadwal salat hari ini, dan imsakiyah 30 hari untuk ${LIVE.length} kota di Indonesia.`;
   const alternates = `<link rel="alternate" hreflang="id-ID" href="${SITE}/id/">
 <link rel="alternate" hreflang="ar" href="${SITE}/">
