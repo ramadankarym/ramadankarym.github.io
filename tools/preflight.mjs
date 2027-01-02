@@ -13,7 +13,7 @@
 */
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validatePublished } from './sitemap/check-published.mjs';
 import { checkReelCovers } from './lib/reel-cover.mjs';
@@ -107,12 +107,11 @@ if (!PAGES_ONLY) {
     ['tools/youtube/publish.mjs', '--self-test']);
   runGuard('errorlog-summary', 'ملخص ERROR-LOG مطابق لبنوده (مش رقم مكتوب بإيد)', process.execPath, ['tools/errorlog/summary.mjs', '--check']);
   runGuard('errorlog-summary-selftest', 'مولّد ملخص ERROR-LOG بيمسك العدّ الغلط (fixture)', process.execPath, ['tools/errorlog/summary.mjs', '--self-test']);
-  runGuard('sitemap-lastmod', 'lastmod كل لينك = تاريخ آخر كوميت للملف', process.execPath, ['tools/sitemap/lastmod.mjs', '--check']);
   runGuard('slot-date-selftest', 'حساب «ليلة السلوت» بيمسك الرن اللي بعد نص الليل (fixture)', process.execPath, ['tools/lib/slot-date.mjs', '--self-test']);
   runGuard('clock-date-guard', 'مفيش سكربت بيحسب تاريخ سلوت من ساعة الرن', process.execPath, ['tools/workflows/clock-date-guard.mjs', '--check']);
   runGuard('clock-date-guard-selftest', 'حارس التاريخ بيمسك السكربت الغلط وبيسمح بالمعلّم (fixture)', process.execPath, ['tools/workflows/clock-date-guard.mjs', '--self-test']);
   runGuard('sitemap-html', 'خريطة HTML فيها كل لينك في sitemap.xml', process.execPath, ['tools/sitemap/html.mjs', '--check']);
-  runGuard('sitemap-lastmod-selftest', 'مولّد lastmod بياخد تواريخ git الحقيقية (fixture)', process.execPath, ['tools/sitemap/lastmod.mjs', '--self-test']);
+  runGuard('sitemap-single-selftest', 'فحص «خريطة واحدة» بيمسك رجوع الـindex والتكرار والـlastmod (fixture)', process.execPath, ['tools/sitemap/check-single.mjs', '--self-test']);
   runGuard('ru-pages', 'فحص صفحات روسيا', process.execPath, ['tools/ru/check.mjs']);
   runGuard('cron-timezone', 'كل وركفلو بوقت بيقول توقيته صريح (timezone أو تعليق UTC)', process.execPath, ['tools/workflows/cron-timezone.mjs']);
   runGuard('cron-timezone-selftest', 'فحص توقيت الكرون بيمسك وركفلو بلا توقيت معلن (fixture)', process.execPath, ['tools/workflows/cron-timezone.mjs', '--self-test']);
@@ -258,42 +257,18 @@ if (!PAGES_ONLY) {
   add('sitemap', 'الـ sitemap والصفحات متطابقين', details.length === 0, details);
 }
 
-/* ---------- ٦) الـ sitemap index ---------- */
+/* ---------- ٦) خريطة واحدة ---------- */
 {
   const details = [];
-  const indexPath = path.join(ROOT, 'sitemap-index.xml');
-  const mainPath = path.join(ROOT, 'sitemaps/main.xml');
-  const indexXml = fs.existsSync(indexPath) ? read(indexPath) : '';
-  const mainXml = fs.existsSync(mainPath) ? read(mainPath) : '';
-  const wantLoc = 'https://ramadankarym.github.io/sitemaps/main.xml';
-  const idxLocs = [...indexXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  if (!/<sitemapindex[\s>]/.test(indexXml)) details.push('sitemap-index.xml مش موجود أو جذره مش <sitemapindex>');
-  else {
-    if (!idxLocs.includes(wantLoc)) details.push(`sitemap-index.xml مش بيشاور على ${wantLoc} (لقيت: ${idxLocs.join(', ') || 'ولا حاجة'})`);
-    const outside = idxLocs.filter((u) => !/^https:\/\/ramadankarym\.github\.io\/sitemaps\/[a-z0-9-]+\.xml$/.test(u));
-    if (outside.length) details.push(`لينك في الـindex بره /sitemaps/*.xml: ${outside.join(', ')}`);
+  const out = spawnSync(process.execPath, ['tools/sitemap/check-single.mjs'], {cwd: ROOT, encoding: 'utf8'});
+  if (out.status !== 0) {
+    for (const l of String(out.stdout || '').split('\n')) {
+      const m = l.match(/^\s*✗\s+(.*)$/);
+      if (m && !/^خريطة واحدة/.test(m[1])) details.push(m[1]);
+    }
+    if (!details.length) details.push('tools/sitemap/check-single.mjs رجع فشل من غير تفاصيل');
   }
-  if (!mainXml) details.push('sitemaps/main.xml مش موجود');
-  else if (mainXml !== read(sitemapPath)) details.push('sitemaps/main.xml مختلف عن sitemap.xml — شغّل node tools/sitemap/sync.mjs');
-  const robots = read(path.join(ROOT, 'robots.txt'));
-  for (const sm of ['sitemap.xml', 'sitemap-index.xml']) {
-    const re = new RegExp(`^Sitemap: https://ramadankarym\\.github\\.io/${sm.replace('.', '\\.')}$`, 'm');
-    if (!re.test(robots)) details.push(`robots.txt مش بيشاور على ${sm}`);
-  }
-  if (/sitemap-test/.test(robots) || /sitemap-test\.xml/.test(indexXml)) details.push('في إشارة لـ sitemap-test.xml — الملف ده اتشال ومش المفروض يرجع');
-  const strays = fs.readdirSync(ROOT).filter((f) => /^sitemap.*\.xml$/i.test(f) && !['sitemap.xml', 'sitemap-index.xml'].includes(f));
-  if (strays.length) details.push(`ملفات sitemap زايدة في الجذر: ${strays.join(', ')} — شيلها، جوجل بيلاقيها ويدوّر عليها`);
-  /* خريطة واحدة هي الحقيقة. أي XML في /sitemaps/ لازم يكون متسجّل هنا بمسوّغ مكتوب،
-     ولو مش متسجّل الفحص بيفشل. السبب: ٣٠ ديسمبر ٢٠٢٦ اتنزلت خريطة تجربة (٣ لينكات)
-     وخريطة أولوية (٤٠ لينك) وفضلوا لايف بعد ما التجربة خلصت، فبقى للموقع أكتر من
-     حقيقة واحدة وأي حد بيقارن بيتلخبط. لو احتجت خريطة تانية، سجّلها هنا واكتب ليه. */
-  const SITEMAP_FILES = new Map([
-    ['main.xml', 'نسخة مطابقة بايت ببايت من sitemap.xml، وsitemap-index.xml بيشاور عليها (tools/sitemap/sync.mjs)'],
-  ]);
-  const extraMaps = fs.readdirSync(path.join(ROOT, 'sitemaps'))
-    .filter((f) => f.endsWith('.xml') && !SITEMAP_FILES.has(f));
-  if (extraMaps.length) details.push(`ملفات XML في /sitemaps/ مش متسجّلة بمسوّغ: ${extraMaps.join(', ')} — شيلها، أو سجّلها في SITEMAP_FILES بمسوّغ مكتوب`);
-  add('sitemap-index', 'الـ sitemap index بيشاور على sitemaps/main.xml ومتزامن مع sitemap.xml', details.length === 0, details);
+  add('sitemap-single', 'خريطة واحدة: sitemap.xml بس، سطر Sitemap واحد في robots.txt، وبلا lastmod', details.length === 0, details);
 }
 
 /* ---------- ٧) robots.txt لازم يوصل لملف حقيقي (بند ٦٧) ---------- */

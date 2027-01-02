@@ -60,8 +60,10 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Refresh sitemap lastmod from git history
-        run: node tools/sitemap/lastmod.mjs && node tools/sitemap/build.mjs
+      # الخريطة ملف واحد بلا lastmod (٢ يناير ٢٠٢٧): المولّد بيتأكد من الترتيب
+      # وبيمسك أي تكرار، ومبيلمسش تواريخ — الصفحات بتتغير كل يوم بالرندر.
+      - name: Check the single sitemap
+        run: node tools/sitemap/build.mjs --check
 
       - name: Render today's numbers into the HTML
         env:
