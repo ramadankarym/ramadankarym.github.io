@@ -1,0 +1,198 @@
+{
+  "verdict": "PASS",
+  "checked_at": "2027-01-02T05:03:15+02:00",
+  "gate_version": {
+    "sha256": "f27212770bd3cb72",
+    "commit": "7556efeb",
+    "label": "gate.py@7556efeb+f27212770bd3cb72"
+  },
+  "checks": 37,
+  "red": [],
+  "results": [
+    {
+      "code": "manifest",
+      "ok": true,
+      "title": "الباقة فيها مانيفست كامل"
+    },
+    {
+      "code": "clipsrc",
+      "ok": true,
+      "title": "مصدر كل لقطة مسجّل"
+    },
+    {
+      "code": "files",
+      "ok": true,
+      "title": "ملفات الباقة وبصماتها"
+    },
+    {
+      "code": "pkgdate",
+      "ok": true,
+      "title": "تاريخ الباقة من publish_at ومطابقته لاسم المجلد"
+    },
+    {
+      "code": "pkgage",
+      "ok": true,
+      "title": "عمر الباقة"
+    },
+    {
+      "code": "pkgshape",
+      "ok": true,
+      "title": "شكل الباقة المعلن ومطابقته للملفات"
+    },
+    {
+      "code": "screen_text",
+      "ok": true,
+      "title": "نص الشاشة مقابل الأصل"
+    },
+    {
+      "code": "props",
+      "ok": true,
+      "title": "props الصورة (ممنوع الخمر)"
+    },
+    {
+      "code": "timeofday",
+      "ok": true,
+      "title": "وقت الصورة = وقت السطر"
+    },
+    {
+      "code": "script_rules",
+      "ok": true,
+      "title": "قواعد كتابة الريلز + البند ٦"
+    },
+    {
+      "code": "text_lead",
+      "ok": true,
+      "title": "المكتوب يقع على الكلمة (٠٫٠)"
+    },
+    {
+      "code": "format_rules",
+      "ok": true,
+      "title": "قواعد الفورمات (١٢–٢٠ ث · سطرين · حركة)"
+    },
+    {
+      "code": "voice_labels",
+      "ok": true,
+      "title": "التسميات والكريدت مش منطوقة"
+    },
+    {
+      "code": "group_rule",
+      "ok": true,
+      "title": "بوست الجروب نص من غير صورة"
+    },
+    {
+      "code": "design_link",
+      "ok": true,
+      "title": "لينك التصميم جذر الموقع"
+    },
+    {
+      "code": "end_link",
+      "ok": true,
+      "title": "لينك النهاية ذهبي تحت الختام"
+    },
+    {
+      "code": "coverage",
+      "ok": true,
+      "title": "تغطية التوقيع لكل ملف"
+    },
+    {
+      "code": "numbers",
+      "ok": true,
+      "title": "الأرقام والعدّاد"
+    },
+    {
+      "code": "dates",
+      "ok": true,
+      "title": "التواريخ"
+    },
+    {
+      "code": "captions",
+      "ok": true,
+      "title": "كابشنات الباقة (كل ملف)"
+    },
+    {
+      "code": "captiondecl",
+      "ok": true,
+      "title": "إعلان الكابشنات (شكل + تغطية)"
+    },
+    {
+      "code": "pkgconfig",
+      "ok": true,
+      "title": "مفيش إعدادات بوابة جوه الباقة"
+    },
+    {
+      "code": "charset",
+      "ok": true,
+      "title": "حروف عربية سليمة (مفيش فارسي/أوردو)"
+    },
+    {
+      "code": "logo",
+      "ok": true,
+      "title": "لوجو واحد في كل فريم"
+    },
+    {
+      "code": "audio",
+      "ok": true,
+      "title": "الصوت: مفيش موسيقى آلية + كل مصدر مرخّص"
+    },
+    {
+      "code": "pace",
+      "ok": true,
+      "title": "سرعة الصوت مقابل المرجع"
+    },
+    {
+      "code": "sync",
+      "ok": true,
+      "title": "تزامن الصوت مع الصورة"
+    },
+    {
+      "code": "signoff",
+      "ok": true,
+      "title": "توقيع التدقيق اللغوي/النطق"
+    },
+    {
+      "code": "voicesign",
+      "ok": true,
+      "title": "توقيع وكيل النطق (نطق + سرعة)"
+    },
+    {
+      "code": "refnums",
+      "ok": true,
+      "title": "أرقام الإسناد المنطوقة"
+    },
+    {
+      "code": "attribution",
+      "ok": true,
+      "title": "نسبة دينية على نص متحقق"
+    },
+    {
+      "code": "reelcaption",
+      "ok": true,
+      "title": "طول كابشن الريل (≥ ١٥٠ حرف)"
+    },
+    {
+      "code": "endhold",
+      "ok": true,
+      "title": "ثبات كارت النهاية (≥ ١٫٩ ث)"
+    },
+    {
+      "code": "caplimit",
+      "ok": true,
+      "title": "حد طول الكابشن حسب المنصة"
+    },
+    {
+      "code": "slotcaptions",
+      "ok": true,
+      "title": "كابشن لكل سلوت معلن (الجروب وواتساب + كل منصة)"
+    },
+    {
+      "code": "bloglink",
+      "ok": true,
+      "title": "سطر المدونة في وسط بلوك اللينكات"
+    },
+    {
+      "code": "errorlog",
+      "ok": true,
+      "title": "تغطية سجل الأخطاء"
+    }
+  ]
+}
