@@ -47,14 +47,20 @@ END_CARD_FROM = 0.62             # بعد كده كارت الختام
 STATIC_TOL = 8.0                 # فرق灰度 أقل من كده = البكسل ثابت
 STATIC_SHARE = 0.90              # نسبة الفريمات اللي البكسل ثابت فيها
 DETAIL_MIN = 10.0                # لازم حواف/نص — اللون السادة مش عنصر
+ROW_DENSITY = 0.02            # نسبة عرض الفريم اللي لازم تكون ثابتة في الصف
+PLATE_RUN = 0.22              # امتداد أفقي متصل ≥ ٢٢٪ من العرض = بلاطة مش نص
 MIN_AREA = 0.004                 # أصغر بلاكة نعتبرها (نسبة من مساحة الفريم)
 MAX_AREA = 0.12
 MIN_W_SHARE = 0.10
 MIN_H_SHARE = 0.015
 
 
-def static_detail_regions(frames):
-    """عناصر ثابتة فيها تفاصيل: (box, area, cy, h_share)."""
+def static_bands(frames):
+    """شرايط أفقية ثابتة فيها تفاصيل، وقياس أطول امتداد أفقي متصل في كل شريط.
+
+    الفكرة: شارة القالب نص — أطول امتداد متصل فيها بعرض كلمة. البلاطة/الشريحة
+    (زي بادج العدّاد اللي حمادة رفضه) خلفيتها سادة فامتدادها بياخد عرض الفريم.
+    """
     if len(frames) < 4:
         return []
     st = np.stack([np.asarray(f.convert('L'), dtype=np.float32) for f in frames])
@@ -66,52 +72,40 @@ def static_detail_regions(frames):
     if not mask.any():
         return []
     h, w = mask.shape
-    k = 6
-    hh, ww = h // k, w // k
-    small = np.zeros((hh, ww), bool)
-    for dy in range(k):
-        for dx in range(k):
-            small |= mask[dy:dy + hh * k:k, dx:dx + ww * k:k]
-    dil = small.copy()
-    for _ in range(2):
-        d = dil.copy()
-        d[1:, :] |= dil[:-1, :]
-        d[:-1, :] |= dil[1:, :]
-        d[:, 1:] |= dil[:, :-1]
-        d[:, :-1] |= dil[:, 1:]
-        dil = d
-    seen = np.zeros_like(dil)
-    out = []
-    for y0 in range(hh):
-        for x0 in range(ww):
-            if not dil[y0, x0] or seen[y0, x0]:
-                continue
-            q = deque([(y0, x0)])
-            seen[y0, x0] = True
-            n = 0
-            xs = []
-            ys = []
-            while q:
-                y, x = q.popleft()
-                n += 1
-                xs.append(x)
-                ys.append(y)
-                for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    ny, nx = y + dy, x + dx
-                    if 0 <= ny < hh and 0 <= nx < ww and dil[ny, nx] and not seen[ny, nx]:
-                        seen[ny, nx] = True
-                        q.append((ny, nx))
-            area = n * k * k / float(h * w)
-            bw = (max(xs) + 1 - min(xs)) * k
-            bh = (max(ys) + 1 - min(ys)) * k
-            if (MIN_AREA <= area <= MAX_AREA and bw >= MIN_W_SHARE * w
-                    and bh >= MIN_H_SHARE * h):
-                out.append({'box': [int(min(xs) * k), int(min(ys) * k), int(bw), int(bh)],
-                            'area': round(area, 4),
-                            'h_share': round(bh / float(h), 4),
-                            'cy': round((min(ys) + max(ys) + 1) * k / 2.0 / h, 3)})
-    out.sort(key=lambda r: -r['area'])
-    return out
+    dens = mask.sum(axis=1) / float(w)
+    hot = dens >= ROW_DENSITY
+    bands = []
+    r = 0
+    while r < h:
+        if not hot[r]:
+            r += 1
+            continue
+        r0 = r
+        while r + 1 < h and (hot[r + 1] or (r + 2 < h and hot[r + 2])):
+            r += 1
+        r1 = r
+        r += 1
+        if (r1 - r0 + 1) < MIN_H_SHARE * h:
+            continue
+        band = mask[r0:r1 + 1]
+        solid_band = stable[r0:r1 + 1]
+        cols = np.where(band.any(axis=0))[0]
+        if len(cols) < 2:
+            continue
+        x0, x1 = int(cols.min()), int(cols.max()) + 1
+        best = 0
+        for row in solid_band:
+            run = 0
+            for v in row:
+                run = run + 1 if v else 0
+                if run > best:
+                    best = run
+        bands.append({'box': [x0, int(r0), int(x1 - x0), int(r1 - r0 + 1)],
+                      'area': round(float(band.sum()) / (h * w), 4),
+                      'h_share': round((r1 - r0 + 1) / float(h), 4),
+                      'run_share': round(best / float(w), 3),
+                      'cy': round((r0 + r1 + 1) / 2.0 / h, 3)})
+    return bands
 
 
 def allowed(region):
@@ -132,9 +126,10 @@ def allowed(region):
 def analyse(frames):
     n = len(frames)
     body = frames[int(n * SKIP_INTRO):max(4, int(n * END_CARD_FROM))]
-    regions = static_detail_regions(body)
+    regions = static_bands(body)
     stray = [r for r in regions
-             if UPPER_BAND[0] <= r['cy'] <= UPPER_BAND[1] and not allowed(r)]
+             if UPPER_BAND[0] <= r['cy'] <= UPPER_BAND[1]
+             and not allowed(r) and r['run_share'] >= PLATE_RUN]
     res = {'frames': n, 'body_frames': len(body), 'regions': regions,
            'stray': stray, 'verdict': None, 'reason': None}
     if stray:
@@ -266,6 +261,15 @@ if __name__ == '__main__':
 # اللي بيشتغل: ثابت + فيه حواف (STATIC_TOL/DETAIL_MIN) بيلاقي البلاطة عند
 # y≈16% بارتفاع ٥٫٦٪ ومساحة ١٫٤٪. المشكلة إن التجميع (k=6 + dilate×2) بيسحبها
 # جوّه عنصر اللوجو الكبير، فبتعدّي كأنها مسموحة.
+#
+# المحاولة الحالية (٥): تحليل شرايط أفقية — الصف اللي فيه نسبة ثابتة كفاية
+# بيكوّن شريط، والقياس الفاصل هو «أطول امتداد أفقي متصل» (بلاطة = امتداد طويل،
+# نص = عرض كلمة). الحالة الحالية: الشريط اللي بيتلقط عند y≈16٪ ارتفاعه ١٫٧٪ بس،
+# والامتداد مش بيوصل العتبة، فبيلاقي البلاطة وبيعدّيها.
+#
+# اللي لسه: الشريط بيتقطّع لأن الماسك بيطلب «ثابت + فيه حواف»، وجوّه البلاطة
+# سادة (مفيش حواف) فالصفوف بتطلع خفيفة. الحل: حساب كثافة الشريط على `stable`
+# لوحده، والحواف تتطلب بس على حدود الشريط مش جوّه.
 #
 # الخطوة الصح للرن الجاي: من غير dilate خالص، وتجميع بالجوار (≤ ١٢px) بدل
 # التمديد، وبعدها قرار على أساس: هل العنصر جوه خانة الشارة وارتفاعه ≤ ٧٢px
