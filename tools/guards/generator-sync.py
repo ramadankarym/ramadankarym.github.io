@@ -156,12 +156,16 @@ def self_test():
         if not caught2:
             return 1
         ok += 1
-        # (٤) الخريطة: لو مولّد الخريطة ما اشتغلش، sitemap.xml هيفضل زي ما هو —
-        # فبنحذف main.xml من النسخة ونشوف هل الحارس بيمسك إن مولّد الخريطة مش بيكتبه
-        os.remove(os.path.join(tree, 'sitemaps', 'main.xml'))
+        # (٤) الخريطة: ملف واحد بس (sitemap.xml) من ٢ يناير ٢٠٢٧ — لو حد كتب فيه
+        # بإيده (لينك زيادة)، المقارنة لازم تمسكها
+        sm = os.path.join(tree, 'sitemap.xml')
+        with open(sm, encoding='utf-8') as f:
+            smbody = f.read()
+        with open(sm, 'w', encoding='utf-8') as f:
+            f.write(smbody.replace('</urlset>', '  <url>\n    <loc>https://ramadankarym.github.io/</loc>\n  </url>\n</urlset>'))
         diffs = compare(tree, ROOT)
-        caught3 = any(rel == os.path.join('sitemaps', 'main.xml') for rel, _ in diffs)
-        print(f'{f"✓" if caught3 else "✗"} خريطة ناقصة (sitemaps/main.xml) اتكشفت')
+        caught3 = any(rel == os.path.join('sitemap.xml') for rel, _ in diffs)
+        print(f'{f"✓" if caught3 else "✗"} تعديل بإيد في sitemap.xml اتكشف')
         if not caught3:
             return 1
         ok += 1
