@@ -1329,32 +1329,45 @@ case("لينك تحقق واحد = مرفوض", False,
 
 
 # ---- المدفع بيضرب (قاعدة حمادة، ٢ يناير ٢٠٢٧) ----
+# الأرقام دي مش تقديرية: مقياس فعلي على deliveries/2027-01-01-daily/reel_tiktok_coverfirst.mp4
+# — فريم نضيف عند ٩٫٠٠ث: فم ١٠١٫٥ · تباين ٣٥٫٧ · فريم الذروة عند ٩٫٢٠ث: فم ٢٢٦٫٧ · تباين ٣٩٫٧.
 
 def _cannon_manifest(**over):
     m = dict(BASE)
     m["assets"] = {"reel": True, "card": True}
     m["files"] = [{"kind": "video", "path": "reel.mp4"},
                   {"kind": "audio", "path": "cannon_boom.wav"}]
-    ec = {"cannon_fired": True, "cannon_flash_sec": 0.4, "cannon_sound": "cannon_boom.wav"}
+    ec = {"cannon_fired": True, "cannon_flash_sec": 9.2, "cannon_sound": "cannon_boom.wav"}
     ec.update(over)
     m["end_card"] = ec
     return m
 
 
-case("ريل والمدفع معلن صح (ومضة + صوت في files[]) = PASS", True,
-     lambda: gate.check_cannon(Path("."), _cannon_manifest()).ok)
+# الحكم البكسلي وحده (من غير ملفات) — دي الأرقام اللي بتحدد كل ريل.
+case("ضربة معتمدة: ٢٢٦٫٧ على ١٠١٫٥ وتباين ١١١٪ = PASS", True,
+     lambda: gate._cannon_verdict(226.7, 101.5, 39.7, 35.7)[0])
+
+case("لمعان ١٢٠ (تحت ١٥٠ وتحت ١٫٦×) = FAIL", False,
+     lambda: gate._cannon_verdict(120.0, 101.5, 39.7, 35.7)[0])
+
+case("لمعان ١٦٠ بس النسبة ١٫٥٨× = FAIL (الاتنين لازم يعدّوا)", False,
+     lambda: gate._cannon_verdict(160.0, 101.5, 39.7, 35.7)[0])
+
+case("لمعان ١٤٠ على أرضية ٦٠ (٢٫٣٣×) بس تحت ١٥٠ = FAIL", False,
+     lambda: gate._cannon_verdict(140.0, 60.0, 39.7, 35.7)[0])
+
+case("فلير مغطي: فم ٢٢٦٫٧ بس التباين ٣٢٪ = FAIL (غطّى اللوجو)", False,
+     lambda: gate._cannon_verdict(226.7, 101.5, 11.6, 35.7)[0])
+
+# الإعلان
+case("ريل وcannon_fired = false = FAIL", False,
+     lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_fired=False)).ok)
 
 case("ريل من غير end_card خالص = FAIL", False,
      lambda: gate.check_cannon(Path("."), {**dict(BASE), "assets": {"reel": True}}).ok)
 
-case("ريل وcannon_fired = false = FAIL", False,
-     lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_fired=False)).ok)
-
-case("ريل ومفيش cannon_flash_sec = FAIL", False,
+case("ريل ومفيش cannon_flash_sec (لحظة الضربة) = FAIL", False,
      lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_flash_sec=None)).ok)
-
-case("ريل وومضة طويلة ٣ ثواني = FAIL (مش ومضة قصيرة)", False,
-     lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_flash_sec=3)).ok)
 
 case("ريل وصوت الضربة مش معلن في files[] = FAIL", False,
      lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_sound="boom.wav")).ok)

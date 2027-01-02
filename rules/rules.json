@@ -938,7 +938,15 @@
           }
         },
         {
-          "text": "الإعلان في المانيفست: end_card.cannon_fired = true · end_card.cannon_flash_sec رقم بين ٠٫١ و١٫٥ · end_card.cannon_sound مسار ملف صوت معلن في files[].",
+          "text": "الإعلان: end_card.cannon_fired = true · end_card.cannon_flash_sec = لحظة الضربة بالثانية من أول الريل · end_card.cannon_sound = ملف صوت معلن في files[].",
+          "source": "المدفع",
+          "enforced_by": {
+            "gate": "gate:check_cannon",
+            "mode": "blocks"
+          }
+        },
+        {
+          "text": "الفحص البكسلي: نافذة ٤٠×٤٠ حوالين فم المدفع من tools/reel/templates/logo-muzzle.json — لمعان ≥ ١٥٠ و≥ ١٫٦× الفريم النضيف اللي قبله، وتباين الفريم ≥ ٨٥٪ من النضيف.",
           "source": "المدفع",
           "enforced_by": {
             "gate": "gate:check_cannon",
