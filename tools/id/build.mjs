@@ -91,7 +91,7 @@ addEventListener('load',function(){setTimeout(go,2500)})}catch(e){}})();
 const langMenu = (selfPath) => `<span class="lang-switch"><button class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Bahasa"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg><span>Bahasa Indonesia</span></button><span class="lang-menu" role="menu" hidden><a role="menuitem" href="${selfPath}" hreflang="id" lang="id" aria-current="page">Bahasa Indonesia</a><a role="menuitem" href="/" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="/en/" hreflang="en" lang="en">English</a><a role="menuitem" href="/ru/" hreflang="ru" lang="ru">Русский</a></span></span>`;
 
 const TOP = (home, selfPath) => `<div class="top">
-  <a class="brand" href="${home}"><img src="${home === './' ? '../' : '../../'}2-logo-full-320.webp" width="46" height="46" alt="" decoding="async"><b class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</b></a>
+  <a class="brand" href="${home}"><img src="${home === './' ? '../' : '../../'}2-logo-full-320.webp" width="46" height="46" alt="Ramadan Kareem" decoding="async"><b class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</b></a>
   ${langMenu(selfPath)}
 </div>`;
 
@@ -99,7 +99,7 @@ const TOP = (home, selfPath) => `<div class="top">
 const SKY = (root) => `<div class="stars" aria-hidden="true"></div>
 <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="sky-art" aria-hidden="true">
-  <img class="crescent" src="${root}brand/assets/crescent/crescent.svg" width="92" height="92" alt="">
+  <img class="crescent" src="${root}brand/assets/crescent/crescent.svg" width="92" height="92" alt="" aria-hidden="true">
   <div class="lantern lantern-left"><span class="lantern-cap"></span><span class="lantern-glass"></span><span class="lantern-base"></span></div>
   <div class="lantern lantern-right"><span class="lantern-cap"></span><span class="lantern-glass"></span><span class="lantern-base"></span></div>
 </div>`;
@@ -136,7 +136,7 @@ const ORNAMENTS = `<span class="orn orn-a" aria-hidden="true"><svg viewBox="0 0 
 
 const FOOTER = `<footer>
   <p>© <span class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</span> · Ramadan Kareem</p>
-  <p>Gratis, tanpa akun dan tanpa iklan. <a href="/en/privacy/">Privasi</a> · <a href="/en/terms/">Ketentuan</a> · <a href="/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/" hreflang="en" lang="en">English</a></p>
+  <p>Gratis, tanpa akun dan tanpa iklan. <a href="/en/privacy/">Privasi</a> · <a href="/en/terms/">Ketentuan</a> &middot; <a href="https://ramadankareem2027.blogspot.com/" target="_blank" rel="noopener">Blog</a> · <a href="/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/" hreflang="en" lang="en">English</a></p>
 </footer>`;
 
 function bodyAttrs(city) {
@@ -169,6 +169,7 @@ function hubPage() {
 <html lang="id" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark"><style>html{background:#071b17;color-scheme:dark}body{background:#071b17}</style>
 ${GA}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b17">
@@ -192,7 +193,7 @@ ${bodyAttrs(CITIES[0])}
 ${SKY('../')}
 ${TOP('./', '/id/')}
 <div class="hero-inner">
-  <p class="eyebrow"><img class="moon-ico" src="../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">Menuju Ramadan 1448 H</p>
+  <p class="eyebrow"><img class="moon-ico" src="../brand/assets/crescent/crescent.svg" width="17" height="17" alt="" aria-hidden="true">Menuju Ramadan 1448 H</p>
   <h1>Ramadan 2027 berapa hari lagi?</h1>
   <p class="sub">Hitung mundurnya, lalu lihat jadwal salat dan imsakiyah kotamu.</p>
 ${TIMER}
@@ -228,6 +229,7 @@ ${FOOTER}
 <script src="id-page.js?v=${V}" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
 ${GOAT}
+<script src="../cannon-fx.js" defer></script>
 </body>
 </html>
 `;
@@ -264,6 +266,7 @@ function cityPage(city) {
 <html lang="id" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark"><style>html{background:#071b17;color-scheme:dark}body{background:#071b17}</style>
 ${GA}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b17">
@@ -291,7 +294,7 @@ ${bodyAttrs(city)}
 ${SKY('../../')}
 ${TOP('../', '/id/' + city.slug + '/')}
 <div class="hero-inner">
-  <p class="eyebrow"><img class="moon-ico" src="../../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">Ramadan 2027 · ${city.name}</p>
+  <p class="eyebrow"><img class="moon-ico" src="../../brand/assets/crescent/crescent.svg" width="17" height="17" alt="" aria-hidden="true">Ramadan 2027 · ${city.name}</p>
   <h1>${city.hold ? `Jadwal Salat ${city.name} Belum Diterbitkan` : `Imsakiyah Ramadan 2027 di ${city.name}`}</h1>
 ${city.hold ? '<p class="sub">Jadwal salat dan imsakiyah kota ini belum diterbitkan.</p>' : `<p class="sub">Jadwal salat, imsak, dan iftar untuk 30 hari.</p>
 ${TIMER}
@@ -338,6 +341,7 @@ ${FOOTER}
 <script src="../id-page.js?v=${V}" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
 ${GOAT}
+<script src="../../cannon-fx.js" defer></script>
 </body>
 </html>
 `;
@@ -355,14 +359,4 @@ console.log('halaman Indonesia:');
 write('id/index.html', hubPage());
 for (const c of CITIES) write(`id/${c.slug}/index.html`, cityPage(c));
 
-/* ---------- sitemap: ganti blok /id/ ---------- */
-const smPath = path.join(ROOT, 'sitemap.xml');
-let sm = fs.readFileSync(smPath, 'utf8');
-const urls = ['/id/', ...LIVE.map((c) => `/id/${c.slug}/`)];
-sm = sm.replace(/\n  <url>\n    <loc>https:\/\/ramadankarym\.github\.io\/id\/[\s\S]*?<\/url>/g, '');
-const block = urls.map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${LAST_MOD}</lastmod>\n  </url>`).join('\n');
-if (!sm.includes('</urlset>')) throw new Error('sitemap.xml tidak lengkap');
-sm = sm.replace('</urlset>', block + '\n</urlset>');
-fs.writeFileSync(smPath, sm);
-console.log(`sitemap: ${urls.length} URL /id/ ditulis`);
 console.log(`Ramadan: ${FIRST.d} ${BULAN[FIRST.m - 1]} ${FIRST.y} (${HARI[FIRST.dow]}) – ${LAST.d} ${BULAN[LAST.m - 1]} ${LAST.y}`);

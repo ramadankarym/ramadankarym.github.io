@@ -65,7 +65,7 @@ const LAST = DAYS[DAYS.length - 1];
 const langMenu = (selfPath) => `<span class="lang-switch"><button class="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Язык"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.7 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.7-3.6-9S9.6 5.6 12 3z"/></svg><span>Русский</span></button><span class="lang-menu" role="menu" hidden><a role="menuitem" href="${selfPath}" hreflang="ru" lang="ru" aria-current="page">Русский</a><a role="menuitem" href="/" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="/en/" hreflang="en" lang="en">English</a><a role="menuitem" href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></span></span>`;
 
 const TOP = (home, selfPath) => `<div class="top">
-  <a class="brand" href="${home}"><img src="${home === './' ? '../' : '../../'}2-logo-full-320.webp" width="46" height="46" alt="" decoding="async"><b class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</b></a>
+  <a class="brand" href="${home}"><img src="${home === './' ? '../' : '../../'}2-logo-full-320.webp" width="46" height="46" alt="Ramadan Kareem" decoding="async"><b class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</b></a>
   ${langMenu(selfPath)}
 </div>`;
 
@@ -73,7 +73,7 @@ const TOP = (home, selfPath) => `<div class="top">
 const SKY = (root) => `<div class="stars" aria-hidden="true"></div>
 <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="sky-art" aria-hidden="true">
-  <img class="crescent" src="${root}brand/assets/crescent/crescent.svg" width="92" height="92" alt="">
+  <img class="crescent" src="${root}brand/assets/crescent/crescent.svg" width="92" height="92" alt="" aria-hidden="true">
   <div class="lantern lantern-left"><span class="lantern-cap"></span><span class="lantern-glass"></span><span class="lantern-base"></span></div>
   <div class="lantern lantern-right"><span class="lantern-cap"></span><span class="lantern-glass"></span><span class="lantern-base"></span></div>
 </div>`;
@@ -124,7 +124,7 @@ const FOLLOW = `<nav class="follow" aria-label="Мы в соцсетях">
 
 const FOOTER = `<footer>
   <p>© <span class="rk-wordmark" lang="ar" dir="rtl">رمضان كريم</span> · Ramadan Kareem</p>
-  <p>Бесплатно, без аккаунта и без рекламы. <a href="/en/privacy/">Приватность</a> · <a href="/en/terms/">Условия</a> · <a href="/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></p>
+  <p>Бесплатно, без аккаунта и без рекламы. <a href="/en/privacy/">Приватность</a> · <a href="/en/terms/">Условия</a> &middot; <a href="https://ramadankareem2027.blogspot.com/" target="_blank" rel="noopener">Blog</a> · <a href="/" hreflang="ar" lang="ar">العربية</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></p>
 </footer>`;
 
 const METHOD_LINE = {
@@ -164,6 +164,16 @@ function hubPage() {
 <html lang="ru" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark"><style>html{background:#071b17;color-scheme:dark}body{background:#071b17}</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QSDY2V3R1E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-QSDY2V3R1E');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b17">
 <title>${esc(title)}</title>
@@ -186,7 +196,7 @@ ${bodyAttrs(CITIES[0])}
 ${SKY('../')}
 ${TOP('./', '/ru/')}
 <div class="hero-inner">
-  <p class="eyebrow"><img class="moon-ico" src="../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">До Рамадана 1448 г. х.</p>
+  <p class="eyebrow"><img class="moon-ico" src="../brand/assets/crescent/crescent.svg" width="17" height="17" alt="" aria-hidden="true">До Рамадана 1448 г. х.</p>
   <h1>Сколько дней до Рамадана?</h1>
   <p class="sub">Счётчик, время намаза и расписание на месяц для вашего города.</p>
 ${TIMER}
@@ -222,7 +232,8 @@ ${FOOTER}
 <script src="salat.js?v=${V}"></script>
 <script src="ru-page.js?v=${V}" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
-<script src="/gc.js?v=1" defer></script>
+  <script src="/gc.js?v=1" defer></script>
+<script src="../cannon-fx.js" defer></script>
 </body>
 </html>
 `;
@@ -254,6 +265,16 @@ function cityPage(city) {
 <html lang="ru" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark"><style>html{background:#071b17;color-scheme:dark}body{background:#071b17}</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QSDY2V3R1E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-QSDY2V3R1E');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b17">
 <title>${esc(title)}</title>
@@ -275,7 +296,7 @@ ${bodyAttrs(city)}
 ${SKY('../../')}
 ${TOP('../', '/ru/' + city.slug + '/')}
 <div class="hero-inner">
-  <p class="eyebrow"><img class="moon-ico" src="../../brand/assets/crescent/crescent.svg" width="17" height="17" alt="">Рамадан 2027 · ${city.name}</p>
+  <p class="eyebrow"><img class="moon-ico" src="../../brand/assets/crescent/crescent.svg" width="17" height="17" alt="" aria-hidden="true">Рамадан 2027 · ${city.name}</p>
   <h1>Расписание Рамадана 2027 в городе ${city.name}</h1>
   <p class="sub">Время намаза и все 30 дней месяца.</p>
 ${TIMER}
@@ -318,7 +339,8 @@ ${FOOTER}
 <script src="../salat.js?v=${V}"></script>
 <script src="../ru-page.js?v=${V}" defer></script>
 <script src="https://ramadankarym.github.io/share-wa.js?v=2" defer></script>
-<script src="/gc.js?v=1" defer></script>
+  <script src="/gc.js?v=1" defer></script>
+<script src="../../cannon-fx.js" defer></script>
 </body>
 </html>
 `;
@@ -336,14 +358,4 @@ console.log('русские страницы:');
 write('ru/index.html', hubPage());
 for (const c of CITIES) write(`ru/${c.slug}/index.html`, cityPage(c));
 
-/* ---------- sitemap: блок /ru/ ---------- */
-const smPath = path.join(ROOT, 'sitemap.xml');
-let sm = fs.readFileSync(smPath, 'utf8');
-const urls = ['/ru/', ...CITIES.map((c) => `/ru/${c.slug}/`)];
-sm = sm.replace(/\n  <url>\n    <loc>https:\/\/ramadankarym\.github\.io\/ru\/[\s\S]*?<\/url>/g, '');
-const block = urls.map((u) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${LAST_MOD}</lastmod>\n  </url>`).join('\n');
-if (!sm.includes('</urlset>')) throw new Error('sitemap.xml неполный');
-sm = sm.replace('</urlset>', block + '\n</urlset>');
-fs.writeFileSync(smPath, sm);
-console.log(`sitemap: ${urls.length} адресов /ru/ записано`);
 console.log(`Рамадан: ${FIRST.d} ${MON[FIRST.m - 1]} ${FIRST.y} (${DOW[FIRST.dow]}) – ${LAST.d} ${MON[LAST.m - 1]} ${LAST.y}`);
