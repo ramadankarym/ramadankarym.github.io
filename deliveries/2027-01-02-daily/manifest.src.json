@@ -145,10 +145,10 @@
     },
     "delivery": {
       "agent": "Instinct (content)",
-      "at": "2027-01-02T05:02:00+02:00",
-      "note": "بصمات كل ملفات الباقة كما ولّدها assemble.mjs",
+      "at": "2027-01-02T05:04:00+02:00",
+      "note": "بصمات كل ملفات الباقة كما ولّدها assemble.mjs (بعد آخر رندر)",
       "sha_0": "b2fa24bb88dd4ac2c7749582fb6127f8dba3417d4d96669cb34f0ddb73339f57",
-      "sha_1": "59c06895b459e6db43abb8c7c2a97a9f88fc940314ad023d14635d3f1586b27c",
+      "sha_1": "051e63f3e11b2448a4f13a328598a9a5f93cdb7ffe16638105e87bfef87496dd",
       "sha_2": "299a7daf134d10296ea40f237a7dcd00c739bf1d91b6e91e6f8625525ff70ced",
       "sha_3": "b18406c6a5004ba8caac4af8283e606cfc1e39c3cb6e35b121a3926c7ed43cb8",
       "sha_4": "c4b4dde27b79959fc132d1cd363775dd2418ae443ddd60cdfa8a163cc9fea2f0"
