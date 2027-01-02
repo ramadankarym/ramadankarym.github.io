@@ -169,8 +169,12 @@ def main():
 
     # طبقات النص لكل مشهد + تحقق المسافة ٤٠ بكسل عن أي زخرفة
     layers = [build_layers(i, W, H, K) for i in range(len(SCENES))]
+    # سجل النص بيتكتب في **كل** تشغيل، مش في وضع منفصل.
+    # الحكاية (٢ يناير ٢٠٢٧): الوضع كان `TEXT_ONLY=1` بس، فباقة ٢ يناير طلعت
+    # من غير drawn_text.json — والبوابة عدّت «مفيش حاجة تتقارن»، يعني مقارنة
+    # المكتوب بالمصدر كانت واقفة والباقة خضرا. السجل بيتكتب دلوقتي قبل أي رندر.
+    st.dump(os.path.splitext(outp)[0] + '_drawn_%s.json' % size)
     if os.environ.get('TEXT_ONLY'):
-        st.dump(os.path.splitext(outp)[0] + '_drawn_%s.json' % size)
         return
     for i, ls in enumerate(layers):
         for (img, _x, y, _t) in ls:

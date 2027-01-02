@@ -1743,5 +1743,28 @@ case("slot بدل platform بيتقبل = PASS",
                              [{"slot": "tiktok", "caption_file": "cap_tt.txt"}]).ok)
 
 
+
+# ---- سجل النص إلزامي في كل باقة فيها ريل (٢ يناير ٢٠٢٧) ----
+def _reel_pkg(files=("reel.mp4",), date="2027-01-02"):
+    import tempfile as _tf
+    d = Path(_tf.mkdtemp(prefix="gate_st_%s_" % date)) / ("%s-daily" % date)
+    d.mkdir()
+    for f in files:
+        (d / f).write_bytes(b"x")
+    return d
+
+
+case("باقة ريل من غير screen_text ولا drawn_text = FAIL",
+     False, lambda: gate.check_screen_text(
+         _reel_pkg(), {"files": [{"path": "reel.mp4", "kind": "video"}]}).ok)
+case("باقة ريل قبل ٣٠ ديسمبر = مش منطبق (مش أحمر)",
+     True, lambda: gate.check_screen_text(
+         _reel_pkg(date="2026-12-20"),
+         {"files": [{"path": "reel.mp4", "kind": "video"}]}).ok)
+case("باقة صور من غير ريل = مش منطبق",
+     True, lambda: gate.check_screen_text(
+         _reel_pkg(files=("card.png",)),
+         {"files": [{"path": "card.png", "kind": "image"}]}).ok)
+
 if __name__ == "__main__":
     sys.exit(main())

@@ -1869,6 +1869,18 @@ def check_screen_text(pkg, manifest):
     declared = [_norm_screen(x) for x in (manifest.get("screen_text") or [])]
     by_asset = manifest.get("screen_text_by_asset") or {}
     if not declared and not by_asset:
+        # «مفيش نص معلن» ≠ «مفيش حاجة تتقارن». لو الباقة فيها ريل، فالمولّد
+        # المفروض يسجّل النص اللي رسمه؛ سجل فاضي = المولّد بينسى، مش الباقة نضيفة.
+        # (٢ يناير ٢٠٢٧: باقة ٢ يناير طلعت خضرا بمقارنة نص متوقفة.)
+        has_video = any(str(f.get("kind", "")).lower() == "video"
+                        for f in (manifest.get("files") or []))
+        pdate = package_date(pkg, manifest)
+        if has_video and (pdate is None or pdate >= SCREEN_TEXT_REQUIRED_FROM):
+            return Result("screen_text", "نص الشاشة مقابل الأصل", False,
+                          ["الباقة فيها ريل ومفيش screen_text ولا drawn_text.json — "
+                           "المولّد مرسمش سجل نص، فمقارنة المكتوب بالمصدر متوقفة"],
+                          fix="خلّي المولّد يكتب drawn_text.json في كل تشغيل، "
+                              "وبعدها assemble.mjs بيعلن screen_text منه")
         return Result("screen_text", "نص الشاشة مقابل الأصل", True,
                       ["مفيش screen_text معلن — مفيش حاجة تتقارن"])
 
