@@ -160,6 +160,17 @@
    "text": "#449 اتدمرج في main — 64e93220. الـhead الموقّع f7283313 · بند ٧٩ (التباين على الفريم كله) وبند ٨٠ (اختبار بيعدّي لسبب غلط) بقوا رسميين في السجل. بعد الدمج: preflight ٨٠/٨٠ على main.",
    "by": "حمادة (عن طريق Main)",
    "where": "main 64e93220 · #449"
+  },
+  {
+   "id": "2027-01-02-17",
+   "date": "2027-01-02",
+   "time": "٥:١٦ م",
+   "text": "صور الموقع: كل <img> لازم alt وصفي، والزخرفية بس alt=\"\" مع aria-hidden. جاء من تقرير Bing Webmaster «Alt attribute for images is missing — 2 instances».",
+   "by": "حمادة (عن طريق Main)",
+   "where": "tools/seo/img-alt.mjs · index.html · #451",
+   "covers": [
+    "rule:صور الموقع"
+   ]
   }
  ]
 }

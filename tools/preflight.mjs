@@ -145,6 +145,9 @@ if (!PAGES_ONLY) {
   // عريضة الاعتمادات اليومية (طلب حمادة ٢ يناير ٢٠٢٧ ٤:١٦ م): كل اعتماد مكتوب في يومه.
   runGuard('approvals-ledger', 'العريضة اليومية: كل اعتماد معتمد ومكتوب في يومه', process.execPath, ['tools/approvals/ledger.mjs']);
   runGuard('approvals-ledger-selftest', 'حارس العريضة بيمسك الاعتماد من غير بند (fixture)', process.execPath, ['tools/approvals/ledger.mjs', '--self-test']);
+  // تقرير Bing (٢ يناير ٢٠٢٧): كل صورة ليها alt وصفي — والزخرفية alt="" مع aria-hidden.
+  runGuard('img-alt', 'كل صور الموقع ليها alt وصفي', process.execPath, ['tools/seo/img-alt.mjs']);
+  runGuard('img-alt-selftest', 'حارس alt بيمسك الصورة من غير وصف (fixture)', process.execPath, ['tools/seo/img-alt.mjs', '--self-test']);
   runGuard('errorlog-summary', 'ملخص ERROR-LOG مطابق لبنوده (مش رقم مكتوب بإيد)', process.execPath, ['tools/errorlog/summary.mjs', '--check']);
   runGuard('errorlog-summary-selftest', 'مولّد ملخص ERROR-LOG بيمسك العدّ الغلط (fixture)', process.execPath, ['tools/errorlog/summary.mjs', '--self-test']);
   // قاعدة حمادة ٢ يناير ٢٠٢٧: كل خطأ بيتصلح بيتحول لاختبار دائم.
