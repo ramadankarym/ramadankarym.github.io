@@ -655,7 +655,7 @@ import contextlib
 import io
 import json as _json
 
-EXPECTED_CODES = ["manifest", "clipsrc", "files", "pkgdate", "pkgage", "pkgshape", "screen_text", "props", "timeofday", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
+EXPECTED_CODES = ["manifest", "clipsrc", "files", "pkgdate", "pkgage", "pkgshape", "cannon", "screen_text", "props", "timeofday", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "textsign", "voicesign",
                   "refnums", "attribution", "reelcaption", "endhold", "caplimit", "slotcaptions", "bloglink", "errorlog"]
@@ -1328,6 +1328,40 @@ case("لينك تحقق واحد = مرفوض", False,
      lambda: gate._source_verification_ok(_sv(links=["https://a.example/x"]), "نص الكابشن") is not None)
 
 
+# ---- المدفع بيضرب (قاعدة حمادة، ٢ يناير ٢٠٢٧) ----
+
+def _cannon_manifest(**over):
+    m = dict(BASE)
+    m["assets"] = {"reel": True, "card": True}
+    m["files"] = [{"kind": "video", "path": "reel.mp4"},
+                  {"kind": "audio", "path": "cannon_boom.wav"}]
+    ec = {"cannon_fired": True, "cannon_flash_sec": 0.4, "cannon_sound": "cannon_boom.wav"}
+    ec.update(over)
+    m["end_card"] = ec
+    return m
+
+
+case("ريل والمدفع معلن صح (ومضة + صوت في files[]) = PASS", True,
+     lambda: gate.check_cannon(Path("."), _cannon_manifest()).ok)
+
+case("ريل من غير end_card خالص = FAIL", False,
+     lambda: gate.check_cannon(Path("."), {**dict(BASE), "assets": {"reel": True}}).ok)
+
+case("ريل وcannon_fired = false = FAIL", False,
+     lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_fired=False)).ok)
+
+case("ريل ومفيش cannon_flash_sec = FAIL", False,
+     lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_flash_sec=None)).ok)
+
+case("ريل وومضة طويلة ٣ ثواني = FAIL (مش ومضة قصيرة)", False,
+     lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_flash_sec=3)).ok)
+
+case("ريل وصوت الضربة مش معلن في files[] = FAIL", False,
+     lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_sound="boom.wav")).ok)
+
+case("باقة مش ريل = مش منطبق (مش أحمر)", True,
+     lambda: gate.check_cannon(Path("."), {**dict(BASE), "assets": {"reel": False, "card": True}}).ok)
+
 def main():
     failed = 0
     for name, expected, fn, kind, media in CASES:
@@ -1486,7 +1520,7 @@ case("باقة ٢٨ ديسمبر: files منطبق وpace مش منطبق (ال�
 # نفس القرار: الفحوص اللي إعلاناتها بقت إلزامية من ٢٠٢٧-٠١-٠٢ مش منطبقة على ٣٠ ديسمبر.
 LATE_DECLARATION_CODES = ("pkgshape", "script_rules", "text_lead", "format_rules", "coverage",
                           "numbers", "logo", "audio", "signoff", "captions", "pace",
-                          "voicesign", "refnums", "attribution")
+                          "voicesign", "refnums", "attribution", "cannon")
 case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة (ما عدا اللي دخل بعدها واللي إعلانه بقى إلزامي)", True,
      lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 30).date())
                  for c in EXPECTED_CODES

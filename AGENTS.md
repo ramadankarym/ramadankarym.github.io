@@ -114,6 +114,12 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - The end card holds at least 1.9 seconds after the last word.
 - No fade from zero at a scene start: the pipeline cuts, so a fade flashes an empty frame. A small y or scale nudge is allowed.
 
+## المدفع
+
+- المدفع بيضرب. في كل ريل وفي كل مكان بيظهر فيه المدفع: ومضة ذهبية قصيرة + صوت ضربة واحدة، مع ظهور اللوجو في كارت الختام. مش عنصر ثابت. (قاعدة حمادة، ٢ يناير ٢٠٢٧ — «دا قاعده» و«مش اقتراح».)
+- الإعلان في المانيفست: `end_card.cannon_fired: true` · `end_card.cannon_flash_sec` (رقم بين ٠٫١ و١٫٥) · `end_card.cannon_sound` (مسار ملف صوت معلن في `files[]`). البوابة بتقرا الإعلان وبتتأكد من الصوت، ومش بتقيس الإفكت البصري.
+- تنفيذ الإفكت نفسه مش في الريبو ده — الريلز بتتعمل في ريبو البنية التحتية، والبوابة هنا بتمنع أي باقة ريل بتعلن العكس أو بتنسى الإعلان.
+
 ## Covers
 
 - Every cover comes in four sizes from the one generator, never one size on its own: 1280×720 (YouTube), 1080×1920 (reels / Shorts / TikTok / story), 1080×1350 (Facebook page card, 4:5), and 1080×1080 (square, groups and WhatsApp). Same design in all four, and a size made outside the generator is a defect.
