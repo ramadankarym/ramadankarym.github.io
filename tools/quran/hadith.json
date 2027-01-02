@@ -1,0 +1,47 @@
+{
+  "note": "ملف الحديث المتزايد: كل حديث بمصدره ورقمه وتاريخ تحققه. الاقتباس في أي باقة لازم يكون حرفيًا جزء من text.",
+  "updated_at": "2027-01-02",
+  "source_dataset": {
+    "url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim.min.json",
+    "sha256": "2cb296f3455ff8a3da9f6a0ca3de75da675788b2fb446ad316df297838e48217",
+    "bytes": 8329204,
+    "fetched_at": "2027-01-02",
+    "note": "sunnah.com بيرفض الطلبات الآلية (403)، فالنسخة النصية من hadith-api؛ رقم sunnah.com = arabicnumber"
+  },
+  "entries": [
+    {
+      "id": "muslim-408",
+      "collection": "muslim",
+      "collection_ar": "صحيح مسلم",
+      "number": 408,
+      "arabic_number": "408",
+      "dataset_hadithnumber": 912,
+      "narrator": "أبو هريرة",
+      "text": "حَدَّثَنَا يَحْيَى بْنُ أَيُّوبَ، وَقُتَيْبَةُ، وَابْنُ، حُجْرٍ قَالُوا حَدَّثَنَا إِسْمَاعِيلُ، - وَهُوَ ابْنُ جَعْفَرٍ - عَنِ الْعَلاَءِ، عَنْ أَبِيهِ، عَنْ أَبِي هُرَيْرَةَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ مَنْ صَلَّى عَلَىَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا ‏\"‏ ‏.‏",
+      "reference": "صحيح مسلم 408",
+      "reference_url": "https://sunnah.com/muslim:408",
+      "source_url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim.min.json",
+      "source_edition": "ara-muslim (fawazahmed0/hadith-api)",
+      "verified_at": "2027-01-02",
+      "verified_how": "النص منسوخ حرفيًا من نسخة ara-muslim (sha256 أدناه) ومقارن بالمرجع sunnah.com/muslim:<رقم> — الرقم مطابق لـ arabicnumber في نفس النسخة",
+      "note": "الإسناد جزء من النص عمدًا: الاقتباس لازم يطلع حرفيًا منه"
+    },
+    {
+      "id": "muslim-657",
+      "collection": "muslim",
+      "collection_ar": "صحيح مسلم",
+      "number": 657,
+      "arabic_number": "657.01",
+      "dataset_hadithnumber": 1493,
+      "narrator": "جندب بن عبد الله",
+      "text": "وَحَدَّثَنِي نَصْرُ بْنُ عَلِيٍّ الْجَهْضَمِيُّ، حَدَّثَنَا بِشْرٌ، - يَعْنِي ابْنَ مُفَضَّلٍ - عَنْ خَالِدٍ، عَنْ أَنَسِ بْنِ سِيرِينَ، قَالَ سَمِعْتُ جُنْدَبَ بْنَ عَبْدِ اللَّهِ، يَقُولُ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ مَنْ صَلَّى الصُّبْحَ فَهُوَ فِي ذِمَّةِ اللَّهِ فَلاَ يَطْلُبَنَّكُمُ اللَّهُ مِنْ ذِمَّتِهِ بِشَىْءٍ فَيُدْرِكَهُ فَيَكُبَّهُ فِي نَارِ جَهَنَّمَ ‏\"‏ ‏.‏",
+      "reference": "صحيح مسلم 657",
+      "reference_url": "https://sunnah.com/muslim:657",
+      "source_url": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim.min.json",
+      "source_edition": "ara-muslim (fawazahmed0/hadith-api)",
+      "verified_at": "2027-01-02",
+      "verified_how": "النص منسوخ حرفيًا من نسخة ara-muslim (sha256 أدناه) ومقارن بالمرجع sunnah.com/muslim:<رقم> — الرقم مطابق لـ arabicnumber في نفس النسخة",
+      "note": "الإسناد جزء من النص عمدًا: الاقتباس لازم يطلع حرفيًا منه"
+    }
+  ]
+}

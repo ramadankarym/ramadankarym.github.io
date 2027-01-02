@@ -1,0 +1,15 @@
+{
+  "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+  "file": "quran-uthmani.txt",
+  "source_url": "https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=txt&agree=true",
+  "project": "Tanzil Project — https://tanzil.net",
+  "license": "Creative Commons Attribution 3.0",
+  "terms": "يُسمح بنسخ النص حرفيًا وتوزيعه، وتغييره ممنوع. لازم ذكر المصدر (Tanzil Project) ورابط tanzil.net، وإبقاء بلوك حقوق النشر جوه الملف.",
+  "downloaded_at": "2027-01-02",
+  "sha256": "14bb87ed161827321521cfe02587a988fd396f12a05ceef8f4a5475a366b669d",
+  "bytes": 1334737,
+  "ayah_count": 6236,
+  "surah_count": 114,
+  "revision": "Uthmani 1.1",
+  "note": "الملف منسوخ زي ما نزل بالحرف — أي تعديل عليه يخالف ترخيص المصدر ويكسر المقارنة"
+}
