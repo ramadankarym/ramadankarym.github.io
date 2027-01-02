@@ -2291,6 +2291,170 @@ def check_cannon(pkg, manifest, opts=None):
                       "وخلّي الضربة فعلًا باينة عند فم المدفع من غير ما تغطي اللوجو")
 
 
+# ---------------------------------------------------------------- قصة الريل
+# قرار حمادة (٢ يناير ٢٠٢٧، ٦:٤٧ م): «العدّاد جزء من الكلام قبل النهاية» — مش كارت
+# عدّاد لوحده. والهوك لازم يكون مكتوب ومنطوق في أول ٣ ثواني. البوابة كانت بتعدّي
+# ريل ناقص ٣٧/٣٧ لأنها مكانتش بتفحص الاتنين دول خالص.
+
+REEL_HOOK_SEC = 3.0          # الهوك: مكتوب + منطوق قبل كده
+REEL_COUNT_GAP_MAX = 2.6     # أقصى فرق بين نهاية العدّاد وبداية كارت النهاية
+REEL_COUNT_GAP_SLACK = 0.3   # هامش القياس
+
+_DIAC = re.compile(r"[\u064B-\u0652\u0670\u0640]")
+
+
+def _story_norm(s):
+    """تطبيع للمقارنة: تشكيل وتطويل وتوحيد الألف/الياء/التاء + أرقام عربية-هندية."""
+    t = _DIAC.sub("", str(s or ""))
+    t = t.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+    t = t.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي").replace("ة", "ه")
+    t = re.sub(r"[^\w\s]", " ", t)
+    return " ".join(t.split()).lower()
+
+
+def _story_drawn(pkg):
+    """النص المرسوم فعلًا (drawn_text.json) — مش إعلان المانيفست."""
+    p = Path(pkg) / "drawn_text.json"
+    if not p.exists():
+        return None
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    out = []
+    for _f, items in (data.items() if isinstance(data, dict) else []):
+        for it in items or []:
+            if isinstance(it, str):
+                out.append(it)
+    return out
+
+
+def _story_hook(script, lines, drawn):
+    """أول سطر منطوق في أول ٣ ثواني + نصه مكتوب على الشاشة."""
+    details = []
+    script_lines = [x.strip() for x in re.split(r"[.؟!\n]+", str(script or "")) if x.strip()]
+    if not script_lines:
+        return False, ["مفيش سكريبت معلن — مش قادر أتحقق من الهوك"]
+    first = script_lines[0]
+    if not lines:
+        return False, ["مفيش توقيتات كلام (voice.lines) — مش قادر أعرف الهوك بدأ إمتى"]
+    try:
+        start = float(lines[0][0])
+    except Exception:
+        return False, ["voice.lines أول سطر مش رقمين — مش قادر أقرا بداية الهوك"]
+    details.append(f"أول سطر منطوق: «{first}» عند {start:.2f}ث")
+    if start > REEL_HOOK_SEC:
+        return False, details + [f"الهوك بيبدأ بعد {REEL_HOOK_SEC:.0f}ث — لازم يكون في أول {REEL_HOOK_SEC:.0f} ثواني"]
+    if drawn is None:
+        return False, details + ["مفيش drawn_text.json — مفيش دليل إن الهوك مكتوب على الشاشة"]
+    flat = _story_norm(" ".join(drawn))
+    words = [w for w in _story_norm(first).split() if len(w) > 1]
+    missing = [w for w in words if w not in flat]
+    if missing:
+        return False, details + [f"الهوك منطوق ومش مكتوب: ناقص «{' '.join(missing[:6])}»"]
+    return True, details + ["الهوك مكتوب ومنطوق في أول ٣ ثواني ✓"]
+
+
+def _story_countdown(script, lines, drawn, end_start, site_days):
+    """العدّاد مكتوب ومنطوق قبل كارت النهاية، والرقم مطابق لعداد الموقع."""
+    details = []
+    if drawn is None:
+        return False, ["مفيش drawn_text.json — مفيش دليل إن العدّاد مكتوب"]
+    nums = []
+    for d in drawn:
+        n = _story_norm(d)
+        if re.fullmatch(r"\d{1,3}", n):
+            nums.append(int(n))
+    if not nums:
+        return False, ["مفيش رقم عدّاد مرسوم على الشاشة"]
+    shown = nums[0]
+    details.append(f"العدّاد المرسوم: {shown}")
+    if site_days is not None and shown != site_days:
+        return False, details + [f"رقم العدّاد المرسوم {shown} مختلف عن عداد الموقع {site_days} يوم النشر"]
+    flat = _story_norm(" ".join(drawn))
+    if "باقي" not in flat:
+        return False, details + ["مفيش سطر «باقي … يوم على رمضان» مكتوب — العدّاد لازم يبقى جزء من الكلام"]
+    script_lines = [x.strip() for x in re.split(r"[.؟!\n]+", str(script or "")) if x.strip()]
+    idx = next((i for i, l in enumerate(script_lines) if "باقي" in _story_norm(l)), None)
+    if idx is None:
+        return False, details + ["العدّاد مش منطوق في السكريبت — لازم يتقال في الكلام قبل النهاية"]
+    try:
+        spoken_end = float(lines[idx][1])
+    except Exception:
+        return False, details + ["مفيش توقيت لنهاية سطر العدّاد في voice.lines"]
+    if end_start is None:
+        return False, details + ["مش قادر أحدد بداية كارت النهاية (brand_word_sec / cannon_flash_at_sec)"]
+    gap = end_start - spoken_end
+    details.append(f"نهاية العدّاد {spoken_end:.2f}ث · بداية الإند كارد {end_start:.2f}ث · الفرق {gap:.2f}ث")
+    if gap < 0:
+        return False, details + ["كارت النهاية بدأ قبل ما الكلام عن العدّاد يخلص"]
+    if gap > REEL_COUNT_GAP_MAX + REEL_COUNT_GAP_SLACK:
+        return False, details + [f"الفرق {gap:.2f}ث أكبر من {REEL_COUNT_GAP_MAX}ث — العدّاد بعيد عن النهاية، مش جزء منها"]
+    return True, details + ["العدّاد جزء من الكلام قبل النهاية ✓"]
+
+
+def _site_days(pkg_date):
+    """عداد الموقع يوم النشر — من نفس countdown-core.js اللي الصفحة بتشغّله.
+
+    مش من الرقم المخبوز في الصفحات: المخبوز بيتأخر لو الرندر ماوصلش، والريل
+    بيتعمل على الرقم الصح. بنحسب بـnode على لحظة السلوت (٢٠:٤٥ القاهرة).
+    """
+    root = Path(__file__).resolve().parent.parent
+    core = root / "countdown-core.js"
+    if not core.exists() or not pkg_date:
+        return None
+    code = ("global.window={};" + core.read_text(encoding="utf-8")
+            + ";const t=Date.parse(process.argv[1]);"
+              "if(isNaN(t)){process.exit(3)}"
+              "process.stdout.write(String(window.RK.daysLeft(t)));")
+    try:
+        out = subprocess.run(["node", "-e", code, f"{pkg_date}T20:45:00+02:00"],
+                             capture_output=True, text=True, timeout=20)
+        v = out.stdout.strip()
+        return int(v) if v.isdigit() else None
+    except Exception:
+        return None
+
+
+def check_reel_story(pkg, manifest, opts):
+    """قصة الريل: هوك مكتوب ومنطوق، وعدّاد جزء من الكلام قبل النهاية.
+
+    البوابة عدّت ريل ٢ يناير ٣٧/٣٧ وهو ناقص، لأن مفيش فحص كان بيسأل:
+    هل في هوك في أول ٣ ثواني؟ وهل العدّاد قبل النهاية بكلام مش كارت لوحده؟
+    """
+    details, ok = [], True
+    assets = manifest.get("assets") or {}
+    if not assets.get("reel"):
+        return Result("reelstory", "قصة الريل: هوك + عدّاد قبل النهاية", True,
+                      ["مش منطبق — الباقة مش ريل"], fatal=False)
+    voice = manifest.get("voice") or {}
+    script = voice.get("script")
+    lines = voice.get("lines") or []
+    drawn = _story_drawn(pkg)
+    ec = manifest.get("end_card") or {}
+    end_start = None
+    for k in ("brand_word_sec", "cannon_flash_at_sec", "cannon_flash_sec"):
+        try:
+            if ec.get(k) is not None:
+                end_start = float(ec[k]); break
+        except (TypeError, ValueError):
+            pass
+    pkg_date = str(manifest.get("package_id") or "")[:10]
+    days = _site_days(pkg_date)
+
+    hook_ok, hook_d = _story_hook(script, lines, drawn)
+    details.append("— الهوك —"); details.extend(hook_d)
+    if not hook_ok:
+        ok = False
+    cnt_ok, cnt_d = _story_countdown(script, lines, drawn, end_start, days)
+    details.append("— العدّاد —"); details.extend(cnt_d)
+    if not cnt_ok:
+        ok = False
+    return Result("reelstory", "قصة الريل: هوك + عدّاد قبل النهاية", ok, details,
+                  fix="اكتب الهوك على الشاشة وقوله في أول ٣ ثواني، وخلي العدّاد جزء من "
+                      "الكلام قبل كارت النهاية بفرق ≤ ٢٫٦ث ورقمه مطابق لعداد الموقع")
+
+
 def check_end_link(pkg, manifest, opts):
     """لينك كارت النهاية: ذهبي، تحت الكلام الختامي مباشرة (حمادة ٢٩ ديسمبر ٢٠٢٦ ٩:٣٩ م).
     بيقرا مكان اللينك من reel/template-lock.md ويقيس لون البكسلات في الشريط ده
@@ -4089,6 +4253,7 @@ INTRODUCED = {
     "timeofday": "2027-01-02",
     "slotcaptions": "2027-01-02",
     "bloglink": "2027-01-02",
+    "reelstory": "2027-01-02",
 }
 
 # فحوصات مستثناة من قاعدة التاريخ: بتشتغل على أي باقة مهما كان تاريخها.
@@ -4553,6 +4718,7 @@ def main(argv=None):
         ("pkgage", lambda: check_pkg_age(pkg, manifest)),
         ("pkgshape", lambda: check_pkgshape(pkg, manifest)),
         ("cannon", lambda: check_cannon(pkg, manifest, opts)),
+        ("reelstory", lambda: check_reel_story(pkg, manifest, opts)),
         ("screen_text", lambda: check_screen_text(pkg, manifest)),
         ("props", lambda: check_props(pkg, manifest)),
         ("timeofday", lambda: check_timeofday(pkg, manifest)),

@@ -673,7 +673,7 @@ import contextlib
 import io
 import json as _json
 
-EXPECTED_CODES = ["manifest", "clipsrc", "files", "pkgdate", "pkgage", "pkgshape", "cannon", "screen_text", "props", "timeofday", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
+EXPECTED_CODES = ["manifest", "clipsrc", "files", "pkgdate", "pkgage", "pkgshape", "cannon", "reelstory", "screen_text", "props", "timeofday", "script_rules", "text_lead", "format_rules", "voice_labels", "group_rule",
                   "design_link", "end_link", "coverage", "numbers", "dates", "captions", "captiondecl",
                   "pkgconfig", "charset", "logo", "audio", "pace", "sync", "signoff", "textsign", "voicesign",
                   "refnums", "attribution", "reelcaption", "endhold", "caplimit", "slotcaptions", "bloglink", "errorlog"]
@@ -1496,6 +1496,43 @@ case("القالب من غير link_box = FAIL مش تخمين", True,
      lambda: _cannon_template_requires_box("link_box"))
 
 
+# ---- قصة الريل: هوك + عدّاد قبل النهاية (قرار حمادة ٢ يناير ٢٠٢٧ ٦:٤٧ م) ----
+
+_HOOK_SCRIPT = "يوم السبت، البيت بيبقى مليان. باقي خمسة وتلاتين يوم على رمضان. رمضان كريم."
+_HOOK_LINES = [[0.199, 2.336], [6.582, 8.327], [8.796, 9.542]]
+_HOOK_DRAWN = ["يوم السبت", "البيت بيبقى مليان", "٢٤ رجب", "باقي", "٣٥", "يوم على رمضان", "رمضان كريم"]
+
+case("هوك مكتوب ومنطوق في أول ٣ ثواني = سليم", True,
+     lambda: gate._story_hook(_HOOK_SCRIPT, _HOOK_LINES, _HOOK_DRAWN)[0])
+
+case("هوك منطوق متأخر (٤ث) = FAIL", False,
+     lambda: gate._story_hook(_HOOK_SCRIPT, [[4.0, 6.0]], _HOOK_DRAWN)[0])
+
+case("هوك منطوق ومش مكتوب = FAIL", False,
+     lambda: gate._story_hook(_HOOK_SCRIPT, _HOOK_LINES, ["باقي", "٣٥"])[0])
+
+case("هوك من غير drawn_text = FAIL", False,
+     lambda: gate._story_hook(_HOOK_SCRIPT, _HOOK_LINES, None)[0])
+
+case("عدّاد مكتوب ومنطوق قبل النهاية بفرق ٠٫٤٧ث = سليم", True,
+     lambda: gate._story_countdown(_HOOK_SCRIPT, _HOOK_LINES, _HOOK_DRAWN, 8.80, 35)[0])
+
+case("رقم العدّاد مختلف عن عداد الموقع = FAIL", False,
+     lambda: gate._story_countdown(_HOOK_SCRIPT, _HOOK_LINES, _HOOK_DRAWN, 8.80, 36)[0])
+
+case("العدّاد بعيد عن النهاية (فرق ٤ث) = FAIL", False,
+     lambda: gate._story_countdown(_HOOK_SCRIPT, _HOOK_LINES, _HOOK_DRAWN, 12.4, 35)[0])
+
+case("عدّاد مكتوب ومش منطوق = FAIL", False,
+     lambda: gate._story_countdown("يوم السبت، البيت بيبقى مليان. رمضان كريم.", _HOOK_LINES, _HOOK_DRAWN, 8.80, 35)[0])
+
+case("مفيش رقم عدّاد مرسوم = FAIL", False,
+     lambda: gate._story_countdown(_HOOK_SCRIPT, _HOOK_LINES, ["باقي", "يوم على رمضان"], 8.80, 35)[0])
+
+case("كارت النهاية بدأ قبل نهاية العدّاد = FAIL", False,
+     lambda: gate._story_countdown(_HOOK_SCRIPT, _HOOK_LINES, _HOOK_DRAWN, 7.0, 35)[0])
+
+
 # الإعلان
 case("ريل وcannon_fired = false = FAIL", False,
      lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_fired=False)).ok)
@@ -1684,7 +1721,7 @@ case("باقة ٢٨ ديسمبر: files منطبق وpace مش منطبق (ال�
 # نفس القرار: الفحوص اللي إعلاناتها بقت إلزامية من ٢٠٢٧-٠١-٠٢ مش منطبقة على ٣٠ ديسمبر.
 LATE_DECLARATION_CODES = ("pkgshape", "script_rules", "text_lead", "format_rules", "coverage",
                           "numbers", "logo", "audio", "signoff", "captions", "pace",
-                          "voicesign", "refnums", "attribution", "cannon")
+                          "voicesign", "refnums", "attribution", "cannon", "reelstory")
 case("باقة ٣٠ ديسمبر: كل الفحوصات منطبقة (ما عدا اللي دخل بعدها واللي إعلانه بقى إلزامي)", True,
      lambda: all(gate.check_applicable(c, gate.datetime(2026, 12, 30).date())
                  for c in EXPECTED_CODES
