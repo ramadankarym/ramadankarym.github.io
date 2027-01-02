@@ -953,7 +953,10 @@ def check_logo(pkg, manifest, opts):
     tpl_rel = (manifest.get("visuals") or {}).get("logo_template") or "assets/logo_template.png"
     tpl = (pkg / tpl_rel).resolve()
     if not tpl.exists():
-        tpl = Path(__file__).resolve().parent.parent / "assets" / "logo_template.png"
+        # جذر الريبو؛ قابل للتغيير في الاختبارات عشان فرع «الملف مش موجود» يتحقق فعلًا
+        _root = getattr(opts, "logo_root", None)
+        root = Path(_root) if _root else Path(__file__).resolve().parent.parent
+        tpl = root / "assets" / "logo_template.png"
     if not tpl.exists():
         return Result("logo", "لوجو واحد في كل فريم", False,
                       [f"ملف اللوجو المرجعي مش موجود: {tpl_rel} — مفيش فحص لوجو من غيره"],
