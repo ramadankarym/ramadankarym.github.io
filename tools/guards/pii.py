@@ -38,7 +38,12 @@ ALLOWED_EMAILS = {
     "actions@github.com",
     "agent@instinct.local",
     "ramadankareem@mail.instinct.com",
+    # رقم المشروع (قرار حمادة ٢ يناير ٢٠٢٧) — مش رقم شخصي. الرقم القديم مش هنا بقصد.
+    "201153241150",
+    "01153241150",
+    "+201153241150",
 }
+ALLOWED_PHONES = {"201153241150", "01153241150", "0115324115"}
 ALLOWED_EMAIL_DOMAINS = {
     "users.noreply.github.com",
     "github.com",
@@ -90,6 +95,8 @@ def scan_text(text, rel):
         flat = to_western(line)
         for rx in (PHONE, PHONE_SPACED):
             for m in rx.finditer(flat):
+                if re.sub(r"\D", "", m.group(0)) in ALLOWED_PHONES:
+                    continue
                 around = flat[max(0, m.start() - 6):m.end() + 6]
                 if re.search(r"[0-9a-fA-F]{6}", around.replace(m.group(0), "")):
                     continue  # جوه هاش أو توكن
@@ -173,6 +180,10 @@ def self_test():
     chk("مكان مقرون بسكن بيتكشف", any(h[0] == "مكان + سكن" for h in hits))
     hits = scan_text("مواقيت الصلاة في الدقهلية والمنصورة", "t")
     chk("اسم محافظة لوحده مش تسريب", not hits)
+    hits = scan_text("كلمنا على ٠١١٥٣٢٤١١٥٠ أو 201153241150", "t")
+    chk("رقم المشروع مسموح (بأرقام عربية ولاتينية)", not hits)
+    hits = scan_text("كلمني على 01068276382", "t")
+    chk("الرقم القديم لسه ممنوع", any(h[0] == "تليفون" for h in hits))
     hits = scan_text("كلمني على zekase2020@gmail.com", "t")
     chk("إيميل المشروع مسموح", not hits)
     hits = scan_text("راسلني على ahmed.personal@gmail.com", "t")
