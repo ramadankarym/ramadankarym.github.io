@@ -249,5 +249,13 @@
   "publish_at": "2027-01-02T20:45:00+02:00",
   "days": 35,
   "rule": "countdown-core.js: يوم القاهرة + لو عدّى مغربها يزوّد يوم، ثم يطرح من ٧ فبراير ٢٠٢٧"
+ },
+ "end_card": {
+  "cannon_fired": true,
+  "cannon_flash_sec": 0.57,
+  "cannon_flash_at_sec": 8.833,
+  "brand_word_sec": 8.73,
+  "cannon_sound": "voice.wav",
+  "measured": "قياس على reel.mp4 (٣٠ إطار/ث): البكسلات الساطعة عند فم المدفع (668,790) بتقفز من وسيط ٢٨ لبـ٨٢٠ من ٨٫٨٣٣ لـ٩٫٣٦٧ ث = ٠٫٥٧ ث. brand_word_sec من قياس Main على f0131 عند ١٥ إطار/ث."
  }
 }
