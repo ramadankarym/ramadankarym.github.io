@@ -34,5 +34,42 @@
       0.0182
     ],
     "link_box_note": "سطر «ramadankarym.github.io» تحت — فحص تالت مش بديل: تغطية الحتة اللي تحت لازم تفشل حتى لو الشعار سليم. الضربة السليمة بتحرّكه +٢٫٩ بس."
+  },
+  "cards": {
+    "muzzle": [
+      649,
+      690
+    ],
+    "frame": [
+      1080,
+      1920
+    ],
+    "measured_on": "reel_fixed10.mp4 — كارت النهاية الجديد (لوجو ٢٩٠، سطر مشاركة جديد)، فريم ٨٫٨٣ث",
+    "fixture": "tools/reel/fixtures/endcard_peak_0102_cards.png",
+    "fixture_clean": "tools/reel/fixtures/endcard_clean_0102_cards.png",
+    "fixture_logo_covered": "tools/reel/fixtures/endcard_logo_covered_0102_cards.png",
+    "fixture_muzzle": [
+      649,
+      690
+    ],
+    "fixture_crop_origin": [
+      0,
+      0
+    ],
+    "verified_by": "قياس بكسل مش عين: ألمع نقطة في فريم الذروة هي (٦٤٩٫٦٩٠) · نافذة ٤٠×٤٠ لمعانها ١٦٥٫٧ مقابل ٦٥٫٥ في فريم ٨٫٦٣ = ٢٫٥٣×",
+    "logo_box": [
+      0.3156,
+      0.1519,
+      0.372,
+      0.2139
+    ],
+    "logo_box_note": "الشعار الكبير (٣٤١٫٢٩٢–٧٤٣٫٧٠٢) — مقيس من bbox قناة ألفا في master-2048.png على اللزق (٣٣٠٫٢٩٠) بمقاس ٤٢٠، مش بالتقدير. جوه الصندوق: تباين الذروة ٤٨٫٦ مقابل ٤٩٫٠ = ٩٩٪ (الحد ٨٥٪) ولمعان +٦٫٩ (الحد ±٦٥).",
+    "link_box": [
+      0.1944,
+      0.8021,
+      0.6102,
+      0.0266
+    ],
+    "link_box_note": "سطر «ramadankarym.github.io» (٢١٠٫١٥٤٠–٨٦٩٫١٥٩١) — مقيس بفلتر ذهبي على الفريم النضيف. الذروة: تباين ٦٢٫٧ = ١٠٠٪ ولمعان ٠٫٠."
   }
 }
