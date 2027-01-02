@@ -871,6 +871,16 @@
           "enforced_by": null
         }
       ]
+    },
+    {
+      "title": "Experiments",
+      "rules": [
+        {
+          "text": "أي شكل جديد أو نسخة تجريبية — خلفية متحركة، حركة جديدة، فورمات جديد — مش بتدخل باقة يومية ومش بتتنشر على أي منصة قبل ما تعدّي بوابة الفحص كاملة وحمادة يعتمدها بالاسم. النسخة التجريبية ما تحلّش محل النسخة المعتمدة بتاعة اليوم. والخلفية المتحركة دي بالذات مستنية شعبان، أول ما يبدأ.",
+          "source": "Experiments",
+          "enforced_by": null
+        }
+      ]
     }
   ],
   "source_sha256": {
@@ -879,6 +889,7 @@
     "Covers": "84afef0d77804d02a3a1e7c347e0f072593e072fa5e775fa5aa81b71ffb788aa",
     "Covers — one generator (tools/covers/mk_cover_band.py)": "4085bb59200874ae2316204624c71cd6f760df6b66aaa4deb6bca1c29a6322c4",
     "Definition of done": "fcecd53509b8fb5cdb3312982a6da79e116c10b17dcfea639223b9443e05bda3",
+    "Experiments": "22e27f2a1bd2aa2e70e84c4686d4594a2011bc989b7c3c4734d234bd61403e0d",
     "Language": "dca47a33f35f5c723ed413e01d35265313042a52144de143c84b734c9e607606",
     "Look": "13cac8f6efbcb0d5fa3e0345d06f3ad0bd724e0ffd6d6127e2a67b6550b5720d",
     "Money": "eeb82faf1ab2f3e9d54339e33c65f1b829735086051a9e30ca79a1fc4c3dd0ed",
