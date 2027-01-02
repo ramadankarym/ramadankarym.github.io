@@ -40,7 +40,13 @@ scope() {
   # اللي بيتخطى هو الباقة القديمة بس: باقة جديدة (publish_at النهاردة أو بعدها)
   # بتتفحص عادي، ومانيفست من غير publish_at بيفضل في النطاق عشان ما يهربش بصمت.
   local keep="" pj pa day today
-  today="$(TZ=Africa/Cairo date +%F)"
+  # GATE_SCOPE_TODAY بيتقري بس جوه الاختبار الذاتي (GATE_SCOPE_SELFTEST=1) — عشان
+  # ما يبقاش باب خلفي في التشغيل الحقيقي يقول إن باقة قديمة وهي جديدة.
+  if [ "${GATE_SCOPE_SELFTEST:-}" = "1" ] && [ -n "${GATE_SCOPE_TODAY:-}" ]; then
+    today="${GATE_SCOPE_TODAY}"
+  else
+    today="$(TZ=Africa/Cairo date +%F)"
+  fi
   while IFS= read -r d; do
     [ -n "${d}" ] || continue
     pj="${d}/manifest.json"
@@ -177,15 +183,19 @@ JSON
   out="$(bash "${here}" "${h2}" HEAD 2>/dev/null)"
   if [ "${out}" != "deliveries/2030-01-01-hist2" ]; then echo "FAIL: العلم بعد ١ يناير لازم يتفحص — طلع «${out}»"; fail=1; fi
 
-  # ومن غير سبب مكتوب = ما يتخطاش حتى لو التاريخ ١ يناير.
-  mkdir -p deliveries/2027-01-01-hist3
-  printf '%s\n' '{"package_id":"hist3","publish_at":"2027-01-01T20:45:00+02:00","delivered_before_gate":true,"assets":{"reel":true,"story":true,"card":true,"counter":true,"audio":true}}' > deliveries/2027-01-01-hist3/manifest.json
+  # ومن غير سبب مكتوب = ما يتخطاش. الباقة بتاريخ **النهاردة** (مش تاريخ مثبّت):
+  # التاريخ المثبّت (٢٠٢٧-٠١-٠١) كان بيخلي الباقة «قديمة» تاني يوم فبتتخطى بالعمر
+  # مش بالسبب، فالاختبار كان بيقع لوحده مع تغيّر اليوم. (٢ يناير ٢٠٢٧)
+  st_today="${GATE_SCOPE_TODAY:-$(TZ=Africa/Cairo date +%F)}"
+  export GATE_SCOPE_SELFTEST=1
+  mkdir -p "deliveries/${st_today}-hist3"
+  printf '%s\n' "{\"package_id\":\"hist3\",\"publish_at\":\"${st_today}T20:45:00+02:00\",\"delivered_before_gate\":true,\"assets\":{\"reel\":true,\"story\":true,\"card\":true,\"counter\":true,\"audio\":true}}" > "deliveries/${st_today}-hist3/manifest.json"
   git add -A; git commit -qm hist3
   h3="$(git rev-parse HEAD)"
-  printf '%s\n' '{"package_id":"hist3","publish_at":"2027-01-01T20:45:00+02:00","delivered_before_gate":true,"x":3}' > deliveries/2027-01-01-hist3/manifest.json
+  printf '%s\n' "{\"package_id\":\"hist3\",\"publish_at\":\"${st_today}T20:45:00+02:00\",\"delivered_before_gate\":true,\"x\":3}" > "deliveries/${st_today}-hist3/manifest.json"
   git add -A; git commit -qm touch-hist3
   out="$(bash "${here}" "${h3}" HEAD 2>/dev/null)"
-  if [ "${out}" != "deliveries/2027-01-01-hist3" ]; then echo "FAIL: العلم من غير سبب لازم يتفحص — طلع «${out}»"; fail=1; fi
+  if [ "${out}" != "deliveries/${st_today}-hist3" ]; then echo "FAIL: العلم من غير سبب لازم يتفحص — طلع «${out}»"; fail=1; fi
 
   cd /; rm -rf "${tmp}"
   if [ "${fail}" -ne 0 ]; then echo "gate-scope self-test: FAIL"; return 1; fi
