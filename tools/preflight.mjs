@@ -142,6 +142,11 @@ if (!PAGES_ONLY) {
     ['tools/reports/claim-check.mjs', '--pr-body', 'tools/reports/fixtures/pr-body-no-evidence.md']);
   runGuard('errorlog-summary', 'ملخص ERROR-LOG مطابق لبنوده (مش رقم مكتوب بإيد)', process.execPath, ['tools/errorlog/summary.mjs', '--check']);
   runGuard('errorlog-summary-selftest', 'مولّد ملخص ERROR-LOG بيمسك العدّ الغلط (fixture)', process.execPath, ['tools/errorlog/summary.mjs', '--self-test']);
+  // قاعدة حمادة ٢ يناير ٢٠٢٧: كل خطأ بيتصلح بيتحول لاختبار دائم.
+  runGuard('errorlog-test-guard', 'كل بند ERROR-LOG وراه اختبار (والجديد لازم اختبار موجود)', process.execPath, ['tools/errorlog/test-guard.mjs']);
+  runGuard('errorlog-test-guard-selftest', 'حارس اختبار الأخطاء بيمسك البند من غير اختبار (fixture)', process.execPath, ['tools/errorlog/test-guard.mjs', '--self-test']);
+  runGuard('tests-inventory', 'مفيش اختبار اتشال أو اتغيّر اسمه', process.execPath, ['tools/guards/test-inventory.mjs']);
+  runGuard('tests-inventory-selftest', 'حارس مخزون الاختبارات بيمسك الحذف (fixture)', process.execPath, ['tools/guards/test-inventory.mjs', '--self-test']);
   runGuard('slot-date-selftest', 'حساب «ليلة السلوت» بيمسك الرن اللي بعد نص الليل (fixture)', process.execPath, ['tools/lib/slot-date.mjs', '--self-test']);
   runGuard('clock-date-guard', 'مفيش سكربت بيحسب تاريخ سلوت من ساعة الرن', process.execPath, ['tools/workflows/clock-date-guard.mjs', '--check']);
   runGuard('clock-date-guard-selftest', 'حارس التاريخ بيمسك السكربت الغلط وبيسمح بالمعلّم (fixture)', process.execPath, ['tools/workflows/clock-date-guard.mjs', '--self-test']);

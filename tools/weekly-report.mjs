@@ -100,6 +100,32 @@ if (!incidents.length) {
     lines.push('');
   }
 }
+/* ---------- ١ب) دين الاختبارات: أخطاء اتحلت من غير اختبار ---------- */
+const errlogPath = path.join(ROOT, 'docs/ERROR-LOG.md');
+const debt = [];
+if (fs.existsSync(errlogPath)) {
+  const src = fs.readFileSync(errlogPath, 'utf8');
+  const blocks = src.split(/^## /m).slice(1);
+  for (const b of blocks) {
+    const head = b.split('\n')[0].trim();
+    const tm = b.match(/\*\*الاختبار:\*\*\s*(.+)/);
+    const val = tm ? tm[1].trim() : '';
+    const cleaned = val.replace(/[`*]/g, '').trim();
+    const hasTest = /^[\w./-]+\.(mjs|js|py|sh)::\S/.test(cleaned);
+    const excused = /^مش قابل للأتمتة:\s*\S{20,}/.test(cleaned);
+    if (!hasTest && !excused) debt.push(head);
+  }
+}
+lines.push(`## أخطاء اتحلت من غير اختبار (${arDigits(debt.length)})`);
+lines.push('');
+if (!debt.length) {
+  lines.push('كل خطأ في السجل وراه اختبار أو سبب مكتوب. مفيش دين.');
+} else {
+  lines.push('الدين ده لازم ينزل لصفر. كل بند هنا محتاج اختبار حقيقي أو «مش قابل للأتمتة: <سبب>».');
+  for (const d of debt.slice(0, 30)) lines.push(`- ${d}`);
+  if (debt.length > 30) lines.push(`- … و${arDigits(debt.length - 30)} غيرهم`);
+}
+lines.push('');
 lines.push(`## شغل دخل main (${arDigits(commits.length)} كوميت)`);
 lines.push('');
 if (!commits.length) lines.push('مفيش.');
