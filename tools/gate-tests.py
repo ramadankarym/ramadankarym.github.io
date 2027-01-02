@@ -1337,7 +1337,8 @@ def _cannon_manifest(**over):
     m["assets"] = {"reel": True, "card": True}
     m["files"] = [{"kind": "video", "path": "reel.mp4"},
                   {"kind": "audio", "path": "cannon_boom.wav"}]
-    ec = {"cannon_fired": True, "cannon_flash_sec": 9.2, "cannon_sound": "cannon_boom.wav"}
+    ec = {"cannon_fired": True, "cannon_flash_sec": 9.2, "brand_word_sec": 9.2,
+          "cannon_sound": "cannon_boom.wav"}
     ec.update(over)
     m["end_card"] = ec
     return m
@@ -1371,6 +1372,20 @@ case("ريل ومفيش cannon_flash_sec (لحظة الضربة) = FAIL", False,
 
 case("ريل وصوت الضربة مش معلن في files[] = FAIL", False,
      lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_sound="boom.wav")).ok)
+
+# الحالات دي بتتأكد من **سبب** الرفض مش من `ok` بس — الفحص بيرفض كمان لأن مفيش
+# ملف ريل في الـfixture، فحالة بتقيس `ok` هتعدّي حتى لو شرط التزامن اتشال.
+case("الضربة متأخرة ٠٫٣ث = FAIL بسبب التزامن مع «رمضان كريم»", True,
+     lambda: any("مش في نفس لحظة «رمضان كريم»" in d for d in
+                 gate.check_cannon(Path("."), _cannon_manifest(brand_word_sec=8.9)).details))
+
+case("من غير brand_word_sec = FAIL (مش تخطّي)", True,
+     lambda: any("brand_word_sec ناقصة" in d for d in
+                 gate.check_cannon(Path("."), _cannon_manifest(brand_word_sec=None)).details))
+
+case("الفرق ٠٫١ث جوه الحد = بيعدّي من ناحية التزامن", True,
+     lambda: any("الفرق 0.10ث" in d for d in
+                 gate.check_cannon(Path("."), _cannon_manifest(brand_word_sec=9.3)).details))
 
 case("باقة مش ريل = مش منطبق (مش أحمر)", True,
      lambda: gate.check_cannon(Path("."), {**dict(BASE), "assets": {"reel": False, "card": True}}).ok)

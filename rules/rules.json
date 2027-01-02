@@ -946,6 +946,14 @@
           }
         },
         {
+          "text": "الضربة في نفس لحظة «رمضان كريم» مكتوبة ومنطوقة: |cannon_flash_sec − brand_word_sec| ≤ ٠٫١٥ ثانية. الفرق أكبر = FAIL، وbrand_word_sec الناقصة = FAIL مش تخطّي.",
+          "source": "المدفع",
+          "enforced_by": {
+            "gate": "gate:check_cannon",
+            "mode": "blocks"
+          }
+        },
+        {
           "text": "الفحص البكسلي: نافذة ٤٠×٤٠ حوالين فم المدفع من tools/reel/templates/logo-muzzle.json — لمعان ≥ ١٥٠ و≥ ١٫٦× الفريم النضيف اللي قبله، وتباين الفريم ≥ ٨٥٪ من النضيف.",
           "source": "المدفع",
           "enforced_by": {

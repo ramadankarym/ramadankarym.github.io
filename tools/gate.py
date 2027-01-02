@@ -2046,6 +2046,7 @@ CANNON_MUZZLE_RATIO = 1.6       # ولازم كمان ≥ ١٫٦ × لمعانه
 CANNON_MIN_CONTRAST = 0.85      # تباين الفريم في الذروة ≥ ٨٥٪ من النضيف — تحته الضربة غطّت اللوجو
 CANNON_WINDOW = 40
 CANNON_BASELINE_BACK = 0.2      # «الفريم اللي قبله» = ٠٫٢ث قبل لحظة الضربة
+CANNON_BRAND_TOL = 0.15         # الضربة في نفس لحظة «رمضان كريم» مكتوبة ومنطوقة
 CANNON_REGISTRY = "tools/reel/templates/logo-muzzle.json"
 
 
@@ -2148,6 +2149,22 @@ def check_cannon(pkg, manifest, opts=None):
     elif sound not in declared:
         ok = False
         details.append(f"end_card.cannon_sound «{sound}» مش معلن في files[] — الصوت لازم يكون ملف في الباقة")
+    # الضربة في نفس لحظة «رمضان كريم» مكتوبة ومنطوقة (حمادة، ٢ يناير ٢٠٢٧).
+    try:
+        brand_at = float(ec.get("brand_word_sec"))
+    except (TypeError, ValueError):
+        brand_at = None
+    if brand_at is None:
+        ok = False
+        details.append("end_card.brand_word_sec ناقصة — لحظة ظهور ونطق «رمضان كريم» لازم تتعلن، "
+                       "والضربة بتحصل معاها")
+    elif flash_at is not None:
+        gap = abs(flash_at - brand_at)
+        details.append(f"الضربة عند {flash_at:.2f}ث و«رمضان كريم» عند {brand_at:.2f}ث — الفرق {gap:.2f}ث "
+                       f"(الحد {CANNON_BRAND_TOL:.2f})")
+        if gap > CANNON_BRAND_TOL:
+            ok = False
+            details.append("الضربة مش في نفس لحظة «رمضان كريم» — القاعدة إنها تضرب مع الكلمة كتابةً ونطقًا")
 
     # ---- البكسل ----
     reel = None
@@ -2163,13 +2180,18 @@ def check_cannon(pkg, manifest, opts=None):
         try:
             mx, my, fw, fh = _cannon_muzzle(template)
         except RuntimeError as e:
-            return Result("cannon", "المدفع بيضرب في الريل", False, [str(e)],
-                          fix=f"سجّل فم المدفع للقالب «{template}» في {CANNON_REGISTRY}")
+            # بنكمّل عشان الرسالة تحمل كل اللي اتلقى، مش أول حاجة بس
+            ok = False
+            details.append(str(e))
+            details.append(f"سجّل فم المدفع للقالب «{template}» في {CANNON_REGISTRY}")
+            mx = None
         path = str((pkg / reel).resolve())
         tmp = _tf.mkdtemp(prefix="gate_cannon_")
         flash_png = os.path.join(tmp, "flash.png")
         base_png = os.path.join(tmp, "base.png")
         try:
+            if mx is None:
+                raise RuntimeError("مفيش فم مدفع مسجّل — مش هقيس على رقم مخمّن")
             if not _cannon_frame(path, flash_at, flash_png):
                 raise RuntimeError("مش قادر أطلّع فريم لحظة الضربة")
             if not _cannon_frame(path, flash_at - CANNON_BASELINE_BACK, base_png):
@@ -2177,16 +2199,18 @@ def check_cannon(pkg, manifest, opts=None):
             muzzle, std_peak = _cannon_luma(flash_png, mx, my, fw, fh)
             base_muzzle, std_base = _cannon_luma(base_png, mx, my, fw, fh)
         except RuntimeError as e:
-            return Result("cannon", "المدفع بيضرب في الريل", False, [str(e)],
-                          fix="اتأكد إن الريل سليم وإن لحظة الضربة جوه مدته")
-        pix_ok, pix_details = _cannon_verdict(muzzle, base_muzzle, std_peak, std_base)
-        details.extend(pix_details)
-        if not pix_ok:
             ok = False
+            details.append(str(e))
+        else:
+            pix_ok, pix_details = _cannon_verdict(muzzle, base_muzzle, std_peak, std_base)
+            details.extend(pix_details)
+            if not pix_ok:
+                ok = False
     if ok:
         details.append("المدفع بيضرب: ومضة مقاسة + صوت معلن ✓")
     return Result("cannon", "المدفع بيضرب في الريل", ok, details,
-                  fix="أعلن end_card.cannon_fired=true وcannon_flash_sec (لحظة الضربة) وcannon_sound، "
+                  fix="أعلن end_card.cannon_fired=true وcannon_flash_sec (لحظة الضربة) "
+                      "وbrand_word_sec (لحظة «رمضان كريم») وcannon_sound، "
                       "وخلّي الضربة فعلًا باينة عند فم المدفع من غير ما تغطي اللوجو")
 
 
