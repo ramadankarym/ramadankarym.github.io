@@ -12,7 +12,10 @@
   python3 tools/guards/card-render.py --self-test
 """
 import argparse, hashlib, json, sys, tempfile
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+CAIRO = timezone(timedelta(hours=2))  # EET — القاهرة
 
 SIZES = {"card": (1080, 1350), "story": (1080, 1920), "square": (1080, 1080), "yt": (1280, 720)}
 PREVIEWS = "previews.json"
@@ -127,16 +130,47 @@ def self_test():
     return 0 if ok else 1
 
 
+def record_preview(img, by, note=""):
+    """تسجيل إن حد شاف الكارت بعينه — ده الدليل الوحيد المقبول لقاعدة ٣٩."""
+    p = Path(img)
+    if not p.exists():
+        return f"مفيش صورة {p}"
+    rec = p.parent / PREVIEWS
+    data = {"previews": {}}
+    if rec.exists():
+        try:
+            data = json.loads(rec.read_text(encoding="utf-8"))
+            data.setdefault("previews", {})
+        except Exception:
+            data = {"previews": {}}
+    data["previews"][sha256(p)] = {"file": p.name, "by": by,
+                                  "at": datetime.now(CAIRO).isoformat(timespec="seconds"),
+                                  "note": note}
+    rec.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--package"); ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--pixel-only", action="store_true",
-                    help="فحص البكسل بس (مقاس + كادر) من غير سجل معاينة — بيتوصّل قبل ما المسار يطلع previews.json")
+                    help="فحص البكسل بس (مقاس + كادر) من غير سجل معاينة — للحالات اليدوية بس")
+    ap.add_argument("--record-preview", action="store_true",
+                    help="تسجيل معاينة: --file <صورة> --by <مين شافها>")
+    ap.add_argument("--file"); ap.add_argument("--by"); ap.add_argument("--note", default="")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
+    if a.record_preview:
+        if not a.file or not a.by:
+            print("--record-preview محتاج --file و--by", file=sys.stderr); return 2
+        err = record_preview(a.file, a.by, a.note)
+        if err:
+            print(err, file=sys.stderr); return 1
+        print(f"✓ اتسجلت المعاينة: {Path(a.file).name} · {a.by}")
+        return 0
     if not a.package:
-        print("الاستخدام: --package <dir> | --self-test", file=sys.stderr); return 2
+        print("الاستخدام: --package <dir> | --record-preview --file <img> --by <id> | --self-test", file=sys.stderr); return 2
     errs = check_package(a.package, pixel_only=a.pixel_only)
     if errs:
         print(f"✗ {len(errs)} مشكلة في {a.package}:")

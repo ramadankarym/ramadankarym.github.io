@@ -495,7 +495,10 @@ def main_intake_one(p, master, a):
         "checked_by": a.checked_by, "checked_at": __import__("datetime").date.today().isoformat(),
         "checks": ["logo_full_with_cannon", "logo_aspect", "margins", "props_vision"],
         "props": pg,
-        "people": "لا يوجد أشخاص" if True else "",
+        "people": a.people,
+        "hijab": bool(a.hijab_ok),
+        "people_by": a.checked_by,
+        "people_at": __import__("datetime").date.today().isoformat(),
     }
     LIBRARY.write_text(json.dumps(lib, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"✓ {p.name} دخلت المكتبة (بصمة {h[:12]}) — تطابق اللوجو {score:.2f}")
@@ -515,6 +518,14 @@ def main():
     ap.add_argument("--source")
     ap.add_argument("--license")
     ap.add_argument("--checked-by")
+    ap.add_argument("--people", choices=["لا يوجد أشخاص", "رجالة", "ستات", "مختلط"],
+                    help="تصنيف الناس في الصورة — إجباري عند الدخول للمكتبة (قاعدة ٨٨)")
+    ap.add_argument("--hijab-ok", action="store_true",
+                    help="لازم لو فيه ست في الصورة: كل الستات بالحجاب")
+    ap.add_argument("--declare-people", action="store_true",
+                    help="تسجيل تصنيف ناس لصورة موجودة في المكتبة: --file --people [--hijab-ok] --by")
+    ap.add_argument("--file")
+    ap.add_argument("--by")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
@@ -545,7 +556,34 @@ def main():
               f"(المكتبة {len(load_library().get('images', {}))} صورة)")
         return 0 if rejected == 0 else 1
 
+    if a.declare_people:
+        if not a.file or not a.people or not a.by:
+            print("✗ --declare-people محتاج --file و--people و--by", file=sys.stderr); return 2
+        if a.people in ("ستات", "مختلط") and not a.hijab_ok:
+            print("✗ فيها ستات — محتاج --hijab-ok", file=sys.stderr); return 2
+        f = Path(a.file)
+        if not f.exists():
+            print(f"✗ مفيش ملف {f}", file=sys.stderr); return 1
+        lib = load_library()
+        h = sha256(f)
+        entry = lib.get("images", {}).get(h)
+        if entry is None:
+            print(f"✗ {f.name} مش في المكتبة — دخّلها الأول بـ--intake", file=sys.stderr); return 1
+        entry["people"] = a.people
+        entry["hijab"] = bool(a.hijab_ok)
+        entry["people_by"] = a.by
+        entry["people_at"] = __import__("datetime").date.today().isoformat()
+        LIBRARY.write_text(json.dumps(lib, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"✓ {f.name}: {a.people}" + (" · حجاب ✓" if a.hijab_ok else ""))
+        return 0
+
     if a.intake:
+        if not getattr(a, "people", None):
+            print("✗ --intake محتاج --people (لا يوجد أشخاص · رجالة · ستات · مختلط)", file=sys.stderr)
+            return 2
+        if a.people in ("ستات", "مختلط") and not a.hijab_ok:
+            print("✗ الصورة فيها ستات — محتاج --hijab-ok بعد ما تتأكد إن كلهم بالحجاب (قاعدة ٨٨)", file=sys.stderr)
+            return 2
         return main_intake_one(Path(a.intake), master, a)
 
     if a.verify:
@@ -564,6 +602,12 @@ def main():
                 print(f"⚠ {q.name}: مش مسجّلة في المكتبة (المكتبة {lib_size} صورة — "
                       f"warn لحد {PROPS_BLOCK_MIN_IMAGES})")
                 errs = []
+            # قاعدة ٨٨: أي صورة بتتستخدم لازم تصنيف ناسها مسجّل، وأي ست لازم حجاب.
+            if entry is not None:
+                if not entry.get("people_by"):
+                    errs.append(f"{q.name}: مفيش تصنيف ناس مسجّل — سجّله بـ--declare-people (قاعدة ٨٨)")
+                elif entry.get("people") in ("ستات", "مختلط") and not entry.get("hijab"):
+                    errs.append(f"{q.name}: فيها ستات من غير تسجيل حجاب (قاعدة ٨٨)")
             if not errs:
                 errs = props_verdict_errors(entry, lib_size)
             pg = (entry or {}).get("props") or {}

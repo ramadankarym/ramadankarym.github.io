@@ -118,6 +118,22 @@
             "gate": "logo-generator",
             "mode": "blocks"
           }
+        },
+        {
+          "text": "لوجو واحد بس في كل فريم: مفيش لوجو مكرر في نفس الصورة أو الفيديو. (الفحص: `check_logo` — بوابة `gate:check_logo`.)",
+          "source": "Brand",
+          "enforced_by": {
+            "gate": "gate:check_logo",
+            "mode": "blocks"
+          }
+        },
+        {
+          "text": "اللوجو بيتعرض كامل من غير قص دايرة، ومفيش صورة بتتحمّل من رابط مطلق. (الفحص: `tools/logo/presentation.mjs` — بوابة `logo-presentation`.)",
+          "source": "Brand",
+          "enforced_by": {
+            "gate": "logo-presentation",
+            "mode": "blocks"
+          }
         }
       ]
     },
@@ -259,6 +275,14 @@
             "gate": "gate:check_timeofday",
             "mode": "blocks"
           }
+        },
+        {
+          "text": "النص المعلن في `manifest.screen_text` لازم يوصف اللي على الأصل بالحرف: سطر معلن ومش على الأصل = FAIL، وسطر على الأصل ومش معلن = FAIL. (الفحص: `check_screen_text` — بوابة `gate:check_screen_text`.)",
+          "source": "Cards",
+          "enforced_by": {
+            "gate": "gate:check_screen_text",
+            "mode": "blocks"
+          }
         }
       ]
     },
@@ -303,6 +327,14 @@
           "text": "العامية في الروح كمان: جمل قصيرة، مباشرة، دافية، من غير حشو ولا خطابة.",
           "source": "Language",
           "enforced_by": null
+        },
+        {
+          "text": "مفيش حرف فارسي أو أوردو في أي نص عربي. القائمة المعتمدة في `gate_config.json` مش في الكود. (الفحص: `check_charset` — بوابة `gate:check_charset`.)",
+          "source": "Language",
+          "enforced_by": {
+            "gate": "gate:check_charset",
+            "mode": "blocks"
+          }
         }
       ]
     },
@@ -385,6 +417,14 @@
           "source": "Voice and video",
           "enforced_by": {
             "gate": "gate:check_clip_sources",
+            "mode": "blocks"
+          }
+        },
+        {
+          "text": "مفيش رقم إسناد ولا رقم آية أو سورة بيتنطق — الرقم مكانه على الشاشة بس. (قاعدة حمادة، ٢٣ ديسمبر ٢٠٢٦: «خليها كتابه بس افضل». الفحص: `check_isnad_voice` — بوابة `gate:check_isnad_voice`.)",
+          "source": "Voice and video",
+          "enforced_by": {
+            "gate": "gate:check_isnad_voice",
             "mode": "blocks"
           }
         }
@@ -500,6 +540,14 @@
           "text": "الصيغة «باقي على رمضان ٥٧ يوم» — مش «فضل».",
           "source": "Numbers",
           "enforced_by": null
+        },
+        {
+          "text": "الرقم المخبوز في صفحة الموقع لازم يساوي المحسوب من `countdown-core.js` لنفس اللحظة — أي فرق = عيب. (الفحص: `tools/static/check-countdown.mjs` — بوابة `countdown`.)",
+          "source": "Numbers",
+          "enforced_by": {
+            "gate": "countdown",
+            "mode": "blocks"
+          }
         }
       ]
     },
@@ -562,6 +610,14 @@
           "text": "مفيش نمط يتكرر في ٥ أيام، ولو اتكرر لازم بصياغة جديدة.",
           "source": "Repetition",
           "enforced_by": null
+        },
+        {
+          "text": "كل كابشن مجدول لازم يقع جوّه حد منصته من `schedule/posts.json` — كابشن أطول من الحد = FAIL. (الفحص: `check_caption_limits` — بوابة `gate:check_caption_limits`.)",
+          "source": "Posts and captions",
+          "enforced_by": {
+            "gate": "gate:check_caption_limits",
+            "mode": "blocks"
+          }
         }
       ]
     },
@@ -584,10 +640,13 @@
           "enforced_by": null
         },
         {
-          "text": "أي ست أو بنت في صورة: الحجاب على الرأس، مفيش شعر ظاهر. لو مفيش صورة بالشرط، نشيل الست من الكادر.",
+          "text": "أي ست أو بنت في صورة: الحجاب على الرأس، مفيش شعر ظاهر. لو مفيش صورة بالشرط، نشيل الست من الكادر. وكل صورة بتدخل مكتبة الصور لازم تصنيف ناسها مسجّل (مفيش ناس · رجالة · ستات · مختلط) — صورة فيها ستات من غير تسجيل حجاب = FAIL. (الفحص: `tools/images/gate.py --verify` — بوابة `image-gate`.)",
           "source": "People in images",
           "quote": "مفيش شعر ظاهر",
-          "enforced_by": null
+          "enforced_by": {
+            "gate": "image-gate",
+            "mode": "blocks"
+          }
         },
         {
           "text": "مفيش صورة حلوة ومحايدة: الصورة بتعمل معنى السطر اللي جنبها. الكلام عن الإفطار = الصورة غروب، والكلام عن السحور = الصورة فجر. ولو مفيش صورة تعمل الفكرة، السطر هو اللي يتغير مش الصورة.",
@@ -710,6 +769,14 @@
             "gate": "package-gates",
             "mode": "blocks"
           }
+        },
+        {
+          "text": "كل ملف في `files[]` لازم تلاقي بصمته في بلوك توقيع. ملف من غير تغطية = FAIL. (الفحص: `check_coverage` — بوابة `gate:check_coverage`.)",
+          "source": "المراجعة الكتابية واللغوية قبل أي تسليم",
+          "enforced_by": {
+            "gate": "gate:check_coverage",
+            "mode": "blocks"
+          }
         }
       ]
     },
@@ -806,6 +873,30 @@
           "source": "الدفع على `main`",
           "enforced_by": {
             "gate": "push-scope",
+            "mode": "blocks"
+          }
+        },
+        {
+          "text": "أحدث بوست في المدونة لازم يبان على صفحة المدونة، ومفيش حالة فاضية. (الفحص: `tools/guards/blog-latest.py` — بوابة `blog-latest`.)",
+          "source": "The repo and the site",
+          "enforced_by": {
+            "gate": "blog-latest",
+            "mode": "blocks"
+          }
+        },
+        {
+          "text": "خريطة HTML لازم تحتوي كل لينك في `sitemap.xml`. (الفحص: `tools/sitemap/html.mjs --check` — بوابة `sitemap-html`.)",
+          "source": "The repo and the site",
+          "enforced_by": {
+            "gate": "sitemap-html",
+            "mode": "blocks"
+          }
+        },
+        {
+          "text": "`sitemap.xml` مفيش فيه `<lastmod>` خالص — المولّد مش بيكتبه، ووجوده = FAIL. (الفحص: `tools/sitemap/build.mjs` — بوابة `sitemap-lastmod`.)",
+          "source": "The repo and the site",
+          "enforced_by": {
+            "gate": "sitemap-lastmod",
             "mode": "blocks"
           }
         }
@@ -1017,8 +1108,8 @@
     }
   ],
   "source_sha256": {
-    "Brand": "2b326e1c094851617789f0b08df7512b3a6123da26c18a02ca4f3d006ec0cdd6",
-    "Cards": "c17a6fe4f3c94aa8b2c25b899b151a39884c71645ee32f269cd063bbb491de38",
+    "Brand": "d2a492b1b8ea78d7e0adb2e047d241645cf7b59d3d08e8f0818d392300a9a506",
+    "Cards": "f836490ce9eda39d63aa76c91db564886de22531822cd10af8c9118d4d0a5678",
     "Covers": "84afef0d77804d02a3a1e7c347e0f072593e072fa5e775fa5aa81b71ffb788aa",
     "Covers — one generator (tools/covers/mk_cover_band.py)": "4085bb59200874ae2316204624c71cd6f760df6b66aaa4deb6bca1c29a6322c4",
     "Definition of done": "fcecd53509b8fb5cdb3312982a6da79e116c10b17dcfea639223b9443e05bda3",
@@ -1026,15 +1117,15 @@
     "Language": "dca47a33f35f5c723ed413e01d35265313042a52144de143c84b734c9e607606",
     "Look": "13cac8f6efbcb0d5fa3e0345d06f3ad0bd724e0ffd6d6127e2a67b6550b5720d",
     "Money": "eeb82faf1ab2f3e9d54339e33c65f1b829735086051a9e30ca79a1fc4c3dd0ed",
-    "Numbers": "9f115a1f75ba3813690c9fba8a1425e614990ada75056e225e4faa42858ae985",
-    "People in images": "7306b9b985cbb6453127459b5a7020c2e47e5242c6055586b60f41719dac3042",
-    "Posts and captions": "0618a4b609c20b01ace20fcf392ecc72772fcbc4fdd236c404eeaa08f8caf4b0",
+    "Numbers": "ddbc0aae06e3b2c2b63a7bcb61be3fbca6e57172e0b30a276e86dc6eb544ff4e",
+    "People in images": "245876d44fb4839b4bea640a0fe23690672a6d89305d15149a1711c42c1ed0f2",
+    "Posts and captions": "e46ff80b914cfbadbdedf44de4b44479968eb07406ec8cb591dd896148d0f8cb",
     "Privacy": "39f689c1fd447c10a3a2967409b2c37eb11843c1110de95c36934613771b5483",
     "Publishing ownership": "f5929e69ba80a000caea8768cddda61949dde6ac0fb84e5896e4e404712e9e2a",
     "Reels": "b32a1fa10b2e4e224b65fe64e83763249b5fe8cc248e97c34f028ceed98fab08",
     "Religion and facts": "0a5b7dd915acbc88d96ec0f975e61f77e41ddd74e2ca5db0e68d2dff5ce98918",
     "Repetition": "c84bef5eddc3e4f869ba6f29286270fdeeb6b71465d5bf60611aa5b3d2b3cc08",
-    "The repo and the site": "519ef57710c03d2ad1261ca3b276f806d67632f6e41fa26cfdff8ff225d2cecb",
+    "The repo and the site": "3687bb27ca9a5f4c634b1ae17990cfffda5f3263d8836ea445bb3bccddc2bd07",
     "Voice and video": "5d871bb8968847417b15e468121107408a7c981a4ab3a580d2d4d72abd4371d6",
     "What this project is": "f3bdf3d216bb292265d44585e9414aafd103a20a73c090e8db0ac3972904e7a0",
     "أخطاؤنا": "7f06756e7e72d8eac03e7b8e969bac09f5bab82bc4b0ce8591ea5de29471a9b4",

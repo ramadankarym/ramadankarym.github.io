@@ -33,6 +33,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - The cannon is the iftar cannon of the original drawing, firing: the same barrel, the same wheels, the same shape as the master file. Any other cannon, or anything that merely looks like a cannon, is a defect even when a logo is present. (His rule, 1 Jan 2027.)
 - The logo is complete wherever it appears — site, cover, card, video frame, icon, share image — with the cannon and the wheels outside the ring. The covers rule is not a covers-only rule: a cropped logo anywhere else is the same defect. (His rule, 1 Jan 2027.)
 - The repo deliberately has no code license. Do not add one.
+- لوجو واحد بس في كل فريم: مفيش لوجو مكرر في نفس الصورة أو الفيديو. (الفحص: `check_logo` — بوابة `gate:check_logo`.)
 
 ## Look
 
@@ -80,6 +81,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - Never end a negation with ـش: «ما عندي» not «عنديش», «ما فيه» not «مفيش», «ما بحب» not «مابحبش».
 - Spelling he has corrected: «تهنئتك» with a hamza, not «تهنيتك»; «باقي» with a ي, not «باقى».
 - Egyptian in the soul too, not only in the words: short sentences, direct, warm, no filler and no speech-making tone.
+- مفيش حرف فارسي أو أوردو في أي نص عربي. القائمة المعتمدة في `gate_config.json` مش في الكود. (الفحص: `check_charset` — بوابة `gate:check_charset`.)
 
 ## Voice and video
 
@@ -94,6 +96,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - No third-party footage, music, song or voice in our videos. A reference reel is read for its format only; its clips, audio and words are never reused.
 - Videos close on the logo end card with the link inside it, then the Facebook and TikTok buttons under the link.
 - **No audio without a written licence.** No video carries recitation or any third-party audio unless that source's licence is written down and allows reuse inside a published video. If it is not written, the audio is our own voice. Credit is not permission.
+- مفيش رقم إسناد ولا رقم آية أو سورة بيتنطق — الرقم مكانه على الشاشة بس. (قاعدة حمادة، ٢٣ ديسمبر ٢٠٢٦: «خليها كتابه بس افضل». الفحص: `check_isnad_voice` — بوابة `gate:check_isnad_voice`.)
 
 ## المراجعة الكتابية واللغوية قبل أي تسليم
 
@@ -102,6 +105,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - المراجع بيقرا النص بصوت عالي ويقارنه بالمسودة سطر بسطر. أي فرق في حرف أو تشكيل أو نقطة أو ترقيم = FAIL، مش «قريب كفاية».
 - التوقيع بيتسجل في `manifest.signoffs.text`: اسم المراجع + الوقت + بصمة `sha256` للنص اللي راجعه بالحرف. لو النص اتغير بعد التوقيع، البصمة مش هتطابق والتوقيع بيسقط.
 - المراجعة دي فوق البوابة الآلية مش بدالها: البوابة بتفحص القواعد، والمراجع بيقرا المعنى واللغة. الاتنين مطلوبين.
+- كل ملف في `files[]` لازم تلاقي بصمته في بلوك توقيع. ملف من غير تغطية = FAIL. (الفحص: `check_coverage` — بوابة `gate:check_coverage`.)
 
 ## Reels
 
@@ -208,6 +212,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - No YouTube icon or wordmark on any card, cover or frame.
 - The time inside the picture matches the time the words describe: fajr, afternoon, maghrib, night — never daylight over a maghrib line. Iftar is maghrib with the sun going down; suhoor is fajr, before the light. A picture whose light contradicts the line is a defect, and the gate checks it automatically on the sky colour, the light and the shadows. (His rule, 1 Jan 2027.)
 - Every card is rendered at full size and looked at with the eye before it is sent. Coordinates and a passing script are not a check.
+- النص المعلن في `manifest.screen_text` لازم يوصف اللي على الأصل بالحرف: سطر معلن ومش على الأصل = FAIL، وسطر على الأصل ومش معلن = FAIL. (الفحص: `check_screen_text` — بوابة `gate:check_screen_text`.)
 
 ## Religion and facts
 
@@ -225,6 +230,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - Every number in a post matches the live counter at the moment it posts: never from memory, never from a fixed clock time. The counter drops one number a day at Cairo maghrib, computed for that date.
 - Anything publishing within five minutes of maghrib is checked on the live page, not by a script.
 - Wording is "باقي" ("باقي على رمضان ٥٧ يوم"), never "فضل".
+- الرقم المخبوز في صفحة الموقع لازم يساوي المحسوب من `countdown-core.js` لنفس اللحظة — أي فرق = عيب. (الفحص: `tools/static/check-countdown.mjs` — بوابة `countdown`.)
 
 ## Posts and captions
 
@@ -233,6 +239,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - The counter is mentioned inside a natural sentence, worded for each platform, never as a separate line at the end and never twice in one caption.
 - A caption that carries recitation puts the audio source next to the reciter's name: «المصدر: MP3Quran» or «المصدر: Quran Foundation (quran.com)».
 - Nothing is published or posted without his explicit approval. Deliver the file and the caption, show a preview, and wait for his yes.
+- كل كابشن مجدول لازم يقع جوّه حد منصته من `schedule/posts.json` — كابشن أطول من الحد = FAIL. (الفحص: `check_caption_limits` — بوابة `gate:check_caption_limits`.)
 
 ## الساعات والكرونات — التاريخ بيتحسب من السلوت، مش من ساعة الرن
 
@@ -299,6 +306,7 @@ The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reel
 - A bottle is a block in `props.py` at any confidence, and so is a bottle with a person in the frame: the detector reads the pouring hand as a signal, not just the object. (2 Jan 2027.)
 - A machine verdict can be overridden by a human who actually looked, but only with a full record in `library.json`: `human_review.by`, `.at`, `.reason`, `.evidence`. No anonymous exemption, and it shows in the gate log on every run. The exemption is tied to the image's hash, so a changed image loses it. (2 Jan 2027.)
 - The same image never appears in two different posts. A repeated picture is a repeat even when the words are new.
+- كل صورة بتدخل مكتبة الصور لازم تصنيف ناسها مسجّل وقت الدخول: مفيش ناس · رجالة · ستات · مختلط. وأي صورة فيها ستات لازم تتسجل بحجاب (`--hijab-ok`). صورة بتتستخدم في باقة ومفيش لها تصنيف = FAIL، وصورة فيها ستات من غير تسجيل حجاب = FAIL. (`tools/images/gate.py --declare-people` للتسجيل.)
 
 ## Money
 
@@ -320,6 +328,7 @@ The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reel
 - Every page carries the WhatsApp share line: `<script src="https://ramadankarym.github.io/share-wa.js?v=1" defer></script>` before `</body>`. A new page gets it with `node tools/share/apply.mjs`; the pre-commit hook runs `--check` and refuses a page without it. The two iframe counter pages under `/embed/counter/` are the only exceptions. Every page also gets a line in `sitemap.xml` (the embed counter itself stays `noindex`).
 - **مفيش إعادة تقديم لملف خريطة موقع في Search Console.** لو الصف ظهر «تعذّرت قراءة خريطة الموقع» أو «تعذّر جلب الملف»، إعادة التقديم بتختم الصف بتاريخ جديد وتعيد الحالة نفسها، ومش بتخلي جوجل يقرا الملف. اتأكد من الملف من برّه الأول: `curl` بنفس User-Agent بتاع جوجل، لازم ٢٠٠ و`application/xml` و`<urlset>` سليم وكل `<loc>` جوّاه بيرد ٢٠٠. ولو الملف سليم، سيب الصف زي ما هو. الدليل: ٣١ ديسمبر ٢٠٢٦، إعادة تقديم `sitemap.xml` الساعة ٩:٥٢:٥٤ ص رجّعت «تعذّرت قراءة خريطة الموقع» في أقل من دقيقة، بعد ما جوجل جلب نفس الملف بنجاح الساعة ٩:٥١:٥١ ص في الاختبار المباشر.
 - Don't delete a page the site links to or Google has indexed; redirect instead.
+- أحدث بوست في المدونة لازم يبان على صفحة المدونة، ومفيش حالة فاضية. (الفحص: `tools/guards/blog-latest.py` — بوابة `blog-latest`.)
 
 ## Definition of done
 
