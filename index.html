@@ -591,7 +591,7 @@ body.hc-locked{ overflow:hidden; }
               <span class="time-separator" aria-hidden="true">:</span>
               <div class="time-unit"><span class="time-value" id="hours">٠٢</span><span class="time-label">ساعة</span></div>
               <span class="time-separator" aria-hidden="true">:</span>
-              <div class="time-unit"><span class="time-value" id="minutes">٥١</span><span class="time-label">دقيقة</span></div>
+              <div class="time-unit"><span class="time-value" id="minutes">٢٣</span><span class="time-label">دقيقة</span></div>
               <span class="time-separator" aria-hidden="true">:</span>
               <div class="time-unit"><span class="time-value seconds-value" id="seconds">٠٠</span><span class="time-label">ثانية</span></div>
             </div>
@@ -1324,7 +1324,7 @@ a.addEventListener('click',function(){set('seq')});b.addEventListener('click',fu
 <script>
 /* الابتهالات وقائمة اللغات مش محتاجين يتحمّلوا قبل أول رسم: الابتهالات ورقة مخفية،
    وقائمة اللغات بتشتغل على ماركب موجود أصلاً. بنحمّلهم بعد ما الصفحة تبقى جاهزة. */
-(function(){var files=["./ibtihal.js?v=13","./lang-switch.js?v=2"];var sent=false;
+(function(){var files=["./ibtihal.js?v=14","./lang-switch.js?v=2"];var sent=false;
 function load(){if(sent)return;sent=true;files.forEach(function(src){var s=document.createElement('script');s.src=src;s.defer=true;document.body.appendChild(s);});}
 function go(){(window.requestIdleCallback||function(f){setTimeout(f,150)})(load,{timeout:2500});}
 if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});})();
