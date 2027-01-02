@@ -2041,6 +2041,46 @@ def check_design_link(pkg, manifest, opts):
                   ["لينك التصميم جذر الموقع ✓"])
 
 
+def check_cannon(pkg, manifest):
+    """المدفع بيضرب (قاعدة حمادة، ٢ يناير ٢٠٢٧: «دا قاعده» مش اقتراح).
+
+    كل ريل وفيه المدفع: ومضة ذهبية قصيرة + صوت ضربة واحدة، مع اللوجو في كارت
+    الختام. البوابة مش بتقيس الإفكت البصري — بتقرا إعلان المانيفست وبتتأكد إن
+    الصوت ملف حقيقي معلن في الباقة، فباقة ريل بتعلن إن المدفع مش بيضرب بتفشل.
+    """
+    assets = manifest.get("assets") or {}
+    if not assets.get("reel"):
+        return Result("cannon", "المدفع بيضرب في الريل", True,
+                      ["مش منطبق — الباقة مش ريل"], fatal=False)
+    ec = manifest.get("end_card") or {}
+    declared = {str(f.get("path") or "") for f in (manifest.get("files") or []) if isinstance(f, dict)}
+    details, ok = [], True
+    if ec.get("cannon_fired") is not True:
+        ok = False
+        details.append("end_card.cannon_fired مش true — القاعدة إن المدفع بيضرب في كل ريل، مش عنصر ثابت")
+    try:
+        flash = float(ec.get("cannon_flash_sec"))
+    except (TypeError, ValueError):
+        flash = None
+    if flash is None:
+        ok = False
+        details.append("end_card.cannon_flash_sec ناقص — لازم ومضة ذهبية قصيرة (رقم بين ٠٫١ و١٫٥ ثانية)")
+    elif not (0.1 <= flash <= 1.5):
+        ok = False
+        details.append(f"end_card.cannon_flash_sec = {flash} — الومضة قصيرة: بين ٠٫١ و١٫٥ ثانية")
+    sound = str(ec.get("cannon_sound") or "").strip()
+    if not sound:
+        ok = False
+        details.append("end_card.cannon_sound ناقص — صوت ضربة واحدة لازم يكون معلن")
+    elif sound not in declared:
+        ok = False
+        details.append(f"end_card.cannon_sound «{sound}» مش معلن في files[] — الصوت لازم يكون ملف في الباقة")
+    if ok:
+        details.append("المدفع بيضرب: ومضة + صوت معلن ✓")
+    return Result("cannon", "المدفع بيضرب في الريل", ok, details,
+                  fix="أعلن end_card.cannon_fired=true وcannon_flash_sec وcannon_sound (ملف معلن في files[])")
+
+
 def check_end_link(pkg, manifest, opts):
     """لينك كارت النهاية: ذهبي، تحت الكلام الختامي مباشرة (حمادة ٢٩ ديسمبر ٢٠٢٦ ٩:٣٩ م).
     بيقرا مكان اللينك من reel/template-lock.md ويقيس لون البكسلات في الشريط ده
@@ -3832,6 +3872,7 @@ INTRODUCED = {
     "pkgage": "2026-12-31",
     "pkgdate": "2026-12-30",
     "pkgshape": "2027-01-02",
+    "cannon": "2027-01-02",
     "endhold": "2026-12-31",
     "caplimit": "2026-12-31",
     "props": "2027-01-02",
@@ -3861,7 +3902,7 @@ ASSETS = ("reel", "story", "card", "counter", "audio")
 
 # الفحص محتاج الأصل ده. لو الأصل مش معلن في الباقة، الفحص «مش منطبق» مش أحمر.
 ASSET_REQUIRED = {
-    "reel": ("script_rules", "text_lead", "format_rules", "end_link", "reelcaption", "pace", "sync", "endhold"),
+    "reel": ("script_rules", "text_lead", "format_rules", "end_link", "reelcaption", "pace", "sync", "endhold", "cannon"),
     "audio": ("audio", "voicesign"),
     "counter": ("numbers", "refnums"),
     "story": (),
@@ -4301,6 +4342,7 @@ def main(argv=None):
         ("pkgdate", lambda: check_pkg_date(pkg, manifest)),
         ("pkgage", lambda: check_pkg_age(pkg, manifest)),
         ("pkgshape", lambda: check_pkgshape(pkg, manifest)),
+        ("cannon", lambda: check_cannon(pkg, manifest)),
         ("screen_text", lambda: check_screen_text(pkg, manifest)),
         ("props", lambda: check_props(pkg, manifest)),
         ("timeofday", lambda: check_timeofday(pkg, manifest)),

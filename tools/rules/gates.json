@@ -41,6 +41,7 @@
     "gate:check_charset",
     "gate:check_coverage",
     "claim-check",
-    "gate:check_props"
+    "gate:check_props",
+    "gate:check_cannon"
   ]
 }

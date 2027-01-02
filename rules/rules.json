@@ -925,6 +925,27 @@
           }
         }
       ]
+    },
+    {
+      "title": "المدفع",
+      "rules": [
+        {
+          "text": "المدفع بيضرب في كل ريل وفي كل مكان بيظهر فيه المدفع: ومضة ذهبية قصيرة + صوت ضربة واحدة، مع ظهور اللوجو في كارت الختام. مش عنصر ثابت. (قاعدة حمادة، ٢ يناير ٢٠٢٧.)",
+          "source": "المدفع",
+          "enforced_by": {
+            "gate": "gate:check_cannon",
+            "mode": "blocks"
+          }
+        },
+        {
+          "text": "الإعلان في المانيفست: end_card.cannon_fired = true · end_card.cannon_flash_sec رقم بين ٠٫١ و١٫٥ · end_card.cannon_sound مسار ملف صوت معلن في files[].",
+          "source": "المدفع",
+          "enforced_by": {
+            "gate": "gate:check_cannon",
+            "mode": "blocks"
+          }
+        }
+      ]
     }
   ],
   "source_sha256": {
@@ -955,6 +976,7 @@
     "القواعد نفسها": "327fd6fde4fea6f6f321833d8b28c13c23dc259c0923a70c7556cd607dafee00",
     "اللي يوصل حمادة": "01228b0f128ed7558308428e0495d2d2a884db59d0dc016a5ee0253f1ad4e18a",
     "المحاكي (`emulator-android8.yml`)": "2a1141ea12a449658d3cabc4d5c150534f6fc6800ffb9a70cdcac1cb346279c8",
+    "المدفع": "1b17e33899f900f0d7d1fe2a87f030bcae77f4bfca35cac9182d9bba743a9f53",
     "المراجعة الكتابية واللغوية قبل أي تسليم": "e1a8e5763730e2b08e91b9124e16a57751c4b3a282f53dc9cfb7cf0439fdec20"
   }
 }
