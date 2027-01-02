@@ -1,0 +1,329 @@
+{
+ "_note": "مدخل من docs/agreements.md (٣٦ اتفاق ضايع) — كل واحدة لازم تتقفل بقاعدة + فحص أو سبب مكتوب.",
+ "agreements": [
+  {
+   "id": "agr-doc-16",
+   "date": "2026-12-16",
+   "text": "وبلاش تاخد تاريخ من جهاز ايفون",
+   "source": "phonemsg-01MA050KNNWWS4YS6Q5ZG893BA",
+   "in_rules": null,
+   "doc_section": "الموقع والصفحات",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة في rules.json؛ التنفيذ موجود في ملف مرجع هجري واحد"
+  },
+  {
+   "id": "agr-doc-20",
+   "date": "2026-12-03",
+   "text": "شيل بند العصر بالمذهب الحنفي",
+   "source": "phonemsg-01M8Y57V0TJKD3AN0QBDT9JKFR",
+   "in_rules": null,
+   "doc_section": "الموقع والصفحات",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة مكتوبة ولا فحص"
+  },
+  {
+   "id": "agr-doc-24",
+   "date": "2026-12-31",
+   "text": "ويتحول الموقع تلاقي للغه المكان المفتوح فيه» (ولو مش موجودة إنجليزي)",
+   "source": "phonemsg-01MB6JR4M4DQXR3M1GR2FZ3RRK",
+   "in_rules": null,
+   "doc_section": "اللغات",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة في rules.json ولا فحص — الموقع بيفتح عربي افتراضي"
+  },
+  {
+   "id": "agr-doc-25",
+   "date": "2026-12-31",
+   "text": "الحل إن نفس الريل يطلع بنسخة تانية: الكلام مكتوب بلغته، أو بصوت بلغته",
+   "source": "phonemsg-01MB6JNQEM1FH936831SYSAQ71",
+   "in_rules": null,
+   "doc_section": "اللغات",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة ولا فحص"
+  },
+  {
+   "id": "agr-doc-26",
+   "date": "2026-12-31",
+   "text": "لازم المجتمع المسلم يري المشروع عربي أو أجنبي",
+   "source": "phonemsg-01MB6JNHSJYFW12WQQTMSFMN51",
+   "in_rules": null,
+   "doc_section": "اللغات",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة ولا فحص"
+  },
+  {
+   "id": "agr-doc-27",
+   "date": "2027-01-02",
+   "text": "دي إحنا خلصنا ها في حوار قبل كده وإنت نسيت دبلجه كل الفيديوهات علي حسب المنطقه ولغه الشخص",
+   "source": "phonemsg-01MBBNWTKGYCWG1G42XM5V3M4T",
+   "in_rules": null,
+   "doc_section": "اللغات",
+   "doc_status": "🔴 ضايعة من القواعد — كرّرها بعد ما اتنست — أعلى دليل إنها ضايعة"
+  },
+  {
+   "id": "agr-doc-38",
+   "date": "2026-12-24",
+   "text": "سرعه الكلام باين إنها بطيئه» → ~٢ كلمة في الثانية",
+   "source": "من الذاكرة: preferences/social-posts.md",
+   "in_rules": null,
+   "doc_section": "الصوت",
+   "doc_status": "🔴 ضايعة من القواعد — الكود بيمنعها (check_pace + pace_reference.json) بس مفيش قاعدة في rules.json"
+  },
+  {
+   "id": "agr-doc-42",
+   "date": "2026-12-29",
+   "text": "قاعده بسيطه»: التسمية والراوي والحقوق تُكتب ولا تُنطق",
+   "source": "phonemsg-01MB1E95JNJJ75RPZKN7KM3MP4",
+   "in_rules": null,
+   "doc_section": "الصوت",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة ولا فحص للنطق"
+  },
+  {
+   "id": "agr-doc-43",
+   "date": "2026-12-12",
+   "text": "مفيش فيديو ينزل ميت» — «خلي الفيديوهات فيها روح",
+   "source": "phonemsg-01M9MX9N4QTDM11Q0GPDESKSBN",
+   "in_rules": null,
+   "doc_section": "الريل",
+   "doc_status": "🔴 ضايعة من القواعد — البوابة بتفحص الصوت (check_audio) مش الحركة — «فيديو ساكن» بيفوت"
+  },
+  {
+   "id": "agr-doc-50",
+   "date": "2027-01-02",
+   "text": "لا في مكانه قبل النهايه» — جملة العدّاد قبل الإند كارد مكتوبة ومسموعة",
+   "source": "phonemsg-01MBBMRTZZKD7B31RCTMRJVHPZ",
+   "in_rules": null,
+   "doc_section": "الريل",
+   "doc_status": "🔴 ضايعة من القواعد — قاعدة ٢٧ موجودة بس مكان الجملة وصياغتها مش في القواعد (شوف التعارض ١)"
+  },
+  {
+   "id": "agr-doc-54",
+   "date": "2026-12-27",
+   "text": "مترندرش قبل ما نشوف الاعتماد",
+   "source": "من الذاكرة: preferences/social-posts.md + decisions/daily-reel-cinematic-style.md",
+   "in_rules": null,
+   "doc_section": "الريل",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة مكتوبة"
+  },
+  {
+   "id": "agr-doc-55",
+   "date": "2026-12-12",
+   "text": "لا خلي كل فيديو ليه ما يعبر عنه» (رمز من نصه)",
+   "source": "phonemsg-01M9NKEKCGA0TZVNB005F5NKVE",
+   "in_rules": null,
+   "doc_section": "الريل",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة ولا فحص"
+  },
+  {
+   "id": "agr-doc-56",
+   "date": "2026-12-31",
+   "text": "المشاهد أنا عايزها بروح وحركه واقعيه",
+   "source": "phonemsg-01MB6K6T83HKWRB44G36S75T7N",
+   "in_rules": null,
+   "doc_section": "الريل",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة ولا فحص"
+  },
+  {
+   "id": "agr-doc-57",
+   "date": "2026-12-31",
+   "text": "الشخصية لازم تحمل معنى الكلام وتعلي الفعل",
+   "source": "phonemsg-01MB6K46X92JAPK0VX1T18849C",
+   "in_rules": null,
+   "doc_section": "الريل",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة ولا فحص"
+  },
+  {
+   "id": "agr-doc-71",
+   "date": "2026-12-19",
+   "text": "متنساش تحط كل روابطنا في كل شغلنا» (وإنستجرام)",
+   "source": "phonemsg-01MA7MG2GKAF4NYA88WKQGFWYN",
+   "in_rules": null,
+   "doc_section": "الكابشن والنشر",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة في rules.json"
+  },
+  {
+   "id": "agr-doc-72",
+   "date": "2026-12-22",
+   "text": "وكل سنه وإنتم طيبين» (صيغة الجمع في الختام)",
+   "source": "من الذاكرة: preferences/social-posts.md",
+   "in_rules": null,
+   "doc_section": "الكابشن والنشر",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة مكتوبة"
+  },
+  {
+   "id": "agr-doc-75",
+   "date": "2026-12-30",
+   "text": "كنا متفقين إن ليله الإثنين والخميس يبقي ليها ميزان لوحدها في النشر",
+   "source": "phonemsg-01MB3Z21STSR1VFDSK1708NSTC",
+   "in_rules": null,
+   "doc_section": "الكابشن والنشر",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة في AGENTS.md ولا فحص — كرّرها بعد ما اتنست"
+  },
+  {
+   "id": "agr-doc-76",
+   "date": "2026-12-29",
+   "text": "بدون صوره» — بوست الجروب نص لوحده",
+   "source": "من الذاكرة: preferences/social-posts.md",
+   "in_rules": null,
+   "doc_section": "الكابشن والنشر",
+   "doc_status": "🔴 ضايعة من القواعد — الكود بيمنعها (check_group_rule) وموثّقة في reel/publish-rules.md — مش في rules.json"
+  },
+  {
+   "id": "agr-doc-77",
+   "date": "2026-12-29",
+   "text": "حطها قاعده ان اي لينك لينك الصفحه الرئيسيه",
+   "source": "phonemsg-01MB1F6XAB22MW1TSMJVA855CA",
+   "in_rules": null,
+   "doc_section": "الكابشن والنشر",
+   "doc_status": "🔴 ضايعة من القواعد — الكود بيمنعها (check_design_link) وموثّقة في reel/publish-rules.md — مش في rules.json"
+  },
+  {
+   "id": "agr-doc-78",
+   "date": "2026-12-12",
+   "text": "كل حاجه في ميعادها … ولازم اديك تم علشان نخلص اليوم",
+   "source": "phonemsg-01M9MWTNK72TDK90JVQY56A31T",
+   "in_rules": null,
+   "doc_section": "الكابشن والنشر",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة مكتوبة"
+  },
+  {
+   "id": "agr-doc-79",
+   "date": "2026-12-13",
+   "text": "خليهم قبل ميعادهم بنص ساعه» — الملفات ٣٠ دقيقة قبل السلوت",
+   "source": "phonemsg-01M9R3BHDCDXX7GBY48WN50ACC",
+   "in_rules": null,
+   "doc_section": "الكابشن والنشر",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة في rules.json"
+  },
+  {
+   "id": "agr-doc-86",
+   "date": "2027-01-01",
+   "text": "طبليه فيها أكل وناس قاعده",
+   "source": "phonemsg-01MB9B4HRCFN807A8GCKC966CE",
+   "in_rules": null,
+   "doc_section": "الصور والناس",
+   "doc_status": "🔴 ضايعة من القواعد — متسجلة في docs/ERROR-LOG.md و reel/clip-sources.md — مش في rules.json"
+  },
+  {
+   "id": "agr-doc-99",
+   "date": "2026-12-27",
+   "text": "لا إستني خلي الهجري والميلادي مع بعض بشكل حلو",
+   "source": "من الذاكرة: decisions/ramadan-site-sources.md",
+   "in_rules": null,
+   "doc_section": "الدين والأرقام",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة في rules.json"
+  },
+  {
+   "id": "agr-doc-102",
+   "date": "2026-12-29",
+   "text": "قبل الايه تكتب بسم الله الرحمن الرحيم",
+   "source": "phonemsg-01MB1EASRCDJHGT7063R1T9GKP",
+   "in_rules": null,
+   "doc_section": "الدين والأرقام",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة؛ فحص screen_text بيمسك سطر معلن ومش موجود بس"
+  },
+  {
+   "id": "agr-doc-114",
+   "date": "2026-12-31",
+   "text": "من دلوقتي الشغل يمشي بالعكس: الأول الخطوة اللي الناس هتاخدها، وبعدين المشهد",
+   "source": "phonemsg-01MB6JA593BN8D0VNES3WDTFHP",
+   "in_rules": null,
+   "doc_section": "المراجعة والتسليم",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة مكتوبة"
+  },
+  {
+   "id": "agr-doc-119",
+   "date": "2026-12-07",
+   "text": "فكر معايا مش تنفيذ بس",
+   "source": "phonemsg-01M98SY3TFCYN1CCKDKDMYHNE6",
+   "in_rules": null,
+   "doc_section": "نظام الشغل",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة مكتوبة"
+  },
+  {
+   "id": "agr-doc-120",
+   "date": "2026-12-24",
+   "text": "وآحده وآحده معايا بالترتيب كل حاجه لوحده",
+   "source": "من الذاكرة: preferences/instinct/instinct-delegation.md",
+   "in_rules": null,
+   "doc_section": "نظام الشغل",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة مكتوبة"
+  },
+  {
+   "id": "agr-doc-121",
+   "date": "2026-12-19",
+   "text": "ابعت اللي بيتكتب في الخانات لوحده علشان اعمل كوبي",
+   "source": "من الذاكرة: preferences/instinct/instinct-delegation.md",
+   "in_rules": null,
+   "doc_section": "نظام الشغل",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة مكتوبة"
+  },
+  {
+   "id": "agr-doc-122",
+   "date": "2026-12-31",
+   "text": "لا تتحدث إلا عندما تجد مكان رد لك",
+   "source": "phonemsg-01MB6JJBBHB8QPGJ8S3YQ57XJS",
+   "in_rules": null,
+   "doc_section": "نظام الشغل",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة مكتوبة"
+  },
+  {
+   "id": "agr-doc-123",
+   "date": "2026-12-28",
+   "text": "لا تؤجل عمل اليوم إلي الغد» / «مفيش بكره",
+   "source": "من الذاكرة: preferences/instinct/instinct-delegation.md",
+   "in_rules": null,
+   "doc_section": "نظام الشغل",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة مكتوبة"
+  },
+  {
+   "id": "agr-doc-124",
+   "date": "2026-12-16",
+   "text": "مش عايز حاجه محتاجه مني تدخل",
+   "source": "phonemsg-01M9Z6X58VEM2DR38H81AHCW5Y",
+   "in_rules": null,
+   "doc_section": "نظام الشغل",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة مكتوبة"
+  },
+  {
+   "id": "agr-doc-125",
+   "date": "2026-12-06",
+   "text": "عرفني هنا إن أنتا علشان الاطمئنان» — تنبيه الدخول قبلها",
+   "source": "phonemsg-01M95PN4ZKZ580T1GZ0WYVPGCQ",
+   "in_rules": null,
+   "doc_section": "نظام الشغل",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة مكتوبة"
+  },
+  {
+   "id": "agr-doc-126",
+   "date": "2026-12-14",
+   "text": "موضوع الامان أهم عندي",
+   "source": "من الذاكرة: preferences/instinct/instinct-delegation.md",
+   "in_rules": null,
+   "doc_section": "نظام الشغل",
+   "doc_status": "🔴 ضايعة من القواعد — SECURITY.md موجود بس مفيش قاعدة ولا فحص"
+  },
+  {
+   "id": "agr-doc-127",
+   "date": "2026-12-06",
+   "text": "خلينا بعيد عن كانفا",
+   "source": "phonemsg-01M95S42EKHT2YTZE0NTM90H6K",
+   "in_rules": null,
+   "doc_section": "نظام الشغل",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة — وطلب عكسه ٣١ ديسمبر (شوف التعارض ٢)"
+  },
+  {
+   "id": "agr-doc-128",
+   "date": "2026-12-19",
+   "text": "تقارير دورية: ملخص أرقام ٩م · تقرير أداء الأحد · تقرير أخطاء الجمعة ٩م",
+   "source": "phonemsg-01M8HMAGW6BK2EVQG8G0FGKPYV",
+   "in_rules": null,
+   "doc_section": "نظام الشغل",
+   "doc_status": "🔴 ضايعة من القواعد — الوركفلوهات موجودة (weekly-report.yml) بس مفيش قاعدة في rules.json"
+  },
+  {
+   "id": "agr-doc-129",
+   "date": "2026-12-11",
+   "text": "تذكير صيام الأحد والأربعاء + الصلاة على النبي الخميس مساءً",
+   "source": "phonemsg-01M9JCD5KXT5H15FHHN6E10585",
+   "in_rules": null,
+   "doc_section": "نظام الشغل",
+   "doc_status": "🔴 ضايعة من القواعد — مفيش قاعدة في rules.json"
+  }
+ ]
+}
