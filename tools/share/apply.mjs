@@ -35,6 +35,8 @@ let changed = 0;
 for (const f of files) {
   let s = fs.readFileSync(f, 'utf8');
   if (s.includes('share-wa.js')) continue;
+  // صفحات التحويل (tools/seo/redirects.json) مش صفحات محتوى: 200 + تحويل بس.
+  if (s.includes('http-equiv="refresh"')) continue;
   if (!s.includes('</body>')) { missing.push(path.relative(ROOT, f) + ' (no </body>)'); continue; }
   if (checkOnly) { missing.push(path.relative(ROOT, f)); continue; }
   s = s.replace(/\s*<\/body>/, '\n' + TAG + '\n</body>');
