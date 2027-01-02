@@ -643,6 +643,7 @@
 
   /* ---------- واجهة الصفحة ---------- */
   var el = function (id) { return document.getElementById(id); };
+  var WA_NUMBER = '201153241150';      // رقم المشروع (قرار حمادة ٢ يناير ٢٠٢٧) — مش رقم شخصي
   var preview, pctx, statusEl, dlPng, dlPdf, waBtn;
 
   function paintPreview() {
@@ -773,9 +774,7 @@
   }
   function updateWa() {
     if (!waBtn) return;
-    // الرقم اتشال من الموقع (قاعدة ٧: التليفون ممنوع في أي مكان).
-    // الزرار مخفي لحد ما صاحب المشروع يقول البديل — مفيش رقم بديل هنا.
-    waBtn.hidden = true;
+    waBtn.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waMessage());
   }
 
   /* ---------- البيانات ---------- */
