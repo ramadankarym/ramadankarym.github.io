@@ -96,6 +96,7 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 - No third-party footage, music, song or voice in our videos. A reference reel is read for its format only; its clips, audio and words are never reused.
 - Videos close on the logo end card with the link inside it, then the Facebook and TikTok buttons under the link.
 - **No audio without a written licence.** No video carries recitation or any third-party audio unless that source's licence is written down and allows reuse inside a published video. If it is not written, the audio is our own voice. Credit is not permission.
+- مفيش رقم إسناد ولا رقم آية أو سورة بيتنطق — الرقم مكانه على الشاشة بس. (قاعدة حمادة، ٢٣ ديسمبر ٢٠٢٦: «خليها كتابه بس افضل». الفحص: `check_isnad_voice` — بوابة `gate:check_isnad_voice`.)
 
 ## المراجعة الكتابية واللغوية قبل أي تسليم
 
@@ -305,6 +306,7 @@ The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reel
 - A bottle is a block in `props.py` at any confidence, and so is a bottle with a person in the frame: the detector reads the pouring hand as a signal, not just the object. (2 Jan 2027.)
 - A machine verdict can be overridden by a human who actually looked, but only with a full record in `library.json`: `human_review.by`, `.at`, `.reason`, `.evidence`. No anonymous exemption, and it shows in the gate log on every run. The exemption is tied to the image's hash, so a changed image loses it. (2 Jan 2027.)
 - The same image never appears in two different posts. A repeated picture is a repeat even when the words are new.
+- كل صورة بتدخل مكتبة الصور لازم تصنيف ناسها مسجّل وقت الدخول: مفيش ناس · رجالة · ستات · مختلط. وأي صورة فيها ستات لازم تتسجل بحجاب (`--hijab-ok`). صورة بتتستخدم في باقة ومفيش لها تصنيف = FAIL، وصورة فيها ستات من غير تسجيل حجاب = FAIL. (`tools/images/gate.py --declare-people` للتسجيل.)
 
 ## Money
 

@@ -2750,6 +2750,48 @@ def check_clip_sources(pkg, manifest):
                   ["clip.sources: [] — الريل كله من كروت المشروع، مفيش لقطات خارجية ✓"])
 
 
+def check_isnad_voice(pkg, manifest):
+    """ممنوع رقم إسناد أو رقم آية/سورة يتنطق — الرقم مكانه على الشاشة بس.
+
+    القاعدة اتقالت ٢٣ ديسمبر ٢٠٢٦، والسكربت اللي بيفحصها
+    (`tools/pipeline/check_isnad_voice.py`) موجود من ساعتها بس **ما اشتغلش ولا مرة**
+    لأن الباقات كانت بتتبني من غير مانيفست (١ يناير ٢٠٢٧). من ٢ يناير ٢٠٢٧
+    المانيفست إلزامي، والفحص بقى جزء من البوابة بدل ما يكون ملف على القرص.
+    """
+    import subprocess
+    import tempfile
+    script = Path(__file__).resolve().parent / "pipeline" / "check_isnad_voice.py"
+    if not script.exists():
+        return Result("isnadvoice", "مفيش رقم إسناد بيتنطق", False,
+                      [f"سكربت الفحص مش موجود: {script}"], fatal=False)
+    lines = []
+    voice = manifest.get("voice") or {}
+    for ln in (voice.get("lines") or []):
+        if isinstance(ln, dict) and ln.get("text"):
+            lines.append(ln["text"])
+    if not lines and voice.get("script"):
+        lines = [x.strip() for x in re.split(r"[.،\n]", voice["script"]) if x.strip()]
+    if not lines:
+        return Result("isnadvoice", "مفيش رقم إسناد بيتنطق", True,
+                      ["المانيفست مفيهوش نص فويس — الفحص مش منطبق"], fatal=False)
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+            json.dump({"voice": {"lines": [{"text": t} for t in lines]}}, f, ensure_ascii=False)
+            tmp = f.name
+        p = subprocess.run([sys.executable, str(script), tmp], capture_output=True, text=True, timeout=120)
+    finally:
+        if tmp and os.path.exists(tmp):
+            os.unlink(tmp)
+    if p.returncode == 0:
+        return Result("isnadvoice", "مفيش رقم إسناد بيتنطق", True,
+                      [f"{to_int_ar(len(lines))} سطر فويس، مفيش رقم في إسناد أو آية ✓"])
+    rejects = [l.strip() for l in p.stdout.splitlines() if l.startswith("REJECT")]
+    return Result("isnadvoice", "مفيش رقم إسناد بيتنطق", False,
+                  (rejects or [p.stdout.strip()[:300] or "السكربت رجع فشل"])[:6],
+                  fix="شيل الرقم من النص المنطوق وسيبه على الشاشة (قاعدة ٢٣ ديسمبر ٢٠٢٦)")
+
+
 def check_manifest(pkg, manifest, present=True):
     """الباقة لازم يكون فيها مانيفست كامل — من غيره مفيش فحص أصلًا.
 
@@ -4553,6 +4595,7 @@ def main(argv=None):
         ("pkgage", lambda: check_pkg_age(pkg, manifest)),
         ("pkgshape", lambda: check_pkgshape(pkg, manifest)),
         ("cannon", lambda: check_cannon(pkg, manifest, opts)),
+        ("isnadvoice", lambda: check_isnad_voice(pkg, manifest)),
         ("screen_text", lambda: check_screen_text(pkg, manifest)),
         ("props", lambda: check_props(pkg, manifest)),
         ("timeofday", lambda: check_timeofday(pkg, manifest)),

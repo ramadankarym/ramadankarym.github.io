@@ -419,6 +419,14 @@
             "gate": "gate:check_clip_sources",
             "mode": "blocks"
           }
+        },
+        {
+          "text": "مفيش رقم إسناد ولا رقم آية أو سورة بيتنطق — الرقم مكانه على الشاشة بس. (قاعدة حمادة، ٢٣ ديسمبر ٢٠٢٦: «خليها كتابه بس افضل». الفحص: `check_isnad_voice` — بوابة `gate:check_isnad_voice`.)",
+          "source": "Voice and video",
+          "enforced_by": {
+            "gate": "gate:check_isnad_voice",
+            "mode": "blocks"
+          }
         }
       ]
     },
@@ -632,10 +640,13 @@
           "enforced_by": null
         },
         {
-          "text": "أي ست أو بنت في صورة: الحجاب على الرأس، مفيش شعر ظاهر. لو مفيش صورة بالشرط، نشيل الست من الكادر.",
+          "text": "أي ست أو بنت في صورة: الحجاب على الرأس، مفيش شعر ظاهر. لو مفيش صورة بالشرط، نشيل الست من الكادر. وكل صورة بتدخل مكتبة الصور لازم تصنيف ناسها مسجّل (مفيش ناس · رجالة · ستات · مختلط) — صورة فيها ستات من غير تسجيل حجاب = FAIL. (الفحص: `tools/images/gate.py --verify` — بوابة `image-gate`.)",
           "source": "People in images",
           "quote": "مفيش شعر ظاهر",
-          "enforced_by": null
+          "enforced_by": {
+            "gate": "image-gate",
+            "mode": "blocks"
+          }
         },
         {
           "text": "مفيش صورة حلوة ومحايدة: الصورة بتعمل معنى السطر اللي جنبها. الكلام عن الإفطار = الصورة غروب، والكلام عن السحور = الصورة فجر. ولو مفيش صورة تعمل الفكرة، السطر هو اللي يتغير مش الصورة.",
@@ -1107,7 +1118,7 @@
     "Look": "13cac8f6efbcb0d5fa3e0345d06f3ad0bd724e0ffd6d6127e2a67b6550b5720d",
     "Money": "eeb82faf1ab2f3e9d54339e33c65f1b829735086051a9e30ca79a1fc4c3dd0ed",
     "Numbers": "ddbc0aae06e3b2c2b63a7bcb61be3fbca6e57172e0b30a276e86dc6eb544ff4e",
-    "People in images": "7306b9b985cbb6453127459b5a7020c2e47e5242c6055586b60f41719dac3042",
+    "People in images": "245876d44fb4839b4bea640a0fe23690672a6d89305d15149a1711c42c1ed0f2",
     "Posts and captions": "e46ff80b914cfbadbdedf44de4b44479968eb07406ec8cb591dd896148d0f8cb",
     "Privacy": "39f689c1fd447c10a3a2967409b2c37eb11843c1110de95c36934613771b5483",
     "Publishing ownership": "f5929e69ba80a000caea8768cddda61949dde6ac0fb84e5896e4e404712e9e2a",
