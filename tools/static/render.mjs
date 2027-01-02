@@ -173,13 +173,47 @@ for (const [file, lang] of dayFiles) {
 /* صفحات /ramadan-2027/: عندها نفس العدّاد بصيغة <span id="rk-days">، وكانت
    برّه الرندر اليومي فبتقعد على رقم الأمس — والفحص بيسامح صفر. (٣١ ديسمبر ٢٠٢٦) */
 const landingFiles = [];
-for (const [file, lang] of [['ramadan-2027/index.html', 'ar'], ['en/ramadan-2027/index.html', 'en']]) {
+for (const [file, lang] of [['ramadan-2027/index.html', 'ar'], ['en/ramadan-2027/index.html', 'en'], ['how-many-days-until-ramadan/index.html', 'ar']]) {
   if (!fs.existsSync(path.join(ROOT, file))) continue;
   const res = edit(file, (html) => {
     html = must(html, /<span id="rk-days">[^<]*<\/span>/, 'rk-days in ' + file);
     return html.replace(/(<span id="rk-days">)[^<]*(<\/span>)/, (m, a, b) => a + num(parts.days, lang) + b);
   });
   landingFiles.push([file, dayCell(res.before)]);
+}
+
+/* صفحات «كم بقي على رمضان»: كل خانات العدّاد بتتخبز، مش الخانة الكبيرة بس —
+   الصفحة هدفها السؤال ده، ومن غير JS لازم الزائر يقرا رقم مش شرطة.
+   الـJS بعد كده بيحدّث الأرقام لو اتغيّرت بعد النشر. (٢ يناير ٢٠٢٧) */
+const howManyFiles = [
+  ['how-many-days-until-ramadan/index.html', 'ar'],
+  ['en/how-many-days-until-ramadan/index.html', 'en'],
+];
+const howManyDays = parts.days;
+const howManyWeeks = Math.floor(howManyDays / 7);
+const howManyRest = howManyDays % 7;
+const unit = (lang, n) => (lang === 'en' ? (n === 1 ? ' day' : ' days') : ' يومًا');
+for (const [file, lang] of howManyFiles) {
+  if (!fs.existsSync(path.join(ROOT, file))) continue;
+  const d = num(howManyDays, lang), w = num(howManyWeeks, lang), r = num(howManyRest, lang);
+  const inline = d + unit(lang, howManyDays);
+  edit(file, (html) => {
+    html = must(html, /<span id="rk-days">[^<]*<\/span>/, 'rk-days in ' + file);
+    html = html.replace(/(<span id="rk-days">)[^<]*(<\/span>)/, (m, a, b) => a + d + b);
+    for (const id of ['rk-days-inline', 'rk-days-2']) {
+      html = must(html, new RegExp('<b id="' + id + '">[^<]*<\\/b>'), id + ' in ' + file);
+      html = html.replace(new RegExp('(<b id="' + id + '">)[^<]*(<\\/b>)'), (m, a, b) => a + inline + b);
+    }
+    for (const id of ['rk-weeks', 'rk-weeks-2', 'rk-weeks-3']) {
+      html = must(html, new RegExp('<b id="' + id + '">[^<]*<\\/b>'), id + ' in ' + file);
+      html = html.replace(new RegExp('(<b id="' + id + '">)[^<]*(<\\/b>)'), (m, a, b) => a + w + b);
+    }
+    for (const id of ['rk-weekdays', 'rk-weekdays-2', 'rk-weekdays-3']) {
+      html = must(html, new RegExp('<b id="' + id + '">[^<]*<\\/b>'), id + ' in ' + file);
+      html = html.replace(new RegExp('(<b id="' + id + '">)[^<]*(<\\/b>)'), (m, a, b) => a + r + b);
+    }
+    return html;
+  });
 }
 
 /* ---------- التقرير ---------- */

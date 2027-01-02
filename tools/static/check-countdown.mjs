@@ -94,7 +94,19 @@ function walk(dir, out = []) {
    (days · rk-days · أي شكل جديد). الرقم اللي بعد التاج هو القيمة المخبوزة.
    عنصر فاضي («—») مش مخالفة، لكن عنصر فيه نص مش رقم = شكل جديد معرفناهوش = مخالفة. */
 const ID_DAYS = /id\s*=\s*["'][^"']*days[^"']*["']/i;
+/* الأسابيع مش فيها «days»، فكانت خارج الفحص خالص: تغيير ٥ لـ٤ كان بيعدّي.
+   (٢ يناير ٢٠٢٧ — المراجع لقطها) */
+const ID_COUNTER = /id\s*=\s*["'][^"']*(?:days|weeks)[^"']*["']/i;
 const OPEN = /<([a-zA-Z][\w:-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
+
+/* التوقع لكل نوع: أيام = الأيام · أسابيع = أيام÷٧ · أيام الأسبوع = الباقي. */
+function expectFor(kind, days) {
+  return kind === 'weeks' ? Math.floor(days / 7) : kind === 'weekdays' ? days % 7 : days;
+}
+
+function isBad(row, tol) {
+  return row.n === null || Math.abs(row.n - row.expect) > tol || row.newerThanRender;
+}
 
 function extractCounters(html) {
   const found = [];
@@ -103,11 +115,14 @@ function extractCounters(html) {
   let m;
   while ((m = OPEN.exec(html))) {
     const attrs = m[2] || '';
-    if (!(/data-days-left/i.test(attrs) || ID_DAYS.test(attrs))) continue;
+    if (!(/data-days-left/i.test(attrs) || ID_COUNTER.test(attrs))) continue;
     const shape = (attrs.match(/id\s*=\s*["']([^"']+)["']/) || [])[1] || 'data-days-left';
+    /* «weekdays» فيها «days» — لو حسبناها عدّاد أيام هتفشل دايمًا وهي صح.
+       الأسابيع = أيام ÷ ٧، وأيام الأسبوع = الباقي. (٢ يناير ٢٠٢٧) */
+    const kind = /weekdays/i.test(shape) ? 'weekdays' : /weeks/i.test(shape) ? 'weeks' : 'days';
     const text = (html.slice(OPEN.lastIndex).split('<')[0] || '').trim();
-    if (text === '' || /^[—–-]/.test(text)) { found.push({raw: '—', shape, empty: true}); continue; }
-    if (/[0-9٠-٩]/.test(text)) { found.push({raw: text, shape, empty: false}); continue; }
+    if (text === '' || /^[—–-]/.test(text)) { found.push({raw: '—', shape, kind, empty: true}); continue; }
+    if (/[0-9٠-٩]/.test(text)) { found.push({raw: text, shape, kind, empty: false}); continue; }
     /* نص طويل = تلميح أو شرح، مش عدّاد. النص القصير اللي مش رقم = شكل جديد لازم يتكشف. */
     if (text.length <= 12) unknown.push({shape, text: text.slice(0, 40)});
   }
@@ -123,6 +138,10 @@ if (process.argv.includes('--self-test')) {
     ['<span id="rk-days">—</span>', 'empty', null],
     ['<span id="some-future-days-widget">12</span>', 'number', 12],
     ['<span id="rk-days">قريب</span>', 'unknown', null],
+    ['<b id="rk-weekdays">1</b>', 'number', 1],
+    ['<b id="rk-weeks">5</b>', 'number', 5],
+    ['<b id="rk-weeks-2">5</b>', 'number', 5],
+    ['<b id="rk-weeks-3">5</b>', 'number', 5],
   ];
   let ok = 0;
   for (const [html, kind, val] of cases) {
@@ -133,6 +152,21 @@ if (process.argv.includes('--self-test')) {
     console.log(`${pass ? '✓' : '✗'} ${html} → ${got}${num !== null ? ' ' + num : ''}`);
     if (!pass) process.exit(1);
     ok++;
+  }
+  /* الأسابيع وأيام الأسبوع: التوقع مش رقم الأيام، والرقم الغلط لازم يقع.
+     (المراجع ٢ يناير ٢٠٢٧: غيّر rk-weeks من ٥ لـ٤ والحارس عدّى — الفحص ده بيمنع رجوعه) */
+  {
+    const cases2 = [
+      ['days', 36, false], ['weeks', 5, false], ['weekdays', 1, false],
+      ['weeks', 4, true], ['weekdays', 2, true], ['days', 35, true],
+    ];
+    for (const [kind, n, wantBad] of cases2) {
+      const got = isBad({n, expect: expectFor(kind, 36), newerThanRender: false}, 0);
+      const pass = got === wantBad;
+      console.log(`${pass ? '✓' : '✗'} ${kind}=${n} (أيام 36) → ${got ? 'مخالفة' : 'سليم'}`);
+      if (!pass) process.exit(1);
+      ok++;
+    }
   }
   /* الحالة اللي كسرت الموقع: رقم قديم في صفحة برّه days/ */
   const stale = '<html><body><h1>موعد رمضان</h1><span id="rk-days">51</span></body></html>';
@@ -234,9 +268,9 @@ for (const f of walk(ROOT)) {
     if (item.empty) continue;
     const n = digits(item.raw);
     shapes.add(item.shape);
-    const expect = expected;
+    const expect = expectFor(item.kind, expected);
     const newerThanRender = stamp && stamp.commitMs && commitMs && commitMs > stamp.commitMs;
-    rows.push({rel, raw: item.raw, n: n === '' ? null : Number(n), shape: item.shape, commitMs, expect, newerThanRender});
+    rows.push({rel, raw: item.raw, n: n === '' ? null : Number(n), shape: item.shape, kind: item.kind, commitMs, expect, newerThanRender});
   }
   for (const u of unk) unknown.push({rel, attrs: `${u.shape} → «${u.text}»`});
 }
@@ -252,7 +286,7 @@ if (!rows.length) {
   process.exit(1);
 }
 
-const bad = rows.filter((r) => r.n === null || Math.abs(r.n - r.expect) > TOL || r.newerThanRender);
+const bad = rows.filter((r) => isBad(r, TOL));
 const values = rows.map((r) => r.n).filter((n) => n !== null);
 const expects = [...new Set(rows.map((r) => r.expect))].sort((a, b) => a - b);
 const pages = new Set(rows.map((r) => r.rel));
