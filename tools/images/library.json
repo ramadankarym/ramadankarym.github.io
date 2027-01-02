@@ -17692,6 +17692,37 @@
         ]
       },
       "people": "لا يوجد أشخاص"
+    },
+    "2944741a88860db1b65383dd37479fc29792428ff77b187df0ceeb29939a1941": {
+      "file": "story.png",
+      "source": "مولّد أغلفة المشروع (tools/covers/mk_cover_band.py) — غلاف ١٠٨٠×١٩٢٠، سطر اللينك اتحرك لفوق",
+      "license": "أصول المشروع — مملوك",
+      "checked_by": "بوابة الصور (intake آلي)",
+      "checked_at": "2027-01-02",
+      "checks": [
+        "logo_full_with_cannon",
+        "logo_aspect",
+        "margins",
+        "props_vision"
+      ],
+      "props": {
+        "verdict": "clean",
+        "problems": [],
+        "warnings": [],
+        "info": [],
+        "provider": "yolo",
+        "detections": [
+          {
+            "label": "class74",
+            "score": 0.668
+          },
+          {
+            "label": "class32",
+            "score": 0.217
+          }
+        ]
+      },
+      "people": "لا يوجد أشخاص"
     }
   }
 }

@@ -100,7 +100,7 @@
  "approved": false,
  "assets": {
   "reel": true,
-  "story": false,
+  "story": true,
   "card": true,
   "counter": true,
   "audio": true
@@ -175,7 +175,7 @@
   {
    "path": "story.png",
    "kind": "image",
-   "sha256": "b18406c6a5004ba8caac4af8283e606cfc1e39c3cb6e35b121a3926c7ed43cb8"
+   "sha256": "2944741a88860db1b65383dd37479fc29792428ff77b187df0ceeb29939a1941"
   },
   {
    "path": "reel.mp4",
@@ -199,15 +199,15 @@
   }
  ],
  "caption_files": {
-  "cap_1900_story.txt": "d3d40ed012ee72dfae359c79d934f40ffa1f8c25c772353a9baf4f697a29a71c",
+  "cap_1900_story.txt": "03ee14938107dc9f63c86e161180686275512f16ad1ed8193c1bec904ed44a54",
   "cap_2000_group.txt": "c63a33b8a857f4fda7b0f809fe124302b2373fd276e1f55daa0ecc231a73233e",
-  "cap_2045_igreel.txt": "fc1c05d2299c8fe91d24c09f196a6a79e1806647ed2b13c0c3ca5e31fc482e83",
-  "cap_2045_reel.txt": "94c735faf0d2f762e64c04e9192497d58347b4f538cbfd8e80efbd29bfb81ade",
-  "cap_2120_card.txt": "885523c26f962c5a14166c0dbea8ea1d8832cd7785f7877d9ab860b3b2b71725",
-  "cap_2200_tiktok.txt": "74c14aab1889678ea9010f7c064ed22d64095d41047feb97c55c833d1d5e4fac",
-  "cap_2215_igcard.txt": "246762b3e0c05963f8967dcf9fce7dc6352ecdb2778af805bec27ed388710cfd",
-  "cap_wa_channel.txt": "dcbbda0234452edd034c6e5ea90e96f4b15d0c21c06f7eab7a4dbac6f13d8858",
-  "m25_shorts_desc.txt": "2c8ff12a89a0ab4c7fe05d448a6fd9a68e0be9e0183d7da3386ed549037f4a48",
+  "cap_2045_igreel.txt": "6d5d1e3017600f41836968b43243c05300d9725a289863947f63fb6bd17586ea",
+  "cap_2045_reel.txt": "70ac1c29066edea9b986d300a5dd0ae9961a538f3976361edb22e61c8a6f9a1f",
+  "cap_2120_card.txt": "fd2cc2457e248991d222a20de8956d9b90193aa8b33f92209d50850ba3a1d5e5",
+  "cap_2200_tiktok.txt": "acc19d8cbda1800a52ec22f3f55214371278cf2387d6dadf753c18c9ab259c33",
+  "cap_2215_igcard.txt": "fa15b00e28c08889a0bee076e991f8a949b7b2cce299366e253047e8faecc6b3",
+  "cap_wa_channel.txt": "cd7dce1417e53fa0470fad3547cc44fd5c0471e57b11ec1897ac5c01ba3cebd1",
+  "m25_shorts_desc.txt": "af0ea07775cde1ad0b389ac102015e6abbc914ea9d25e3fadca160e3cd346c30",
   "m25_shorts_title.txt": "61a562bae05447eac5cefa4d89f3c443d034d4f55cd918eaa515a931099f7968"
  },
  "screen_text": [
@@ -257,5 +257,15 @@
   "brand_word_sec": 8.73,
   "cannon_sound": "voice.wav",
   "measured": "قياس على reel.mp4 (٣٠ إطار/ث): البكسلات الساطعة عند فم المدفع (668,790) بتقفز من وسيط ٢٨ لبـ٨٢٠ من ٨٫٨٣٣ لـ٩٫٣٦٧ ث = ٠٫٥٧ ث. brand_word_sec من قياس Main على f0131 عند ١٥ إطار/ث."
- }
+ },
+ "deviations": [
+  {
+   "kind": "missing_standard_lines",
+   "file": "m25_shorts_desc.txt",
+   "missing": [
+    "«تابعونا»"
+   ],
+   "reason": "وصف يوتيوب: اللينك في أول سطر والهاشتاجات في آخر سطر. «تابعونا 👇» كان معلّق من غير أي حاجة تحته، وMain طلب شيله ٢ يناير ٢٠٢٧ ٤:١٥م. باقي عناصر الكابشن (لينك، هاشتاج، كريدت) موجودة."
+  }
+ ]
 }
