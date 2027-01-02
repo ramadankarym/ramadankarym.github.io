@@ -3691,6 +3691,7 @@ def check_pace(pkg, manifest, opts):
 # الفحوص اللي في ALWAYS_ON (coverage · signoff · voicesign) مش بتتخطى بالتاريخ:
 # التوقيعات أرضية صلبة، فباقة ١ يناير لسه بتقع عليها لحد ما تتوقّع.
 INTRODUCED = {
+    "textsign": "2026-12-29",
     "clipsrc": "2027-01-02",
     "manifest": "2027-01-02",
     "files": "2026-12-22",
@@ -4037,6 +4038,77 @@ def ledger_check_problems(results, log_text):
     return problems
 
 
+
+# توقيع المراجعة الكتابية واللغوية — قرار صاحب المشروع ٢٨ ديسمبر ٢٠٢٦.
+# القاعدة في AGENTS.md بتقول الباقة متتسلّمش قبل توقيع manifest.signoffs.text،
+# والبوابة كانت بتفحص signoffs.proofreader وsignoffs.voice بس — يعني القاعدة
+# مكتوبة ومفيش حاجة بتمنع باقة من غير التوقيع ده إنها تعدّي (ملاحظة المراجع
+# المستقل، ٢٨ ديسمبر).
+#
+# النص اللي بيتوقّع = نص الفويس + كل الكابشنات المعلنة، بترتيب إعلانها، مفصولة
+# بسطرين فاضيين. المراجع بياخد البصمة بنفس دالة البوابة:
+#   python3 tools/gate.py --package <pkg> --print-text-sha
+
+
+def reviewed_text(pkg, manifest):
+    """النص الكامل اللي بيتوقّعه المراجع — الفويس + كل الكابشنات المعلنة."""
+    parts = []
+    script = str(((manifest.get("voice") or {}).get("script")) or "").strip()
+    if script:
+        parts.append(script)
+    for _name, text in caption_texts(pkg, manifest):
+        if text and text.strip():
+            parts.append(text.strip())
+    return "\n\n".join(parts)
+
+
+def text_sha(pkg, manifest):
+    return hashlib.sha256(reviewed_text(pkg, manifest).encode("utf-8")).hexdigest()
+
+
+TEXTSIGN_FROM = "2026-12-29"   # القاعدة سارية من بكرة القرار — الباقات الأقدم متتحاكمش عليها
+
+
+def _textsign_day(pkg):
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", Path(pkg).name)
+    return m.group(1) if m else None
+
+
+def check_textsign(pkg, manifest):
+    """توقيع المراجعة الكتابية واللغوية: موجود + بصمته مطابقة للنص الحالي."""
+    title = "توقيع المراجعة الكتابية واللغوية"
+    day = _textsign_day(pkg)
+    if day and day < TEXTSIGN_FROM:
+        return Result("textsign", title, True,
+                      [f"الباقة بتاريخ {day} — قبل بدء قاعدة توقيع المراجعة "
+                       f"({TEXTSIGN_FROM})، فالفحص مش منطبق"], fatal=False)
+
+    sign = (manifest.get("signoffs") or {}).get("text") or {}
+    if not sign:
+        return Result("textsign", title, False,
+                      ["مفيش signoffs.text — المراجعة الكتابية واللغوية إجبارية قبل التسليم"],
+                      fix="المراجع يسجّل agent + at + sha256 للنص اللي راجعه "
+                          "(البصمة من: python3 tools/gate.py --package <pkg> --print-text-sha)")
+
+    details, ok = [], True
+    for field, label in (("agent", "اسم المراجع"), ("at", "وقت المراجعة"),
+                         ("sha256", "بصمة النص")):
+        if not sign.get(field):
+            ok = False
+            details.append(f"ناقص في توقيع المراجعة: {label}")
+
+    actual = text_sha(pkg, manifest)
+    if sign.get("sha256") and str(sign["sha256"]).strip().lower() != actual.lower():
+        ok = False
+        details.append("بصمة النص مش مطابقة — النص اتغير بعد المراجعة، أو التوقيع على نص تاني")
+        details.append(f"البصمة الحالية {actual[:16]}… · الموقّعة {str(sign['sha256'])[:16]}…")
+
+    if ok:
+        details.append(f"موقّع من {sign.get('agent')} في {sign.get('at')} — النص مطابق ✓")
+    return Result("textsign", title, ok, details,
+                  fix="راجع النص الحالي من جديد ووقّع على بصمته")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="بوابة تسليم الباقة — بتمنع التسليم لو أي فحص وقع")
     ap.add_argument("--package", required=True, help="مجلد الباقة (فيه manifest.json)")
@@ -4065,6 +4137,8 @@ def main(argv=None):
     ap.add_argument("--state", default=LEDGER_STATE_DEFAULT, help="مسار ملف حالة السجل")
     ap.add_argument("--include-env", action="store_true",
                     help="اكتب برضه الفحوصات اللي بتتأثر ببيئة التشغيل (end_link) — لما تعيد إنتاج فشل الـCI محليًا")
+    ap.add_argument("--print-text-sha", action="store_true",
+                    help="يطبع بصمة النص اللي بيتوقّعه المراجع وبس")
     opts = ap.parse_args(argv)
 
     global NOW
@@ -4084,6 +4158,12 @@ def main(argv=None):
         except json.JSONDecodeError as exc:
             log(f"المانيفست مش JSON سليم: {exc}")
             manifest, manifest_present = {}, False
+    if opts.print_text_sha:
+        if not manifest_present:
+            log(f"مفيش manifest: {mpath}")
+            return EXIT_USAGE
+        print(text_sha(pkg, manifest))
+        return 0
     if manifest_present:
         cap_rel = manifest.get("caption_file") or "caption.txt"
         cpath = pkg / cap_rel
@@ -4134,6 +4214,7 @@ def main(argv=None):
         ("pace", lambda: check_pace(pkg, manifest, opts)),
         ("sync", lambda: check_sync(pkg, manifest, opts)),
         ("signoff", lambda: check_signoff(pkg, manifest, caption)),
+        ("textsign", lambda: check_textsign(pkg, manifest)),
         ("voicesign", lambda: check_voicesign(pkg, manifest)),
         ("refnums", lambda: check_refnums(pkg, manifest, all_caption_text)),
         ("attribution", lambda: check_attribution(pkg, manifest, all_caption_text)),
