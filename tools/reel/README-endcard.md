@@ -71,3 +71,33 @@ ffmpeg -i head.mp4 -i tail_fx.mp4 -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0[
 | `cannon_flash_sec` | **٨٫٨٣** | مقيسة على الريل (٣٠ إطار/ث): الفم بيقفز عند فريم ٢٦٤ ويفضل فوق الحد لحد ~٢٩٠ |
 | `brand_word_sec` | **٨٫٨٠** | كلمة «رمضان كريم» في الصوت — ٨٫٧٩٦ من `word-timings-0102.json` |
 | الفرق | **٠٫٠٣ث** | الحد ٠٫١٥ |
+
+## أثر الفيكستشرز (المراجع طلبه، ٢ يناير ٢٠٢٧)
+
+الفيكستشرز اتقصّت من الريل اللي اتبعت في الباقة، والفيديو نفسه **مش في الريبو**
+(مقاسه أكبر من إنه يتخزن مع الكود). فأثرها المسجّل هنا:
+
+| الفيكستشر | البصمة (sha256) |
+|---|---|
+| `endcard_clean_0102_cards.png` | `80db399f0f13e260af170fa2742c1e45aa0cfaee88efbe5da6235485312323d3` |
+| `endcard_peak_0102_cards.png` | `6971d64ffc188e6f6db50e3c27106918ce65b3e1d29ec2b553653a3a1656fd0e` |
+| `endcard_logo_covered_0102_cards.png` | `a6ac66417e84b6f98f6ca798c6a6aa4c3facf52ea6083f531201f3059315d54e` |
+
+- **المصدر:** `reel_fixed10.mp4` (الباقة ٢٠٢٧-٠١-٠٢) — `clean` = الفريم اللي قبل الضربة، `peak` = لحظة الضربة، `logo_covered` = نفس فريم الذروة والشعار مغطي أبيض.
+- **إعادة التوليد:** لو الريل اتحصل تاني، نفس الأمر بيطلّع نفس البصمات:
+
+```bash
+ffmpeg -v error -y -ss <لحظة> -i reel_fixed10.mp4 -frames:v 1 -vf scale=540:960 endcard_peak_0102_cards.png
+```
+
+- لو البصمة اختلفت، الفيكستشر اتغيّر — والفحص اللي بيعتمد عليه لازم يتراجع.
+
+## فيكستشرز ١ يناير (اللي في #443)
+
+من `deliveries/2027-01-01-daily/reel_tiktok_coverfirst.mp4`:
+
+| الفيكستشر | البصمة (sha256) |
+|---|---|
+| `endcard_clean_0101.png` | `efcfde38b33800892911fe309d7890078b9e8a07386d4e7410f4a9279839338f` |
+| `endcard_peak_0101.png` | `28c65571d85a0e699acfb07b08a047c39b99f3c15609ac393540b976c846da21` |
+| `endcard_logo_covered_0101.png` | `9a37c46dd1a4c87bf3b9007fa8e099fcee4878b2789b12c6fc6c2a4acc0d41ca` |
