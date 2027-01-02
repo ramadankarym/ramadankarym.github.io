@@ -80,7 +80,9 @@ def run_all(pkg, only_existing=False):
         results.append(("delivery-evidence", 0 if not missing else 1,
                         "كل الملفات معاها سجل تحقق" if not missing else "ناقص سجل: " + " · ".join(missing)))
     else:
-        results.append(("delivery-evidence", 0, "متخطّى: مسار الباقة لسه مش بيطلع delivery-check.json"))
+        # قاعدة ١٠٣: «الدليل أو مبصليش». قبل كده كان بيتخطى، فباقة من غير دليل كانت بتعدي.
+        results.append(("delivery-evidence", 1,
+                        "مفيش سجل تحقق (delivery-check.json أو <file>.check.json) — التسليم بيتوقف"))
 
     # الأسماء: الريبو كله
     rc, out = run(["python3", "tools/guards/no-names.py"])
@@ -117,7 +119,7 @@ def self_test():
         for f in Path(pkg).glob("*.check.json"):
             f.unlink()
         res = dict((n, rc) for n, rc, _ in run_all(pkg, only_existing=True))
-        chk("من غير سجل تسليم خالص: متخطّى مش واقف", res.get("delivery-evidence") == 0)
+        chk("من غير سجل تسليم خالص: البوابة بتوقف", res.get("delivery-evidence") == 1)
         im2 = Image.new("RGB", (540, 675), (10, 27, 23)); im2.save(card)
         res = dict((n, rc) for n, rc, _ in run_all(pkg, only_existing=True))
         chk("مقاس غلط بيفشل البوابة", res.get("card-render") == 1)
