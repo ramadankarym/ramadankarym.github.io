@@ -5,7 +5,6 @@
   'use strict';
 
   /* ---------- ثوابت ---------- */
-  var WA_NUMBER = '201068276382';      // واتساب رمضان كريم للنسخة المطبوعة
   var W = 2480, H = 3508;              // A4 عند 300 نقطة/بوصة
   var AR = '٠١٢٣٤٥٦٧٨٩';
 
@@ -644,6 +643,7 @@
 
   /* ---------- واجهة الصفحة ---------- */
   var el = function (id) { return document.getElementById(id); };
+  var WA_NUMBER = '201153241150';      // رقم المشروع (قرار حمادة ٢ يناير ٢٠٢٧) — مش رقم شخصي
   var preview, pctx, statusEl, dlPng, dlPdf, waBtn;
 
   function paintPreview() {
