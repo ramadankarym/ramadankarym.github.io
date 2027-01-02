@@ -86,7 +86,10 @@ function render(root = ROOT) {
   }
   L.push('## في القواعد');
   L.push('');
-  for (const a of ok) L.push(`- **${a.date}** — «${a.text}» → \`${a.in_rules}\``);
+  for (const a of ok) {
+    const where = a.in_rules ? `→ \`${a.in_rules}\`` : `→ مش قابل للأتمتة: ${a.not_automatable}`;
+    L.push(`- **${a.date}** — «${a.text}» ${where}`);
+  }
   L.push('');
   return L.join('\n');
 }
