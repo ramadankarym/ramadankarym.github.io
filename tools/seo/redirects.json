@@ -1,0 +1,24 @@
+{
+  "_note": "مسارات قديمة كانت منشورة وبقت 404 (تقرير Bing: Http 400-499 errors). جيت هاب بيدج مش بيعمل redirect من السيرفر، فبنحط صفحة تحويل صغيرة في نفس المسار: 200 + canonical + meta refresh. الملفات دي مولّدة بأمر --write، مش مكتوبة بإيد.",
+  "redirects": [
+    {"from": "bekasi/index.html", "to": "/id/bekasi/"},
+    {"from": "denpasar/index.html", "to": "/id/denpasar/"},
+    {"from": "jakarta/index.html", "to": "/id/jakarta/"},
+    {"from": "makassar/index.html", "to": "/id/makassar/"},
+    {"from": "medan/index.html", "to": "/id/medan/"},
+    {"from": "palembang/index.html", "to": "/id/palembang/"},
+    {"from": "semarang/index.html", "to": "/id/semarang/"},
+    {"from": "surabaya/index.html", "to": "/id/surabaya/"},
+    {"from": "yogyakarta/index.html", "to": "/id/yogyakarta/"},
+    {"from": "id/imsakiyya/index.html", "to": "/imsakiyya/"},
+    {"from": "id/embed/index.html", "to": "/id/"},
+    {"from": "id/embed/counter/index.html", "to": "/id/"},
+    {"from": "privacy/privacy/index.html", "to": "/privacy/"},
+    {"from": "en/en/en/index.html", "to": "/en/"},
+    {"from": "preview/index.html", "to": "/"},
+    {"from": "stats.html", "to": "/"},
+    {"from": "1-index.html", "to": "/"},
+    {"from": "4-index.html", "to": "/"},
+    {"from": "13-index.html", "to": "/"}
+  ]
+}
