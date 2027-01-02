@@ -45,6 +45,8 @@
     "gate:check_cannon",
     "gate:approvals-ledger",
     "gate:errorlog-test-guard",
-    "gate:tests-inventory"
+    "gate:tests-inventory",
+    "gate:reelstory",
+    "gate:end-link"
   ]
 }
