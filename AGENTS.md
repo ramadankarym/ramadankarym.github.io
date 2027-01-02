@@ -211,6 +211,15 @@ The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reel
 - No wording repeats inside 30 days. A line 85% or more similar to one already used counts as a repeat.
 - No pattern repeats inside 5 days, and only with new wording when it does.
 
+## الخطأ بيتحول لاختبار
+
+- كل خطأ بيتصلح بيتحول لاختبار دائم. بند `docs/ERROR-LOG.md` بياخد `- **الاختبار:**` — اسم اختبار موجود في الريبو بصيغة `<ملف>::<اسم الحالة>`، مش وصف نية. (قاعدة حمادة، ٢ يناير ٢٠٢٧: «وخلينا كل يوم نلاقي أخطاء اتحلت وبترجع تاني».)
+- بند «اتصلح» تاريخه **٢٠٢٧-٠١-٠٣** أو بعده من غير اختبار موجود = **FAIL** في preflight (`tools/errorlog/test-guard.mjs`).
+- البديل الوحيد لحالة مش قابلة للأتمتة: `مش قابل للأتمتة: <سبب محدد>` — سبب بكلام واضح (إيه الحكم وإمتى واتفحص إزاي)، مش «صعب».
+- البنود الأقدم من ٢٠٢٧-٠١-٠٣ مسموح فيها `مفيش — قبل القاعدة`، وبتتحسب **دين** في تقرير الجمعة، والرقم لازم ينزل لصفر.
+- **الاختبارات نفسها محمية:** `tools/guards/tests-inventory.json` فيه اسم كل اختبار وعدده، وpreflight بيقارن. أي اختبار اتشال أو اتغيّر اسمه = **FAIL** باسمه. الإضافة مسموحة، والتحديث المقصود بـ`--write`.
+- **مفيش اختبار وهمي:** اختبار بيدّعي إنه بيحمي حاجة مش بيحميها أسوأ من مفيش.
+
 ## People in images
 
 - Ordinary, generic people are allowed in images and video, with every tool and style available to us.

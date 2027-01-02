@@ -42,6 +42,8 @@
     "gate:check_coverage",
     "claim-check",
     "gate:check_props",
-    "gate:check_cannon"
+    "gate:check_cannon",
+    "gate:errorlog-test-guard",
+    "gate:tests-inventory"
   ]
 }
