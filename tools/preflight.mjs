@@ -190,6 +190,10 @@ if (!PAGES_ONLY) {
   runGuard('image-gate-selftest', 'بوابة الصور بتمسك اللوجو المقصوص والمدفع الغلط والصورة اللي مش في المكتبة (fixture)', 'python3', ['tools/images/gate.py', '--self-test']);
   runGuard('no-names-selftest', 'بوابة الأسماء بتمسك الاسم بره About وبتسمح بيه جوه About (fixture)', 'python3', ['tools/guards/no-names.py', '--self-test']);
   runGuard('no-names', 'مفيش اسم شخص في أي ملف بره استثناء About', 'python3', ['tools/guards/no-names.py']);
+  // قاعدة ٧: التليفون والعنوان والسكن. الفحص تحذيري لحد ما الإيجاب الكاذب يتنضف،
+  // وبعد كده يتحول FAIL بـ--strict (قرار Main ٢ يناير ٢٠٢٧).
+  runGuard('pii-selftest', 'فحص التليفون والعنوان بيمسك الرقم والعنوان ويسيب رقم المشروع (fixture)', 'python3', ['tools/guards/pii.py', '--self-test']);
+  runGuard('pii', 'تحذير: مفيش رقم تليفون أو عنوان أو سكن في أي ملف عام (قاعدة ٧)', 'python3', ['tools/guards/pii.py']);
   runGuard('rules-page-selftest', 'مولّد صفحة القواعد بيمسك قسم مش ممثل ومصدر مش موجود (fixture)', 'python3', ['tools/rules/build.py', '--self-test']);
   runGuard('rules-page-sync', 'صفحة /rules/ متزامنة مع AGENTS.md وكل قسم ممثل فيها', 'python3', ['tools/rules/build.py', '--check']);
   runGuard('blog-latest-selftest', 'فحص المدونة بيمسك الأحدث المش ظاهر والحالة الفاضية (fixture)', 'python3', ['tools/guards/blog-latest.py', '--self-test']);

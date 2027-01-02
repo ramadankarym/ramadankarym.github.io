@@ -14,8 +14,10 @@
   python3 tools/guards/delivery-evidence.py --self-test
 """
 import argparse, hashlib, json, sys, tempfile
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+CAIRO = timezone(timedelta(hours=2))  # EET — القاهرة
 REQUIRED = ("verifier", "source", "read_at", "result", "file_sha256")
 
 
@@ -51,6 +53,16 @@ def check(file_path, rec_path=None):
     return errs
 
 
+def main_record(f):
+    """نفس اللي --record بيعمله، متاح للاختبار."""
+    rec = {"verifier": "agent-test", "source": "self-test",
+           "read_at": datetime.now(CAIRO).isoformat(timespec="seconds"),
+           "result": "ok", "file_sha256": sha256(f)}
+    (Path(f).parent / (Path(f).name + ".check.json")).write_text(
+        json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+    return 0
+
+
 def self_test():
     ok = True
     def chk(n, c):
@@ -73,6 +85,8 @@ def self_test():
         rec.write_text(json.dumps({"verifier": "a", "source": "s", "read_at": "t", "result": "ok", "file_sha256": before}), encoding="utf-8")
         f.write_text("اتغير", encoding="utf-8")
         chk("ملف اتغير بعد التحقق بيتوقف", any("اتغير" in e for e in check(f)))
+        r = main_record(f)
+        chk("السجل اللي بيتكتب بالامر بيعدي الفحص", r == 0 and check(f) == [])
     print("delivery-evidence self-test: " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 
@@ -80,12 +94,28 @@ def self_test():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--file"); ap.add_argument("--check")
+    ap.add_argument("--record", action="store_true")
+    ap.add_argument("--verifier"); ap.add_argument("--source")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
+    if a.record:
+        # المسار الوحيد المشروع لتكوين الدليل: وكيل بيتحقق من الملف بنفسه ويكتب السجل.
+        if not a.file or not a.verifier or not a.source:
+            print("--record محتاج --file و--verifier و--source", file=sys.stderr); return 2
+        f = Path(a.file)
+        if not f.exists():
+            print(f"مفيش ملف {f}", file=sys.stderr); return 1
+        rec = {"verifier": a.verifier, "source": a.source,
+               "read_at": datetime.now(CAIRO).isoformat(timespec="seconds"),
+               "result": "ok", "file_sha256": sha256(f)}
+        out = f.parent / (f.name + ".check.json")
+        out.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"✓ اتكتب سجل التحقق: {out.name}")
+        return 0
     if not a.file:
-        print("الاستخدام: --file <path> | --self-test", file=sys.stderr); return 2
+        print("الاستخدام: --file <path> | --record --file <path> --verifier <id> --source <ref> | --self-test", file=sys.stderr); return 2
     errs = check(a.file, a.check)
     if errs:
         print("✗ التسليم موقوف:")
