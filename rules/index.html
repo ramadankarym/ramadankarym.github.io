@@ -32,7 +32,7 @@ a{color:var(--gold-soft)}
 <main>
 <h1>القواعد</h1>
 <p class="sub">كل قاعدة هنا مصدرها <a href="../AGENTS.md">AGENTS.md</a> — ولو الملف اتغير والصفحة ما اتغيرتش، الفحص بيفشل قبل الدمج.</p>
-<p class="map"><b>٥١</b> قاعدة بوابة بتمنعها · <b>٤</b> بوابة بتنبّه بس ومش بتمنع · <b>٨٦</b> مكتوبة بس · الإجمالي <b>١٤١</b></p>
+<p class="map"><b>٥٣</b> قاعدة بوابة بتمنعها · <b>٤</b> بوابة بتنبّه بس ومش بتمنع · <b>٨٦</b> مكتوبة بس · الإجمالي <b>١٤٣</b></p>
 <h2>المشروع نفسه</h2>
 <ul>
 <li>الموقع صفحة ثابتة: مفيش سيرفر ولا قاعدة بيانات ولا تسجيل ولا خطوة بناء. أي تغيير محتاج حاجة من دول هو التغيير الغلط. <span class="only">مكتوبة بس</span></li>
@@ -223,7 +223,9 @@ a{color:var(--gold-soft)}
 <h2>المدفع</h2>
 <ul>
 <li>المدفع بيضرب في كل ريل وفي كل مكان بيظهر فيه المدفع: ومضة ذهبية قصيرة + صوت ضربة واحدة، مع ظهور اللوجو في كارت الختام. مش عنصر ثابت. (قاعدة حمادة، ٢ يناير ٢٠٢٧.) <span class="gate">بتمنعها: gate:check_cannon</span></li>
-<li>الإعلان في المانيفست: end_card.cannon_fired = true · end_card.cannon_flash_sec رقم بين ٠٫١ و١٫٥ · end_card.cannon_sound مسار ملف صوت معلن في files[]. <span class="gate">بتمنعها: gate:check_cannon</span></li>
+<li>الإعلان: end_card.cannon_fired = true · end_card.cannon_flash_sec = لحظة الضربة بالثانية من أول الريل · end_card.cannon_sound = ملف صوت معلن في files[]. <span class="gate">بتمنعها: gate:check_cannon</span></li>
+<li>الضربة في نفس لحظة «رمضان كريم» مكتوبة ومنطوقة: |cannon_flash_sec − brand_word_sec| ≤ ٠٫١٥ ثانية. الفرق أكبر = FAIL، وbrand_word_sec الناقصة = FAIL مش تخطّي. <span class="gate">بتمنعها: gate:check_cannon</span></li>
+<li>الفحص البكسلي: نافذة ٤٠×٤٠ حوالين فم المدفع من tools/reel/templates/logo-muzzle.json — لمعان ≥ ١٥٠ و≥ ١٫٦× الفريم النضيف اللي قبله. وقيد التغطية بيتقاس **جوه صناديق اللوجو** (logo_box للشعار الكبير + link_box لسطر اللينك، والقالب اللي مش مسجلهم = FAIL): تباين الصندوق ≥ ٨٥٪ من النضيف ولمعانه ما يتحركش أكتر من ±٦٥. <span class="gate">بتمنعها: gate:check_cannon</span></li>
 </ul>
 <h2>الخطأ بيتحول لاختبار</h2>
 <ul>
