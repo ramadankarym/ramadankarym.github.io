@@ -27,12 +27,18 @@
         {
           "text": "اسم المالك مسموح في خمس أماكن بس: صفحة «من نحن» · كوميتات GitHub · تسجيل الدومين · صفحة الشروط · صفحة البورتفليو. قراره ١٦ ديسمبر «شغال خليني مالك المشروع»، وأكده ٢٠ ديسمبر، وأضاف الشروط والبورتفليو في ٢ يناير ٢٠٢٧.",
           "source": "Brand",
-          "enforced_by": "no-names"
+          "enforced_by": {
+            "gate": "no-names",
+            "mode": "blocks"
+          }
         },
         {
           "text": "اسم المالك ممنوع في أي حتة الجمهور بيقراها — غير الخمسة اللي فوق: نص الصفحة · التصميم · الصور · الفيديو · البوستات · الكابشن · الميتاداتا الظاهرة · والبيانات المنظّمة (JSON-LD) في أي صفحة غير الخمسة.",
           "source": "Brand",
-          "enforced_by": "no-names"
+          "enforced_by": {
+            "gate": "no-names",
+            "mode": "blocks"
+          }
         },
         {
           "text": "التليفون والعنوان والسكن ممنوعين في أي مكان ودايمًا، من غير أي استثناء.",
@@ -48,7 +54,10 @@
           "text": "اللوجو رسمته الأصلية: مدفع دهبي وعجل برّه الحلقة. ممنوع إعادة رسم أو قص أو تلوين أو تمديد الماسورة.",
           "source": "Brand",
           "quote": "اللوجو ثري دي",
-          "enforced_by": "logo-generator"
+          "enforced_by": {
+            "gate": "logo-generator",
+            "mode": "blocks"
+          }
         },
         {
           "text": "شعار «رمضان كريم» بيتكتب على سطرين — «رمضان» فوق «كريم» — بنسبة ٨٠٪. سطر واحد على كارت = عيب.",
@@ -68,7 +77,10 @@
         {
           "text": "الأرقام عربية-هندية (٠١٢٣٤٥٦٧٨٩) بخانات متساوية، والصفر نقطة دهبية واضحة. ممنوع الأرقام اللاتينية في العدّاد.",
           "source": "Look",
-          "enforced_by": "gate:check_numbers"
+          "enforced_by": {
+            "gate": "gate:check_numbers",
+            "mode": "blocks"
+          }
         },
         {
           "text": "الخطوط مستضافة عندنا. ممنوع طلب من Google Fonts، وممنوع خط جديد من غير ما يتكتب في CREDITS.",
@@ -88,7 +100,10 @@
         {
           "text": "اللوجو كامل بالمدفع والعجل في كل حاجة بتظهر فيها — الموقع والغلاف والكارت وفريم الفيديو والأيقونة وصورة المشاركة. قاعدة الأغلفة مش للأغلفة بس.",
           "source": "Brand",
-          "enforced_by": "image-gate"
+          "enforced_by": {
+            "gate": "image-gate",
+            "mode": "warns"
+          }
         },
         {
           "text": "المدفع هو مدفع الإفطار بتاع الرسمة الأصلية وهو بيضرب: نفس الماسورة ونفس العجل ونفس الشكل زي الماستر. أي مدفع تاني أو أي حاجة شبهه = عيب حتى لو اللوجو موجود.",
@@ -99,7 +114,10 @@
           "text": "الثري دي مسموح على اللوجو: عمق وإضاءة على نفس البكسل. الشكل والمدفع والعجل زي الماستر بالظبط — رندر ثري دي بيعيد رسم الشكل = لوجو تاني = عيب.",
           "source": "Brand",
           "quote": "عايز الثري دي يبان في تصميماتنا",
-          "enforced_by": "logo-generator"
+          "enforced_by": {
+            "gate": "logo-generator",
+            "mode": "blocks"
+          }
         }
       ]
     },
@@ -139,12 +157,18 @@
         {
           "text": "اللوجو في الغلاف هو الملف الأصلي بنسبته، بالمدفع والعجل — ممنوع قص أو إعادة رسم.",
           "source": "Covers — one generator (tools/covers/mk_cover_band.py)",
-          "enforced_by": "logo-generator"
+          "enforced_by": {
+            "gate": "logo-generator",
+            "mode": "blocks"
+          }
         },
         {
           "text": "مفيش سطر نسبة (حديث أو آية) إلا بنص مطابق لنص موثّق في verified-texts.json بنفس المصدر. مش موثّق = مفيش سطر.",
           "source": "Covers — one generator (tools/covers/mk_cover_band.py)",
-          "enforced_by": "gate:check_attribution"
+          "enforced_by": {
+            "gate": "gate:check_attribution",
+            "mode": "blocks"
+          }
         },
         {
           "text": "العدّاد لازم الجملة كاملة: «باقي» + الرقم + «يوم».",
@@ -166,7 +190,10 @@
         {
           "text": "رقم العيّنة = رقم الشاشة في لحظتها. رقم الغلاف الرايح لسلوت = رقم السلوت (مغرب القاهرة).",
           "source": "Covers — one generator (tools/covers/mk_cover_band.py)",
-          "enforced_by": "countdown-assets"
+          "enforced_by": {
+            "gate": "countdown-assets",
+            "mode": "blocks"
+          }
         },
         {
           "text": "جوه الباند من فوق لتحت: اللوجو، الهوك على سطرين، خط دهبي فاصل، النص بالتشكيل، سطر المصدر، «X يوم على رمضان ٢٠٢٧»، واللينك.",
@@ -196,7 +223,10 @@
         {
           "text": "كارت فيه حديث لازم يحمل النص كامل بسنده ودرجته. سقوط كلمة بيغيّر الحديث.",
           "source": "Cards",
-          "enforced_by": "gate:check_attribution"
+          "enforced_by": {
+            "gate": "gate:check_attribution",
+            "mode": "blocks"
+          }
         },
         {
           "text": "رمز ﷺ مبيتكتبش في الكارت — بنكتب «صلى الله عليه وسلم».",
@@ -217,12 +247,18 @@
           "text": "كل كارت بيترندر بمقاسه الكامل ويتشاف بالعين قبل ما يتبعت. إحداثيات صح وسكربت بيعدّي مش فحص.",
           "source": "Cards",
           "eye": true,
-          "enforced_by": "card-render"
+          "enforced_by": {
+            "gate": "card-render",
+            "mode": "warns"
+          }
         },
         {
           "text": "وقت الصورة لازم يطابق وقت الكلام (فجر · عصر · مغرب · ليل): ممنوع نهار على سطر مغرب. إفطار = مغرب والشمس بتغرب، سحور = فجر قبل النور. البوابة بتفحصها أوتوماتيك: لون السما والضو والظل.",
           "source": "Cards",
-          "enforced_by": "gate:check_timeofday"
+          "enforced_by": {
+            "gate": "gate:check_timeofday",
+            "mode": "blocks"
+          }
         }
       ]
     },
@@ -232,7 +268,10 @@
         {
           "text": "الحديث والآية والنقل بيتكتبوا ويتقالوا بالفصحى بالتشكيل زي ما المصدر الرسمي بيطبعهم — ممنوع إعادة صياغة ولا من الذاكرة.",
           "source": "Language",
-          "enforced_by": "text-diff"
+          "enforced_by": {
+            "gate": "text-diff",
+            "mode": "blocks"
+          }
         },
         {
           "text": "كلامنا إحنا بالعامية المصرية. ممنوع خلط الفصحى والعامية في نفس الجملة.",
@@ -242,7 +281,10 @@
         {
           "text": "التشكيل الكامل للنص المنقول بس. كلامنا إحنا من غير تشكيل.",
           "source": "Language",
-          "enforced_by": "text-diff"
+          "enforced_by": {
+            "gate": "text-diff",
+            "mode": "blocks"
+          }
         },
         {
           "text": "ممنوع نهاية نفي بـ«ـش»: «ما عندي» مش «عنديش».",
@@ -252,7 +294,10 @@
         {
           "text": "إملاء اتصلح بالنص: «تهنئتك» بهمزة، و«باقي» بياء مش ألف مقصورة.",
           "source": "Language",
-          "enforced_by": "text-diff"
+          "enforced_by": {
+            "gate": "text-diff",
+            "mode": "blocks"
+          }
         },
         {
           "text": "العامية في الروح كمان: جمل قصيرة، مباشرة، دافية، من غير حشو ولا خطابة.",
@@ -267,22 +312,34 @@
         {
           "text": "صوت واحد ثابت، ومثبّت في المسار مش بيتختار لكل ريل: صوت الريل اليومي المعتمد. تغييره محتاج موافقة حمادة المكتوبة.",
           "source": "Voice and video",
-          "enforced_by": "gate:check_voicesign"
+          "enforced_by": {
+            "gate": "gate:check_voicesign",
+            "mode": "blocks"
+          }
         },
         {
           "text": "مفيش راوي تاني ولا محرك TTS تاني ولا صوت اتختار لأنه أقرب لمرجع.",
           "source": "Voice and video",
-          "enforced_by": "gate:check_voicesign"
+          "enforced_by": {
+            "gate": "gate:check_voicesign",
+            "mode": "blocks"
+          }
         },
         {
           "text": "كل سطر منطوق بيظهر على الشاشة نص، متزامن مع الكلام.",
           "source": "Voice and video",
-          "enforced_by": "gate:check_sync"
+          "enforced_by": {
+            "gate": "gate:check_sync",
+            "mode": "blocks"
+          }
         },
         {
           "text": "مفيش فيديو ساكت: أي ريل أو فيديو من غير تعليق صوتي بيتعتبر مش خلص — ومبيتسلّمش ولا كمسودة.",
           "source": "Voice and video",
-          "enforced_by": "gate:check_audio"
+          "enforced_by": {
+            "gate": "gate:check_audio",
+            "mode": "blocks"
+          }
         },
         {
           "text": "النص بيتسلّم للصوت مشكول كلمة كلمة، والملف الناتج بيتفرّغ ويتقارن بالنص قبل أي تعديل أو جدولة.",
@@ -292,7 +349,10 @@
         {
           "text": "نص الشاشة بيطابق التعليق سطر بسطر. الكارت مبيكتبش سطر الصوت مبيقولوش.",
           "source": "Voice and video",
-          "enforced_by": "gate:check_sync"
+          "enforced_by": {
+            "gate": "gate:check_sync",
+            "mode": "blocks"
+          }
         },
         {
           "text": "كارت النهاية بيتقال كمان مش بس بيتطبع.",
@@ -302,12 +362,18 @@
         {
           "text": "الخلفية الصوتية صوت طبيعة هادي (مطر، ريح، ماء، طيور) — ممنوع موسيقى، ولازم مصدرها وترخيصها في CREDITS.",
           "source": "Voice and video",
-          "enforced_by": "gate:check_audio"
+          "enforced_by": {
+            "gate": "gate:check_audio",
+            "mode": "blocks"
+          }
         },
         {
           "text": "ممنوع أي لقطات أو موسيقى أو أغنية أو صوت من طرف تاني في فيديوهاتنا.",
           "source": "Voice and video",
-          "enforced_by": "gate:check_clip_sources"
+          "enforced_by": {
+            "gate": "gate:check_clip_sources",
+            "mode": "blocks"
+          }
         },
         {
           "text": "الفيديوهات بتقفل على كارت اللوجو واللينك جواه، وبعده زراير فيسبوك وتيك توك تحت اللينك.",
@@ -317,7 +383,10 @@
         {
           "text": "مفيش صوت من غير ترخيص مكتوب. الترخيص مش إذن، والكريدت مش إذن.",
           "source": "Voice and video",
-          "enforced_by": "gate:check_clip_sources"
+          "enforced_by": {
+            "gate": "gate:check_clip_sources",
+            "mode": "blocks"
+          }
         }
       ]
     },
@@ -352,7 +421,10 @@
         {
           "text": "كارت النهاية بيثبت ١.٩ ثانية على الأقل بعد آخر كلمة.",
           "source": "Reels",
-          "enforced_by": "gate:check_endhold"
+          "enforced_by": {
+            "gate": "gate:check_endhold",
+            "mode": "blocks"
+          }
         },
         {
           "text": "ممنوع fade من الصفر في بداية مشهد — القطع بيبان فريم فاضي. مسموح إزاحة صغيرة.",
@@ -372,12 +444,18 @@
         {
           "text": "مواقيت الصلاة على إمساكية الهيئة المصرية العامة للمساحة بالظبط، خلية خلية.",
           "source": "Religion and facts",
-          "enforced_by": "imsakiyya-guard"
+          "enforced_by": {
+            "gate": "imsakiyya-guard",
+            "mode": "blocks"
+          }
         },
         {
           "text": "التواريخ اللي بتعتمد على القمر بتتعلن مش بتتوقع. لحد ما دار الإفتاء تعلن، التاريخ «تقديري» والمصدر بيتسمى.",
           "source": "Religion and facts",
-          "enforced_by": "gate:check_dates"
+          "enforced_by": {
+            "gate": "gate:check_dates",
+            "mode": "blocks"
+          }
         },
         {
           "text": "مفيش تأثيل شعبي ولا رواية ضعيفة متلبّسة على إنها حقيقة.",
@@ -392,17 +470,26 @@
         {
           "text": "النص الديني بيتلصق من المصدر المعتمد مش بيتكتب بالإيد، وبعدها بيتقارن حرف بحرف. تشكيل مكتوب بالإيد = عيب.",
           "source": "Religion and facts",
-          "enforced_by": "gate:check_attribution"
+          "enforced_by": {
+            "gate": "gate:check_attribution",
+            "mode": "blocks"
+          }
         },
         {
           "text": "كلامنا إحنا من غير تشكيل، والنص المنقول بيتسجل في manifest.quoted_text عشان البوابة تفرّق.",
           "source": "Religion and facts",
-          "enforced_by": "gate:check_attribution"
+          "enforced_by": {
+            "gate": "gate:check_attribution",
+            "mode": "blocks"
+          }
         },
         {
           "text": "كل رقم في بوست لازم يطابق العدّاد الحي وقت النشر. العدّاد بينزل رقم كل يوم عند مغرب القاهرة.",
           "source": "Numbers",
-          "enforced_by": "gate:check_numbers"
+          "enforced_by": {
+            "gate": "gate:check_numbers",
+            "mode": "blocks"
+          }
         },
         {
           "text": "أي نشر في حدود خمس دقايق من المغرب بيتأكد من الصفحة الحية، مش بسكربت.",
@@ -427,7 +514,10 @@
         {
           "text": "كل كابشن بيقفل بسطر السهم 👇 ثم اللينك ثم الهاشتاجات — قصير، لأن ميتا بتعلّم الكابشن الطويل.",
           "source": "Posts and captions",
-          "enforced_by": "gate:check_caption"
+          "enforced_by": {
+            "gate": "gate:check_caption",
+            "mode": "blocks"
+          }
         },
         {
           "text": "العدّاد بيتذكر جوه جملة طبيعية، مش سطر لوحده في الآخر، ومش مرتين في نفس الكابشن.",
@@ -437,7 +527,10 @@
         {
           "text": "كابشن فيه تلاوة بيحط مصدر الصوت جنب اسم القارئ.",
           "source": "Posts and captions",
-          "enforced_by": "gate:check_caption"
+          "enforced_by": {
+            "gate": "gate:check_caption",
+            "mode": "blocks"
+          }
         },
         {
           "text": "مفيش نشر ولا بوست من غير موافقة حمادة الصريحة: الملف والكابشن ومعاينة، وبعدين «أيوه».",
@@ -519,18 +612,27 @@
         {
           "text": "المراجعة خطوة إجبارية في مسار الريل اليومي. مفيش توقيع = الباقة واقفة.",
           "source": "المراجعة الكتابية واللغوية قبل أي تسليم",
-          "enforced_by": "gate:check_signoff"
+          "enforced_by": {
+            "gate": "gate:check_signoff",
+            "mode": "blocks"
+          }
         },
         {
           "text": "المراجع بيقرا بصوت عالي ويقارن سطر بسطر. أي فرق في حرف أو تشكيل أو ترقيم = FAIL، مش «قريب كفاية».",
           "source": "المراجعة الكتابية واللغوية قبل أي تسليم",
           "eye": true,
-          "enforced_by": "text-diff"
+          "enforced_by": {
+            "gate": "text-diff",
+            "mode": "blocks"
+          }
         },
         {
           "text": "التوقيع بيتسجل في manifest.signoffs.text بالاسم والوقت وبصمة النص. النص لو اتغير بعد التوقيع، التوقيع بيسقط.",
           "source": "المراجعة الكتابية واللغوية قبل أي تسليم",
-          "enforced_by": "gate:check_signoff"
+          "enforced_by": {
+            "gate": "gate:check_signoff",
+            "mode": "blocks"
+          }
         },
         {
           "text": "المراجعة فوق البوابة الآلية مش بدالها — الاتنين مطلوبين.",
@@ -540,7 +642,10 @@
         {
           "text": "قبل أي «خلصت» بيتشغّل preflight، وأحمر معناها مش خلص. والفحص بيمشي على كل عائلات الصفحات مش الرئيسية بس.",
           "source": "Definition of done",
-          "enforced_by": "preflight"
+          "enforced_by": {
+            "gate": "preflight",
+            "mode": "blocks"
+          }
         },
         {
           "text": "«لايف» معناها اللينك الحي اتفتح واتأكد إن المتصفح جاب الملف الجديد، واتشاف على الموبايل واللابتوب.",
@@ -555,7 +660,10 @@
         {
           "text": "اللي عمل الشغل مش اللي بيوقّعه. وكيل تاني بيشغّل الفحص بنفسه ويعلّق على الـPR بتوقيعه على نفس الهيد.",
           "source": "Definition of done",
-          "enforced_by": "review"
+          "enforced_by": {
+            "gate": "review",
+            "mode": "blocks"
+          }
         },
         {
           "text": "أي حاجة بتوصل حمادة — مش الكود بس — لازم وكيل تاني يتأكد منها من المصدر نفسه، والرسالة تاخد الدليل معاها.",
@@ -566,17 +674,26 @@
         {
           "text": "الدليل أو مبصليش: سكرين للصفحة الحقيقية، أو لينك بيفتح الحاجة نفسها، أو مخرج الفحص. «اتأكدت» من غير دليل مش فحص.",
           "source": "Definition of done",
-          "enforced_by": "delivery-evidence"
+          "enforced_by": {
+            "gate": "delivery-evidence",
+            "mode": "warns"
+          }
         },
         {
           "text": "أي غلطة توصل حمادة بتتسجل نفس الليلة في INCIDENTS: اللي اتقال، والحقيقة، والسبب، والقاعدة أو الفحص اللي اتغير.",
           "source": "Definition of done",
-          "enforced_by": "gate:check_errorlog"
+          "enforced_by": {
+            "gate": "gate:check_errorlog",
+            "mode": "blocks"
+          }
         },
         {
           "text": "بوابات الملفات اللي بتطلع لحمادة متوصّلة في الباقة اليومية: `card-render` (مقاس البكسل وحرف الكادر) · `text-diff` (النص الظاهر = المصدر) · `delivery-evidence` (سجل تحقق من وكيل تاني لكل ملف) · `no-names` · و`image-gate` بتحذير لحد ما المكتبة توصل ٢٠ صورة. أي بوابة متخطّاة بتتطبع بشرطة «—» مش علامة صح.",
           "source": "Definition of done",
-          "enforced_by": "package-gates"
+          "enforced_by": {
+            "gate": "package-gates",
+            "mode": "blocks"
+          }
         }
       ]
     },
@@ -586,7 +703,10 @@
         {
           "text": "أي فحص أو جدولة بتعتمد على «النهاردة» بتحسبه من السلوت اللي بتتحقق منه، مش من ساعة الرن.",
           "source": "الساعات والكرونات — التاريخ بيتحسب من السلوت، مش من ساعة الرن",
-          "enforced_by": "clock-date-guard"
+          "enforced_by": {
+            "gate": "clock-date-guard",
+            "mode": "blocks"
+          }
         },
         {
           "text": "قبل السلوت = ليلة امبارح، وبعده = ليلة النهاردة. الحساب في tools/lib/slot-date.mjs وكل سكربت جديد بيستوردها.",
@@ -596,7 +716,10 @@
         {
           "text": "الكرونات بـUTC صريح من غير مفتاح timezone، وكل سطر وراه تعليق بالوقت المقابل بالقاهرة.",
           "source": "الساعات والكرونات — التاريخ بيتحسب من السلوت، مش من ساعة الرن",
-          "enforced_by": "cron-timezone"
+          "enforced_by": {
+            "gate": "cron-timezone",
+            "mode": "blocks"
+          }
         }
       ]
     },
@@ -611,7 +734,10 @@
         {
           "text": "حارس الإمساكية بيفشل لو الصفحات ما بقاش بينها قالب ومنطق واحد، أو «ساعات الصوم» خرجت من خليتها، أو أكتر من وقت اتظلل.",
           "source": "The repo and the site",
-          "enforced_by": "imsakiyya-guard"
+          "enforced_by": {
+            "gate": "imsakiyya-guard",
+            "mode": "blocks"
+          }
         },
         {
           "text": "العربي والإنجليزي بيمشوا مع بعض: أي صفحة أو خاصية جديدة بتنزل عربي وبيبقى ليها نسخة /en/.",
@@ -636,7 +762,10 @@
         {
           "text": "كل صفحة بتاخد سطر مشاركة واتساب قبل نهاية الـbody، وبتبقى في sitemap.xml.",
           "source": "The repo and the site",
-          "enforced_by": "share-wa"
+          "enforced_by": {
+            "gate": "share-wa",
+            "mode": "blocks"
+          }
         },
         {
           "text": "مفيش إعادة تقديم لخريطة الموقع في Search Console — بنتأكد من الملف من برّه الأول، ولو سليم بنسيبه.",
@@ -651,12 +780,18 @@
         {
           "text": "كود وقواعد وفحوص: فرع + PR + توقيع المراجع + دمج. مفيش استثناء.",
           "source": "الدفع على `main`",
-          "enforced_by": "push-scope"
+          "enforced_by": {
+            "gate": "push-scope",
+            "mode": "blocks"
+          }
         },
         {
           "text": "الباقة اليومية: رفع مباشر مسموح بمسارات محدودة بس، والحاجز التقني بيرفض أي ملف برّاها.",
           "source": "الدفع على `main`",
-          "enforced_by": "push-scope"
+          "enforced_by": {
+            "gate": "push-scope",
+            "mode": "blocks"
+          }
         }
       ]
     },
@@ -701,13 +836,19 @@
         {
           "text": "١٣ ديسمبر ٢٠٢٦: رقم حديث طلع معكوس في شورت منشور. القاعدة: كل رقم إسناد يتشاف على الشاشة قبل النشر.",
           "source": "أخطاؤنا",
-          "enforced_by": "gate:check_refnums"
+          "enforced_by": {
+            "gate": "gate:check_refnums",
+            "mode": "blocks"
+          }
         },
         {
           "text": "صفحة /rules/ بتتولد من AGENTS.md، وأي قاعدة جديدة بتدخل الصفحة في نفس الـPR. المولّد بيفشل لو قسم مش ممثل أو الصفحة اتعدلت بالإيد.",
           "source": "القواعد نفسها",
           "quote": "قواعد · مش كلام",
-          "enforced_by": "rules-page-sync"
+          "enforced_by": {
+            "gate": "rules-page-sync",
+            "mode": "blocks"
+          }
         }
       ]
     },

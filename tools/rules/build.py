@@ -115,10 +115,15 @@ def problems(data, md):
             eb = r.get("enforced_by")
             if eb is None:
                 continue
-            if not isinstance(eb, str) or not eb.strip():
-                errs.append(f"enforced_by فاضي أو مش نص: {r.get('text','')[:40]}")
-            elif eb not in known:
-                errs.append(f"enforced_by بيشاور على بوابة مش موجودة: «{eb}»")
+            if not isinstance(eb, dict):
+                errs.append(f"enforced_by لازم يكون {{gate, mode}} أو null: {r.get('text','')[:40]}")
+                continue
+            gate = eb.get("gate")
+            mode = eb.get("mode")
+            if gate not in known:
+                errs.append(f"enforced_by بيشاور على بوابة مش موجودة: «{gate}»")
+            if mode not in ("blocks", "warns"):
+                errs.append(f"enforced_by mode لازم يكون blocks أو warns: «{mode}»")
     missing = [h for h in have if h not in covered]
     if missing:
         errs.append("أقسام في AGENTS.md مش ممثلة في الصفحة: " + " · ".join(missing))
@@ -156,6 +161,7 @@ li{padding:10px 12px;margin:0 0 8px;background:rgba(255,255,255,.04);border-radi
 .map{background:rgba(228,199,131,.10);border:1px solid rgba(228,199,131,.35);border-radius:12px;padding:10px 14px;margin:0 0 22px;font-size:.95rem}
 .map b{color:var(--gold)}
 .gate{display:inline-block;font-size:.75rem;color:var(--gold);border:1px solid rgba(228,199,131,.5);border-radius:999px;padding:1px 8px;margin-inline-start:8px;vertical-align:middle;direction:ltr}
+.warn{display:inline-block;font-size:.75rem;color:#f0c987;border:1px dashed rgba(240,201,135,.65);border-radius:999px;padding:1px 8px;margin-inline-start:8px;vertical-align:middle}
 .only{display:inline-block;font-size:.75rem;color:#a9bdb0;border:1px solid rgba(169,189,176,.35);border-radius:999px;padding:1px 8px;margin-inline-start:8px;vertical-align:middle}
 footer{margin-top:40px;color:var(--gold-soft);opacity:.75;font-size:.85rem}
 a{color:var(--gold-soft)}
@@ -167,16 +173,24 @@ a{color:var(--gold-soft)}
 <p class="sub">كل قاعدة هنا مصدرها <a href="../AGENTS.md">AGENTS.md</a> — ولو الملف اتغير والصفحة ما اتغيرتش، الفحص بيفشل قبل الدمج.</p>
 <p class="map">__MAP__</p>""")
     rules = [r for g in data["groups"] for r in g["rules"]]
-    gated = [r for r in rules if r.get("enforced_by")]
-    only = [r for r in rules if not r.get("enforced_by")]
-    map_line = (f'<b>{ar_num(len(gated))}</b> قاعدة ليها بوابة بتمنعها · '
-                f'<b>{ar_num(len(only))}</b> مكتوبة بس من غير بوابة · '
+    def mode(r):
+        eb = r.get("enforced_by")
+        return eb.get("mode") if isinstance(eb, dict) else None
+    blocks = [r for r in rules if mode(r) == "blocks"]
+    warns = [r for r in rules if mode(r) == "warns"]
+    only = [r for r in rules if mode(r) is None]
+    map_line = (f'<b>{ar_num(len(blocks))}</b> قاعدة بوابة بتمنعها · '
+                f'<b>{ar_num(len(warns))}</b> بوابة بتنبّه بس ومش بتمنع · '
+                f'<b>{ar_num(len(only))}</b> مكتوبة بس · '
                 f'الإجمالي <b>{ar_num(len(rules))}</b>')
     for g in data["groups"]:
         parts.append(f'<h2>{html.escape(g["title"])}</h2>\n<ul>')
         for r in g["rules"]:
-            if r.get("enforced_by"):
-                badge = f' <span class="gate">{html.escape(r["enforced_by"])}</span>'
+            eb = r.get("enforced_by")
+            if isinstance(eb, dict) and eb.get("mode") == "blocks":
+                badge = f' <span class="gate">بتمنعها: {html.escape(eb["gate"])}</span>'
+            elif isinstance(eb, dict) and eb.get("mode") == "warns":
+                badge = f' <span class="warn">بتنبّه بس: {html.escape(eb["gate"])}</span>'
             else:
                 badge = ' <span class="only">مكتوبة بس</span>'
             if r.get("eye"):
@@ -217,16 +231,26 @@ def self_test():
     chk("نص القسم اتغير والصفحة لأ بيتمسك", any("اتغير" in e for e in problems(good, changed)))
     nohash = {"groups": good["groups"]}
     chk("قسم من غير بصمة بيتمسك", any("من غير بصمة" in e for e in problems(nohash, md)))
-    bad_gate = {"groups": [{"title": "ج", "rules": [{"text": "ق", "source": "ألف", "enforced_by": "بوابة-وهمية"}]}],
+    bad_gate = {"groups": [{"title": "ج", "rules": [{"text": "ق", "source": "ألف", "enforced_by": {"gate": "بوابة-وهمية", "mode": "blocks"}}]}],
                 "source_sha256": {"ألف": h("- قاعدة"), "باء": h("- قاعدة تانية")}}
     chk("بوابة مش موجودة في gates.json بتتمسك", any("بوابة مش موجودة" in e for e in problems(bad_gate, md)))
-    gated = {"groups": [{"title": "ج١", "rules": [{"text": "ق", "source": "ألف", "enforced_by": "no-names"},
-                                                 {"text": "ق٢", "source": "باء"}]}],
+    gated = {"groups": [{"title": "ج١", "rules": [
+                    {"text": "ق", "source": "ألف", "enforced_by": {"gate": "no-names", "mode": "blocks"}},
+                    {"text": "ق٢", "source": "ألف", "enforced_by": {"gate": "image-gate", "mode": "warns"}},
+                    {"text": "ق٣", "source": "باء"}]}],
              "source_sha256": {"ألف": h("- قاعدة"), "باء": h("- قاعدة تانية")}}
     out_g = render(gated)
-    chk("القاعدة اللي ليها بوابة بتعرض اسمها", 'class="gate"' in out_g and "no-names" in out_g)
-    chk("القاعدة اللي مالهاش بوابة مكتوب عليها مكتوبة بس", "مكتوبة بس" in out_g)
-    chk("الملخص بيعد صح (١ بوابة · ١ بدون)", "١</b> قاعدة ليها بوابة" in out_g)
+    chk("حالة «بتمنع» بتظهر بالاسم", 'class="gate"' in out_g and "بتمنعها: no-names" in out_g)
+    chk("حالة «بتنبّه بس» بتظهر مختلفة", 'class="warn"' in out_g and "بتنبّه بس: image-gate" in out_g)
+    chk("اللي مالهاش بوابة مكتوب عليها مكتوبة بس", "مكتوبة بس" in out_g)
+    chk("الملخص بيفرّق التلاتة (١ · ١ · ١)", "١</b> قاعدة بوابة بتمنعها" in out_g and "١</b> بوابة بتنبّه بس" in out_g)
+    bad_mode = {"groups": [{"title": "ج", "rules": [{"text": "ق", "source": "ألف",
+                "enforced_by": {"gate": "no-names", "mode": "maybe"}}]}],
+                "source_sha256": {"ألف": h("- قاعدة")}}
+    chk("mode غلط بيتمسك", any("mode لازم" in e for e in problems(bad_mode, md)))
+    old_shape = {"groups": [{"title": "ج", "rules": [{"text": "ق", "source": "ألف", "enforced_by": "no-names"}]}],
+                 "source_sha256": {"ألف": h("- قاعدة")}}
+    chk("enforced_by كنص قديم بيتمسك", any("لازم يكون" in e for e in problems(old_shape, md)))
     out = render(good)
     chk("الصفحة فيها المجموعتين", "ج١" in out and "ج٢" in out)
     chk("الصفحة RTL بالعربي", 'dir="rtl"' in out and 'lang="ar"' in out)
