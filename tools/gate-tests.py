@@ -1857,6 +1857,86 @@ case("باقة صور من غير ريل = مش منطبق",
      True, lambda: gate.check_screen_text(
          _reel_pkg(files=("card.png",)),
          {"files": [{"path": "card.png", "kind": "image"}]}).ok)
+# ---- قزازة / صب = block (قرار حمادة ٢ يناير ٢٠٢٧) ----
+# «دي خمره» على صب من قزازة في كوب، وبعدها «ليه فيه زجاجات مياه واضحه».
+def _props_mod():
+    import importlib.util as _iu
+    _spec = _iu.spec_from_file_location("props_pour", HERE / "props.py")
+    m = _iu.module_from_spec(_spec)
+    _spec.loader.exec_module(m)
+    return m
+
+
+def _declared(prop):
+    return bool(_props_mod().check_slide({"key": "s", "props": [prop], "drinks": []}))
+
+
+def _detected(tags):
+    return _props_mod().judge_detections(tags)[1]
+
+
+case("props: قزازة معلنة (water bottle) = FAIL", False, lambda: not _declared("water bottle"))
+case("props: صب معلن = FAIL", False, lambda: not _declared("pouring jug"))
+case("props: تمر وطبق = PASS", True, lambda: not _declared("dates"))
+def _warned(tags):
+    return _props_mod().judge_detections(tags)[0]
+
+
+case("كاشف: قزازة لوحدها (مفيش كوب ولا شخص) = warn مش block",
+     True, lambda: bool(_warned([{"label": "bottle", "score": 0.42}])))
+case("كاشف: قزازة لوحدها مابتبقاش block",
+     False, lambda: bool(_detected([{"label": "bottle", "score": 0.42}])))
+case("كاشف: قزازة + كوب بعيد في نفس الكادر = warn (مطحنة الفلفل)",
+     True, lambda: bool(_warned([{"label": "bottle", "score": 0.54, "box": [0.31, 0.08, 0.085, 0.19]},
+                                 {"label": "cup", "score": 0.53, "box": [0.50, 0.58, 0.11, 0.20]}])))
+case("كاشف: قزازة + كوب جنبها = block",
+     True, lambda: bool(_detected([{"label": "bottle", "score": 0.54, "box": [0.30, 0.10, 0.10, 0.20]},
+                                   {"label": "cup", "score": 0.53, "box": [0.31, 0.32, 0.11, 0.20]}])))
+case("كاشف: ديكانتر + كاسات = block (الحالة الحقيقية)",
+     True, lambda: bool(_detected([{"label": "bottle", "score": 0.67},
+                                   {"label": "cup", "score": 0.91}])))
+case("كاشف: إيد بتصب (قزازة + شخص) = block (الحالة الحقيقية)",
+     True, lambda: bool(_detected([{"label": "bottle", "score": 0.45},
+                                   {"label": "wine glass", "score": 0.60},
+                                   {"label": "person", "score": 0.72}])))
+case("كاشف: صب (قزازة فوق كوب) = block", True, lambda: bool(_detected([
+    {"label": "bottle", "score": 0.24, "box": [0.40, 0.20, 0.08, 0.22]},
+    {"label": "cup", "score": 0.31, "box": [0.41, 0.40, 0.10, 0.12]}])))
+case("كاشف: قزازة + شخص = block", True, lambda: bool(_detected([
+    {"label": "bottle", "score": 0.25, "box": [0.1, 0.1, 0.1, 0.2]},
+    {"label": "person", "score": 0.40, "box": [0.2, 0.1, 0.4, 0.6]}])))
+case("كاشف: قزازة بعيدة عن الكوب = مش صب", False, lambda: bool(_detected([
+    {"label": "bottle", "score": 0.19, "box": [0.05, 0.10, 0.05, 0.20]},
+    {"label": "cup", "score": 0.30, "box": [0.70, 0.70, 0.10, 0.10]}])))
+case("كاشف: تمر وكوب من غير قزازة = سليم", False, lambda: bool(_detected([
+    {"label": "dates", "score": 0.5},
+    {"label": "cup", "score": 0.7, "box": [0.3, 0.5, 0.1, 0.1]}])))
+
+
+# ---- الإعفاء البشري (قرار ٢ يناير ٢٠٢٧) ----
+def _hr_entry(**kw):
+    e = {"props": {"verdict": "block", "problems": ["كاشف: «bottle» 0.55"]}}
+    e["human_review"] = kw
+    return gate.library_verdict_errors(e, 310)
+
+
+_FULL = dict(by="Instinct (main) بمراجعة حمادة", at="2027-01-02",
+             reason="أغطية طواجن اتقروت bottle", evidence="مراجعة بصرية")
+
+case("إعفاء بشري كامل على صورة block = تعدّي", True, lambda: not _hr_entry(**_FULL))
+case("إعفاء بشري من غير اسم المراجع = أحمر",
+     False, lambda: not _hr_entry(**{**_FULL, "by": ""}))
+case("إعفاء بشري من غير سبب = أحمر",
+     False, lambda: not _hr_entry(**{**_FULL, "reason": " "}))
+case("إعفاء بشري من غير دليل = أحمر",
+     False, lambda: not _hr_entry(**{**_FULL, "evidence": ""}))
+case("إعفاء بشري على صورة تانية (بصمة تانية) ما بيسريش",
+     False, lambda: not gate.library_verdict_errors(
+         {"props": {"verdict": "block", "problems": ["x"]}}, 310))
+case("إعفاء بشري ما بيلغيش رفض الصورة نفسها لو الحكم block وفيه إعفاء كامل بس ناقص حقل",
+     False, lambda: not gate.library_verdict_errors(
+         {"props": {"verdict": "block", "problems": ["x"]},
+          "human_review": {"by": "x", "at": "2027-01-02"}}, 310))
 
 if __name__ == "__main__":
     sys.exit(main())

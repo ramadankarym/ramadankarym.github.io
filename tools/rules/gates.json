@@ -40,6 +40,7 @@
     "gate:check_caption_limits",
     "gate:check_charset",
     "gate:check_coverage",
-    "claim-check"
+    "claim-check",
+    "gate:check_props"
   ]
 }

@@ -36,6 +36,19 @@ BANNED = [
     "كأس خمر", "كاس برجول", "كأس برجول", "برجول", "مشروب روحي", "بيرة", "ويسكي",
 ]
 
+# القزازة والصب — قاعدة ٢ يناير ٢٠٢٧. حمادة رفض `set1_03_dates` مرتين:
+# «دي خمره» (صب من قزازة في كوب على ترابيزة مطعم ضلمة) وبعدها «ليه فيه زجاجات
+# مياه واضحه». الدرس: المشهد بيتقري، مش الشيء — اللي جواها مية وبرضه بتتقري خمر.
+# فمفيش قزازة في أي صورة، ومفيش صب، ومهما كان المشروب.
+BANNED_BOTTLE = [
+    "bottle", "flask", "carafe", "water bottle", "قزازة", "قزازه", "زجاجة",
+    "زجاجه", "ازازة", "ازازه", "قنينة", "قنينه", "قزاز مياه",
+]
+# الصب: مش كلمة «صب» لوحدها (هي جوّه «صباح» و«صبري») — الصيغ اللي بتدل على الفعل بس.
+BANNED_POURING = [
+    "pouring", "pour", "صب من", "بيصب", "بتصب", "بيسكب", "بتسكب", "سكب", "صبة",
+]
+
 # المشروبات المسموحة بس.
 ALLOWED_DRINKS = {
     "water", "juice", "tea", "coffee", "qamar al-din", "qamar al din", "laban",
@@ -73,6 +86,12 @@ def check_slide(slide, where=""):
         for bad in BANNED:
             if normalize(bad) in norm:
                 problems.append(f"{label}: prop ممنوع «{prop}» ({bad}) — بيتقري خمر")
+        if any(normalize(bad) in norm for bad in BANNED_BOTTLE):
+            problems.append(f"{label}: قزازة معلنة «{prop}» — ممنوع قزازة في أي صورة "
+                            "(قاعدة ٢ يناير ٢٠٢٧: قزازة جنب كوب = خدمة خمر، ومهما كان المشروب)")
+        if any(normalize(bad) in norm for bad in BANNED_POURING):
+            problems.append(f"{label}: صب معلن «{prop}» — ممنوع صب من قزازة في كوب "
+                            "في أي صورة، مهما كان المشروب")
     drinks = slide.get("drinks")
     if drinks is None:
         problems.append(f"{label}: مفيش drinks معلنة (اكتب [] لو مفيش مشروب)")
@@ -125,14 +144,62 @@ DRINK_WORDS = ["juice", "tea", "coffee", "water", "milk", "laban", "soda",
 DETECTOR_RULES = {
     "wine glass": 0.55,
 }
+
+# القزازة والصب (قرار ٢ يناير ٢٠٢٧) — **block** مش warn:
+#   · أي `bottle` ≥ 0.30 لوحدها = block. مفيش قزازة في صورة، ولا حتى قزازة مية:
+#     حمادة شافها وقال «ليه فيه زجاجات مياه واضحه» — شكلها إعلان مية مش سفرة.
+#     ولزقة الماركة مش قابلة للكشف الآلي، فالقزازة نفسها هي الحد: تمنعها تمنع اللزقة.
+#   · قزازة + كوب + إشارة صب = block حتى لو الثقة واطية (0.20)، لأن المشهد هو الغلط.
+#   · قزازة + شخص في الكادر = block: إيد ممكن تكون بتصب، والكاشف مش هيشوف الإيد
+#     ككائن (COCO مفيهوش «hand») — فالشخص هو الإشارة.
+DETECTOR_BOTTLE_BLOCK = 0.30
+DETECTOR_BOTTLE_SIGNAL = 0.20
+DETECTOR_CUP_SIGNAL = 0.20
+DETECTOR_PERSON_SIGNAL = 0.35
+CUP_LABELS = ("cup", "wine glass", "glass", "tumbler", "mug")
 DETECTOR_PAIR = {"label": "bottle", "min": 0.65, "with": "cup", "with_min": 0.50}
 DETECTOR_WARN_ONLY = {"person"}
 
 
+def _is_pouring(box_bottle, box_cup):
+    """إشارة صب: القزازة أعلى من الكوب، ومتداخلة معاه أفقيًا، وقاعها فوق قاعه.
+
+    الصندوق = [x, y, w, h] بإحداثيات ٠..١. دي إشارة هندسية مش تصنيف: الكاشف
+    بيشوف «قزازة» و«كوب» بس؛ العلاقة بينهم هي اللي بتقول «بيصب».
+    """
+    try:
+        bx, by, bw, bh = [float(v) for v in box_bottle]
+        cx, cy, cw, ch = [float(v) for v in box_cup]
+    except (TypeError, ValueError):
+        return False
+    if bw <= 0 or cw <= 0:
+        return False
+    overlap = min(bx + bw, cx + cw) - max(bx, cx)
+    if overlap <= 0:
+        return False
+    narrow = min(bw, cw)
+    if narrow <= 0 or overlap / narrow < 0.30:
+        return False
+    # القزازة بتبدأ أعلى من الكوب وب تنتهي فوق قاعه = فوقه وهو بيصب فيه.
+    return by < cy and (by + bh) < (cy + ch)
+
+
+def _box_gap(a, b):
+    """المسافة بين صندوقين (٠ لو متداخلين). None لو الإحداثيات مش صالحة."""
+    try:
+        ax, ay, aw, ah = [float(v) for v in a]
+        bx, by, bw, bh = [float(v) for v in b]
+    except (TypeError, ValueError):
+        return None
+    dx = max(0.0, max(bx - (ax + aw), ax - (bx + bw)))
+    dy = max(0.0, max(by - (ay + ah), ay - (by + bh)))
+    return (dx * dx + dy * dy) ** 0.5
+
+
 def judge_detections(tags, min_score=None):
-    """بيرجّع (warnings, blocks, info). التحذيرات الجوهرية بس اللي بتتحول block."""
+    """بيرجّع (warnings, blocks, info). blocks = رفض، warnings = مراجعة بشرية."""
     warnings, blocks = [], []
-    scores = {}
+    scores, boxes, boxes_all = {}, {}, {}
     for tag in tags or []:
         try:
             score = float(tag.get("score", 0.0))
@@ -140,7 +207,12 @@ def judge_detections(tags, min_score=None):
             score = 0.0
         label = normalize(tag.get("label", ""))
         if label:
-            scores[label] = max(scores.get(label, 0.0), score)
+            if score >= scores.get(label, 0.0):
+                scores[label] = score
+                if tag.get("box"):
+                    boxes[label] = tag["box"]
+            if tag.get("box"):
+                boxes_all.setdefault(label, []).append(tag["box"])
     for label, thr in DETECTOR_RULES.items():
         if scores.get(label, 0.0) >= thr:
             warnings.append(f"كاشف: «{label}» {scores[label]:.2f} (الحد {thr:.2f}) — "
@@ -151,6 +223,63 @@ def judge_detections(tags, min_score=None):
         warnings.append(f"كاشف: «{pair['label']}» {scores[pair['label']]:.2f} "
                         f"+ «{pair['with']}» {scores[pair['with']]:.2f} "
                         "(ديكانتر مع كاسات) — بيتقري خمر، محتاج مراجعة")
+    # ---- قزازة / صب (قرار ٢ يناير ٢٠٢٧، والإعفاء الضيّق ٢ يناير ٢٠٢٧) ----
+    # القزازة لوحدها block، **إلا** لو الكادر مفيهوش كوب ولا شخص: ساعتها warn.
+    # السبب: الكاشف بيمسك الشكل مش الحاجة — مطحنة فلفل سودة وطاجن مغربي وشمعة
+    # اتقروا قزايز، والقاعدة اللي بترفض مطحنة فلفل بتعلّم الناس يتجاهلوا الإنذار.
+    # الإعفاء بالسياق مش بالرقم: حدود القزازة زي ما هي، مفيش عيار.
+    bottle = scores.get("bottle", 0.0)
+    cup_label, cup_score = "", 0.0
+    for lab in CUP_LABELS:
+        if scores.get(lab, 0.0) > cup_score:
+            cup_label, cup_score = lab, scores[lab]
+    person = scores.get("person", 0.0)
+    # «جنبها» مسافة مش كادر (قرار ٢ يناير ٢٠٢٧، اللفة التانية): الكادر كله فيه
+    # كوباية مية في أي سفرة، فالإعفاء بالكادر كان بيعاقب صور سليمة — مطحنة فلفل
+    # فوق شمال وكوبايات حقيقية تحت يمين. الفرق دلوقتي: القزازة بتحكم لو الكوب أو
+    # الشخص جنبها (المسافة أقل من عرض القزازة، أو فيه تداخل).
+    has_context = False
+    if bottle >= DETECTOR_BOTTLE_BLOCK and boxes.get("bottle"):
+        bw = float(boxes["bottle"][2])
+        near = []
+        for lab, thr in [(lab, DETECTOR_CUP_SIGNAL) for lab in CUP_LABELS] + \
+                        [("person", DETECTOR_PERSON_SIGNAL)]:
+            if scores.get(lab, 0.0) < thr:
+                continue
+            for box in boxes_all.get(lab, []):
+                gap = _box_gap(boxes["bottle"], box)
+                if gap is not None and (gap <= 0 or gap < bw):
+                    near.append((lab, gap))
+        has_context = bool(near)
+    elif bottle >= DETECTOR_BOTTLE_BLOCK:
+        has_context = cup_score >= DETECTOR_CUP_SIGNAL or person >= DETECTOR_PERSON_SIGNAL
+    if bottle >= DETECTOR_BOTTLE_BLOCK:
+        if has_context:
+            blocks.append(f"كاشف: «bottle» {bottle:.2f} — قزازة في الكادر مع "
+                          f"«{cup_label or 'person'}»، ممنوع حتى لو مية (قرار ٢ يناير ٢٠٢٧)")
+        else:
+            warnings.append(f"كاشف: «bottle» {bottle:.2f} — شكل قزازة ومفيش كوب ولا شخص "
+                            "جنبها: مراجعة بشرية مش رفض (إعفاء ضيّق ٢ يناير ٢٠٢٧)")
+    if bottle >= DETECTOR_BOTTLE_SIGNAL and cup_score >= DETECTOR_CUP_SIGNAL:
+        if _is_pouring(boxes.get("bottle"), boxes.get(cup_label)):
+            blocks.append(f"كاشف: صب — «bottle» {bottle:.2f} فوق «{cup_label}» {cup_score:.2f} "
+                          "(قزازة بتصب في كوب) — ممنوع في أي صورة، مهما كان المشروب")
+    # القزازة مع الشخص: نفس منطق المسافة (ملاحظة المراجع ٢ يناير) — الشخص بعيد
+    # في الكادر مش دليل صب. لو جنبها أو متداخل معاها = إيد ممكن تكون بتصب.
+    if bottle >= DETECTOR_BOTTLE_SIGNAL and scores.get("person", 0.0) >= DETECTOR_PERSON_SIGNAL:
+        near_person = False
+        if boxes.get("bottle"):
+            bw = float(boxes["bottle"][2])
+            for box in boxes_all.get("person", []):
+                gap = _box_gap(boxes["bottle"], box)
+                if gap is not None and (gap <= 0 or gap < bw):
+                    near_person = True
+                    break
+        else:
+            near_person = True
+        if near_person:
+            blocks.append(f"كاشف: «bottle» {bottle:.2f} مع «person» "
+                          f"{scores['person']:.2f} جنبها — إيد ممكن تكون بتصب، ممنوع")
     info = []
     if scores.get("person", 0.0) >= 0.50:
         # الناس ملاحظة مش تحذير: صور معتمدة فيها شخصين person 0.85/0.83.
