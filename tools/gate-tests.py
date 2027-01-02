@@ -1345,20 +1345,129 @@ def _cannon_manifest(**over):
 
 
 # الحكم البكسلي وحده (من غير ملفات) — دي الأرقام اللي بتحدد كل ريل.
-case("ضربة معتمدة: ٢٢٦٫٧ على ١٠١٫٥ وتباين ١١١٪ = PASS", True,
-     lambda: gate._cannon_verdict(226.7, 101.5, 39.7, 35.7)[0])
+case("ضربة معتمدة: ٢٢٦٫٧ على ١٠١٫٥ وتباين اللوجو ٩٧٪ = PASS", True,
+     lambda: gate._cannon_verdict(226.7, 101.5, 85.8, 88.8, 2.9)[0])
 
 case("لمعان ١٢٠ (تحت ١٥٠ وتحت ١٫٦×) = FAIL", False,
-     lambda: gate._cannon_verdict(120.0, 101.5, 39.7, 35.7)[0])
+     lambda: gate._cannon_verdict(120.0, 101.5, 85.8, 88.8, 2.9)[0])
 
 case("لمعان ١٦٠ بس النسبة ١٫٥٨× = FAIL (الاتنين لازم يعدّوا)", False,
-     lambda: gate._cannon_verdict(160.0, 101.5, 39.7, 35.7)[0])
+     lambda: gate._cannon_verdict(160.0, 101.5, 85.8, 88.8, 2.9)[0])
 
 case("لمعان ١٤٠ على أرضية ٦٠ (٢٫٣٣×) بس تحت ١٥٠ = FAIL", False,
-     lambda: gate._cannon_verdict(140.0, 60.0, 39.7, 35.7)[0])
+     lambda: gate._cannon_verdict(140.0, 60.0, 85.8, 88.8, 2.9)[0])
 
-case("فلير مغطي: فم ٢٢٦٫٧ بس التباين ٣٢٪ = FAIL (غطّى اللوجو)", False,
-     lambda: gate._cannon_verdict(226.7, 101.5, 11.6, 35.7)[0])
+case("فلير مغطي اللوجو كله: تباين صندوق اللوجو صفر = FAIL", False,
+     lambda: gate._cannon_verdict(226.7, 101.5, 0.0, 88.8, 155.0)[0])
+
+case("تغطية نص اللوجو: التباين طلع ١٠٨٪ بس اللمعان اتحرك ٨٠ = FAIL", False,
+     lambda: gate._cannon_verdict(226.7, 101.5, 95.1, 88.8, 85.4)[0])
+
+
+# ---- الحالات الحقيقية: فريمات من ريل ١ يناير ٢٠٢٧ نفسها، مش أرقام مصطنعة ----
+# الـfixtures دي مقصوصة من deliveries/2027-01-01-daily/reel_tiktok_coverfirst.mp4
+# (٥٤٠×٩٦٠): endcard_clean_0101 = ٩٫٠٠ث · endcard_peak_0101 = ٩٫٢٠ث ·
+# endcard_logo_covered_0101 = ٩٫٢٠ث واللوجو مغطي أبيض. الإحداثيات نسبية فالمقاس مش مهم.
+
+CANNON_FIX = Path("tools/reel/fixtures")
+
+
+def _cannon_tpl():
+    return gate._cannon_template("sting-endcard-1080x1920")
+
+
+def _cannon_box_stats(path):
+    box = _cannon_tpl()["box"]
+    a = gate._cannon_box(path, box)
+    return a, float(a.std()), float(a.mean())
+
+
+def _cannon_real_verdict(peak_path):
+    tpl = _cannon_tpl()
+    mx, my = tpl["muzzle"]; fw, fh = tpl["frame"]
+    m_base, s_base = gate._cannon_luma(CANNON_FIX / "endcard_clean_0101.png", mx, my, fw, fh)
+    m_peak, s_peak = gate._cannon_luma(peak_path, mx, my, fw, fh)
+    clean, c_std, c_mean = _cannon_box_stats(CANNON_FIX / "endcard_clean_0101.png")
+    peak, p_std, p_mean = _cannon_box_stats(peak_path)
+    shift = gate._cannon_box_shift(clean, peak)
+    return gate._cannon_verdict(m_peak, m_base, p_std, c_std, shift, s_peak, s_base), (s_peak, s_base)
+
+
+def _variant(kind):
+    """تغطية على فريم الذروة الحقيقي: كاملة · دايرة · نص اللوجو بس."""
+    from PIL import Image as _Image, ImageDraw as _ImageDraw
+    tpl = _cannon_tpl()
+    im = _Image.open(CANNON_FIX / "endcard_peak_0101.png").convert("RGB")
+    W, H = im.size
+    x0 = int(round(tpl["box"][0] * W)); y0 = int(round(tpl["box"][1] * H))
+    x1 = x0 + int(round(tpl["box"][2] * W)); y1 = y0 + int(round(tpl["box"][3] * H))
+    d = _ImageDraw.Draw(im)
+    if kind == "full":
+        d.rectangle([x0 - 2, y0 - 2, x1 + 2, y1 + 2], fill=(255, 255, 255))
+    elif kind == "circle":
+        cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+        r = max(x1 - x0, y1 - y0) // 2 + 2
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 255, 255))
+    elif kind == "half":
+        d.rectangle([x0 - 2, y0 - 2, (x0 + x1) // 2, y1 + 2], fill=(255, 255, 255))
+    elif kind == "bg":
+        # اللوجو متغطي بلون الخلفية: اللمعان تقريبًا زي ما هو، والتباين بينهار
+        bg = im.getpixel(((x0 + x1) // 2, max(0, y0 - 12)))
+        d.rectangle([x0 - 2, y0 - 2, x1 + 2, y1 + 2], fill=bg)
+    out = Path(tempfile.mkdtemp(prefix="cannon_cover_")) / f"{kind}.png"
+    im.save(out)
+    return out
+
+
+case("ريل ١ يناير نفسه = PASS (الفلير مش بيغطي اللوجو)", True,
+     lambda: _cannon_real_verdict(CANNON_FIX / "endcard_peak_0101.png")[0][0])
+
+case("الفريم المغطى المحفوظ في الريبو = FAIL", False,
+     lambda: _cannon_real_verdict(CANNON_FIX / "endcard_logo_covered_0101.png")[0][0])
+
+case("تغطية اللوجو كله على فريم حقيقي = FAIL", False,
+     lambda: _cannon_real_verdict(_variant("full"))[0][0])
+
+case("تغطية اللوجو بدايرة على فريم حقيقي = FAIL", False,
+     lambda: _cannon_real_verdict(_variant("circle"))[0][0])
+
+case("تغطية نص اللوجو بس على فريم حقيقي = FAIL", False,
+     lambda: _cannon_real_verdict(_variant("half"))[0][0])
+
+case("اللوجو متغطي بلون الخلفية = FAIL بسبب التباين (مش اللمعان)", True,
+     lambda: any("تباين جوه صندوق اللوجو انهار" in d for d in _cannon_real_verdict(_variant("bg"))[0][1]))
+
+case("تغطية نص اللوجو بتفشل بسبب اللمعان مش التباين (السبب مكتوب)", True,
+     lambda: any("اتحرك جامد" in d for d in _cannon_real_verdict(_variant("half"))[0][1]))
+
+# الضابط اللي بيوثّق عيب التصميم اللي المراجع لقاه: تباين الفريم كله **بيزيد**
+# لما الفلير يغطي اللوجو، فالشرط القديم (تباين الفريم ≥ ٨٥٪) كان بيعدّي وهو مغطي.
+case("الضابط: تغطية اللوجو بترفع تباين الفريم كله — الشرط القديم كان بيعدّي", True,
+     lambda: _cannon_real_verdict(_variant("full"))[1][0] >= 0.85 * _cannon_real_verdict(_variant("full"))[1][1])
+
+case("القالب من غير logo_box = FAIL مش تخمين", True,
+     lambda: _cannon_template_requires_box())
+
+
+def _cannon_template_requires_box():
+    import json as _json
+    path = Path(gate.CANNON_REGISTRY)
+    reg = _json.loads(path.read_text(encoding="utf-8"))
+    ent = dict(reg["sting-endcard-1080x1920"])
+    ent.pop("logo_box", None)
+    tmp = Path(tempfile.mkdtemp(prefix="cannon_reg_")) / "logo-muzzle.json"
+    tmp.write_text(_json.dumps({"tpl": ent}, ensure_ascii=False), encoding="utf-8")
+    old = gate.CANNON_REGISTRY
+    try:
+        gate.CANNON_REGISTRY = str(tmp)
+        try:
+            gate._cannon_template("tpl")
+        except RuntimeError as e:
+            return "logo_box" in str(e)
+        return False
+    finally:
+        gate.CANNON_REGISTRY = old
+
 
 # الإعلان
 case("ريل وcannon_fired = false = FAIL", False,

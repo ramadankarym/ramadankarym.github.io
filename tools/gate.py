@@ -2043,15 +2043,22 @@ def check_design_link(pkg, manifest, opts):
 
 CANNON_MIN_MUZZLE = 150.0       # الحد المطلق لمعان نافذة الفم (المرجع المعتمد ٢٢٧٫٣)
 CANNON_MUZZLE_RATIO = 1.6       # ولازم كمان ≥ ١٫٦ × لمعانها في الفريم النضيف اللي قبله
-CANNON_MIN_CONTRAST = 0.85      # تباين الفريم في الذروة ≥ ٨٥٪ من النضيف — تحته الضربة غطّت اللوجو
+CANNON_MIN_CONTRAST = 0.85      # تباين **جوه صندوق اللوجو** في الذروة ≥ ٨٥٪ من النضيف
+CANNON_LOGO_KEY = "logo_box"     # [x, y, w, h] نسبة من الفريم — بيتقاس مرة وبيتخزن، مش بيتخمّن
+CANNON_LOGO_MEAN_TOL = 25.0     # فرق متوسط لمعان صندوق اللوجو — ده اللي بيمسك التغطية الجزئية
 CANNON_WINDOW = 40
 CANNON_BASELINE_BACK = 0.2      # «الفريم اللي قبله» = ٠٫٢ث قبل لحظة الضربة
 CANNON_BRAND_TOL = 0.15         # الضربة في نفس لحظة «رمضان كريم» مكتوبة ومنطوقة
 CANNON_REGISTRY = "tools/reel/templates/logo-muzzle.json"
 
 
-def _cannon_muzzle(template):
-    """فم المدفع للقالب من السجل. قالب مش مسجّل = استثناء، مش تخمين."""
+def _cannon_template(template):
+    """فم المدفع **وصندوق اللوجو** للقالب من السجل. قالب مش مسجّل = استثناء، مش تخمين.
+
+    صندوق اللوجو إلزامي زي الفم بالظبط: من غيره الفحص بيقيس تباين الفريم كله،
+    وده بيزيد لما فلير موضعي يغطي اللوجو — فالشرط بيعدّي وهو مغطي (المراجع،
+    ٢ يناير ٢٠٢٧: غطّى اللوجو أبيض والفحص قال PASS).
+    """
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     path = os.path.join(root, CANNON_REGISTRY)
     try:
@@ -2063,15 +2070,26 @@ def _cannon_muzzle(template):
     if not ent or "muzzle" not in ent or "frame" not in ent:
         raise RuntimeError(f"القالب «{template}» مش مسجّل في {CANNON_REGISTRY} — "
                            "فم المدفع بيتقاس مرة واحدة على فريم حقيقي وبيتخزن، مش بيتخمّن")
-    return int(ent["muzzle"][0]), int(ent["muzzle"][1]), int(ent["frame"][0]), int(ent["frame"][1])
+    box = ent.get(CANNON_LOGO_KEY)
+    if not (isinstance(box, (list, tuple)) and len(box) == 4
+            and all(isinstance(v, (int, float)) for v in box) and box[2] > 0 and box[3] > 0):
+        raise RuntimeError(f"القالب «{template}» مسجّل من غير {CANNON_LOGO_KEY} — "
+                           "صندوق اللوجو بيتقاس مرة واحدة على فريم حقيقي وبيتخزن، مش بيتخمّن")
+    return {"muzzle": (int(ent["muzzle"][0]), int(ent["muzzle"][1])),
+            "frame": (int(ent["frame"][0]), int(ent["frame"][1])),
+            "box": tuple(float(v) for v in box)}
 
 
-def _cannon_verdict(muzzle, base_muzzle, std_peak, std_base):
+def _cannon_verdict(muzzle, base_muzzle, box_peak, box_base, box_shift=None,
+                    std_peak=None, std_base=None):
     """حكم البكسل من أرقام مقاسة — من غير ملفات، فبيتجرّب مباشرة.
 
     الاتنين لازم يعدّوا: نافذة الفم ≥ ١٥٠ **و** ≥ ١٫٦ × الفريم النضيف.
-    وقيد التغطية: تباين الفريم ≥ ٨٥٪ من النضيف — الفلير اللي بيغطي اللوجو
-    بيسطّح الصورة فالتباين بينهار، وده اللي بيميّز «ضربة» من «تغطية».
+    وقيد التغطية: تباين **جوه صندوق اللوجو** ≥ ٨٥٪ من النضيف.
+
+    ليه جوه الصندوق مش الفريم كله: فلير موضعي بيغطي اللوجو بيرفع تباين الفريم
+    كله (أبيض على أخضر) — قاس المراجع ٣٥٫٧ ← ٨٨٫٥، فالشرط القديم كان بيعدّي
+    وهو مغطي. جوه الصندوق الأبيض بيسطّح كل حاجة والتباين بينهار لصفر.
     """
     details, ok = [], True
     ratio = (muzzle / base_muzzle) if base_muzzle else 0.0
@@ -2083,16 +2101,26 @@ def _cannon_verdict(muzzle, base_muzzle, std_peak, std_base):
     if ratio < CANNON_MUZZLE_RATIO:
         ok = False
         details.append("الضربة مش باينة عند الفم — اللمعان زاد أقل من ١٫٦× عن الفريم النضيف")
-    c = (std_peak / std_base) if std_base else 0.0
-    details.append(f"تباين الفريم: {std_peak:.1f} مقابل {std_base:.1f} ({c*100:.0f}% · الحد {CANNON_MIN_CONTRAST*100:.0f}%)")
+    c = (box_peak / box_base) if box_base else 0.0
+    if std_peak is not None and std_base is not None:
+        details.append(f"(للمعلومة) تباين الفريم كله: {std_peak:.1f} مقابل {std_base:.1f}")
+    details.append(f"تباين جوه صندوق اللوجو: {box_peak:.1f} مقابل {box_base:.1f} "
+                   f"({c*100:.0f}% · الحد {CANNON_MIN_CONTRAST*100:.0f}%)")
     if c < CANNON_MIN_CONTRAST:
         ok = False
-        details.append("الضربة غطّت اللوجو — تباين الفريم انهار عن ٨٥٪ من النضيف")
+        details.append("الضربة غطّت اللوجو — تباين جوه صندوق اللوجو انهار عن ٨٥٪ من النضيف")
+    if box_shift is not None:
+        details.append(f"لمعان صندوق اللوجو اتغيّر {box_shift:+.1f} "
+                       f"(الحد ±{CANNON_LOGO_MEAN_TOL:.0f})")
+        if abs(box_shift) > CANNON_LOGO_MEAN_TOL:
+            ok = False
+            details.append("حاجة اترسمت فوق اللوجو — لمعان صندوقه اتحرك جامد "
+                           "(تغطية جزئية كمان، مش بس الكاملة)")
     return ok, details
 
 
 def _cannon_luma(frame_path, mx, my, fw, fh):
-    """(لمعان نافذة الفم ٤٠×٤٠, لمعان باقي الفريم) — الإحداثي نسبي فبيشتغل على أي مقاس."""
+    """(لمعان نافذة الفم ٤٠×٤٠, تباين الفريم) — الإحداثي نسبي فبيشتغل على أي مقاس."""
     from PIL import Image
     import numpy as _np
     a = _np.asarray(Image.open(frame_path).convert("L"), dtype=_np.float32)
@@ -2106,6 +2134,34 @@ def _cannon_luma(frame_path, mx, my, fw, fh):
         raise RuntimeError("نافذة الفم بره الفريم")
     muzzle = float(a[y0:y1, x0:x1].mean())
     return muzzle, float(a.std())
+
+
+def _cannon_box(frame_path, box):
+    """بكسلات صندوق اللوجو (لمعان) — التباين بيتقاس **جواه** مش على الفريم كله."""
+    from PIL import Image
+    import numpy as _np
+    a = _np.asarray(Image.open(frame_path).convert("L"), dtype=_np.float32)
+    H, W = a.shape
+    bx0 = int(round(box[0] * W)); by0 = int(round(box[1] * H))
+    bx1 = bx0 + int(round(box[2] * W)); by1 = by0 + int(round(box[3] * H))
+    bx0, by0 = max(0, bx0), max(0, by0)
+    bx1, by1 = min(W, bx1), min(H, by1)
+    if bx1 - bx0 < 2 or by1 - by0 < 2:
+        raise RuntimeError("صندوق اللوجو بره الفريم أو أصغر من بكسلتين")
+    return a[by0:by1, bx0:bx1]
+
+
+def _cannon_box_shift(clean_box, peak_box):
+    """فرق متوسط لمعان صندوق اللوجو بين النضيف والذروة.
+
+    التباين لوحده بيمسك التغطية الكاملة (أبيض على أبيض = صفر)، بس **مش** بيمسك
+    تغطية نص اللوجو: النص الأبيض على خلفية غامقة بيرفع التباين. قِسنا الحالتين:
+    صندوق اللوجو في ريل ١ يناير بيزيد ٢٫٩ في المتوسط، ونص اللوجو مغطي بيزيد ٨٠.
+    """
+    import numpy as _np
+    if clean_box.shape != peak_box.shape:
+        raise RuntimeError("صندوق اللوجو بمقاسين مختلفين — مش هقدر أقارن")
+    return float(peak_box.mean() - clean_box.mean())
 
 
 def _cannon_frame(reel_path, at, out):
@@ -2178,7 +2234,8 @@ def check_cannon(pkg, manifest, opts=None):
     elif flash_at is not None and flash_at > 0:
         template = str((manifest.get("format") or {}).get("template") or "sting-endcard-1080x1920")
         try:
-            mx, my, fw, fh = _cannon_muzzle(template)
+            tpl = _cannon_template(template)
+            mx, my = tpl["muzzle"]; fw, fh = tpl["frame"]
         except RuntimeError as e:
             # بنكمّل عشان الرسالة تحمل كل اللي اتلقى، مش أول حاجة بس
             ok = False
@@ -2198,11 +2255,17 @@ def check_cannon(pkg, manifest, opts=None):
                 raise RuntimeError("مش قادر أطلّع الفريم اللي قبل الضربة")
             muzzle, std_peak = _cannon_luma(flash_png, mx, my, fw, fh)
             base_muzzle, std_base = _cannon_luma(base_png, mx, my, fw, fh)
+            box_peak_arr = _cannon_box(flash_png, tpl["box"])
+            box_base_arr = _cannon_box(base_png, tpl["box"])
+            box_peak = float(box_peak_arr.std())
+            box_base = float(box_base_arr.std())
+            box_shift = _cannon_box_shift(box_base_arr, box_peak_arr)
         except RuntimeError as e:
             ok = False
             details.append(str(e))
         else:
-            pix_ok, pix_details = _cannon_verdict(muzzle, base_muzzle, std_peak, std_base)
+            pix_ok, pix_details = _cannon_verdict(muzzle, base_muzzle, box_peak, box_base,
+                                                  box_shift, std_peak, std_base)
             details.extend(pix_details)
             if not pix_ok:
                 ok = False
