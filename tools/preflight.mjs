@@ -192,6 +192,8 @@ if (!PAGES_ONLY) {
   runGuard('no-names', 'مفيش اسم شخص في أي ملف بره استثناء About', 'python3', ['tools/guards/no-names.py']);
   runGuard('rules-page-selftest', 'مولّد صفحة القواعد بيمسك قسم مش ممثل ومصدر مش موجود (fixture)', 'python3', ['tools/rules/build.py', '--self-test']);
   runGuard('rules-page-sync', 'صفحة /rules/ متزامنة مع AGENTS.md وكل قسم ممثل فيها', 'python3', ['tools/rules/build.py', '--check']);
+  runGuard('agreements-selftest', 'مقارن الاتفاقات بيمسك اتفاق مش في القواعد (fixture)', process.execPath, ['tools/rules/agreements.mjs', '--self-test']);
+  runGuard('agreements-review', 'كل اتفاق من آخر ٣٠ يوم موجود في rules.json (مفيش اتفاق ضايع)', process.execPath, ['tools/rules/agreements.mjs']);
   runGuard('blog-latest-selftest', 'فحص المدونة بيمسك الأحدث المش ظاهر والحالة الفاضية (fixture)', 'python3', ['tools/guards/blog-latest.py', '--self-test']);
   runGuard('package-gates-selftest', 'بوابات الباقة بتمسك الباقة اللي ناقصة سجل تسليم أو مقاسها غلط (fixture)', 'python3', ['tools/guards/package-gates.py', '--self-test']);
   runGuard('card-render-selftest', 'بوابة رندر الكارت بتمسك المقاس الغلط والحرف المقطوع وسجل المعاينة الناقص (fixture)', 'python3', ['tools/guards/card-render.py', '--self-test']);
