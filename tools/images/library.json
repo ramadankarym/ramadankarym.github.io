@@ -17603,6 +17603,95 @@
         ]
       },
       "people": "لا يوجد أشخاص"
+    },
+    "b2fa24bb88dd4ac2c7749582fb6127f8dba3417d4d96669cb34f0ddb73339f57": {
+      "file": "page_card.png",
+      "source": "مولّد أغلفة المشروع (tools/covers/mk_cover_band.py)",
+      "license": "أصول المشروع — مملوك",
+      "checked_by": "بوابة الصور (intake آلي)",
+      "checked_at": "2027-01-02",
+      "checks": [
+        "logo_full_with_cannon",
+        "logo_aspect",
+        "margins",
+        "props_vision"
+      ],
+      "props": {
+        "verdict": "clean",
+        "problems": [],
+        "warnings": [],
+        "info": [],
+        "provider": "yolo",
+        "detections": [
+          {
+            "label": "class74",
+            "score": 0.673
+          }
+        ]
+      },
+      "people": "لا يوجد أشخاص"
+    },
+    "b18406c6a5004ba8caac4af8283e606cfc1e39c3cb6e35b121a3926c7ed43cb8": {
+      "file": "yt_cover_0102_1080x1920.png",
+      "source": "مولّد أغلفة المشروع (tools/covers/mk_cover_band.py)",
+      "license": "أصول المشروع — مملوك",
+      "checked_by": "بوابة الصور (intake آلي)",
+      "checked_at": "2027-01-02",
+      "checks": [
+        "logo_full_with_cannon",
+        "logo_aspect",
+        "margins",
+        "props_vision"
+      ],
+      "props": {
+        "verdict": "clean",
+        "problems": [],
+        "warnings": [],
+        "info": [],
+        "provider": "yolo",
+        "detections": [
+          {
+            "label": "class74",
+            "score": 0.668
+          },
+          {
+            "label": "class32",
+            "score": 0.219
+          }
+        ]
+      },
+      "people": "لا يوجد أشخاص"
+    },
+    "c4b4dde27b79959fc132d1cd363775dd2418ae443ddd60cdfa8a163cc9fea2f0": {
+      "file": "yt_cover_0102_1280x720.png",
+      "source": "مولّد أغلفة المشروع (tools/covers/mk_cover_band.py)",
+      "license": "أصول المشروع — مملوك",
+      "checked_by": "بوابة الصور (intake آلي)",
+      "checked_at": "2027-01-02",
+      "checks": [
+        "logo_full_with_cannon",
+        "logo_aspect",
+        "margins",
+        "props_vision"
+      ],
+      "props": {
+        "verdict": "clean",
+        "problems": [],
+        "warnings": [],
+        "info": [],
+        "provider": "yolo",
+        "detections": [
+          {
+            "label": "class74",
+            "score": 0.841
+          },
+          {
+            "label": "class32",
+            "score": 0.158
+          }
+        ]
+      },
+      "people": "لا يوجد أشخاص"
     }
   }
 }
