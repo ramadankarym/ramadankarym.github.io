@@ -198,6 +198,31 @@ if (process.argv.includes('--self-test')) {
   };
   const bad = run();
   console.log(`${bad === 1 ? '✓' : '✗'} رقم مخبوز غلط في الكوميت بيسقط الفحص (exit ${bad})`);
+
+  /* الحالة اللي لبستنا ٢ يناير ٢٠٢٧: صفحة اتكوميتت بعد طابع الرندر. الرقمين
+     بيطلعوا متساويين، فالرسالة لازم تقول السبب («أحدث من طابع الرندر») مش تطبع
+     رقمين متساويين وتسيبه يخمّن. */
+  const runOut = () => {
+    try {
+      return execFileSync(process.execPath, [path.join(ROOT, 'tools/static/check-countdown.mjs')],
+        {cwd: ROOT, encoding: 'utf8', env: {...process.env, SITE_ROOT: tmp}});
+    } catch (e) { return String((e.stdout || '') + (e.stderr || '')); }
+  };
+  fs.writeFileSync(path.join(tmp, 'days/01/index.html'), page(String(daysAtCommit)));
+  gitC('add', '-A');
+  /* تاريخ الكوميت لقدام بساعة — من غير كده الكوميتين في نفس الثانية و«أحدث من
+     الطابع» مش هيتحقق، فالاختبار هيعدّي على الفاضي. */
+  const later = new Date(commitMs1 + 3600 * 1000).toISOString();
+  execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'touch-after-stamp'],
+    {cwd: tmp, env: {...process.env, GIT_COMMITTER_DATE: later, GIT_AUTHOR_DATE: later}});
+  const outNewer = runOut();
+  const saysNewer = /أحدث من طابع الرندر/.test(outNewer);
+  console.log(`${saysNewer ? '✓' : '✗'} صفحة أحدث من الطابع: الرسالة بتقول السبب`);
+  if (!saysNewer) process.exit(1);
+  ok++;
+  /* نرجّع الـfixture لحالته قبل الكوميت الزيادة، عشان الحالات اللي بعده تتجرّب
+     على نفس المستودع اللي كانت بتتجرّب عليه. */
+  g(['reset', '-q', '--hard', 'HEAD~1']);
   if (bad !== 1) process.exit(1);
   ok++;
   /* تعديل الشجرة (زي رندر الـCI) مايصلّحش الفحص — الفحص بيقرا HEAD */
@@ -294,7 +319,14 @@ console.log(`العدّاد: المتوقع من الرندر ${expects.join('/'
 
 if (bad.length) {
   console.log(`✗ ${bad.length} صفحة مخالفة:`);
-  for (const r of bad.slice(0, 10)) console.log(`    ${r.rel}: «${r.raw}» (المتوقع ${r.expect} وقت كوميته ${r.commitMs ? new Date(r.commitMs).toISOString() : '—'})`);
+  for (const r of bad.slice(0, 10)) {
+    const at = r.commitMs ? new Date(r.commitMs).toISOString() : '—';
+    /* سببين مختلفين تمامًا: صفحة أحدث من الطابع (الحل: أعد الرندر) ورقم غلط فعلي.
+       الرسالة القديمة كانت بتطبع الرقمين في الحالتين، ففي حالة «أحدث من الطابع»
+       كانوا بيطلعوا متساويين والرسالة تبان كأنها بتقول «٣٦ ≠ 36». */
+    if (r.newerThanRender) console.log(`    ${r.rel}: الصفحة أحدث من طابع الرندر — أعد الرندر (كوميت ${at})`);
+    else console.log(`    ${r.rel}: متوقع ${r.expect}، موجود «${r.raw}» (وقت كوميته ${at})`);
+  }
   if (bad.length > 10) console.log(`    … و${bad.length - 10} كمان`);
   process.exit(1);
 }
