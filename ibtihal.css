@@ -8,6 +8,8 @@
 .ibt-scrim{position:fixed;inset:0;z-index:80;background:rgba(3,12,10,.66);opacity:0;transition:opacity .24s ease;}
 .ibt-scrim.is-open{opacity:1;}
 .ibt-scrim[hidden]{display:none;}
+/* اللوحة لازم تتشال من الشجرة لو الـCSS اتأخر أو فشل تحميله — مش بس بـtransform */
+#ibt-sheet[hidden]{display:none!important;}
 
 .ibt-sheet{position:fixed;inset-inline:0;bottom:0;z-index:81;display:flex;flex-direction:column;
   max-height:80vh;padding:0 0 env(safe-area-inset-bottom,0);
