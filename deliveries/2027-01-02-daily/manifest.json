@@ -168,6 +168,7 @@
   "text": {
    "agent": "Instinct (audit)",
    "at": "2027-01-02T17:00:00+02:00",
+   "sha256": "cb3d27faca5fc65e1fc94fb1113ec8f74f6a36aff054886a0fccd424e9c0f586",
    "commit": "49f3aaa4",
    "caption_sha256": "d4882c035791ea8ad85ac3c078e70a319627c9a0824f6b9fffd5528e18953e70",
    "files_sha256": {
