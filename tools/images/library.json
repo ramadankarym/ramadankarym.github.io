@@ -17723,6 +17723,33 @@
         ]
       },
       "people": "لا يوجد أشخاص"
+    },
+    "25fd8a5d172989e8b3a52755537493665077a11e5357276bb6b1bbfce11827ce": {
+      "file": "story.png",
+      "source": "مولّد أغلفة المشروع (tools/covers/mk_cover_band.py) — غلاف ١٠٨٠×١٩٢٠، الكتلة النصية واللينك اترفعوا فوق عشان شريط الرد",
+      "license": "أصول المشروع — مملوك",
+      "checked_by": "بوابة الصور (intake آلي)",
+      "checked_at": "2027-01-02",
+      "checks": [
+        "logo_full_with_cannon",
+        "logo_aspect",
+        "margins",
+        "props_vision"
+      ],
+      "props": {
+        "verdict": "clean",
+        "problems": [],
+        "warnings": [],
+        "info": [],
+        "provider": "yolo",
+        "detections": [
+          {
+            "label": "class74",
+            "score": 0.668
+          }
+        ]
+      },
+      "people": "لا يوجد أشخاص"
     }
   }
 }

@@ -175,7 +175,7 @@
   {
    "path": "story.png",
    "kind": "image",
-   "sha256": "2944741a88860db1b65383dd37479fc29792428ff77b187df0ceeb29939a1941"
+   "sha256": "25fd8a5d172989e8b3a52755537493665077a11e5357276bb6b1bbfce11827ce"
   },
   {
    "path": "reel.mp4",
@@ -200,7 +200,7 @@
  ],
  "caption_files": {
   "cap_1900_story.txt": "03ee14938107dc9f63c86e161180686275512f16ad1ed8193c1bec904ed44a54",
-  "cap_2000_group.txt": "abbc0d8b0c6ad7b95d024b7abe04f233d9785e75d9d8bcb800a89e4a3bd3bfdd",
+  "cap_2000_group.txt": "734e24bfe8db55ae884820bf32b328e682d82d521a1da05d74c3dfee7d5d39c2",
   "cap_2045_igreel.txt": "55221e3cc9e04876c6409acd7ef59e4baa510fb7808d72950553afd983dd5bb2",
   "cap_2045_reel.txt": "d4882c035791ea8ad85ac3c078e70a319627c9a0824f6b9fffd5528e18953e70",
   "cap_2120_card.txt": "ad464c1b14ed1ba8d4d4d0c8c12e49dee6f0f0af96b477af1c353bdda09bfd1c",
