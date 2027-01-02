@@ -2044,8 +2044,12 @@ def check_design_link(pkg, manifest, opts):
 CANNON_MIN_MUZZLE = 150.0       # الحد المطلق لمعان نافذة الفم (المرجع المعتمد ٢٢٧٫٣)
 CANNON_MUZZLE_RATIO = 1.6       # ولازم كمان ≥ ١٫٦ × لمعانها في الفريم النضيف اللي قبله
 CANNON_MIN_CONTRAST = 0.85      # تباين **جوه صندوق اللوجو** في الذروة ≥ ٨٥٪ من النضيف
-CANNON_LOGO_KEY = "logo_box"     # [x, y, w, h] نسبة من الفريم — بيتقاس مرة وبيتخزن، مش بيتخمّن
-CANNON_LOGO_MEAN_TOL = 25.0     # فرق متوسط لمعان صندوق اللوجو — ده اللي بيمسك التغطية الجزئية
+CANNON_LOGO_KEY = "logo_box"     # [x, y, w, h] الشعار الكبير — نسبة من الفريم، مقيسة مش مخمّنة
+CANNON_LINK_KEY = "link_box"     # [x, y, w, h] سطر اللينك تحت — فحص تالت، مش بديل
+# التسامح محسوب من قياسات حقيقية على ريل ١ يناير ٢٠٢٧ (كارت النهاية، ٥٤٠×٩٦٠):
+# ضربة سليمة على الشعار +٤٦٫٩ · أصغر تغطية غير شرعية (نص اللوجو) +٨٥٫٤ · تغطية كاملة +١٥٥.
+# فالتسامح لازم يقع بينهم: ±٦٥.
+CANNON_LOGO_MEAN_TOL = 65.0
 CANNON_WINDOW = 40
 CANNON_BASELINE_BACK = 0.2      # «الفريم اللي قبله» = ٠٫٢ث قبل لحظة الضربة
 CANNON_BRAND_TOL = 0.15         # الضربة في نفس لحظة «رمضان كريم» مكتوبة ومنطوقة
@@ -2070,26 +2074,35 @@ def _cannon_template(template):
     if not ent or "muzzle" not in ent or "frame" not in ent:
         raise RuntimeError(f"القالب «{template}» مش مسجّل في {CANNON_REGISTRY} — "
                            "فم المدفع بيتقاس مرة واحدة على فريم حقيقي وبيتخزن، مش بيتخمّن")
-    box = ent.get(CANNON_LOGO_KEY)
-    if not (isinstance(box, (list, tuple)) and len(box) == 4
-            and all(isinstance(v, (int, float)) for v in box) and box[2] > 0 and box[3] > 0):
-        raise RuntimeError(f"القالب «{template}» مسجّل من غير {CANNON_LOGO_KEY} — "
-                           "صندوق اللوجو بيتقاس مرة واحدة على فريم حقيقي وبيتخزن، مش بيتخمّن")
+    boxes = {}
+    for key in (CANNON_LOGO_KEY, CANNON_LINK_KEY):
+        box = ent.get(key)
+        if not (isinstance(box, (list, tuple)) and len(box) == 4
+                and all(isinstance(v, (int, float)) for v in box) and box[2] > 0 and box[3] > 0):
+            raise RuntimeError(f"القالب «{template}» مسجّل من غير {key} — "
+                               "صناديق اللوجو بتتقاس مرة واحدة على فريم حقيقي وبتتخزن، مش بتتخمّن")
+        boxes[key] = tuple(float(v) for v in box)
     return {"muzzle": (int(ent["muzzle"][0]), int(ent["muzzle"][1])),
             "frame": (int(ent["frame"][0]), int(ent["frame"][1])),
-            "box": tuple(float(v) for v in box)}
+            "box": boxes[CANNON_LOGO_KEY],
+            "link_box": boxes[CANNON_LINK_KEY]}
 
 
-def _cannon_verdict(muzzle, base_muzzle, box_peak, box_base, box_shift=None,
-                    std_peak=None, std_base=None):
+def _cannon_verdict(muzzle, base_muzzle, boxes, std_peak=None, std_base=None):
     """حكم البكسل من أرقام مقاسة — من غير ملفات، فبيتجرّب مباشرة.
 
     الاتنين لازم يعدّوا: نافذة الفم ≥ ١٥٠ **و** ≥ ١٫٦ × الفريم النضيف.
-    وقيد التغطية: تباين **جوه صندوق اللوجو** ≥ ٨٥٪ من النضيف.
+    وقيد التغطية بيتقاس **جوه صناديق اللوجو** مش على الفريم كله.
 
-    ليه جوه الصندوق مش الفريم كله: فلير موضعي بيغطي اللوجو بيرفع تباين الفريم
-    كله (أبيض على أخضر) — قاس المراجع ٣٥٫٧ ← ٨٨٫٥، فالشرط القديم كان بيعدّي
-    وهو مغطي. جوه الصندوق الأبيض بيسطّح كل حاجة والتباين بينهار لصفر.
+    ليه جوه الصناديق: فلير موضعي بيغطي الشعار **بيرفع** تباين الفريم كله
+    (أبيض على أخضر) — قاس المراجع ٣٥٫٧ ← ٨٨٫٥ — فالشرط القديم كان بيعدّي وهو مغطي.
+
+    ليه شرطين على كل صندوق:
+    - `std` بيمسك التغطية الكاملة (أبيض على أبيض = صفر).
+    - `mean` بيمسك التغطية الجزئية: تغطية نص اللوجو **بترفع** التباين (٨٥٫٨ ← ٩٥٫١)
+      بس بتحرّك متوسط اللمعان +٨٥٫٤، والضربة السليمة بتحرّكه +٤٦٫٩ — فالتسامح ±٦٥.
+
+    `boxes` = [(اسم, std_peak, std_base, mean_shift), ...]
     """
     details, ok = [], True
     ratio = (muzzle / base_muzzle) if base_muzzle else 0.0
@@ -2101,20 +2114,19 @@ def _cannon_verdict(muzzle, base_muzzle, box_peak, box_base, box_shift=None,
     if ratio < CANNON_MUZZLE_RATIO:
         ok = False
         details.append("الضربة مش باينة عند الفم — اللمعان زاد أقل من ١٫٦× عن الفريم النضيف")
-    c = (box_peak / box_base) if box_base else 0.0
     if std_peak is not None and std_base is not None:
         details.append(f"(للمعلومة) تباين الفريم كله: {std_peak:.1f} مقابل {std_base:.1f}")
-    details.append(f"تباين جوه صندوق اللوجو: {box_peak:.1f} مقابل {box_base:.1f} "
-                   f"({c*100:.0f}% · الحد {CANNON_MIN_CONTRAST*100:.0f}%)")
-    if c < CANNON_MIN_CONTRAST:
-        ok = False
-        details.append("الضربة غطّت اللوجو — تباين جوه صندوق اللوجو انهار عن ٨٥٪ من النضيف")
-    if box_shift is not None:
-        details.append(f"لمعان صندوق اللوجو اتغيّر {box_shift:+.1f} "
-                       f"(الحد ±{CANNON_LOGO_MEAN_TOL:.0f})")
-        if abs(box_shift) > CANNON_LOGO_MEAN_TOL:
+    for label, b_peak, b_base, shift in boxes:
+        c = (b_peak / b_base) if b_base else 0.0
+        details.append(f"تباين {label}: {b_peak:.1f} مقابل {b_base:.1f} "
+                       f"({c*100:.0f}% · الحد {CANNON_MIN_CONTRAST*100:.0f}%) · "
+                       f"اللمعان {shift:+.1f} (الحد ±{CANNON_LOGO_MEAN_TOL:.0f})")
+        if c < CANNON_MIN_CONTRAST:
             ok = False
-            details.append("حاجة اترسمت فوق اللوجو — لمعان صندوقه اتحرك جامد "
+            details.append(f"{label} اتمسح — تباينه جوه الصندوق انهار عن ٨٥٪ من النضيف")
+        if abs(shift) > CANNON_LOGO_MEAN_TOL:
+            ok = False
+            details.append(f"{label} اتغطى — لمعانه اتحرك {shift:+.1f}، أكتر من ±{CANNON_LOGO_MEAN_TOL:.0f} "
                            "(تغطية جزئية كمان، مش بس الكاملة)")
     return ok, details
 
@@ -2255,17 +2267,16 @@ def check_cannon(pkg, manifest, opts=None):
                 raise RuntimeError("مش قادر أطلّع الفريم اللي قبل الضربة")
             muzzle, std_peak = _cannon_luma(flash_png, mx, my, fw, fh)
             base_muzzle, std_base = _cannon_luma(base_png, mx, my, fw, fh)
-            box_peak_arr = _cannon_box(flash_png, tpl["box"])
-            box_base_arr = _cannon_box(base_png, tpl["box"])
-            box_peak = float(box_peak_arr.std())
-            box_base = float(box_base_arr.std())
-            box_shift = _cannon_box_shift(box_base_arr, box_peak_arr)
+            boxes = []
+            for key, label in ((CANNON_LOGO_KEY, "الشعار الكبير"), (CANNON_LINK_KEY, "سطر اللينك")):
+                pa = _cannon_box(flash_png, tpl["box" if key == CANNON_LOGO_KEY else "link_box"])
+                ba = _cannon_box(base_png, tpl["box" if key == CANNON_LOGO_KEY else "link_box"])
+                boxes.append((label, float(pa.std()), float(ba.std()), _cannon_box_shift(ba, pa)))
         except RuntimeError as e:
             ok = False
             details.append(str(e))
         else:
-            pix_ok, pix_details = _cannon_verdict(muzzle, base_muzzle, box_peak, box_base,
-                                                  box_shift, std_peak, std_base)
+            pix_ok, pix_details = _cannon_verdict(muzzle, base_muzzle, boxes, std_peak, std_base)
             details.extend(pix_details)
             if not pix_ok:
                 ok = False
