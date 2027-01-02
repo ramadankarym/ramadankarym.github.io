@@ -9,7 +9,8 @@
 
 الحكم:
   - أي اقتباس في quoted_text لازم يكون له مصدر (quran:سورة:آية أو صحيح مسلم <رقم>).
-    اقتباس من غير مصدر = FAIL، مش SKIP.
+    اقتباس من غير مصدر = FAIL، مش SKIP. ومصدر من script_rules لوحده = FAIL كمان:
+    كل اقتباس بيحمل مصدره بنفسه.
   - المقارنة بالحرف مع التشكيل. اختلاف حرف واحد = FAIL مع بيان الكلمة وموضعها
     والمتوقع والموجود.
   - أي نص قرآني أو حديث على صورة (screen_text / screen_text_by_asset / drawn_text.json)
@@ -372,6 +373,11 @@ def verify_one(q):
     base = {"where": q["where"], "text": text, "source": src,
             "source_origin": q.get("source_origin")}
 
+    if q.get("source_origin") == "script_rules":
+        return dict(base, ok=False, code="SOURCE_FROM_SCRIPT_RULES",
+                    detail="الاقتباس نفسه مالوش مصدر — المصدر اللي في script_rules مش كفاية: "
+                           "كل اقتباس لازم يحمل source وverified_at بتاعه جوه quoted_text")
+
     if kind == "none":
         hit = find_in_hadith(text)
         msg = "اقتباس من غير مصدر — مفيش حاجة أتحقق منها"
@@ -600,7 +606,7 @@ def print_report(rep):
           f"| سطور نص على الصور: {rep.get('image_lines', 0)}")
     for r in rep["quotes"]:
         if r["ok"]:
-            origin = " (المصدر من script_rules مش من الاقتباس نفسه)" if r.get("source_origin") == "script_rules" else ""
+            origin = ""
             print(f"  ✓ {r['where']} [{r.get('level')}] {r.get('ref')} — «{r['text'][:60]}»{origin}")
         else:
             print(f"  ✗ {r['where']} [{r['code']}] {r.get('ref', '')}")
@@ -686,6 +692,13 @@ def self_test():
     add("no_source", {"package_id": "self-nosource",
                       "quoted_text": [{"text": frag}], "screen_text": [frag]}, None, False,
         "اقتباس من غير مصدر")
+
+    add("source_in_script_rules", {"package_id": "self-script-rules",
+                                   "quoted_text": [frag],
+                                   "script_rules": {"quote_source": "quran:2:255",
+                                                    "quote_verified_at": "2027-01-02"},
+                                   "screen_text": [frag]}, None, False,
+        "مصدر الاقتباس في script_rules بس")
 
     add("wrong_ref", {"package_id": "self-wrongref",
                       "quoted_text": [{"text": frag, "source": "quran:3:1", "verified_at": "2027-01-02"}],
