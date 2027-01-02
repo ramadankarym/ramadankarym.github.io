@@ -1,233 +1,253 @@
 {
-  "package_id": "daily-2027-01-02",
-  "publish_at": "2027-01-02T20:45:00+02:00",
-  "caption_file": "cap_2045_reel.txt",
-  "platforms": [
-    "facebook_page",
-    "instagram_reel",
-    "tiktok",
-    "youtube_shorts",
-    "whatsapp_channel"
+ "package_id": "daily-2027-01-02",
+ "publish_at": "2027-01-02T20:45:00+02:00",
+ "caption_file": "cap_2045_reel.txt",
+ "platforms": [
+  "facebook_page",
+  "instagram_reel",
+  "tiktok",
+  "youtube_shorts",
+  "whatsapp_channel"
+ ],
+ "voice": {
+  "wav": "voice.wav",
+  "script": "يوم السبت، البيت بيبقى مليان. كرسي زيادة، وطبق زيادة. واللمة الحلوة مش بالعدد. باقي خمسة وتلاتين يوم على رمضان. رمضان كريم.",
+  "lines": [
+   [
+    0.199,
+    2.336
+   ],
+   [
+    2.746,
+    4.289
+   ],
+   [
+    4.635,
+    6.009
+   ],
+   [
+    6.582,
+    8.327
+   ],
+   [
+    8.796,
+    9.542
+   ]
   ],
-  "voice": {
-    "wav": "voice.wav",
-    "script": "يوم السبت، البيت بيبقى مليان. كرسي زيادة، وطبق زيادة. واللمة الحلوة مش بالعدد. باقي خمسة وتلاتين يوم على رمضان. رمضان كريم.",
-    "lines": [
-      [
-        0.199,
-        2.336
-      ],
-      [
-        2.746,
-        4.289
-      ],
-      [
-        4.635,
-        6.009
-      ],
-      [
-        6.582,
-        8.327
-      ],
-      [
-        8.796,
-        9.542
-      ]
-    ],
-    "note": "التوقيتات من word-timings-0102.json — تقطيع من الصوت نفسه (الفويس الأسرع ٩٫٩٦ ث)",
-    "line_words": [
-      0.199,
-      2.746,
-      4.635,
-      6.582,
-      8.796
-    ],
-    "scene_starts": [
-      -0.001,
-      2.546,
-      4.435,
-      6.382,
-      8.596
-    ]
-  },
-  "quoted_text": [],
-  "task": {
-    "title": "يوم السبت — البيت بيبقى مليان"
-  },
-  "clip": {
-    "sources": []
-  },
-  "credits": {
-    "clips": null,
-    "clips_absent_reason": "مفيش لقطات مصوّرة في الريل ده: الكروت والخلفية من مولّد المشروع (reel/gen/anim_daily.py) على القالب المقفول، واللوجو من أصول المشروع.",
-    "audio": "صوت المطر: Pixabay (DRAGON-STUDIO) · الفويس من تسجيل المشروع",
-    "fonts": "Tajawal · Noto Naskh · Lalezar (SIL OFL)"
-  },
-  "delivery_items": [
-    {
-      "platform": "facebook_page",
-      "caption_file": "cap_2045_reel.txt"
-    },
-    {
-      "platform": "instagram_reel",
-      "caption_file": "cap_2045_igreel.txt"
-    },
-    {
-      "platform": "tiktok",
-      "caption_file": "cap_2200_tiktok.txt"
-    },
-    {
-      "platform": "youtube_shorts",
-      "caption_file": "m25_shorts_title.txt"
-    },
-    {
-      "platform": "whatsapp_channel",
-      "caption_file": "cap_wa_channel.txt"
-    }
+  "note": "التوقيتات من word-timings-0102.json — تقطيع من الصوت نفسه (الفويس الأسرع ٩٫٩٦ ث)",
+  "line_words": [
+   0.199,
+   2.746,
+   4.635,
+   6.582,
+   8.796
   ],
-  "approved": false,
-  "assets": {
-    "reel": true,
-    "story": false,
-    "card": true,
-    "counter": true,
-    "audio": true
+  "scene_starts": [
+   -0.001,
+   2.546,
+   4.435,
+   6.382,
+   8.596
+  ]
+ },
+ "quoted_text": [],
+ "task": {
+  "title": "يوم السبت — البيت بيبقى مليان"
+ },
+ "clip": {
+  "sources": []
+ },
+ "credits": {
+  "clips": null,
+  "clips_absent_reason": "مفيش لقطات مصوّرة في الريل ده: الكروت والخلفية من مولّد المشروع (reel/gen/anim_daily.py) على القالب المقفول، واللوجو من أصول المشروع.",
+  "audio": "صوت المطر: Pixabay (DRAGON-STUDIO) · الفويس من تسجيل المشروع",
+  "fonts": "Tajawal · Noto Naskh · Lalezar (SIL OFL)"
+ },
+ "delivery_items": [
+  {
+   "platform": "facebook_page",
+   "caption_file": "cap_2045_reel.txt"
   },
-  "script_rules": {
-    "checked": true,
-    "no_reciter_imitation": true,
-    "no_music": true,
-    "explanation_separate": true,
-    "no_fabricated_promises": true,
-    "quote_verified_at": "2027-01-02",
-    "quote_source": "لا يوجد اقتباس شرعي في ريل النهاردة (كروت من كلام المشروع) — مفيش نص بيتحقق"
+  {
+   "platform": "instagram_reel",
+   "caption_file": "cap_2045_igreel.txt"
   },
-  "format": {
-    "template": "cards",
-    "card_lines": [
-      2,
-      2,
-      2,
-      1,
-      1
-    ]
+  {
+   "platform": "tiktok",
+   "caption_file": "cap_2200_tiktok.txt"
   },
-  "audio": {
-    "sources": [
-      {
-        "kind": "voice",
-        "source": "تسجيل المشروع — Achird (صوت المشروع)",
-        "license": "مملوك للمشروع"
-      },
-      {
-        "kind": "ambience",
-        "source": "صوت المطر — Pixabay (DRAGON-STUDIO)",
-        "license": "Pixabay License"
-      }
-    ]
+  {
+   "platform": "youtube_shorts",
+   "caption_file": "m25_shorts_title.txt"
   },
-  "visuals": {
-    "link": "https://ramadankarym.github.io/"
+  {
+   "platform": "whatsapp_channel",
+   "caption_file": "cap_wa_channel.txt"
   },
-  "signoffs": {
-    "proofreader": {
-      "agent": "Instinct (main)",
-      "at": "2027-01-02T04:58:00+02:00",
-      "caption_sha256": "94c735faf0d2f762e64c04e9192497d58347b4f538cbfd8e80efbd29bfb81ade",
-      "note": "راجعت السكربت سطر بسطر: العدّاد ٣٥ مطابق لـslot-number، اليوم سبت، مفيش نص شرعي فمفيش إسناد، اللهجة سليمة، مفيش اسم شخص."
-    },
-    "voice": {
-      "agent": "Instinct (main)",
-      "at": "2027-01-02T04:58:00+02:00",
-      "script_sha256": "78f57f432eb02c97795d29d376e068f3ce2e87392dbd910de96e7af9d35fb2c1",
-      "pace_ok": true,
-      "note": "النطق اتحقق بالتفريغ الآلي: مطابق للنص كلمة بكلمة و«رمضان كريم» في الآخر. ٢٫٧١ كلمة/ث على الكلام."
-    },
-    "delivery": {
-      "agent": "Instinct (content)",
-      "at": "2027-01-02T05:10:00+02:00",
-      "note": "بصمات كل ملفات الباقة كما ولّدها assemble.mjs (بعد الكانون + البادج)",
-      "sha_0": "b2fa24bb88dd4ac2c7749582fb6127f8dba3417d4d96669cb34f0ddb73339f57",
-      "sha_1": "5bda0bb867920e6c1cf49b7dda34c8d54eec36ddb272a141a80ddb8d016d83d7",
-      "sha_2": "299a7daf134d10296ea40f237a7dcd00c739bf1d91b6e91e6f8625525ff70ced",
-      "sha_3": "b18406c6a5004ba8caac4af8283e606cfc1e39c3cb6e35b121a3926c7ed43cb8",
-      "sha_4": "c4b4dde27b79959fc132d1cd363775dd2418ae443ddd60cdfa8a163cc9fea2f0"
-    }
+  {
+   "platform": "story",
+   "caption_file": "cap_1900_story.txt"
   },
-  "files": [
-    {
-      "path": "page_card.png",
-      "kind": "image",
-      "sha256": "b2fa24bb88dd4ac2c7749582fb6127f8dba3417d4d96669cb34f0ddb73339f57"
-    },
-    {
-      "path": "reel.mp4",
-      "kind": "video",
-      "sha256": "5bda0bb867920e6c1cf49b7dda34c8d54eec36ddb272a141a80ddb8d016d83d7"
-    },
-    {
-      "path": "voice.wav",
-      "kind": "audio",
-      "sha256": "299a7daf134d10296ea40f237a7dcd00c739bf1d91b6e91e6f8625525ff70ced"
-    },
-    {
-      "path": "yt_cover_0102_1080x1920.png",
-      "kind": "image",
-      "sha256": "b18406c6a5004ba8caac4af8283e606cfc1e39c3cb6e35b121a3926c7ed43cb8"
-    },
-    {
-      "path": "yt_cover_0102_1280x720.png",
-      "kind": "image",
-      "sha256": "c4b4dde27b79959fc132d1cd363775dd2418ae443ddd60cdfa8a163cc9fea2f0"
-    }
-  ],
-  "caption_files": {
-    "cap_2000_group.txt": "c63a33b8a857f4fda7b0f809fe124302b2373fd276e1f55daa0ecc231a73233e",
-    "cap_2045_igreel.txt": "fc1c05d2299c8fe91d24c09f196a6a79e1806647ed2b13c0c3ca5e31fc482e83",
-    "cap_2045_reel.txt": "94c735faf0d2f762e64c04e9192497d58347b4f538cbfd8e80efbd29bfb81ade",
-    "cap_2200_tiktok.txt": "74c14aab1889678ea9010f7c064ed22d64095d41047feb97c55c833d1d5e4fac",
-    "cap_wa_channel.txt": "dcbbda0234452edd034c6e5ea90e96f4b15d0c21c06f7eab7a4dbac6f13d8858",
-    "m25_shorts_desc.txt": "2c8ff12a89a0ab4c7fe05d448a6fd9a68e0be9e0183d7da3386ed549037f4a48",
-    "m25_shorts_title.txt": "61a562bae05447eac5cefa4d89f3c443d034d4f55cd918eaa515a931099f7968"
+  {
+   "platform": "facebook_card",
+   "caption_file": "cap_2120_card.txt"
   },
-  "screen_text": [
-    "يوم السبت",
-    "البيت بيبقى مليان",
-    "٢٤ رجب",
-    "كرسي زيادة",
-    "وطبق زيادة",
-    "واللمة الحلوة",
-    "مش بالعدد",
-    "باقي",
-    "٣٥",
-    "يوم على رمضان",
-    "رمضان كريم",
-    "كل عام وأنتم بخير",
-    "ابعت الريل لحد تفتكره",
-    "ramadankarym.github.io"
-  ],
-  "screen_text_by_asset": {
-    "reel.mp4": [
-      "يوم السبت",
-      "البيت بيبقى مليان",
-      "٢٤ رجب",
-      "كرسي زيادة",
-      "وطبق زيادة",
-      "واللمة الحلوة",
-      "مش بالعدد",
-      "باقي",
-      "٣٥",
-      "يوم على رمضان",
-      "رمضان كريم",
-      "كل عام وأنتم بخير",
-      "ابعت الريل لحد تفتكره",
-      "ramadankarym.github.io"
-    ]
-  },
-  "screen_text_source": "drawn_*.json — كل سطر اتسجل من نفس دالة الرسم اللي رسمته",
-  "counter": {
-    "publish_at": "2027-01-02T20:45:00+02:00",
-    "days": 35,
-    "rule": "countdown-core.js: يوم القاهرة + لو عدّى مغربها يزوّد يوم، ثم يطرح من ٧ فبراير ٢٠٢٧"
+  {
+   "platform": "instagram_card",
+   "caption_file": "cap_2215_igcard.txt"
   }
+ ],
+ "approved": false,
+ "assets": {
+  "reel": true,
+  "story": false,
+  "card": true,
+  "counter": true,
+  "audio": true
+ },
+ "script_rules": {
+  "checked": true,
+  "no_reciter_imitation": true,
+  "no_music": true,
+  "explanation_separate": true,
+  "no_fabricated_promises": true,
+  "quote_verified_at": "2027-01-02",
+  "quote_source": "لا يوجد اقتباس شرعي في ريل النهاردة (كروت من كلام المشروع) — مفيش نص بيتحقق"
+ },
+ "format": {
+  "template": "cards",
+  "card_lines": [
+   2,
+   2,
+   2,
+   1,
+   1
+  ]
+ },
+ "audio": {
+  "sources": [
+   {
+    "kind": "voice",
+    "source": "تسجيل المشروع — Achird (صوت المشروع)",
+    "license": "مملوك للمشروع"
+   },
+   {
+    "kind": "ambience",
+    "source": "صوت المطر — Pixabay (DRAGON-STUDIO)",
+    "license": "Pixabay License"
+   }
+  ]
+ },
+ "visuals": {
+  "link": "https://ramadankarym.github.io/"
+ },
+ "signoffs": {
+  "proofreader": {
+   "agent": "Instinct (main)",
+   "at": "2027-01-02T04:58:00+02:00",
+   "caption_sha256": "94c735faf0d2f762e64c04e9192497d58347b4f538cbfd8e80efbd29bfb81ade",
+   "note": "راجعت السكربت سطر بسطر: العدّاد ٣٥ مطابق لـslot-number، اليوم سبت، مفيش نص شرعي فمفيش إسناد، اللهجة سليمة، مفيش اسم شخص."
+  },
+  "voice": {
+   "agent": "Instinct (main)",
+   "at": "2027-01-02T04:58:00+02:00",
+   "script_sha256": "78f57f432eb02c97795d29d376e068f3ce2e87392dbd910de96e7af9d35fb2c1",
+   "pace_ok": true,
+   "note": "النطق اتحقق بالتفريغ الآلي: مطابق للنص كلمة بكلمة و«رمضان كريم» في الآخر. ٢٫٧١ كلمة/ث على الكلام."
+  },
+  "delivery": {
+   "agent": "Instinct (content)",
+   "at": "2027-01-02T05:10:00+02:00",
+   "note": "بصمات كل ملفات الباقة كما ولّدها assemble.mjs (بعد الكانون + البادج)",
+   "sha_0": "b2fa24bb88dd4ac2c7749582fb6127f8dba3417d4d96669cb34f0ddb73339f57",
+   "sha_1": "5bda0bb867920e6c1cf49b7dda34c8d54eec36ddb272a141a80ddb8d016d83d7",
+   "sha_2": "299a7daf134d10296ea40f237a7dcd00c739bf1d91b6e91e6f8625525ff70ced",
+   "sha_3": "b18406c6a5004ba8caac4af8283e606cfc1e39c3cb6e35b121a3926c7ed43cb8",
+   "sha_4": "c4b4dde27b79959fc132d1cd363775dd2418ae443ddd60cdfa8a163cc9fea2f0"
+  }
+ },
+ "files": [
+  {
+   "path": "page_card.png",
+   "kind": "image",
+   "sha256": "b2fa24bb88dd4ac2c7749582fb6127f8dba3417d4d96669cb34f0ddb73339f57"
+  },
+  {
+   "path": "story.png",
+   "kind": "image",
+   "sha256": "b18406c6a5004ba8caac4af8283e606cfc1e39c3cb6e35b121a3926c7ed43cb8"
+  },
+  {
+   "path": "reel.mp4",
+   "kind": "video",
+   "sha256": "5bda0bb867920e6c1cf49b7dda34c8d54eec36ddb272a141a80ddb8d016d83d7"
+  },
+  {
+   "path": "voice.wav",
+   "kind": "audio",
+   "sha256": "299a7daf134d10296ea40f237a7dcd00c739bf1d91b6e91e6f8625525ff70ced"
+  },
+  {
+   "path": "yt_cover_0102_1080x1920.png",
+   "kind": "image",
+   "sha256": "b18406c6a5004ba8caac4af8283e606cfc1e39c3cb6e35b121a3926c7ed43cb8"
+  },
+  {
+   "path": "yt_cover_0102_1280x720.png",
+   "kind": "image",
+   "sha256": "c4b4dde27b79959fc132d1cd363775dd2418ae443ddd60cdfa8a163cc9fea2f0"
+  }
+ ],
+ "caption_files": {
+  "cap_1900_story.txt": "d3d40ed012ee72dfae359c79d934f40ffa1f8c25c772353a9baf4f697a29a71c",
+  "cap_2000_group.txt": "c63a33b8a857f4fda7b0f809fe124302b2373fd276e1f55daa0ecc231a73233e",
+  "cap_2045_igreel.txt": "fc1c05d2299c8fe91d24c09f196a6a79e1806647ed2b13c0c3ca5e31fc482e83",
+  "cap_2045_reel.txt": "94c735faf0d2f762e64c04e9192497d58347b4f538cbfd8e80efbd29bfb81ade",
+  "cap_2120_card.txt": "885523c26f962c5a14166c0dbea8ea1d8832cd7785f7877d9ab860b3b2b71725",
+  "cap_2200_tiktok.txt": "74c14aab1889678ea9010f7c064ed22d64095d41047feb97c55c833d1d5e4fac",
+  "cap_2215_igcard.txt": "246762b3e0c05963f8967dcf9fce7dc6352ecdb2778af805bec27ed388710cfd",
+  "cap_wa_channel.txt": "dcbbda0234452edd034c6e5ea90e96f4b15d0c21c06f7eab7a4dbac6f13d8858",
+  "m25_shorts_desc.txt": "2c8ff12a89a0ab4c7fe05d448a6fd9a68e0be9e0183d7da3386ed549037f4a48",
+  "m25_shorts_title.txt": "61a562bae05447eac5cefa4d89f3c443d034d4f55cd918eaa515a931099f7968"
+ },
+ "screen_text": [
+  "يوم السبت",
+  "البيت بيبقى مليان",
+  "٢٤ رجب",
+  "كرسي زيادة",
+  "وطبق زيادة",
+  "واللمة الحلوة",
+  "مش بالعدد",
+  "باقي",
+  "٣٥",
+  "يوم على رمضان",
+  "رمضان كريم",
+  "كل عام وأنتم بخير",
+  "ابعت الريل لحد تفتكره",
+  "ramadankarym.github.io"
+ ],
+ "screen_text_by_asset": {
+  "reel.mp4": [
+   "يوم السبت",
+   "البيت بيبقى مليان",
+   "٢٤ رجب",
+   "كرسي زيادة",
+   "وطبق زيادة",
+   "واللمة الحلوة",
+   "مش بالعدد",
+   "باقي",
+   "٣٥",
+   "يوم على رمضان",
+   "رمضان كريم",
+   "كل عام وأنتم بخير",
+   "ابعت الريل لحد تفتكره",
+   "ramadankarym.github.io"
+  ]
+ },
+ "screen_text_source": "drawn_*.json — كل سطر اتسجل من نفس دالة الرسم اللي رسمته",
+ "counter": {
+  "publish_at": "2027-01-02T20:45:00+02:00",
+  "days": 35,
+  "rule": "countdown-core.js: يوم القاهرة + لو عدّى مغربها يزوّد يوم، ثم يطرح من ٧ فبراير ٢٠٢٧"
+ }
 }

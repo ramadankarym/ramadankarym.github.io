@@ -845,9 +845,8 @@
    "id": "2027-01-02-1900-story",
    "when": "2027-01-02T19:00",
    "kind": "story",
-   "image": null,
-   "status": "draft",
-   "note": "موقوف: مفيش صورة ستوري (story.png 1080x1920) ومفيش كابشن (cap_1900_story.txt) في الباقة. يتحوّل pending أول ما الاتنين يتعملوا."
+   "image": "schedule-images/Story_0102_9x16.png",
+   "status": "pending"
   },
   {
    "id": "2027-01-02-2045-reel",
@@ -872,16 +871,14 @@
    "when": "2027-01-02T21:20",
    "kind": "photo",
    "image": "schedule-images/Page_card_0102.png",
-   "status": "draft",
-   "note": "الصورة جاهزة (Page_card_0102.png 1080x1350). الكابشن ناقص: مفيش cap_2120_card.txt في الباقة."
+   "status": "pending"
   },
   {
    "id": "2027-01-02-2215-igcard",
    "when": "2027-01-02T22:15",
    "kind": "ig_post",
    "image": "schedule-images/Page_card_0102.png",
-   "status": "draft",
-   "note": "الصورة جاهزة (نفس كارت ١٠٨٠×١٣٥٠ زي ٣٠ ديسمبر). الكابشن ناقص: مفيش cap_2215_igcard.txt."
+   "status": "pending"
   },
   {
    "id": "2027-01-02-2200-tiktok",
