@@ -15,6 +15,7 @@
 أكواد الخروج: 0 كله تمام · 1 فيه بوابة حمرا
 """
 import argparse
+import json
 import subprocess
 import sys
 import tempfile
@@ -22,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOLS = {
-    "card-render": ["python3", "tools/guards/card-render.py", "--pixel-only", "--package"],
+    "card-render": ["python3", "tools/guards/card-render.py", "--package"],
     "image-gate": ["python3", "tools/images/gate.py", "--verify"],
 }
 
@@ -50,27 +51,50 @@ def run_all(pkg, only_existing=False):
         tool = ROOT / base[1]
         if only_existing and not tool.exists():
             continue
-        if name == "image-gate":
+        rc, out = run(base + [str(pkg)])
+        if name == "image-gate" and rc == 0:
             n = library_count()
             if n < MIN_LIBRARY:
-                results.append((name, 0, f"تحذير: مكتبة الصور فيها {n} صورة (الحد {MIN_LIBRARY}) — الفحص بيبدأ يوقف بعد ما توصل"))
-                continue
-        rc, out = run(base + [str(pkg)])
+                out = (out + f" · مكتبة الصور {n} صورة (الهدف {MIN_LIBRARY}) — الفحص شغال، دي معلومة").strip(" ·")
         results.append((name, rc, out))
-    # النص: لو الباقة فيها card-text.json ومصدره
-    drawn = Path(pkg) / "card-text.json"
-    if drawn.exists():
+    # النص: كل نص منقول في المانيفست لازم يلاقي نفسه بالحرف في اللي المولّد سجّله
+    drawn = Path(pkg) / "drawn_text.json"
+    card_text = Path(pkg) / "card-text.json"
+    manifest = {}
+    if (Path(pkg) / "manifest.json").exists():
         try:
-            import json
-            d = json.loads(drawn.read_text(encoding="utf-8"))
-            src = d.get("source_file")
+            manifest = json.loads((Path(pkg) / "manifest.json").read_text(encoding="utf-8"))
         except Exception:
-            src = None
-        if src and (Path(pkg) / src).exists():
-            rc, out = run(["python3", "tools/guards/text-diff.py", "--drawn", str(drawn), "--source", str(Path(pkg) / src)])
-            results.append(("text-diff", rc, out))
-        else:
-            results.append(("text-diff", 1, "card-text.json مفيهوش source_file موجود في الباقة"))
+            manifest = {}
+    if drawn.exists() or card_text.exists():
+        lines = []
+        for p in (drawn, card_text):
+            if not p.exists():
+                continue
+            try:
+                d = json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                results.append(("text-diff", 1, f"{p.name} مش JSON صالح"))
+                lines = None
+                break
+            if isinstance(d, dict):
+                for v in d.values():
+                    if isinstance(v, list):
+                        lines += [str(x) for x in v]
+                if "source_file" in d:
+                    lines += []
+            elif isinstance(d, list):
+                lines += [str(x) for x in d]
+        if lines is not None:
+            quoted = [str(q) for q in (manifest.get("quoted_text") or []) if str(q).strip()]
+            joined = " ".join(lines)
+            missing = [q for q in quoted if q not in joined]
+            if missing:
+                results.append(("text-diff", 1, "نص منقول مش موجود بالحرف في اللي اترسم: " + " · ".join(m[:40] for m in missing[:3])))
+            else:
+                results.append(("text-diff", 0, f"كل النصوص المنقولة ({len(quoted)}) موجودة بالحرف في {len(lines)} سطر مرسوم"))
+    else:
+        results.append(("text-diff", 1, "مفيش سجل نص مرسوم (drawn_text.json أو card-text.json) — مفيش مقارنة نص"))
     # التسليم: بيتوصّل لما مسار الباقة نفسه يطلع delivery-check.json
     if (Path(pkg) / "delivery-check.json").exists() or any(Path(pkg).glob("*.check.json")):
         deliverable_ext = {".txt", ".png", ".jpg", ".jpeg", ".webp", ".mp4", ".wav"}
@@ -123,6 +147,17 @@ def self_test():
         im2 = Image.new("RGB", (540, 675), (10, 27, 23)); im2.save(card)
         res = dict((n, rc) for n, rc, _ in run_all(pkg, only_existing=True))
         chk("مقاس غلط بيفشل البوابة", res.get("card-render") == 1)
+        # النص: نص منقول لازم يلاقي نفسه بالحرف في اللي اترسم
+        (pkg / "manifest.json").write_text(json.dumps({"quoted_text": ["إِنَّ مَعَ الْعُسْرِ يُسْرًا"]}), encoding="utf-8")
+        (pkg / "drawn_text.json").write_text(json.dumps({"card.png": ["إِنَّ مَعَ الْعُسْرِ يُسْرًا"]}), encoding="utf-8")
+        res = dict((n, rc) for n, rc, _ in run_all(pkg, only_existing=True))
+        chk("نص منقول مطابق للرسم بيعدي", res.get("text-diff") == 0)
+        (pkg / "drawn_text.json").write_text(json.dumps({"card.png": ["ان مع العسر يسرا"]}), encoding="utf-8")
+        res = dict((n, rc) for n, rc, _ in run_all(pkg, only_existing=True))
+        chk("نص مرسوم مش مطابق للمصدر بيفشل", res.get("text-diff") == 1)
+        (pkg / "drawn_text.json").unlink()
+        res = dict((n, rc) for n, rc, _ in run_all(pkg, only_existing=True))
+        chk("من غير سجل نص مرسوم: بيفشل", res.get("text-diff") == 1)
     print("package-gates self-test: " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 
