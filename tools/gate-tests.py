@@ -560,8 +560,25 @@ case("feed بكابشن طويل على فيسبوك = PASS", True,
 # ---- اللوجو: مش بيتخطى في صمت ----
 
 def _logo_fails_without_template():
-    r = gate.check_logo(Path("."), {"files": [{"kind": "image", "path": "x.jpg"}]}, Opts())
-    return r.ok is False and r.fatal is True
+    # البند ٤٨: اللوجو المرجعي الناقص = FAIL، مش تحذير بيسيب الفحص يمشي.
+    # لازم نوصل للفرع نفسه: باقة مفيهاش لوجو + جذر مفيهوش اللوجو المرجعي.
+    pkg = Path(tempfile.mkdtemp(prefix="gate_logo_missing_"))
+    (pkg / "card.png").write_bytes(b"x")
+    empty_root = Path(tempfile.mkdtemp(prefix="gate_logo_root_"))
+    o = Opts()
+    o.logo_root = str(empty_root)
+    r = gate.check_logo(pkg, {"files": [{"kind": "image", "path": "card.png"}]}, o)
+    return (r.ok is False and r.fatal is True
+            and any("ملف اللوجو المرجعي مش موجود" in d for d in r.details))
+
+
+def _logo_real_root_has_template():
+    # الضابط: بنفس الباقة، لما الجذر الحقيقي فيه اللوجو، السبب ده مش بيظهر
+    from PIL import Image as _Image
+    pkg = Path(tempfile.mkdtemp(prefix="gate_logo_ctrl_"))
+    _Image.new("RGB", (40, 40), (255, 255, 255)).save(pkg / "card.png")
+    r = gate.check_logo(pkg, {"files": [{"kind": "image", "path": "card.png"}]}, Opts())
+    return not any("ملف اللوجو المرجعي مش موجود" in d for d in r.details)
 
 
 def _logo_na_without_media():
@@ -570,6 +587,7 @@ def _logo_na_without_media():
 
 
 case("باقة فيها صورة واللوجو المرجعي ناقص = FAIL (مش تحذير)", True, _logo_fails_without_template)
+case("الضابط: اللوجو المرجعي موجود ⇒ مفيش سبب «مش موجود»", True, _logo_real_root_has_template)
 case("باقة من غير وسائط = فحص اللوجو مش منطبق", True, _logo_na_without_media)
 
 

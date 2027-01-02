@@ -16,7 +16,9 @@
 //   node tools/reports/claim-check.mjs --self-test
 // كود الخروج: 0 سليم · 1 فيه ادعاء من غير دليل
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync, mkdtempSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
 
 const CLAIMS = ['شغال', 'تمام', 'خلص', 'خلصت', 'اتعمل', 'اتصلح', 'نجح', 'نجحت', 'بيمسك', 'مظبوط', 'زي الفل'];
 const EVIDENCE = [
@@ -28,6 +30,18 @@ const EVIDENCE = [
 ];
 
 export function hasEvidence(line) { return EVIDENCE.some((re) => re.test(line)); }
+
+// دليل شكله دليل ومش موجود = أسوأ من مفيش دليل: بيدي ثقة كدابة.
+// (بند ٥٥ في ERROR-LOG: «ادعاء اتعمل من غير التحقق من الملف الناتج».)
+export function deadEvidence(rawLine, root = process.cwd()) {
+  const bad = [];
+  for (const m of String(rawLine || '').matchAll(/`([^`\s]+\.(mjs|py|sh|json|md|png|jpg|mp4))`/g)) {
+    const p = m[1];
+    if (/^https?:/.test(p) || p.includes('::')) continue;
+    if (!existsSync(path.join(root, p))) bad.push(p);
+  }
+  return bad;
+}
 
 export function claimLines(text) {
   const out = [];
@@ -45,7 +59,9 @@ export function claimLines(text) {
     if (!hit) continue;
     // سطر فيه نفي مش ادعاء: «مش شغال» / «لسه ما اشتغلتش»
     if (/مش\s|مفيش|لسه|قبل ما|ما\s?اشتغل|مابقاش/.test(line)) continue;
-    if (!hasEvidence(line)) out.push({ word: hit, line });
+    const dead = deadEvidence(raw);
+    if (dead.length) out.push({ word: hit, line: line0, dead });
+    else if (!hasEvidence(line)) out.push({ word: hit, line });
   }
   return out;
 }
@@ -64,6 +80,11 @@ function selfTest() {
   ok('ادعاء مع رقم تشغيل بيعدي', claimLines('الفحص شغال — run 53168245551').length === 0);
   ok('ادعاء مع sha بيعدي', claimLines('اتصلح في 8481cd75').length === 0);
   ok('ادعاء مع مسار سكرين بيعدي', claimLines('الشكل تمام — /downloads/shot.png').length === 0);
+  ok('دليل مساره مش موجود = مخالفة', claimLines('الملف اتعمل — `tools/reports/ghost.mjs`').length === 1);
+  ok('دليل مش موجود بيقول المسار', (claimLines('الملف اتعمل — `tools/reports/ghost.mjs`')[0] || {}).dead?.[0] === 'tools/reports/ghost.mjs');
+  const tmp = mkdtempSync(path.join(os.tmpdir(), 'claim-'));
+  writeFileSync(path.join(tmp, 'real.mjs'), 'x');
+  ok('دليل مساره موجود بيعدي', deadEvidence(`اتعمل \`${path.join(tmp, 'real.mjs')}\``, '/').length === 0);
   ok('النفي مش ادعاء', claimLines('الحارس مش شغال').length === 0);
   ok('«لسه ما اشتغلتش» مش ادعاء', claimLines('الكتابة لسه ما اشتغلتش').length === 0);
   ok('سطر عنوان بيتجاهل', claimLines('## شغال').length === 0);
@@ -92,7 +113,8 @@ function main() {
     else if (!hasEvidence(ev)) { console.error(`✗ سطر [evidence] من غير دليل حقيقي (لينك/run/sha/سكرين): ${ev}`); bad++; }
   }
   for (const c of claimLines(text)) {
-    console.error(`✗ ادعاء من غير دليل («${c.word}»): ${c.line.slice(0, 120)}`);
+    if (c.dead) console.error(`✗ دليل مش موجود (${c.dead.join(' · ')}) مع ادعاء «${c.word}»: ${c.line.slice(0, 120)}`);
+    else console.error(`✗ ادعاء من غير دليل («${c.word}»): ${c.line.slice(0, 120)}`);
     bad++;
   }
   if (bad) { console.error(`claim-check: ${bad} مشكلة`); process.exit(1); }

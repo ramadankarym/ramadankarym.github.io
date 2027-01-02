@@ -132,6 +132,8 @@ if (!PAGES_ONLY) {
     process.execPath, ['tools/reports/claim-check.mjs', 'tools/reports/fixtures/claim-bad.md']);
   runGuardExpectFail('claim-check-evidence-section', 'claim-check: [evidence] تحت مش بيغطي ادعاءً فوقه',
     process.execPath, ['tools/reports/claim-check.mjs', 'tools/reports/fixtures/claim-bad-but-evidence-section.md']);
+  runGuardExpectFail('claim-check-dead-evidence', 'claim-check: دليل مساره مش موجود = FAIL مش دليل',
+    process.execPath, ['tools/reports/claim-check.mjs', 'tools/reports/fixtures/claim-dead-path.md']);
   runGuard('claim-check-pr-quoted', 'claim-check: وصف PR بيقتبس القاعدة في بلوك كود بيعدّي', process.execPath,
     ['tools/reports/claim-check.mjs', '--pr-body', 'tools/reports/fixtures/pr-body-quoted-rule.md']);
   runGuardExpectFail('claim-check-pr-word', 'claim-check: [evidence] مكتوب في نص مش في تشيك ليست بيتمسك',
