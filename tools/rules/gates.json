@@ -39,6 +39,7 @@
     "gate:check_screen_text",
     "gate:check_caption_limits",
     "gate:check_charset",
-    "gate:check_coverage"
+    "gate:check_coverage",
+    "claim-check"
   ]
 }

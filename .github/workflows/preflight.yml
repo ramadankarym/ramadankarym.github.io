@@ -86,10 +86,15 @@ jobs:
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BODY: ${{ github.event.pull_request.body }}
         run: |
           set -euo pipefail
           gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate > /tmp/review-comments.json
           gh api "repos/$REPO/commits/$HEAD_SHA" --jq .commit.committer.date > /tmp/head-committed-at.txt
+          # قاعدة حمادة ١ يناير ٢٠٢٧: أي ادعاء («شغال/تمام/خلص») في وصف الـPR لازم
+          # يكون معاه دليل حقيقي، وسطر [evidence] لازم يحتوي لينك أو رقم تشغيل أو sha.
+          printf '%s' "$PR_BODY" > /tmp/pr-body.txt
+          node tools/reports/claim-check.mjs --pr-body /tmp/pr-body.txt
           echo "كومنتات: $(jq length /tmp/review-comments.json) · آخر كوميت: $(cat /tmp/head-committed-at.txt)"
       - name: التشيك ليست
         if: github.event_name == 'pull_request'

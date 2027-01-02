@@ -175,6 +175,31 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 ## Publishing ownership
 The site repo's GitHub Actions workflows own Facebook Page posts, Instagram reels and the Telegram mirror, calling the Graph API and the bot API with tokens held in repo secrets. TikTok is the one exception: it is published through Buffer (free plan, one TikTok channel, OAuth connection, API key in repo secrets) because TikTok's Content Posting API publishes publicly only for audited apps and its audit rejects single-account tools. No paid tool, plan or credit may be used for publishing; every route must run on a free tier, and no platform may be reached by logging in with a password, only OAuth, API keys or repo secrets. If a provider closes its free tier, throttles, or a token/key expires, the owning workflow must fail loudly (never silently skip), the fallback is the platform's own scheduler with a manual upload, and the owner hears about it the same day.
 
+## اللي يوصل حمادة
+
+**إيه:** اللي بيوصل حمادة حاجتين بس: **قرار مفيش بديل ليه**، أو **شغل خلص وجاهز**. أي مشكلة إحنا قادرين نحلّها بنفسنا بتتحل ومش بتوصلوش. (قاعدة حمادة، ١ يناير ٢٠٢٧.)
+
+**ليه:** «إحنا كل يوم بنلاقي مشاكل». في يوم واحد وصلته ٤ وقفات في حارس الدمج، ولبس في ربط يوتيوب، وكلمة «شغال» اتقالت قبل التأكد. كل واحدة منهم كانت مشكلة داخلية، وكل واحدة كلّفته وقت وقلّلت معنى اللي بيوصله.
+
+**إزاي:**
+
+**قرار بيوصل** — لما كل الخيارات شغالة ومفيش واحدة أصح، والقرار بيفرق في حاجة بتخصه:
+- محتوى أو نص بيتنشر باسمه.
+- فلوس، أو حساب، أو صلاحية.
+- شكل أو صوت أو نبرة.
+- حاجة مالهاش رجعة (رفع، نشر، حذف).
+- تعارض بين قاعدتين من قواعده.
+
+**شغل داخلي ما بيوصلش** — كل اللي إحنا قادرين نحسمه بدليل:
+- عيب في كود أو في فحص: بنصلحه، وبنكتب بند في `ERROR-LOG`، ومش بنقول «لقينا مشكلة».
+- حارس أحمر: بنشوف السبب ونصلحه، وبنقول النتيجة لما تبقى خضرا.
+- إعداد أو توكن أو workflow: بنعمله وبنختبره.
+- اختيار تقني (طريقة الدمج، مكتبة، ترتيب خطوات): بنختار ونكتب السبب في الكوميت.
+
+**الحالة ما بتوصلش** — «شغال» أو «تمام» أو «بنجرب» قبل وجود دليل. اللي بيتبعت يا إما لينك أو سكرين أو رقم تشغيل بيثبت إنه خلص، يا إما سؤال واحد محدد.
+
+**الفحص:** `tools/reports/claim-check.mjs` بيمسك أي ادعاء («شغال/تمام/خلص/اتصلح/نجح») في سطر من غير لينك أو رقم تشغيل أو sha أو مسار سكرين، وبيتأكد إن سطر `[evidence]` في وصف أي PR فيه دليل حقيقي مش كلمة. شغّال في preflight على وصف كل PR. الفحص ما بيقدرش يحكم «ده قرار ولا مشكلة» — ده حكم إنساني — بس الدليل ميكانيكي وبيتفحص.
+
 ## Repetition
 
 - No wording repeats inside 30 days. A line 85% or more similar to one already used counts as a repeat.
