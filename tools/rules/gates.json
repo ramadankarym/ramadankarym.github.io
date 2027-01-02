@@ -43,6 +43,7 @@
     "claim-check",
     "gate:check_props",
     "gate:check_cannon",
+    "gate:approvals-ledger",
     "gate:errorlog-test-guard",
     "gate:tests-inventory"
   ]

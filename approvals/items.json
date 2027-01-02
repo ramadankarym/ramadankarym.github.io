@@ -1,0 +1,141 @@
+{
+ "items": [
+  {
+   "id": "2027-01-02-01",
+   "date": "2027-01-02",
+   "time": "٣:٤٢ م",
+   "text": "قاعدة المدفع بالأرقام: نافذة الفوهة ١٥٠ بكسل أو أكتر و١٫٦ ضعف الفريم النضيف على الأقل، تباين صندوق اللوجو ٨٥٪ أو أكتر، متوسط صندوق اللوجو بفارق ٦٥، والناقص FAIL مش skip.",
+   "by": "حمادة (عن طريق Main)",
+   "where": "tools/gate.py · tools/reel/templates/logo-muzzle.json · #443",
+   "covers": [
+    "gate:cannon"
+   ]
+  },
+  {
+   "id": "2027-01-02-02",
+   "date": "2027-01-02",
+   "time": "٤:١٦ م",
+   "text": "cannon_flash_sec مدة من ٠.١ لـ١.٥ ثانية، وcannon_flash_at_sec هي اللحظة.",
+   "by": "حمادة (عن طريق Main)",
+   "where": "deliveries/2027-01-02-daily/manifest.json · #443",
+   "note": "قبل كده ٣:٤٢ م اتقال إن cannon_flash_sec هي اللحظة نفسها. الباقة المنشورة النهاردة بتستعمل الاتنين (0.57 مدة · 8.833 لحظة)، والسجل بيمشي على نسخة ٤:١٦ م."
+  },
+  {
+   "id": "2027-01-02-03",
+   "date": "2027-01-02",
+   "time": "٣:٤٥ م",
+   "text": "الضربة بتحصل مع كلمة «رمضان كريم» كتابةً ونطقًا: brand_word_sec إلزامية، والفرق بينها وبين لحظة الضربة ≤ ٠٫١٥ث، والناقصة FAIL مش تخطّي.",
+   "by": "حمادة (عن طريق Main)",
+   "where": "tools/gate.py · #443"
+  },
+  {
+   "id": "2027-01-02-04",
+   "date": "2027-01-02",
+   "time": "٣:٥٣ م",
+   "text": "كل خطأ بيتصلح بيتحول لاختبار دائم: بند ERROR-LOG بياخد «الاختبار:» باسم اختبار موجود، والخط الفاصل ٢٠٢٧-٠١-٠٣، والبديل «مش قابل للأتمتة: <سبب>»، ومخزون الاختبارات محمي من الحذف، والبنود القديمة بتتحسب دين في تقرير الجمعة.",
+   "by": "حمادة (عن طريق Main)",
+   "where": "tools/errorlog/test-guard.mjs · tools/guards/test-inventory.mjs · #444",
+   "covers": [
+    "rule:الخطأ بيتحول لاختبار"
+   ]
+  },
+  {
+   "id": "2027-01-02-05",
+   "date": "2027-01-02",
+   "time": "٣:٥٨ م",
+   "text": "دمج #442: مهلة preflight من ١٠ لـ٢٠ دقيقة، وسقف ٨ دقايق على خطوة ffmpeg.",
+   "by": "حمادة (عن طريق Main)",
+   "where": ".github/workflows/preflight.yml · aa459a9e"
+  },
+  {
+   "id": "2027-01-02-06",
+   "date": "2027-01-02",
+   "time": "٣:٥٨ م",
+   "text": "إغلاق #445 لأن محتواه جوّه #446 — مفيش PRين لنفس الحاجة.",
+   "by": "حمادة (عن طريق Main)",
+   "where": "GitHub #445"
+  },
+  {
+   "id": "2027-01-02-07",
+   "date": "2027-01-02",
+   "time": "٤:٠٣ م",
+   "text": "صندوق اللوجو هو الشعار الكبير (مش سطر اللينك)، والتسامح ±٦٥ محسوب من قياسات حقيقية، وسطر اللينك فحص تالت مش بديل.",
+   "by": "حمادة (عن طريق Main)",
+   "where": "tools/reel/templates/logo-muzzle.json · #443"
+  },
+  {
+   "id": "2027-01-02-08",
+   "date": "2027-01-02",
+   "time": "٤:١٦ م",
+   "text": "عريضة يومية مكتوبة أوتوماتيك بكل اعتماد: النص بالحرف والوقت ومين اعتمده وفين اتنفذ، والبوابة تقراها وتفشل لو فيه اعتماد مش مسجّل.",
+   "by": "حمادة (عن طريق Main)",
+   "where": "approvals/ · tools/approvals/ledger.mjs",
+   "covers": [
+    "rule:عريضة الاعتمادات اليومية"
+   ]
+  },
+  {
+   "id": "2027-01-02-09",
+   "date": "2027-01-02",
+   "time": "—",
+   "text": "فحوصات البوابة اللي دخلت النهاردة (٢١ كود): clipsrc manifest numbers logo audio signoff captions pace voicesign coverage refnums attribution script_rules text_lead format_rules pkgshape cannon props timeofday slotcaptions bloglink.",
+   "by": "حمادة (عن طريق Main)",
+   "where": "tools/gate.py (INTRODUCED)",
+   "covers": [
+    "gate:clipsrc",
+    "gate:manifest",
+    "gate:numbers",
+    "gate:logo",
+    "gate:audio",
+    "gate:signoff",
+    "gate:captions",
+    "gate:pace",
+    "gate:voicesign",
+    "gate:coverage",
+    "gate:refnums",
+    "gate:attribution",
+    "gate:script_rules",
+    "gate:text_lead",
+    "gate:format_rules",
+    "gate:pkgshape",
+    "gate:cannon",
+    "gate:props",
+    "gate:timeofday",
+    "gate:slotcaptions",
+    "gate:bloglink"
+   ]
+  },
+  {
+   "id": "2027-01-02-10",
+   "date": "2027-01-02",
+   "time": "—",
+   "text": "تستات العيبين ٥٥ (ادعاء «اتعمل» من غير التحقق من الملف الناتج) و٤٨ (اللوجو المرجعي الناقص = FAIL مش تحذير).",
+   "by": "حمادة (عن طريق Main)",
+   "where": "tools/reports/claim-check.mjs · tools/gate-tests.py · #446"
+  },
+  {
+   "id": "2027-01-02-11",
+   "date": "2027-01-02",
+   "time": "٤:٢٠ م",
+   "text": "#444 اتدمرج في main — قاعدة «كل خطأ بيتحول لاختبار» بقت شغالة على main، والحراس الاتنين بيرفضوا الناقص.",
+   "by": "حمادة (عن طريق Main)",
+   "where": "main c96cc70d · #444"
+  },
+  {
+   "id": "2027-01-02-12",
+   "date": "2027-01-02",
+   "time": "٤:٣٨ م",
+   "text": "#446 اتدمرج في main — 30f9fa92. الـhead الموقّع d07f2132 · preflight ٧٨/٧٨ · gate-tests ٢٤٦/٢٤٦ · مفيش ملف محذوف.",
+   "by": "حمادة (عن طريق Main)",
+   "where": "main 30f9fa92 · #446"
+  },
+  {
+   "id": "2027-01-02-13",
+   "date": "2027-01-02",
+   "time": "٤:٣٨ م",
+   "text": "#443 اتدمرج في main — ab987c4c. الـhead الموقّع 10ca168d · preflight ٧٧/٧٧ · gate-tests ٢٦٤/٢٦٤ · وبعد الدمج preflight على main ٧٨/٧٨ وgate-scope PASS.",
+   "by": "حمادة (عن طريق Main)",
+   "where": "main ab987c4c · #443"
+  }
+ ]
+}
