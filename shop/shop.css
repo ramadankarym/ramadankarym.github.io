@@ -97,4 +97,19 @@ canvas#card{display:block;width:100%;height:auto}
   .actions{grid-template-columns:1fr}
   .card{padding:14px}
 }
+/* رقم الاتصال: الصفر العربي «٠» بيبان زي شرطة لو الرقم صغير في وسط سطر عربي.
+   الحل: الرقم كله أكبر وأتخن، وأرقام بعرض ثابت، والمجموعات مفصولة بمسافة
+   غير قابلة للكسر، واتجاهه ltr معزول عن السطر العربي. (٢ يناير ٢٠٢٧) */
+.btn-call{gap:10px}
+.btn-call .tel-num{
+  font-size:20px;font-weight:800;line-height:1.2;
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  letter-spacing:.015em;white-space:nowrap;
+  direction:ltr;unicode-bidi:isolate;display:inline-block
+}
+@media(max-width:400px){
+  .btn-call{flex-direction:column;gap:2px;padding:12px 14px}
+  .btn-call .tel-num{font-size:22px}
+}
 @media print{.rk-home,.no-print{display:none!important}}
