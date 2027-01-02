@@ -252,11 +252,11 @@
  },
  "end_card": {
   "cannon_fired": true,
-  "cannon_flash_sec": 0.57,
-  "cannon_flash_at_sec": 8.833,
+  "cannon_flash_sec": 8.83,
+  "cannon_flash_at_sec": 8.83,
   "brand_word_sec": 8.73,
   "cannon_sound": "voice.wav",
-  "measured": "قياس على reel.mp4 (٣٠ إطار/ث): البكسلات الساطعة عند فم المدفع (668,790) بتقفز من وسيط ٢٨ لبـ٨٢٠ من ٨٫٨٣٣ لـ٩٫٣٦٧ ث = ٠٫٥٧ ث. brand_word_sec من قياس Main على f0131 عند ١٥ إطار/ث."
+  "measured": "cannon_flash_sec = لحظة الضربة على reel.mp4 (٣٠ إطار/ث): البكسلات الساطعة عند فم المدفع (668,790) بتقفز من وسيط ٢٨ لـ٨٢٠+ عند ٨٫٨٣ث وترجع عند ٩٫٣٧ث. brand_word_sec من قياس Main على f0131 عند ١٥ إطار/ث. الفرق ٠٫١٠ث."
  },
  "deviations": [
   {
