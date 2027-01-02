@@ -133,7 +133,7 @@
     "proofreader": {
       "agent": "Instinct (main)",
       "at": "2027-01-02T04:58:00+02:00",
-      "caption_sha256": "f1d2c400c6a8ef796ea3f7643071abe4cac5ce05af7bbf5979772930d95efad6",
+      "caption_sha256": "94c735faf0d2f762e64c04e9192497d58347b4f538cbfd8e80efbd29bfb81ade",
       "note": "راجعت السكربت سطر بسطر: العدّاد ٣٥ مطابق لـslot-number، اليوم سبت، مفيش نص شرعي فمفيش إسناد، اللهجة سليمة، مفيش اسم شخص."
     },
     "voice": {
@@ -145,10 +145,10 @@
     },
     "delivery": {
       "agent": "Instinct (content)",
-      "at": "2027-01-02T05:04:00+02:00",
-      "note": "بصمات كل ملفات الباقة كما ولّدها assemble.mjs (بعد آخر رندر)",
+      "at": "2027-01-02T05:10:00+02:00",
+      "note": "بصمات كل ملفات الباقة كما ولّدها assemble.mjs (بعد الكانون + البادج)",
       "sha_0": "b2fa24bb88dd4ac2c7749582fb6127f8dba3417d4d96669cb34f0ddb73339f57",
-      "sha_1": "051e63f3e11b2448a4f13a328598a9a5f93cdb7ffe16638105e87bfef87496dd",
+      "sha_1": "5bda0bb867920e6c1cf49b7dda34c8d54eec36ddb272a141a80ddb8d016d83d7",
       "sha_2": "299a7daf134d10296ea40f237a7dcd00c739bf1d91b6e91e6f8625525ff70ced",
       "sha_3": "b18406c6a5004ba8caac4af8283e606cfc1e39c3cb6e35b121a3926c7ed43cb8",
       "sha_4": "c4b4dde27b79959fc132d1cd363775dd2418ae443ddd60cdfa8a163cc9fea2f0"
@@ -163,7 +163,7 @@
     {
       "path": "reel.mp4",
       "kind": "video",
-      "sha256": "051e63f3e11b2448a4f13a328598a9a5f93cdb7ffe16638105e87bfef87496dd"
+      "sha256": "5bda0bb867920e6c1cf49b7dda34c8d54eec36ddb272a141a80ddb8d016d83d7"
     },
     {
       "path": "voice.wav",
@@ -182,16 +182,48 @@
     }
   ],
   "caption_files": {
-    "cap_2000_group.txt": "4b50c13dbf00a3f313a9cfda1a6d18392e2e9963aa2e7211e9d4eea1f9b4ffb7",
-    "cap_2045_igreel.txt": "f48aa8645b025b2a78eafe7db3b40cf4e28f11030c06e50633214cee26ef6bf2",
-    "cap_2045_reel.txt": "f1d2c400c6a8ef796ea3f7643071abe4cac5ce05af7bbf5979772930d95efad6",
-    "cap_2200_tiktok.txt": "b3b6051694a487d78fb3dead4959057e063ff0bb9a73e71ea0d00750ed92184d",
-    "cap_wa_channel.txt": "b8def6340747843e10c26196264f876b19a36438b7e507659529caaa58cb09f8",
+    "cap_2000_group.txt": "c63a33b8a857f4fda7b0f809fe124302b2373fd276e1f55daa0ecc231a73233e",
+    "cap_2045_igreel.txt": "fc1c05d2299c8fe91d24c09f196a6a79e1806647ed2b13c0c3ca5e31fc482e83",
+    "cap_2045_reel.txt": "94c735faf0d2f762e64c04e9192497d58347b4f538cbfd8e80efbd29bfb81ade",
+    "cap_2200_tiktok.txt": "74c14aab1889678ea9010f7c064ed22d64095d41047feb97c55c833d1d5e4fac",
+    "cap_wa_channel.txt": "dcbbda0234452edd034c6e5ea90e96f4b15d0c21c06f7eab7a4dbac6f13d8858",
     "m25_shorts_desc.txt": "2c8ff12a89a0ab4c7fe05d448a6fd9a68e0be9e0183d7da3386ed549037f4a48",
     "m25_shorts_title.txt": "61a562bae05447eac5cefa4d89f3c443d034d4f55cd918eaa515a931099f7968"
   },
-  "screen_text": [],
-  "screen_text_by_asset": {},
+  "screen_text": [
+    "يوم السبت",
+    "البيت بيبقى مليان",
+    "٢٤ رجب",
+    "كرسي زيادة",
+    "وطبق زيادة",
+    "واللمة الحلوة",
+    "مش بالعدد",
+    "باقي",
+    "٣٥",
+    "يوم على رمضان",
+    "رمضان كريم",
+    "كل عام وأنتم بخير",
+    "ابعت الريل لحد تفتكره",
+    "ramadankarym.github.io"
+  ],
+  "screen_text_by_asset": {
+    "reel.mp4": [
+      "يوم السبت",
+      "البيت بيبقى مليان",
+      "٢٤ رجب",
+      "كرسي زيادة",
+      "وطبق زيادة",
+      "واللمة الحلوة",
+      "مش بالعدد",
+      "باقي",
+      "٣٥",
+      "يوم على رمضان",
+      "رمضان كريم",
+      "كل عام وأنتم بخير",
+      "ابعت الريل لحد تفتكره",
+      "ramadankarym.github.io"
+    ]
+  },
   "screen_text_source": "drawn_*.json — كل سطر اتسجل من نفس دالة الرسم اللي رسمته",
   "counter": {
     "publish_at": "2027-01-02T20:45:00+02:00",
