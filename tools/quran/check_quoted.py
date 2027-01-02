@@ -574,6 +574,65 @@ def check_image_texts(pkg, manifest, verified):
     return findings
 
 
+# ----------------------------------------------------------------- الكابشنات والوصف والستوري
+CAPTION_GLOBS = ("cap_*.txt", "m25_*.txt")
+
+
+def caption_texts_in_pkg(pkg, manifest):
+    """كل ملفات نص المنصات في الباقة: المعلنة في caption_file/caption_files
+    + أي cap_*.txt أو m25_*.txt موجود (حتى لو مش معلن)."""
+    names = []
+    cf = manifest.get("caption_files")
+    if isinstance(cf, dict):
+        names += [str(k) for k in cf]
+    elif isinstance(cf, list):
+        names += [str(x) for x in cf]
+    elif isinstance(cf, str):
+        names.append(cf)
+    if manifest.get("caption_file"):
+        names.append(str(manifest["caption_file"]))
+    for pat in CAPTION_GLOBS:
+        for f in sorted(Path(pkg).glob(pat)):
+            names.append(f.name)
+    out, seen = [], set()
+    for n in names:
+        if n in seen:
+            continue
+        seen.add(n)
+        f = Path(pkg) / n
+        if f.is_file():
+            out.append((n, f.read_text(encoding="utf-8", errors="replace")))
+    return out
+
+
+def check_caption_texts(pkg, manifest, verified):
+    """كل سطر في كابشن أو وصف يوتيوب أو ستوري: نص ديني لازم يكون مغطّى باقتباس متحقق منه.
+    ملف الستوري لو مش موجود = تخطّي، مش فشل."""
+    findings = []
+    ok_quotes = [v for v in verified if v.get("ok")]
+    for name, text in caption_texts_in_pkg(pkg, manifest):
+        for i, line in enumerate(text.split("\n"), 1):
+            if not n0(line):
+                continue
+            kind, _info = classify_line(line)
+            if kind == "ok":
+                continue
+            if any(covers(v["text"], line) for v in ok_quotes):
+                continue
+            snippet = n0(line)[:70]
+            detail = (f"{name} سطر {i}: نص ديني في الكابشن من غير اقتباس متحقق منه "
+                      f"بيغطيه — «{snippet}»")
+            if kind == "quran":
+                ay = best_ayah(line)
+                if ay:
+                    idx, ratio = ay
+                    diffs = explain(line, ayat()[idx])
+                    if diffs:
+                        detail += f" | أقرب آية (تشابه {ratio:.0%}): " + fmt_diffs(diffs)
+            findings.append({"where": f"{name}:{i}", "code": "CAPTION_UNVERIFIED", "detail": detail})
+    return findings
+
+
 # ----------------------------------------------------------------- فحص باقة
 def check_package(pkg):
     pkg = Path(pkg)
@@ -585,7 +644,9 @@ def check_package(pkg):
     quotes = declared_quotes(manifest)
     results = [verify_one(q) for q in quotes]
     image_findings = check_image_texts(pkg, manifest, results)
-    failed = sum(1 for r in results if not r["ok"]) + len(image_findings)
+    caption_findings = check_caption_texts(pkg, manifest, results)
+    failed = (sum(1 for r in results if not r["ok"]) + len(image_findings)
+              + len(caption_findings))
     return {
         "package": str(pkg),
         "package_id": manifest.get("package_id"),
@@ -593,7 +654,9 @@ def check_package(pkg):
         "failed": failed,
         "quotes": results,
         "image": image_findings,
+        "captions": caption_findings,
         "image_lines": len(image_texts(pkg, manifest)),
+        "caption_files": len(caption_texts_in_pkg(pkg, manifest)),
     }
 
 
@@ -603,7 +666,8 @@ def print_report(rep):
         print("  خطأ:", rep["error"])
         return
     print(f"  اقتباسات مفحوصة: {rep['checked']} | فشل: {rep['failed']} "
-          f"| سطور نص على الصور: {rep.get('image_lines', 0)}")
+          f"| سطور نص على الصور: {rep.get('image_lines', 0)} "
+          f"| ملفات كابشن/وصف: {rep.get('caption_files', 0)}")
     for r in rep["quotes"]:
         if r["ok"]:
             origin = ""
@@ -613,18 +677,20 @@ def print_report(rep):
             print(f"      {r['detail']}")
             if r.get("source_text"):
                 print(f"      المصدر: «{n0(r['source_text'])[:160]}»")
-    for f in rep["image"]:
+    for f in rep["image"] + rep.get("captions", []):
         print(f"  ✗ {f['where']} [{f['code']}]")
         print(f"      {f['detail']}")
 
 
 # ----------------------------------------------------------------- الاختبار الذاتي
-def _mkpkg(root, name, manifest, drawn=None):
+def _mkpkg(root, name, manifest, drawn=None, files=None):
     d = Path(root) / name
     d.mkdir(parents=True, exist_ok=True)
     (d / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
     if drawn is not None:
         (d / "drawn_text.json").write_text(json.dumps(drawn, ensure_ascii=False), encoding="utf-8")
+    for fname, ftext in (files or {}).items():
+        (d / fname).write_text(ftext, encoding="utf-8")
     return d
 
 
@@ -678,8 +744,8 @@ def self_test():
 
     cases = []
 
-    def add(name, manifest, drawn, expect, why):
-        cases.append((name, manifest, drawn, expect, why))
+    def add(name, manifest, drawn, expect, why, files=None):
+        cases.append((name, manifest, drawn, expect, why, files))
 
     add("good_quran", {"package_id": "self-good-quran",
                        "quoted_text": [{"text": frag, "source": "quran:2:255", "verified_at": "2027-01-02"}],
@@ -725,11 +791,37 @@ def self_test():
                            "quoted_text": [{"text": had_bad, "source": "صحيح مسلم ٤٠٨", "verified_at": "2027-01-02"}],
                            "screen_text": [had_bad]}, None, False, "كلمة متغيرة في حديث")
 
+    cap_line = "قال رسول الله: «" + htext + "»"
+
+    add("caption_ok_no_story", {"package_id": "self-caption-ok",
+                                 "quoted_text": [{"text": htext, "source": "صحيح مسلم ٤٠٨",
+                                                  "verified_at": "2027-01-02"}],
+                                 "caption_files": ["cap_2045_reel.txt"]}, None, True,
+        "كابشن فيه الحديث بمصدره، ومفيش ملف ستوري (تخطّي مش فشل)",
+        files={"cap_2045_reel.txt": cap_line + "\nباقي ٣٨ يوم على رمضان"})
+
+    add("caption_changed_hadith", {"package_id": "self-caption-changed",
+                                   "quoted_text": [{"text": htext, "source": "صحيح مسلم ٤٠٨",
+                                                    "verified_at": "2027-01-02"}],
+                                   "caption_files": ["cap_2045_reel.txt"]}, None, False,
+        "حديث متغير في كابشن",
+        files={"cap_2045_reel.txt": "قال رسول الله: «" + had_bad + "»"})
+
+    add("desc_no_quote", {"package_id": "self-desc-noquote", "quoted_text": [],
+                          "caption_files": ["m25_shorts_desc.txt"]}, None, False,
+        "حديث في وصف يوتيوب من غير اقتباس",
+        files={"m25_shorts_desc.txt": cap_line})
+
+    add("story_religious", {"package_id": "self-story", "quoted_text": [],
+                            "caption_files": ["cap_1900_story.txt"]}, None, False,
+        "ستوري فيها نص قرآني من غير اقتباس",
+        files={"cap_1900_story.txt": frag})
+
     root = tempfile.mkdtemp(prefix="check-quoted-selftest-")
     ok_all = True
     print(f"=== الاختبار الذاتي ({len(cases)} حالة) ===")
-    for name, manifest, drawn, expect, why in cases:
-        pkg = _mkpkg(root, name, manifest, drawn)
+    for name, manifest, drawn, expect, why, files in cases:
+        pkg = _mkpkg(root, name, manifest, drawn, files)
         rep = check_package(pkg)
         if expect and rep["checked"] == 0:
             rep["failed"] = rep["failed"] + 1
