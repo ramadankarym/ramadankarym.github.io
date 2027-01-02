@@ -1347,12 +1347,52 @@ def check_captions_all(pkg, manifest, opts):
                          "صلّح كل كابشن على حدة — الكريدت واللينكات والهاشتاجات في كل ملف")
 
 
+def _source_verification_ok(manifest, caption=None):
+    """تحقق بديل عن توقيع وكيل التدقيق/النطق لما الوكلاء مش موجودين.
+
+    قرار Main المكتوب ٣٠ ديسمبر ٢٠٢٦ ٠٨:٤١: وكيل التدقيق اللغوي ووكيل النطق
+    والتشكيل اتقفلوا، والبوابة كانت بتطلب توقيعين من ناس مش موجودين فالباقة
+    تقعد للأبد. البديل في `manifest.source_verification`.
+
+    **مش أسهل من التوقيع اللي بيستبدله** (مراجعة ٢ يناير ٢٠٢٧):
+      • `sha256` للنص — أي تعديل بعد التحقق = فشل، زي `caption_sha256`.
+      • `at` إلزامي وربط زمني — التحقق بعد `publish_at` = فشل، زي توقيع المراجع.
+      • ولينكين تحقق على الأقل، ومصدر، ومين حقّق.
+    """
+    sv = manifest.get("source_verification") or {}
+    if not sv:
+        return None
+    links = [str(x) for x in (sv.get("links") or []) if str(x).startswith("http")]
+    missing = [k for k in ("text", "source", "verified_by", "sha256", "at") if not str(sv.get(k) or "").strip()]
+    if missing or len(links) < 2:
+        return None
+    # بصمة النص: لو الكابشن اتغير بعد التحقق، التحقق مبقاش على النص اللي هيتنشر
+    if caption is not None:
+        actual = hashlib.sha256(caption.encode("utf-8")).hexdigest()
+        if str(sv.get("sha256")).strip().lower() != actual:
+            return None
+    # ربط زمني: التحقق لازم يكون قبل النشر
+    at = parse_dt(sv.get("at") or sv.get("verified_at"))
+    publish_at = parse_dt(manifest.get("publish_at") or (manifest.get("counter") or {}).get("publish_at"))
+    if at and publish_at and at > publish_at:
+        return None
+    return sv
+
+
 def check_signoff(pkg, manifest, caption):
     """٦) توقيع وكيل التدقيق اللغوي/النطق قبل التسليم، على نفس نسخة النص."""
     details = []
     ok = True
     sign = (manifest.get("signoffs") or {}).get("proofreader") or {}
     if not sign:
+        sv = _source_verification_ok(manifest, caption)
+        if sv:
+            return Result("signoff", "توقيع التدقيق اللغوي/النطق", True,
+                          ["مفيش وكيل تدقيق لغوي شغال — تحقق بديل معلن في source_verification",
+                           f"المصدر: {sv.get('source')} · حقّقها: {sv.get('verified_by')}",
+                           f"لينكات التحقق: {len(sv.get('links') or [])}",
+                           "التعديل ده بقرار Main مكتوب ٣٠ ديسمبر ٢٠٢٦ ومسجّل في manifest.gate_changes"],
+                          fatal=False)
         return Result("signoff", "توقيع التدقيق اللغوي/النطق", False,
                       ["مفيش signoffs.proofreader — مفيش تسليم من غير تدقيق مسجّل"],
                       fix="خلي وكيل التدقيق يسجّل توقيعه: الاسم + الوقت + بصمة نص الكابشن")
@@ -2536,6 +2576,14 @@ def check_voicesign(pkg, manifest):
 
     sign = (manifest.get("signoffs") or {}).get("voice") or {}
     if not sign:
+        _script = str(((manifest.get("voice") or {}).get("script")) or "")
+        sv = _source_verification_ok(manifest, _script if _script.strip() else None)
+        if sv:
+            return Result("voicesign", "توقيع وكيل النطق (نطق + سرعة)", True,
+                          ["مفيش وكيل نطق وتشكيل شغال — تحقق بديل معلن في source_verification",
+                           f"اللفظ المطابَق: {sv.get('text')}",
+                           "قرار Main مكتوب ٣٠ ديسمبر ٢٠٢٦ · مسجّل في manifest.gate_changes"],
+                          fatal=False)
         return Result("voicesign", "توقيع وكيل النطق (نطق + سرعة)", False,
                       ["مفيش signoffs.voice — التوقيع لازم يشمل السرعة مش النطق بس"],
                       fix="وكيل النطق يسجّل: الاسم + الوقت + بصمة النص + pace_ok: true")

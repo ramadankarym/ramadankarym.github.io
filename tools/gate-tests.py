@@ -1285,6 +1285,48 @@ def _changed_text():
     m["voice"] = {"script": "باقي ٤٥ يوم على رمضان."}   # نقطة زيادة بعد التوقيع
     return m
 
+# ---- source_verification: مش أسهل من التوقيع اللي بيستبدله (مراجعة ٢ يناير ٢٠٢٧) ----
+
+def _sv(caption="نص الكابشن", **over):
+    import hashlib as _h
+    m = dict(BASE)
+    m["publish_at"] = "2027-01-02T20:45:00+02:00"
+    sv = {"text": "آية كذا", "source": "المصحف", "verified_by": "م. فلان",
+          "at": "2027-01-01T10:00:00+02:00",
+          "sha256": _h.sha256(caption.encode("utf-8")).hexdigest(),
+          "links": ["https://a.example/x", "https://b.example/y"]}
+    sv.update(over)
+    m["source_verification"] = sv
+    return m
+
+
+def _sv_sha(caption="نص الكابشن"):
+    import hashlib as _h
+    return _h.sha256(caption.encode("utf-8")).hexdigest()
+
+
+case("source_verification كامل ببصمة صح = مقبول", True,
+     lambda: gate._source_verification_ok(_sv(), "نص الكابشن") is not None)
+
+case("source_verification من غير sha256 = مرفوض", False,
+     lambda: gate._source_verification_ok(_sv(sha256=""), "نص الكابشن") is not None)
+
+case("الكابشن اتغير بعد التحقق = مرفوض", False,
+     lambda: gate._source_verification_ok(_sv(), "نص الكابشن المعدّل") is not None)
+
+case("التحقق بعد publish_at = مرفوض", False,
+     lambda: gate._source_verification_ok(
+         _sv(at="2027-01-03T10:00:00+02:00"), "نص الكابشن") is not None)
+
+case("بصمة بحروف كابيتال = مقبول", True,
+     lambda: gate._source_verification_ok(_sv(sha256=_sv_sha().upper()), "نص الكابشن") is not None)
+
+case("من غير at = مرفوض", False,
+     lambda: gate._source_verification_ok(_sv(at=""), "نص الكابشن") is not None)
+
+case("لينك تحقق واحد = مرفوض", False,
+     lambda: gate._source_verification_ok(_sv(links=["https://a.example/x"]), "نص الكابشن") is not None)
+
 
 def main():
     failed = 0
