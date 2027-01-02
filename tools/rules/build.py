@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 AGENTS = ROOT / "AGENTS.md"
 DATA = ROOT / "rules/rules.json"
+GATES = ROOT / "tools/rules/gates.json"
 OUT = ROOT / "rules/index.html"
 
 HEADING = re.compile(r"^##\s+(.+?)\s*$")
@@ -106,10 +107,27 @@ def problems(data, md):
             errs.append(f"قسم من غير بصمة نص: «{sec}» — شغّل --stamp")
         elif sec in hashes and stored[sec] != hashes[sec]:
             errs.append(f"نص القسم «{sec}» اتغير في AGENTS.md والصفحة لسه بالنص القديم — حدّث rules.json وبعدها --stamp")
+    known = set(json.loads(GATES.read_text(encoding="utf-8"))["gates"]) if GATES.exists() else set()
+    if not known:
+        errs.append("tools/rules/gates.json مفيهوش بوابات — enforced_by مش هيتحقق")
+    for g in groups:
+        for r in g.get("rules", []):
+            eb = r.get("enforced_by")
+            if eb is None:
+                continue
+            if not isinstance(eb, str) or not eb.strip():
+                errs.append(f"enforced_by فاضي أو مش نص: {r.get('text','')[:40]}")
+            elif eb not in known:
+                errs.append(f"enforced_by بيشاور على بوابة مش موجودة: «{eb}»")
     missing = [h for h in have if h not in covered]
     if missing:
         errs.append("أقسام في AGENTS.md مش ممثلة في الصفحة: " + " · ".join(missing))
     return errs
+
+
+def ar_num(n):
+    """أرقام عربية-هندية زي باقي الموقع (قاعدة ١٣)."""
+    return str(n).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
 
 
 def render(data):
@@ -135,6 +153,10 @@ ul{list-style:none;padding:0;margin:0}
 li{padding:10px 12px;margin:0 0 8px;background:rgba(255,255,255,.04);border-radius:10px;border-right:3px solid var(--gold)}
 .quote{color:var(--gold);font-weight:700;margin-bottom:2px}
 .eye{display:inline-block;font-size:.75rem;color:var(--night);background:var(--gold-soft);border-radius:999px;padding:1px 8px;margin-inline-start:8px;vertical-align:middle}
+.map{background:rgba(228,199,131,.10);border:1px solid rgba(228,199,131,.35);border-radius:12px;padding:10px 14px;margin:0 0 22px;font-size:.95rem}
+.map b{color:var(--gold)}
+.gate{display:inline-block;font-size:.75rem;color:var(--gold);border:1px solid rgba(228,199,131,.5);border-radius:999px;padding:1px 8px;margin-inline-start:8px;vertical-align:middle;direction:ltr}
+.only{display:inline-block;font-size:.75rem;color:#a9bdb0;border:1px solid rgba(169,189,176,.35);border-radius:999px;padding:1px 8px;margin-inline-start:8px;vertical-align:middle}
 footer{margin-top:40px;color:var(--gold-soft);opacity:.75;font-size:.85rem}
 a{color:var(--gold-soft)}
 </style>
@@ -142,13 +164,25 @@ a{color:var(--gold-soft)}
 <body>
 <main>
 <h1>القواعد</h1>
-<p class="sub">كل قاعدة هنا مصدرها <a href="../AGENTS.md">AGENTS.md</a> — ولو الملف اتغير والصفحة ما اتغيرتش، الفحص بيفشل قبل الدمج.</p>""")
+<p class="sub">كل قاعدة هنا مصدرها <a href="../AGENTS.md">AGENTS.md</a> — ولو الملف اتغير والصفحة ما اتغيرتش، الفحص بيفشل قبل الدمج.</p>
+<p class="map">__MAP__</p>""")
+    rules = [r for g in data["groups"] for r in g["rules"]]
+    gated = [r for r in rules if r.get("enforced_by")]
+    only = [r for r in rules if not r.get("enforced_by")]
+    map_line = (f'<b>{ar_num(len(gated))}</b> قاعدة ليها بوابة بتمنعها · '
+                f'<b>{ar_num(len(only))}</b> مكتوبة بس من غير بوابة · '
+                f'الإجمالي <b>{ar_num(len(rules))}</b>')
     for g in data["groups"]:
         parts.append(f'<h2>{html.escape(g["title"])}</h2>\n<ul>')
         for r in g["rules"]:
-            eye = ' <span class="eye">لسه بتتنفذ بالعين</span>' if r.get("eye") else ""
+            if r.get("enforced_by"):
+                badge = f' <span class="gate">{html.escape(r["enforced_by"])}</span>'
+            else:
+                badge = ' <span class="only">مكتوبة بس</span>'
+            if r.get("eye"):
+                badge += ' <span class="eye">لسه بتتنفذ بالعين</span>'
             quote = f'<div class="quote">«{html.escape(r["quote"])}»</div>' if r.get("quote") else ""
-            parts.append(f'<li>{quote}{html.escape(r["text"])}{eye}</li>')
+            parts.append(f'<li>{quote}{html.escape(r["text"])}{badge}</li>')
         parts.append("</ul>")
     parts.append("""<footer>الصفحة دي بتتولد من <code>tools/rules/build.py</code> — ممنوع تتعدل بالإيد.</footer>
 </main>
@@ -156,7 +190,8 @@ a{color:var(--gold-soft)}
 </body>
 </html>
 """)
-    return "\n".join(parts)
+    out = "\n".join(parts)
+    return out.replace("__MAP__", map_line)
 
 
 def self_test():
@@ -182,6 +217,16 @@ def self_test():
     chk("نص القسم اتغير والصفحة لأ بيتمسك", any("اتغير" in e for e in problems(good, changed)))
     nohash = {"groups": good["groups"]}
     chk("قسم من غير بصمة بيتمسك", any("من غير بصمة" in e for e in problems(nohash, md)))
+    bad_gate = {"groups": [{"title": "ج", "rules": [{"text": "ق", "source": "ألف", "enforced_by": "بوابة-وهمية"}]}],
+                "source_sha256": {"ألف": h("- قاعدة"), "باء": h("- قاعدة تانية")}}
+    chk("بوابة مش موجودة في gates.json بتتمسك", any("بوابة مش موجودة" in e for e in problems(bad_gate, md)))
+    gated = {"groups": [{"title": "ج١", "rules": [{"text": "ق", "source": "ألف", "enforced_by": "no-names"},
+                                                 {"text": "ق٢", "source": "باء"}]}],
+             "source_sha256": {"ألف": h("- قاعدة"), "باء": h("- قاعدة تانية")}}
+    out_g = render(gated)
+    chk("القاعدة اللي ليها بوابة بتعرض اسمها", 'class="gate"' in out_g and "no-names" in out_g)
+    chk("القاعدة اللي مالهاش بوابة مكتوب عليها مكتوبة بس", "مكتوبة بس" in out_g)
+    chk("الملخص بيعد صح (١ بوابة · ١ بدون)", "١</b> قاعدة ليها بوابة" in out_g)
     out = render(good)
     chk("الصفحة فيها المجموعتين", "ج١" in out and "ج٢" in out)
     chk("الصفحة RTL بالعربي", 'dir="rtl"' in out and 'lang="ar"' in out)
