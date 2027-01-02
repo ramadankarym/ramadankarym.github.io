@@ -1321,6 +1321,9 @@ case("التحقق بعد publish_at = مرفوض", False,
 case("بصمة بحروف كابيتال = مقبول", True,
      lambda: gate._source_verification_ok(_sv(sha256=_sv_sha().upper()), "نص الكابشن") is not None)
 
+case("من غير at = مرفوض", False,
+     lambda: gate._source_verification_ok(_sv(at=""), "نص الكابشن") is not None)
+
 case("لينك تحقق واحد = مرفوض", False,
      lambda: gate._source_verification_ok(_sv(links=["https://a.example/x"]), "نص الكابشن") is not None)
 

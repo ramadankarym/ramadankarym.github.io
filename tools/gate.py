@@ -1356,14 +1356,14 @@ def _source_verification_ok(manifest, caption=None):
 
     **مش أسهل من التوقيع اللي بيستبدله** (مراجعة ٢ يناير ٢٠٢٧):
       • `sha256` للنص — أي تعديل بعد التحقق = فشل، زي `caption_sha256`.
-      • ربط زمني — التحقق بعد `publish_at` = فشل، زي توقيع المراجع.
+      • `at` إلزامي وربط زمني — التحقق بعد `publish_at` = فشل، زي توقيع المراجع.
       • ولينكين تحقق على الأقل، ومصدر، ومين حقّق.
     """
     sv = manifest.get("source_verification") or {}
     if not sv:
         return None
     links = [str(x) for x in (sv.get("links") or []) if str(x).startswith("http")]
-    missing = [k for k in ("text", "source", "verified_by", "sha256") if not str(sv.get(k) or "").strip()]
+    missing = [k for k in ("text", "source", "verified_by", "sha256", "at") if not str(sv.get(k) or "").strip()]
     if missing or len(links) < 2:
         return None
     # بصمة النص: لو الكابشن اتغير بعد التحقق، التحقق مبقاش على النص اللي هيتنشر
