@@ -264,3 +264,11 @@ git config core.hooksPath .githooks
 الـworkflow `main-push-guard` بيسجّل كل دفعة على main: الملفات، والباقات اللي دخلت ونتيجة بوابتها.
 
 الاستثناء اليدوي `ALLOW_MAIN_PUSH=1 git push ...` لسه موجود — وميتعملش غير بقرار صريح ومسجّل في `docs/ERROR-LOG.md`.
+
+## Experiments
+
+A new treatment or an experimental version — an animated background, a new motion style, a new format — does not enter a daily package and is not published on any platform until it has passed the full delivery gate and the owner has approved it by name. An experiment never replaces the approved version of the day: the day ships the version he approved, and the experiment waits outside the packages. An unapproved experiment is never the fallback when the day's asset is missing or late.
+
+The animated background waits for Sha'ban, when it begins.
+
+Owner's wording (26 Dec 2026): «أي شكل جديد أو نسخة تجريبية — خلفية متحركة، حركة جديدة، فورمات جديد — مش بتدخل باقة يومية ومش بتتنشر على أي منصة قبل ما تعدّي بوابة الفحص كاملة وحمادة يعتمدها بالاسم. النسخة التجريبية ما تحلّش محل النسخة المعتمدة بتاعة اليوم. والخلفية المتحركة دي بالذات مستنية شعبان، أول ما يبدأ.»
