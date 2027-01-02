@@ -117,6 +117,74 @@ So: no backend, no database, no sign-up of our own, no paid service. Three third
 ## المدفع
 
 - المدفع بيضرب. في كل ريل وفي كل مكان بيظهر فيه المدفع: ومضة ذهبية قصيرة + صوت ضربة واحدة، مع ظهور اللوجو في كارت الختام. مش عنصر ثابت. (قاعدة حمادة، ٢ يناير ٢٠٢٧ — «دا قاعده» و«مش اقتراح».)
+- الإعلان في المانيفست: `end_card.cannon_fired: true` · `end_card.cannon_flash_sec` = **لحظة الضربة بالثانية من أول الريل** · `end_card.brand_word_sec` = **لحظة ظهور ونطق «رمضان كريم»** · `end_card.cannon_sound` = مسار ملف صوت معلن في `files[]`.
+- **الضربة مع الكلمة، مش أي لحظة:** `|cannon_flash_sec − brand_word_sec| ≤ ٠٫١٥ ثانية`. الفرق أكبر = FAIL، و`brand_word_sec` الناقصة = FAIL مش تخطّي. (حمادة، ٢ يناير ٢٠٢٧: «وطبعًا عارف إنه بيضرب مع كلمة رمضان كريم كتابةً ونطق».)
+- **الفحص البكسلي** في `tools/gate.py: check_cannon` — مش بيثق في الإعلان: بياخد الفريم عند اللحظة المعلنة، ويقيس نافذة **٤٠×٤٠** حوالين فم المدفع من `tools/reel/templates/logo-muzzle.json` (الإحداثي نسبي فبيشتغل على أي مقاس؛ القالب اللي مش مسجّل = فشل، مش تخمين).
+- **شرطين للضربة، والاتنين لازم يعدّوا:** لمعان نافذة الفم **≥ ١٥٠** · و**≥ ١٫٦ ×** لمعانها في آخر فريم نضيف قبلها بـ٠٫٢ ثانية. (المرجع المعتمد: ١٠١٫٥ نضيف ← ٢٢٦٫٧ ذروة.)
+- **قيد التغطية جوه صناديق اللوجو، مش على الفريم كله:** `logo_box` (الشعار الكبير) و`link_box` (سطر اللينك تحت) في نفس سجل القوالب — زي الفم بالظبط، والقالب اللي مش مسجلهم = FAIL. الشرطين على كل صندوق: تباين البكسلات جواه **≥ ٨٥٪** من النضيف، ولمعان الصندوق ما يتحركش أكتر من **±٦٥**. السبب: فلير موضعي بيغطي الشعار **بيرفع** تباين الفريم كله (أبيض على أخضر)، فالشرط القديم كان بيعدّي وهو مغطي. والتباين لوحده بيمسك التغطية الكاملة بس — تغطية نص اللوجو بترفعه، فشرط اللمعان هو اللي بيمسكها. التسامح ±٦٥ محسوب من قياسات حقيقية: ضربة سليمة على الشعار +٤٦٫٩ · أصغر تغطية غير شرعية +٨٥٫٤ · تغطية كاملة +١٥٥. وسطر اللينك فحص تالت مش بديل: تغطيته لوحده = FAIL.
+- الأداة اللي بترسم الضربة: `tools/reel/cannon_signoff.py`، والـfixture `tools/reel/fixtures/endcard_muzzle.png` (فم المدفع فيه ١١٠,٩٠ مقابل ٦٦٨,٧٩٠ في الفريم). الفحص بيقيس مخرَجها، مش بيصدّق الإعلان.
+- تنفيذ الإفكت نفسه مش في الريبو ده — الريلز بتتعمل في ريبو البنية التحتية، والبوابة هنا بتمنع أي ريل بضربة غلط أو بدون ضربة.
+
+## Covers — one generator (tools/covers/mk_cover_band.py)
+
+- أي تصميم أو غلاف بيطلع مننا بيطلع بأربع مقاسات، من نفس المولّد (`tools/covers/mk_cover_band.py`)، ونفس التصميم في الأربعة — نفس الترتيب ونفس أوزان المسافات، ومقاس الخط بيتظبط على مساحة كل مقاس:
+  - ١٢٨٠×٧٢٠ — غلاف يوتيوب.
+  - ١٠٨٠×١٩٢٠ — ريلز / ستوري / تيك توك / شورتس.
+  - ١٠٨٠×١٣٥٠ — كارت صفحة فيسبوك (٤:٥).
+  - ١٠٨٠×١٠٨٠ — مربّع (جروبات وواتساب).
+- ممنوع أي مقاس يتعمل برّه المولّد، وممنوع مقاس يطلع لوحده: التوليد بيطلع الأربعة مع بعض أو مفيش.
+- اللوجو هو ملفه الأصلي بنسبته، بالمدفع والعجل برّه الحلقة — ممنوع قص، ممنوع ماسك، وممنوع إعادة رسم.
+- مفيش سطر نسبة (حديث/آية) إلا بنص مطابق لنص موثّق في `tools/covers/verified-texts.json` بنفس المصدر. مفيش نص موثّق = مفيش سطر نسبة. الحارس في المولّد بيفرضها: نص مش في الملف أو مصدر مختلف أو نص بلا مصدر أو مصدر بلا نص = رفض قبل ما يطلع أي ملف، والاختبار السلبي في preflight بيثبت الرفض.
+- العدّاد لازم يبقى الجملة كاملة: «باقي ٣٦ يوم» — «باقي» + رقم + «يوم».
+- **المدفع بيضرب في كل غلاف** (قاعدته، ١ يناير ٢٠٢٧: «مش المدفع بيضرب»). المدفع في اللوجو ساكن، فالمولّد بيرسم ضربة عند فم الماسورة: هالة + أشعة + حلقة صدمة + دخان خفيف بيتصاعد، على محور الماسورة (٢٠٨°)، حوالين اللوجو مش فوقه ومش جوّاه. الفلاش بيتولد في المولّد نفسه — ممنوع صورة جاهزة، وممنوع تعديل على ملف اللوجو، وممنوع لوجو من غير ضربة. **الشكل المعتمد هو الفلاش الخفيف** (اختياره، ١ يناير ٢٠٢٧: «هاديه» ثم «احسن» على `cover-37-light`): هالة وأشعة قصيرة ودخان خفيف، مفيش حلقة صدمة ساطعة. مفيش خيار تاني في الكود: لا نسخة أقوى ولا بارامتر للشكل، و`COVER_MUZZLE_FX=off` موجود للاختبار السلبي بس. الفحص بيقيس لمعان الفم بالبكسل في الأربع مقاسات (الخفيف ~١٣٣، من غير ضربة ~٨٤، الحد ١١٠).
+- رقم أي عيّنة بتتعرض عليه = رقم الشاشة في اللحظة اللي بتتعرض فيها. رقم أي غلاف رايح لسلوت نشر = رقم السلوت (مغرب القاهرة). الاتنين صح، وكل واحد في وقته — والفرق بينهم يوم واحد بيتحسب، مش بيتخمّن.
+
+## Language
+
+- A hadith, a Quranic verse, the narration of a prophetic dialogue, and any quotation are written and spoken in fuṣḥā, verbatim, with their diacritics, exactly as the official source prints them. Never paraphrased, never reworded, never from memory.
+- Our own words — commentary, explanation, the caption, the on-screen line we wrote ourselves — are Egyptian colloquial. Not fuṣḥā, and never a mix of the two inside one sentence.
+- One piece may carry both registers, split by part: the quoted line in fuṣḥā, the explanation around it in Egyptian.
+- Only the quoted religious line takes full diacritics. Our own words carry none.
+- Never end a negation with ـش: «ما عندي» not «عنديش», «ما فيه» not «مفيش», «ما بحب» not «مابحبش».
+- Spelling he has corrected: «تهنئتك» with a hamza, not «تهنيتك»; «باقي» with a ي, not «باقى».
+- Egyptian in the soul too, not only in the words: short sentences, direct, warm, no filler and no speech-making tone.
+
+## Voice and video
+
+- One fixed voice, and it is fixed in the pipeline, not chosen per reel: the Egyptian male voice of the approved daily reels — the `voice.wav` the day's package carries. The render takes no voice-name parameter; it reads the day's approved file and refuses to run without it, so a second voice cannot slip in through a variable. Changing the voice needs his written OK, and nobody else's (his decision, 28 Dec 2026: «الصوت المثبت بتاع الريلز اليومية، مش أي صوت جديد»).
+- Nothing else speaks for us: no second narrator, no other TTS engine, no voice picked because it sounds closer to a reference. On 28 Dec 2026 samples voiced with an AI Studio model came back with «التشكيل والنطق مش هما دول بتوعنا» — a different engine is a different voice even when both are Egyptian men.
+- Every spoken line appears on screen as text, in sync with the words.
+- Every reel and video carries our own voiceover. A silent video is not finished: it is not delivered, not even as a draft for his look.
+- The text handed to the voice is fully vocalised (مشكول) word by word before generation, and the finished file is transcribed and compared to that text before any edit or scheduling. A wrong word means a re-record, not "close enough".
+- The on-screen text matches the narration line by line. A card never carries a line the voice does not say, and never a line from an older script.
+- The end card is spoken as well as printed: «رمضان كريم» and «كل عام وأنتم بخير» are heard, not only shown.
+- The bed under the voice is a quiet natural sound — rain, wind, water, birds — never music (his decision, 22 Dec 2026: «صوت هادي مطر طبيعة أشياء مثل ذلك»). It sits well under the voice, with the sound's source and licence in `CREDITS.md` and the credit line at the end of the video and in the caption. Any other sound must be free-licensed and listed in `CREDITS.md` before it ships.
+- No third-party footage, music, song or voice in our videos. A reference reel is read for its format only; its clips, audio and words are never reused.
+- Videos close on the logo end card with the link inside it, then the Facebook and TikTok buttons under the link.
+- **No audio without a written licence.** No video carries recitation or any third-party audio unless that source's licence is written down and allows reuse inside a published video. If it is not written, the audio is our own voice. Credit is not permission.
+
+## المراجعة الكتابية واللغوية قبل أي تسليم
+
+- قبل أي حاجة توصل لحمادة — ريل، كارت، كابشن، بوست — مراجعة كتابية ولغوية كاملة: الحروف، والتشكيل، والجمل، والنقاط، وعلامات الترقيم، والمسافات. مش الصوت بس، ومش الشكل بس (قاعدته، ٢٨ ديسمبر ٢٠٢٦: «المراجعه والتدقيق الكتابي واللغوي»).
+- المراجعة خطوة إجبارية في مسار الريل اليومي، مش تفضيل: الباقة متتسلّمش قبل ما حد غير اللي كتب النص يقراه كلمة كلمة ويوقّع. لو مفيش توقيع، الباقة واقفة.
+- المراجع بيقرا النص بصوت عالي ويقارنه بالمسودة سطر بسطر. أي فرق في حرف أو تشكيل أو نقطة أو ترقيم = FAIL، مش «قريب كفاية».
+- التوقيع بيتسجل في `manifest.signoffs.text`: اسم المراجع + الوقت + بصمة `sha256` للنص اللي راجعه بالحرف. لو النص اتغير بعد التوقيع، البصمة مش هتطابق والتوقيع بيسقط.
+- المراجعة دي فوق البوابة الآلية مش بدالها: البوابة بتفحص القواعد، والمراجع بيقرا المعنى واللغة. الاتنين مطلوبين.
+
+## Reels
+
+- Structure: content card or cards, then the counter card, then the end card. One reel a day, not two.
+- The counter is merged into the religious idea: the number shows briefly before the end card, not as a reel of its own.
+- The cover frame is inside the video, in the first second, before the hook: the hook line and the logo, no number.
+- The hook lands in the first three seconds, and the first Arabic word of the reel is not a number.
+- Scene boundaries come from the voice's own silence map, never from the eye.
+- Length is 20 to 30 seconds. Shorter reads rushed; longer loses the loop.
+- The end card holds at least 1.9 seconds after the last word.
+- No fade from zero at a scene start: the pipeline cuts, so a fade flashes an empty frame. A small y or scale nudge is allowed.
+
+## المدفع
+
+- المدفع بيضرب. في كل ريل وفي كل مكان بيظهر فيه المدفع: ومضة ذهبية قصيرة + صوت ضربة واحدة، مع ظهور اللوجو في كارت الختام. مش عنصر ثابت. (قاعدة حمادة، ٢ يناير ٢٠٢٧ — «دا قاعده» و«مش اقتراح».)
 - الإعلان في المانيفست: `end_card.cannon_fired: true` · `end_card.cannon_flash_sec` (رقم بين ٠٫١ و١٫٥) · `end_card.cannon_sound` (مسار ملف صوت معلن في `files[]`). البوابة بتقرا الإعلان وبتتأكد من الصوت، ومش بتقيس الإفكت البصري.
 - تنفيذ الإفكت نفسه مش في الريبو ده — الريلز بتتعمل في ريبو البنية التحتية، والبوابة هنا بتمنع أي باقة ريل بتعلن العكس أو بتنسى الإعلان.
 

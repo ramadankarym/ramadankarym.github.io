@@ -93,7 +93,7 @@ export function problems(entries) {
 function selfTest() {
   const good = `## ١ — ٢٠٢٧-٠١-٠٣ — عيب
 - **الحالة:** اتصلح
-- **الاختبار:** \`tools/gate-tests.py\`::ريل والمدفع معلن صح
+- **الاختبار:** \`tools/gate-tests.py\`::باقة فيها صورة واللوجو المرجعي ناقص = FAIL (مش تحذير)
 `;
   const missing = `## ٢ — ٢٠٢٧-٠١-٠٣ — عيب
 - **الحالة:** اتصلح

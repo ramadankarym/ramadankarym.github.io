@@ -1347,35 +1347,181 @@ case("لينك تحقق واحد = مرفوض", False,
 
 
 # ---- المدفع بيضرب (قاعدة حمادة، ٢ يناير ٢٠٢٧) ----
+# الأرقام دي مش تقديرية: مقياس فعلي على deliveries/2027-01-01-daily/reel_tiktok_coverfirst.mp4
+# — فريم نضيف عند ٩٫٠٠ث: فم ١٠١٫٥ · تباين ٣٥٫٧ · فريم الذروة عند ٩٫٢٠ث: فم ٢٢٦٫٧ · تباين ٣٩٫٧.
 
 def _cannon_manifest(**over):
     m = dict(BASE)
     m["assets"] = {"reel": True, "card": True}
     m["files"] = [{"kind": "video", "path": "reel.mp4"},
                   {"kind": "audio", "path": "cannon_boom.wav"}]
-    ec = {"cannon_fired": True, "cannon_flash_sec": 0.4, "cannon_sound": "cannon_boom.wav"}
+    ec = {"cannon_fired": True, "cannon_flash_sec": 9.2, "brand_word_sec": 9.2,
+          "cannon_sound": "cannon_boom.wav"}
     ec.update(over)
     m["end_card"] = ec
     return m
 
 
-case("ريل والمدفع معلن صح (ومضة + صوت في files[]) = PASS", True,
-     lambda: gate.check_cannon(Path("."), _cannon_manifest()).ok)
+# الحكم البكسلي وحده (من غير ملفات) — دي الأرقام اللي بتحدد كل ريل.
+# boxes = [(اسم, تباين الذروة, تباين النضيف, فرق اللمعان)]
+case("ضربة معتمدة: ٢٢٦٫٧ على ١٠١٫٥ وتباين الشعار ٩٧٪ ولمعانه +٢٫٩ = PASS", True,
+     lambda: gate._cannon_verdict(226.7, 101.5, [("الشعار الكبير", 85.8, 88.8, 2.9)])[0])
+
+case("لمعان ١٢٠ (تحت ١٥٠ وتحت ١٫٦×) = FAIL", False,
+     lambda: gate._cannon_verdict(120.0, 101.5, [("الشعار الكبير", 85.8, 88.8, 2.9)])[0])
+
+case("لمعان ١٦٠ بس النسبة ١٫٥٨× = FAIL (الاتنين لازم يعدّوا)", False,
+     lambda: gate._cannon_verdict(160.0, 101.5, [("الشعار الكبير", 85.8, 88.8, 2.9)])[0])
+
+case("لمعان ١٤٠ على أرضية ٦٠ (٢٫٣٣×) بس تحت ١٥٠ = FAIL", False,
+     lambda: gate._cannon_verdict(140.0, 60.0, [("الشعار الكبير", 85.8, 88.8, 2.9)])[0])
+
+case("تغطية كاملة: تباين الصندوق صفر = FAIL", False,
+     lambda: gate._cannon_verdict(226.7, 101.5, [("الشعار الكبير", 0.0, 88.8, 155.0)])[0])
+
+case("تغطية نص اللوجو: التباين طلع ١٠٨٪ بس اللمعان +٨٥ = FAIL", False,
+     lambda: gate._cannon_verdict(226.7, 101.5, [("الشعار الكبير", 95.1, 88.8, 85.4)])[0])
+
+case("ضربة سليمة على الشعار (+٤٦٫٩) جوه التسامح ±٦٥ = PASS", True,
+     lambda: gate._cannon_verdict(223.1, 98.3, [("الشعار الكبير", 39.4, 42.9, 46.9)])[0])
+
+case("صندوق واحد مغطي والتاني سليم = FAIL (الشرطين على كل صندوق)", False,
+     lambda: gate._cannon_verdict(223.1, 98.3, [("الشعار الكبير", 39.4, 42.9, 46.9),
+                                                ("سطر اللينك", 0.0, 88.8, 155.0)])[0])
+
+
+# ---- الحالات الحقيقية: فريمات من ريل ١ يناير ٢٠٢٧ نفسها، مش أرقام مصطنعة ----
+# الـfixtures مقصوصة من deliveries/2027-01-01-daily/reel_tiktok_coverfirst.mp4
+# (٥٤٠×٩٦٠): endcard_clean_0101 = ٩٫٠٠ث · endcard_peak_0101 = ٩٫٢٠ث ·
+# endcard_logo_covered_0101 = ٩٫٢٠ث والشعار مغطي أبيض. الإحداثيات نسبية فالمقاس مش مهم.
+
+CANNON_FIX = Path("tools/reel/fixtures")
+
+
+def _cannon_tpl():
+    return gate._cannon_template("sting-endcard-1080x1920")
+
+
+def _cannon_real_verdict(peak_path):
+    tpl = _cannon_tpl()
+    mx, my = tpl["muzzle"]; fw, fh = tpl["frame"]
+    m_base, s_base = gate._cannon_luma(CANNON_FIX / "endcard_clean_0101.png", mx, my, fw, fh)
+    m_peak, s_peak = gate._cannon_luma(peak_path, mx, my, fw, fh)
+    boxes = []
+    for key, label in (("box", "الشعار الكبير"), ("link_box", "سطر اللينك")):
+        c = gate._cannon_box(CANNON_FIX / "endcard_clean_0101.png", tpl[key])
+        q = gate._cannon_box(peak_path, tpl[key])
+        boxes.append((label, float(q.std()), float(c.std()), gate._cannon_box_shift(c, q)))
+    return gate._cannon_verdict(m_peak, m_base, boxes, s_peak, s_base), (s_peak, s_base)
+
+
+def _variant(kind):
+    """تغطية على فريم الذروة الحقيقي: الشعار (كامل/دايرة/نص/بلون الخلفية) أو سطر اللينك."""
+    from PIL import Image as _Image, ImageDraw as _ImageDraw
+    tpl = _cannon_tpl()
+    im = _Image.open(CANNON_FIX / "endcard_peak_0101.png").convert("RGB")
+    W, H = im.size
+    key = "link_box" if kind == "link" else "box"
+    bx = tpl[key]
+    x0 = int(round(bx[0] * W)); y0 = int(round(bx[1] * H))
+    x1 = x0 + int(round(bx[2] * W)); y1 = y0 + int(round(bx[3] * H))
+    d = _ImageDraw.Draw(im)
+    if kind in ("full", "link"):
+        d.rectangle([x0 - 2, y0 - 2, x1 + 2, y1 + 2], fill=(255, 255, 255))
+    elif kind == "circle":
+        cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+        r = max(x1 - x0, y1 - y0) // 2 + 2
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 255, 255))
+    elif kind == "half":
+        d.rectangle([x0 - 2, y0 - 2, (x0 + x1) // 2, y1 + 2], fill=(255, 255, 255))
+    elif kind == "bg":
+        bg = im.getpixel(((x0 + x1) // 2, max(0, y0 - 12)))
+        d.rectangle([x0 - 2, y0 - 2, x1 + 2, y1 + 2], fill=bg)
+    out = Path(tempfile.mkdtemp(prefix="cannon_cover_")) / f"{kind}.png"
+    im.save(out)
+    return out
+
+
+def _cannon_template_requires_box(key):
+    import json as _json
+    path = Path(gate.CANNON_REGISTRY)
+    reg = _json.loads(path.read_text(encoding="utf-8"))
+    ent = dict(reg["sting-endcard-1080x1920"])
+    ent.pop(key, None)
+    tmp = Path(tempfile.mkdtemp(prefix="cannon_reg_")) / "logo-muzzle.json"
+    tmp.write_text(_json.dumps({"tpl": ent}, ensure_ascii=False), encoding="utf-8")
+    old = gate.CANNON_REGISTRY
+    try:
+        gate.CANNON_REGISTRY = str(tmp)
+        try:
+            gate._cannon_template("tpl")
+        except RuntimeError as e:
+            return key in str(e)
+        return False
+    finally:
+        gate.CANNON_REGISTRY = old
+
+
+case("ريل ١ يناير نفسه = PASS (الضربة مش بتغطي الشعار)", True,
+     lambda: _cannon_real_verdict(CANNON_FIX / "endcard_peak_0101.png")[0][0])
+
+case("الفريم المغطى المحفوظ في الريبو = FAIL", False,
+     lambda: _cannon_real_verdict(CANNON_FIX / "endcard_logo_covered_0101.png")[0][0])
+
+case("الشعار الكبير مغطي والضربة موجودة = FAIL (مش هيمشي على إن الفم لامع)", False,
+     lambda: _cannon_real_verdict(_variant("full"))[0][0])
+
+case("تغطية الشعار بدايرة = FAIL", False,
+     lambda: _cannon_real_verdict(_variant("circle"))[0][0])
+
+case("تغطية نص اللوجو بس = FAIL", False,
+     lambda: _cannon_real_verdict(_variant("half"))[0][0])
+
+case("الشعار مغطي بلون الخلفية = FAIL بسبب التباين (مش اللمعان)", True,
+     lambda: any("اتمسح" in d for d in _cannon_real_verdict(_variant("bg"))[0][1]))
+
+case("سطر اللينك تحت مغطي والشعار سليم = FAIL (فحص تالت مش بديل)", True,
+     lambda: (lambda r: (r[0][0] is False) and any("سطر اللينك" in d and "اتغطى" in d for d in r[0][1]))(
+         _cannon_real_verdict(_variant("link"))))
+
+# الضابط اللي بيوثّق عيب التصميم اللي المراجع لقاه: تباين الفريم كله **بيزيد**
+# لما الفلير يغطي الشعار، فالشرط القديم (تباين الفريم ≥ ٨٥٪) كان بيعدّي وهو مغطي.
+case("الضابط: تغطية الشعار بترفع تباين الفريم كله — الشرط القديم كان بيعدّي", True,
+     lambda: (lambda r: r[1][0] >= 0.85 * r[1][1])(_cannon_real_verdict(_variant("full"))))
+
+case("القالب من غير logo_box = FAIL مش تخمين", True,
+     lambda: _cannon_template_requires_box("logo_box"))
+
+case("القالب من غير link_box = FAIL مش تخمين", True,
+     lambda: _cannon_template_requires_box("link_box"))
+
+
+# الإعلان
+case("ريل وcannon_fired = false = FAIL", False,
+     lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_fired=False)).ok)
 
 case("ريل من غير end_card خالص = FAIL", False,
      lambda: gate.check_cannon(Path("."), {**dict(BASE), "assets": {"reel": True}}).ok)
 
-case("ريل وcannon_fired = false = FAIL", False,
-     lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_fired=False)).ok)
-
-case("ريل ومفيش cannon_flash_sec = FAIL", False,
+case("ريل ومفيش cannon_flash_sec (لحظة الضربة) = FAIL", False,
      lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_flash_sec=None)).ok)
-
-case("ريل وومضة طويلة ٣ ثواني = FAIL (مش ومضة قصيرة)", False,
-     lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_flash_sec=3)).ok)
 
 case("ريل وصوت الضربة مش معلن في files[] = FAIL", False,
      lambda: gate.check_cannon(Path("."), _cannon_manifest(cannon_sound="boom.wav")).ok)
+
+# الحالات دي بتتأكد من **سبب** الرفض مش من `ok` بس — الفحص بيرفض كمان لأن مفيش
+# ملف ريل في الـfixture، فحالة بتقيس `ok` هتعدّي حتى لو شرط التزامن اتشال.
+case("الضربة متأخرة ٠٫٣ث = FAIL بسبب التزامن مع «رمضان كريم»", True,
+     lambda: any("مش في نفس لحظة «رمضان كريم»" in d for d in
+                 gate.check_cannon(Path("."), _cannon_manifest(brand_word_sec=8.9)).details))
+
+case("من غير brand_word_sec = FAIL (مش تخطّي)", True,
+     lambda: any("brand_word_sec ناقصة" in d for d in
+                 gate.check_cannon(Path("."), _cannon_manifest(brand_word_sec=None)).details))
+
+case("الفرق ٠٫١ث جوه الحد = بيعدّي من ناحية التزامن", True,
+     lambda: any("الفرق 0.10ث" in d for d in
+                 gate.check_cannon(Path("."), _cannon_manifest(brand_word_sec=9.3)).details))
 
 case("باقة مش ريل = مش منطبق (مش أحمر)", True,
      lambda: gate.check_cannon(Path("."), {**dict(BASE), "assets": {"reel": False, "card": True}}).ok)
