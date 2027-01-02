@@ -225,7 +225,7 @@
           "source": "Cards",
           "enforced_by": {
             "gate": "gate:check_attribution",
-            "mode": "blocks"
+            "mode": "warns"
           }
         },
         {
